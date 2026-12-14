@@ -83,7 +83,7 @@
     {
       "id": "COM-003",
       "day": 1,
-      "step": 3,
+      "step": 2,
       "time": "09:20",
       "channel": "Teams",
       "from": "analyst",
@@ -95,7 +95,7 @@
     {
       "id": "COM-004",
       "day": 1,
-      "step": 7,
+      "step": 4,
       "time": "10:05",
       "channel": "Outlook",
       "from": "devops",
@@ -107,7 +107,7 @@
     {
       "id": "COM-005",
       "day": 1,
-      "step": 13,
+      "step": 7,
       "time": "11:20",
       "channel": "Teams",
       "from": "senior",
@@ -119,7 +119,7 @@
     {
       "id": "COM-006",
       "day": 1,
-      "step": 19,
+      "step": 10,
       "time": "13:15",
       "channel": "Teams",
       "from": "you",
@@ -131,7 +131,7 @@
     {
       "id": "COM-007",
       "day": 1,
-      "step": 25,
+      "step": 13,
       "time": "14:40",
       "channel": "Teams",
       "from": "senior",
@@ -143,7 +143,7 @@
     {
       "id": "COM-008",
       "day": 1,
-      "step": 31,
+      "step": 16,
       "time": "17:00",
       "channel": "Outlook",
       "from": "you",
@@ -155,7 +155,7 @@
     {
       "id": "COM-009",
       "day": 2,
-      "step": 33,
+      "step": 17,
       "time": "09:00",
       "channel": "Meetings",
       "from": "lead",
@@ -167,7 +167,7 @@
     {
       "id": "COM-010",
       "day": 2,
-      "step": 33,
+      "step": 17,
       "time": "09:00",
       "channel": "Teams",
       "from": "lead",
@@ -179,7 +179,7 @@
     {
       "id": "COM-011",
       "day": 2,
-      "step": 35,
+      "step": 18,
       "time": "09:25",
       "channel": "Teams",
       "from": "analyst",
@@ -191,7 +191,7 @@
     {
       "id": "COM-012",
       "day": 2,
-      "step": 41,
+      "step": 21,
       "time": "11:25",
       "channel": "Teams",
       "from": "backend",
@@ -203,7 +203,7 @@
     {
       "id": "COM-013",
       "day": 2,
-      "step": 45,
+      "step": 23,
       "time": "13:20",
       "channel": "Outlook",
       "from": "qa",
@@ -215,7 +215,7 @@
     {
       "id": "COM-014",
       "day": 2,
-      "step": 53,
+      "step": 27,
       "time": "15:20",
       "channel": "Teams",
       "from": "senior",
@@ -227,7 +227,7 @@
     {
       "id": "COM-015",
       "day": 2,
-      "step": 57,
+      "step": 29,
       "time": "17:00",
       "channel": "Outlook",
       "from": "you",
@@ -239,7 +239,7 @@
     {
       "id": "COM-016",
       "day": 3,
-      "step": 59,
+      "step": 30,
       "time": "09:00",
       "channel": "Meetings",
       "from": "lead",
@@ -251,7 +251,7 @@
     {
       "id": "COM-017",
       "day": 3,
-      "step": 59,
+      "step": 30,
       "time": "09:00",
       "channel": "Teams",
       "from": "lead",
@@ -263,7 +263,7 @@
     {
       "id": "COM-018",
       "day": 3,
-      "step": 59,
+      "step": 30,
       "time": "09:00",
       "channel": "Outlook",
       "from": "analyst",
@@ -275,7 +275,7 @@
     {
       "id": "COM-019",
       "day": 3,
-      "step": 61,
+      "step": 31,
       "time": "09:35",
       "channel": "Teams",
       "from": "senior",
@@ -287,7 +287,7 @@
     {
       "id": "COM-020",
       "day": 3,
-      "step": 63,
+      "step": 32,
       "time": "10:10",
       "channel": "Teams",
       "from": "qa",
@@ -299,7 +299,7 @@
     {
       "id": "COM-021",
       "day": 3,
-      "step": 65,
+      "step": 33,
       "time": "10:45",
       "channel": "Teams",
       "from": "senior",
@@ -311,7 +311,7 @@
     {
       "id": "COM-022",
       "day": 3,
-      "step": 68,
+      "step": 34,
       "time": "11:15",
       "channel": "Teams",
       "from": "you",
@@ -323,7 +323,7 @@
     {
       "id": "COM-023",
       "day": 3,
-      "step": 70,
+      "step": 35,
       "time": "11:45",
       "channel": "Teams",
       "from": "qa",
@@ -335,7 +335,7 @@
     {
       "id": "COM-024",
       "day": 3,
-      "step": 71,
+      "step": 36,
       "time": "13:15",
       "channel": "Outlook",
       "from": "qa",
@@ -347,7 +347,7 @@
     {
       "id": "COM-025",
       "day": 3,
-      "step": 73,
+      "step": 37,
       "time": "13:45",
       "channel": "Teams",
       "from": "senior",
@@ -359,7 +359,7 @@
     {
       "id": "COM-026",
       "day": 3,
-      "step": 76,
+      "step": 38,
       "time": "14:15",
       "channel": "Teams",
       "from": "you",
@@ -371,7 +371,7 @@
     {
       "id": "COM-027",
       "day": 3,
-      "step": 80,
+      "step": 40,
       "time": "15:30",
       "channel": "Teams",
       "from": "qa",
@@ -383,7 +383,7 @@
     {
       "id": "COM-028",
       "day": 3,
-      "step": 81,
+      "step": 41,
       "time": "16:15",
       "channel": "Meetings",
       "from": "lead",
@@ -395,7 +395,7 @@
     {
       "id": "COM-029",
       "day": 3,
-      "step": 83,
+      "step": 42,
       "time": "17:00",
       "channel": "Outlook",
       "from": "you",
@@ -407,7 +407,7 @@
     {
       "id": "COM-030",
       "day": 4,
-      "step": 85,
+      "step": 43,
       "time": "09:00",
       "channel": "Meetings",
       "from": "lead",
@@ -419,7 +419,7 @@
     {
       "id": "COM-031",
       "day": 4,
-      "step": 85,
+      "step": 43,
       "time": "09:00",
       "channel": "Teams",
       "from": "lead",
@@ -431,7 +431,7 @@
     {
       "id": "COM-032",
       "day": 4,
-      "step": 87,
+      "step": 44,
       "time": "09:25",
       "channel": "Teams",
       "from": "senior",
@@ -443,7 +443,7 @@
     {
       "id": "COM-033",
       "day": 4,
-      "step": 93,
+      "step": 47,
       "time": "11:10",
       "channel": "Teams",
       "from": "backend",
@@ -455,7 +455,7 @@
     {
       "id": "COM-034",
       "day": 4,
-      "step": 97,
+      "step": 49,
       "time": "13:10",
       "channel": "Outlook",
       "from": "qa",
@@ -467,7 +467,7 @@
     {
       "id": "COM-035",
       "day": 4,
-      "step": 100,
+      "step": 50,
       "time": "13:45",
       "channel": "Teams",
       "from": "you",
@@ -479,7 +479,7 @@
     {
       "id": "COM-036",
       "day": 4,
-      "step": 103,
+      "step": 52,
       "time": "14:35",
       "channel": "Teams",
       "from": "senior",
@@ -491,7 +491,7 @@
     {
       "id": "COM-037",
       "day": 4,
-      "step": 108,
+      "step": 54,
       "time": "15:30",
       "channel": "Teams",
       "from": "qa",
@@ -503,7 +503,7 @@
     {
       "id": "COM-038",
       "day": 4,
-      "step": 109,
+      "step": 55,
       "time": "16:15",
       "channel": "Meetings",
       "from": "lead",
@@ -515,7 +515,7 @@
     {
       "id": "COM-039",
       "day": 4,
-      "step": 111,
+      "step": 56,
       "time": "17:00",
       "channel": "Outlook",
       "from": "you",

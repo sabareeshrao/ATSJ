@@ -6,7 +6,7 @@
       "day": 1,
       "category": "Environment",
       "name": "Configure JDK and verify JAVA_HOME/PATH",
-      "step": 12,
+      "step": 6,
       "proof": "Verify java and javac resolve to the intended installation."
     },
     {
@@ -14,7 +14,7 @@
       "day": 1,
       "category": "Environment",
       "name": "Create and navigate an IntelliJ Java project",
-      "step": 14,
+      "step": 7,
       "proof": "Create a JDK 21 project and locate source and run configuration."
     },
     {
@@ -22,7 +22,7 @@
       "day": 1,
       "category": "Core Java",
       "name": "Explain JDK, runtime and JVM",
-      "step": 10,
+      "step": 5,
       "proof": "Explain javac, class files and compatible JVMs."
     },
     {
@@ -30,7 +30,7 @@
       "day": 1,
       "category": "Core Java",
       "name": "Write and explain a conventional Java main method",
-      "step": 20,
+      "step": 10,
       "proof": "Create and execute a separate main class."
     },
     {
@@ -38,7 +38,7 @@
       "day": 1,
       "category": "Environment",
       "name": "Compile and run a class using a classpath",
-      "step": 24,
+      "step": 12,
       "proof": "Run javac and java -cp independently."
     },
     {
@@ -46,7 +46,7 @@
       "day": 1,
       "category": "Debugging & QA",
       "name": "Diagnose a class-name or classpath error",
-      "step": 26,
+      "step": 13,
       "proof": "Reproduce and correct a launcher failure."
     },
     {
@@ -54,7 +54,7 @@
       "day": 1,
       "category": "Collaboration",
       "name": "Understand onboarding requirements and status updates",
-      "step": 32,
+      "step": 16,
       "proof": "Write a concise English handover distinguishing verified and pending work."
     },
     {
@@ -62,7 +62,7 @@
       "day": 2,
       "category": "Core Java",
       "name": "Choose primitive and reference types for survey fields",
-      "step": 36,
+      "step": 18,
       "proof": "Explain int, long, double, boolean, char and String choices."
     },
     {
@@ -70,7 +70,7 @@
       "day": 2,
       "category": "Core Java",
       "name": "Interpret Java literals and numeric separators",
-      "step": 38,
+      "step": 19,
       "proof": "Demonstrate decimal, binary, octal and hexadecimal equivalence."
     },
     {
@@ -78,7 +78,7 @@
       "day": 2,
       "category": "Development",
       "name": "Implement and execute a typed survey record",
-      "step": 42,
+      "step": 21,
       "proof": "Create an independent survey class and display its values."
     },
     {
@@ -86,7 +86,7 @@
       "day": 2,
       "category": "Core Java",
       "name": "Explain widening, narrowing and numeric promotion",
-      "step": 44,
+      "step": 22,
       "proof": "Predict narrowing and byte addition results."
     },
     {
@@ -94,7 +94,7 @@
       "day": 2,
       "category": "Core Java",
       "name": "Distinguish null wrappers from primitive values",
-      "step": 46,
+      "step": 23,
       "proof": "Explain zero versus missing and null unboxing."
     },
     {
@@ -102,7 +102,7 @@
       "day": 2,
       "category": "Debugging & QA",
       "name": "Reproduce a primitive-null compilation failure",
-      "step": 48,
+      "step": 24,
       "proof": "Compile a temporary invalid class and explain the diagnostic."
     },
     {
@@ -110,7 +110,7 @@
       "day": 2,
       "category": "Core Java",
       "name": "Convert numeric text and detect invalid parsing",
-      "step": 50,
+      "step": 25,
       "proof": "Use parseInt and explain NumberFormatException."
     },
     {
@@ -118,7 +118,7 @@
       "day": 2,
       "category": "Core Java",
       "name": "Explain integer overflow and appropriate numeric range",
-      "step": 54,
+      "step": 27,
       "proof": "Predict Integer.MAX_VALUE + 1 and select long for imagery sizes."
     },
     {
@@ -126,7 +126,7 @@
       "day": 2,
       "category": "Collaboration",
       "name": "Clarify data requirements and report results",
-      "step": 58,
+      "step": 29,
       "proof": "Explain the QA requirement and write an English status update."
     },
     {
@@ -134,7 +134,7 @@
       "day": 3,
       "category": "Core Java",
       "name": "Evaluate arithmetic, precedence and associativity",
-      "step": 62,
+      "step": 31,
       "proof": "Predict grouping and fractional division outputs."
     },
     {
@@ -142,7 +142,7 @@
       "day": 3,
       "category": "Core Java",
       "name": "Use comparisons and logical operators",
-      "step": 64,
+      "step": 32,
       "proof": "Express inclusive coordinate boundaries."
     },
     {
@@ -150,7 +150,7 @@
       "day": 3,
       "category": "Core Java",
       "name": "Explain short-circuit guards and conditional expressions",
-      "step": 66,
+      "step": 33,
       "proof": "Compare && with & for a zero-count guard."
     },
     {
@@ -158,7 +158,7 @@
       "day": 3,
       "category": "Development",
       "name": "Implement ordered conditional validation",
-      "step": 76,
+      "step": 38,
       "proof": "Return meaningful errors for count, bytes and coordinates."
     },
     {
@@ -166,7 +166,7 @@
       "day": 3,
       "category": "Debugging & QA",
       "name": "Reproduce and correct a NaN validation defect",
-      "step": 70,
+      "step": 35,
       "proof": "Explain why negated comparisons accept NaN and correct it."
     },
     {
@@ -174,7 +174,7 @@
       "day": 3,
       "category": "Debugging & QA",
       "name": "Write and execute regression and boundary checks",
-      "step": 80,
+      "step": 40,
       "proof": "Add and run an independent non-finite coordinate test."
     },
     {
@@ -182,7 +182,7 @@
       "day": 3,
       "category": "Collaboration",
       "name": "Respond to QA defects and senior review feedback",
-      "step": 82,
+      "step": 41,
       "proof": "Write a defect response with input, expected, actual and evidence."
     },
     {
@@ -190,7 +190,7 @@
       "day": 4,
       "category": "Core Java",
       "name": "Traverse arrays with indexed for loops",
-      "step": 88,
+      "step": 44,
       "proof": "Predict indexes and avoid off-by-one errors."
     },
     {
@@ -198,7 +198,7 @@
       "day": 4,
       "category": "Core Java",
       "name": "Select enhanced for when index is unnecessary",
-      "step": 90,
+      "step": 45,
       "proof": "Explain why reassigning an element variable does not replace an array entry."
     },
     {
@@ -206,7 +206,7 @@
       "day": 4,
       "category": "Core Java",
       "name": "Compare while and do-while and ensure termination",
-      "step": 92,
+      "step": 46,
       "proof": "Write bounded equivalents and explain zero versus one iteration."
     },
     {
@@ -214,7 +214,7 @@
       "day": 4,
       "category": "Core Java",
       "name": "Distinguish break, continue and return",
-      "step": 94,
+      "step": 47,
       "proof": "Predict which records are visited in each case."
     },
     {
@@ -222,7 +222,7 @@
       "day": 4,
       "category": "Core Java",
       "name": "Trace prefix and postfix increment/decrement",
-      "step": 96,
+      "step": 48,
       "proof": "Predict expression values and subsequent counter state."
     },
     {
@@ -230,7 +230,7 @@
       "day": 4,
       "category": "Development",
       "name": "Reuse an existing validator across a batch",
-      "step": 98,
+      "step": 49,
       "proof": "Implement an independent batch summary."
     },
     {
@@ -238,7 +238,7 @@
       "day": 4,
       "category": "Development",
       "name": "Implement first-invalid index search",
-      "step": 100,
+      "step": 50,
       "proof": "Return the earliest invalid index or -1."
     },
     {
@@ -246,7 +246,7 @@
       "day": 4,
       "category": "Debugging & QA",
       "name": "Test empty, mixed and all-invalid batches",
-      "step": 104,
+      "step": 52,
       "proof": "Add a first-element-invalid assertion and run it."
     },
     {
@@ -254,7 +254,7 @@
       "day": 4,
       "category": "Debugging & QA",
       "name": "Verify executable loop experiments",
-      "step": 108,
+      "step": 54,
       "proof": "Predict the output before running LoopChecks."
     },
     {
@@ -262,7 +262,7 @@
       "day": 4,
       "category": "Collaboration",
       "name": "Communicate batch acceptance and test evidence",
-      "step": 112,
+      "step": 56,
       "proof": "Produce an English handover with scope limitations."
     }
   ],

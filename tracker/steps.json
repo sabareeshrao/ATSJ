@@ -1,1010 +1,506 @@
 [
   {
-    "step": 1,
-    "kind": "file",
-    "path": "career/day-001/01-orientation.md",
-    "day": 1,
-    "time": "09:00",
-    "title": "Open 01-orientation.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 2,
-    "kind": "action",
-    "path": "career/day-001/01-orientation.md",
-    "day": 1,
-    "time": "09:00",
+    "app": "Workspace",
     "title": "Start your first working day",
-    "app": "Workspace"
+    "step": 1,
+    "path": "career/day-001/01-orientation.md",
+    "day": 1,
+    "time": "09:00",
+    "kind": "action"
   },
   {
-    "step": 3,
-    "kind": "file",
-    "path": "career/day-001/02-system-overview.md",
-    "day": 1,
-    "time": "09:20",
-    "title": "Open 02-system-overview.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 4,
-    "kind": "action",
-    "path": "career/day-001/02-system-overview.md",
-    "day": 1,
-    "time": "09:20",
+    "app": "Workspace",
     "title": "Understand the aerial survey platform",
-    "app": "Workspace"
+    "step": 2,
+    "path": "career/day-001/02-system-overview.md",
+    "day": 1,
+    "time": "09:20",
+    "kind": "action"
   },
   {
-    "step": 5,
-    "kind": "file",
-    "path": "career/day-001/03-java-platform.md",
-    "day": 1,
-    "time": "09:45",
-    "title": "Open 03-java-platform.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 6,
-    "kind": "action",
-    "path": "career/day-001/03-java-platform.md",
-    "day": 1,
-    "time": "09:45",
+    "app": "Workspace",
     "title": "Understand Java's role in the backend",
-    "app": "Workspace"
+    "step": 3,
+    "path": "career/day-001/03-java-platform.md",
+    "day": 1,
+    "time": "09:45",
+    "kind": "action"
   },
   {
-    "step": 7,
-    "kind": "file",
-    "path": "career/day-001/setup/01-check-java.ps1",
-    "day": 1,
-    "time": "10:05",
-    "title": "Open 01-check-java.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 8,
-    "kind": "action",
-    "path": "career/day-001/setup/01-check-java.ps1",
-    "day": 1,
-    "time": "10:05",
+    "app": "PowerShell",
     "title": "Inspect the existing development environment",
-    "app": "PowerShell"
+    "step": 4,
+    "path": "career/day-001/setup/01-check-java.ps1",
+    "day": 1,
+    "time": "10:05",
+    "kind": "action"
   },
   {
-    "step": 9,
-    "kind": "file",
-    "path": "career/day-001/04-jdk-jvm.md",
-    "day": 1,
-    "time": "10:30",
-    "title": "Open 04-jdk-jvm.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 10,
-    "kind": "action",
-    "path": "career/day-001/04-jdk-jvm.md",
-    "day": 1,
-    "time": "10:30",
+    "app": "Workspace",
     "title": "Understand JDK, runtime and JVM",
-    "app": "Workspace"
+    "step": 5,
+    "path": "career/day-001/04-jdk-jvm.md",
+    "day": 1,
+    "time": "10:30",
+    "kind": "action"
   },
   {
-    "step": 11,
-    "kind": "file",
-    "path": "career/day-001/setup/02-select-jdk.ps1",
-    "day": 1,
-    "time": "10:55",
-    "title": "Open 02-select-jdk.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 12,
-    "kind": "action",
-    "path": "career/day-001/setup/02-select-jdk.ps1",
-    "day": 1,
-    "time": "10:55",
+    "app": "PowerShell",
     "title": "Select and verify JDK 21",
-    "app": "PowerShell"
+    "step": 6,
+    "path": "career/day-001/setup/02-select-jdk.ps1",
+    "day": 1,
+    "time": "10:55",
+    "kind": "action"
   },
   {
-    "step": 13,
-    "kind": "file",
-    "path": "career/day-001/setup/03-ide.md",
-    "day": 1,
-    "time": "11:20",
-    "title": "Open 03-ide.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 14,
-    "kind": "action",
-    "path": "career/day-001/setup/03-ide.md",
-    "day": 1,
-    "time": "11:20",
+    "app": "IntelliJ IDEA",
     "title": "Create an IntelliJ Java project",
-    "app": "IntelliJ IDEA"
+    "step": 7,
+    "path": "career/day-001/setup/03-ide.md",
+    "day": 1,
+    "time": "11:20",
+    "kind": "action"
   },
   {
-    "step": 15,
-    "kind": "file",
-    "path": "career/day-001/setup/04-navigation.md",
-    "day": 1,
-    "time": "11:45",
-    "title": "Open 04-navigation.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 16,
-    "kind": "action",
-    "path": "career/day-001/setup/04-navigation.md",
-    "day": 1,
-    "time": "11:45",
+    "app": "IntelliJ IDEA",
     "title": "Practice editor navigation and formatting",
-    "app": "IntelliJ IDEA"
+    "step": 8,
+    "path": "career/day-001/setup/04-navigation.md",
+    "day": 1,
+    "time": "11:45",
+    "kind": "action"
   },
   {
-    "step": 17,
-    "kind": "file",
-    "path": "career/day-001/setup/05-create-workspace.ps1",
-    "day": 1,
-    "time": "12:00",
-    "title": "Open 05-create-workspace.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 18,
-    "kind": "action",
-    "path": "career/day-001/setup/05-create-workspace.ps1",
-    "day": 1,
-    "time": "12:00",
+    "app": "PowerShell",
     "title": "Create source and output folders",
-    "app": "PowerShell"
+    "step": 9,
+    "path": "career/day-001/setup/05-create-workspace.ps1",
+    "day": 1,
+    "time": "12:00",
+    "kind": "action"
   },
   {
-    "step": 19,
-    "kind": "file",
-    "path": "career/project/src/SurveyDiagnostic.java",
-    "day": 1,
-    "time": "13:15",
-    "title": "Open SurveyDiagnostic.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 20,
-    "kind": "action",
-    "path": "career/project/src/SurveyDiagnostic.java",
-    "day": 1,
-    "time": "13:15",
+    "app": "IntelliJ IDEA",
     "title": "Write the first executable Java class",
-    "app": "IntelliJ IDEA"
+    "step": 10,
+    "path": "career/project/src/SurveyDiagnostic.java",
+    "day": 1,
+    "time": "13:15",
+    "kind": "action"
   },
   {
-    "step": 21,
-    "kind": "file",
-    "path": "career/day-001/setup/06-compile.ps1",
-    "day": 1,
-    "time": "13:45",
-    "title": "Open 06-compile.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 22,
-    "kind": "action",
-    "path": "career/day-001/setup/06-compile.ps1",
-    "day": 1,
-    "time": "13:45",
+    "app": "PowerShell",
     "title": "Compile source into JVM bytecode",
-    "app": "PowerShell"
+    "step": 11,
+    "path": "career/day-001/setup/06-compile.ps1",
+    "day": 1,
+    "time": "13:45",
+    "kind": "action"
   },
   {
-    "step": 23,
-    "kind": "file",
-    "path": "career/day-001/setup/07-run.ps1",
-    "day": 1,
-    "time": "14:10",
-    "title": "Open 07-run.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 24,
-    "kind": "action",
-    "path": "career/day-001/setup/07-run.ps1",
-    "day": 1,
-    "time": "14:10",
+    "app": "PowerShell",
     "title": "Run the first diagnostic",
-    "app": "PowerShell"
+    "step": 12,
+    "path": "career/day-001/setup/07-run.ps1",
+    "day": 1,
+    "time": "14:10",
+    "kind": "action"
   },
   {
-    "step": 25,
-    "kind": "file",
-    "path": "career/day-001/setup/08-debug-classpath.ps1",
-    "day": 1,
-    "time": "14:40",
-    "title": "Open 08-debug-classpath.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 26,
-    "kind": "action",
-    "path": "career/day-001/setup/08-debug-classpath.ps1",
-    "day": 1,
-    "time": "14:40",
+    "app": "PowerShell",
     "title": "Reproduce a class-name failure and fix it",
-    "app": "PowerShell"
+    "step": 13,
+    "path": "career/day-001/setup/08-debug-classpath.ps1",
+    "day": 1,
+    "time": "14:40",
+    "kind": "action"
   },
   {
-    "step": 27,
-    "kind": "file",
-    "path": "career/day-001/setup/09-ide-run.md",
-    "day": 1,
-    "time": "15:20",
-    "title": "Open 09-ide-run.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 28,
-    "kind": "action",
-    "path": "career/day-001/setup/09-ide-run.md",
-    "day": 1,
-    "time": "15:20",
+    "app": "IntelliJ IDEA",
     "title": "Compare IDE Run with terminal execution",
-    "app": "IntelliJ IDEA"
+    "step": 14,
+    "path": "career/day-001/setup/09-ide-run.md",
+    "day": 1,
+    "time": "15:20",
+    "kind": "action"
   },
   {
-    "step": 29,
-    "kind": "file",
-    "path": "career/day-001/05-practice.md",
-    "day": 1,
-    "time": "16:00",
-    "title": "Open 05-practice.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 30,
-    "kind": "action",
-    "path": "career/day-001/05-practice.md",
-    "day": 1,
-    "time": "16:00",
+    "app": "Workspace",
     "title": "Complete the independent practice task",
-    "app": "Workspace"
+    "step": 15,
+    "path": "career/day-001/05-practice.md",
+    "day": 1,
+    "time": "16:00",
+    "kind": "action"
   },
   {
-    "step": 31,
-    "kind": "file",
-    "path": "career/day-001/06-handover.md",
-    "day": 1,
-    "time": "17:00",
-    "title": "Open 06-handover.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 32,
-    "kind": "action",
-    "path": "career/day-001/06-handover.md",
-    "day": 1,
-    "time": "17:00",
+    "app": "Workspace",
     "title": "Record the first-day handover",
-    "app": "Workspace"
+    "step": 16,
+    "path": "career/day-001/06-handover.md",
+    "day": 1,
+    "time": "17:00",
+    "kind": "action"
   },
   {
-    "step": 33,
-    "kind": "file",
-    "path": "career/day-002/01-assignment.md",
-    "day": 2,
-    "time": "09:00",
-    "title": "Open 01-assignment.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 34,
-    "kind": "action",
-    "path": "career/day-002/01-assignment.md",
-    "day": 2,
-    "time": "09:00",
+    "app": "Workspace",
     "title": "Review the next survey diagnostic requirement",
-    "app": "Workspace"
+    "step": 17,
+    "path": "career/day-002/01-assignment.md",
+    "day": 2,
+    "time": "09:00",
+    "kind": "action"
   },
   {
-    "step": 35,
-    "kind": "file",
-    "path": "career/day-002/02-types.md",
-    "day": 2,
-    "time": "09:25",
-    "title": "Open 02-types.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 36,
-    "kind": "action",
-    "path": "career/day-002/02-types.md",
-    "day": 2,
-    "time": "09:25",
+    "app": "IntelliJ IDEA",
     "title": "Choose types from actual data requirements",
-    "app": "IntelliJ IDEA"
+    "step": 18,
+    "path": "career/day-002/02-types.md",
+    "day": 2,
+    "time": "09:25",
+    "kind": "action"
   },
   {
-    "step": 37,
-    "kind": "file",
-    "path": "career/day-002/03-literals.md",
-    "day": 2,
-    "time": "10:00",
-    "title": "Open 03-literals.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 38,
-    "kind": "action",
-    "path": "career/day-002/03-literals.md",
-    "day": 2,
-    "time": "10:00",
+    "app": "IntelliJ IDEA",
     "title": "Read literal values and numeric separators",
-    "app": "IntelliJ IDEA"
+    "step": 19,
+    "path": "career/day-002/03-literals.md",
+    "day": 2,
+    "time": "10:00",
+    "kind": "action"
   },
   {
-    "step": 39,
-    "kind": "file",
-    "path": "career/project/src/SurveyDetails.java",
-    "day": 2,
-    "time": "10:45",
-    "title": "Open SurveyDetails.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 40,
-    "kind": "action",
-    "path": "career/project/src/SurveyDetails.java",
-    "day": 2,
-    "time": "10:45",
+    "app": "IntelliJ IDEA",
     "title": "Implement a typed survey detail program",
-    "app": "IntelliJ IDEA"
+    "step": 20,
+    "path": "career/project/src/SurveyDetails.java",
+    "day": 2,
+    "time": "10:45",
+    "kind": "action"
   },
   {
-    "step": 41,
-    "kind": "file",
-    "path": "career/day-002/setup/01-run-details.ps1",
-    "day": 2,
-    "time": "11:25",
-    "title": "Open 01-run-details.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 42,
-    "kind": "action",
-    "path": "career/day-002/setup/01-run-details.ps1",
-    "day": 2,
-    "time": "11:25",
+    "app": "PowerShell",
     "title": "Compile and verify survey information",
-    "app": "PowerShell"
+    "step": 21,
+    "path": "career/day-002/setup/01-run-details.ps1",
+    "day": 2,
+    "time": "11:25",
+    "kind": "action"
   },
   {
-    "step": 43,
-    "kind": "file",
-    "path": "career/day-002/04-conversions.md",
-    "day": 2,
-    "time": "12:00",
-    "title": "Open 04-conversions.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 44,
-    "kind": "action",
-    "path": "career/day-002/04-conversions.md",
-    "day": 2,
-    "time": "12:00",
+    "app": "IntelliJ IDEA",
     "title": "Investigate widening and narrowing conversions",
-    "app": "IntelliJ IDEA"
+    "step": 22,
+    "path": "career/day-002/04-conversions.md",
+    "day": 2,
+    "time": "12:00",
+    "kind": "action"
   },
   {
-    "step": 45,
-    "kind": "file",
-    "path": "career/day-002/05-nullability.md",
-    "day": 2,
-    "time": "13:20",
-    "title": "Open 05-nullability.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 46,
-    "kind": "action",
-    "path": "career/day-002/05-nullability.md",
-    "day": 2,
-    "time": "13:20",
+    "app": "IntelliJ IDEA",
     "title": "Distinguish missing data from a zero count",
-    "app": "IntelliJ IDEA"
+    "step": 23,
+    "path": "career/day-002/05-nullability.md",
+    "day": 2,
+    "time": "13:20",
+    "kind": "action"
   },
   {
-    "step": 47,
-    "kind": "file",
-    "path": "career/day-002/setup/02-negative-compile.md",
-    "day": 2,
-    "time": "13:45",
-    "title": "Open 02-negative-compile.md",
-    "app": "PowerShell"
-  },
-  {
-    "step": 48,
-    "kind": "action",
-    "path": "career/day-002/setup/02-negative-compile.md",
-    "day": 2,
-    "time": "13:45",
+    "app": "PowerShell",
     "title": "Reproduce the primitive-null compiler error",
-    "app": "PowerShell"
+    "step": 24,
+    "path": "career/day-002/setup/02-negative-compile.md",
+    "day": 2,
+    "time": "13:45",
+    "kind": "action"
   },
   {
-    "step": 49,
-    "kind": "file",
-    "path": "career/day-002/06-overflow-parsing.md",
-    "day": 2,
-    "time": "14:10",
-    "title": "Open 06-overflow-parsing.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 50,
-    "kind": "action",
-    "path": "career/day-002/06-overflow-parsing.md",
-    "day": 2,
-    "time": "14:10",
+    "app": "IntelliJ IDEA",
     "title": "Separate numeric parsing from casting and check overflow",
-    "app": "IntelliJ IDEA"
+    "step": 25,
+    "path": "career/day-002/06-overflow-parsing.md",
+    "day": 2,
+    "time": "14:10",
+    "kind": "action"
   },
   {
-    "step": 51,
-    "kind": "file",
-    "path": "career/project/src/SurveyTypeChecks.java",
-    "day": 2,
-    "time": "14:40",
-    "title": "Open SurveyTypeChecks.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 52,
-    "kind": "action",
-    "path": "career/project/src/SurveyTypeChecks.java",
-    "day": 2,
-    "time": "14:40",
+    "app": "IntelliJ IDEA",
     "title": "Implement reproducible type-conversion experiments",
-    "app": "IntelliJ IDEA"
+    "step": 26,
+    "path": "career/project/src/SurveyTypeChecks.java",
+    "day": 2,
+    "time": "14:40",
+    "kind": "action"
   },
   {
-    "step": 53,
-    "kind": "file",
-    "path": "career/day-002/setup/03-run-checks.ps1",
-    "day": 2,
-    "time": "15:20",
-    "title": "Open 03-run-checks.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 54,
-    "kind": "action",
-    "path": "career/day-002/setup/03-run-checks.ps1",
-    "day": 2,
-    "time": "15:20",
+    "app": "PowerShell",
     "title": "Run the conversion checks and compare outputs",
-    "app": "PowerShell"
+    "step": 27,
+    "path": "career/day-002/setup/03-run-checks.ps1",
+    "day": 2,
+    "time": "15:20",
+    "kind": "action"
   },
   {
-    "step": 55,
-    "kind": "file",
-    "path": "career/day-002/07-practice.md",
-    "day": 2,
-    "time": "16:00",
-    "title": "Open 07-practice.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 56,
-    "kind": "action",
-    "path": "career/day-002/07-practice.md",
-    "day": 2,
-    "time": "16:00",
+    "app": "Workspace",
     "title": "Complete a new survey record independently",
-    "app": "Workspace"
+    "step": 28,
+    "path": "career/day-002/07-practice.md",
+    "day": 2,
+    "time": "16:00",
+    "kind": "action"
   },
   {
-    "step": 57,
-    "kind": "file",
-    "path": "career/day-002/08-handover.md",
-    "day": 2,
-    "time": "17:00",
-    "title": "Open 08-handover.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 58,
-    "kind": "action",
-    "path": "career/day-002/08-handover.md",
-    "day": 2,
-    "time": "17:00",
+    "app": "Workspace",
     "title": "Record the delivered work and next assignment",
-    "app": "Workspace"
+    "step": 29,
+    "path": "career/day-002/08-handover.md",
+    "day": 2,
+    "time": "17:00",
+    "kind": "action"
   },
   {
-    "step": 59,
-    "kind": "file",
-    "path": "career/day-003/01-assignment.md",
-    "day": 3,
-    "time": "09:00",
-    "title": "Open 01-assignment.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 60,
-    "kind": "action",
-    "path": "career/day-003/01-assignment.md",
-    "day": 3,
-    "time": "09:00",
+    "app": "Workspace",
     "title": "Review the survey metadata validation assignment",
-    "app": "Workspace"
+    "step": 30,
+    "path": "career/day-003/01-assignment.md",
+    "day": 3,
+    "time": "09:00",
+    "kind": "action"
   },
   {
-    "step": 61,
-    "kind": "file",
-    "path": "career/day-003/02-arithmetic.md",
-    "day": 3,
-    "time": "09:35",
-    "title": "Open 02-arithmetic.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 62,
-    "kind": "action",
-    "path": "career/day-003/02-arithmetic.md",
-    "day": 3,
-    "time": "09:35",
+    "app": "IntelliJ IDEA",
     "title": "Calculate image averages and guard division",
-    "app": "IntelliJ IDEA"
+    "step": 31,
+    "path": "career/day-003/02-arithmetic.md",
+    "day": 3,
+    "time": "09:35",
+    "kind": "action"
   },
   {
-    "step": 63,
-    "kind": "file",
-    "path": "career/day-003/03-comparisons.md",
-    "day": 3,
-    "time": "10:10",
-    "title": "Open 03-comparisons.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 64,
-    "kind": "action",
-    "path": "career/day-003/03-comparisons.md",
-    "day": 3,
-    "time": "10:10",
+    "app": "IntelliJ IDEA",
     "title": "Translate acceptance rules into boolean comparisons",
-    "app": "IntelliJ IDEA"
+    "step": 32,
+    "path": "career/day-003/03-comparisons.md",
+    "day": 3,
+    "time": "10:10",
+    "kind": "action"
   },
   {
-    "step": 65,
-    "kind": "file",
-    "path": "career/day-003/04-short-circuit.md",
-    "day": 3,
-    "time": "10:45",
-    "title": "Open 04-short-circuit.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 66,
-    "kind": "action",
-    "path": "career/day-003/04-short-circuit.md",
-    "day": 3,
-    "time": "10:45",
+    "app": "IntelliJ IDEA",
     "title": "Use short-circuit guards safely",
-    "app": "IntelliJ IDEA"
+    "step": 33,
+    "path": "career/day-003/04-short-circuit.md",
+    "day": 3,
+    "time": "10:45",
+    "kind": "action"
   },
   {
-    "step": 67,
-    "kind": "file",
-    "path": "career/project/src/SurveyValidationDraft.java",
-    "day": 3,
-    "time": "11:15",
-    "title": "Open SurveyValidationDraft.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 68,
-    "kind": "action",
-    "path": "career/project/src/SurveyValidationDraft.java",
-    "day": 3,
-    "time": "11:15",
+    "app": "IntelliJ IDEA",
     "title": "Implement the first validator draft",
-    "app": "IntelliJ IDEA"
+    "step": 34,
+    "path": "career/project/src/SurveyValidationDraft.java",
+    "day": 3,
+    "time": "11:15",
+    "kind": "action"
   },
   {
-    "step": 69,
-    "kind": "file",
-    "path": "career/day-003/setup/01-run-draft.ps1",
-    "day": 3,
-    "time": "11:45",
-    "title": "Open 01-run-draft.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 70,
-    "kind": "action",
-    "path": "career/day-003/setup/01-run-draft.ps1",
-    "day": 3,
-    "time": "11:45",
+    "app": "PowerShell",
     "title": "Reproduce the unexpected NaN result",
-    "app": "PowerShell"
+    "step": 35,
+    "path": "career/day-003/setup/01-run-draft.ps1",
+    "day": 3,
+    "time": "11:45",
+    "kind": "action"
   },
   {
-    "step": 71,
-    "kind": "file",
-    "path": "career/day-003/05-qa-feedback.md",
-    "day": 3,
-    "time": "13:15",
-    "title": "Open 05-qa-feedback.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 72,
-    "kind": "action",
-    "path": "career/day-003/05-qa-feedback.md",
-    "day": 3,
-    "time": "13:15",
+    "app": "Workspace",
     "title": "Review QA feedback and refine the acceptance criteria",
-    "app": "Workspace"
+    "step": 36,
+    "path": "career/day-003/05-qa-feedback.md",
+    "day": 3,
+    "time": "13:15",
+    "kind": "action"
   },
   {
-    "step": 73,
-    "kind": "file",
-    "path": "career/day-003/06-control-flow.md",
-    "day": 3,
-    "time": "13:45",
-    "title": "Open 06-control-flow.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 74,
-    "kind": "action",
-    "path": "career/day-003/06-control-flow.md",
-    "day": 3,
-    "time": "13:45",
+    "app": "IntelliJ IDEA",
     "title": "Choose explicit conditional branches and error codes",
-    "app": "IntelliJ IDEA"
+    "step": 37,
+    "path": "career/day-003/06-control-flow.md",
+    "day": 3,
+    "time": "13:45",
+    "kind": "action"
   },
   {
-    "step": 75,
-    "kind": "file",
-    "path": "career/project/src/SurveyValidator.java",
-    "day": 3,
-    "time": "14:15",
-    "title": "Open SurveyValidator.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 76,
-    "kind": "action",
-    "path": "career/project/src/SurveyValidator.java",
-    "day": 3,
-    "time": "14:15",
+    "app": "IntelliJ IDEA",
     "title": "Implement the corrected validator and guarded average",
-    "app": "IntelliJ IDEA"
+    "step": 38,
+    "path": "career/project/src/SurveyValidator.java",
+    "day": 3,
+    "time": "14:15",
+    "kind": "action"
   },
   {
-    "step": 77,
-    "kind": "file",
-    "path": "career/project/src/SurveyValidationTest.java",
-    "day": 3,
-    "time": "14:45",
-    "title": "Open SurveyValidationTest.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 78,
-    "kind": "action",
-    "path": "career/project/src/SurveyValidationTest.java",
-    "day": 3,
-    "time": "14:45",
+    "app": "IntelliJ IDEA",
     "title": "Add boundary and regression checks",
-    "app": "IntelliJ IDEA"
+    "step": 39,
+    "path": "career/project/src/SurveyValidationTest.java",
+    "day": 3,
+    "time": "14:45",
+    "kind": "action"
   },
   {
-    "step": 79,
-    "kind": "file",
-    "path": "career/day-003/setup/02-run-regression.ps1",
-    "day": 3,
-    "time": "15:30",
-    "title": "Open 02-run-regression.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 80,
-    "kind": "action",
-    "path": "career/day-003/setup/02-run-regression.ps1",
-    "day": 3,
-    "time": "15:30",
+    "app": "PowerShell",
     "title": "Execute the complete regression checks",
-    "app": "PowerShell"
+    "step": 40,
+    "path": "career/day-003/setup/02-run-regression.ps1",
+    "day": 3,
+    "time": "15:30",
+    "kind": "action"
   },
   {
-    "step": 81,
-    "kind": "file",
-    "path": "career/day-003/07-practice.md",
-    "day": 3,
-    "time": "16:15",
-    "title": "Open 07-practice.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 82,
-    "kind": "action",
-    "path": "career/day-003/07-practice.md",
-    "day": 3,
-    "time": "16:15",
+    "app": "Workspace",
     "title": "Complete the independent validation assignment",
-    "app": "Workspace"
+    "step": 41,
+    "path": "career/day-003/07-practice.md",
+    "day": 3,
+    "time": "16:15",
+    "kind": "action"
   },
   {
-    "step": 83,
-    "kind": "file",
-    "path": "career/day-003/08-handover.md",
-    "day": 3,
-    "time": "17:00",
-    "title": "Open 08-handover.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 84,
-    "kind": "action",
-    "path": "career/day-003/08-handover.md",
-    "day": 3,
-    "time": "17:00",
+    "app": "Workspace",
     "title": "Share the end-of-day status and next assignment",
-    "app": "Workspace"
+    "step": 42,
+    "path": "career/day-003/08-handover.md",
+    "day": 3,
+    "time": "17:00",
+    "kind": "action"
   },
   {
-    "step": 85,
-    "kind": "file",
-    "path": "career/day-004/01-assignment.md",
-    "day": 4,
-    "time": "09:00",
-    "title": "Open 01-assignment.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 86,
-    "kind": "action",
-    "path": "career/day-004/01-assignment.md",
-    "day": 4,
-    "time": "09:00",
+    "app": "Workspace",
     "title": "Review ATSJ-004 batch validation requirements",
-    "app": "Workspace"
+    "step": 43,
+    "path": "career/day-004/01-assignment.md",
+    "day": 4,
+    "time": "09:00",
+    "kind": "action"
   },
   {
-    "step": 87,
-    "kind": "file",
-    "path": "career/day-004/02-indexed-loop.md",
-    "day": 4,
-    "time": "09:25",
-    "title": "Open 02-indexed-loop.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 88,
-    "kind": "action",
-    "path": "career/day-004/02-indexed-loop.md",
-    "day": 4,
-    "time": "09:25",
+    "app": "IntelliJ IDEA",
     "title": "Introduce a fixed array and indexed for loop",
-    "app": "IntelliJ IDEA"
+    "step": 44,
+    "path": "career/day-004/02-indexed-loop.md",
+    "day": 4,
+    "time": "09:25",
+    "kind": "action"
   },
   {
-    "step": 89,
-    "kind": "file",
-    "path": "career/day-004/03-enhanced-for.md",
-    "day": 4,
-    "time": "10:00",
-    "title": "Open 03-enhanced-for.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 90,
-    "kind": "action",
-    "path": "career/day-004/03-enhanced-for.md",
-    "day": 4,
-    "time": "10:00",
+    "app": "IntelliJ IDEA",
     "title": "Choose enhanced for when the index is unnecessary",
-    "app": "IntelliJ IDEA"
+    "step": 45,
+    "path": "career/day-004/03-enhanced-for.md",
+    "day": 4,
+    "time": "10:00",
+    "kind": "action"
   },
   {
-    "step": 91,
-    "kind": "file",
-    "path": "career/day-004/04-while.md",
-    "day": 4,
-    "time": "10:35",
-    "title": "Open 04-while.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 92,
-    "kind": "action",
-    "path": "career/day-004/04-while.md",
-    "day": 4,
-    "time": "10:35",
+    "app": "IntelliJ IDEA",
     "title": "Compare while and do-while with bounded examples",
-    "app": "IntelliJ IDEA"
+    "step": 46,
+    "path": "career/day-004/04-while.md",
+    "day": 4,
+    "time": "10:35",
+    "kind": "action"
   },
   {
-    "step": 93,
-    "kind": "file",
-    "path": "career/day-004/05-control.md",
-    "day": 4,
-    "time": "11:10",
-    "title": "Open 05-control.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 94,
-    "kind": "action",
-    "path": "career/day-004/05-control.md",
-    "day": 4,
-    "time": "11:10",
+    "app": "IntelliJ IDEA",
     "title": "Understand break, continue and return",
-    "app": "IntelliJ IDEA"
+    "step": 47,
+    "path": "career/day-004/05-control.md",
+    "day": 4,
+    "time": "11:10",
+    "kind": "action"
   },
   {
-    "step": 95,
-    "kind": "file",
-    "path": "career/day-004/06-increment.md",
-    "day": 4,
-    "time": "11:45",
-    "title": "Open 06-increment.md",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 96,
-    "kind": "action",
-    "path": "career/day-004/06-increment.md",
-    "day": 4,
-    "time": "11:45",
+    "app": "IntelliJ IDEA",
     "title": "Trace prefix and postfix changes",
-    "app": "IntelliJ IDEA"
+    "step": 48,
+    "path": "career/day-004/06-increment.md",
+    "day": 4,
+    "time": "11:45",
+    "kind": "action"
   },
   {
-    "step": 97,
-    "kind": "file",
-    "path": "career/project/src/SurveyBatch.java",
-    "day": 4,
-    "time": "13:10",
-    "title": "Open SurveyBatch.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 98,
-    "kind": "action",
-    "path": "career/project/src/SurveyBatch.java",
-    "day": 4,
-    "time": "13:10",
+    "app": "IntelliJ IDEA",
     "title": "Implement reusable count-batch processing",
-    "app": "IntelliJ IDEA"
+    "step": 49,
+    "path": "career/project/src/SurveyBatch.java",
+    "day": 4,
+    "time": "13:10",
+    "kind": "action"
   },
   {
-    "step": 99,
-    "kind": "file",
-    "path": "career/day-004/setup/01-run-batch.ps1",
-    "day": 4,
-    "time": "13:45",
-    "title": "Open 01-run-batch.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 100,
-    "kind": "action",
-    "path": "career/day-004/setup/01-run-batch.ps1",
-    "day": 4,
-    "time": "13:45",
+    "app": "PowerShell",
     "title": "Compile with the existing validator and run the batch",
-    "app": "PowerShell"
+    "step": 50,
+    "path": "career/day-004/setup/01-run-batch.ps1",
+    "day": 4,
+    "time": "13:45",
+    "kind": "action"
   },
   {
-    "step": 101,
-    "kind": "file",
-    "path": "career/day-004/07-qa-cases.md",
-    "day": 4,
-    "time": "14:10",
-    "title": "Open 07-qa-cases.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 102,
-    "kind": "action",
-    "path": "career/day-004/07-qa-cases.md",
-    "day": 4,
-    "time": "14:10",
+    "app": "Workspace",
     "title": "Review QA batch edge cases",
-    "app": "Workspace"
+    "step": 51,
+    "path": "career/day-004/07-qa-cases.md",
+    "day": 4,
+    "time": "14:10",
+    "kind": "action"
   },
   {
-    "step": 103,
-    "kind": "file",
-    "path": "career/project/src/SurveyBatchTest.java",
-    "day": 4,
-    "time": "14:35",
-    "title": "Open SurveyBatchTest.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 104,
-    "kind": "action",
-    "path": "career/project/src/SurveyBatchTest.java",
-    "day": 4,
-    "time": "14:35",
+    "app": "IntelliJ IDEA",
     "title": "Add nine regression assertions",
-    "app": "IntelliJ IDEA"
+    "step": 52,
+    "path": "career/project/src/SurveyBatchTest.java",
+    "day": 4,
+    "time": "14:35",
+    "kind": "action"
   },
   {
-    "step": 105,
-    "kind": "file",
-    "path": "career/project/src/LoopChecks.java",
-    "day": 4,
-    "time": "15:05",
-    "title": "Open LoopChecks.java",
-    "app": "IntelliJ IDEA"
-  },
-  {
-    "step": 106,
-    "kind": "action",
-    "path": "career/project/src/LoopChecks.java",
-    "day": 4,
-    "time": "15:05",
+    "app": "IntelliJ IDEA",
     "title": "Implement executable loop behavior experiments",
-    "app": "IntelliJ IDEA"
+    "step": 53,
+    "path": "career/project/src/LoopChecks.java",
+    "day": 4,
+    "time": "15:05",
+    "kind": "action"
   },
   {
-    "step": 107,
-    "kind": "file",
-    "path": "career/day-004/setup/02-regression.ps1",
-    "day": 4,
-    "time": "15:30",
-    "title": "Open 02-regression.ps1",
-    "app": "PowerShell"
-  },
-  {
-    "step": 108,
-    "kind": "action",
-    "path": "career/day-004/setup/02-regression.ps1",
-    "day": 4,
-    "time": "15:30",
+    "app": "PowerShell",
     "title": "Run batch tests and loop experiments",
-    "app": "PowerShell"
+    "step": 54,
+    "path": "career/day-004/setup/02-regression.ps1",
+    "day": 4,
+    "time": "15:30",
+    "kind": "action"
   },
   {
-    "step": 109,
-    "kind": "file",
-    "path": "career/day-004/08-practice.md",
-    "day": 4,
-    "time": "16:15",
-    "title": "Open 08-practice.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 110,
-    "kind": "action",
-    "path": "career/day-004/08-practice.md",
-    "day": 4,
-    "time": "16:15",
+    "app": "Workspace",
     "title": "Complete independent batch exercises",
-    "app": "Workspace"
+    "step": 55,
+    "path": "career/day-004/08-practice.md",
+    "day": 4,
+    "time": "16:15",
+    "kind": "action"
   },
   {
-    "step": 111,
-    "kind": "file",
-    "path": "career/day-004/09-handover.md",
-    "day": 4,
-    "time": "17:00",
-    "title": "Open 09-handover.md",
-    "app": "Workspace"
-  },
-  {
-    "step": 112,
-    "kind": "action",
-    "path": "career/day-004/09-handover.md",
-    "day": 4,
-    "time": "17:00",
+    "app": "Workspace",
     "title": "Record daily handover and review my experience",
-    "app": "Workspace"
+    "step": 56,
+    "path": "career/day-004/09-handover.md",
+    "day": 4,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

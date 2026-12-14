@@ -42,9 +42,10 @@ const blockLookup=new Map(blocks.map(b=>[b.id,b])),replayPhases=data.phases,plan
 if(plannedIds.length!==blocks.length||new Set(plannedIds).size!==blocks.length)throw Error('Invalid replay plan');
 for(const phase of replayPhases)for(const bid of phase.ids){
  const b=blockLookup.get(bid);if(!b)throw Error('Unknown replay block '+bid);const path=b.path;
- if(!firstFileStep.has(path)){firstFileStep.set(path,replay.length+1);eventNumbers.set('file:'+path,replay.length+1);replay.push({kind:'file',path,phase:phase.name})}
+ if(!firstFileStep.has(path)){firstFileStep.set(path,replay.length+1);eventNumbers.set('file:'+path,replay.length+1)}
  b.number=replay.length+1;eventNumbers.set(b.id,b.number);replay.push({kind:'block',path,block:b,phase:phase.name})
 }
+if(data.events.length!==replay.length||data.events.some((id,i)=>id!==replay[i].block?.id))throw Error('Replay events and engine disagree');
 function prefixMigration(events){
  const map=[0];for(const event of events){const n=eventNumbers.get(event);if(!Number.isInteger(n))throw Error('Unknown legacy event '+event);map.push(Math.max(map.at(-1),n))}
  return map

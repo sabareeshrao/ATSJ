@@ -2,7 +2,7 @@
   {
     "app": "Workspace",
     "title": "Start your first working day",
-    "step": 2,
+    "step": 1,
     "path": "career/day-001/01-orientation.md",
     "day": 1,
     "time": "09:00"
@@ -10,7 +10,7 @@
   {
     "app": "Workspace",
     "title": "Understand the aerial survey platform",
-    "step": 4,
+    "step": 2,
     "path": "career/day-001/02-system-overview.md",
     "day": 1,
     "time": "09:20"
@@ -18,7 +18,7 @@
   {
     "app": "Workspace",
     "title": "Understand Java's role in the backend",
-    "step": 6,
+    "step": 3,
     "path": "career/day-001/03-java-platform.md",
     "day": 1,
     "time": "09:45"
@@ -26,7 +26,7 @@
   {
     "app": "PowerShell",
     "title": "Inspect the existing development environment",
-    "step": 8,
+    "step": 4,
     "path": "career/day-001/setup/01-check-java.ps1",
     "day": 1,
     "time": "10:05"
@@ -34,7 +34,7 @@
   {
     "app": "Workspace",
     "title": "Understand JDK, runtime and JVM",
-    "step": 10,
+    "step": 5,
     "path": "career/day-001/04-jdk-jvm.md",
     "day": 1,
     "time": "10:30"
@@ -42,7 +42,7 @@
   {
     "app": "PowerShell",
     "title": "Select and verify JDK 21",
-    "step": 12,
+    "step": 6,
     "path": "career/day-001/setup/02-select-jdk.ps1",
     "day": 1,
     "time": "10:55"
@@ -50,7 +50,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Create an IntelliJ Java project",
-    "step": 14,
+    "step": 7,
     "path": "career/day-001/setup/03-ide.md",
     "day": 1,
     "time": "11:20"
@@ -58,7 +58,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Practice editor navigation and formatting",
-    "step": 16,
+    "step": 8,
     "path": "career/day-001/setup/04-navigation.md",
     "day": 1,
     "time": "11:45"
@@ -66,7 +66,7 @@
   {
     "app": "PowerShell",
     "title": "Create source and output folders",
-    "step": 18,
+    "step": 9,
     "path": "career/day-001/setup/05-create-workspace.ps1",
     "day": 1,
     "time": "12:00"
@@ -74,7 +74,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Write the first executable Java class",
-    "step": 20,
+    "step": 10,
     "path": "career/project/src/SurveyDiagnostic.java",
     "day": 1,
     "time": "13:15"
@@ -82,7 +82,7 @@
   {
     "app": "PowerShell",
     "title": "Compile source into JVM bytecode",
-    "step": 22,
+    "step": 11,
     "path": "career/day-001/setup/06-compile.ps1",
     "day": 1,
     "time": "13:45"
@@ -90,7 +90,7 @@
   {
     "app": "PowerShell",
     "title": "Run the first diagnostic",
-    "step": 24,
+    "step": 12,
     "path": "career/day-001/setup/07-run.ps1",
     "day": 1,
     "time": "14:10"
@@ -98,7 +98,7 @@
   {
     "app": "PowerShell",
     "title": "Reproduce a class-name failure and fix it",
-    "step": 26,
+    "step": 13,
     "path": "career/day-001/setup/08-debug-classpath.ps1",
     "day": 1,
     "time": "14:40"
@@ -106,7 +106,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Compare IDE Run with terminal execution",
-    "step": 28,
+    "step": 14,
     "path": "career/day-001/setup/09-ide-run.md",
     "day": 1,
     "time": "15:20"
@@ -114,7 +114,7 @@
   {
     "app": "Workspace",
     "title": "Complete the independent practice task",
-    "step": 30,
+    "step": 15,
     "path": "career/day-001/05-practice.md",
     "day": 1,
     "time": "16:00"
@@ -122,7 +122,7 @@
   {
     "app": "Workspace",
     "title": "Record the first-day handover",
-    "step": 32,
+    "step": 16,
     "path": "career/day-001/06-handover.md",
     "day": 1,
     "time": "17:00"
@@ -130,7 +130,7 @@
   {
     "app": "Workspace",
     "title": "Review the next survey diagnostic requirement",
-    "step": 34,
+    "step": 17,
     "path": "career/day-002/01-assignment.md",
     "day": 2,
     "time": "09:00"
@@ -138,7 +138,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Choose types from actual data requirements",
-    "step": 36,
+    "step": 18,
     "path": "career/day-002/02-types.md",
     "day": 2,
     "time": "09:25"
@@ -146,7 +146,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Read literal values and numeric separators",
-    "step": 38,
+    "step": 19,
     "path": "career/day-002/03-literals.md",
     "day": 2,
     "time": "10:00"
@@ -154,7 +154,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Implement a typed survey detail program",
-    "step": 40,
+    "step": 20,
     "path": "career/project/src/SurveyDetails.java",
     "day": 2,
     "time": "10:45"
@@ -162,7 +162,7 @@
   {
     "app": "PowerShell",
     "title": "Compile and verify survey information",
-    "step": 42,
+    "step": 21,
     "path": "career/day-002/setup/01-run-details.ps1",
     "day": 2,
     "time": "11:25"
@@ -170,7 +170,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Investigate widening and narrowing conversions",
-    "step": 44,
+    "step": 22,
     "path": "career/day-002/04-conversions.md",
     "day": 2,
     "time": "12:00"
@@ -178,7 +178,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Distinguish missing data from a zero count",
-    "step": 46,
+    "step": 23,
     "path": "career/day-002/05-nullability.md",
     "day": 2,
     "time": "13:20"
@@ -186,7 +186,7 @@
   {
     "app": "PowerShell",
     "title": "Reproduce the primitive-null compiler error",
-    "step": 48,
+    "step": 24,
     "path": "career/day-002/setup/02-negative-compile.md",
     "day": 2,
     "time": "13:45"
@@ -194,7 +194,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Separate numeric parsing from casting and check overflow",
-    "step": 50,
+    "step": 25,
     "path": "career/day-002/06-overflow-parsing.md",
     "day": 2,
     "time": "14:10"
@@ -202,7 +202,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Implement reproducible type-conversion experiments",
-    "step": 52,
+    "step": 26,
     "path": "career/project/src/SurveyTypeChecks.java",
     "day": 2,
     "time": "14:40"
@@ -210,7 +210,7 @@
   {
     "app": "PowerShell",
     "title": "Run the conversion checks and compare outputs",
-    "step": 54,
+    "step": 27,
     "path": "career/day-002/setup/03-run-checks.ps1",
     "day": 2,
     "time": "15:20"
@@ -218,7 +218,7 @@
   {
     "app": "Workspace",
     "title": "Complete a new survey record independently",
-    "step": 56,
+    "step": 28,
     "path": "career/day-002/07-practice.md",
     "day": 2,
     "time": "16:00"
@@ -226,7 +226,7 @@
   {
     "app": "Workspace",
     "title": "Record the delivered work and next assignment",
-    "step": 58,
+    "step": 29,
     "path": "career/day-002/08-handover.md",
     "day": 2,
     "time": "17:00"
@@ -234,7 +234,7 @@
   {
     "app": "Workspace",
     "title": "Review the survey metadata validation assignment",
-    "step": 60,
+    "step": 30,
     "path": "career/day-003/01-assignment.md",
     "day": 3,
     "time": "09:00"
@@ -242,7 +242,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Calculate image averages and guard division",
-    "step": 62,
+    "step": 31,
     "path": "career/day-003/02-arithmetic.md",
     "day": 3,
     "time": "09:35"
@@ -250,7 +250,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Translate acceptance rules into boolean comparisons",
-    "step": 64,
+    "step": 32,
     "path": "career/day-003/03-comparisons.md",
     "day": 3,
     "time": "10:10"
@@ -258,7 +258,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Use short-circuit guards safely",
-    "step": 66,
+    "step": 33,
     "path": "career/day-003/04-short-circuit.md",
     "day": 3,
     "time": "10:45"
@@ -266,7 +266,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Implement the first validator draft",
-    "step": 68,
+    "step": 34,
     "path": "career/project/src/SurveyValidationDraft.java",
     "day": 3,
     "time": "11:15"
@@ -274,7 +274,7 @@
   {
     "app": "PowerShell",
     "title": "Reproduce the unexpected NaN result",
-    "step": 70,
+    "step": 35,
     "path": "career/day-003/setup/01-run-draft.ps1",
     "day": 3,
     "time": "11:45"
@@ -282,7 +282,7 @@
   {
     "app": "Workspace",
     "title": "Review QA feedback and refine the acceptance criteria",
-    "step": 72,
+    "step": 36,
     "path": "career/day-003/05-qa-feedback.md",
     "day": 3,
     "time": "13:15"
@@ -290,7 +290,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Choose explicit conditional branches and error codes",
-    "step": 74,
+    "step": 37,
     "path": "career/day-003/06-control-flow.md",
     "day": 3,
     "time": "13:45"
@@ -298,7 +298,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Implement the corrected validator and guarded average",
-    "step": 76,
+    "step": 38,
     "path": "career/project/src/SurveyValidator.java",
     "day": 3,
     "time": "14:15"
@@ -306,7 +306,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Add boundary and regression checks",
-    "step": 78,
+    "step": 39,
     "path": "career/project/src/SurveyValidationTest.java",
     "day": 3,
     "time": "14:45"
@@ -314,7 +314,7 @@
   {
     "app": "PowerShell",
     "title": "Execute the complete regression checks",
-    "step": 80,
+    "step": 40,
     "path": "career/day-003/setup/02-run-regression.ps1",
     "day": 3,
     "time": "15:30"
@@ -322,7 +322,7 @@
   {
     "app": "Workspace",
     "title": "Complete the independent validation assignment",
-    "step": 82,
+    "step": 41,
     "path": "career/day-003/07-practice.md",
     "day": 3,
     "time": "16:15"
@@ -330,7 +330,7 @@
   {
     "app": "Workspace",
     "title": "Share the end-of-day status and next assignment",
-    "step": 84,
+    "step": 42,
     "path": "career/day-003/08-handover.md",
     "day": 3,
     "time": "17:00"
@@ -338,7 +338,7 @@
   {
     "app": "Workspace",
     "title": "Review ATSJ-004 batch validation requirements",
-    "step": 86,
+    "step": 43,
     "path": "career/day-004/01-assignment.md",
     "day": 4,
     "time": "09:00"
@@ -346,7 +346,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Introduce a fixed array and indexed for loop",
-    "step": 88,
+    "step": 44,
     "path": "career/day-004/02-indexed-loop.md",
     "day": 4,
     "time": "09:25"
@@ -354,7 +354,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Choose enhanced for when the index is unnecessary",
-    "step": 90,
+    "step": 45,
     "path": "career/day-004/03-enhanced-for.md",
     "day": 4,
     "time": "10:00"
@@ -362,7 +362,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Compare while and do-while with bounded examples",
-    "step": 92,
+    "step": 46,
     "path": "career/day-004/04-while.md",
     "day": 4,
     "time": "10:35"
@@ -370,7 +370,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Understand break, continue and return",
-    "step": 94,
+    "step": 47,
     "path": "career/day-004/05-control.md",
     "day": 4,
     "time": "11:10"
@@ -378,7 +378,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Trace prefix and postfix changes",
-    "step": 96,
+    "step": 48,
     "path": "career/day-004/06-increment.md",
     "day": 4,
     "time": "11:45"
@@ -386,7 +386,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Implement reusable count-batch processing",
-    "step": 98,
+    "step": 49,
     "path": "career/project/src/SurveyBatch.java",
     "day": 4,
     "time": "13:10"
@@ -394,7 +394,7 @@
   {
     "app": "PowerShell",
     "title": "Compile with the existing validator and run the batch",
-    "step": 100,
+    "step": 50,
     "path": "career/day-004/setup/01-run-batch.ps1",
     "day": 4,
     "time": "13:45"
@@ -402,7 +402,7 @@
   {
     "app": "Workspace",
     "title": "Review QA batch edge cases",
-    "step": 102,
+    "step": 51,
     "path": "career/day-004/07-qa-cases.md",
     "day": 4,
     "time": "14:10"
@@ -410,7 +410,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Add nine regression assertions",
-    "step": 104,
+    "step": 52,
     "path": "career/project/src/SurveyBatchTest.java",
     "day": 4,
     "time": "14:35"
@@ -418,7 +418,7 @@
   {
     "app": "IntelliJ IDEA",
     "title": "Implement executable loop behavior experiments",
-    "step": 106,
+    "step": 53,
     "path": "career/project/src/LoopChecks.java",
     "day": 4,
     "time": "15:05"
@@ -426,7 +426,7 @@
   {
     "app": "PowerShell",
     "title": "Run batch tests and loop experiments",
-    "step": 108,
+    "step": 54,
     "path": "career/day-004/setup/02-regression.ps1",
     "day": 4,
     "time": "15:30"
@@ -434,7 +434,7 @@
   {
     "app": "Workspace",
     "title": "Complete independent batch exercises",
-    "step": 110,
+    "step": 55,
     "path": "career/day-004/08-practice.md",
     "day": 4,
     "time": "16:15"
@@ -442,7 +442,7 @@
   {
     "app": "Workspace",
     "title": "Record daily handover and review my experience",
-    "step": 112,
+    "step": 56,
     "path": "career/day-004/09-handover.md",
     "day": 4,
     "time": "17:00"

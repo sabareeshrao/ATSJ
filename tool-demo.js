@@ -7,7 +7,7 @@ window.ATSJ_DEMO={
     "title": "Start your first working day",
     "body": "# Day 001 — Graduate software developer\nTeam: Aerial Survey Engineering\nAssignment: prepare a Java workspace and run a survey diagnostic.\nScope: local development only.\nDeliverable: JDK verification, IDE project, executable Java class and setup notes.",
     "te": "ఇది మన professional journey లో మొదటి రోజు. ఇప్పుడే పెద్ద application build చేయడం మొదలుపెట్టకుండా team ఏం చేస్తుంది, మనకి ఇచ్చిన assignment ఏంటి అనేది అర్థం చేసుకుందాం. ఈరోజు goal చాలా simple: Java code రాయడానికి environment ready చేసుకుని చిన్న survey diagnostic program run చేయాలి. తర్వాత రోజుల్లో ఇదే foundation మీద actual software develop చేస్తాం.",
-    "step": 2,
+    "step": 1,
     "day": 1,
     "screen": "Workspace / 01-orientation.md",
     "questions": []
@@ -20,7 +20,7 @@ window.ATSJ_DEMO={
     "title": "Understand the aerial survey platform",
     "body": "Aerial imagery → storage → processing → metadata → REST API → web map\nExample project: SUR-101 (sample data)\nEngineering team builds the services and user-facing application.\nFirst task: local Java diagnostic only.",
     "te": "ఒక area ని aerial survey చేసినప్పుడు image data వస్తుంది. ఆ data ని store చేసి process చేయాలి, దానికి సంబంధించిన details track చేయాలి. చివరికి user web application లో survey information చూస్తాడు. మన Java developer role ఈ software components ని build చేయడం. ప్రస్తుతం ఈ flow మొత్తం implement చేయడం లేదు. ముందుగా మన local machine code compile చేసి run చేయగలదా confirm చేసుకుంటాం.",
-    "step": 4,
+    "step": 2,
     "day": 1,
     "screen": "Workspace / 02-system-overview.md",
     "questions": []
@@ -39,7 +39,7 @@ window.ATSJ_DEMO={
         "Java offers static typing, portability across compatible JVMs, mature enterprise libraries and strong tooling. Trade-offs include memory footprint, startup time, runtime tuning and verbosity in some designs. Select the language based on the workload and team requirements."
       ]
     ],
-    "step": 6,
+    "step": 3,
     "day": 1,
     "screen": "Workspace / 03-java-platform.md",
     "questions": [
@@ -49,7 +49,7 @@ window.ATSJ_DEMO={
         "question": "What are the advantages and disadvantages of using Java for Enterprise-level development?",
         "answer": "Java offers static typing, portability across compatible JVMs, mature enterprise libraries and strong tooling. Trade-offs include memory footprint, startup time, runtime tuning and verbosity in some designs. Select the language based on the workload and team requirements.",
         "day": 1,
-        "step": 6,
+        "step": 3,
         "action": "D001-A03",
         "status": "introduced",
         "evidence": "career/day-001/03-java-platform.md"
@@ -65,7 +65,7 @@ window.ATSJ_DEMO={
     "body": "Get-Command java,javac -ErrorAction SilentlyContinue\njava -version\njavac -version\nwhere.exe java\nwhere.exe javac",
     "te": "కొత్త software install చేయడానికి ముందు ఇప్పటికే system లో ఉందా check చేయాలి. java command runtime version చూపిస్తుంది, javac compiler version చూపిస్తుంది. where.exe ద్వారా command ఏ executable కి resolve అవుతుందో తెలుసుకోవచ్చు. ఒకవేళ java మాత్రమే పనిచేసి javac పనిచేయకపోతే full development kit configure కాలేదేమో పరిశీలించాలి.",
     "result": "Expected setup check: identify installed Java versions or missing commands. Windows replay, not a live shell.",
-    "step": 8,
+    "step": 4,
     "day": 1,
     "screen": "PowerShell / 01-check-java.ps1",
     "questions": []
@@ -92,7 +92,7 @@ window.ATSJ_DEMO={
         "The JDK includes development tools such as javac and runtime components. The runtime environment provides the JVM and supporting libraries. The JVM is the execution engine. Separate JRE packaging varies by modern distribution."
       ]
     ],
-    "step": 10,
+    "step": 5,
     "day": 1,
     "screen": "Workspace / 04-jdk-jvm.md",
     "questions": [
@@ -102,7 +102,7 @@ window.ATSJ_DEMO={
         "question": "What is the role of the JVM in making Java platform-independent?",
         "answer": "Java compiles to JVM bytecode. A compatible JVM on each platform executes that bytecode, provided the Java version and dependencies are compatible.",
         "day": 1,
-        "step": 10,
+        "step": 5,
         "action": "D001-A05",
         "status": "introduced",
         "evidence": "career/day-001/04-jdk-jvm.md"
@@ -113,7 +113,7 @@ window.ATSJ_DEMO={
         "question": "Can you tell me what JVM is and how it works?",
         "answer": "The JVM loads and verifies classes, manages runtime memory and executes bytecode through interpretation and JIT compilation. It also provides runtime services such as garbage collection.",
         "day": 1,
-        "step": 10,
+        "step": 5,
         "action": "D001-A05",
         "status": "introduced",
         "evidence": "career/day-001/04-jdk-jvm.md"
@@ -124,7 +124,7 @@ window.ATSJ_DEMO={
         "question": "Can you tell me the difference between JDK, JRE and JVM?",
         "answer": "The JDK includes development tools such as javac and runtime components. The runtime environment provides the JVM and supporting libraries. The JVM is the execution engine. Separate JRE packaging varies by modern distribution.",
         "day": 1,
-        "step": 10,
+        "step": 5,
         "action": "D001-A05",
         "status": "introduced",
         "evidence": "career/day-001/04-jdk-jvm.md"
@@ -146,7 +146,7 @@ window.ATSJ_DEMO={
         "Yes. Multiple JDKs can be installed in separate directories. Select the desired version with JAVA_HOME, PATH, an explicit executable path or the IDE project SDK; check java -version and javac -version."
       ]
     ],
-    "step": 12,
+    "step": 6,
     "day": 1,
     "screen": "PowerShell / 02-select-jdk.ps1",
     "questions": [
@@ -156,7 +156,7 @@ window.ATSJ_DEMO={
         "question": "Can a machine have multiple versions of JDK or JRE installed?",
         "answer": "Yes. Multiple JDKs can be installed in separate directories. Select the desired version with JAVA_HOME, PATH, an explicit executable path or the IDE project SDK; check java -version and javac -version.",
         "day": 1,
-        "step": 12,
+        "step": 6,
         "action": "D001-A06",
         "status": "introduced",
         "evidence": "career/day-001/setup/02-select-jdk.ps1"
@@ -185,7 +185,7 @@ window.ATSJ_DEMO={
         "IntelliJ IDEA is our Java IDE. Eclipse and Spring Tools are alternatives; the important part is a correctly configured JDK and build environment."
       ]
     ],
-    "step": 14,
+    "step": 7,
     "day": 1,
     "screen": "IntelliJ IDEA / 03-ide.md",
     "questions": [
@@ -195,7 +195,7 @@ window.ATSJ_DEMO={
         "question": "Which editor are you using?",
         "answer": "For this project, I use IntelliJ IDEA for Java editing and debugging and a terminal for toolchain checks.",
         "day": 1,
-        "step": 14,
+        "step": 7,
         "action": "D001-A07",
         "status": "introduced",
         "evidence": "career/day-001/setup/03-ide.md"
@@ -206,7 +206,7 @@ window.ATSJ_DEMO={
         "question": "Which editor do you use for your current project?",
         "answer": "This project's Java editor is IntelliJ IDEA, configured with JDK 21.",
         "day": 1,
-        "step": 14,
+        "step": 7,
         "action": "D001-A07",
         "status": "introduced",
         "evidence": "career/day-001/setup/03-ide.md"
@@ -217,7 +217,7 @@ window.ATSJ_DEMO={
         "question": "Do you use Eclipse, IntelliJ, or another IDE?",
         "answer": "IntelliJ IDEA is our Java IDE. Eclipse and Spring Tools are alternatives; the important part is a correctly configured JDK and build environment.",
         "day": 1,
-        "step": 14,
+        "step": 7,
         "action": "D001-A07",
         "status": "introduced",
         "evidence": "career/day-001/setup/03-ide.md"
@@ -242,7 +242,7 @@ window.ATSJ_DEMO={
         "Useful default Windows/Linux shortcuts include double Shift, Ctrl+Shift+N, Ctrl+Alt+L, Ctrl+/ and Alt+Enter. I verify the active keymap in settings."
       ]
     ],
-    "step": 16,
+    "step": 8,
     "day": 1,
     "screen": "IntelliJ IDEA / 04-navigation.md",
     "questions": [
@@ -252,7 +252,7 @@ window.ATSJ_DEMO={
         "question": "Can you tell me a few shortcuts of IntelliJ?",
         "answer": "With the default Windows/Linux IntelliJ keymap, I use double Shift for Search Everywhere, Ctrl+Shift+N for Go to File, Ctrl+Alt+L to reformat and Alt+Enter for context actions.",
         "day": 1,
-        "step": 16,
+        "step": 8,
         "action": "D001-A08",
         "status": "introduced",
         "evidence": "career/day-001/setup/04-navigation.md"
@@ -263,7 +263,7 @@ window.ATSJ_DEMO={
         "question": "Which IntelliJ IDEA Keyboard Shortcuts do you commonly use?",
         "answer": "Useful default Windows/Linux shortcuts include double Shift, Ctrl+Shift+N, Ctrl+Alt+L, Ctrl+/ and Alt+Enter. I verify the active keymap in settings.",
         "day": 1,
-        "step": 16,
+        "step": 8,
         "action": "D001-A08",
         "status": "introduced",
         "evidence": "career/day-001/setup/04-navigation.md"
@@ -279,7 +279,7 @@ window.ATSJ_DEMO={
     "body": "# From the repository root\nNew-Item -ItemType Directory -Force -Path career/project/src\nSet-Location career/project\nNew-Item -ItemType Directory -Force -Path out\nGet-ChildItem",
     "te": "Project లో source code మరియు generated output ఒకే folder లో ఉంచడం కంటే separate చేయడం మంచిది. src లో మన .java files ఉంటాయి; out లో compiled .class files వస్తాయి. ఇప్పుడే complex folder structure అవసరం లేదు. తర్వాత Maven conventional layout introduce చేసినప్పుడు ఈ separation ఎందుకు useful అనేది మరింత clear అవుతుంది.",
     "result": "Expected: src and out directories.",
-    "step": 18,
+    "step": 9,
     "day": 1,
     "screen": "PowerShell / 05-create-workspace.ps1",
     "questions": []
@@ -302,7 +302,7 @@ window.ATSJ_DEMO={
         "In the conventional Java 21 launcher entry point, public makes main accessible and static permits invocation without constructing an instance. Newer or preview entry-point forms can differ."
       ]
     ],
-    "step": 20,
+    "step": 10,
     "day": 1,
     "screen": "IntelliJ IDEA / SurveyDiagnostic.java",
     "questions": [
@@ -312,7 +312,7 @@ window.ATSJ_DEMO={
         "question": "Can you explain public static void main(String[] args) and why each term is used?",
         "answer": "In the conventional Java 21 entry point, public makes the method accessible, static allows invocation without an instance, void declares no return value, main is the entry method name, and String[] args holds command-line arguments.",
         "day": 1,
-        "step": 20,
+        "step": 10,
         "action": "D001-A10",
         "status": "introduced",
         "evidence": "career/project/src/SurveyDiagnostic.java"
@@ -323,7 +323,7 @@ window.ATSJ_DEMO={
         "question": "Why is the main method public and static?",
         "answer": "In the conventional Java 21 launcher entry point, public makes main accessible and static permits invocation without constructing an instance. Newer or preview entry-point forms can differ.",
         "day": 1,
-        "step": 20,
+        "step": 10,
         "action": "D001-A10",
         "status": "introduced",
         "evidence": "career/project/src/SurveyDiagnostic.java"
@@ -340,7 +340,7 @@ window.ATSJ_DEMO={
     "te": "మనం Java file save చేశాం కానీ execute చేయడానికి ముందు compile చేయాలి. javac -d out ద్వారా compiled bytecode out folder లో వస్తుంది. javap -c తో .class file లో instructions inspect చేయవచ్చు. దీని ద్వారా మన println statements JVM కి ఎలా translate అయ్యాయో basic understanding వస్తుంది. Source code, bytecode రెండూ వేరు. .class file CPU-specific native executable కాదు.",
     "result": "Verified on Linux with OpenJDK 21.0.12.1: javac succeeded. javap main contains getstatic, ldc, invokevirtual and return instructions.",
     "verified": true,
-    "step": 22,
+    "step": 11,
     "day": 1,
     "screen": "PowerShell / 06-compile.ps1",
     "questions": []
@@ -361,7 +361,7 @@ window.ATSJ_DEMO={
         "javac compiles Hello World source into a .class file. The java launcher starts a JVM, loads and verifies the class, invokes its main method, and executes the println call. The JVM may interpret bytecode or compile hot code to native instructions."
       ]
     ],
-    "step": 24,
+    "step": 12,
     "day": 1,
     "screen": "PowerShell / 07-run.ps1",
     "questions": [
@@ -371,7 +371,7 @@ window.ATSJ_DEMO={
         "question": "If you were explaining to new developers how Java code executes, how would you describe the role of JVM in running a simple Java program that prints Hello World?",
         "answer": "javac compiles Hello World source into a .class file. The java launcher starts a JVM, loads and verifies the class, invokes its main method, and executes the println call. The JVM may interpret bytecode or compile hot code to native instructions.",
         "day": 1,
-        "step": 24,
+        "step": 12,
         "action": "D001-A12",
         "status": "introduced",
         "evidence": "career/day-001/setup/07-run.ps1"
@@ -388,7 +388,7 @@ window.ATSJ_DEMO={
     "te": "Developer గా errors రావడం normal. ఇక్కడ class name చివర extra s పెట్టడం వల్ల launcher కి expected class దొరకదు. Error చదివితే ClassNotFoundException కనిపిస్తుంది. మొదట output folder లో actual .class file పేరు check చేసి, తర్వాత command correct చేయాలి. Random గా JDK reinstall చేయడం అవసరం లేదు. ఈ చిన్న experiment debugging లో evidence-based approach నేర్పుతుంది.",
     "result": "Error: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics\nExit code: 1\nCorrect command: exit 0; diagnostic printed again.",
     "verified": true,
-    "step": 26,
+    "step": 13,
     "day": 1,
     "screen": "PowerShell / 08-debug-classpath.ps1",
     "questions": []
@@ -402,7 +402,7 @@ window.ATSJ_DEMO={
     "body": "Open src/SurveyDiagnostic.java.\nUse the gutter Run action beside main.\nChoose the JDK 21 run configuration.\nCompare Run tool-window output with java -cp out SurveyDiagnostic.\nInspect the module SDK and output directory if results differ.",
     "te": "Terminal లో compile చేసి run చేయడం అర్థమైంది కాబట్టి ఇప్పుడు IntelliJ లో Run action ఉపయోగించవచ్చు. IDE మనకి build, classpath, launcher setup automate చేస్తుంది. కానీ లోపల Java execution fundamentals అదే. IDE లో success వచ్చి terminal లో failure వస్తే versions లేదా classpath వేరుగా ఉన్నాయేమో check చేయాలి. IntelliJ UI replay ని actual machine లో practice చేయండి.",
     "result": "Expected: same three lines. IDE interaction not executed in the verification environment.",
-    "step": 28,
+    "step": 14,
     "day": 1,
     "screen": "IntelliJ IDEA / 09-ide-run.md",
     "questions": []
@@ -421,7 +421,7 @@ window.ATSJ_DEMO={
         "For today's Java work, I use JDK 21, javac, java, IntelliJ IDEA, PowerShell and javap. I use each for a specific purpose and would introduce additional tools only when needed."
       ]
     ],
-    "step": 30,
+    "step": 15,
     "day": 1,
     "screen": "Workspace / 05-practice.md",
     "questions": [
@@ -431,7 +431,7 @@ window.ATSJ_DEMO={
         "question": "Can you tell me the tools that you are familiar with while working as a Java developer?",
         "answer": "For today's Java work, I use JDK 21, javac, java, IntelliJ IDEA, PowerShell and javap. I use each for a specific purpose and would introduce additional tools only when needed.",
         "day": 1,
-        "step": 30,
+        "step": 15,
         "action": "D001-A15",
         "status": "introduced",
         "evidence": "career/day-001/05-practice.md"
@@ -446,7 +446,7 @@ window.ATSJ_DEMO={
     "title": "Record the first-day handover",
     "body": "Delivered: SurveyDiagnostic.java and reproducible compile/run steps.\nVerified reference: JDK 21 Linux compile, bytecode inspection and class-name error recovery.\nPending learner evidence: Windows setup, IntelliJ execution, independent task.\nNext: Java variables, types and survey identifiers.\nReview the linked interview questions after attempting the task.",
     "te": "రోజు చివర్లో మనం ఏం చేసాం, ఏది verify అయింది, ఇంకా ఏది pending ఉందో record చేయాలి. Code compile అవ్వడం, correct class name తో run అవ్వడం reference environment లో verify చేశాం. మీ local IDE setup మరియు independent exercise మాత్రం మీరు complete చేయాలి. రేపు variables, data types తో survey information ని model చేయడం మొదలుపెడదాం.",
-    "step": 32,
+    "step": 16,
     "day": 1,
     "screen": "Workspace / 06-handover.md",
     "questions": []
@@ -462,7 +462,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 34,
+    "step": 17,
     "day": 2,
     "screen": "Workspace / 01-assignment.md",
     "questions": []
@@ -478,7 +478,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 36,
+    "step": 18,
     "day": 2,
     "screen": "IntelliJ IDEA / 02-types.md",
     "questions": []
@@ -507,7 +507,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 38,
+    "step": 19,
     "day": 2,
     "screen": "IntelliJ IDEA / 03-literals.md",
     "questions": [
@@ -517,7 +517,7 @@ window.ATSJ_DEMO={
         "question": "What are Java literals, and what kinds of literals does Java support?",
         "answer": "Literals are source-code representations of values: integer, floating-point, character, string (including text blocks), boolean and null literals.",
         "day": 2,
-        "step": 38,
+        "step": 19,
         "action": "D002-A03",
         "status": "introduced",
         "evidence": "career/day-002/03-literals.md"
@@ -528,7 +528,7 @@ window.ATSJ_DEMO={
         "question": "How do binary, octal, hexadecimal, and decimal integer literals work in Java?",
         "answer": "Decimal uses base 10, hexadecimal has 0x, binary has 0b and octal uses a leading 0. For example, 120, 0x78, 0b1111000 and 0170 represent the same integer.",
         "day": 2,
-        "step": 38,
+        "step": 19,
         "action": "D002-A03",
         "status": "introduced",
         "evidence": "career/day-002/03-literals.md"
@@ -539,7 +539,7 @@ window.ATSJ_DEMO={
         "question": "What are numeric literal underscores, and where are they allowed?",
         "answer": "Underscores improve readability within numeric literals, for example 3_500_000_000L. They must be between digits, not next to a decimal point or a literal suffix, or at the start or end.",
         "day": 2,
-        "step": 38,
+        "step": 19,
         "action": "D002-A03",
         "status": "introduced",
         "evidence": "career/day-002/03-literals.md"
@@ -557,7 +557,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 40,
+    "step": 20,
     "day": 2,
     "screen": "IntelliJ IDEA / SurveyDetails.java",
     "questions": []
@@ -573,7 +573,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes",
     "verified": true,
-    "step": 42,
+    "step": 21,
     "day": 2,
     "screen": "PowerShell / 01-run-details.ps1",
     "questions": []
@@ -614,7 +614,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 44,
+    "step": 22,
     "day": 2,
     "screen": "IntelliJ IDEA / 04-conversions.md",
     "questions": [
@@ -624,7 +624,7 @@ window.ATSJ_DEMO={
         "question": "What is Type Casting in Java?",
         "answer": "Type casting converts an expression to another type. Widening primitive conversions are usually implicit; narrowing commonly requires an explicit cast and may lose information.",
         "day": 2,
-        "step": 44,
+        "step": 22,
         "action": "D002-A06",
         "status": "introduced",
         "evidence": "career/day-002/04-conversions.md"
@@ -635,7 +635,7 @@ window.ATSJ_DEMO={
         "question": "What is numeric promotion in Java expressions?",
         "answer": "Binary numeric promotion converts operands to a common numeric type: double, float, long, or otherwise int. In particular, byte and short operands generally promote to int in arithmetic.",
         "day": 2,
-        "step": 44,
+        "step": 22,
         "action": "D002-A06",
         "status": "introduced",
         "evidence": "career/day-002/04-conversions.md"
@@ -646,7 +646,7 @@ window.ATSJ_DEMO={
         "question": "What is widening primitive conversion?",
         "answer": "A widening primitive conversion converts to a type with a wider representable range, for example int to long. It is generally implicit, but some integer-to-floating-point widening conversions can lose precision.",
         "day": 2,
-        "step": 44,
+        "step": 22,
         "action": "D002-A06",
         "status": "introduced",
         "evidence": "career/day-002/04-conversions.md"
@@ -657,7 +657,7 @@ window.ATSJ_DEMO={
         "question": "What is narrowing primitive conversion?",
         "answer": "A narrowing primitive conversion converts to a narrower type, for example double to int. It generally requires an explicit cast and may truncate or discard bits.",
         "day": 2,
-        "step": 44,
+        "step": 22,
         "action": "D002-A06",
         "status": "introduced",
         "evidence": "career/day-002/04-conversions.md"
@@ -668,7 +668,7 @@ window.ATSJ_DEMO={
         "question": "When is an explicit cast required in Java?",
         "answer": "An explicit cast is generally required for narrowing primitive conversions and for reference downcasts when no implicit conversion applies. Representable constant-expression assignments have special rules.",
         "day": 2,
-        "step": 44,
+        "step": 22,
         "action": "D002-A06",
         "status": "introduced",
         "evidence": "career/day-002/04-conversions.md"
@@ -679,7 +679,7 @@ window.ATSJ_DEMO={
         "question": "What happens when a narrowing cast loses information?",
         "answer": "Narrowing may truncate fractional parts, discard high-order bits, or otherwise lose precision. For example, (int)12.75 is 12. A narrowing cast is not a range validation mechanism.",
         "day": 2,
-        "step": 44,
+        "step": 22,
         "action": "D002-A06",
         "status": "introduced",
         "evidence": "career/day-002/04-conversions.md"
@@ -706,7 +706,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 46,
+    "step": 23,
     "day": 2,
     "screen": "IntelliJ IDEA / 05-nullability.md",
     "questions": [
@@ -716,7 +716,7 @@ window.ATSJ_DEMO={
         "question": "Can Primitive Data Types be null in Java?",
         "answer": "No. Primitive values cannot be null; wrapper references such as Integer may be null. Unboxing a null wrapper throws NullPointerException.",
         "day": 2,
-        "step": 46,
+        "step": 23,
         "action": "D002-A07",
         "status": "introduced",
         "evidence": "career/day-002/05-nullability.md"
@@ -727,7 +727,7 @@ window.ATSJ_DEMO={
         "question": "Can primitive data types store a null value?",
         "answer": "No. A primitive variable stores a primitive value, not null. Use an appropriate reference type if absence must be represented.",
         "day": 2,
-        "step": 46,
+        "step": 23,
         "action": "D002-A07",
         "status": "introduced",
         "evidence": "career/day-002/05-nullability.md"
@@ -745,7 +745,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\n1 error",
     "verified": true,
-    "step": 48,
+    "step": 24,
     "day": 2,
     "screen": "PowerShell / 02-negative-compile.md",
     "questions": []
@@ -770,7 +770,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 50,
+    "step": 25,
     "day": 2,
     "screen": "IntelliJ IDEA / 06-overflow-parsing.md",
     "questions": [
@@ -780,7 +780,7 @@ window.ATSJ_DEMO={
         "question": "How do you convert an Integer to a String and a String to an Integer?",
         "answer": "Use Integer.toString(value) or String.valueOf(value) to produce text; Integer.parseInt(text) returns int and Integer.valueOf(text) returns Integer. Invalid numeric text throws NumberFormatException.",
         "day": 2,
-        "step": 50,
+        "step": 25,
         "action": "D002-A09",
         "status": "introduced",
         "evidence": "career/day-002/06-overflow-parsing.md"
@@ -791,7 +791,7 @@ window.ATSJ_DEMO={
         "question": "What happens when an integer arithmetic operation overflows in Java?",
         "answer": "Ordinary int and long addition, subtraction and multiplication wrap modulo 2^32 or 2^64 rather than throwing on overflow. Integer.MAX_VALUE + 1 produces Integer.MIN_VALUE; Math.addExact can detect overflow.",
         "day": 2,
-        "step": 50,
+        "step": 25,
         "action": "D002-A09",
         "status": "introduced",
         "evidence": "career/day-002/06-overflow-parsing.md"
@@ -809,7 +809,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 52,
+    "step": 26,
     "day": 2,
     "screen": "IntelliJ IDEA / SurveyTypeChecks.java",
     "questions": []
@@ -825,7 +825,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException",
     "verified": true,
-    "step": 54,
+    "step": 27,
     "day": 2,
     "screen": "PowerShell / 03-run-checks.ps1",
     "questions": []
@@ -841,7 +841,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 56,
+    "step": 28,
     "day": 2,
     "screen": "Workspace / 07-practice.md",
     "questions": []
@@ -857,7 +857,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 58,
+    "step": 29,
     "day": 2,
     "screen": "Workspace / 08-handover.md",
     "questions": []
@@ -873,7 +873,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 60,
+    "step": 30,
     "day": 3,
     "screen": "Workspace / 01-assignment.md",
     "questions": []
@@ -902,7 +902,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 62,
+    "step": 31,
     "day": 3,
     "screen": "IntelliJ IDEA / 02-arithmetic.md",
     "questions": [
@@ -912,7 +912,7 @@ window.ATSJ_DEMO={
         "question": "What are the arithmetic operators available in Java?",
         "answer": "Java arithmetic operators include +, -, *, / and %, along with unary + and -, and increment/decrement operators ++ and --. Integer division truncates toward zero.",
         "day": 3,
-        "step": 62,
+        "step": 31,
         "action": "D003-A02",
         "status": "introduced",
         "evidence": "career/day-003/02-arithmetic.md"
@@ -923,7 +923,7 @@ window.ATSJ_DEMO={
         "question": "What is operator precedence in Java?",
         "answer": "Operator precedence determines how expressions group: multiplication, division and remainder bind more tightly than addition and subtraction. Parentheses make the intended grouping explicit.",
         "day": 3,
-        "step": 62,
+        "step": 31,
         "action": "D003-A02",
         "status": "introduced",
         "evidence": "career/day-003/02-arithmetic.md"
@@ -934,7 +934,7 @@ window.ATSJ_DEMO={
         "question": "How does associativity affect evaluation of Java expressions?",
         "answer": "Associativity determines grouping when operators share precedence. Subtraction groups left to right: 10-3-2 is (10-3)-2. Assignment groups right to left. Associativity is not the same as operand evaluation order.",
         "day": 3,
-        "step": 62,
+        "step": 31,
         "action": "D003-A02",
         "status": "introduced",
         "evidence": "career/day-003/02-arithmetic.md"
@@ -961,7 +961,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 64,
+    "step": 32,
     "day": 3,
     "screen": "IntelliJ IDEA / 03-comparisons.md",
     "questions": [
@@ -971,7 +971,7 @@ window.ATSJ_DEMO={
         "question": "What are the relational operators available in Java?",
         "answer": "The relational comparison operators are <, <=, > and >=. The equality operators == and != also produce boolean results. Use inclusive comparisons when boundaries are permitted.",
         "day": 3,
-        "step": 64,
+        "step": 32,
         "action": "D003-A03",
         "status": "introduced",
         "evidence": "career/day-003/03-comparisons.md"
@@ -982,7 +982,7 @@ window.ATSJ_DEMO={
         "question": "What are the logical operators available in Java?",
         "answer": "Boolean logical operators include !, &&, ||, and the non-short-circuit boolean operators &, | and ^. && requires both conditions; || requires at least one; ! negates.",
         "day": 3,
-        "step": 64,
+        "step": 32,
         "action": "D003-A03",
         "status": "introduced",
         "evidence": "career/day-003/03-comparisons.md"
@@ -1017,7 +1017,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 66,
+    "step": 33,
     "day": 3,
     "screen": "IntelliJ IDEA / 04-short-circuit.md",
     "questions": [
@@ -1027,7 +1027,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between && and & when used with boolean expressions?",
         "answer": "Both && and boolean & require both operands to be true. && skips the right operand when the left is false; & evaluates both operands.",
         "day": 3,
-        "step": 66,
+        "step": 33,
         "action": "D003-A04",
         "status": "introduced",
         "evidence": "career/day-003/04-short-circuit.md"
@@ -1038,7 +1038,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between || and | when used with boolean expressions?",
         "answer": "Both || and boolean | return true when at least one operand is true. || skips the right operand when the left is true; | evaluates both.",
         "day": 3,
-        "step": 66,
+        "step": 33,
         "action": "D003-A04",
         "status": "introduced",
         "evidence": "career/day-003/04-short-circuit.md"
@@ -1049,7 +1049,7 @@ window.ATSJ_DEMO={
         "question": "What is short-circuit evaluation in Java?",
         "answer": "Short-circuit evaluation avoids evaluating a right-hand boolean operand when the left operand already determines the result. It is useful for safe null or zero guards.",
         "day": 3,
-        "step": 66,
+        "step": 33,
         "action": "D003-A04",
         "status": "introduced",
         "evidence": "career/day-003/04-short-circuit.md"
@@ -1060,7 +1060,7 @@ window.ATSJ_DEMO={
         "question": "What is the ternary operator, and when would you use it?",
         "answer": "The conditional operator condition ? valueIfTrue : valueIfFalse selects one of two expressions. Use it for a concise value choice, not deeply nested logic.",
         "day": 3,
-        "step": 66,
+        "step": 33,
         "action": "D003-A04",
         "status": "introduced",
         "evidence": "career/day-003/04-short-circuit.md"
@@ -1078,7 +1078,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 68,
+    "step": 34,
     "day": 3,
     "screen": "IntelliJ IDEA / SurveyValidationDraft.java",
     "questions": []
@@ -1094,7 +1094,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "Normal: true\nNaN: true",
     "verified": true,
-    "step": 70,
+    "step": 35,
     "day": 3,
     "screen": "PowerShell / 01-run-draft.ps1",
     "questions": []
@@ -1110,7 +1110,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 72,
+    "step": 36,
     "day": 3,
     "screen": "Workspace / 05-qa-feedback.md",
     "questions": []
@@ -1139,7 +1139,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 74,
+    "step": 37,
     "day": 3,
     "screen": "IntelliJ IDEA / 06-control-flow.md",
     "questions": [
@@ -1149,7 +1149,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between if, if-else, and an if-else-if ladder in Java?",
         "answer": "An if executes a block when its condition is true. if-else selects between two branches. An if-else-if ladder tests conditions in order and executes the first true branch, or the final else if none match.",
         "day": 3,
-        "step": 74,
+        "step": 37,
         "action": "D003-A08",
         "status": "introduced",
         "evidence": "career/day-003/06-control-flow.md"
@@ -1160,7 +1160,7 @@ window.ATSJ_DEMO={
         "question": "How does Java evaluate chained if-else conditions?",
         "answer": "Java evaluates chained if-else-if conditions top to bottom, stops at the first true condition, and skips the remaining branches.",
         "day": 3,
-        "step": 74,
+        "step": 37,
         "action": "D003-A08",
         "status": "introduced",
         "evidence": "career/day-003/06-control-flow.md"
@@ -1171,7 +1171,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between a statement and a block in Java?",
         "answer": "A statement is an executable language construct. A block groups zero or more statements within braces and introduces a local scope.",
         "day": 3,
-        "step": 74,
+        "step": 37,
         "action": "D003-A08",
         "status": "introduced",
         "evidence": "career/day-003/06-control-flow.md"
@@ -1189,7 +1189,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 76,
+    "step": 38,
     "day": 3,
     "screen": "IntelliJ IDEA / SurveyValidator.java",
     "questions": []
@@ -1205,7 +1205,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 78,
+    "step": 39,
     "day": 3,
     "screen": "IntelliJ IDEA / SurveyValidationTest.java",
     "questions": []
@@ -1221,7 +1221,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
     "verified": true,
-    "step": 80,
+    "step": 40,
     "day": 3,
     "screen": "PowerShell / 02-run-regression.ps1",
     "questions": []
@@ -1237,7 +1237,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 82,
+    "step": 41,
     "day": 3,
     "screen": "Workspace / 07-practice.md",
     "questions": []
@@ -1253,7 +1253,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 84,
+    "step": 42,
     "day": 3,
     "screen": "Workspace / 08-handover.md",
     "questions": []
@@ -1269,7 +1269,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 86,
+    "step": 43,
     "day": 4,
     "screen": "Workspace / 01-assignment.md",
     "questions": []
@@ -1294,7 +1294,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 88,
+    "step": 44,
     "day": 4,
     "screen": "IntelliJ IDEA / 02-indexed-loop.md",
     "questions": [
@@ -1304,7 +1304,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between a for loop and a while loop?",
         "answer": "A for loop groups initialization, condition and update, and is convenient when iteration is count- or index-based. A while loop tests a condition before each iteration and is useful when termination depends on changing state.",
         "day": 4,
-        "step": 88,
+        "step": 44,
         "action": "D004-A02",
         "status": "introduced",
         "evidence": "career/day-004/02-indexed-loop.md"
@@ -1315,7 +1315,7 @@ window.ATSJ_DEMO={
         "question": "What is the scope of a variable declared inside a loop or conditional block?",
         "answer": "A local variable declared in a loop initializer or block is accessible only within its defined scope. A for-loop initializer variable is not available after that loop.",
         "day": 4,
-        "step": 88,
+        "step": 44,
         "action": "D004-A02",
         "status": "introduced",
         "evidence": "career/day-004/02-indexed-loop.md"
@@ -1342,7 +1342,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 90,
+    "step": 45,
     "day": 4,
     "screen": "IntelliJ IDEA / 03-enhanced-for.md",
     "questions": [
@@ -1352,7 +1352,7 @@ window.ATSJ_DEMO={
         "question": "When would you choose an enhanced for loop over a traditional for loop?",
         "answer": "Use enhanced for when you need each array or Iterable element and do not need its index, custom traversal or element replacement.",
         "day": 4,
-        "step": 90,
+        "step": 45,
         "action": "D004-A03",
         "status": "introduced",
         "evidence": "career/day-004/03-enhanced-for.md"
@@ -1363,7 +1363,7 @@ window.ATSJ_DEMO={
         "question": "What are the limitations of the enhanced for loop?",
         "answer": "Enhanced for does not expose an index directly. Reassigning the iteration variable does not replace the element; custom stepping or structural changes usually require another approach.",
         "day": 4,
-        "step": 90,
+        "step": 45,
         "action": "D004-A03",
         "status": "introduced",
         "evidence": "career/day-004/03-enhanced-for.md"
@@ -1390,7 +1390,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 92,
+    "step": 46,
     "day": 4,
     "screen": "IntelliJ IDEA / 04-while.md",
     "questions": [
@@ -1400,7 +1400,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between a while loop and a do-while loop?",
         "answer": "while checks its condition before the body, so it may execute zero times. do-while checks after the body, so it executes at least once.",
         "day": 4,
-        "step": 92,
+        "step": 46,
         "action": "D004-A04",
         "status": "introduced",
         "evidence": "career/day-004/04-while.md"
@@ -1411,7 +1411,7 @@ window.ATSJ_DEMO={
         "question": "Can a loop run forever in Java, and what are common ways this happens?",
         "answer": "Yes. A loop can run indefinitely when its condition never becomes false, an update is missing, or it intentionally uses while(true). Define a termination condition for bounded work.",
         "day": 4,
-        "step": 92,
+        "step": 46,
         "action": "D004-A04",
         "status": "introduced",
         "evidence": "career/day-004/04-while.md"
@@ -1442,7 +1442,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 94,
+    "step": 47,
     "day": 4,
     "screen": "IntelliJ IDEA / 05-control.md",
     "questions": [
@@ -1452,7 +1452,7 @@ window.ATSJ_DEMO={
         "question": "What does the break statement do inside a loop?",
         "answer": "break exits the nearest enclosing loop or switch; control resumes after it.",
         "day": 4,
-        "step": 94,
+        "step": 47,
         "action": "D004-A05",
         "status": "introduced",
         "evidence": "career/day-004/05-control.md"
@@ -1463,7 +1463,7 @@ window.ATSJ_DEMO={
         "question": "What does the continue statement do inside a loop?",
         "answer": "continue skips the remainder of the current iteration and proceeds to the next iteration, including the for-loop update if applicable.",
         "day": 4,
-        "step": 94,
+        "step": 47,
         "action": "D004-A05",
         "status": "introduced",
         "evidence": "career/day-004/05-control.md"
@@ -1474,7 +1474,7 @@ window.ATSJ_DEMO={
         "question": "What happens when return is executed inside a loop?",
         "answer": "return exits the entire method immediately, not just the loop, and returns a value if required.",
         "day": 4,
-        "step": 94,
+        "step": 47,
         "action": "D004-A05",
         "status": "introduced",
         "evidence": "career/day-004/05-control.md"
@@ -1501,7 +1501,7 @@ window.ATSJ_DEMO={
     ],
     "result": null,
     "verified": false,
-    "step": 96,
+    "step": 48,
     "day": 4,
     "screen": "IntelliJ IDEA / 06-increment.md",
     "questions": [
@@ -1511,7 +1511,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between prefix increment and postfix increment?",
         "answer": "Postfix increment x++ yields the old value and then increments x. Prefix ++x increments first and yields the new value. As standalone statements both increment once.",
         "day": 4,
-        "step": 96,
+        "step": 48,
         "action": "D004-A06",
         "status": "introduced",
         "evidence": "career/day-004/06-increment.md"
@@ -1522,7 +1522,7 @@ window.ATSJ_DEMO={
         "question": "What is the difference between prefix decrement and postfix decrement?",
         "answer": "Postfix decrement x-- yields the old value and then decrements. Prefix --x decrements first and yields the new value.",
         "day": 4,
-        "step": 96,
+        "step": 48,
         "action": "D004-A06",
         "status": "introduced",
         "evidence": "career/day-004/06-increment.md"
@@ -1540,7 +1540,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 98,
+    "step": 49,
     "day": 4,
     "screen": "IntelliJ IDEA / SurveyBatch.java",
     "questions": []
@@ -1556,7 +1556,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "Accepted: 3, rejected: 2\nFirst invalid index: 1",
     "verified": true,
-    "step": 100,
+    "step": 50,
     "day": 4,
     "screen": "PowerShell / 01-run-batch.ps1",
     "questions": []
@@ -1572,7 +1572,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 102,
+    "step": 51,
     "day": 4,
     "screen": "Workspace / 07-qa-cases.md",
     "questions": []
@@ -1588,7 +1588,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 104,
+    "step": 52,
     "day": 4,
     "screen": "IntelliJ IDEA / SurveyBatchTest.java",
     "questions": []
@@ -1604,7 +1604,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 106,
+    "step": 53,
     "day": 4,
     "screen": "IntelliJ IDEA / LoopChecks.java",
     "questions": []
@@ -1620,7 +1620,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n\nWhile count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1",
     "verified": true,
-    "step": 108,
+    "step": 54,
     "day": 4,
     "screen": "PowerShell / 02-regression.ps1",
     "questions": []
@@ -1636,7 +1636,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 110,
+    "step": 55,
     "day": 4,
     "screen": "Workspace / 08-practice.md",
     "questions": []
@@ -1652,7 +1652,7 @@ window.ATSJ_DEMO={
     "qs": [],
     "result": null,
     "verified": false,
-    "step": 112,
+    "step": 56,
     "day": 4,
     "screen": "Workspace / 09-handover.md",
     "questions": []
@@ -1663,7 +1663,7 @@ window.ATSJ_DAYS=[
     "day": 1,
     "title": "Graduate onboarding and Java environment",
     "start": 1,
-    "end": 32,
+    "end": 16,
     "actions": 16,
     "questions": 14,
     "status": "published",
@@ -1673,8 +1673,8 @@ window.ATSJ_DAYS=[
   {
     "day": 2,
     "title": "Java variables, data types and survey identifiers",
-    "start": 33,
-    "end": 58,
+    "start": 17,
+    "end": 29,
     "actions": 13,
     "questions": 13,
     "status": "published",
@@ -1684,8 +1684,8 @@ window.ATSJ_DAYS=[
   {
     "day": 3,
     "title": "Arithmetic, comparisons and conditional survey validation",
-    "start": 59,
-    "end": 84,
+    "start": 30,
+    "end": 42,
     "actions": 13,
     "questions": 12,
     "status": "published",
@@ -1695,8 +1695,8 @@ window.ATSJ_DAYS=[
   {
     "day": 4,
     "title": "Loops and batch survey validation",
-    "start": 85,
-    "end": 112,
+    "start": 43,
+    "end": 56,
     "actions": 14,
     "questions": 11,
     "status": "published",

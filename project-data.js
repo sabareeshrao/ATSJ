@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-004",
+  "revision": "atsj-career-004-consolidated",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -1483,117 +1483,61 @@ window.DEEPRESEARCH_DATA={
     }
   ],
   "events": [
-    "file:career/day-001/01-orientation.md",
     "career/day-001/01-orientation.md#L1-L5",
-    "file:career/day-001/02-system-overview.md",
     "career/day-001/02-system-overview.md#L1-L4",
-    "file:career/day-001/03-java-platform.md",
     "career/day-001/03-java-platform.md#L1-L4",
-    "file:career/day-001/setup/01-check-java.ps1",
     "career/day-001/setup/01-check-java.ps1#L1-L5",
-    "file:career/day-001/04-jdk-jvm.md",
     "career/day-001/04-jdk-jvm.md#L1-L6",
-    "file:career/day-001/setup/02-select-jdk.ps1",
     "career/day-001/setup/02-select-jdk.ps1#L1-L8",
-    "file:career/day-001/setup/03-ide.md",
     "career/day-001/setup/03-ide.md#L1-L8",
-    "file:career/day-001/setup/04-navigation.md",
     "career/day-001/setup/04-navigation.md#L1-L7",
-    "file:career/day-001/setup/05-create-workspace.ps1",
     "career/day-001/setup/05-create-workspace.ps1#L1-L5",
-    "file:career/project/src/SurveyDiagnostic.java",
     "career/project/src/SurveyDiagnostic.java#L1-L7",
-    "file:career/day-001/setup/06-compile.ps1",
     "career/day-001/setup/06-compile.ps1#L1-L4",
-    "file:career/day-001/setup/07-run.ps1",
     "career/day-001/setup/07-run.ps1#L1-L2",
-    "file:career/day-001/setup/08-debug-classpath.ps1",
     "career/day-001/setup/08-debug-classpath.ps1#L1-L4",
-    "file:career/day-001/setup/09-ide-run.md",
     "career/day-001/setup/09-ide-run.md#L1-L5",
-    "file:career/day-001/05-practice.md",
     "career/day-001/05-practice.md#L1-L7",
-    "file:career/day-001/06-handover.md",
     "career/day-001/06-handover.md#L1-L5",
-    "file:career/day-002/01-assignment.md",
     "career/day-002/01-assignment.md#L1-L5",
-    "file:career/day-002/02-types.md",
     "career/day-002/02-types.md#L1-L10",
-    "file:career/day-002/03-literals.md",
     "career/day-002/03-literals.md#L1-L11",
-    "file:career/project/src/SurveyDetails.java",
     "career/project/src/SurveyDetails.java#L1-L16",
-    "file:career/day-002/setup/01-run-details.ps1",
     "career/day-002/setup/01-run-details.ps1#L1-L3",
-    "file:career/day-002/04-conversions.md",
     "career/day-002/04-conversions.md#L1-L9",
-    "file:career/day-002/05-nullability.md",
     "career/day-002/05-nullability.md#L1-L5",
-    "file:career/day-002/setup/02-negative-compile.md",
     "career/day-002/setup/02-negative-compile.md#L1-L6",
-    "file:career/day-002/06-overflow-parsing.md",
     "career/day-002/06-overflow-parsing.md#L1-L5",
-    "file:career/project/src/SurveyTypeChecks.java",
     "career/project/src/SurveyTypeChecks.java#L1-L22",
-    "file:career/day-002/setup/03-run-checks.ps1",
     "career/day-002/setup/03-run-checks.ps1#L1-L3",
-    "file:career/day-002/07-practice.md",
     "career/day-002/07-practice.md#L1-L6",
-    "file:career/day-002/08-handover.md",
     "career/day-002/08-handover.md#L1-L4",
-    "file:career/day-003/01-assignment.md",
     "career/day-003/01-assignment.md#L1-L5",
-    "file:career/day-003/02-arithmetic.md",
     "career/day-003/02-arithmetic.md#L1-L9",
-    "file:career/day-003/03-comparisons.md",
     "career/day-003/03-comparisons.md#L1-L6",
-    "file:career/day-003/04-short-circuit.md",
     "career/day-003/04-short-circuit.md#L1-L6",
-    "file:career/project/src/SurveyValidationDraft.java",
     "career/project/src/SurveyValidationDraft.java#L1-L11",
-    "file:career/day-003/setup/01-run-draft.ps1",
     "career/day-003/setup/01-run-draft.ps1#L1-L3",
-    "file:career/day-003/05-qa-feedback.md",
     "career/day-003/05-qa-feedback.md#L1-L4",
-    "file:career/day-003/06-control-flow.md",
     "career/day-003/06-control-flow.md#L1-L7",
-    "file:career/project/src/SurveyValidator.java",
     "career/project/src/SurveyValidator.java#L1-L17",
-    "file:career/project/src/SurveyValidationTest.java",
     "career/project/src/SurveyValidationTest.java#L1-L22",
-    "file:career/day-003/setup/02-run-regression.ps1",
     "career/day-003/setup/02-run-regression.ps1#L1-L3",
-    "file:career/day-003/07-practice.md",
     "career/day-003/07-practice.md#L1-L5",
-    "file:career/day-003/08-handover.md",
     "career/day-003/08-handover.md#L1-L4",
-    "file:career/day-004/01-assignment.md",
     "career/day-004/01-assignment.md#L1-L7",
-    "file:career/day-004/02-indexed-loop.md",
     "career/day-004/02-indexed-loop.md#L1-L6",
-    "file:career/day-004/03-enhanced-for.md",
     "career/day-004/03-enhanced-for.md#L1-L6",
-    "file:career/day-004/04-while.md",
     "career/day-004/04-while.md#L1-L10",
-    "file:career/day-004/05-control.md",
     "career/day-004/05-control.md#L1-L11",
-    "file:career/day-004/06-increment.md",
     "career/day-004/06-increment.md#L1-L6",
-    "file:career/project/src/SurveyBatch.java",
     "career/project/src/SurveyBatch.java#L1-L26",
-    "file:career/day-004/setup/01-run-batch.ps1",
     "career/day-004/setup/01-run-batch.ps1#L1-L3",
-    "file:career/day-004/07-qa-cases.md",
     "career/day-004/07-qa-cases.md#L1-L6",
-    "file:career/project/src/SurveyBatchTest.java",
     "career/project/src/SurveyBatchTest.java#L1-L21",
-    "file:career/project/src/LoopChecks.java",
     "career/project/src/LoopChecks.java#L1-L21",
-    "file:career/day-004/setup/02-regression.ps1",
     "career/day-004/setup/02-regression.ps1#L1-L4",
-    "file:career/day-004/08-practice.md",
     "career/day-004/08-practice.md#L1-L6",
-    "file:career/day-004/09-handover.md",
     "career/day-004/09-handover.md#L1-L6"
   ],
   "previousReplayEvents": [
@@ -1710,293 +1654,409 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-004/09-handover.md",
     "career/day-004/09-handover.md#L1-L6"
   ],
-  "legacyReplayEvents": {},
+  "legacyReplayEvents": {
+    "4": [
+      "file:career/day-001/01-orientation.md",
+      "career/day-001/01-orientation.md#L1-L5",
+      "file:career/day-001/02-system-overview.md",
+      "career/day-001/02-system-overview.md#L1-L4",
+      "file:career/day-001/03-java-platform.md",
+      "career/day-001/03-java-platform.md#L1-L4",
+      "file:career/day-001/setup/01-check-java.ps1",
+      "career/day-001/setup/01-check-java.ps1#L1-L5",
+      "file:career/day-001/04-jdk-jvm.md",
+      "career/day-001/04-jdk-jvm.md#L1-L6",
+      "file:career/day-001/setup/02-select-jdk.ps1",
+      "career/day-001/setup/02-select-jdk.ps1#L1-L8",
+      "file:career/day-001/setup/03-ide.md",
+      "career/day-001/setup/03-ide.md#L1-L8",
+      "file:career/day-001/setup/04-navigation.md",
+      "career/day-001/setup/04-navigation.md#L1-L7",
+      "file:career/day-001/setup/05-create-workspace.ps1",
+      "career/day-001/setup/05-create-workspace.ps1#L1-L5",
+      "file:career/project/src/SurveyDiagnostic.java",
+      "career/project/src/SurveyDiagnostic.java#L1-L7",
+      "file:career/day-001/setup/06-compile.ps1",
+      "career/day-001/setup/06-compile.ps1#L1-L4",
+      "file:career/day-001/setup/07-run.ps1",
+      "career/day-001/setup/07-run.ps1#L1-L2",
+      "file:career/day-001/setup/08-debug-classpath.ps1",
+      "career/day-001/setup/08-debug-classpath.ps1#L1-L4",
+      "file:career/day-001/setup/09-ide-run.md",
+      "career/day-001/setup/09-ide-run.md#L1-L5",
+      "file:career/day-001/05-practice.md",
+      "career/day-001/05-practice.md#L1-L7",
+      "file:career/day-001/06-handover.md",
+      "career/day-001/06-handover.md#L1-L5",
+      "file:career/day-002/01-assignment.md",
+      "career/day-002/01-assignment.md#L1-L5",
+      "file:career/day-002/02-types.md",
+      "career/day-002/02-types.md#L1-L10",
+      "file:career/day-002/03-literals.md",
+      "career/day-002/03-literals.md#L1-L11",
+      "file:career/project/src/SurveyDetails.java",
+      "career/project/src/SurveyDetails.java#L1-L16",
+      "file:career/day-002/setup/01-run-details.ps1",
+      "career/day-002/setup/01-run-details.ps1#L1-L3",
+      "file:career/day-002/04-conversions.md",
+      "career/day-002/04-conversions.md#L1-L9",
+      "file:career/day-002/05-nullability.md",
+      "career/day-002/05-nullability.md#L1-L5",
+      "file:career/day-002/setup/02-negative-compile.md",
+      "career/day-002/setup/02-negative-compile.md#L1-L6",
+      "file:career/day-002/06-overflow-parsing.md",
+      "career/day-002/06-overflow-parsing.md#L1-L5",
+      "file:career/project/src/SurveyTypeChecks.java",
+      "career/project/src/SurveyTypeChecks.java#L1-L22",
+      "file:career/day-002/setup/03-run-checks.ps1",
+      "career/day-002/setup/03-run-checks.ps1#L1-L3",
+      "file:career/day-002/07-practice.md",
+      "career/day-002/07-practice.md#L1-L6",
+      "file:career/day-002/08-handover.md",
+      "career/day-002/08-handover.md#L1-L4",
+      "file:career/day-003/01-assignment.md",
+      "career/day-003/01-assignment.md#L1-L5",
+      "file:career/day-003/02-arithmetic.md",
+      "career/day-003/02-arithmetic.md#L1-L9",
+      "file:career/day-003/03-comparisons.md",
+      "career/day-003/03-comparisons.md#L1-L6",
+      "file:career/day-003/04-short-circuit.md",
+      "career/day-003/04-short-circuit.md#L1-L6",
+      "file:career/project/src/SurveyValidationDraft.java",
+      "career/project/src/SurveyValidationDraft.java#L1-L11",
+      "file:career/day-003/setup/01-run-draft.ps1",
+      "career/day-003/setup/01-run-draft.ps1#L1-L3",
+      "file:career/day-003/05-qa-feedback.md",
+      "career/day-003/05-qa-feedback.md#L1-L4",
+      "file:career/day-003/06-control-flow.md",
+      "career/day-003/06-control-flow.md#L1-L7",
+      "file:career/project/src/SurveyValidator.java",
+      "career/project/src/SurveyValidator.java#L1-L17",
+      "file:career/project/src/SurveyValidationTest.java",
+      "career/project/src/SurveyValidationTest.java#L1-L22",
+      "file:career/day-003/setup/02-run-regression.ps1",
+      "career/day-003/setup/02-run-regression.ps1#L1-L3",
+      "file:career/day-003/07-practice.md",
+      "career/day-003/07-practice.md#L1-L5",
+      "file:career/day-003/08-handover.md",
+      "career/day-003/08-handover.md#L1-L4",
+      "file:career/day-004/01-assignment.md",
+      "career/day-004/01-assignment.md#L1-L7",
+      "file:career/day-004/02-indexed-loop.md",
+      "career/day-004/02-indexed-loop.md#L1-L6",
+      "file:career/day-004/03-enhanced-for.md",
+      "career/day-004/03-enhanced-for.md#L1-L6",
+      "file:career/day-004/04-while.md",
+      "career/day-004/04-while.md#L1-L10",
+      "file:career/day-004/05-control.md",
+      "career/day-004/05-control.md#L1-L11",
+      "file:career/day-004/06-increment.md",
+      "career/day-004/06-increment.md#L1-L6",
+      "file:career/project/src/SurveyBatch.java",
+      "career/project/src/SurveyBatch.java#L1-L26",
+      "file:career/day-004/setup/01-run-batch.ps1",
+      "career/day-004/setup/01-run-batch.ps1#L1-L3",
+      "file:career/day-004/07-qa-cases.md",
+      "career/day-004/07-qa-cases.md#L1-L6",
+      "file:career/project/src/SurveyBatchTest.java",
+      "career/project/src/SurveyBatchTest.java#L1-L21",
+      "file:career/project/src/LoopChecks.java",
+      "career/project/src/LoopChecks.java#L1-L21",
+      "file:career/day-004/setup/02-regression.ps1",
+      "career/day-004/setup/02-regression.ps1#L1-L4",
+      "file:career/day-004/08-practice.md",
+      "career/day-004/08-practice.md#L1-L6",
+      "file:career/day-004/09-handover.md",
+      "career/day-004/09-handover.md#L1-L6"
+    ]
+  },
   "legacyIdMap": {},
-  "replayVersion": 4,
+  "replayVersion": 5,
   "audit": {
     "files": 56,
     "blocks": 56,
-    "steps": 112
+    "steps": 56,
+    "mergedFileEvents": 56
   },
   "topics": [
     {
       "title": "Start your first working day",
-      "startStep": 2,
+      "startStep": 1,
       "id": "career/day-001/01-orientation.md#L1-L5"
     },
     {
       "title": "Understand the aerial survey platform",
-      "startStep": 4,
+      "startStep": 2,
       "id": "career/day-001/02-system-overview.md#L1-L4"
     },
     {
       "title": "Understand Java's role in the backend",
-      "startStep": 6,
+      "startStep": 3,
       "id": "career/day-001/03-java-platform.md#L1-L4"
     },
     {
       "title": "Inspect the existing development environment",
-      "startStep": 8,
+      "startStep": 4,
       "id": "career/day-001/setup/01-check-java.ps1#L1-L5"
     },
     {
       "title": "Understand JDK, runtime and JVM",
-      "startStep": 10,
+      "startStep": 5,
       "id": "career/day-001/04-jdk-jvm.md#L1-L6"
     },
     {
       "title": "Select and verify JDK 21",
-      "startStep": 12,
+      "startStep": 6,
       "id": "career/day-001/setup/02-select-jdk.ps1#L1-L8"
     },
     {
       "title": "Create an IntelliJ Java project",
-      "startStep": 14,
+      "startStep": 7,
       "id": "career/day-001/setup/03-ide.md#L1-L8"
     },
     {
       "title": "Practice editor navigation and formatting",
-      "startStep": 16,
+      "startStep": 8,
       "id": "career/day-001/setup/04-navigation.md#L1-L7"
     },
     {
       "title": "Create source and output folders",
-      "startStep": 18,
+      "startStep": 9,
       "id": "career/day-001/setup/05-create-workspace.ps1#L1-L5"
     },
     {
       "title": "Write the first executable Java class",
-      "startStep": 20,
+      "startStep": 10,
       "id": "career/project/src/SurveyDiagnostic.java#L1-L7"
     },
     {
       "title": "Compile source into JVM bytecode",
-      "startStep": 22,
+      "startStep": 11,
       "id": "career/day-001/setup/06-compile.ps1#L1-L4"
     },
     {
       "title": "Run the first diagnostic",
-      "startStep": 24,
+      "startStep": 12,
       "id": "career/day-001/setup/07-run.ps1#L1-L2"
     },
     {
       "title": "Reproduce a class-name failure and fix it",
-      "startStep": 26,
+      "startStep": 13,
       "id": "career/day-001/setup/08-debug-classpath.ps1#L1-L4"
     },
     {
       "title": "Compare IDE Run with terminal execution",
-      "startStep": 28,
+      "startStep": 14,
       "id": "career/day-001/setup/09-ide-run.md#L1-L5"
     },
     {
       "title": "Complete the independent practice task",
-      "startStep": 30,
+      "startStep": 15,
       "id": "career/day-001/05-practice.md#L1-L7"
     },
     {
       "title": "Record the first-day handover",
-      "startStep": 32,
+      "startStep": 16,
       "id": "career/day-001/06-handover.md#L1-L5"
     },
     {
       "title": "Day 002 · Review the next survey diagnostic requirement",
-      "startStep": 34,
+      "startStep": 17,
       "id": "career/day-002/01-assignment.md#L1-L5"
     },
     {
       "title": "Day 002 · Choose types from actual data requirements",
-      "startStep": 36,
+      "startStep": 18,
       "id": "career/day-002/02-types.md#L1-L10"
     },
     {
       "title": "Day 002 · Read literal values and numeric separators",
-      "startStep": 38,
+      "startStep": 19,
       "id": "career/day-002/03-literals.md#L1-L11"
     },
     {
       "title": "Day 002 · Implement a typed survey detail program",
-      "startStep": 40,
+      "startStep": 20,
       "id": "career/project/src/SurveyDetails.java#L1-L16"
     },
     {
       "title": "Day 002 · Compile and verify survey information",
-      "startStep": 42,
+      "startStep": 21,
       "id": "career/day-002/setup/01-run-details.ps1#L1-L3"
     },
     {
       "title": "Day 002 · Investigate widening and narrowing conversions",
-      "startStep": 44,
+      "startStep": 22,
       "id": "career/day-002/04-conversions.md#L1-L9"
     },
     {
       "title": "Day 002 · Distinguish missing data from a zero count",
-      "startStep": 46,
+      "startStep": 23,
       "id": "career/day-002/05-nullability.md#L1-L5"
     },
     {
       "title": "Day 002 · Reproduce the primitive-null compiler error",
-      "startStep": 48,
+      "startStep": 24,
       "id": "career/day-002/setup/02-negative-compile.md#L1-L6"
     },
     {
       "title": "Day 002 · Separate numeric parsing from casting and check overflow",
-      "startStep": 50,
+      "startStep": 25,
       "id": "career/day-002/06-overflow-parsing.md#L1-L5"
     },
     {
       "title": "Day 002 · Implement reproducible type-conversion experiments",
-      "startStep": 52,
+      "startStep": 26,
       "id": "career/project/src/SurveyTypeChecks.java#L1-L22"
     },
     {
       "title": "Day 002 · Run the conversion checks and compare outputs",
-      "startStep": 54,
+      "startStep": 27,
       "id": "career/day-002/setup/03-run-checks.ps1#L1-L3"
     },
     {
       "title": "Day 002 · Complete a new survey record independently",
-      "startStep": 56,
+      "startStep": 28,
       "id": "career/day-002/07-practice.md#L1-L6"
     },
     {
       "title": "Day 002 · Record the delivered work and next assignment",
-      "startStep": 58,
+      "startStep": 29,
       "id": "career/day-002/08-handover.md#L1-L4"
     },
     {
       "title": "Day 003 · Review the survey metadata validation assignment",
-      "startStep": 60,
+      "startStep": 30,
       "id": "career/day-003/01-assignment.md#L1-L5"
     },
     {
       "title": "Day 003 · Calculate image averages and guard division",
-      "startStep": 62,
+      "startStep": 31,
       "id": "career/day-003/02-arithmetic.md#L1-L9"
     },
     {
       "title": "Day 003 · Translate acceptance rules into boolean comparisons",
-      "startStep": 64,
+      "startStep": 32,
       "id": "career/day-003/03-comparisons.md#L1-L6"
     },
     {
       "title": "Day 003 · Use short-circuit guards safely",
-      "startStep": 66,
+      "startStep": 33,
       "id": "career/day-003/04-short-circuit.md#L1-L6"
     },
     {
       "title": "Day 003 · Implement the first validator draft",
-      "startStep": 68,
+      "startStep": 34,
       "id": "career/project/src/SurveyValidationDraft.java#L1-L11"
     },
     {
       "title": "Day 003 · Reproduce the unexpected NaN result",
-      "startStep": 70,
+      "startStep": 35,
       "id": "career/day-003/setup/01-run-draft.ps1#L1-L3"
     },
     {
       "title": "Day 003 · Review QA feedback and refine the acceptance criteria",
-      "startStep": 72,
+      "startStep": 36,
       "id": "career/day-003/05-qa-feedback.md#L1-L4"
     },
     {
       "title": "Day 003 · Choose explicit conditional branches and error codes",
-      "startStep": 74,
+      "startStep": 37,
       "id": "career/day-003/06-control-flow.md#L1-L7"
     },
     {
       "title": "Day 003 · Implement the corrected validator and guarded average",
-      "startStep": 76,
+      "startStep": 38,
       "id": "career/project/src/SurveyValidator.java#L1-L17"
     },
     {
       "title": "Day 003 · Add boundary and regression checks",
-      "startStep": 78,
+      "startStep": 39,
       "id": "career/project/src/SurveyValidationTest.java#L1-L22"
     },
     {
       "title": "Day 003 · Execute the complete regression checks",
-      "startStep": 80,
+      "startStep": 40,
       "id": "career/day-003/setup/02-run-regression.ps1#L1-L3"
     },
     {
       "title": "Day 003 · Complete the independent validation assignment",
-      "startStep": 82,
+      "startStep": 41,
       "id": "career/day-003/07-practice.md#L1-L5"
     },
     {
       "title": "Day 003 · Share the end-of-day status and next assignment",
-      "startStep": 84,
+      "startStep": 42,
       "id": "career/day-003/08-handover.md#L1-L4"
     },
     {
       "title": "Day 004 · Review ATSJ-004 batch validation requirements",
-      "startStep": 86,
+      "startStep": 43,
       "id": "career/day-004/01-assignment.md#L1-L7"
     },
     {
       "title": "Day 004 · Introduce a fixed array and indexed for loop",
-      "startStep": 88,
+      "startStep": 44,
       "id": "career/day-004/02-indexed-loop.md#L1-L6"
     },
     {
       "title": "Day 004 · Choose enhanced for when the index is unnecessary",
-      "startStep": 90,
+      "startStep": 45,
       "id": "career/day-004/03-enhanced-for.md#L1-L6"
     },
     {
       "title": "Day 004 · Compare while and do-while with bounded examples",
-      "startStep": 92,
+      "startStep": 46,
       "id": "career/day-004/04-while.md#L1-L10"
     },
     {
       "title": "Day 004 · Understand break, continue and return",
-      "startStep": 94,
+      "startStep": 47,
       "id": "career/day-004/05-control.md#L1-L11"
     },
     {
       "title": "Day 004 · Trace prefix and postfix changes",
-      "startStep": 96,
+      "startStep": 48,
       "id": "career/day-004/06-increment.md#L1-L6"
     },
     {
       "title": "Day 004 · Implement reusable count-batch processing",
-      "startStep": 98,
+      "startStep": 49,
       "id": "career/project/src/SurveyBatch.java#L1-L26"
     },
     {
       "title": "Day 004 · Compile with the existing validator and run the batch",
-      "startStep": 100,
+      "startStep": 50,
       "id": "career/day-004/setup/01-run-batch.ps1#L1-L3"
     },
     {
       "title": "Day 004 · Review QA batch edge cases",
-      "startStep": 102,
+      "startStep": 51,
       "id": "career/day-004/07-qa-cases.md#L1-L6"
     },
     {
       "title": "Day 004 · Add nine regression assertions",
-      "startStep": 104,
+      "startStep": 52,
       "id": "career/project/src/SurveyBatchTest.java#L1-L21"
     },
     {
       "title": "Day 004 · Implement executable loop behavior experiments",
-      "startStep": 106,
+      "startStep": 53,
       "id": "career/project/src/LoopChecks.java#L1-L21"
     },
     {
       "title": "Day 004 · Run batch tests and loop experiments",
-      "startStep": 108,
+      "startStep": 54,
       "id": "career/day-004/setup/02-regression.ps1#L1-L4"
     },
     {
       "title": "Day 004 · Complete independent batch exercises",
-      "startStep": 110,
+      "startStep": 55,
       "id": "career/day-004/08-practice.md#L1-L6"
     },
     {
       "title": "Day 004 · Record daily handover and review my experience",
-      "startStep": 112,
+      "startStep": 56,
       "id": "career/day-004/09-handover.md#L1-L6"
     }
   ]
