@@ -1711,6 +1711,7 @@ const ide=window.CODE_IDE,ds=window.ATSJ_DEMO,days=window.ATSJ_DAYS,$=id=>docume
 let enabled=true,key="";
 const paths=new Map(Object.values(ds).map(d=>[d.path,d]));
 daySelect.add(new Option("Working day",""));for(const d of days)daySelect.add(new Option("Day "+String(d.day).padStart(3,"0")+" · "+d.title,d.start));
+const jump=window.ATSJ_DAY_JUMP.bind($("dayJumpMain"),days,d=>{ide.setStep(d.start);daySelect.value=""});
 daySelect.onchange=()=>{if(daySelect.value)ide.setStep(Number(daySelect.value));daySelect.value=""};
 toolSelect.add(new Option("Software · jump",""));for(const app of [...new Set(Object.values(ds).map(d=>d.app))]){const g=document.createElement("optgroup");g.label=app;for(const d of Object.values(ds).filter(x=>x.app===app))g.append(new Option("Day "+String(d.day).padStart(3,"0")+" · "+d.time+" · "+d.title,d.step));toolSelect.append(g)}
 toolSelect.onchange=()=>{if(toolSelect.value)ide.setStep(Number(toolSelect.value));toolSelect.value=""};
@@ -1718,7 +1719,7 @@ toggle.onclick=()=>{enabled=!enabled;toggle.setAttribute("aria-pressed",String(e
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function render(){
  const s=ide.state,e=ide.replay[s.step-1],b=s.selected||e?.block,d=ds[b?.lessonId]||paths.get(s.activePath)||paths.get(e?.path),now=paths.get(e?.path);
- const k=s.step+"|"+(b?.lessonId||"")+"|"+s.activePath+"|"+enabled;if(k===key)return;key=k;
+ if(now)jump.setDay(now.day);const k=s.step+"|"+(b?.lessonId||"")+"|"+s.activePath+"|"+enabled;if(k===key)return;key=k;
  right.dataset.theme=enabled?(d?.app==="PowerShell"?"powershell":d?.app==="Workspace"?"workspace":"intellij"):"intellij";right.dataset.software=d?.app||"IntelliJ IDEA";$("dayClock").textContent=now?"Day "+String(now.day).padStart(3,"0")+" · "+now.time:"Day 001 · 09:00";
  const show=!!(enabled&&d&&b&&b.number<=s.step&&d.app!=="IntelliJ IDEA");host.hidden=!show;editor.style.visibility=show?"hidden":"";
  if(show){host.replaceChildren();const header=el("div",undefined,"toolHead");header.append(el("strong",d.app==="PowerShell"?"Windows PowerShell":"ATSJ · Engineering workspace"),el("span","REPLAY","toolTag"));host.append(header);
