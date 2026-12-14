@@ -1726,8 +1726,8 @@ function render(){
  const body=el("div",undefined,"toolBody");body.append(el("div",d.time+" · "+d.screen,"toolSectionTitle"),el("h3",d.title),el("pre",d.body,"toolCode"));
  if(d.result)body.append(el("div",d.result,"toolResult"));
  body.append(el("div",d.verified?"Reference command verified with OpenJDK 21 on Linux.":"Guided replay · complete the action in your local workspace.","toolCaption"));host.append(body)}
- qhost.replaceChildren();const qs=b&&b.number<=s.step?d?.questions||[]:[];qhost.hidden=!qs.length;
- if(qs.length){const details=el("details",undefined,"qpanel");details.append(el("summary","Interview checkpoint · "+qs.length+" original question"+(qs.length===1?"":"s")));for(const q of qs){const item=el("details");item.append(el("summary",q.code+" · "+q.question),el("p","Try explaining this in your own words before revealing the answer."),el("p",q.answer));details.append(item)}const link=el("a","Open full question tracker");link.href="tracker/";link.target="_blank";link.rel="noopener";details.append(link);qhost.append(details)}
+ qhost.replaceChildren();const selectedDemo=s.selected?ds[s.selected.lessonId]||paths.get(s.selected.path):e?.block?ds[e.block.lessonId]||paths.get(e.path):paths.get(s.activePath||e?.path);const qs=selectedDemo?.questions||[];qhost.hidden=!qs.length;
+ if(qs.length){qhost.append(el("div","Interview questions · "+qs.length,"interviewTitle"));if(selectedDemo.step>s.step)qhost.append(el("div","Preview of a later checkpoint","interviewNotice"));for(const [i,q] of qs.entries()){const item=el("details",undefined,"interviewQuestion"),summary=el("summary");summary.append(el("span",q.code+" · ","qid"),document.createTextNode(q.question));item.append(summary,el("p",q.answer));item.open=i===0;qhost.append(item)}qhost.scrollTop=0}
 }
 new MutationObserver(render).observe($("selection"),{childList:true,subtree:true,characterData:true});render();
 })();
