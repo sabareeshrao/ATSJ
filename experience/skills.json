@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "skills": [
+    {
+      "id": "SK-0001",
+      "day": 1,
+      "category": "Environment",
+      "name": "Configure JDK and verify JAVA_HOME/PATH",
+      "step": 12,
+      "proof": "Verify java and javac resolve to the intended installation."
+    },
+    {
+      "id": "SK-0002",
+      "day": 1,
+      "category": "Environment",
+      "name": "Create and navigate an IntelliJ Java project",
+      "step": 14,
+      "proof": "Create a JDK 21 project and locate source and run configuration."
+    },
+    {
+      "id": "SK-0003",
+      "day": 1,
+      "category": "Core Java",
+      "name": "Explain JDK, runtime and JVM",
+      "step": 10,
+      "proof": "Explain javac, class files and compatible JVMs."
+    },
+    {
+      "id": "SK-0004",
+      "day": 1,
+      "category": "Core Java",
+      "name": "Write and explain a conventional Java main method",
+      "step": 20,
+      "proof": "Create and execute a separate main class."
+    },
+    {
+      "id": "SK-0005",
+      "day": 1,
+      "category": "Environment",
+      "name": "Compile and run a class using a classpath",
+      "step": 24,
+      "proof": "Run javac and java -cp independently."
+    },
+    {
+      "id": "SK-0006",
+      "day": 1,
+      "category": "Debugging & QA",
+      "name": "Diagnose a class-name or classpath error",
+      "step": 26,
+      "proof": "Reproduce and correct a launcher failure."
+    },
+    {
+      "id": "SK-0007",
+      "day": 1,
+      "category": "Collaboration",
+      "name": "Understand onboarding requirements and status updates",
+      "step": 32,
+      "proof": "Write a concise English handover distinguishing verified and pending work."
+    },
+    {
+      "id": "SK-0008",
+      "day": 2,
+      "category": "Core Java",
+      "name": "Choose primitive and reference types for survey fields",
+      "step": 36,
+      "proof": "Explain int, long, double, boolean, char and String choices."
+    },
+    {
+      "id": "SK-0009",
+      "day": 2,
+      "category": "Core Java",
+      "name": "Interpret Java literals and numeric separators",
+      "step": 38,
+      "proof": "Demonstrate decimal, binary, octal and hexadecimal equivalence."
+    },
+    {
+      "id": "SK-0010",
+      "day": 2,
+      "category": "Development",
+      "name": "Implement and execute a typed survey record",
+      "step": 42,
+      "proof": "Create an independent survey class and display its values."
+    },
+    {
+      "id": "SK-0011",
+      "day": 2,
+      "category": "Core Java",
+      "name": "Explain widening, narrowing and numeric promotion",
+      "step": 44,
+      "proof": "Predict narrowing and byte addition results."
+    },
+    {
+      "id": "SK-0012",
+      "day": 2,
+      "category": "Core Java",
+      "name": "Distinguish null wrappers from primitive values",
+      "step": 46,
+      "proof": "Explain zero versus missing and null unboxing."
+    },
+    {
+      "id": "SK-0013",
+      "day": 2,
+      "category": "Debugging & QA",
+      "name": "Reproduce a primitive-null compilation failure",
+      "step": 48,
+      "proof": "Compile a temporary invalid class and explain the diagnostic."
+    },
+    {
+      "id": "SK-0014",
+      "day": 2,
+      "category": "Core Java",
+      "name": "Convert numeric text and detect invalid parsing",
+      "step": 50,
+      "proof": "Use parseInt and explain NumberFormatException."
+    },
+    {
+      "id": "SK-0015",
+      "day": 2,
+      "category": "Core Java",
+      "name": "Explain integer overflow and appropriate numeric range",
+      "step": 54,
+      "proof": "Predict Integer.MAX_VALUE + 1 and select long for imagery sizes."
+    },
+    {
+      "id": "SK-0016",
+      "day": 2,
+      "category": "Collaboration",
+      "name": "Clarify data requirements and report results",
+      "step": 58,
+      "proof": "Explain the QA requirement and write an English status update."
+    },
+    {
+      "id": "SK-0017",
+      "day": 3,
+      "category": "Core Java",
+      "name": "Evaluate arithmetic, precedence and associativity",
+      "step": 62,
+      "proof": "Predict grouping and fractional division outputs."
+    },
+    {
+      "id": "SK-0018",
+      "day": 3,
+      "category": "Core Java",
+      "name": "Use comparisons and logical operators",
+      "step": 64,
+      "proof": "Express inclusive coordinate boundaries."
+    },
+    {
+      "id": "SK-0019",
+      "day": 3,
+      "category": "Core Java",
+      "name": "Explain short-circuit guards and conditional expressions",
+      "step": 66,
+      "proof": "Compare && with & for a zero-count guard."
+    },
+    {
+      "id": "SK-0020",
+      "day": 3,
+      "category": "Development",
+      "name": "Implement ordered conditional validation",
+      "step": 76,
+      "proof": "Return meaningful errors for count, bytes and coordinates."
+    },
+    {
+      "id": "SK-0021",
+      "day": 3,
+      "category": "Debugging & QA",
+      "name": "Reproduce and correct a NaN validation defect",
+      "step": 70,
+      "proof": "Explain why negated comparisons accept NaN and correct it."
+    },
+    {
+      "id": "SK-0022",
+      "day": 3,
+      "category": "Debugging & QA",
+      "name": "Write and execute regression and boundary checks",
+      "step": 80,
+      "proof": "Add and run an independent non-finite coordinate test."
+    },
+    {
+      "id": "SK-0023",
+      "day": 3,
+      "category": "Collaboration",
+      "name": "Respond to QA defects and senior review feedback",
+      "step": 82,
+      "proof": "Write a defect response with input, expected, actual and evidence."
+    },
+    {
+      "id": "SK-0024",
+      "day": 4,
+      "category": "Core Java",
+      "name": "Traverse arrays with indexed for loops",
+      "step": 88,
+      "proof": "Predict indexes and avoid off-by-one errors."
+    },
+    {
+      "id": "SK-0025",
+      "day": 4,
+      "category": "Core Java",
+      "name": "Select enhanced for when index is unnecessary",
+      "step": 90,
+      "proof": "Explain why reassigning an element variable does not replace an array entry."
+    },
+    {
+      "id": "SK-0026",
+      "day": 4,
+      "category": "Core Java",
+      "name": "Compare while and do-while and ensure termination",
+      "step": 92,
+      "proof": "Write bounded equivalents and explain zero versus one iteration."
+    },
+    {
+      "id": "SK-0027",
+      "day": 4,
+      "category": "Core Java",
+      "name": "Distinguish break, continue and return",
+      "step": 94,
+      "proof": "Predict which records are visited in each case."
+    },
+    {
+      "id": "SK-0028",
+      "day": 4,
+      "category": "Core Java",
+      "name": "Trace prefix and postfix increment/decrement",
+      "step": 96,
+      "proof": "Predict expression values and subsequent counter state."
+    },
+    {
+      "id": "SK-0029",
+      "day": 4,
+      "category": "Development",
+      "name": "Reuse an existing validator across a batch",
+      "step": 98,
+      "proof": "Implement an independent batch summary."
+    },
+    {
+      "id": "SK-0030",
+      "day": 4,
+      "category": "Development",
+      "name": "Implement first-invalid index search",
+      "step": 100,
+      "proof": "Return the earliest invalid index or -1."
+    },
+    {
+      "id": "SK-0031",
+      "day": 4,
+      "category": "Debugging & QA",
+      "name": "Test empty, mixed and all-invalid batches",
+      "step": 104,
+      "proof": "Add a first-element-invalid assertion and run it."
+    },
+    {
+      "id": "SK-0032",
+      "day": 4,
+      "category": "Debugging & QA",
+      "name": "Verify executable loop experiments",
+      "step": 108,
+      "proof": "Predict the output before running LoopChecks."
+    },
+    {
+      "id": "SK-0033",
+      "day": 4,
+      "category": "Collaboration",
+      "name": "Communicate batch acceptance and test evidence",
+      "step": 112,
+      "proof": "Produce an English handover with scope limitations."
+    }
+  ],
+  "reviews": [
+    {
+      "day": 1,
+      "achievement": "Java diagnostic compiled, executed and class-name failure reproduced.",
+      "next": "Typed survey data",
+      "reference": "Compile/run and error recovery verified",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create and execute an independent SurveyCheck class."
+    },
+    {
+      "day": 2,
+      "achievement": "Typed survey details and numeric conversion experiments.",
+      "next": "Conditional survey validation",
+      "reference": "Two programs and negative compilation check",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create a second survey record and demonstrate malformed numeric input."
+    },
+    {
+      "day": 3,
+      "achievement": "NaN defect reproduced, validator corrected and 12 reference checks passed.",
+      "next": "Batch processing with loops",
+      "reference": "12 reference assertions",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Add independent non-finite input tests and explain first-error priority."
+    },
+    {
+      "day": 4,
+      "achievement": "Count-batch summary and first-invalid search implemented; nine checks passed.",
+      "next": "Arrays, methods and complete survey record modelling",
+      "reference": "9 batch assertions and loop experiments",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict and test a new batch; write a while-loop equivalent."
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Java",
+      "day": 1,
+      "scope": "Compilation, types, operators, validation, loops"
+    },
+    {
+      "name": "IntelliJ IDEA",
+      "day": 1,
+      "scope": "Project setup and Java editor replay"
+    },
+    {
+      "name": "PowerShell",
+      "day": 1,
+      "scope": "Toolchain and command replay"
+    },
+    {
+      "name": "Microsoft Teams",
+      "day": 1,
+      "scope": "Engineering discussions replay"
+    },
+    {
+      "name": "Microsoft Outlook",
+      "day": 1,
+      "scope": "Professional email replay"
+    },
+    {
+      "name": "Spring Boot",
+      "day": null,
+      "scope": "Upcoming backend work"
+    },
+    {
+      "name": "React",
+      "day": null,
+      "scope": "Upcoming mapping UI"
+    },
+    {
+      "name": "Docker",
+      "day": null,
+      "scope": "Upcoming containers"
+    },
+    {
+      "name": "AWS",
+      "day": null,
+      "scope": "Upcoming cloud services"
+    },
+    {
+      "name": "Kubernetes",
+      "day": null,
+      "scope": "Upcoming orchestration"
+    }
+  ]
+}

@@ -334,5 +334,117 @@
     "path": "career/day-003/08-handover.md",
     "day": 3,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Review ATSJ-004 batch validation requirements",
+    "step": 86,
+    "path": "career/day-004/01-assignment.md",
+    "day": 4,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Introduce a fixed array and indexed for loop",
+    "step": 88,
+    "path": "career/day-004/02-indexed-loop.md",
+    "day": 4,
+    "time": "09:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Choose enhanced for when the index is unnecessary",
+    "step": 90,
+    "path": "career/day-004/03-enhanced-for.md",
+    "day": 4,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compare while and do-while with bounded examples",
+    "step": 92,
+    "path": "career/day-004/04-while.md",
+    "day": 4,
+    "time": "10:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Understand break, continue and return",
+    "step": 94,
+    "path": "career/day-004/05-control.md",
+    "day": 4,
+    "time": "11:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Trace prefix and postfix changes",
+    "step": 96,
+    "path": "career/day-004/06-increment.md",
+    "day": 4,
+    "time": "11:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement reusable count-batch processing",
+    "step": 98,
+    "path": "career/project/src/SurveyBatch.java",
+    "day": 4,
+    "time": "13:10"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile with the existing validator and run the batch",
+    "step": 100,
+    "path": "career/day-004/setup/01-run-batch.ps1",
+    "day": 4,
+    "time": "13:45"
+  },
+  {
+    "app": "Workspace",
+    "title": "Review QA batch edge cases",
+    "step": 102,
+    "path": "career/day-004/07-qa-cases.md",
+    "day": 4,
+    "time": "14:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add nine regression assertions",
+    "step": 104,
+    "path": "career/project/src/SurveyBatchTest.java",
+    "day": 4,
+    "time": "14:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement executable loop behavior experiments",
+    "step": 106,
+    "path": "career/project/src/LoopChecks.java",
+    "day": 4,
+    "time": "15:05"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run batch tests and loop experiments",
+    "step": 108,
+    "path": "career/day-004/setup/02-regression.ps1",
+    "day": 4,
+    "time": "15:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Complete independent batch exercises",
+    "step": 110,
+    "path": "career/day-004/08-practice.md",
+    "day": 4,
+    "time": "16:15"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record daily handover and review my experience",
+    "step": 112,
+    "path": "career/day-004/09-handover.md",
+    "day": 4,
+    "time": "17:00"
   }
 ]

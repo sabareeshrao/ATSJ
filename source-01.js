@@ -124,5 +124,47 @@ window.DEEPRESEARCH_SOURCE_PARTS={
   },
   "career/day-003/08-handover.md": {
     "text": "Delivered: draft validator, corrected validator, regression test harness.\nReference execution: draft defect reproduced; 12 checks passed.\nLearner verification: pending.\nNext: repeated survey records, loops and batch validation.\n"
+  },
+  "career/day-004/01-assignment.md": {
+    "text": "# ATSJ-004 — Batch survey validation\nReuse SurveyValidator from Day 003.\nProcess a sample sequence of image counts.\nOther metadata uses known valid fixtures: bytes=0, latitude=0, longitude=0.\nReport accepted and rejected counts and the first invalid index.\nEmpty batches return zero totals and index -1.\nScope: local count-focused batch experiment; full survey records come later.\n"
+  },
+  "career/day-004/02-indexed-loop.md": {
+    "text": "int[] counts = {120, 0, 75, -1, 42};\nfor (int i = 0; i < counts.length; i++) {\n    System.out.println(i + \": \" + counts[i]);\n}\n// Array indices run from 0 to length - 1.\n// i is local to the loop.\n"
+  },
+  "career/day-004/03-enhanced-for.md": {
+    "text": "int accepted = 0;\nfor (int count : counts) {\n    if (count > 0) accepted++;\n}\n// Enhanced for traverses array elements directly.\n// Reassigning count does not modify the array element.\n"
+  },
+  "career/day-004/04-while.md": {
+    "text": "int i = 0;\nwhile (i < 3) {\n    i++;\n}\nint attempts = 0;\ndo {\n    attempts++;\n} while (attempts < 0);\n// while can execute zero times; do-while executes at least once.\n// Ensure the condition can become false.\n"
+  },
+  "career/day-004/05-control.md": {
+    "text": "for (int count : counts) {\n    if (count <= 0) continue;\n    System.out.println(count);\n}\nfor (int count : counts) {\n    if (count <= 0) break;\n    System.out.println(count);\n}\n// continue skips the remainder of this iteration.\n// break exits the nearest loop.\n// return exits the entire method.\n"
+  },
+  "career/day-004/06-increment.md": {
+    "text": "int n = 2;\nint before = n++; // before=2, n=3\nint after = ++n;  // after=4, n=4\nint old = n--;    // old=4, n=3\nint next = --n;   // next=2, n=2\n// Standalone n++ and ++n both increment n once.\n"
+  },
+  "career/project/src/SurveyBatch.java": {
+    "text": "public class SurveyBatch {\n    public static int[] summarize(int[] counts) {\n        int accepted = 0, rejected = 0;\n        for (int count : counts) {\n            String status = SurveyValidator.validate(count, 0L, 0.0, 0.0);\n            if (!status.equals(\"VALID\")) {\n                rejected++;\n                continue;\n            }\n            accepted++;\n        }\n        return new int[]{accepted, rejected};\n    }\n    public static int firstInvalid(int[] counts) {\n        for (int i = 0; i < counts.length; i++) {\n            if (counts[i] <= 0) return i;\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        int[] counts = {120, 0, 75, -1, 42};\n        int[] result = summarize(counts);\n        System.out.println(\"Accepted: \" + result[0] + \", rejected: \" + result[1]);\n        System.out.println(\"First invalid index: \" + firstInvalid(counts));\n    }\n}\n"
+  },
+  "career/day-004/setup/01-run-batch.ps1": {
+    "text": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyBatch.java\njava -cp out SurveyBatch\n"
+  },
+  "career/day-004/07-qa-cases.md": {
+    "text": "QA checklist:\n- Empty array: [0, 0], first invalid = -1.\n- All invalid: accepted 0, rejected equal to length.\n- Mixed: accepted + rejected = length.\n- First invalid: zero-based index; all valid returns -1.\n- Null array is outside today's input contract; document it rather than silently masking it.\n"
+  },
+  "career/project/src/SurveyBatchTest.java": {
+    "text": "public class SurveyBatchTest {\n    private static void check(String label, int expected, int actual) {\n        if (expected != actual) throw new AssertionError(label + \": \" + actual);\n        System.out.println(\"PASS \" + label);\n    }\n    public static void main(String[] args) {\n        int[] mixed = SurveyBatch.summarize(new int[]{120, 0, 75, -1, 42});\n        check(\"mixed accepted\", 3, mixed[0]);\n        check(\"mixed rejected\", 2, mixed[1]);\n        int[] empty = SurveyBatch.summarize(new int[]{});\n        check(\"empty accepted\", 0, empty[0]);\n        check(\"empty rejected\", 0, empty[1]);\n        int[] invalid = SurveyBatch.summarize(new int[]{0, -1});\n        check(\"all invalid accepted\", 0, invalid[0]);\n        check(\"all invalid rejected\", 2, invalid[1]);\n        check(\"first invalid\", 1, SurveyBatch.firstInvalid(new int[]{3, 0, -1}));\n        check(\"all valid\", -1, SurveyBatch.firstInvalid(new int[]{1, 2}));\n        check(\"empty search\", -1, SurveyBatch.firstInvalid(new int[]{}));\n        System.out.println(\"9 checks passed\");\n    }\n}\n"
+  },
+  "career/project/src/LoopChecks.java": {
+    "text": "public class LoopChecks {\n    public static void main(String[] args) {\n        int i = 0;\n        while (i < 3) i++;\n        System.out.println(\"While count: \" + i);\n        int attempts = 0;\n        do { attempts++; } while (attempts < 0);\n        System.out.println(\"Do-while attempts: \" + attempts);\n        int n = 2;\n        System.out.println(\"Postfix: \" + n++ + \", now: \" + n);\n        System.out.println(\"Prefix: \" + ++n + \", now: \" + n);\n        System.out.println(\"Post-decrement: \" + n-- + \", now: \" + n);\n        System.out.println(\"Pre-decrement: \" + --n + \", now: \" + n);\n        int visited = 0;\n        for (int count : new int[]{3, 0, 5}) {\n            if (count == 0) break;\n            visited++;\n        }\n        System.out.println(\"Visited before break: \" + visited);\n    }\n}\n"
+  },
+  "career/day-004/setup/02-regression.ps1": {
+    "text": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java\njava -cp out SurveyBatchTest\njava -cp out LoopChecks\n"
+  },
+  "career/day-004/08-practice.md": {
+    "text": "Use counts {5, -2, 8, 0, 9}.\nPredict summary and first invalid index before executing.\nWrite a while-loop equivalent of the indexed traversal.\nExplain break versus continue using the same array.\nAdd a test for an invalid first element.\nKeep the reference implementation unchanged.\n"
+  },
+  "career/day-004/09-handover.md": {
+    "text": "Delivered: SurveyBatch, SurveyBatchTest and LoopChecks.\nReference: 9 batch assertions passed; loop experiments executed.\nScope: count-focused batches with valid fixture metadata; null arrays outside contract.\nLearner assessment: pending.\nNext: arrays, methods and complete survey record modelling.\nOpen My Experience to review today's competencies and record independent progress.\n"
   }
 };

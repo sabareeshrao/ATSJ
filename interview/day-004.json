@@ -1,0 +1,123 @@
+[
+  {
+    "id": 2014,
+    "code": "Q2014",
+    "question": "What is the difference between a for loop and a while loop?",
+    "answer": "A for loop groups initialization, condition and update, and is convenient when iteration is count- or index-based. A while loop tests a condition before each iteration and is useful when termination depends on changing state.",
+    "day": 4,
+    "step": 88,
+    "action": "D004-A02",
+    "status": "introduced",
+    "evidence": "career/day-004/02-indexed-loop.md"
+  },
+  {
+    "id": 2026,
+    "code": "Q2026",
+    "question": "What is the scope of a variable declared inside a loop or conditional block?",
+    "answer": "A local variable declared in a loop initializer or block is accessible only within its defined scope. A for-loop initializer variable is not available after that loop.",
+    "day": 4,
+    "step": 88,
+    "action": "D004-A02",
+    "status": "introduced",
+    "evidence": "career/day-004/02-indexed-loop.md"
+  },
+  {
+    "id": 2016,
+    "code": "Q2016",
+    "question": "When would you choose an enhanced for loop over a traditional for loop?",
+    "answer": "Use enhanced for when you need each array or Iterable element and do not need its index, custom traversal or element replacement.",
+    "day": 4,
+    "step": 90,
+    "action": "D004-A03",
+    "status": "introduced",
+    "evidence": "career/day-004/03-enhanced-for.md"
+  },
+  {
+    "id": 2017,
+    "code": "Q2017",
+    "question": "What are the limitations of the enhanced for loop?",
+    "answer": "Enhanced for does not expose an index directly. Reassigning the iteration variable does not replace the element; custom stepping or structural changes usually require another approach.",
+    "day": 4,
+    "step": 90,
+    "action": "D004-A03",
+    "status": "introduced",
+    "evidence": "career/day-004/03-enhanced-for.md"
+  },
+  {
+    "id": 2015,
+    "code": "Q2015",
+    "question": "What is the difference between a while loop and a do-while loop?",
+    "answer": "while checks its condition before the body, so it may execute zero times. do-while checks after the body, so it executes at least once.",
+    "day": 4,
+    "step": 92,
+    "action": "D004-A04",
+    "status": "introduced",
+    "evidence": "career/day-004/04-while.md"
+  },
+  {
+    "id": 2021,
+    "code": "Q2021",
+    "question": "Can a loop run forever in Java, and what are common ways this happens?",
+    "answer": "Yes. A loop can run indefinitely when its condition never becomes false, an update is missing, or it intentionally uses while(true). Define a termination condition for bounded work.",
+    "day": 4,
+    "step": 92,
+    "action": "D004-A04",
+    "status": "introduced",
+    "evidence": "career/day-004/04-while.md"
+  },
+  {
+    "id": 2018,
+    "code": "Q2018",
+    "question": "What does the break statement do inside a loop?",
+    "answer": "break exits the nearest enclosing loop or switch; control resumes after it.",
+    "day": 4,
+    "step": 94,
+    "action": "D004-A05",
+    "status": "introduced",
+    "evidence": "career/day-004/05-control.md"
+  },
+  {
+    "id": 2019,
+    "code": "Q2019",
+    "question": "What does the continue statement do inside a loop?",
+    "answer": "continue skips the remainder of the current iteration and proceeds to the next iteration, including the for-loop update if applicable.",
+    "day": 4,
+    "step": 94,
+    "action": "D004-A05",
+    "status": "introduced",
+    "evidence": "career/day-004/05-control.md"
+  },
+  {
+    "id": 2023,
+    "code": "Q2023",
+    "question": "What happens when return is executed inside a loop?",
+    "answer": "return exits the entire method immediately, not just the loop, and returns a value if required.",
+    "day": 4,
+    "step": 94,
+    "action": "D004-A05",
+    "status": "introduced",
+    "evidence": "career/day-004/05-control.md"
+  },
+  {
+    "id": 2040,
+    "code": "Q2040",
+    "question": "What is the difference between prefix increment and postfix increment?",
+    "answer": "Postfix increment x++ yields the old value and then increments x. Prefix ++x increments first and yields the new value. As standalone statements both increment once.",
+    "day": 4,
+    "step": 96,
+    "action": "D004-A06",
+    "status": "introduced",
+    "evidence": "career/day-004/06-increment.md"
+  },
+  {
+    "id": 2041,
+    "code": "Q2041",
+    "question": "What is the difference between prefix decrement and postfix decrement?",
+    "answer": "Postfix decrement x-- yields the old value and then decrements. Prefix --x decrements first and yields the new value.",
+    "day": 4,
+    "step": 96,
+    "action": "D004-A06",
+    "status": "introduced",
+    "evidence": "career/day-004/06-increment.md"
+  }
+]

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 39 introduced, 2269 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 50 introduced, 2258 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -58,5 +58,21 @@ Status: 39 introduced, 2269 unmapped, 0 learner-verified. A mapped question is n
 | Q2009 | What is the difference between if, if-else, and an if-else-if ladder in Java? | 74 | Introduced; practice pending |
 | Q2027 | How does Java evaluate chained if-else conditions? | 74 | Introduced; practice pending |
 | Q2028 | What is the difference between a statement and a block in Java? | 74 | Introduced; practice pending |
+
+## Day 004
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2014 | What is the difference between a for loop and a while loop? | 88 | Introduced; practice pending |
+| Q2026 | What is the scope of a variable declared inside a loop or conditional block? | 88 | Introduced; practice pending |
+| Q2016 | When would you choose an enhanced for loop over a traditional for loop? | 90 | Introduced; practice pending |
+| Q2017 | What are the limitations of the enhanced for loop? | 90 | Introduced; practice pending |
+| Q2015 | What is the difference between a while loop and a do-while loop? | 92 | Introduced; practice pending |
+| Q2021 | Can a loop run forever in Java, and what are common ways this happens? | 92 | Introduced; practice pending |
+| Q2018 | What does the break statement do inside a loop? | 94 | Introduced; practice pending |
+| Q2019 | What does the continue statement do inside a loop? | 94 | Introduced; practice pending |
+| Q2023 | What happens when return is executed inside a loop? | 94 | Introduced; practice pending |
+| Q2040 | What is the difference between prefix increment and postfix increment? | 96 | Introduced; practice pending |
+| Q2041 | What is the difference between prefix decrement and postfix decrement? | 96 | Introduced; practice pending |
 
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.

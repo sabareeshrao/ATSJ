@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-003",
+  "revision": "atsj-career-004",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -7,7 +7,9 @@ window.DEEPRESEARCH_DATA={
     "Data modelling": "#77bfad",
     "Java conversions": "#d2b47e",
     "Java operators": "#c5a5e5",
-    "Survey validation": "#84c7b6"
+    "Survey validation": "#84c7b6",
+    "Java loops": "#b5a5e7",
+    "Batch validation": "#72b7cc"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -16,7 +18,9 @@ window.DEEPRESEARCH_DATA={
     "Data modelling": "Typed survey fields and literals",
     "Java conversions": "Numeric conversions and type experiments",
     "Java operators": "Arithmetic, comparisons and boolean evaluation",
-    "Survey validation": "Input checks, QA feedback and regression testing"
+    "Survey validation": "Input checks, QA feedback and regression testing",
+    "Java loops": "Array traversal and control flow",
+    "Batch validation": "Reuse validator and aggregate results"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -742,6 +746,244 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D003-A13"
         }
       ]
+    },
+    "career/day-004/01-assignment.md": {
+      "primary": "Batch validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Review ATSJ-004 batch validation requirements",
+          "domain": "Batch validation",
+          "kind": "declaration",
+          "comment": "Review ATSJ-004 batch validation requirements",
+          "anchor": "Day 004 · 09:00",
+          "status": "Development action",
+          "lessonId": "D004-A01"
+        }
+      ]
+    },
+    "career/day-004/02-indexed-loop.md": {
+      "primary": "Java loops",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Introduce a fixed array and indexed for loop",
+          "domain": "Java loops",
+          "kind": "declaration",
+          "comment": "Introduce a fixed array and indexed for loop",
+          "anchor": "Day 004 · 09:25",
+          "status": "Development action",
+          "lessonId": "D004-A02"
+        }
+      ]
+    },
+    "career/day-004/03-enhanced-for.md": {
+      "primary": "Java loops",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Choose enhanced for when the index is unnecessary",
+          "domain": "Java loops",
+          "kind": "declaration",
+          "comment": "Choose enhanced for when the index is unnecessary",
+          "anchor": "Day 004 · 10:00",
+          "status": "Development action",
+          "lessonId": "D004-A03"
+        }
+      ]
+    },
+    "career/day-004/04-while.md": {
+      "primary": "Java loops",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Compare while and do-while with bounded examples",
+          "domain": "Java loops",
+          "kind": "declaration",
+          "comment": "Compare while and do-while with bounded examples",
+          "anchor": "Day 004 · 10:35",
+          "status": "Development action",
+          "lessonId": "D004-A04"
+        }
+      ]
+    },
+    "career/day-004/05-control.md": {
+      "primary": "Java loops",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Understand break, continue and return",
+          "domain": "Java loops",
+          "kind": "declaration",
+          "comment": "Understand break, continue and return",
+          "anchor": "Day 004 · 11:10",
+          "status": "Development action",
+          "lessonId": "D004-A05"
+        }
+      ]
+    },
+    "career/day-004/06-increment.md": {
+      "primary": "Java loops",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Trace prefix and postfix changes",
+          "domain": "Java loops",
+          "kind": "declaration",
+          "comment": "Trace prefix and postfix changes",
+          "anchor": "Day 004 · 11:45",
+          "status": "Development action",
+          "lessonId": "D004-A06"
+        }
+      ]
+    },
+    "career/project/src/SurveyBatch.java": {
+      "primary": "Batch validation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Implement reusable count-batch processing",
+          "domain": "Batch validation",
+          "kind": "method",
+          "comment": "Implement reusable count-batch processing",
+          "anchor": "Day 004 · 13:10",
+          "status": "Development action",
+          "lessonId": "D004-A07"
+        }
+      ]
+    },
+    "career/day-004/setup/01-run-batch.ps1": {
+      "primary": "Batch validation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Compile with the existing validator and run the batch",
+          "domain": "Batch validation",
+          "kind": "declaration",
+          "comment": "Compile with the existing validator and run the batch",
+          "anchor": "Day 004 · 13:45",
+          "status": "Reference execution verified",
+          "lessonId": "D004-A08"
+        }
+      ]
+    },
+    "career/day-004/07-qa-cases.md": {
+      "primary": "Batch validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Review QA batch edge cases",
+          "domain": "Batch validation",
+          "kind": "declaration",
+          "comment": "Review QA batch edge cases",
+          "anchor": "Day 004 · 14:10",
+          "status": "Development action",
+          "lessonId": "D004-A09"
+        }
+      ]
+    },
+    "career/project/src/SurveyBatchTest.java": {
+      "primary": "Batch validation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Add nine regression assertions",
+          "domain": "Batch validation",
+          "kind": "method",
+          "comment": "Add nine regression assertions",
+          "anchor": "Day 004 · 14:35",
+          "status": "Development action",
+          "lessonId": "D004-A10"
+        }
+      ]
+    },
+    "career/project/src/LoopChecks.java": {
+      "primary": "Java loops",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Implement executable loop behavior experiments",
+          "domain": "Java loops",
+          "kind": "method",
+          "comment": "Implement executable loop behavior experiments",
+          "anchor": "Day 004 · 15:05",
+          "status": "Development action",
+          "lessonId": "D004-A11"
+        }
+      ]
+    },
+    "career/day-004/setup/02-regression.ps1": {
+      "primary": "Batch validation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Run batch tests and loop experiments",
+          "domain": "Batch validation",
+          "kind": "declaration",
+          "comment": "Run batch tests and loop experiments",
+          "anchor": "Day 004 · 15:30",
+          "status": "Reference execution verified",
+          "lessonId": "D004-A12"
+        }
+      ]
+    },
+    "career/day-004/08-practice.md": {
+      "primary": "Batch validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Complete independent batch exercises",
+          "domain": "Batch validation",
+          "kind": "declaration",
+          "comment": "Complete independent batch exercises",
+          "anchor": "Day 004 · 16:15",
+          "status": "Development action",
+          "lessonId": "D004-A13"
+        }
+      ]
+    },
+    "career/day-004/09-handover.md": {
+      "primary": "Batch validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Record daily handover and review my experience",
+          "domain": "Batch validation",
+          "kind": "declaration",
+          "comment": "Record daily handover and review my experience",
+          "anchor": "Day 004 · 17:00",
+          "status": "Development action",
+          "lessonId": "D004-A14"
+        }
+      ]
     }
   },
   "sections": [
@@ -765,6 +1007,13 @@ window.DEEPRESEARCH_DATA={
       [
         "Java operators",
         "Survey validation"
+      ]
+    ],
+    [
+      "Day 004",
+      [
+        "Java loops",
+        "Batch validation"
       ]
     ]
   ],
@@ -824,6 +1073,25 @@ window.DEEPRESEARCH_DATA={
         "career/day-003/setup/02-run-regression.ps1#L1-L3",
         "career/day-003/07-practice.md#L1-L5",
         "career/day-003/08-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 004 · Loops and batch survey validation",
+      "ids": [
+        "career/day-004/01-assignment.md#L1-L7",
+        "career/day-004/02-indexed-loop.md#L1-L6",
+        "career/day-004/03-enhanced-for.md#L1-L6",
+        "career/day-004/04-while.md#L1-L10",
+        "career/day-004/05-control.md#L1-L11",
+        "career/day-004/06-increment.md#L1-L6",
+        "career/project/src/SurveyBatch.java#L1-L26",
+        "career/day-004/setup/01-run-batch.ps1#L1-L3",
+        "career/day-004/07-qa-cases.md#L1-L6",
+        "career/project/src/SurveyBatchTest.java#L1-L21",
+        "career/project/src/LoopChecks.java#L1-L21",
+        "career/day-004/setup/02-regression.ps1#L1-L4",
+        "career/day-004/08-practice.md#L1-L6",
+        "career/day-004/09-handover.md#L1-L6"
       ]
     }
   ],
@@ -1114,6 +1382,104 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The previous engineering action prepares the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-003/08-handover.md#L1-L4",
+      "to": "career/day-004/01-assignment.md#L1-L7",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/01-assignment.md#L1-L7",
+      "to": "career/day-004/02-indexed-loop.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/02-indexed-loop.md#L1-L6",
+      "to": "career/day-004/03-enhanced-for.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/03-enhanced-for.md#L1-L6",
+      "to": "career/day-004/04-while.md#L1-L10",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/04-while.md#L1-L10",
+      "to": "career/day-004/05-control.md#L1-L11",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/05-control.md#L1-L11",
+      "to": "career/day-004/06-increment.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/06-increment.md#L1-L6",
+      "to": "career/project/src/SurveyBatch.java#L1-L26",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyBatch.java#L1-L26",
+      "to": "career/day-004/setup/01-run-batch.ps1#L1-L3",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/setup/01-run-batch.ps1#L1-L3",
+      "to": "career/day-004/07-qa-cases.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/07-qa-cases.md#L1-L6",
+      "to": "career/project/src/SurveyBatchTest.java#L1-L21",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyBatchTest.java#L1-L21",
+      "to": "career/project/src/LoopChecks.java#L1-L21",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/LoopChecks.java#L1-L21",
+      "to": "career/day-004/setup/02-regression.ps1#L1-L4",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/setup/02-regression.ps1#L1-L4",
+      "to": "career/day-004/08-practice.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-004/08-practice.md#L1-L6",
+      "to": "career/day-004/09-handover.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -1200,7 +1566,35 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-003/07-practice.md",
     "career/day-003/07-practice.md#L1-L5",
     "file:career/day-003/08-handover.md",
-    "career/day-003/08-handover.md#L1-L4"
+    "career/day-003/08-handover.md#L1-L4",
+    "file:career/day-004/01-assignment.md",
+    "career/day-004/01-assignment.md#L1-L7",
+    "file:career/day-004/02-indexed-loop.md",
+    "career/day-004/02-indexed-loop.md#L1-L6",
+    "file:career/day-004/03-enhanced-for.md",
+    "career/day-004/03-enhanced-for.md#L1-L6",
+    "file:career/day-004/04-while.md",
+    "career/day-004/04-while.md#L1-L10",
+    "file:career/day-004/05-control.md",
+    "career/day-004/05-control.md#L1-L11",
+    "file:career/day-004/06-increment.md",
+    "career/day-004/06-increment.md#L1-L6",
+    "file:career/project/src/SurveyBatch.java",
+    "career/project/src/SurveyBatch.java#L1-L26",
+    "file:career/day-004/setup/01-run-batch.ps1",
+    "career/day-004/setup/01-run-batch.ps1#L1-L3",
+    "file:career/day-004/07-qa-cases.md",
+    "career/day-004/07-qa-cases.md#L1-L6",
+    "file:career/project/src/SurveyBatchTest.java",
+    "career/project/src/SurveyBatchTest.java#L1-L21",
+    "file:career/project/src/LoopChecks.java",
+    "career/project/src/LoopChecks.java#L1-L21",
+    "file:career/day-004/setup/02-regression.ps1",
+    "career/day-004/setup/02-regression.ps1#L1-L4",
+    "file:career/day-004/08-practice.md",
+    "career/day-004/08-practice.md#L1-L6",
+    "file:career/day-004/09-handover.md",
+    "career/day-004/09-handover.md#L1-L6"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -1286,15 +1680,43 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-003/07-practice.md",
     "career/day-003/07-practice.md#L1-L5",
     "file:career/day-003/08-handover.md",
-    "career/day-003/08-handover.md#L1-L4"
+    "career/day-003/08-handover.md#L1-L4",
+    "file:career/day-004/01-assignment.md",
+    "career/day-004/01-assignment.md#L1-L7",
+    "file:career/day-004/02-indexed-loop.md",
+    "career/day-004/02-indexed-loop.md#L1-L6",
+    "file:career/day-004/03-enhanced-for.md",
+    "career/day-004/03-enhanced-for.md#L1-L6",
+    "file:career/day-004/04-while.md",
+    "career/day-004/04-while.md#L1-L10",
+    "file:career/day-004/05-control.md",
+    "career/day-004/05-control.md#L1-L11",
+    "file:career/day-004/06-increment.md",
+    "career/day-004/06-increment.md#L1-L6",
+    "file:career/project/src/SurveyBatch.java",
+    "career/project/src/SurveyBatch.java#L1-L26",
+    "file:career/day-004/setup/01-run-batch.ps1",
+    "career/day-004/setup/01-run-batch.ps1#L1-L3",
+    "file:career/day-004/07-qa-cases.md",
+    "career/day-004/07-qa-cases.md#L1-L6",
+    "file:career/project/src/SurveyBatchTest.java",
+    "career/project/src/SurveyBatchTest.java#L1-L21",
+    "file:career/project/src/LoopChecks.java",
+    "career/project/src/LoopChecks.java#L1-L21",
+    "file:career/day-004/setup/02-regression.ps1",
+    "career/day-004/setup/02-regression.ps1#L1-L4",
+    "file:career/day-004/08-practice.md",
+    "career/day-004/08-practice.md#L1-L6",
+    "file:career/day-004/09-handover.md",
+    "career/day-004/09-handover.md#L1-L6"
   ],
   "legacyReplayEvents": {},
   "legacyIdMap": {},
   "replayVersion": 4,
   "audit": {
-    "files": 42,
-    "blocks": 42,
-    "steps": 84
+    "files": 56,
+    "blocks": 56,
+    "steps": 112
   },
   "topics": [
     {
@@ -1506,6 +1928,76 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 003 · Share the end-of-day status and next assignment",
       "startStep": 84,
       "id": "career/day-003/08-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 004 · Review ATSJ-004 batch validation requirements",
+      "startStep": 86,
+      "id": "career/day-004/01-assignment.md#L1-L7"
+    },
+    {
+      "title": "Day 004 · Introduce a fixed array and indexed for loop",
+      "startStep": 88,
+      "id": "career/day-004/02-indexed-loop.md#L1-L6"
+    },
+    {
+      "title": "Day 004 · Choose enhanced for when the index is unnecessary",
+      "startStep": 90,
+      "id": "career/day-004/03-enhanced-for.md#L1-L6"
+    },
+    {
+      "title": "Day 004 · Compare while and do-while with bounded examples",
+      "startStep": 92,
+      "id": "career/day-004/04-while.md#L1-L10"
+    },
+    {
+      "title": "Day 004 · Understand break, continue and return",
+      "startStep": 94,
+      "id": "career/day-004/05-control.md#L1-L11"
+    },
+    {
+      "title": "Day 004 · Trace prefix and postfix changes",
+      "startStep": 96,
+      "id": "career/day-004/06-increment.md#L1-L6"
+    },
+    {
+      "title": "Day 004 · Implement reusable count-batch processing",
+      "startStep": 98,
+      "id": "career/project/src/SurveyBatch.java#L1-L26"
+    },
+    {
+      "title": "Day 004 · Compile with the existing validator and run the batch",
+      "startStep": 100,
+      "id": "career/day-004/setup/01-run-batch.ps1#L1-L3"
+    },
+    {
+      "title": "Day 004 · Review QA batch edge cases",
+      "startStep": 102,
+      "id": "career/day-004/07-qa-cases.md#L1-L6"
+    },
+    {
+      "title": "Day 004 · Add nine regression assertions",
+      "startStep": 104,
+      "id": "career/project/src/SurveyBatchTest.java#L1-L21"
+    },
+    {
+      "title": "Day 004 · Implement executable loop behavior experiments",
+      "startStep": 106,
+      "id": "career/project/src/LoopChecks.java#L1-L21"
+    },
+    {
+      "title": "Day 004 · Run batch tests and loop experiments",
+      "startStep": 108,
+      "id": "career/day-004/setup/02-regression.ps1#L1-L4"
+    },
+    {
+      "title": "Day 004 · Complete independent batch exercises",
+      "startStep": 110,
+      "id": "career/day-004/08-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 004 · Record daily handover and review my experience",
+      "startStep": 112,
+      "id": "career/day-004/09-handover.md#L1-L6"
     }
   ]
 };

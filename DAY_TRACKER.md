@@ -5,12 +5,13 @@
 | 001 | Published | Graduate onboarding and Java environment | 16 | 1–32 | 14 | Not assessed |
 | 002 | Published | Java variables, data types and survey identifiers | 13 | 33–58 | 13 | Not assessed |
 | 003 | Published | Arithmetic, comparisons and conditional survey validation | 13 | 59–84 | 12 | Not assessed |
-| 004 | Planned | Loops and batch survey validation | — | — | — | Not started |
-| 005–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 004 | Published | Loops and batch survey validation | 14 | 85–112 | 11 | Not assessed |
+| 005 | Planned | Arrays, methods and complete survey record modelling | — | — | — | Not started |
+| 006–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 3. Original questions: 2308. Introduced: 39. Unmapped: 2269. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 4. Original questions: 2308. Introduced: 50. Unmapped: 2258. Learner-verified: 0.
 
-See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
+See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
 ## Communication coverage
 
@@ -19,7 +20,12 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 001 | 5 | 2 | 1 | 8 |
 | 002 | 4 | 2 | 1 | 7 |
 | 003 | 9 | 3 | 2 | 14 |
+| 004 | 6 | 2 | 2 | 10 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
 Communication display rule: exact-step arrivals only; the window is hidden on quiet steps, with no earlier messages carried forward. Archive counts are unchanged.
+
+## Personal competency tracking
+
+[My Experience](https://sabareeshrao.github.io/ATSJ/experience/) · [competency registry](experience/skills.json). Learner levels are self-assessed and stored locally; reference results do not establish personal mastery.

@@ -118,5 +118,25 @@ window.TRANSCRIPT_TERMINAL={
       "output",
       "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed"
     ]
+  ],
+  "D004-A08": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "Accepted: 3, rejected: 2\nFirst invalid index: 1"
+    ]
+  ],
+  "D004-A12": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n\nWhile count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1"
+    ]
   ]
 };

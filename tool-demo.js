@@ -1257,6 +1257,405 @@ window.ATSJ_DEMO={
     "day": 3,
     "screen": "Workspace / 08-handover.md",
     "questions": []
+  },
+  "D004-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Batch validation",
+    "path": "career/day-004/01-assignment.md",
+    "title": "Review ATSJ-004 batch validation requirements",
+    "body": "# ATSJ-004 — Batch survey validation\nReuse SurveyValidator from Day 003.\nProcess a sample sequence of image counts.\nOther metadata uses known valid fixtures: bytes=0, latitude=0, longitude=0.\nReport accepted and rejected counts and the first invalid index.\nEmpty batches return zero totals and index -1.\nScope: local count-focused batch experiment; full survey records come later.",
+    "te": "నిన్న ఒక్క survey record ని validate చేయడానికి SurveyValidator తయారు చేశాం. ఇప్పుడు ఒకే పని multiple inputs మీద చేయాలి. ప్రతి count కోసం ఒకే code మళ్లీ మళ్లీ రాయకుండా loop ఉపయోగిస్తాం. ఇప్పటికి count మీద focus చేస్తున్నాం; bytes, coordinates valid fixture values గా ఉంచుతున్నాం. తర్వాత arrays, objects లో పూర్తి survey record ని model చేస్తాం. Empty batch వచ్చినా program fail కాకూడదనేది QA requirement.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 86,
+    "day": 4,
+    "screen": "Workspace / 01-assignment.md",
+    "questions": []
+  },
+  "D004-A02": {
+    "time": "09:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Java loops",
+    "path": "career/day-004/02-indexed-loop.md",
+    "title": "Introduce a fixed array and indexed for loop",
+    "body": "int[] counts = {120, 0, 75, -1, 42};\nfor (int i = 0; i < counts.length; i++) {\n    System.out.println(i + \": \" + counts[i]);\n}\n// Array indices run from 0 to length - 1.\n// i is local to the loop.",
+    "te": "ఇప్పుడు ఐదు counts ని int array లో ఉంచాం. Array length 5 అయినా చివరి index 4. for loop లో initialization ఒక్కసారి, condition ప్రతి iteration ముందు, update iteration తర్వాత జరుగుతుంది. i < counts.length వల్ల valid indexes మాత్రమే access అవుతాయి. i variable loop బయట available ఉండదు. First invalid record ఏ position లో ఉందో తెలుసుకోవడానికి indexed loop ఉపయోగపడుతుంది.",
+    "qs": [
+      [
+        2014,
+        "A for loop groups initialization, condition and update, and is convenient when iteration is count- or index-based. A while loop tests a condition before each iteration and is useful when termination depends on changing state."
+      ],
+      [
+        2026,
+        "A local variable declared in a loop initializer or block is accessible only within its defined scope. A for-loop initializer variable is not available after that loop."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 88,
+    "day": 4,
+    "screen": "IntelliJ IDEA / 02-indexed-loop.md",
+    "questions": [
+      {
+        "id": 2014,
+        "code": "Q2014",
+        "question": "What is the difference between a for loop and a while loop?",
+        "answer": "A for loop groups initialization, condition and update, and is convenient when iteration is count- or index-based. A while loop tests a condition before each iteration and is useful when termination depends on changing state.",
+        "day": 4,
+        "step": 88,
+        "action": "D004-A02",
+        "status": "introduced",
+        "evidence": "career/day-004/02-indexed-loop.md"
+      },
+      {
+        "id": 2026,
+        "code": "Q2026",
+        "question": "What is the scope of a variable declared inside a loop or conditional block?",
+        "answer": "A local variable declared in a loop initializer or block is accessible only within its defined scope. A for-loop initializer variable is not available after that loop.",
+        "day": 4,
+        "step": 88,
+        "action": "D004-A02",
+        "status": "introduced",
+        "evidence": "career/day-004/02-indexed-loop.md"
+      }
+    ]
+  },
+  "D004-A03": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Java loops",
+    "path": "career/day-004/03-enhanced-for.md",
+    "title": "Choose enhanced for when the index is unnecessary",
+    "body": "int accepted = 0;\nfor (int count : counts) {\n    if (count > 0) accepted++;\n}\n// Enhanced for traverses array elements directly.\n// Reassigning count does not modify the array element.",
+    "te": "మొత్తం valid counts ఎన్ని ఉన్నాయో తెలుసుకోవడానికి index అవసరం లేదు. Enhanced for ప్రతి element value ని count అనే local variable లో ఇస్తుంది. Code చిన్నగా readable గా ఉంటుంది. కానీ original array element ని replace చేయాలి లేదా index కావాలి అంటే indexed loop అవసరం. Primitive count variable మార్చినంత మాత్రాన array లో ఉన్న value మారదు.",
+    "qs": [
+      [
+        2016,
+        "Use enhanced for when you need each array or Iterable element and do not need its index, custom traversal or element replacement."
+      ],
+      [
+        2017,
+        "Enhanced for does not expose an index directly. Reassigning the iteration variable does not replace the element; custom stepping or structural changes usually require another approach."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 90,
+    "day": 4,
+    "screen": "IntelliJ IDEA / 03-enhanced-for.md",
+    "questions": [
+      {
+        "id": 2016,
+        "code": "Q2016",
+        "question": "When would you choose an enhanced for loop over a traditional for loop?",
+        "answer": "Use enhanced for when you need each array or Iterable element and do not need its index, custom traversal or element replacement.",
+        "day": 4,
+        "step": 90,
+        "action": "D004-A03",
+        "status": "introduced",
+        "evidence": "career/day-004/03-enhanced-for.md"
+      },
+      {
+        "id": 2017,
+        "code": "Q2017",
+        "question": "What are the limitations of the enhanced for loop?",
+        "answer": "Enhanced for does not expose an index directly. Reassigning the iteration variable does not replace the element; custom stepping or structural changes usually require another approach.",
+        "day": 4,
+        "step": 90,
+        "action": "D004-A03",
+        "status": "introduced",
+        "evidence": "career/day-004/03-enhanced-for.md"
+      }
+    ]
+  },
+  "D004-A04": {
+    "time": "10:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Java loops",
+    "path": "career/day-004/04-while.md",
+    "title": "Compare while and do-while with bounded examples",
+    "body": "int i = 0;\nwhile (i < 3) {\n    i++;\n}\nint attempts = 0;\ndo {\n    attempts++;\n} while (attempts < 0);\n// while can execute zero times; do-while executes at least once.\n// Ensure the condition can become false.",
+    "te": "while loop లో condition ముందే check అవుతుంది. do-while లో body ఒకసారి execute అయిన తర్వాత condition check అవుతుంది. ఉదాహరణకి కనీసం ఒకసారి diagnostic attempt చేయాలంటే do-while useful. కానీ actual retries కి maximum limit, error handling అవసరం. Counter update చేయడం మర్చిపోతే condition ఎప్పటికీ false కాకపోవచ్చు. ఈరోజు bounded local examples మాత్రమే run చేస్తున్నాం.",
+    "qs": [
+      [
+        2015,
+        "while checks its condition before the body, so it may execute zero times. do-while checks after the body, so it executes at least once."
+      ],
+      [
+        2021,
+        "Yes. A loop can run indefinitely when its condition never becomes false, an update is missing, or it intentionally uses while(true). Define a termination condition for bounded work."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 92,
+    "day": 4,
+    "screen": "IntelliJ IDEA / 04-while.md",
+    "questions": [
+      {
+        "id": 2015,
+        "code": "Q2015",
+        "question": "What is the difference between a while loop and a do-while loop?",
+        "answer": "while checks its condition before the body, so it may execute zero times. do-while checks after the body, so it executes at least once.",
+        "day": 4,
+        "step": 92,
+        "action": "D004-A04",
+        "status": "introduced",
+        "evidence": "career/day-004/04-while.md"
+      },
+      {
+        "id": 2021,
+        "code": "Q2021",
+        "question": "Can a loop run forever in Java, and what are common ways this happens?",
+        "answer": "Yes. A loop can run indefinitely when its condition never becomes false, an update is missing, or it intentionally uses while(true). Define a termination condition for bounded work.",
+        "day": 4,
+        "step": 92,
+        "action": "D004-A04",
+        "status": "introduced",
+        "evidence": "career/day-004/04-while.md"
+      }
+    ]
+  },
+  "D004-A05": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Java loops",
+    "path": "career/day-004/05-control.md",
+    "title": "Understand break, continue and return",
+    "body": "for (int count : counts) {\n    if (count <= 0) continue;\n    System.out.println(count);\n}\nfor (int count : counts) {\n    if (count <= 0) break;\n    System.out.println(count);\n}\n// continue skips the remainder of this iteration.\n// break exits the nearest loop.\n// return exits the entire method.",
+    "te": "Invalid count వస్తే processing మొత్తాన్ని stop చేయాలా, లేక ఆ record skip చేసి మిగతావి process చేయాలా? Requirement మీద ఆధారపడి ఉంటుంది. Summary కోసం continue వాడతాం. First invalid index కోసం method నుంచి return చేస్తాం. break అయితే loop మాత్రమే ముగుస్తుంది; method లో తర్వాత code run అవుతుంది. ఈ మూడు control-flow statements మధ్య తేడా batch processing లో చాలా ముఖ్యం.",
+    "qs": [
+      [
+        2018,
+        "break exits the nearest enclosing loop or switch; control resumes after it."
+      ],
+      [
+        2019,
+        "continue skips the remainder of the current iteration and proceeds to the next iteration, including the for-loop update if applicable."
+      ],
+      [
+        2023,
+        "return exits the entire method immediately, not just the loop, and returns a value if required."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 94,
+    "day": 4,
+    "screen": "IntelliJ IDEA / 05-control.md",
+    "questions": [
+      {
+        "id": 2018,
+        "code": "Q2018",
+        "question": "What does the break statement do inside a loop?",
+        "answer": "break exits the nearest enclosing loop or switch; control resumes after it.",
+        "day": 4,
+        "step": 94,
+        "action": "D004-A05",
+        "status": "introduced",
+        "evidence": "career/day-004/05-control.md"
+      },
+      {
+        "id": 2019,
+        "code": "Q2019",
+        "question": "What does the continue statement do inside a loop?",
+        "answer": "continue skips the remainder of the current iteration and proceeds to the next iteration, including the for-loop update if applicable.",
+        "day": 4,
+        "step": 94,
+        "action": "D004-A05",
+        "status": "introduced",
+        "evidence": "career/day-004/05-control.md"
+      },
+      {
+        "id": 2023,
+        "code": "Q2023",
+        "question": "What happens when return is executed inside a loop?",
+        "answer": "return exits the entire method immediately, not just the loop, and returns a value if required.",
+        "day": 4,
+        "step": 94,
+        "action": "D004-A05",
+        "status": "introduced",
+        "evidence": "career/day-004/05-control.md"
+      }
+    ]
+  },
+  "D004-A06": {
+    "time": "11:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Java loops",
+    "path": "career/day-004/06-increment.md",
+    "title": "Trace prefix and postfix changes",
+    "body": "int n = 2;\nint before = n++; // before=2, n=3\nint after = ++n;  // after=4, n=4\nint old = n--;    // old=4, n=3\nint next = --n;   // next=2, n=2\n// Standalone n++ and ++n both increment n once.",
+    "te": "Counter update లో n++ తరచుగా కనిపిస్తుంది. Standalone statement గా ++n కూడా అదే increment చేస్తుంది. కానీ expression లో old value కావాలా updated value కావాలా అనేది prefix/postfix నిర్ణయిస్తుంది. Decrement కూడా అదే pattern. Complex expression లో multiple increments పెట్టడం కంటే clear separate statements రాయడం మంచిది.",
+    "qs": [
+      [
+        2040,
+        "Postfix increment x++ yields the old value and then increments x. Prefix ++x increments first and yields the new value. As standalone statements both increment once."
+      ],
+      [
+        2041,
+        "Postfix decrement x-- yields the old value and then decrements. Prefix --x decrements first and yields the new value."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 96,
+    "day": 4,
+    "screen": "IntelliJ IDEA / 06-increment.md",
+    "questions": [
+      {
+        "id": 2040,
+        "code": "Q2040",
+        "question": "What is the difference between prefix increment and postfix increment?",
+        "answer": "Postfix increment x++ yields the old value and then increments x. Prefix ++x increments first and yields the new value. As standalone statements both increment once.",
+        "day": 4,
+        "step": 96,
+        "action": "D004-A06",
+        "status": "introduced",
+        "evidence": "career/day-004/06-increment.md"
+      },
+      {
+        "id": 2041,
+        "code": "Q2041",
+        "question": "What is the difference between prefix decrement and postfix decrement?",
+        "answer": "Postfix decrement x-- yields the old value and then decrements. Prefix --x decrements first and yields the new value.",
+        "day": 4,
+        "step": 96,
+        "action": "D004-A06",
+        "status": "introduced",
+        "evidence": "career/day-004/06-increment.md"
+      }
+    ]
+  },
+  "D004-A07": {
+    "time": "13:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Batch validation",
+    "path": "career/project/src/SurveyBatch.java",
+    "title": "Implement reusable count-batch processing",
+    "body": "public class SurveyBatch {\n    public static int[] summarize(int[] counts) {\n        int accepted = 0, rejected = 0;\n        for (int count : counts) {\n            String status = SurveyValidator.validate(count, 0L, 0.0, 0.0);\n            if (!status.equals(\"VALID\")) {\n                rejected++;\n                continue;\n            }\n            accepted++;\n        }\n        return new int[]{accepted, rejected};\n    }\n    public static int firstInvalid(int[] counts) {\n        for (int i = 0; i < counts.length; i++) {\n            if (counts[i] <= 0) return i;\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        int[] counts = {120, 0, 75, -1, 42};\n        int[] result = summarize(counts);\n        System.out.println(\"Accepted: \" + result[0] + \", rejected: \" + result[1]);\n        System.out.println(\"First invalid index: \" + firstInvalid(counts));\n    }\n}",
+    "te": "ఇప్పుడు enhanced for ద్వారా ప్రతి count ని Day 003 validator కి పంపుతున్నాం. Valid కాకపోతే rejected counter increment చేసి continue చేస్తాం. Valid అయితే accepted counter పెరుగుతుంది. మొదటి invalid index కోసం indexed loop ఉపయోగించాం. ఎలాంటి invalid value లేకపోతే -1 return చేస్తాం. Summary array లో position 0 accepted, position 1 rejected అనే simple contract పెట్టాం. తర్వాత proper result class తో ఈ positional contract replace చేయవచ్చు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 98,
+    "day": 4,
+    "screen": "IntelliJ IDEA / SurveyBatch.java",
+    "questions": []
+  },
+  "D004-A08": {
+    "time": "13:45",
+    "app": "PowerShell",
+    "domain": "Batch validation",
+    "path": "career/day-004/setup/01-run-batch.ps1",
+    "title": "Compile with the existing validator and run the batch",
+    "body": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyBatch.java\njava -cp out SurveyBatch",
+    "te": "Output లో accepted 3, rejected 2 వచ్చింది. Input లో 0, -1 invalid కాబట్టి వాటిని skip చేశాం; మిగతా values కూడా process అయ్యాయి. First invalid index 1 అంటే రెండవ element. Day 003 code ని duplicate చేయకుండా reuse చేశాం. ఇప్పుడు normal sample పని చేసింది కాబట్టి empty array, all-invalid batch కూడా check చేయాలి.",
+    "qs": [],
+    "result": "Accepted: 3, rejected: 2\nFirst invalid index: 1",
+    "verified": true,
+    "step": 100,
+    "day": 4,
+    "screen": "PowerShell / 01-run-batch.ps1",
+    "questions": []
+  },
+  "D004-A09": {
+    "time": "14:10",
+    "app": "Workspace",
+    "domain": "Batch validation",
+    "path": "career/day-004/07-qa-cases.md",
+    "title": "Review QA batch edge cases",
+    "body": "QA checklist:\n- Empty array: [0, 0], first invalid = -1.\n- All invalid: accepted 0, rejected equal to length.\n- Mixed: accepted + rejected = length.\n- First invalid: zero-based index; all valid returns -1.\n- Null array is outside today's input contract; document it rather than silently masking it.",
+    "te": "QA ఇప్పుడు normal sample తో ఆగడం లేదు. Empty input వచ్చినప్పుడు loop execute కాకపోయినా counters zero గా ఉండాలి. All-invalid batch లో accepted zero అవ్వాలి. Null array కి ఈరోజు contract లేదు; అది empty array తో ఒకటే కాదు. Requirements లో scope clear గా document చేయడం అవసరం. తర్వాత input validation మరియు collection design లో null handling కి తిరిగి వస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 102,
+    "day": 4,
+    "screen": "Workspace / 07-qa-cases.md",
+    "questions": []
+  },
+  "D004-A10": {
+    "time": "14:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Batch validation",
+    "path": "career/project/src/SurveyBatchTest.java",
+    "title": "Add nine regression assertions",
+    "body": "public class SurveyBatchTest {\n    private static void check(String label, int expected, int actual) {\n        if (expected != actual) throw new AssertionError(label + \": \" + actual);\n        System.out.println(\"PASS \" + label);\n    }\n    public static void main(String[] args) {\n        int[] mixed = SurveyBatch.summarize(new int[]{120, 0, 75, -1, 42});\n        check(\"mixed accepted\", 3, mixed[0]);\n        check(\"mixed rejected\", 2, mixed[1]);\n        int[] empty = SurveyBatch.summarize(new int[]{});\n        check(\"empty accepted\", 0, empty[0]);\n        check(\"empty rejected\", 0, empty[1]);\n        int[] invalid = SurveyBatch.summarize(new int[]{0, -1});\n        check(\"all invalid accepted\", 0, invalid[0]);\n        check(\"all invalid rejected\", 2, invalid[1]);\n        check(\"first invalid\", 1, SurveyBatch.firstInvalid(new int[]{3, 0, -1}));\n        check(\"all valid\", -1, SurveyBatch.firstInvalid(new int[]{1, 2}));\n        check(\"empty search\", -1, SurveyBatch.firstInvalid(new int[]{}));\n        System.out.println(\"9 checks passed\");\n    }\n}",
+    "te": "Test harness లో expected result actual result తో compare చేస్తున్నాం. Empty batch, all invalid, mixed, first invalid, all valid, empty search అన్నీ verify చేస్తున్నాం. AssertionError వస్తే label వల్ల ఏ case fail అయ్యిందో తెలుస్తుంది. ప్రతి test independent input వాడుతోంది. ఈ approach వల్ల తర్వాత implementation మార్చినా behavior preserve అయ్యిందో check చేయవచ్చు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 104,
+    "day": 4,
+    "screen": "IntelliJ IDEA / SurveyBatchTest.java",
+    "questions": []
+  },
+  "D004-A11": {
+    "time": "15:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Java loops",
+    "path": "career/project/src/LoopChecks.java",
+    "title": "Implement executable loop behavior experiments",
+    "body": "public class LoopChecks {\n    public static void main(String[] args) {\n        int i = 0;\n        while (i < 3) i++;\n        System.out.println(\"While count: \" + i);\n        int attempts = 0;\n        do { attempts++; } while (attempts < 0);\n        System.out.println(\"Do-while attempts: \" + attempts);\n        int n = 2;\n        System.out.println(\"Postfix: \" + n++ + \", now: \" + n);\n        System.out.println(\"Prefix: \" + ++n + \", now: \" + n);\n        System.out.println(\"Post-decrement: \" + n-- + \", now: \" + n);\n        System.out.println(\"Pre-decrement: \" + --n + \", now: \" + n);\n        int visited = 0;\n        for (int count : new int[]{3, 0, 5}) {\n            if (count == 0) break;\n            visited++;\n        }\n        System.out.println(\"Visited before break: \" + visited);\n    }\n}",
+    "te": "ఇప్పుడు while, do-while, prefix, postfix, break concepts ని separate runnable class లో verify చేద్దాం. while మూడు iterations తర్వాత stop అవుతుంది. do-while condition false అయినా body ఒకసారి run అవుతుంది. Prefix, postfix output values track చేస్తే state change అర్థమవుతుంది. Break example లో zero కనిపించగానే loop exit అవుతుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 106,
+    "day": 4,
+    "screen": "IntelliJ IDEA / LoopChecks.java",
+    "questions": []
+  },
+  "D004-A12": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Batch validation",
+    "path": "career/day-004/setup/02-regression.ps1",
+    "title": "Run batch tests and loop experiments",
+    "body": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java\njava -cp out SurveyBatchTest\njava -cp out LoopChecks",
+    "te": "అన్ని తొమ్మిది assertions pass అయ్యాయి. LoopChecks output ద్వారా counter evaluation order కూడా confirm అయింది. Reference output ని handover లో record చేయాలి. మీ local practice లో కొత్త array values పెట్టి predict చేసి run చేయండి. Test results చూడడం మాత్రమే mastery కాదు; ఎందుకు ఆ output వచ్చిందో explain చేయగలగాలి.",
+    "qs": [],
+    "result": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n\nWhile count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1",
+    "verified": true,
+    "step": 108,
+    "day": 4,
+    "screen": "PowerShell / 02-regression.ps1",
+    "questions": []
+  },
+  "D004-A13": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Batch validation",
+    "path": "career/day-004/08-practice.md",
+    "title": "Complete independent batch exercises",
+    "body": "Use counts {5, -2, 8, 0, 9}.\nPredict summary and first invalid index before executing.\nWrite a while-loop equivalent of the indexed traversal.\nExplain break versus continue using the same array.\nAdd a test for an invalid first element.\nKeep the reference implementation unchanged.",
+    "te": "ఇప్పుడు మీరే కొత్త batch తీసుకుని result predict చేయండి. తర్వాత run చేసి prediction తో compare చేయండి. for loop ని while తో మార్చేటప్పుడు initialization, condition, update అన్నీ సరిగ్గా ఉన్నాయో చూడండి. Invalid first element case ని test గా add చేయండి. ఇలా independently code modify చేసి evidence collect చేయడం వల్ల confidence పెరుగుతుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 110,
+    "day": 4,
+    "screen": "Workspace / 08-practice.md",
+    "questions": []
+  },
+  "D004-A14": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Batch validation",
+    "path": "career/day-004/09-handover.md",
+    "title": "Record daily handover and review my experience",
+    "body": "Delivered: SurveyBatch, SurveyBatchTest and LoopChecks.\nReference: 9 batch assertions passed; loop experiments executed.\nScope: count-focused batches with valid fixture metadata; null arrays outside contract.\nLearner assessment: pending.\nNext: arrays, methods and complete survey record modelling.\nOpen My Experience to review today's competencies and record independent progress.",
+    "te": "ఈరోజు ఒక్క record నుంచి multiple inputs process చేసే దశకు వచ్చాం. Existing validator reuse చేశాం, loops ద్వారా summary మరియు first invalid index calculate చేశాం, QA cases verify చేశాం. My Experience dashboard లో ఈరోజు introduce అయిన skills కనిపిస్తాయి. మీరు independently explain లేదా implement చేయగలిగిన skill కి మాత్రమే appropriate level select చేయండి. రేపు complete survey records ని model చేయడానికి foundation extend చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 112,
+    "day": 4,
+    "screen": "Workspace / 09-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -1292,6 +1691,17 @@ window.ATSJ_DAYS=[
     "status": "published",
     "learner": "not assessed",
     "communications": 14
+  },
+  {
+    "day": 4,
+    "title": "Loops and batch survey validation",
+    "start": 85,
+    "end": 112,
+    "actions": 14,
+    "questions": 11,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 10
   }
 ];
 

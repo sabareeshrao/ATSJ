@@ -21,3 +21,5 @@ English-only project communication replay. Events appear only at their exact rep
 - [Day 001](day-001.md) — 8 records
 - [Day 002](day-002.md) — 7 records
 - [Day 003](day-003.md) — 14 records
+
+- [Day 004](day-004.md) — 10 records
