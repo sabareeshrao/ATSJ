@@ -39,5 +39,13 @@
       112
     ],
     "reason": "Equivalent static-to-instance access questions; original IDs and wording retained."
+  },
+  {
+    "canonical": 218,
+    "ids": [
+      218,
+      219
+    ],
+    "reason": "Related yes/how immutable-class prompts share a complete explanation; both original wordings retained."
   }
 ]

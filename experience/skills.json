@@ -292,7 +292,14 @@
       "category": "Core Java",
       "name": "Define object state using instance fields and constructors",
       "step": 58,
-      "proof": "Create two independent records; explain this, shadowing and final initialization."
+      "proof": "Create two independent records; explain this, shadowing and final initialization.",
+      "additionalEvidence": [
+        {
+          "day": 6,
+          "step": 72,
+          "proof": "Extend constructor modelling with private access and validated factory."
+        }
+      ]
     },
     {
       "id": "SK-0035",
@@ -300,7 +307,14 @@
       "category": "Core Java",
       "name": "Allocate and populate reference arrays",
       "step": 59,
-      "proof": "Explain default null slots and distinguish capacity from populated elements."
+      "proof": "Explain default null slots and distinguish capacity from populated elements.",
+      "additionalEvidence": [
+        {
+          "day": 6,
+          "step": 77,
+          "proof": "Trace reference-array allocation and compaction."
+        }
+      ]
     },
     {
       "id": "SK-0036",
@@ -340,7 +354,62 @@
       "category": "Debugging & QA",
       "name": "Verify a null-input contract with an expected exception",
       "step": 67,
-      "proof": "Assert the exception type/message and distinguish null arrays from empty arrays."
+      "proof": "Assert the exception type/message and distinguish null arrays from empty arrays.",
+      "additionalEvidence": [
+        {
+          "day": 6,
+          "step": 79,
+          "proof": "Check exception types and exact messages at the construction boundary."
+        }
+      ]
+    },
+    {
+      "id": "SK-0041",
+      "day": 6,
+      "category": "Core Java",
+      "name": "Encapsulate immutable state with private final fields",
+      "step": 72,
+      "proof": "Explain field vs class final, private visibility and why this model needs no setters."
+    },
+    {
+      "id": "SK-0042",
+      "day": 6,
+      "category": "Development",
+      "name": "Enforce domain invariants through a validated factory",
+      "step": 72,
+      "proof": "Demonstrate that invalid raw input cannot create an accepted object through from()."
+    },
+    {
+      "id": "SK-0043",
+      "day": 6,
+      "category": "Debugging & QA",
+      "name": "Interpret a private-member compiler diagnostic",
+      "step": 74,
+      "proof": "Reproduce direct private access in an isolated fixture and identify the failing line."
+    },
+    {
+      "id": "SK-0044",
+      "day": 6,
+      "category": "Core Java",
+      "name": "Expose read-only accessor methods and derived behavior",
+      "step": 75,
+      "proof": "Use getters and averageBytes without direct field access; explain return types."
+    },
+    {
+      "id": "SK-0045",
+      "day": 6,
+      "category": "Development",
+      "name": "Compact filtered reference arrays using Arrays.copyOf",
+      "step": 77,
+      "proof": "Trace size vs capacity and verify preserved order and no padding."
+    },
+    {
+      "id": "SK-0046",
+      "day": 6,
+      "category": "Debugging & QA",
+      "name": "Test validated-construction invariants and prior compatibility",
+      "step": 79,
+      "proof": "Assert exact rejection codes and rerun the previous suite without modifying its source."
     }
   ],
   "reviews": [
@@ -413,6 +482,20 @@
         "Outlook"
       ],
       "task": "Create independent mixed full-record inputs and verify null-first and empty-array cases."
+    },
+    {
+      "day": 6,
+      "achievement": "Encapsulated validated model, public read API and compact import implemented; 12 new and 10 previous assertions passed.",
+      "next": "Method and constructor overloading, explicit defaults and reusable API design",
+      "reference": "Private-access compiler error; corrected accessor output; compact import; 12 new and 10 prior checks",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create independent invalid construction and mixed import cases; verify exact messages and order."
     }
   ],
   "technologies": [

@@ -628,5 +628,113 @@
     "day": 5,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Separate raw input from accepted domain data",
+    "step": 71,
+    "path": "career/day-006/01-contract.md",
+    "day": 6,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement private state and validated factory construction",
+    "step": 72,
+    "path": "career/project/src/AcceptedSurvey.java",
+    "day": 6,
+    "time": "09:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a negative example of direct private-field access",
+    "step": 73,
+    "path": "career/project/fixtures/PrivateAccessDraft.java",
+    "day": 6,
+    "time": "10:10",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile the model and reproduce a private-access diagnostic",
+    "step": 74,
+    "path": "career/day-006/setup/01-private-check.ps1",
+    "day": 6,
+    "time": "10:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Use read-only getters and a domain operation",
+    "step": 75,
+    "path": "career/project/src/AcceptedSurveyDemo.java",
+    "day": 6,
+    "time": "11:10",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Verify the corrected accessor calls and computed output",
+    "step": 76,
+    "path": "career/day-006/setup/02-run-accessors.ps1",
+    "day": 6,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Collect validated objects into a compact result array",
+    "step": 77,
+    "path": "career/project/src/AcceptedSurveyImport.java",
+    "day": 6,
+    "time": "13:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Trace an import containing both valid and invalid raw records",
+    "step": 78,
+    "path": "career/project/src/AcceptedImportDemo.java",
+    "day": 6,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write acceptance, invariant and compact-array regression checks",
+    "step": 79,
+    "path": "career/project/src/AcceptedSurveyTest.java",
+    "day": 6,
+    "time": "14:45",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run the import and verify both new and previous regression suites",
+    "step": 80,
+    "path": "career/day-006/setup/03-regression.ps1",
+    "day": 6,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Design independent invariant and access-control experiments",
+    "step": 81,
+    "path": "career/day-006/02-practice.md",
+    "day": 6,
+    "time": "16:15",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record the validated-model delivery and review personal skills",
+    "step": 82,
+    "path": "career/day-006/03-handover.md",
+    "day": 6,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

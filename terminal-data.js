@@ -792,5 +792,155 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D006-A04": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "ls out/AcceptedSurvey.class"
+    ],
+    [
+      "output",
+      "out/AcceptedSurvey.class"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out fixtures/PrivateAccessDraft.java"
+    ],
+    [
+      "error",
+      "fixtures/PrivateAccessDraft.java:4: error: id has private access in AcceptedSurvey\n        System.out.println(survey.id);\n                                 ^\n1 error"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D006-A06": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/AcceptedSurveyDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out AcceptedSurveyDemo"
+    ],
+    [
+      "output",
+      "ID: SUR-301\nCount: 2\nBytes: 5\nCoordinates: 0.0, 0.0\nAverage: 2.5"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D006-A10": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/AcceptedSurveyImport.java src/AcceptedImportDemo.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out AcceptedImportDemo"
+    ],
+    [
+      "output",
+      "Accepted array length: 2\nSUR-301 | average bytes: 2.5\nSUR-303 | average bytes: 2.5\nDirect construction rejected: INVALID_LATITUDE"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out AcceptedSurveyTest"
+    ],
+    [
+      "output",
+      "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out FullSurveyBatchTest"
+    ],
+    [
+      "output",
+      "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

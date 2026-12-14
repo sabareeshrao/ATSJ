@@ -631,6 +631,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Hi Arjun,\nThe full-record model, guarded validator and named batch summary are available. Reference runs reproduced the null-slot failure and verified the correction with ten passing checks. Independent local practice is pending. Next: encapsulation and stronger record contracts.\nRegards,\nGraduate Developer",
       "to": "Arjun; CC: Priya, Rahul",
       "relatedAction": "Review Day 005 delivery and personal competencies"
+    },
+    {
+      "id": "COM-049",
+      "day": 6,
+      "step": 71,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up",
+      "body": "The raw record must remain usable for diagnostics. Introduce a separate accepted-domain model rather than changing the previous constructor contract.",
+      "to": "Engineering team",
+      "relatedAction": "Separate raw input from accepted domain data"
+    },
+    {
+      "id": "COM-050",
+      "day": 6,
+      "step": 71,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-006 acceptance criteria",
+      "body": "Hi,\nDownstream processing should receive validated survey objects only. Preserve the original status codes, input order and the distinction between empty and null batches. Invalid data must remain representable in the raw model.\nThanks,\nSneha",
+      "to": "You; CC: Arjun, Rahul",
+      "relatedAction": "Separate raw input from accepted domain data"
+    },
+    {
+      "id": "COM-051",
+      "day": 6,
+      "step": 72,
+      "time": "09:35",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Construction boundary",
+      "body": "Use a private constructor and one validated factory. Do not add setters that could invalidate accepted state after construction.",
+      "to": "Engineering team",
+      "relatedAction": "Implement private state and validated factory construction"
+    },
+    {
+      "id": "COM-052",
+      "day": 6,
+      "step": 74,
+      "time": "10:35",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Negative compiler evidence",
+      "body": "The fixture failed with 'id has private access in AcceptedSurvey' at line 4. Keep this source outside src/ so the normal build is unaffected.",
+      "to": "Engineering team",
+      "relatedAction": "Compile the model and reproduce a private-access diagnostic"
+    },
+    {
+      "id": "COM-053",
+      "day": 6,
+      "step": 77,
+      "time": "13:10",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Accepted import consumer",
+      "body": "Please return a compact AcceptedSurvey array rather than one padded with null entries. We need the original relative order, not original slot positions.",
+      "to": "Engineering team",
+      "relatedAction": "Collect validated objects into a compact result array"
+    },
+    {
+      "id": "COM-054",
+      "day": 6,
+      "step": 79,
+      "time": "14:45",
+      "channel": "Outlook",
+      "from": "qa",
+      "subject": "Invariant regression cases",
+      "body": "Hi,\nTest missing records, invalid ID/count/bytes/coordinates, compact output, empty and null imports. Verify previous raw-batch tests still pass.\nRahul",
+      "to": "You; CC: Priya",
+      "relatedAction": "Write acceptance, invariant and compact-array regression checks"
+    },
+    {
+      "id": "COM-055",
+      "day": 6,
+      "step": 80,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Reference results",
+      "body": "The import produced SUR-301 then SUR-303. All 12 new assertions and 10 previous assertions passed. The direct invalid construction was rejected with INVALID_LATITUDE.",
+      "to": "Engineering team",
+      "relatedAction": "Run the import and verify both new and previous regression suites"
+    },
+    {
+      "id": "COM-056",
+      "day": 6,
+      "step": 82,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 006 status — ATSJ-006",
+      "body": "Hi Arjun,\nThe validated model, public read methods and compact import are available. Private access failure and corrected reference execution are documented. Twelve new and ten existing assertions passed. The raw model remains unchanged. Independent practice is pending.\nRegards,\nGraduate Developer",
+      "to": "Arjun; CC: Priya, Rahul",
+      "relatedAction": "Record the validated-model delivery and review personal skills"
     }
   ]
 };

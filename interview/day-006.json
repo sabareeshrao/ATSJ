@@ -1,0 +1,103 @@
+[
+  {
+    "id": 66,
+    "code": "Q0066",
+    "question": "How does abstraction differ from encapsulation?",
+    "answer": "Abstraction exposes the relevant contract while hiding implementation detail. Encapsulation controls access to an object's state and behavior so its invariants can be maintained.",
+    "day": 6,
+    "step": 71,
+    "action": "D006-A01",
+    "status": "introduced",
+    "evidence": "career/day-006/01-contract.md"
+  },
+  {
+    "id": 90,
+    "code": "Q0090",
+    "question": "How does encapsulation enhance software security and integrity?",
+    "answer": "Encapsulation restricts ordinary direct access and centralizes rules for constructing or changing objects, reducing accidental invalid states. It is not a substitute for authentication, authorization or encryption.",
+    "day": 6,
+    "step": 71,
+    "action": "D006-A01",
+    "status": "introduced",
+    "evidence": "career/day-006/01-contract.md"
+  },
+  {
+    "id": 74,
+    "code": "Q0074",
+    "question": "Can a constructor be private?",
+    "answer": "Yes. A private constructor is callable within the class (and permitted enclosing/nested contexts), but unrelated callers cannot invoke it directly. A public static factory can control creation.",
+    "day": 6,
+    "step": 72,
+    "action": "D006-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurvey.java"
+  },
+  {
+    "id": 218,
+    "code": "Q0218",
+    "question": "Can we create immutable classes in Java?",
+    "answer": "Yes. Use a final class (or otherwise prevent unsafe subclassing), private final fields, validated construction, no mutating methods and defensive copies of mutable inputs/outputs. AcceptedSurvey contains only primitive values and an immutable String, so its ordinary API does not expose mutable state.",
+    "day": 6,
+    "step": 72,
+    "action": "D006-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurvey.java",
+    "answerGroup": 218
+  },
+  {
+    "id": 219,
+    "code": "Q0219",
+    "question": "How can we create an immutable class?",
+    "answer": "Yes. Use a final class (or otherwise prevent unsafe subclassing), private final fields, validated construction, no mutating methods and defensive copies of mutable inputs/outputs. AcceptedSurvey contains only primitive values and an immutable String, so its ordinary API does not expose mutable state.",
+    "day": 6,
+    "step": 72,
+    "action": "D006-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurvey.java",
+    "answerGroup": 218
+  },
+  {
+    "id": 91,
+    "code": "Q0091",
+    "question": "Why do we use Getters and Setters instead of making fields public and accessing them directly?",
+    "answer": "Getters and setters define a controlled API rather than exposing representation. They can enforce rules, compute values or preserve compatibility; immutable types normally expose only needed read operations.",
+    "day": 6,
+    "step": 75,
+    "action": "D006-A05",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurveyDemo.java"
+  },
+  {
+    "id": 220,
+    "code": "Q0220",
+    "question": "Why should we not have setter methods in an immutable class?",
+    "answer": "Mutating setters would allow state changes after construction, violating immutability. A new object can represent a different state instead.",
+    "day": 6,
+    "step": 75,
+    "action": "D006-A05",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurveyDemo.java"
+  },
+  {
+    "id": 227,
+    "code": "Q0227",
+    "question": "Can you name some predefined immutable classes in Java?",
+    "answer": "String, Integer, Long and other primitive wrapper classes, and java.time.LocalDate are examples of immutable Java types.",
+    "day": 6,
+    "step": 75,
+    "action": "D006-A05",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurveyDemo.java"
+  },
+  {
+    "id": 98,
+    "code": "Q0098",
+    "question": "Can we modify a final object reference?",
+    "answer": "A final reference cannot be reassigned after initialization, but the referenced object's contents may change if its API allows mutation. A final array reference does not make its elements read-only.",
+    "day": 6,
+    "step": 77,
+    "action": "D006-A07",
+    "status": "introduced",
+    "evidence": "career/project/src/AcceptedSurveyImport.java"
+  }
+]

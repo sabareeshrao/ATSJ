@@ -2525,6 +2525,412 @@ window.ATSJ_DEMO={
     "day": 5,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D006-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Encapsulation",
+    "path": "career/day-006/01-contract.md",
+    "title": "Separate raw input from accepted domain data",
+    "body": "# ATSJ-006 — Accepted survey contract\nKeep SurveyRecord as the raw input type; invalid input must remain representable.\nAdd AcceptedSurvey with private final fields, read-only accessors and controlled construction.\nReject invalid records using existing validation status codes.\nExpose average bytes as an operation on accepted data.\nCollect accepted objects in input order; return a compact array with no null padding.\nPreserve all previous code and regression cases.",
+    "te": "నిన్న SurveyRecord లో fields public final గా పెట్టాం. Final వల్ల value reassign చేయలేం కానీ బయట code నేరుగా field name మీద depend అవుతోంది. ఇంకో సమస్య: SurveyRecord constructor invalid latitude, blank ID లాంటి input కూడా accept చేస్తోంది. అది raw data కి అవసరం. ఎందుకంటే ఏది తప్పు అని validator కి తెలియాలంటే తప్పు values represent చేయగలగాలి.\n\nఇప్పుడు రెండో type తీసుకొస్తున్నాం: AcceptedSurvey. Raw record అంటే ఇంకా checking జరగని input. Accepted object అంటే మన existing business rules pass అయిన తరువాత మాత్రమే create అయ్యే object. ఈ distinction వల్ల downstream code ప్రతి average calculation ముందు count positive నా అని మళ్లీ మళ్లీ అడగాల్సిన అవసరం తగ్గుతుంది.\n\nEncapsulation అంటే object state access, operations ని class boundary లో control చేయడం. Abstraction అంటే caller కి అవసరమైన contract చూపించి internal implementation details దాచడం. రెండూ related కానీ ఒకటే కాదు. మన caller getId(), averageBytes() వాడుతుంది; actual fields ఎలా store చేస్తున్నామో class responsibility. Private access language-level protection మాత్రమే, encryption లేదా hostile code security boundary కాదు. ఈరోజు raw type ని మార్చకుండా validated model build చేసి existing Day 005 tests మళ్లీ run చేస్తాం.",
+    "qs": [
+      [
+        66,
+        "Abstraction exposes the relevant contract while hiding implementation detail. Encapsulation controls access to an object's state and behavior so its invariants can be maintained."
+      ],
+      [
+        90,
+        "Encapsulation restricts ordinary direct access and centralizes rules for constructing or changing objects, reducing accidental invalid states. It is not a substitute for authentication, authorization or encryption."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 71,
+    "day": 6,
+    "screen": "Workspace / 01-contract.md",
+    "questions": [
+      {
+        "id": 66,
+        "code": "Q0066",
+        "question": "How does abstraction differ from encapsulation?",
+        "answer": "Abstraction exposes the relevant contract while hiding implementation detail. Encapsulation controls access to an object's state and behavior so its invariants can be maintained.",
+        "day": 6,
+        "step": 71,
+        "action": "D006-A01",
+        "status": "introduced",
+        "evidence": "career/day-006/01-contract.md"
+      },
+      {
+        "id": 90,
+        "code": "Q0090",
+        "question": "How does encapsulation enhance software security and integrity?",
+        "answer": "Encapsulation restricts ordinary direct access and centralizes rules for constructing or changing objects, reducing accidental invalid states. It is not a substitute for authentication, authorization or encryption.",
+        "day": 6,
+        "step": 71,
+        "action": "D006-A01",
+        "status": "introduced",
+        "evidence": "career/day-006/01-contract.md"
+      }
+    ]
+  },
+  "D006-A02": {
+    "time": "09:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Encapsulation",
+    "path": "career/project/src/AcceptedSurvey.java",
+    "title": "Implement private state and validated factory construction",
+    "body": "public final class AcceptedSurvey {\n    private final String id;\n    private final int count;\n    private final long bytes;\n    private final double latitude;\n    private final double longitude;\n\n    private AcceptedSurvey(SurveyRecord raw) {\n        String status = FullSurveyBatch.status(raw);\n        if (!status.equals(\"VALID\")) throw new IllegalArgumentException(status);\n        this.id = raw.id;\n        this.count = raw.count;\n        this.bytes = raw.bytes;\n        this.latitude = raw.latitude;\n        this.longitude = raw.longitude;\n    }\n    public static AcceptedSurvey from(SurveyRecord raw) {\n        return new AcceptedSurvey(raw);\n    }\n    public String getId() { return id; }\n    public int getCount() { return count; }\n    public long getBytes() { return bytes; }\n    public double getLatitude() { return latitude; }\n    public double getLongitude() { return longitude; }\n    public double averageBytes() { return SurveyValidator.averageBytes(count, bytes); }\n}",
+    "te": "ఇప్పుడు AcceptedSurvey class declaration ని విడదీసి చదువుదాం.\n\n```java\npublic final class AcceptedSurvey {\n    private final String id;\n    private final int count;\n    private final long bytes;\n    private final double latitude;\n    private final double longitude;\n```\n\nఇక్కడ class పక్కన final అంటే ఈ class ని subclass చేయలేం. Field పక్కన final అంటే initialization తర్వాత ఆ field కి ఇంకో value assign చేయలేం. private access modifier వల్ల unrelated class నుంచి field ని నేరుగా read లేదా write చేయడం compiler అనుమతించదు. String immutable type; count, bytes, latitude, longitude primitive values. కాబట్టి fields private final గా ఉంచి mutating methods ఇవ్వకుండా object state మారకుండా design చేస్తున్నాం. Final reference ఒక్కటే immutability guarantee కాదు; mutable List reference అయితే object contents ఇంకా change కావచ్చు.\n\n```java\nprivate AcceptedSurvey(SurveyRecord raw) {\n    String status = FullSurveyBatch.status(raw);\n    if (!status.equals(\"VALID\")) throw new IllegalArgumentException(status);\n    this.id = raw.id;\n    this.count = raw.count;\n    this.bytes = raw.bytes;\n    this.latitude = raw.latitude;\n    this.longitude = raw.longitude;\n}\n```\n\nConstructor private కాబట్టి బయట code నేరుగా new AcceptedSurvey(...) call చేయలేదు. raw parameter type SurveyRecord, Day 005 class. ముందుగా FullSurveyBatch.status(raw) call; status String లో validation result store అవుతుంది. !status.equals(\"VALID\") అంటే result valid కాకపోతే true. throw తో IllegalArgumentException create చేసి constructor మధ్యలోనే abort చేస్తాం; caller కి successfully constructed reference return కాదు. Exception message లో existing code, ఉదా INVALID_LATITUDE ఉంటుంది. Guard తర్వాత మాత్రమే raw.id read చేస్తున్నాం కాబట్టి null input field dereference జరగదు. Final fields అన్ని successful construction path లో initialize అవుతాయి.\n\n```java\npublic static AcceptedSurvey from(SurveyRecord raw) {\n    return new AcceptedSurvey(raw);\n}\n```\n\nఇది static factory method. static కాబట్టి existing AcceptedSurvey object అవసరం లేదు. Return type AcceptedSurvey; from పేరు; raw input parameter. Method అదే class లో ఉండడంతో private constructor access చేయగలదు. new expression constructor success అయితేనే reference ఇస్తుంది. Caller కి construction entry point ఒక్కటే. తరువాత getters తో data read చేస్తాం.",
+    "qs": [
+      [
+        74,
+        "Yes. A private constructor is callable within the class (and permitted enclosing/nested contexts), but unrelated callers cannot invoke it directly. A public static factory can control creation."
+      ],
+      [
+        218,
+        "Yes. Use a final class (or otherwise prevent unsafe subclassing), private final fields, validated construction, no mutating methods and defensive copies of mutable inputs/outputs. AcceptedSurvey contains only primitive values and an immutable String, so its ordinary API does not expose mutable state."
+      ],
+      [
+        219,
+        "Yes. Use a final class (or otherwise prevent unsafe subclassing), private final fields, validated construction, no mutating methods and defensive copies of mutable inputs/outputs. AcceptedSurvey contains only primitive values and an immutable String, so its ordinary API does not expose mutable state."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 72,
+    "day": 6,
+    "screen": "IntelliJ IDEA / AcceptedSurvey.java",
+    "questions": [
+      {
+        "id": 74,
+        "code": "Q0074",
+        "question": "Can a constructor be private?",
+        "answer": "Yes. A private constructor is callable within the class (and permitted enclosing/nested contexts), but unrelated callers cannot invoke it directly. A public static factory can control creation.",
+        "day": 6,
+        "step": 72,
+        "action": "D006-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurvey.java"
+      },
+      {
+        "id": 218,
+        "code": "Q0218",
+        "question": "Can we create immutable classes in Java?",
+        "answer": "Yes. Use a final class (or otherwise prevent unsafe subclassing), private final fields, validated construction, no mutating methods and defensive copies of mutable inputs/outputs. AcceptedSurvey contains only primitive values and an immutable String, so its ordinary API does not expose mutable state.",
+        "day": 6,
+        "step": 72,
+        "action": "D006-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurvey.java",
+        "answerGroup": 218
+      },
+      {
+        "id": 219,
+        "code": "Q0219",
+        "question": "How can we create an immutable class?",
+        "answer": "Yes. Use a final class (or otherwise prevent unsafe subclassing), private final fields, validated construction, no mutating methods and defensive copies of mutable inputs/outputs. AcceptedSurvey contains only primitive values and an immutable String, so its ordinary API does not expose mutable state.",
+        "day": 6,
+        "step": 72,
+        "action": "D006-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurvey.java",
+        "answerGroup": 218
+      }
+    ]
+  },
+  "D006-A03": {
+    "time": "10:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Access control",
+    "path": "career/project/fixtures/PrivateAccessDraft.java",
+    "title": "Build a negative example of direct private-field access",
+    "body": "public class PrivateAccessDraft {\n    public static void main(String[] args) {\n        AcceptedSurvey survey = AcceptedSurvey.from(new SurveyRecord(\"SUR-301\", 2, 5L, 0, 0));\n        System.out.println(survey.id);\n    }\n}",
+    "te": "Day 005 లో SurveyRecord.id public కాబట్టి direct field access valid. AcceptedSurvey.id ఇప్పుడు private. Compiler ఈ difference ఎలా enforce చేస్తుందో deliberate negative example రాస్తున్నాం.\n\n```java\nAcceptedSurvey survey = AcceptedSurvey.from(new SurveyRecord(\"SUR-301\", 2, 5L, 0, 0));\n```\n\nRight side లో nested expression ఉంది. ముందుగా new SurveyRecord(...) raw object create చేస్తుంది: ID SUR-301, count 2, bytes 5, coordinates 0,0. Outer from(raw) method validation pass అయితే AcceptedSurvey reference ఇస్తుంది. Left side survey variable లో store అవుతుంది. ఈ raw data valid కాబట్టి construction itself సమస్య కాదు.\n\n```java\nSystem.out.println(survey.id);\n```\n\nఇక్కడ survey object reference ఉన్నా private field access permission లేదు. Object existence మరియు member visibility రెండు different checks. Compile-time access error వస్తుందని predict చేస్తున్నాం. Day 005 లో null access runtime crash; ఈసారి compiler execution కి ముందే block చేస్తుంది. Source file intentionally invalid, అందుకే fixtures/PrivateAccessDraft.java లో ఉంచాం, normal src/*.java build లో కాదు. Valid code కి ఈ defect copy చేయకూడదు. Next step లో exact diagnostic capture చేసి line 4 identify చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 73,
+    "day": 6,
+    "screen": "IntelliJ IDEA / PrivateAccessDraft.java",
+    "questions": []
+  },
+  "D006-A04": {
+    "time": "10:35",
+    "app": "PowerShell",
+    "domain": "Access control",
+    "path": "career/day-006/setup/01-private-check.ps1",
+    "title": "Compile the model and reproduce a private-access diagnostic",
+    "body": "# From career/project; create out first if it does not exist.\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java\nls out/AcceptedSurvey.class\njavac -cp out -d out fixtures/PrivateAccessDraft.java",
+    "te": "ఇప్పుడు negative experiment ని actual compiler తో run చేద్దాం. First command:\n\n```powershell\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java\n```\n\nDay 005 model, validator, batch result, batch processor మరియు new AcceptedSurvey source paths అన్నీ compiler కి ఇచ్చాం. -d out bytecode output directory. Compiler exit 0, stdout/stderr empty. Follow-up ls command తో AcceptedSurvey.class ఉందని actual evidence పొందాం. Linux reference లో ls executable; PowerShell లో ls సాధారణంగా Get-ChildItem alias, listing format మారుతుంది.\n\n```text\nls out/AcceptedSurvey.class\nout/AcceptedSurvey.class\n```\n\nఇప్పుడు -cp out compiler కి already compiled dependencies వెతకాల్సిన directory చెబుతుంది. -d out new class file destination. fixtures లో negative source ని separately compile చేస్తున్నాం.\n\n```powershell\njavac -cp out -d out fixtures/PrivateAccessDraft.java\n```\n```text\nfixtures/PrivateAccessDraft.java:4: error: id has private access in AcceptedSurvey\n        System.out.println(survey.id);\n                                 ^\n1 error\nExit code: 1\n```\n\nfixtures/PrivateAccessDraft.java:4 అంటే error ఉన్న file, line 4. id has private access in AcceptedSurvey అంటే id field exists కానీ ఈ caller కి access permission లేదు. Caret failing expression భాగాన్ని సూచిస్తుంది. 1 error, exit 1. JVM program execute కాలేదు, main లో validation కూడా జరగలేదు. ఇది ClassNotFoundException లేదా NullPointerException కాదు. Fix కోసం private ని public చేయడం requirement కి విరుద్ధం; class ఇచ్చిన accessor method వాడాలి. Next actual source లో getter call తో correct చేస్తాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\nls out/AcceptedSurvey.class\nout/AcceptedSurvey.class\nExit code: 0\n\n[Verified reference]\njavac -cp out -d out fixtures/PrivateAccessDraft.java\nfixtures/PrivateAccessDraft.java:4: error: id has private access in AcceptedSurvey\n        System.out.println(survey.id);\n                                 ^\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 74,
+    "day": 6,
+    "screen": "PowerShell / 01-private-check.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "ls out/AcceptedSurvey.class",
+        "output": "out/AcceptedSurvey.class",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "javac -cp out -d out fixtures/PrivateAccessDraft.java",
+        "output": "fixtures/PrivateAccessDraft.java:4: error: id has private access in AcceptedSurvey\n        System.out.println(survey.id);\n                                 ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D006-A05": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Access control",
+    "path": "career/project/src/AcceptedSurveyDemo.java",
+    "title": "Use read-only getters and a domain operation",
+    "body": "public class AcceptedSurveyDemo {\n    public static void main(String[] args) {\n        AcceptedSurvey survey = AcceptedSurvey.from(new SurveyRecord(\"SUR-301\", 2, 5L, 0, 0));\n        System.out.println(\"ID: \" + survey.getId());\n        System.out.println(\"Count: \" + survey.getCount());\n        System.out.println(\"Bytes: \" + survey.getBytes());\n        System.out.println(\"Coordinates: \" + survey.getLatitude() + \", \" + survey.getLongitude());\n        System.out.println(\"Average: \" + survey.averageBytes());\n    }\n}",
+    "te": "ముందు error ని correct చేయడానికి AcceptedSurvey class public methods ని చూద్దాం.\n\n```java\npublic String getId() { return id; }\npublic int getCount() { return count; }\npublic long getBytes() { return bytes; }\npublic double getLatitude() { return latitude; }\npublic double getLongitude() { return longitude; }\n```\n\nఇవి instance methods; static కాదు. getId() call చేయడానికి AcceptedSurvey object కావాలి. public అంటే caller access చేయవచ్చు; String return type అంటే method String reference ఇస్తుంది. Empty parentheses అంటే arguments అవసరం లేదు. Braces method body; return id; current object's id field value ఇస్తుంది. getId name Java keyword కాదు, naming convention. getCount primitive int copy return చేస్తుంది. Getter direct field ని expose చేయకుండా controlled read API ఇస్తుంది. Setter అంటే సాధారణంగా field update operation; మన accepted state immutable కావాలి కాబట్టి setters లేవు. ప్రతి encapsulated class తప్పనిసరిగా getters, setters రెండూ ఇవ్వాల్సిన అవసరం లేదు.\n\n```java\nSystem.out.println(\"ID: \" + survey.getId());\n```\n\nsurvey.id బదులు survey.getId() method call. Dot తర్వాత member name, () call operator. Method లో return అయిన value ముందుగా expression లోకి వస్తుంది, తరువాత + concatenation, println. ఇదే approach count, bytes, coordinates.\n\n```java\npublic double averageBytes() { return SurveyValidator.averageBytes(count, bytes); }\n```\n\naverageBytes() derived operation; field కాదు. Already valid count/bytes తో previous utility call చేస్తుంది. count 2, bytes 5 అయితే floating division 2.5. Caller raw fields తీసుకుని formula duplicate చేయాల్సిన అవసరం లేదు. getId String immutable కావడంతో returning reference safe for normal API. Mutable field ఉంటే defensive copy అవసరం కావచ్చు. Next actual run తో five output lines verify చేస్తాం.",
+    "qs": [
+      [
+        91,
+        "Getters and setters define a controlled API rather than exposing representation. They can enforce rules, compute values or preserve compatibility; immutable types normally expose only needed read operations."
+      ],
+      [
+        220,
+        "Mutating setters would allow state changes after construction, violating immutability. A new object can represent a different state instead."
+      ],
+      [
+        227,
+        "String, Integer, Long and other primitive wrapper classes, and java.time.LocalDate are examples of immutable Java types."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 75,
+    "day": 6,
+    "screen": "IntelliJ IDEA / AcceptedSurveyDemo.java",
+    "questions": [
+      {
+        "id": 91,
+        "code": "Q0091",
+        "question": "Why do we use Getters and Setters instead of making fields public and accessing them directly?",
+        "answer": "Getters and setters define a controlled API rather than exposing representation. They can enforce rules, compute values or preserve compatibility; immutable types normally expose only needed read operations.",
+        "day": 6,
+        "step": 75,
+        "action": "D006-A05",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurveyDemo.java"
+      },
+      {
+        "id": 220,
+        "code": "Q0220",
+        "question": "Why should we not have setter methods in an immutable class?",
+        "answer": "Mutating setters would allow state changes after construction, violating immutability. A new object can represent a different state instead.",
+        "day": 6,
+        "step": 75,
+        "action": "D006-A05",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurveyDemo.java"
+      },
+      {
+        "id": 227,
+        "code": "Q0227",
+        "question": "Can you name some predefined immutable classes in Java?",
+        "answer": "String, Integer, Long and other primitive wrapper classes, and java.time.LocalDate are examples of immutable Java types.",
+        "day": 6,
+        "step": 75,
+        "action": "D006-A05",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurveyDemo.java"
+      }
+    ]
+  },
+  "D006-A06": {
+    "time": "11:40",
+    "app": "PowerShell",
+    "domain": "Access control",
+    "path": "career/day-006/setup/02-run-accessors.ps1",
+    "title": "Verify the corrected accessor calls and computed output",
+    "body": "# From career/project; the model has been compiled.\njavac -cp out -d out src/AcceptedSurveyDemo.java\njava -cp out AcceptedSurveyDemo",
+    "te": "ముందు step లో direct field access failure చూశాం. ఇప్పుడు అదే record input తో public getter methods వాడిన source compile చేస్తున్నాం.\n\n```powershell\njavac -cp out -d out src/AcceptedSurveyDemo.java\n```\n\n-cp out compiler కి AcceptedSurvey class మరియు dependencies ఎక్కడున్నాయో చెబుతుంది. -d out AcceptedSurveyDemo.class output. No stdout/stderr, exit 0. Previously private id access error ఉన్న చోట ఇప్పుడు method call valid. తరువాత java launcher classpath out లో AcceptedSurveyDemo main method run చేస్తుంది.\n\n```powershell\njava -cp out AcceptedSurveyDemo\n```\n```text\nID: SUR-301\nCount: 2\nBytes: 5\nCoordinates: 0.0, 0.0\nAverage: 2.5\n```\n\nID SUR-301 అంటే factory successfully created object నుంచి getId return వచ్చింది. Count 2, Bytes 5, Coordinates 0.0,0.0 constructor values preserve అయ్యాయి. Integer literal 0 constructor double parameter కి widening conversion అయింది కాబట్టి print లో 0.0. Average 2.5: 5/2 fractional result, Day 003 arithmetic utility reuse. Last line రావడం means average method executed; no exception and exit 0.\n\nఇప్పుడు compile failure, corrected compile, actual run మూడు evidence pieces ఉన్నాయి. ఇవి Linux OpenJDK 21.0.12.1 reference results. Windows shell/IDE screen replay మాత్రమే. Next raw record array నుంచి valid objects మాత్రమే collect చేయాలి.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/AcceptedSurveyDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyDemo\nID: SUR-301\nCount: 2\nBytes: 5\nCoordinates: 0.0, 0.0\nAverage: 2.5\nExit code: 0",
+    "verified": true,
+    "step": 76,
+    "day": 6,
+    "screen": "PowerShell / 02-run-accessors.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/AcceptedSurveyDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyDemo",
+        "output": "ID: SUR-301\nCount: 2\nBytes: 5\nCoordinates: 0.0, 0.0\nAverage: 2.5",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D006-A07": {
+    "time": "13:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Validated import",
+    "path": "career/project/src/AcceptedSurveyImport.java",
+    "title": "Collect validated objects into a compact result array",
+    "body": "import java.util.Arrays;\n\npublic final class AcceptedSurveyImport {\n    public static AcceptedSurvey[] collect(SurveyRecord[] records) {\n        if (records == null) throw new IllegalArgumentException(\"records must not be null\");\n        AcceptedSurvey[] accepted = new AcceptedSurvey[records.length];\n        int size = 0;\n        for (SurveyRecord raw : records) {\n            if (FullSurveyBatch.status(raw).equals(\"VALID\")) {\n                accepted[size] = AcceptedSurvey.from(raw);\n                size++;\n            }\n        }\n        return Arrays.copyOf(accepted, size);\n    }\n}",
+    "te": "ఇప్పటి వరకు single raw object validated factory కి ఇచ్చాం. Batch లో mixed valid/invalid inputs వస్తే valid objects మాత్రమే next processing stage కి పంపాలి. ఇక్కడ కొత్త standard library utility introduce చేస్తున్నాం.\n\n```java\nimport java.util.Arrays;\n```\n\nimport statement compiler కి Arrays అనే simple name, java.util package లోని Arrays class ని సూచిస్తుందని చెబుతుంది. Library code file లో copy చేయడం కాదు; class name resolve అవుతుంది. java.util.Arrays standard utility class, array operations ఇస్తుంది.\n\n```java\npublic static AcceptedSurvey[] collect(SurveyRecord[] records) {\n    if (records == null) throw new IllegalArgumentException(\"records must not be null\");\n    AcceptedSurvey[] accepted = new AcceptedSurvey[records.length];\n    int size = 0;\n```\n\nReturn type AcceptedSurvey[] అంటే accepted references array. Input SurveyRecord[] raw type వేరు. Null array caller error, Day 005 contract retain చేస్తున్నాం. records.length capacity maximum accepted count. New array slots initially null. size actual accepted entries count; capacity కి సమానం కావాల్సిన అవసరం లేదు.\n\n```java\nfor (SurveyRecord raw : records) {\n    if (FullSurveyBatch.status(raw).equals(\"VALID\")) {\n        accepted[size] = AcceptedSurvey.from(raw);\n        size++;\n    }\n}\n```\n\nLoop each raw slot process చేస్తుంది. Valid అయితే factory call ద్వారా accepted object తయారవుతుంది. accepted[size] assignment next empty position లో reference store చేస్తుంది; size++ తరువాత next index ready. Invalid slot అయితే body inner part skip; size మారదు. Size input processed valid count కంటే ఎప్పుడూ ఎక్కువ కాదు, so write bounds safe. Existing status method reuse; factory కూడా validation independently చేస్తుంది. ఈ చిన్న example లో valid record రెండుసార్లు check అవుతోంది. Safety of factory boundary కోసం deliberate trade-off; later optimize చేయవచ్చు.\n\n```java\nreturn Arrays.copyOf(accepted, size);\n```\n\nArrays.copyOf existing array, requested new length arguments తీసుకుంటుంది. New array create చేసి first size references copy చేస్తుంది. Objects deep copy కాదు. Example capacity 4, size 2 అయితే returned length 2, trailing null slots ఉండవు. No valid input అయితే length0. Accepted objects immutable అయినా returned array itself mutable; final reference reassign కాకపోయినా elements replace చేయవచ్చు. Caller API contract ఇది.",
+    "qs": [
+      [
+        98,
+        "A final reference cannot be reassigned after initialization, but the referenced object's contents may change if its API allows mutation. A final array reference does not make its elements read-only."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 77,
+    "day": 6,
+    "screen": "IntelliJ IDEA / AcceptedSurveyImport.java",
+    "questions": [
+      {
+        "id": 98,
+        "code": "Q0098",
+        "question": "Can we modify a final object reference?",
+        "answer": "A final reference cannot be reassigned after initialization, but the referenced object's contents may change if its API allows mutation. A final array reference does not make its elements read-only.",
+        "day": 6,
+        "step": 77,
+        "action": "D006-A07",
+        "status": "introduced",
+        "evidence": "career/project/src/AcceptedSurveyImport.java"
+      }
+    ]
+  },
+  "D006-A08": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Validated import",
+    "path": "career/project/src/AcceptedImportDemo.java",
+    "title": "Trace an import containing both valid and invalid raw records",
+    "body": "public class AcceptedImportDemo {\n    public static void main(String[] args) {\n        SurveyRecord[] records = {\n            new SurveyRecord(\"SUR-301\", 2, 5L, 0, 0),\n            null,\n            new SurveyRecord(\"SUR-302\", 3, 9L, 91, 0),\n            new SurveyRecord(\"SUR-303\", 4, 10L, -90, 180)\n        };\n        AcceptedSurvey[] accepted = AcceptedSurveyImport.collect(records);\n        System.out.println(\"Accepted array length: \" + accepted.length);\n        for (AcceptedSurvey survey : accepted) {\n            System.out.println(survey.getId() + \" | average bytes: \" + survey.averageBytes());\n        }\n        try {\n            AcceptedSurvey.from(records[2]);\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Direct construction rejected: \" + e.getMessage());\n        }\n    }\n}",
+    "te": "ఈ integration demo లో raw records నాలుగు: SUR-301 valid, null slot, SUR-302 latitude91 invalid, SUR-303 latitude -90 longitude180 valid. Order preserve అవుతుందా, compact length వస్తుందా observe చేయడానికి deliberately mixed inputs.\n\n```java\nAcceptedSurvey[] accepted = AcceptedSurveyImport.collect(records);\n```\n\nMethod raw array reference ని pass by value తీసుకుని new accepted array return చేస్తుంది. Day 005 reference semantics గుర్తు: original records array replace కాదు. Trace లో first slot valid → accepted[0], size1. Second null → skip. Third invalid latitude → skip. Fourth valid → accepted[1], size2. Arrays.copyOf(...,2) వల్ల new length2. First and fourth raw objects నుంచి కొత్త AcceptedSurvey objects create అయ్యాయి, raw references directly return కాలేదు.\n\n```java\nfor (AcceptedSurvey survey : accepted) {\n    System.out.println(survey.getId() + \" | average bytes: \" + survey.averageBytes());\n}\n```\n\nEnhanced for accepted objects మాత్రమే iterate చేస్తుంది. Each object method getId and averageBytes call. SUR-301 bytes5/count2=2.5; SUR-303 bytes10/count4=2.5. Raw input లో invalid records ఉన్నా accepted result లో వాటికి entries లేవు.\n\n```java\ntry {\n    AcceptedSurvey.from(records[2]);\n} catch (IllegalArgumentException e) {\n    System.out.println(\"Direct construction rejected: \" + e.getMessage());\n}\n```\n\nFactory bypass attempt అంటే collect కాకుండా raw invalid record directly from() కి ఇవ్వడం. records[2] invalid latitude. Constructor check exception throw చేస్తుంది; catch matching type receive చేసి getMessage() ద్వారా INVALID_LATITUDE print చేస్తుంది. ఇది expected controlled rejection; uncaught error కాదు. Predicted output actual reference next test step లో verify చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 78,
+    "day": 6,
+    "screen": "IntelliJ IDEA / AcceptedImportDemo.java",
+    "questions": []
+  },
+  "D006-A09": {
+    "time": "14:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Validated import",
+    "path": "career/project/src/AcceptedSurveyTest.java",
+    "title": "Write acceptance, invariant and compact-array regression checks",
+    "body": "public class AcceptedSurveyTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    private static void rejects(String expected, SurveyRecord raw) {\n        try {\n            AcceptedSurvey.from(raw);\n            throw new AssertionError(\"Expected rejection: \" + expected);\n        } catch (IllegalArgumentException e) {\n            check(expected, expected.equals(e.getMessage()));\n        }\n    }\n    public static void main(String[] args) {\n        SurveyRecord good = new SurveyRecord(\"SUR-301\", 2, 5L, -90, 180);\n        AcceptedSurvey a = AcceptedSurvey.from(good);\n        check(\"all accessor values\", a.getId().equals(\"SUR-301\") && a.getCount() == 2\n                && a.getBytes() == 5L && a.getLatitude() == -90 && a.getLongitude() == 180);\n        check(\"fractional average\", a.averageBytes() == 2.5);\n        rejects(\"MISSING_RECORD\", null);\n        rejects(\"INVALID_ID\", new SurveyRecord(\" \", 2, 5L, 0, 0));\n        rejects(\"INVALID_COUNT\", new SurveyRecord(\"X\", 0, 5L, 0, 0));\n        rejects(\"INVALID_BYTES\", new SurveyRecord(\"X\", 2, -1L, 0, 0));\n        rejects(\"INVALID_LATITUDE\", new SurveyRecord(\"X\", 2, 5L, Double.NaN, 0));\n        rejects(\"INVALID_LONGITUDE\", new SurveyRecord(\"X\", 2, 5L, 0, 181));\n        SurveyRecord next = new SurveyRecord(\"SUR-303\", 4, 10L, 0, 0);\n        AcceptedSurvey[] collected = AcceptedSurveyImport.collect(new SurveyRecord[]{good, null, next});\n        check(\"compact array and order\", collected.length == 2 && collected[0].getId().equals(\"SUR-301\")\n                && collected[1].getId().equals(\"SUR-303\"));\n        check(\"empty import\", AcceptedSurveyImport.collect(new SurveyRecord[0]).length == 0);\n        check(\"all invalid import\", AcceptedSurveyImport.collect(new SurveyRecord[]{null}).length == 0);\n        boolean rejectedNull = false;\n        try { AcceptedSurveyImport.collect(null); }\n        catch (IllegalArgumentException e) { rejectedNull = \"records must not be null\".equals(e.getMessage()); }\n        check(\"null import contract\", rejectedNull);\n        System.out.println(\"12 checks passed\");\n    }\n}",
+    "te": "ఇప్పుడు accepted model కి tests design చేద్దాం. Day 005 test helper లో boolean ok వాడాం; అది reuse pattern. ఈసారి repeated rejection tests కోసం separate helper introduce చేస్తున్నాం.\n\n```java\nprivate static void rejects(String expected, SurveyRecord raw) {\n    try {\n        AcceptedSurvey.from(raw);\n        throw new AssertionError(\"Expected rejection: \" + expected);\n    } catch (IllegalArgumentException e) {\n        check(expected, expected.equals(e.getMessage()));\n    }\n}\n```\n\nprivate static helper ఈ class లోనే use అవుతుంది. expected String exact rejection code, raw may be null. try లో from succeeds unexpectedly అయితే next throw AssertionError intentional test failure. catch IllegalArgumentException మాత్రమే catch చేస్తుంది; AssertionError catch కాదు. Expected type exception వస్తే message equals expected compare చేసి check helper call. Wrong code వస్తే assertion fails. ఇలా exception occurred అన్న ఒక్క check కంటే contract stronger అవుతుంది.\n\nmain మొదటి check అన్ని getter values ఒకేసారి compare చేస్తుంది: String contents equals, primitive values ==, && all conditions true కావాలి. Fractional average 2.5 separate check. Six rejects calls missing record, blank ID, zero count, negative bytes, NaN latitude, out-of-range longitude cover చేస్తాయి. Existing validator's boundary behavior now construction contract లో enforce అవుతుందా test చేస్తున్నాం.\n\n```java\nAcceptedSurvey[] collected = AcceptedSurveyImport.collect(new SurveyRecord[]{good, null, next});\ncheck(\"compact array and order\", collected.length == 2 && collected[0].getId().equals(\"SUR-301\")\n        && collected[1].getId().equals(\"SUR-303\"));\n```\n\nlength condition false అయితే && short-circuit, indexes unsafe గా access చేయకుండా test fail. Two valid entries order same ఉండాలి. Empty import, all invalid import both length0. Null import మాత్రం IllegalArgumentException with message; empty కి equivalent కాదు. Total 2 accessor/average + 6 rejection + 4 import checks =12. Last print reach అయితే all passed. ఇవి actual Java harness, JUnit framework ఇంకా లేదు. Next execution లో new and old tests run చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 79,
+    "day": 6,
+    "screen": "IntelliJ IDEA / AcceptedSurveyTest.java",
+    "questions": []
+  },
+  "D006-A10": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Validated import",
+    "path": "career/day-006/setup/03-regression.ps1",
+    "title": "Run the import and verify both new and previous regression suites",
+    "body": "# From career/project; model and old dependencies are compiled.\njavac -cp out -d out src/AcceptedSurveyImport.java src/AcceptedImportDemo.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\njava -cp out AcceptedImportDemo\njava -cp out AcceptedSurveyTest\njava -cp out FullSurveyBatchTest",
+    "te": "ఇప్పుడు three new source classes మరియు previous FullSurveyBatchTest compile చేస్తున్నాం. -cp out already compiled models/validator resolve చేస్తుంది. Exit0, stdout/stderr లేదు; actual main classes execute అయ్యాయి.\n\n```powershell\njava -cp out AcceptedImportDemo\n```\n```text\nAccepted array length: 2\nSUR-301 | average bytes: 2.5\nSUR-303 | average bytes: 2.5\nDirect construction rejected: INVALID_LATITUDE\n```\n\nLength 2 అంటే invalid slots removed, compact array. SUR-301, SUR-303 original order లో వచ్చాయి; averages both 2.5. Direct construction rejected INVALID_LATITUDE అంటే factory itself invariant enforce చేస్తోంది, import filter మీద మాత్రమే depend కాదు. Exit0 because expected exception caught.\n\n```powershell\njava -cp out AcceptedSurveyTest\n```\n```text\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n```\n\n12 checks passed. Invariant tests invalid raw values accepted object గా మారకుండా నిరోధిస్తున్నాయని evidence. All-invalid/empty import results length0; null input distinct contract. Test success defined cases కి మాత్రమే guarantee.\n\n```powershell\njava -cp out FullSurveyBatchTest\n```\n```text\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n```\n\nDay 005 old ten assertions కూడా pass. ఇది regression verification: new type introduce చేసినా old raw-record API behavior మారలేదు. రెండు suites total22 checks; ఇందులో 12 new, 10 repeated for regression, 22 new knowledge items కాదు. Linux verified results; learner local run ఇంకా pending.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/AcceptedSurveyImport.java src/AcceptedImportDemo.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedImportDemo\nAccepted array length: 2\nSUR-301 | average bytes: 2.5\nSUR-303 | average bytes: 2.5\nDirect construction rejected: INVALID_LATITUDE\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 80,
+    "day": 6,
+    "screen": "PowerShell / 03-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/AcceptedSurveyImport.java src/AcceptedImportDemo.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedImportDemo",
+        "output": "Accepted array length: 2\nSUR-301 | average bytes: 2.5\nSUR-303 | average bytes: 2.5\nDirect construction rejected: INVALID_LATITUDE",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D006-A11": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Validated import",
+    "path": "career/day-006/02-practice.md",
+    "title": "Design independent invariant and access-control experiments",
+    "body": "Create a new caller using AcceptedSurvey.from and the read-only accessors.\nTry an input with a null ID and another with infinite longitude.\nPredict exact rejection messages, then run and capture them.\nCollect an all-valid batch and a mixed batch with a missing first slot; check order and length.\nIn a separate temporary source file, try accessing a private field or reassigning a final variable; capture the compiler error.\nKeep temporary invalid code out of src/ and do not change the reference implementation.",
+    "te": "ఇప్పుడు same five sample records copy చేయకుండా new values తో independent tests రాయండి. Valid survey raw count 4, bytes 9 అయితే average prediction 2.25. Null ID తో factory from call చేస్తే INVALID_ID; Double.POSITIVE_INFINITY longitude తో INVALID_LONGITUDE. Actual messages catch చేసి compare చేయాలి, prediction మాత్రమే evidence కాదు.\n\nAll-valid array length2 అయితే collected length2. First slot null, second valid అయితే compact array index0 లో second original record ఉంటుంది. Original input index preserve చేయడం ఈ API requirement కాదు; relative accepted order మాత్రమే. Later need original positions అయితే separate result metadata అవసరం.\n\nTemporary Java class లో survey.id access చేసి compiler diagnostic capture చేయండి; reference class private field public చేయకండి. Final reference example లో final AcceptedSurvey a = ...; తరువాత a = ...; reassign చేస్తే compile error predict చేయండి. Code isolated fixture లోనే ఉంచాలి, normal build break కాకుండా. ఈ practice ద్వారా access control, controlled construction, array compaction independently demonstrate చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 81,
+    "day": 6,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D006-A12": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Validated import",
+    "path": "career/day-006/03-handover.md",
+    "title": "Record the validated-model delivery and review personal skills",
+    "body": "Delivered: AcceptedSurvey, accessor demo, compact accepted-object import, integration example and tests.\nReference evidence: private field access rejected at compile time; accessor correction executed successfully.\nTwelve new assertions passed; ten prior Day 005 assertions passed again.\nRaw model and older source files preserved. Valid imports are checked twice; returned arrays remain mutable.\nLearner assessment pending.\nNext: method and constructor overloading, explicit defaults and reusable API design.",
+    "te": "ఈరోజు ప్రధాన change raw data మరియు accepted domain data మధ్య boundary. SurveyRecord invalid inputs hold చేయగలదు; AcceptedSurvey valid state మాత్రమే construction ద్వారా allow చేస్తుంది. Private fields + final initialization + no setters + primitive/String state కలిసి immutable model create చేశాయి. Factory from() controlled entry; getters read contract; averageBytes() derived behavior. Import valid objects compact array గా collect చేస్తుంది.\n\nHandover లో compile error reproducible fixture, corrected output, twelve new assertions, ten old regression assertions record చేశాం. Limitations కూడా clear: returned array mutable; accepted object immutable. Valid records twice validated, deliberate small reference implementation. No external production deployment claim. మీరు independently run చేసి proof capture చేసిన skills మాత్రమే checklist లో mark చేయండి.\n\nరేపు constructor/method overloading తో same concept కి alternative signatures ఎలా provide చేయాలో, default values business contract ని ఎలా affect చేస్తాయో నేర్చుకుంటాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 82,
+    "day": 6,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -2582,6 +2988,17 @@ window.ATSJ_DAYS=[
     "status": "published",
     "learner": "not assessed",
     "communications": 9
+  },
+  {
+    "day": 6,
+    "title": "Encapsulation, accessor methods and stronger record contracts",
+    "start": 71,
+    "end": 82,
+    "actions": 12,
+    "questions": 9,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
   }
 ];
 

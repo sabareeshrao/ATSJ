@@ -53,5 +53,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 9
+  },
+  {
+    "day": 6,
+    "title": "Encapsulation, accessor methods and stronger record contracts",
+    "start": 71,
+    "end": 82,
+    "actions": 12,
+    "questions": 9,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
   }
 ]

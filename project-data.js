@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-005",
+  "revision": "atsj-career-006",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -12,7 +12,10 @@ window.DEEPRESEARCH_DATA={
     "Batch validation": "#72b7cc",
     "Survey records": "#b7d99e",
     "Object arrays": "#a9c6ed",
-    "Full batch": "#8ccfc1"
+    "Full batch": "#8ccfc1",
+    "Encapsulation": "#b7d99e",
+    "Access control": "#a9c6ed",
+    "Validated import": "#8ccfc1"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -26,7 +29,10 @@ window.DEEPRESEARCH_DATA={
     "Batch validation": "Reuse validator and aggregate results",
     "Survey records": "Instance fields and constructors",
     "Object arrays": "Reference slots, aliasing and method argument semantics",
-    "Full batch": "Null-safe full-record validation and named results"
+    "Full batch": "Null-safe full-record validation and named results",
+    "Encapsulation": "Private final state and controlled construction",
+    "Access control": "Compiler-enforced visibility and public accessors",
+    "Validated import": "Compact accepted arrays and invariant testing"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -1228,6 +1234,210 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D005-A14"
         }
       ]
+    },
+    "career/day-006/01-contract.md": {
+      "primary": "Encapsulation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Separate raw input from accepted domain data",
+          "domain": "Encapsulation",
+          "kind": "declaration",
+          "comment": "Separate raw input from accepted domain data",
+          "anchor": "Day 006 · 09:00",
+          "status": "Development action",
+          "lessonId": "D006-A01"
+        }
+      ]
+    },
+    "career/project/src/AcceptedSurvey.java": {
+      "primary": "Encapsulation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Implement private state and validated factory construction",
+          "domain": "Encapsulation",
+          "kind": "method",
+          "comment": "Implement private state and validated factory construction",
+          "anchor": "Day 006 · 09:35",
+          "status": "Development action",
+          "lessonId": "D006-A02"
+        }
+      ]
+    },
+    "career/project/fixtures/PrivateAccessDraft.java": {
+      "primary": "Access control",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Build a negative example of direct private-field access",
+          "domain": "Access control",
+          "kind": "method",
+          "comment": "Build a negative example of direct private-field access",
+          "anchor": "Day 006 · 10:10",
+          "status": "Development action",
+          "lessonId": "D006-A03"
+        }
+      ]
+    },
+    "career/day-006/setup/01-private-check.ps1": {
+      "primary": "Access control",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Compile the model and reproduce a private-access diagnostic",
+          "domain": "Access control",
+          "kind": "declaration",
+          "comment": "Compile the model and reproduce a private-access diagnostic",
+          "anchor": "Day 006 · 10:35",
+          "status": "Reference execution verified",
+          "lessonId": "D006-A04"
+        }
+      ]
+    },
+    "career/project/src/AcceptedSurveyDemo.java": {
+      "primary": "Access control",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Use read-only getters and a domain operation",
+          "domain": "Access control",
+          "kind": "method",
+          "comment": "Use read-only getters and a domain operation",
+          "anchor": "Day 006 · 11:10",
+          "status": "Development action",
+          "lessonId": "D006-A05"
+        }
+      ]
+    },
+    "career/day-006/setup/02-run-accessors.ps1": {
+      "primary": "Access control",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify the corrected accessor calls and computed output",
+          "domain": "Access control",
+          "kind": "declaration",
+          "comment": "Verify the corrected accessor calls and computed output",
+          "anchor": "Day 006 · 11:40",
+          "status": "Reference execution verified",
+          "lessonId": "D006-A06"
+        }
+      ]
+    },
+    "career/project/src/AcceptedSurveyImport.java": {
+      "primary": "Validated import",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Collect validated objects into a compact result array",
+          "domain": "Validated import",
+          "kind": "method",
+          "comment": "Collect validated objects into a compact result array",
+          "anchor": "Day 006 · 13:10",
+          "status": "Development action",
+          "lessonId": "D006-A07"
+        }
+      ]
+    },
+    "career/project/src/AcceptedImportDemo.java": {
+      "primary": "Validated import",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Trace an import containing both valid and invalid raw records",
+          "domain": "Validated import",
+          "kind": "method",
+          "comment": "Trace an import containing both valid and invalid raw records",
+          "anchor": "Day 006 · 14:00",
+          "status": "Development action",
+          "lessonId": "D006-A08"
+        }
+      ]
+    },
+    "career/project/src/AcceptedSurveyTest.java": {
+      "primary": "Validated import",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Write acceptance, invariant and compact-array regression checks",
+          "domain": "Validated import",
+          "kind": "method",
+          "comment": "Write acceptance, invariant and compact-array regression checks",
+          "anchor": "Day 006 · 14:45",
+          "status": "Development action",
+          "lessonId": "D006-A09"
+        }
+      ]
+    },
+    "career/day-006/setup/03-regression.ps1": {
+      "primary": "Validated import",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Run the import and verify both new and previous regression suites",
+          "domain": "Validated import",
+          "kind": "declaration",
+          "comment": "Run the import and verify both new and previous regression suites",
+          "anchor": "Day 006 · 15:30",
+          "status": "Reference execution verified",
+          "lessonId": "D006-A10"
+        }
+      ]
+    },
+    "career/day-006/02-practice.md": {
+      "primary": "Validated import",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Design independent invariant and access-control experiments",
+          "domain": "Validated import",
+          "kind": "declaration",
+          "comment": "Design independent invariant and access-control experiments",
+          "anchor": "Day 006 · 16:15",
+          "status": "Development action",
+          "lessonId": "D006-A11"
+        }
+      ]
+    },
+    "career/day-006/03-handover.md": {
+      "primary": "Validated import",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Record the validated-model delivery and review personal skills",
+          "domain": "Validated import",
+          "kind": "declaration",
+          "comment": "Record the validated-model delivery and review personal skills",
+          "anchor": "Day 006 · 17:00",
+          "status": "Development action",
+          "lessonId": "D006-A12"
+        }
+      ]
     }
   },
   "sections": [
@@ -1266,6 +1476,14 @@ window.DEEPRESEARCH_DATA={
         "Survey records",
         "Object arrays",
         "Full batch"
+      ]
+    ],
+    [
+      "Day 006",
+      [
+        "Encapsulation",
+        "Access control",
+        "Validated import"
       ]
     ]
   ],
@@ -1363,6 +1581,23 @@ window.DEEPRESEARCH_DATA={
         "career/day-005/setup/03-run-regression.ps1#L1-L4",
         "career/day-005/02-practice.md#L1-L5",
         "career/day-005/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 006 · Encapsulation, accessor methods and stronger record contracts",
+      "ids": [
+        "career/day-006/01-contract.md#L1-L7",
+        "career/project/src/AcceptedSurvey.java#L1-L26",
+        "career/project/fixtures/PrivateAccessDraft.java#L1-L6",
+        "career/day-006/setup/01-private-check.ps1#L1-L4",
+        "career/project/src/AcceptedSurveyDemo.java#L1-L10",
+        "career/day-006/setup/02-run-accessors.ps1#L1-L3",
+        "career/project/src/AcceptedSurveyImport.java#L1-L16",
+        "career/project/src/AcceptedImportDemo.java#L1-L20",
+        "career/project/src/AcceptedSurveyTest.java#L1-L38",
+        "career/day-006/setup/03-regression.ps1#L1-L5",
+        "career/day-006/02-practice.md#L1-L6",
+        "career/day-006/03-handover.md#L1-L6"
       ]
     }
   ],
@@ -1849,6 +2084,90 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-005/03-handover.md#L1-L5",
+      "to": "career/day-006/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-006/01-contract.md#L1-L7",
+      "to": "career/project/src/AcceptedSurvey.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/AcceptedSurvey.java#L1-L26",
+      "to": "career/project/fixtures/PrivateAccessDraft.java#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/PrivateAccessDraft.java#L1-L6",
+      "to": "career/day-006/setup/01-private-check.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-006/setup/01-private-check.ps1#L1-L4",
+      "to": "career/project/src/AcceptedSurveyDemo.java#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/AcceptedSurveyDemo.java#L1-L10",
+      "to": "career/day-006/setup/02-run-accessors.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-006/setup/02-run-accessors.ps1#L1-L3",
+      "to": "career/project/src/AcceptedSurveyImport.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/AcceptedSurveyImport.java#L1-L16",
+      "to": "career/project/src/AcceptedImportDemo.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/AcceptedImportDemo.java#L1-L20",
+      "to": "career/project/src/AcceptedSurveyTest.java#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/AcceptedSurveyTest.java#L1-L38",
+      "to": "career/day-006/setup/03-regression.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-006/setup/03-regression.ps1#L1-L5",
+      "to": "career/day-006/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-006/02-practice.md#L1-L6",
+      "to": "career/day-006/03-handover.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -1921,7 +2240,19 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/FullSurveyBatchTest.java#L1-L29",
     "career/day-005/setup/03-run-regression.ps1#L1-L4",
     "career/day-005/02-practice.md#L1-L5",
-    "career/day-005/03-handover.md#L1-L5"
+    "career/day-005/03-handover.md#L1-L5",
+    "career/day-006/01-contract.md#L1-L7",
+    "career/project/src/AcceptedSurvey.java#L1-L26",
+    "career/project/fixtures/PrivateAccessDraft.java#L1-L6",
+    "career/day-006/setup/01-private-check.ps1#L1-L4",
+    "career/project/src/AcceptedSurveyDemo.java#L1-L10",
+    "career/day-006/setup/02-run-accessors.ps1#L1-L3",
+    "career/project/src/AcceptedSurveyImport.java#L1-L16",
+    "career/project/src/AcceptedImportDemo.java#L1-L20",
+    "career/project/src/AcceptedSurveyTest.java#L1-L38",
+    "career/day-006/setup/03-regression.ps1#L1-L5",
+    "career/day-006/02-practice.md#L1-L6",
+    "career/day-006/03-handover.md#L1-L6"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -2156,9 +2487,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 70,
-    "blocks": 70,
-    "steps": 70,
+    "files": 82,
+    "blocks": 82,
+    "steps": 82,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -2511,6 +2842,66 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 005 · Review Day 005 delivery and personal competencies",
       "startStep": 70,
       "id": "career/day-005/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 006 · Separate raw input from accepted domain data",
+      "startStep": 71,
+      "id": "career/day-006/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 006 · Implement private state and validated factory construction",
+      "startStep": 72,
+      "id": "career/project/src/AcceptedSurvey.java#L1-L26"
+    },
+    {
+      "title": "Day 006 · Build a negative example of direct private-field access",
+      "startStep": 73,
+      "id": "career/project/fixtures/PrivateAccessDraft.java#L1-L6"
+    },
+    {
+      "title": "Day 006 · Compile the model and reproduce a private-access diagnostic",
+      "startStep": 74,
+      "id": "career/day-006/setup/01-private-check.ps1#L1-L4"
+    },
+    {
+      "title": "Day 006 · Use read-only getters and a domain operation",
+      "startStep": 75,
+      "id": "career/project/src/AcceptedSurveyDemo.java#L1-L10"
+    },
+    {
+      "title": "Day 006 · Verify the corrected accessor calls and computed output",
+      "startStep": 76,
+      "id": "career/day-006/setup/02-run-accessors.ps1#L1-L3"
+    },
+    {
+      "title": "Day 006 · Collect validated objects into a compact result array",
+      "startStep": 77,
+      "id": "career/project/src/AcceptedSurveyImport.java#L1-L16"
+    },
+    {
+      "title": "Day 006 · Trace an import containing both valid and invalid raw records",
+      "startStep": 78,
+      "id": "career/project/src/AcceptedImportDemo.java#L1-L20"
+    },
+    {
+      "title": "Day 006 · Write acceptance, invariant and compact-array regression checks",
+      "startStep": 79,
+      "id": "career/project/src/AcceptedSurveyTest.java#L1-L38"
+    },
+    {
+      "title": "Day 006 · Run the import and verify both new and previous regression suites",
+      "startStep": 80,
+      "id": "career/day-006/setup/03-regression.ps1#L1-L5"
+    },
+    {
+      "title": "Day 006 · Design independent invariant and access-control experiments",
+      "startStep": 81,
+      "id": "career/day-006/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 006 · Record the validated-model delivery and review personal skills",
+      "startStep": 82,
+      "id": "career/day-006/03-handover.md#L1-L6"
     }
   ]
 };
