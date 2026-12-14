@@ -12,6 +12,7 @@ Independent Java software project and graduate-to-engineer learning journey.
 - [Day 006](career/day-006/README.md)
 - [Day 007](career/day-007/README.md)
 - [Day 008](career/day-008/README.md)
+- [Day 009](career/day-009/README.md)
 - [My Experience](https://sabareeshrao.github.io/ATSJ/experience/)
 - [Communication register](communications/README.md)
 - [Day tracker](DAY_TRACKER.md)
@@ -19,11 +20,11 @@ Independent Java software project and graduate-to-engineer learning journey.
 - [Interactive tracker](https://sabareeshrao.github.io/ATSJ/tracker/)
 - [Earlier application preview](https://sabareeshrao.github.io/ATSJ/preview/)
 
-Progress: 8 published days / provisional 750-day curriculum; 113 actions, 113 replay steps; 88 of 2,308 original interview questions introduced; learner mastery not assessed.
+Progress: 9 published days / provisional 750-day curriculum; 127 actions, 127 replay steps; 93 of 2,308 original interview questions introduced; learner mastery not assessed.
 
-The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–008 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
+The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–009 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
 
-The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all eight days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
+The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all nine days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
 
 My Experience is accessible beside Tracker and at each day-end. Personal skill levels are stored in this browser, separately from curriculum coverage. Download a JSON backup for portability.
 
@@ -36,3 +37,5 @@ My Experience is accessible beside Tracker and at each day-end. Personal skill l
 One step per substantive action. File creation/opening is part of the action. Revisit concepts only when adding a new application, edge case, or engineering insight. Equivalent interview prompts share answers without losing original IDs or wording. Extend existing competency evidence rather than duplicating skills. Current links use `#step=N&rv=5`; unversioned historical step links migrate from the former 112-step sequence.
 
 Beginner-first mentor walkthroughs: [instruction audit](MENTOR_INSTRUCTION_AUDIT.md). Explain new syntax at first use and split complex implementation stages as needed; no arbitrary step-count ceiling.
+
+[Days 004–008 quality audit](DAYS_004_008_AUDIT.md): eight existing mentor actions strengthened, including supplemental actual loop outputs.

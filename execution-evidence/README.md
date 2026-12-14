@@ -19,3 +19,11 @@ Fourteen observed Linux command responses, including two intentional compiler fa
 ## Day 008
 
 Thirteen Linux command responses, including one intentional compiler failure, its correction, seven varargs invocation cases, strict batch execution and 12 new plus 32 previous regression assertions. [Actual outputs](../career/day-008/VERIFICATION.md).
+
+## Days 004–008 audit
+
+[Supplemental actual loop execution](../career/day-004/LOOP_AUDIT_VERIFICATION.md) and [machine-readable evidence](day-004-supplement.json).
+
+## Day 009
+
+Twelve observed Linux command responses including the incompatible enum-argument diagnostic, corrected calls, 17 new and 44 previous assertions. [Actual outputs](../career/day-009/VERIFICATION.md).

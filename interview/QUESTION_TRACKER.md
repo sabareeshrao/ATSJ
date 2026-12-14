@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 88 introduced, 2220 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 93 introduced, 2215 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -133,6 +133,16 @@ Status: 88 introduced, 2220 unmapped, 0 learner-verified. A mapped question is n
 | Q2059 | How does Java choose between overloaded methods when varargs are involved? | 101 | Introduced; practice pending |
 | Q2058 | Can a method have parameters after a varargs parameter? | 103 | Introduced; practice pending |
 
+## Day 009
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0243 | Can you explain Enum in Java? | 115 | Introduced; practice pending |
+| Q0244 | What's the purpose of using Enum? | 115 | Introduced; practice pending |
+| Q0242 | Can you tell me the advantages of Enum over constants? | 115 | Introduced; practice pending |
+| Q2072 | What is an enum in Java, and how is it different from a set of constants? | 115 | Introduced; practice pending |
+| Q0248 | Have you worked with Enum in your project? | 119 | Introduced; practice pending |
+
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.
 
 Equivalent prompts share one explanation: Q0006/Q0007/Q0008, Q0009/Q0010 and Q0028/Q0030. All original questions remain in the registry.
@@ -142,3 +152,5 @@ Day 005 shared answers: Q0032/Q2060 and Q0109/Q0112.
 Day 006 shared answer: Q0218/Q0219.
 
 Day 007 shared answer: Q0142/Q0144/Q2055.
+
+Day 009 shared answer: Q0242/Q2072.

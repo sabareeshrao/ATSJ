@@ -33,3 +33,5 @@ Replay version 5: file-opening and action steps merged. Communications use the c
 - [Day 007](day-007.md) — 8 records
 
 - [Day 008](day-008.md) — 8 records
+
+- [Day 009](day-009.md) — 8 records
