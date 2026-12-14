@@ -1,0 +1,1 @@
+{"table":"ImageryMetadata","accessPattern":"Find FAILED objects for SUR-101","gsi":{"name":"ProjectStatusIndex","partitionKey":"projectStatus","sortKey":"objectKey","projection":"KEYS_ONLY"},"sampleKey":"SUR-101#FAILED","tradeoff":"extra writes and index storage; eventual consistency"}

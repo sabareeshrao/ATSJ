@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imagery-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: imagery-worker}
+  template:
+    metadata:
+      labels: {app: imagery-worker}
+    spec:
+      containers:
+        - name: worker
+          image: example.invalid/imagery-worker:0.1
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}

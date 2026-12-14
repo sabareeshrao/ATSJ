@@ -1,0 +1,1 @@
+{"table":"ImageryMetadata","items":[{"projectId":"SUR-101","objectKey":"SUR-101/preview.tif","status":"PROCESSED"},{"projectId":"SUR-101","objectKey":"SUR-101/tile-001.tif","status":"FAILED","reason":"Synthetic validation failure"}]}

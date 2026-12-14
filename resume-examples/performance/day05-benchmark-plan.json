@@ -1,0 +1,1 @@
+{"dataset":"synthetic 100000 items across 1000 surveys","compare":["Scan + filter","Query by projectId"],"measure":["ConsumedCapacity","p50 latency","p95 latency","returned items"],"controls":["same dataset","same region","same request count","warm-up"],"results":null}

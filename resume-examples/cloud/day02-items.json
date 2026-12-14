@@ -1,0 +1,1 @@
+{"table":"ImageryMetadata","partitionKey":"projectId","sortKey":"objectKey","items":[{"projectId":"SUR-101","objectKey":"SUR-101/preview.tif","status":"RECEIVED"},{"projectId":"SUR-101","objectKey":"SUR-101/tile-001.tif","status":"RECEIVED"}],"duplicateWrites":"ignored in scenario"}
