@@ -15,3 +15,7 @@ Nine observed Linux command responses including one intentional private-field co
 ## Day 007
 
 Fourteen observed Linux command responses, including two intentional compiler failures, corrected executions, seven overload-selection cases and 10 new plus 22 previous regression assertions. [Actual outputs](../career/day-007/VERIFICATION.md).
+
+## Day 008
+
+Thirteen Linux command responses, including one intentional compiler failure, its correction, seven varargs invocation cases, strict batch execution and 12 new plus 32 previous regression assertions. [Actual outputs](../career/day-008/VERIFICATION.md).

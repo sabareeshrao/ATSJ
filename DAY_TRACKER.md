@@ -9,12 +9,13 @@
 | 005 | Published | Arrays, methods and complete survey record modelling | 14 | 57–70 | 15 | Not assessed |
 | 006 | Published | Encapsulation, accessor methods and stronger record contracts | 12 | 71–82 | 9 | Not assessed |
 | 007 | Published | Method and constructor overloading, explicit defaults and reusable API design | 17 | 83–99 | 10 | Not assessed |
-| 008 | Planned | Variable-arity methods, fixed-arity precedence and batch API convenience | — | — | — | Not started |
-| 009–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 008 | Published | Variable-arity methods, fixed-arity precedence and batch API convenience | 14 | 100–113 | 4 | Not assessed |
+| 009 | Planned | Enums and controlled source categories | — | — | — | Not started |
+| 010–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 7. Original questions: 2308. Introduced: 84. Unmapped: 2224. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 8. Original questions: 2308. Introduced: 88. Unmapped: 2220. Learner-verified: 0.
 
-See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
+See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
 ## Communication coverage
 
@@ -27,6 +28,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 005 | 5 | 3 | 1 | 9 |
 | 006 | 4 | 3 | 1 | 8 |
 | 007 | 4 | 3 | 1 | 8 |
+| 008 | 4 | 3 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -38,4 +40,4 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 99 substantive actions / 99 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 113 substantive actions / 113 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.

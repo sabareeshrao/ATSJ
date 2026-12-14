@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 84 introduced, 2224 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 88 introduced, 2220 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -123,6 +123,15 @@ Status: 84 introduced, 2224 unmapped, 0 learner-verified. A mapped question is n
 | Q0144 | Can a Method be Overloaded by changing only its Return Type? | 90 | Introduced; practice pending |
 | Q2055 | Can two methods differ only by return type and still be overloaded? | 90 | Introduced; practice pending |
 | Q0145 | Give a scenario where Method Overloading could lead to errors if it is not properly managed. | 91 | Introduced; practice pending |
+
+## Day 008
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2056 | What are varargs in Java, and how are they declared? | 101 | Introduced; practice pending |
+| Q2057 | How are varargs represented inside a method? | 101 | Introduced; practice pending |
+| Q2059 | How does Java choose between overloaded methods when varargs are involved? | 101 | Introduced; practice pending |
+| Q2058 | Can a method have parameters after a varargs parameter? | 103 | Introduced; practice pending |
 
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.
 
