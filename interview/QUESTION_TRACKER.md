@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 50 introduced, 2258 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 65 introduced, 2243 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -75,6 +75,28 @@ Status: 50 introduced, 2258 unmapped, 0 learner-verified. A mapped question is n
 | Q2040 | What is the difference between prefix increment and postfix increment? | 48 | Introduced; practice pending |
 | Q2041 | What is the difference between prefix decrement and postfix decrement? | 48 | Introduced; practice pending |
 
+## Day 005
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0060 | Can you explain the concepts of classes and objects? | 58 | Introduced; practice pending |
+| Q0061 | Can you provide a real-world example of a class and an object? | 58 | Introduced; practice pending |
+| Q0073 | What is a Constructor? | 58 | Introduced; practice pending |
+| Q0080 | Can a Constructor return anything? | 58 | Introduced; practice pending |
+| Q0082 | Why does a Constructor have the same name as its Class? | 58 | Introduced; practice pending |
+| Q0083 | What happens if a Class defines only a Parameterized Constructor and you try to create the Object using a No-Argument Constructor? | 58 | Introduced; practice pending |
+| Q2048 | What is variable shadowing in Java? | 58 | Introduced; practice pending |
+| Q2049 | What is the difference between local, instance, and static variable scope? | 58 | Introduced; practice pending |
+| Q0032 | Do you know the meaning of Pass by Value and Pass by Reference in Java? | 60 | Introduced; practice pending |
+| Q2060 | Does Java pass objects by reference or pass references by value? | 60 | Introduced; practice pending |
+| Q2061 | What happens when a method reassigns an object parameter? | 60 | Introduced; practice pending |
+| Q2053 | What is the difference between == for primitive values and == for object references? | 60 | Introduced; practice pending |
+| Q2054 | What makes up a Java method signature? | 65 | Introduced; practice pending |
+| Q0109 | Can we call a non-static instance variable or method from a static method? Why can't we call it directly? | 65 | Introduced; practice pending |
+| Q0112 | Is it possible to access Non-Static Members from inside a Static Method? | 65 | Introduced; practice pending |
+
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.
 
 Equivalent prompts share one explanation: Q0006/Q0007/Q0008, Q0009/Q0010 and Q0028/Q0030. All original questions remain in the registry.
+
+Day 005 shared answers: Q0032/Q2060 and Q0109/Q0112.
