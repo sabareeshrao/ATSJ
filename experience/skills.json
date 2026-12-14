@@ -125,9 +125,9 @@
       "id": "SK-0016",
       "day": 2,
       "category": "Collaboration",
-      "name": "Clarify data requirements and report results",
+      "name": "Clarify data requirements with the business analyst",
       "step": 29,
-      "proof": "Explain the QA requirement and write an English status update."
+      "proof": "Explain why a survey identifier stays text and large imagery sizes require a wider numeric type."
     },
     {
       "id": "SK-0017",
@@ -261,9 +261,9 @@
       "id": "SK-0033",
       "day": 4,
       "category": "Collaboration",
-      "name": "Communicate batch acceptance and test evidence",
+      "name": "Report batch test evidence and input-contract limitations",
       "step": 56,
-      "proof": "Produce an English handover with scope limitations."
+      "proof": "Summarize mixed, empty and invalid batch results, and state the null-array limitation."
     }
   ],
   "reviews": [

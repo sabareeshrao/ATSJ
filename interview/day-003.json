@@ -5,7 +5,7 @@
     "question": "What are the arithmetic operators available in Java?",
     "answer": "Java arithmetic operators include +, -, *, / and %, along with unary + and -, and increment/decrement operators ++ and --. Integer division truncates toward zero.",
     "day": 3,
-    "step": 62,
+    "step": 31,
     "action": "D003-A02",
     "status": "introduced",
     "evidence": "career/day-003/02-arithmetic.md"
@@ -16,7 +16,7 @@
     "question": "What is operator precedence in Java?",
     "answer": "Operator precedence determines how expressions group: multiplication, division and remainder bind more tightly than addition and subtraction. Parentheses make the intended grouping explicit.",
     "day": 3,
-    "step": 62,
+    "step": 31,
     "action": "D003-A02",
     "status": "introduced",
     "evidence": "career/day-003/02-arithmetic.md"
@@ -27,7 +27,7 @@
     "question": "How does associativity affect evaluation of Java expressions?",
     "answer": "Associativity determines grouping when operators share precedence. Subtraction groups left to right: 10-3-2 is (10-3)-2. Assignment groups right to left. Associativity is not the same as operand evaluation order.",
     "day": 3,
-    "step": 62,
+    "step": 31,
     "action": "D003-A02",
     "status": "introduced",
     "evidence": "career/day-003/02-arithmetic.md"
@@ -38,7 +38,7 @@
     "question": "What are the relational operators available in Java?",
     "answer": "The relational comparison operators are <, <=, > and >=. The equality operators == and != also produce boolean results. Use inclusive comparisons when boundaries are permitted.",
     "day": 3,
-    "step": 64,
+    "step": 32,
     "action": "D003-A03",
     "status": "introduced",
     "evidence": "career/day-003/03-comparisons.md"
@@ -49,7 +49,7 @@
     "question": "What are the logical operators available in Java?",
     "answer": "Boolean logical operators include !, &&, ||, and the non-short-circuit boolean operators &, | and ^. && requires both conditions; || requires at least one; ! negates.",
     "day": 3,
-    "step": 64,
+    "step": 32,
     "action": "D003-A03",
     "status": "introduced",
     "evidence": "career/day-003/03-comparisons.md"
@@ -60,7 +60,7 @@
     "question": "What is the difference between && and & when used with boolean expressions?",
     "answer": "Both && and boolean & require both operands to be true. && skips the right operand when the left is false; & evaluates both operands.",
     "day": 3,
-    "step": 66,
+    "step": 33,
     "action": "D003-A04",
     "status": "introduced",
     "evidence": "career/day-003/04-short-circuit.md"
@@ -71,7 +71,7 @@
     "question": "What is the difference between || and | when used with boolean expressions?",
     "answer": "Both || and boolean | return true when at least one operand is true. || skips the right operand when the left is true; | evaluates both.",
     "day": 3,
-    "step": 66,
+    "step": 33,
     "action": "D003-A04",
     "status": "introduced",
     "evidence": "career/day-003/04-short-circuit.md"
@@ -82,7 +82,7 @@
     "question": "What is short-circuit evaluation in Java?",
     "answer": "Short-circuit evaluation avoids evaluating a right-hand boolean operand when the left operand already determines the result. It is useful for safe null or zero guards.",
     "day": 3,
-    "step": 66,
+    "step": 33,
     "action": "D003-A04",
     "status": "introduced",
     "evidence": "career/day-003/04-short-circuit.md"
@@ -93,7 +93,7 @@
     "question": "What is the ternary operator, and when would you use it?",
     "answer": "The conditional operator condition ? valueIfTrue : valueIfFalse selects one of two expressions. Use it for a concise value choice, not deeply nested logic.",
     "day": 3,
-    "step": 66,
+    "step": 33,
     "action": "D003-A04",
     "status": "introduced",
     "evidence": "career/day-003/04-short-circuit.md"
@@ -104,7 +104,7 @@
     "question": "What is the difference between if, if-else, and an if-else-if ladder in Java?",
     "answer": "An if executes a block when its condition is true. if-else selects between two branches. An if-else-if ladder tests conditions in order and executes the first true branch, or the final else if none match.",
     "day": 3,
-    "step": 74,
+    "step": 37,
     "action": "D003-A08",
     "status": "introduced",
     "evidence": "career/day-003/06-control-flow.md"
@@ -115,7 +115,7 @@
     "question": "How does Java evaluate chained if-else conditions?",
     "answer": "Java evaluates chained if-else-if conditions top to bottom, stops at the first true condition, and skips the remaining branches.",
     "day": 3,
-    "step": 74,
+    "step": 37,
     "action": "D003-A08",
     "status": "introduced",
     "evidence": "career/day-003/06-control-flow.md"
@@ -126,7 +126,7 @@
     "question": "What is the difference between a statement and a block in Java?",
     "answer": "A statement is an executable language construct. A block groups zero or more statements within braces and introduces a local scope.",
     "day": 3,
-    "step": 74,
+    "step": 37,
     "action": "D003-A08",
     "status": "introduced",
     "evidence": "career/day-003/06-control-flow.md"

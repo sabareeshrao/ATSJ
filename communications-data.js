@@ -64,7 +64,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Teams",
       "from": "lead",
       "subject": "Engineering channel",
-      "body": "Good morning and welcome to the team. Today is about getting your local Java workspace ready. Priya will be your technical point of contact.",
+      "body": "Good morning and welcome to the engineering channel. Priya is your technical point of contact. Include the exact command and error output when asking for help.",
       "to": "Engineering team",
       "relatedAction": "Start your first working day"
     },
@@ -76,7 +76,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Meetings",
       "from": "lead",
       "subject": "09:00 onboarding meeting",
-      "body": "Attendees: Arjun, Priya, and you.\nAgenda: team introduction, local development setup, first-day acceptance criteria.\nDecision: start with a small standalone Java diagnostic. No cloud access is needed.",
+      "body": "Attendees: Arjun, Priya, and you.\nDecision: start with a standalone Java diagnostic. Acceptance: compile and execute locally. No cloud access is needed.",
       "to": "Engineering team",
       "relatedAction": "Start your first working day"
     },
@@ -160,7 +160,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Meetings",
       "from": "lead",
       "subject": "09:00 stand-up",
-      "body": "Yesterday: diagnostic and toolchain setup.\nToday: typed survey information.\nBlockers: local practice verification remains pending.\nDecision: use sample records, no database integration yet.",
+      "body": "Yesterday: diagnostic and toolchain setup.\nBlocker: local practice verification remains pending.\nDecision: use sample records; no database integration yet.",
       "to": "Engineering team",
       "relatedAction": "Review the next survey diagnostic requirement"
     },
@@ -244,7 +244,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Meetings",
       "from": "lead",
       "subject": "09:00 daily stand-up",
-      "body": "Attendees: engineering and QA.\nYesterday: typed survey details.\nToday: implement ATSJ-003 validation; QA will provide boundary cases.\nDecision: deliver a readable plain Java validator and evidence of checks.",
+      "body": "Attendees: engineering and QA.\nYesterday: typed survey details.\nDecision: deliver a readable plain Java validator with evidence; QA will independently prepare boundary cases.",
       "to": "Engineering team",
       "relatedAction": "Review the survey metadata validation assignment"
     },
@@ -256,7 +256,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Teams",
       "from": "lead",
       "subject": "ATSJ-003 assigned",
-      "body": "Good morning. Please validate the survey count, total imagery bytes and coordinates before accepting a record. Return a clear error code for the first invalid field.",
+      "body": "ATSJ-003 is assigned to you. Return a clear error code for the first invalid field. Coordinate with QA before the end-of-day review.",
       "to": "Engineering team",
       "relatedAction": "Review the survey metadata validation assignment"
     },
@@ -340,7 +340,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Outlook",
       "from": "qa",
       "subject": "QA defect and revised acceptance checks",
-      "body": "Hi,\nThe draft accepts NaN latitude. Please reject non-finite coordinates for both axes, retain inclusive endpoints, and add regression coverage. The draft should remain available for reproduction.\nThanks,\nRahul",
+      "body": "Hi,\nThe reported NaN defect needs regression coverage for both coordinate axes and positive and negative infinity. Retain inclusive endpoints and preserve the draft for reproduction.\nThanks,\nRahul",
       "to": "You; CC: Priya, Arjun",
       "relatedAction": "Review QA feedback and refine the acceptance criteria"
     },
@@ -412,7 +412,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Meetings",
       "from": "lead",
       "subject": "09:00 stand-up",
-      "body": "Yesterday: validator and QA regression checks. Today: ATSJ-004 batch count processing. Acceptance: continue after invalid records and report first invalid index.",
+      "body": "Yesterday: validator and regression checks.\nToday: ATSJ-004. QA will own acceptance cases; the developer will provide a local reference run before review.",
       "to": "Engineering team",
       "relatedAction": "Review ATSJ-004 batch validation requirements"
     },
@@ -424,7 +424,7 @@ window.ATSJ_COMMUNICATIONS={
       "channel": "Teams",
       "from": "lead",
       "subject": "ATSJ-004 assigned",
-      "body": "Reuse yesterday's validator. Process a small batch of image counts with valid fixture metadata. Report accepted and rejected totals; do not stop the entire batch at the first invalid record.",
+      "body": "Reuse yesterday's validator with valid fixture metadata. Report accepted and rejected totals; do not stop the whole batch at the first invalid record.",
       "to": "Engineering team",
       "relatedAction": "Review ATSJ-004 batch validation requirements"
     },

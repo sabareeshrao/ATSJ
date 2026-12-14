@@ -5,7 +5,7 @@
     "question": "What are the advantages and disadvantages of using Java for Enterprise-level development?",
     "answer": "Java offers static typing, portability across compatible JVMs, mature enterprise libraries and strong tooling. Trade-offs include memory footprint, startup time, runtime tuning and verbosity in some designs. Select the language based on the workload and team requirements.",
     "day": 1,
-    "step": 6,
+    "step": 3,
     "action": "D001-A03",
     "status": "introduced",
     "evidence": "career/day-001/03-java-platform.md"
@@ -16,7 +16,7 @@
     "question": "What is the role of the JVM in making Java platform-independent?",
     "answer": "Java compiles to JVM bytecode. A compatible JVM on each platform executes that bytecode, provided the Java version and dependencies are compatible.",
     "day": 1,
-    "step": 10,
+    "step": 5,
     "action": "D001-A05",
     "status": "introduced",
     "evidence": "career/day-001/04-jdk-jvm.md"
@@ -27,7 +27,7 @@
     "question": "Can you tell me what JVM is and how it works?",
     "answer": "The JVM loads and verifies classes, manages runtime memory and executes bytecode through interpretation and JIT compilation. It also provides runtime services such as garbage collection.",
     "day": 1,
-    "step": 10,
+    "step": 5,
     "action": "D001-A05",
     "status": "introduced",
     "evidence": "career/day-001/04-jdk-jvm.md"
@@ -38,7 +38,7 @@
     "question": "Can you tell me the difference between JDK, JRE and JVM?",
     "answer": "The JDK includes development tools such as javac and runtime components. The runtime environment provides the JVM and supporting libraries. The JVM is the execution engine. Separate JRE packaging varies by modern distribution.",
     "day": 1,
-    "step": 10,
+    "step": 5,
     "action": "D001-A05",
     "status": "introduced",
     "evidence": "career/day-001/04-jdk-jvm.md"
@@ -49,7 +49,7 @@
     "question": "Can a machine have multiple versions of JDK or JRE installed?",
     "answer": "Yes. Multiple JDKs can be installed in separate directories. Select the desired version with JAVA_HOME, PATH, an explicit executable path or the IDE project SDK; check java -version and javac -version.",
     "day": 1,
-    "step": 12,
+    "step": 6,
     "action": "D001-A06",
     "status": "introduced",
     "evidence": "career/day-001/setup/02-select-jdk.ps1"
@@ -58,56 +58,61 @@
     "id": 6,
     "code": "Q0006",
     "question": "Which editor are you using?",
-    "answer": "For this project, I use IntelliJ IDEA for Java editing and debugging and a terminal for toolchain checks.",
+    "answer": "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives.",
     "day": 1,
-    "step": 14,
+    "step": 7,
     "action": "D001-A07",
     "status": "introduced",
-    "evidence": "career/day-001/setup/03-ide.md"
+    "evidence": "career/day-001/setup/03-ide.md",
+    "answerGroup": 6
   },
   {
     "id": 7,
     "code": "Q0007",
     "question": "Which editor do you use for your current project?",
-    "answer": "This project's Java editor is IntelliJ IDEA, configured with JDK 21.",
+    "answer": "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives.",
     "day": 1,
-    "step": 14,
+    "step": 7,
     "action": "D001-A07",
     "status": "introduced",
-    "evidence": "career/day-001/setup/03-ide.md"
+    "evidence": "career/day-001/setup/03-ide.md",
+    "answerGroup": 6
   },
   {
     "id": 8,
     "code": "Q0008",
     "question": "Do you use Eclipse, IntelliJ, or another IDE?",
-    "answer": "IntelliJ IDEA is our Java IDE. Eclipse and Spring Tools are alternatives; the important part is a correctly configured JDK and build environment.",
+    "answer": "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives.",
     "day": 1,
-    "step": 14,
+    "step": 7,
     "action": "D001-A07",
     "status": "introduced",
-    "evidence": "career/day-001/setup/03-ide.md"
+    "evidence": "career/day-001/setup/03-ide.md",
+    "answerGroup": 6
   },
   {
     "id": 9,
     "code": "Q0009",
     "question": "Can you tell me a few shortcuts of IntelliJ?",
-    "answer": "With the default Windows/Linux IntelliJ keymap, I use double Shift for Search Everywhere, Ctrl+Shift+N for Go to File, Ctrl+Alt+L to reformat and Alt+Enter for context actions.",
+    "answer": "Common IntelliJ IDEA Windows default-keymap shortcuts: Ctrl+Space for completion, Ctrl+B for declaration, Ctrl+Alt+L for reformatting, Shift+F10 to run and Shift+F9 to debug.",
     "day": 1,
-    "step": 16,
+    "step": 8,
     "action": "D001-A08",
     "status": "introduced",
-    "evidence": "career/day-001/setup/04-navigation.md"
+    "evidence": "career/day-001/setup/04-navigation.md",
+    "answerGroup": 9
   },
   {
     "id": 10,
     "code": "Q0010",
     "question": "Which IntelliJ IDEA Keyboard Shortcuts do you commonly use?",
-    "answer": "Useful default Windows/Linux shortcuts include double Shift, Ctrl+Shift+N, Ctrl+Alt+L, Ctrl+/ and Alt+Enter. I verify the active keymap in settings.",
+    "answer": "Common IntelliJ IDEA Windows default-keymap shortcuts: Ctrl+Space for completion, Ctrl+B for declaration, Ctrl+Alt+L for reformatting, Shift+F10 to run and Shift+F9 to debug.",
     "day": 1,
-    "step": 16,
+    "step": 8,
     "action": "D001-A08",
     "status": "introduced",
-    "evidence": "career/day-001/setup/04-navigation.md"
+    "evidence": "career/day-001/setup/04-navigation.md",
+    "answerGroup": 9
   },
   {
     "id": 17,
@@ -115,7 +120,7 @@
     "question": "Can you explain public static void main(String[] args) and why each term is used?",
     "answer": "In the conventional Java 21 entry point, public makes the method accessible, static allows invocation without an instance, void declares no return value, main is the entry method name, and String[] args holds command-line arguments.",
     "day": 1,
-    "step": 20,
+    "step": 10,
     "action": "D001-A10",
     "status": "introduced",
     "evidence": "career/project/src/SurveyDiagnostic.java"
@@ -126,7 +131,7 @@
     "question": "Why is the main method public and static?",
     "answer": "In the conventional Java 21 launcher entry point, public makes main accessible and static permits invocation without constructing an instance. Newer or preview entry-point forms can differ.",
     "day": 1,
-    "step": 20,
+    "step": 10,
     "action": "D001-A10",
     "status": "introduced",
     "evidence": "career/project/src/SurveyDiagnostic.java"
@@ -137,7 +142,7 @@
     "question": "If you were explaining to new developers how Java code executes, how would you describe the role of JVM in running a simple Java program that prints Hello World?",
     "answer": "javac compiles Hello World source into a .class file. The java launcher starts a JVM, loads and verifies the class, invokes its main method, and executes the println call. The JVM may interpret bytecode or compile hot code to native instructions.",
     "day": 1,
-    "step": 24,
+    "step": 12,
     "action": "D001-A12",
     "status": "introduced",
     "evidence": "career/day-001/setup/07-run.ps1"
@@ -148,7 +153,7 @@
     "question": "Can you tell me the tools that you are familiar with while working as a Java developer?",
     "answer": "For today's Java work, I use JDK 21, javac, java, IntelliJ IDEA, PowerShell and javap. I use each for a specific purpose and would introduce additional tools only when needed.",
     "day": 1,
-    "step": 30,
+    "step": 15,
     "action": "D001-A15",
     "status": "introduced",
     "evidence": "career/day-001/05-practice.md"

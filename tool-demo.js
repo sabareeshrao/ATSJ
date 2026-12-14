@@ -10,7 +10,8 @@ window.ATSJ_DEMO={
     "step": 1,
     "day": 1,
     "screen": "Workspace / 01-orientation.md",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A02": {
     "time": "09:20",
@@ -23,7 +24,8 @@ window.ATSJ_DEMO={
     "step": 2,
     "day": 1,
     "screen": "Workspace / 02-system-overview.md",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A03": {
     "time": "09:45",
@@ -68,7 +70,8 @@ window.ATSJ_DEMO={
     "step": 4,
     "day": 1,
     "screen": "PowerShell / 01-check-java.ps1",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A05": {
     "time": "10:30",
@@ -174,15 +177,15 @@ window.ATSJ_DEMO={
     "qs": [
       [
         6,
-        "For this project, I use IntelliJ IDEA for Java editing and debugging and a terminal for toolchain checks."
+        "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives."
       ],
       [
         7,
-        "This project's Java editor is IntelliJ IDEA, configured with JDK 21."
+        "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives."
       ],
       [
         8,
-        "IntelliJ IDEA is our Java IDE. Eclipse and Spring Tools are alternatives; the important part is a correctly configured JDK and build environment."
+        "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives."
       ]
     ],
     "step": 7,
@@ -193,34 +196,37 @@ window.ATSJ_DEMO={
         "id": 6,
         "code": "Q0006",
         "question": "Which editor are you using?",
-        "answer": "For this project, I use IntelliJ IDEA for Java editing and debugging and a terminal for toolchain checks.",
+        "answer": "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives.",
         "day": 1,
         "step": 7,
         "action": "D001-A07",
         "status": "introduced",
-        "evidence": "career/day-001/setup/03-ide.md"
+        "evidence": "career/day-001/setup/03-ide.md",
+        "answerGroup": 6
       },
       {
         "id": 7,
         "code": "Q0007",
         "question": "Which editor do you use for your current project?",
-        "answer": "This project's Java editor is IntelliJ IDEA, configured with JDK 21.",
+        "answer": "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives.",
         "day": 1,
         "step": 7,
         "action": "D001-A07",
         "status": "introduced",
-        "evidence": "career/day-001/setup/03-ide.md"
+        "evidence": "career/day-001/setup/03-ide.md",
+        "answerGroup": 6
       },
       {
         "id": 8,
         "code": "Q0008",
         "question": "Do you use Eclipse, IntelliJ, or another IDE?",
-        "answer": "IntelliJ IDEA is our Java IDE. Eclipse and Spring Tools are alternatives; the important part is a correctly configured JDK and build environment.",
+        "answer": "I use IntelliJ IDEA with JDK 21 for this Java project. Its editor, debugger, run configurations and terminal support the workflow; Eclipse and other IDEs are alternatives.",
         "day": 1,
         "step": 7,
         "action": "D001-A07",
         "status": "introduced",
-        "evidence": "career/day-001/setup/03-ide.md"
+        "evidence": "career/day-001/setup/03-ide.md",
+        "answerGroup": 6
       }
     ]
   },
@@ -235,11 +241,11 @@ window.ATSJ_DEMO={
     "qs": [
       [
         9,
-        "With the default Windows/Linux IntelliJ keymap, I use double Shift for Search Everywhere, Ctrl+Shift+N for Go to File, Ctrl+Alt+L to reformat and Alt+Enter for context actions."
+        "Common IntelliJ IDEA Windows default-keymap shortcuts: Ctrl+Space for completion, Ctrl+B for declaration, Ctrl+Alt+L for reformatting, Shift+F10 to run and Shift+F9 to debug."
       ],
       [
         10,
-        "Useful default Windows/Linux shortcuts include double Shift, Ctrl+Shift+N, Ctrl+Alt+L, Ctrl+/ and Alt+Enter. I verify the active keymap in settings."
+        "Common IntelliJ IDEA Windows default-keymap shortcuts: Ctrl+Space for completion, Ctrl+B for declaration, Ctrl+Alt+L for reformatting, Shift+F10 to run and Shift+F9 to debug."
       ]
     ],
     "step": 8,
@@ -250,23 +256,25 @@ window.ATSJ_DEMO={
         "id": 9,
         "code": "Q0009",
         "question": "Can you tell me a few shortcuts of IntelliJ?",
-        "answer": "With the default Windows/Linux IntelliJ keymap, I use double Shift for Search Everywhere, Ctrl+Shift+N for Go to File, Ctrl+Alt+L to reformat and Alt+Enter for context actions.",
+        "answer": "Common IntelliJ IDEA Windows default-keymap shortcuts: Ctrl+Space for completion, Ctrl+B for declaration, Ctrl+Alt+L for reformatting, Shift+F10 to run and Shift+F9 to debug.",
         "day": 1,
         "step": 8,
         "action": "D001-A08",
         "status": "introduced",
-        "evidence": "career/day-001/setup/04-navigation.md"
+        "evidence": "career/day-001/setup/04-navigation.md",
+        "answerGroup": 9
       },
       {
         "id": 10,
         "code": "Q0010",
         "question": "Which IntelliJ IDEA Keyboard Shortcuts do you commonly use?",
-        "answer": "Useful default Windows/Linux shortcuts include double Shift, Ctrl+Shift+N, Ctrl+Alt+L, Ctrl+/ and Alt+Enter. I verify the active keymap in settings.",
+        "answer": "Common IntelliJ IDEA Windows default-keymap shortcuts: Ctrl+Space for completion, Ctrl+B for declaration, Ctrl+Alt+L for reformatting, Shift+F10 to run and Shift+F9 to debug.",
         "day": 1,
         "step": 8,
         "action": "D001-A08",
         "status": "introduced",
-        "evidence": "career/day-001/setup/04-navigation.md"
+        "evidence": "career/day-001/setup/04-navigation.md",
+        "answerGroup": 9
       }
     ]
   },
@@ -282,7 +290,8 @@ window.ATSJ_DEMO={
     "step": 9,
     "day": 1,
     "screen": "PowerShell / 05-create-workspace.ps1",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A10": {
     "time": "13:15",
@@ -343,7 +352,8 @@ window.ATSJ_DEMO={
     "step": 11,
     "day": 1,
     "screen": "PowerShell / 06-compile.ps1",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A12": {
     "time": "14:10",
@@ -391,7 +401,8 @@ window.ATSJ_DEMO={
     "step": 13,
     "day": 1,
     "screen": "PowerShell / 08-debug-classpath.ps1",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A14": {
     "time": "15:20",
@@ -405,7 +416,8 @@ window.ATSJ_DEMO={
     "step": 14,
     "day": 1,
     "screen": "IntelliJ IDEA / 09-ide-run.md",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D001-A15": {
     "time": "16:00",
@@ -449,7 +461,8 @@ window.ATSJ_DEMO={
     "step": 16,
     "day": 1,
     "screen": "Workspace / 06-handover.md",
-    "questions": []
+    "questions": [],
+    "qs": []
   },
   "D002-A01": {
     "time": "09:00",
@@ -697,11 +710,11 @@ window.ATSJ_DEMO={
     "qs": [
       [
         28,
-        "No. Primitive values cannot be null; wrapper references such as Integer may be null. Unboxing a null wrapper throws NullPointerException."
+        "No. Primitive variables cannot store null. Wrapper references such as Integer may be null; unboxing null throws NullPointerException."
       ],
       [
         30,
-        "No. A primitive variable stores a primitive value, not null. Use an appropriate reference type if absence must be represented."
+        "No. Primitive variables cannot store null. Wrapper references such as Integer may be null; unboxing null throws NullPointerException."
       ]
     ],
     "result": null,
@@ -714,23 +727,25 @@ window.ATSJ_DEMO={
         "id": 28,
         "code": "Q0028",
         "question": "Can Primitive Data Types be null in Java?",
-        "answer": "No. Primitive values cannot be null; wrapper references such as Integer may be null. Unboxing a null wrapper throws NullPointerException.",
+        "answer": "No. Primitive variables cannot store null. Wrapper references such as Integer may be null; unboxing null throws NullPointerException.",
         "day": 2,
         "step": 23,
         "action": "D002-A07",
         "status": "introduced",
-        "evidence": "career/day-002/05-nullability.md"
+        "evidence": "career/day-002/05-nullability.md",
+        "answerGroup": 28
       },
       {
         "id": 30,
         "code": "Q0030",
         "question": "Can primitive data types store a null value?",
-        "answer": "No. A primitive variable stores a primitive value, not null. Use an appropriate reference type if absence must be represented.",
+        "answer": "No. Primitive variables cannot store null. Wrapper references such as Integer may be null; unboxing null throws NullPointerException.",
         "day": 2,
         "step": 23,
         "action": "D002-A07",
         "status": "introduced",
-        "evidence": "career/day-002/05-nullability.md"
+        "evidence": "career/day-002/05-nullability.md",
+        "answerGroup": 28
       }
     ]
   },
@@ -1728,7 +1743,7 @@ function render(){
  if(d.result)body.append(el("div",d.result,"toolResult"));
  body.append(el("div",d.verified?"Reference command verified with OpenJDK 21 on Linux.":"Guided replay · complete the action in your local workspace.","toolCaption"));host.append(body)}
  qhost.replaceChildren();const selectedDemo=s.selected?ds[s.selected.lessonId]||paths.get(s.selected.path):e?.block?ds[e.block.lessonId]||paths.get(e.path):paths.get(s.activePath||e?.path);const qs=selectedDemo?.questions||[];qhost.hidden=!qs.length;
- if(qs.length){qhost.append(el("div","Interview questions · "+qs.length,"interviewTitle"));if(selectedDemo.step>s.step)qhost.append(el("div","Preview of a later checkpoint","interviewNotice"));for(const [i,q] of qs.entries()){const item=el("details",undefined,"interviewQuestion"),summary=el("summary");summary.append(el("span",q.code+" · ","qid"),document.createTextNode(q.question));item.append(summary,el("p",q.answer));item.open=i===0;qhost.append(item)}qhost.scrollTop=0}
+ if(qs.length){qhost.append(el("div","Interview questions · "+qs.length,"interviewTitle"));if(selectedDemo.step>s.step)qhost.append(el("div","Preview of a later checkpoint","interviewNotice"));const groups=new Map();for(const q of qs){const key=q.answerGroup||q.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(q)}for(const [i,group] of [...groups.values()].entries()){const q=group[0],item=el("details",undefined,"interviewQuestion"),summary=el("summary");summary.append(el("span",q.code+" · ","qid"),document.createTextNode(q.question));item.append(summary);for(const alt of group.slice(1)){const text=el("p");text.append(el("span",alt.code+" · ","qid"),document.createTextNode(alt.question));item.append(text)}item.append(el("p",q.answer));item.open=i===0;qhost.append(item)}qhost.scrollTop=0}
 }
 new MutationObserver(render).observe($("selection"),{childList:true,subtree:true,characterData:true});render();
 })();

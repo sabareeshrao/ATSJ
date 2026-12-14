@@ -1,0 +1,27 @@
+[
+  {
+    "canonical": 6,
+    "ids": [
+      6,
+      7,
+      8
+    ],
+    "reason": "Equivalent prompts share an explanation; original IDs and wording retained."
+  },
+  {
+    "canonical": 9,
+    "ids": [
+      9,
+      10
+    ],
+    "reason": "Equivalent prompts share an explanation; original IDs and wording retained."
+  },
+  {
+    "canonical": 28,
+    "ids": [
+      28,
+      30
+    ],
+    "reason": "Equivalent prompts share an explanation; original IDs and wording retained."
+  }
+]
