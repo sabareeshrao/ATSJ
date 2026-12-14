@@ -30,3 +30,5 @@ My Experience is accessible beside Tracker and at each day-end. Personal skill l
 ## Replay rules
 
 One step per substantive action. File creation/opening is part of the action. Revisit concepts only when adding a new application, edge case, or engineering insight. Equivalent interview prompts share answers without losing original IDs or wording. Extend existing competency evidence rather than duplicating skills. Current links use `#step=N&rv=5`; unversioned historical step links migrate from the former 112-step sequence.
+
+Beginner-first mentor walkthroughs: [instruction audit](MENTOR_INSTRUCTION_AUDIT.md). Explain new syntax at first use and split complex implementation stages as needed; no arbitrary step-count ceiling.
