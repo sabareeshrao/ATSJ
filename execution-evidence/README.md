@@ -7,3 +7,7 @@ See [commands.json](commands.json) for command, output, exit code, platform and 
 ## Day 005
 
 Eight additional verified Linux commands, including one intentional null-dereference failure and ten passing regression assertions. [Actual outputs](../career/day-005/VERIFICATION.md).
+
+## Day 006
+
+Nine observed Linux command responses including one intentional private-field compile error, corrected accessor/import output, 12 new and 10 previous regression assertions. [Actual outputs](../career/day-006/VERIFICATION.md).

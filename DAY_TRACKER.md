@@ -7,12 +7,13 @@
 | 003 | Published | Arithmetic, comparisons and conditional survey validation | 13 | 30–42 | 12 | Not assessed |
 | 004 | Published | Loops and batch survey validation | 14 | 43–56 | 11 | Not assessed |
 | 005 | Published | Arrays, methods and complete survey record modelling | 14 | 57–70 | 15 | Not assessed |
-| 006 | Planned | Encapsulation, accessor methods and stronger record contracts | — | — | — | Not started |
-| 007–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 006 | Published | Encapsulation, accessor methods and stronger record contracts | 12 | 71–82 | 9 | Not assessed |
+| 007 | Planned | Method and constructor overloading, explicit defaults and reusable API design | — | — | — | Not started |
+| 008–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 5. Original questions: 2308. Introduced: 65. Unmapped: 2243. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 6. Original questions: 2308. Introduced: 74. Unmapped: 2234. Learner-verified: 0.
 
-See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
+See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
 ## Communication coverage
 
@@ -23,6 +24,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 003 | 9 | 3 | 2 | 14 |
 | 004 | 6 | 2 | 2 | 10 |
 | 005 | 5 | 3 | 1 | 9 |
+| 006 | 4 | 3 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -34,4 +36,4 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 70 substantive actions / 70 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 82 substantive actions / 82 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 65 introduced, 2243 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 74 introduced, 2234 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -95,8 +95,24 @@ Status: 65 introduced, 2243 unmapped, 0 learner-verified. A mapped question is n
 | Q0109 | Can we call a non-static instance variable or method from a static method? Why can't we call it directly? | 65 | Introduced; practice pending |
 | Q0112 | Is it possible to access Non-Static Members from inside a Static Method? | 65 | Introduced; practice pending |
 
+## Day 006
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0066 | How does abstraction differ from encapsulation? | 71 | Introduced; practice pending |
+| Q0090 | How does encapsulation enhance software security and integrity? | 71 | Introduced; practice pending |
+| Q0074 | Can a constructor be private? | 72 | Introduced; practice pending |
+| Q0218 | Can we create immutable classes in Java? | 72 | Introduced; practice pending |
+| Q0219 | How can we create an immutable class? | 72 | Introduced; practice pending |
+| Q0091 | Why do we use Getters and Setters instead of making fields public and accessing them directly? | 75 | Introduced; practice pending |
+| Q0220 | Why should we not have setter methods in an immutable class? | 75 | Introduced; practice pending |
+| Q0227 | Can you name some predefined immutable classes in Java? | 75 | Introduced; practice pending |
+| Q0098 | Can we modify a final object reference? | 77 | Introduced; practice pending |
+
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.
 
 Equivalent prompts share one explanation: Q0006/Q0007/Q0008, Q0009/Q0010 and Q0028/Q0030. All original questions remain in the registry.
 
 Day 005 shared answers: Q0032/Q2060 and Q0109/Q0112.
+
+Day 006 shared answer: Q0218/Q0219.
