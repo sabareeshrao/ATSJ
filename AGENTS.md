@@ -70,3 +70,7 @@ The historical [redundancy audit](REDUNDANCY_AUDIT.md) records why these rules w
 ## 9. Mentor presentation format
 
 - Render standalone commands and code snippets in separate dark, rounded, readable monospace code blocks; explanatory Telugu text remains normal paragraphs. Use inline code styling for embedded identifiers, expressions and keywords. Preserve multiline code indentation and allow wrapping/scrolling within the resizable pane. Do not present the whole narration as one unformatted text dump. New narration may use fenced code blocks and inline backticks; render safely as text, never injected HTML. Keep existing mentor font controls and scroll behavior.
+
+## 10. Refresh-safe replay links
+
+- The canonical simulator entry is https://sabareeshrao.github.io/ATSJ/. Each replay navigation must update the URL to the current step and replay version, and save the view. Refresh restores the current action rather than the original entry link. Explicit deep links take precedence over unrelated saved state; matching saved state preserves the view. Keep legacy migration and back/forward navigation intact.

@@ -114,7 +114,17 @@ const historyTag='atsj-career-code-ide-a99e7569fb06',resumeKey='atsj-career.code
 function navKey(){return JSON.stringify([step,selected?.id||null,activePath,scope,inspecting,connectionEnabled,connectionOrigin?.id||null])}
 function viewSnapshot(){return {tag:historyTag,replayVersion,step,inspecting,selected:selected?.id||null,activePath,tabs:[...tabs],scope,trace:trace?.id||null,connectionEnabled,connectionOrigin:connectionOrigin?.id||null,connectionReturn:null,connectionOverlay:connectionEnabled,camera:{yaw,pitch,zoom,panX,panY},editorTop:editor.scrollTop||0,editorLeft:editor.scrollLeft||0,filesTop:fileList.scrollTop||0,filesLeft:fileList.scrollLeft||0,explorerOpen,folders:[...expandedFolders],key:navKey()}}
 function remember(s){try{localStorage.setItem(resumeKey,JSON.stringify(s))}catch{}}
-function writeHistory(push=false){if(!historyReady||restoringHistory)return;const s=viewSnapshot();try{if(push&&historyKey!==s.key){window.history.pushState(s,'');historyKey=s.key}else{const old=window.history.state;if(!old||JSON.stringify(old)!==JSON.stringify(s))window.history.replaceState(s,'');historyKey=s.key}}catch{}remember(s)}
+function replayHash(n){return '#step='+n+'&rv='+replayVersion}
+function requestedStep(hash=window.location.hash){
+ const p=new URLSearchParams(hash.replace(/^#/,''));
+ if(p.has('lesson')){const b=blocks.find(b=>b.lessonId===p.get('lesson'));return b?b.number:null}
+ const raw=p.get('step');if(raw===null||!/^\d+$/.test(raw))return null;
+ const n=Number(raw);if(!Number.isSafeInteger(n))return null;
+ const v=p.get('rv'),map=v===String(replayVersion)?null:(legacyReplayMaps[v]||v4ReplayMap);
+ const target=map&&n<map.length?map[n]:n;
+ return Math.max(0,Math.min(replay.length,target));
+}
+function writeHistory(push=false){if(!historyReady||restoringHistory)return;const s=viewSnapshot(),hash=replayHash(s.step);try{if(push&&historyKey!==s.key){window.history.pushState(s,'',hash);historyKey=s.key}else{const old=window.history.state;if(!old||JSON.stringify(old)!==JSON.stringify(s)||window.location.hash!==hash)window.history.replaceState(s,'',hash);historyKey=s.key}}catch{}remember(s)}
 function saveCurrentView(){if(!historyReady||restoringHistory||historyKey!==navKey())return;writeHistory(false)}
 function scheduleViewSave(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=setTimeout(()=>{historyTimer=null;saveCurrentView()},200)}
 function navigateHistory(){if(!historyReady||restoringHistory)return;clearTimeout(historyTimer);historyTimer=null;writeHistory(historyKey!==navKey())}
@@ -143,8 +153,14 @@ function restoreView(s){if(!s||s.tag!==historyTag)return false;s=migrateReplaySn
  explorerOpen=s.explorerOpen!==false;$('explorer').hidden=!explorerOpen;$('explorerSplitter').hidden=!explorerOpen;$('toggleFiles').setAttribute('aria-pressed',String(explorerOpen));expandedFolders.clear();if(Array.isArray(s.folders))for(const f of s.folders)if(typeof f==='string')expandedFolders.add(f);
  renderTabs();renderEditor();renderConnections();renderFiles(true,true);if(s.selected===selected?.id)editor.scrollTop=finite(s.editorTop,0);editor.scrollLeft=finite(s.editorLeft,0);fileList.scrollTop=finite(s.filesTop,0);fileList.scrollLeft=finite(s.filesLeft,0);refresh(false);invalidate();draw();revealSelectedNode();historyKey=navKey();remember(viewSnapshot());return true
  }finally{restoringHistory=false}}
-function initializeHistory(){let saved=null;try{if(window.history.state?.tag===historyTag)saved=window.history.state;else{const raw=localStorage.getItem(resumeKey);if(raw)saved=JSON.parse(raw)}}catch{}if(!restoreView(saved))setStep(0);historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
- window.addEventListener('popstate',e=>{if(e.state?.tag===historyTag)restoreView(e.state)});
+function initializeHistory(){let saved=null;try{if(window.history.state?.tag===historyTag)saved=window.history.state;else{const raw=localStorage.getItem(resumeKey);if(raw)saved=JSON.parse(raw)}}catch{}
+ const target=requestedStep();if(saved?.tag===historyTag)saved=migrateReplaySnapshot(saved);
+ if(target!==null&&saved?.step!==target)setStep(target);else if(!restoreView(saved))setStep(target??0);
+ historyReady=true;historyKey=navKey();try{window.history.scrollRestoration='manual'}catch{}writeHistory(false);
+ function restoreLocation(snapshot){const target=requestedStep();if(snapshot?.tag===historyTag){const next=migrateReplaySnapshot(snapshot);if(target===null||next.step===target){restoreView(next);writeHistory(false);return}}
+ if(target!==null&&target!==step){restoringHistory=true;try{setStep(target)}finally{restoringHistory=false}historyKey=navKey();writeHistory(false)}}
+ window.addEventListener('popstate',e=>restoreLocation(e.state));
+ window.addEventListener('hashchange',()=>{if(requestedStep()!==step)restoreLocation(window.history.state)});
  window.addEventListener('pagehide',saveCurrentView);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveCurrentView()});
  editor.addEventListener('scroll',scheduleViewSave,{passive:true});fileList.addEventListener('scroll',scheduleViewSave,{passive:true})}
 
