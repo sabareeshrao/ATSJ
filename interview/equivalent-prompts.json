@@ -23,5 +23,21 @@
       30
     ],
     "reason": "Equivalent prompts share an explanation; original IDs and wording retained."
+  },
+  {
+    "canonical": 32,
+    "ids": [
+      32,
+      2060
+    ],
+    "reason": "Equivalent pass-by-value questions; original IDs and wording retained."
+  },
+  {
+    "canonical": 109,
+    "ids": [
+      109,
+      112
+    ],
+    "reason": "Equivalent static-to-instance access questions; original IDs and wording retained."
   }
 ]

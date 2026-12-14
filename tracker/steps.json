@@ -502,5 +502,131 @@
     "day": 4,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define full-record batch requirements",
+    "step": 57,
+    "path": "career/day-005/01-assignment.md",
+    "day": 5,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define instance fields and a constructor",
+    "step": 58,
+    "path": "career/project/src/SurveyRecord.java",
+    "day": 5,
+    "time": "09:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Allocate an object array and populate individual slots",
+    "step": 59,
+    "path": "career/project/src/RecordArrayDemo.java",
+    "day": 5,
+    "time": "10:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Trace aliases and Java pass-by-value semantics",
+    "step": 60,
+    "path": "career/project/src/ReferenceDemo.java",
+    "day": 5,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and observe array slots and reference behavior",
+    "step": 61,
+    "path": "career/day-005/setup/01-run-records.ps1",
+    "day": 5,
+    "time": "11:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a draft that exposes an absent-record failure",
+    "step": 62,
+    "path": "career/project/src/RecordBatchDraft.java",
+    "day": 5,
+    "time": "11:35",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Reproduce the null-record crash and inspect the stack trace",
+    "step": 63,
+    "path": "career/day-005/setup/02-reproduce-null.ps1",
+    "day": 5,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Replace positional summary values with named result fields",
+    "step": 64,
+    "path": "career/project/src/BatchResult.java",
+    "day": 5,
+    "time": "13:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement guarded record validation and a named batch summary",
+    "step": 65,
+    "path": "career/project/src/FullSurveyBatch.java",
+    "day": 5,
+    "time": "13:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a mixed-record integration example",
+    "step": 66,
+    "path": "career/project/src/FullSurveyDemo.java",
+    "day": 5,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write ten record-level and batch-contract assertions",
+    "step": 67,
+    "path": "career/project/src/FullSurveyBatchTest.java",
+    "day": 5,
+    "time": "14:55",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute corrected full-record batch and regression tests",
+    "step": 68,
+    "path": "career/day-005/setup/03-run-regression.ps1",
+    "day": 5,
+    "time": "15:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Design independent full-record edge cases",
+    "step": 69,
+    "path": "career/day-005/02-practice.md",
+    "day": 5,
+    "time": "16:15",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Review Day 005 delivery and personal competencies",
+    "step": 70,
+    "path": "career/day-005/03-handover.md",
+    "day": 5,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

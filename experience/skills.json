@@ -231,7 +231,14 @@
       "category": "Development",
       "name": "Reuse an existing validator across a batch",
       "step": 49,
-      "proof": "Implement an independent batch summary."
+      "proof": "Implement an independent batch summary.",
+      "additionalEvidence": [
+        {
+          "day": 5,
+          "step": 65,
+          "proof": "Apply the existing competency to complete survey objects and named batch results."
+        }
+      ]
     },
     {
       "id": "SK-0030",
@@ -239,7 +246,14 @@
       "category": "Development",
       "name": "Implement first-invalid index search",
       "step": 50,
-      "proof": "Return the earliest invalid index or -1."
+      "proof": "Return the earliest invalid index or -1.",
+      "additionalEvidence": [
+        {
+          "day": 5,
+          "step": 68,
+          "proof": "Apply the existing competency to complete survey objects and named batch results."
+        }
+      ]
     },
     {
       "id": "SK-0031",
@@ -247,7 +261,14 @@
       "category": "Debugging & QA",
       "name": "Test empty, mixed and all-invalid batches",
       "step": 52,
-      "proof": "Add a first-element-invalid assertion and run it."
+      "proof": "Add a first-element-invalid assertion and run it.",
+      "additionalEvidence": [
+        {
+          "day": 5,
+          "step": 67,
+          "proof": "Apply the existing competency to complete survey objects and named batch results."
+        }
+      ]
     },
     {
       "id": "SK-0032",
@@ -264,6 +285,62 @@
       "name": "Report batch test evidence and input-contract limitations",
       "step": 56,
       "proof": "Summarize mixed, empty and invalid batch results, and state the null-array limitation."
+    },
+    {
+      "id": "SK-0034",
+      "day": 5,
+      "category": "Core Java",
+      "name": "Define object state using instance fields and constructors",
+      "step": 58,
+      "proof": "Create two independent records; explain this, shadowing and final initialization."
+    },
+    {
+      "id": "SK-0035",
+      "day": 5,
+      "category": "Core Java",
+      "name": "Allocate and populate reference arrays",
+      "step": 59,
+      "proof": "Explain default null slots and distinguish capacity from populated elements."
+    },
+    {
+      "id": "SK-0036",
+      "day": 5,
+      "category": "Core Java",
+      "name": "Trace reference identity and pass-by-value",
+      "step": 60,
+      "proof": "Predict alias equality and demonstrate why parameter reassignment does not alter caller references."
+    },
+    {
+      "id": "SK-0037",
+      "day": 5,
+      "category": "Debugging & QA",
+      "name": "Read a null-dereference stack trace",
+      "step": 63,
+      "proof": "Identify failing field access and reproduce the source line and exit code."
+    },
+    {
+      "id": "SK-0038",
+      "day": 5,
+      "category": "Development",
+      "name": "Return a named result object",
+      "step": 64,
+      "proof": "Replace a positional summary with meaningful result fields."
+    },
+    {
+      "id": "SK-0039",
+      "day": 5,
+      "category": "Development",
+      "name": "Guard object and field references before dereferencing",
+      "step": 65,
+      "proof": "Reject missing records and IDs without losing valid records."
+    },
+    {
+      "id": "SK-0040",
+      "day": 5,
+      "category": "Debugging & QA",
+      "name": "Verify a null-input contract with an expected exception",
+      "step": 67,
+      "proof": "Assert the exception type/message and distinguish null arrays from empty arrays."
     }
   ],
   "reviews": [
@@ -322,6 +399,20 @@
         "Outlook"
       ],
       "task": "Predict and test a new batch; write a while-loop equivalent."
+    },
+    {
+      "day": 5,
+      "achievement": "Full survey objects, reference arrays, null-safe batch validation and named results implemented; ten reference assertions passed.",
+      "next": "Encapsulation, accessor methods and stronger record contracts",
+      "reference": "Two object/reference experiments, null-dereference reproduction, corrected batch and 10 assertions",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create independent mixed full-record inputs and verify null-first and empty-array cases."
     }
   ],
   "technologies": [

@@ -658,5 +658,139 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D005-A05": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyRecord.java src/RecordArrayDemo.java src/ReferenceDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out RecordArrayDemo"
+    ],
+    [
+      "output",
+      "Initial slot: null\nLength: 3\nFirst ID: SUR-201\nSecond latitude: 91.0\nThird slot: null"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out ReferenceDemo"
+    ],
+    [
+      "output",
+      "Same reference: true\nInside method: SUR-999\nCaller ID: SUR-201"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D005-A07": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/RecordBatchDraft.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out RecordBatchDraft"
+    ],
+    [
+      "error",
+      "SUR-201: VALID\nException in thread \"main\" java.lang.NullPointerException: Cannot read field \"id\" because \"<local5>\" is null\n\tat RecordBatchDraft.main(RecordBatchDraft.java:5)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D005-A12": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/FullSurveyDemo.java src/FullSurveyBatchTest.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out FullSurveyDemo"
+    ],
+    [
+      "output",
+      "0: VALID\n1: INVALID_LATITUDE\n2: MISSING_RECORD\n3: INVALID_ID\n4: VALID\nAccepted: 2, rejected: 3\nFirst invalid index: 1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out FullSurveyBatchTest"
+    ],
+    [
+      "output",
+      "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

@@ -166,5 +166,47 @@ window.DEEPRESEARCH_SOURCE_PARTS={
   },
   "career/day-004/09-handover.md": {
     "text": "Delivered: SurveyBatch, SurveyBatchTest and LoopChecks.\nReference: 9 batch assertions passed; loop experiments executed.\nScope: count-focused batches with valid fixture metadata; null arrays outside contract.\nLearner assessment: pending.\nNext: arrays, methods and complete survey record modelling.\nOpen My Experience to review today's competencies and record independent progress.\n"
+  },
+  "career/day-005/01-assignment.md": {
+    "text": "# ATSJ-005 — Full survey record modelling\nReplace count-only batches with records carrying id, count, bytes, latitude and longitude.\nAn absent record is MISSING_RECORD; a null or blank ID is INVALID_ID.\nReuse SurveyValidator for numeric metadata.\nReturn named accepted/rejected totals and first invalid index.\nAn empty array is valid; a null array is a caller error.\n"
+  },
+  "career/project/src/SurveyRecord.java": {
+    "text": "public class SurveyRecord {\n    public final String id;\n    public final int count;\n    public final long bytes;\n    public final double latitude;\n    public final double longitude;\n\n    public SurveyRecord(String id, int count, long bytes, double latitude, double longitude) {\n        this.id = id;\n        this.count = count;\n        this.bytes = bytes;\n        this.latitude = latitude;\n        this.longitude = longitude;\n    }\n}\n"
+  },
+  "career/project/src/RecordArrayDemo.java": {
+    "text": "public class RecordArrayDemo {\n    public static void main(String[] args) {\n        SurveyRecord[] records = new SurveyRecord[3];\n        System.out.println(\"Initial slot: \" + records[0]);\n        records[0] = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n        records[1] = new SurveyRecord(\"SUR-202\", 75, 4200000000L, 91.0, 78.0);\n        System.out.println(\"Length: \" + records.length);\n        System.out.println(\"First ID: \" + records[0].id);\n        System.out.println(\"Second latitude: \" + records[1].latitude);\n        System.out.println(\"Third slot: \" + records[2]);\n    }\n}\n"
+  },
+  "career/project/src/ReferenceDemo.java": {
+    "text": "public class ReferenceDemo {\n    static void replace(SurveyRecord record) {\n        record = new SurveyRecord(\"SUR-999\", 1, 0L, 0, 0);\n        System.out.println(\"Inside method: \" + record.id);\n    }\n    public static void main(String[] args) {\n        SurveyRecord first = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n        SurveyRecord alias = first;\n        System.out.println(\"Same reference: \" + (first == alias));\n        replace(first);\n        System.out.println(\"Caller ID: \" + first.id);\n    }\n}\n"
+  },
+  "career/day-005/setup/01-run-records.ps1": {
+    "text": "# From career/project\njavac -d out src/SurveyRecord.java src/RecordArrayDemo.java src/ReferenceDemo.java\njava -cp out RecordArrayDemo\njava -cp out ReferenceDemo\n"
+  },
+  "career/project/src/RecordBatchDraft.java": {
+    "text": "public class RecordBatchDraft {\n    public static void main(String[] args) {\n        SurveyRecord[] records = {new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867), null};\n        for (SurveyRecord record : records) {\n            System.out.println(record.id + \": \" + SurveyValidator.validate(record.count, record.bytes, record.latitude, record.longitude));\n        }\n    }\n}\n"
+  },
+  "career/day-005/setup/02-reproduce-null.ps1": {
+    "text": "# From career/project\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/RecordBatchDraft.java\njava -cp out RecordBatchDraft\n"
+  },
+  "career/project/src/BatchResult.java": {
+    "text": "public class BatchResult {\n    public final int accepted;\n    public final int rejected;\n    public final int firstInvalidIndex;\n\n    public BatchResult(int accepted, int rejected, int firstInvalidIndex) {\n        this.accepted = accepted;\n        this.rejected = rejected;\n        this.firstInvalidIndex = firstInvalidIndex;\n    }\n}\n"
+  },
+  "career/project/src/FullSurveyBatch.java": {
+    "text": "public class FullSurveyBatch {\n    public static String status(SurveyRecord record) {\n        if (record == null) return \"MISSING_RECORD\";\n        if (record.id == null || record.id.isBlank()) return \"INVALID_ID\";\n        return SurveyValidator.validate(record.count, record.bytes, record.latitude, record.longitude);\n    }\n    public static BatchResult summarize(SurveyRecord[] records) {\n        if (records == null) throw new IllegalArgumentException(\"records must not be null\");\n        int accepted = 0, rejected = 0, firstInvalid = -1;\n        for (int i = 0; i < records.length; i++) {\n            if (status(records[i]).equals(\"VALID\")) {\n                accepted++;\n            } else {\n                rejected++;\n                if (firstInvalid == -1) firstInvalid = i;\n            }\n        }\n        return new BatchResult(accepted, rejected, firstInvalid);\n    }\n}\n"
+  },
+  "career/project/src/FullSurveyDemo.java": {
+    "text": "public class FullSurveyDemo {\n    public static void main(String[] args) {\n        SurveyRecord[] records = {\n            new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867),\n            new SurveyRecord(\"SUR-202\", 75, 4200000000L, 91.0, 78.0),\n            null,\n            new SurveyRecord(\" \", 5, 20L, 0, 0),\n            new SurveyRecord(\"SUR-205\", 42, 500L, -90, 180)\n        };\n        for (int i = 0; i < records.length; i++) {\n            System.out.println(i + \": \" + FullSurveyBatch.status(records[i]));\n        }\n        BatchResult result = FullSurveyBatch.summarize(records);\n        System.out.println(\"Accepted: \" + result.accepted + \", rejected: \" + result.rejected);\n        System.out.println(\"First invalid index: \" + result.firstInvalidIndex);\n    }\n}\n"
+  },
+  "career/project/src/FullSurveyBatchTest.java": {
+    "text": "public class FullSurveyBatchTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    public static void main(String[] args) {\n        SurveyRecord good = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n        SurveyRecord bad = new SurveyRecord(\"SUR-202\", 75, 4200000000L, 91, 78);\n        check(\"valid record\", FullSurveyBatch.status(good).equals(\"VALID\"));\n        check(\"invalid latitude\", FullSurveyBatch.status(bad).equals(\"INVALID_LATITUDE\"));\n        check(\"missing record\", FullSurveyBatch.status(null).equals(\"MISSING_RECORD\"));\n        check(\"blank ID\", FullSurveyBatch.status(new SurveyRecord(\" \", 1, 0L, 0, 0)).equals(\"INVALID_ID\"));\n        check(\"null ID\", FullSurveyBatch.status(new SurveyRecord(null, 1, 0L, 0, 0)).equals(\"INVALID_ID\"));\n        BatchResult mixed = FullSurveyBatch.summarize(new SurveyRecord[]{good, bad, null, good});\n        check(\"mixed totals\", mixed.accepted == 2 && mixed.rejected == 2);\n        check(\"first invalid index\", mixed.firstInvalidIndex == 1);\n        BatchResult empty = FullSurveyBatch.summarize(new SurveyRecord[0]);\n        check(\"empty batch\", empty.accepted == 0 && empty.rejected == 0 && empty.firstInvalidIndex == -1);\n        check(\"all valid\", FullSurveyBatch.summarize(new SurveyRecord[]{good}).firstInvalidIndex == -1);\n        boolean rejectedNull = false;\n        try {\n            FullSurveyBatch.summarize(null);\n        } catch (IllegalArgumentException e) {\n            rejectedNull = e.getMessage().equals(\"records must not be null\");\n        }\n        check(\"null array contract\", rejectedNull);\n        System.out.println(\"10 checks passed\");\n    }\n}\n"
+  },
+  "career/day-005/setup/03-run-regression.ps1": {
+    "text": "# From career/project\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/FullSurveyDemo.java src/FullSurveyBatchTest.java\njava -cp out FullSurveyDemo\njava -cp out FullSurveyBatchTest\n"
+  },
+  "career/day-005/02-practice.md": {
+    "text": "Create your own SurveyRecord array with a valid record, a null ID, a negative byte count and an absent record.\nPredict each status, totals and first-invalid index before running.\nAdd independent tests for a null record at index zero and a zero-length array.\nExplain reference aliasing without changing the reference implementation.\nCapture actual output and compare with prediction.\n"
+  },
+  "career/day-005/03-handover.md": {
+    "text": "Delivered: SurveyRecord, object-array and reference experiments, BatchResult, FullSurveyBatch, integration example and ten regression checks.\nReference failure: RecordBatchDraft null dereference reproduced.\nCorrected output: accepted 2, rejected 3, first invalid index 1.\nReference assertions: 10 passed. Learner assessment: pending.\nNext: encapsulation, accessor methods and stronger record contracts.\n"
   }
 };

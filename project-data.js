@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-004-consolidated",
+  "revision": "atsj-career-005",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -9,7 +9,10 @@ window.DEEPRESEARCH_DATA={
     "Java operators": "#c5a5e5",
     "Survey validation": "#84c7b6",
     "Java loops": "#b5a5e7",
-    "Batch validation": "#72b7cc"
+    "Batch validation": "#72b7cc",
+    "Survey records": "#b7d99e",
+    "Object arrays": "#a9c6ed",
+    "Full batch": "#8ccfc1"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -20,7 +23,10 @@ window.DEEPRESEARCH_DATA={
     "Java operators": "Arithmetic, comparisons and boolean evaluation",
     "Survey validation": "Input checks, QA feedback and regression testing",
     "Java loops": "Array traversal and control flow",
-    "Batch validation": "Reuse validator and aggregate results"
+    "Batch validation": "Reuse validator and aggregate results",
+    "Survey records": "Instance fields and constructors",
+    "Object arrays": "Reference slots, aliasing and method argument semantics",
+    "Full batch": "Null-safe full-record validation and named results"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -984,6 +990,244 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D004-A14"
         }
       ]
+    },
+    "career/day-005/01-assignment.md": {
+      "primary": "Survey records",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define full-record batch requirements",
+          "domain": "Survey records",
+          "kind": "declaration",
+          "comment": "Define full-record batch requirements",
+          "anchor": "Day 005 · 09:00",
+          "status": "Development action",
+          "lessonId": "D005-A01"
+        }
+      ]
+    },
+    "career/project/src/SurveyRecord.java": {
+      "primary": "Survey records",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Define instance fields and a constructor",
+          "domain": "Survey records",
+          "kind": "method",
+          "comment": "Define instance fields and a constructor",
+          "anchor": "Day 005 · 09:30",
+          "status": "Development action",
+          "lessonId": "D005-A02"
+        }
+      ]
+    },
+    "career/project/src/RecordArrayDemo.java": {
+      "primary": "Object arrays",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Allocate an object array and populate individual slots",
+          "domain": "Object arrays",
+          "kind": "method",
+          "comment": "Allocate an object array and populate individual slots",
+          "anchor": "Day 005 · 10:05",
+          "status": "Development action",
+          "lessonId": "D005-A03"
+        }
+      ]
+    },
+    "career/project/src/ReferenceDemo.java": {
+      "primary": "Object arrays",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Trace aliases and Java pass-by-value semantics",
+          "domain": "Object arrays",
+          "kind": "method",
+          "comment": "Trace aliases and Java pass-by-value semantics",
+          "anchor": "Day 005 · 10:40",
+          "status": "Development action",
+          "lessonId": "D005-A04"
+        }
+      ]
+    },
+    "career/day-005/setup/01-run-records.ps1": {
+      "primary": "Object arrays",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Compile and observe array slots and reference behavior",
+          "domain": "Object arrays",
+          "kind": "declaration",
+          "comment": "Compile and observe array slots and reference behavior",
+          "anchor": "Day 005 · 11:05",
+          "status": "Reference execution verified",
+          "lessonId": "D005-A05"
+        }
+      ]
+    },
+    "career/project/src/RecordBatchDraft.java": {
+      "primary": "Full batch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Create a draft that exposes an absent-record failure",
+          "domain": "Full batch",
+          "kind": "method",
+          "comment": "Create a draft that exposes an absent-record failure",
+          "anchor": "Day 005 · 11:35",
+          "status": "Development action",
+          "lessonId": "D005-A06"
+        }
+      ]
+    },
+    "career/day-005/setup/02-reproduce-null.ps1": {
+      "primary": "Full batch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce the null-record crash and inspect the stack trace",
+          "domain": "Full batch",
+          "kind": "declaration",
+          "comment": "Reproduce the null-record crash and inspect the stack trace",
+          "anchor": "Day 005 · 12:00",
+          "status": "Reference execution verified",
+          "lessonId": "D005-A07"
+        }
+      ]
+    },
+    "career/project/src/BatchResult.java": {
+      "primary": "Full batch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Replace positional summary values with named result fields",
+          "domain": "Full batch",
+          "kind": "method",
+          "comment": "Replace positional summary values with named result fields",
+          "anchor": "Day 005 · 13:10",
+          "status": "Development action",
+          "lessonId": "D005-A08"
+        }
+      ]
+    },
+    "career/project/src/FullSurveyBatch.java": {
+      "primary": "Full batch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Implement guarded record validation and a named batch summary",
+          "domain": "Full batch",
+          "kind": "method",
+          "comment": "Implement guarded record validation and a named batch summary",
+          "anchor": "Day 005 · 13:45",
+          "status": "Development action",
+          "lessonId": "D005-A09"
+        }
+      ]
+    },
+    "career/project/src/FullSurveyDemo.java": {
+      "primary": "Full batch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Build a mixed-record integration example",
+          "domain": "Full batch",
+          "kind": "method",
+          "comment": "Build a mixed-record integration example",
+          "anchor": "Day 005 · 14:20",
+          "status": "Development action",
+          "lessonId": "D005-A10"
+        }
+      ]
+    },
+    "career/project/src/FullSurveyBatchTest.java": {
+      "primary": "Full batch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 29,
+          "name": "Write ten record-level and batch-contract assertions",
+          "domain": "Full batch",
+          "kind": "method",
+          "comment": "Write ten record-level and batch-contract assertions",
+          "anchor": "Day 005 · 14:55",
+          "status": "Development action",
+          "lessonId": "D005-A11"
+        }
+      ]
+    },
+    "career/day-005/setup/03-run-regression.ps1": {
+      "primary": "Full batch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute corrected full-record batch and regression tests",
+          "domain": "Full batch",
+          "kind": "declaration",
+          "comment": "Execute corrected full-record batch and regression tests",
+          "anchor": "Day 005 · 15:35",
+          "status": "Reference execution verified",
+          "lessonId": "D005-A12"
+        }
+      ]
+    },
+    "career/day-005/02-practice.md": {
+      "primary": "Full batch",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Design independent full-record edge cases",
+          "domain": "Full batch",
+          "kind": "declaration",
+          "comment": "Design independent full-record edge cases",
+          "anchor": "Day 005 · 16:15",
+          "status": "Development action",
+          "lessonId": "D005-A13"
+        }
+      ]
+    },
+    "career/day-005/03-handover.md": {
+      "primary": "Full batch",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Review Day 005 delivery and personal competencies",
+          "domain": "Full batch",
+          "kind": "declaration",
+          "comment": "Review Day 005 delivery and personal competencies",
+          "anchor": "Day 005 · 17:00",
+          "status": "Development action",
+          "lessonId": "D005-A14"
+        }
+      ]
     }
   },
   "sections": [
@@ -1014,6 +1258,14 @@ window.DEEPRESEARCH_DATA={
       [
         "Java loops",
         "Batch validation"
+      ]
+    ],
+    [
+      "Day 005",
+      [
+        "Survey records",
+        "Object arrays",
+        "Full batch"
       ]
     ]
   ],
@@ -1092,6 +1344,25 @@ window.DEEPRESEARCH_DATA={
         "career/day-004/setup/02-regression.ps1#L1-L4",
         "career/day-004/08-practice.md#L1-L6",
         "career/day-004/09-handover.md#L1-L6"
+      ]
+    },
+    {
+      "name": "Day 005 · Arrays, methods and complete survey record modelling",
+      "ids": [
+        "career/day-005/01-assignment.md#L1-L6",
+        "career/project/src/SurveyRecord.java#L1-L15",
+        "career/project/src/RecordArrayDemo.java#L1-L12",
+        "career/project/src/ReferenceDemo.java#L1-L13",
+        "career/day-005/setup/01-run-records.ps1#L1-L4",
+        "career/project/src/RecordBatchDraft.java#L1-L8",
+        "career/day-005/setup/02-reproduce-null.ps1#L1-L3",
+        "career/project/src/BatchResult.java#L1-L11",
+        "career/project/src/FullSurveyBatch.java#L1-L20",
+        "career/project/src/FullSurveyDemo.java#L1-L17",
+        "career/project/src/FullSurveyBatchTest.java#L1-L29",
+        "career/day-005/setup/03-run-regression.ps1#L1-L4",
+        "career/day-005/02-practice.md#L1-L5",
+        "career/day-005/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -1480,6 +1751,104 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The previous engineering action prepares the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-004/09-handover.md#L1-L6",
+      "to": "career/day-005/01-assignment.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-005/01-assignment.md#L1-L6",
+      "to": "career/project/src/SurveyRecord.java#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyRecord.java#L1-L15",
+      "to": "career/project/src/RecordArrayDemo.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/RecordArrayDemo.java#L1-L12",
+      "to": "career/project/src/ReferenceDemo.java#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/ReferenceDemo.java#L1-L13",
+      "to": "career/day-005/setup/01-run-records.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-005/setup/01-run-records.ps1#L1-L4",
+      "to": "career/project/src/RecordBatchDraft.java#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/RecordBatchDraft.java#L1-L8",
+      "to": "career/day-005/setup/02-reproduce-null.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-005/setup/02-reproduce-null.ps1#L1-L3",
+      "to": "career/project/src/BatchResult.java#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/BatchResult.java#L1-L11",
+      "to": "career/project/src/FullSurveyBatch.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/FullSurveyBatch.java#L1-L20",
+      "to": "career/project/src/FullSurveyDemo.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/FullSurveyDemo.java#L1-L17",
+      "to": "career/project/src/FullSurveyBatchTest.java#L1-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/FullSurveyBatchTest.java#L1-L29",
+      "to": "career/day-005/setup/03-run-regression.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-005/setup/03-run-regression.ps1#L1-L4",
+      "to": "career/day-005/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-005/02-practice.md#L1-L5",
+      "to": "career/day-005/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -1538,7 +1907,21 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/LoopChecks.java#L1-L21",
     "career/day-004/setup/02-regression.ps1#L1-L4",
     "career/day-004/08-practice.md#L1-L6",
-    "career/day-004/09-handover.md#L1-L6"
+    "career/day-004/09-handover.md#L1-L6",
+    "career/day-005/01-assignment.md#L1-L6",
+    "career/project/src/SurveyRecord.java#L1-L15",
+    "career/project/src/RecordArrayDemo.java#L1-L12",
+    "career/project/src/ReferenceDemo.java#L1-L13",
+    "career/day-005/setup/01-run-records.ps1#L1-L4",
+    "career/project/src/RecordBatchDraft.java#L1-L8",
+    "career/day-005/setup/02-reproduce-null.ps1#L1-L3",
+    "career/project/src/BatchResult.java#L1-L11",
+    "career/project/src/FullSurveyBatch.java#L1-L20",
+    "career/project/src/FullSurveyDemo.java#L1-L17",
+    "career/project/src/FullSurveyBatchTest.java#L1-L29",
+    "career/day-005/setup/03-run-regression.ps1#L1-L4",
+    "career/day-005/02-practice.md#L1-L5",
+    "career/day-005/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -1773,9 +2156,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 56,
-    "blocks": 56,
-    "steps": 56,
+    "files": 70,
+    "blocks": 70,
+    "steps": 70,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -2058,6 +2441,76 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 004 · Record daily handover and review my experience",
       "startStep": 56,
       "id": "career/day-004/09-handover.md#L1-L6"
+    },
+    {
+      "title": "Day 005 · Define full-record batch requirements",
+      "startStep": 57,
+      "id": "career/day-005/01-assignment.md#L1-L6"
+    },
+    {
+      "title": "Day 005 · Define instance fields and a constructor",
+      "startStep": 58,
+      "id": "career/project/src/SurveyRecord.java#L1-L15"
+    },
+    {
+      "title": "Day 005 · Allocate an object array and populate individual slots",
+      "startStep": 59,
+      "id": "career/project/src/RecordArrayDemo.java#L1-L12"
+    },
+    {
+      "title": "Day 005 · Trace aliases and Java pass-by-value semantics",
+      "startStep": 60,
+      "id": "career/project/src/ReferenceDemo.java#L1-L13"
+    },
+    {
+      "title": "Day 005 · Compile and observe array slots and reference behavior",
+      "startStep": 61,
+      "id": "career/day-005/setup/01-run-records.ps1#L1-L4"
+    },
+    {
+      "title": "Day 005 · Create a draft that exposes an absent-record failure",
+      "startStep": 62,
+      "id": "career/project/src/RecordBatchDraft.java#L1-L8"
+    },
+    {
+      "title": "Day 005 · Reproduce the null-record crash and inspect the stack trace",
+      "startStep": 63,
+      "id": "career/day-005/setup/02-reproduce-null.ps1#L1-L3"
+    },
+    {
+      "title": "Day 005 · Replace positional summary values with named result fields",
+      "startStep": 64,
+      "id": "career/project/src/BatchResult.java#L1-L11"
+    },
+    {
+      "title": "Day 005 · Implement guarded record validation and a named batch summary",
+      "startStep": 65,
+      "id": "career/project/src/FullSurveyBatch.java#L1-L20"
+    },
+    {
+      "title": "Day 005 · Build a mixed-record integration example",
+      "startStep": 66,
+      "id": "career/project/src/FullSurveyDemo.java#L1-L17"
+    },
+    {
+      "title": "Day 005 · Write ten record-level and batch-contract assertions",
+      "startStep": 67,
+      "id": "career/project/src/FullSurveyBatchTest.java#L1-L29"
+    },
+    {
+      "title": "Day 005 · Execute corrected full-record batch and regression tests",
+      "startStep": 68,
+      "id": "career/day-005/setup/03-run-regression.ps1#L1-L4"
+    },
+    {
+      "title": "Day 005 · Design independent full-record edge cases",
+      "startStep": 69,
+      "id": "career/day-005/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 005 · Review Day 005 delivery and personal competencies",
+      "startStep": 70,
+      "id": "career/day-005/03-handover.md#L1-L5"
     }
   ]
 };

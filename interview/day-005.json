@@ -1,0 +1,171 @@
+[
+  {
+    "id": 60,
+    "code": "Q0060",
+    "question": "Can you explain the concepts of classes and objects?",
+    "answer": "A class defines a type and its members; an object is an instance of that type with its own state.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 61,
+    "code": "Q0061",
+    "question": "Can you provide a real-world example of a class and an object?",
+    "answer": "SurveyRecord is a class; new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867) creates one object representing a survey.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 73,
+    "code": "Q0073",
+    "question": "What is a Constructor?",
+    "answer": "A constructor initializes a newly created object. It has the same name as its class and no return type.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 80,
+    "code": "Q0080",
+    "question": "Can a Constructor return anything?",
+    "answer": "A constructor does not declare or return a value. A bare return; can end it; the new expression evaluates to the constructed reference.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 82,
+    "code": "Q0082",
+    "question": "Why does a Constructor have the same name as its Class?",
+    "answer": "Java recognizes a constructor declaration by the class name and absence of a return type.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 83,
+    "code": "Q0083",
+    "question": "What happens if a Class defines only a Parameterized Constructor and you try to create the Object using a No-Argument Constructor?",
+    "answer": "Declaring only a parameterized constructor prevents the compiler from supplying a default no-argument constructor; new SurveyRecord() fails to compile.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 2048,
+    "code": "Q2048",
+    "question": "What is variable shadowing in Java?",
+    "answer": "A parameter or local variable can shadow a field with the same name. this.id explicitly refers to the current object's field.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 2049,
+    "code": "Q2049",
+    "question": "What is the difference between local, instance, and static variable scope?",
+    "answer": "Local variables belong to a block or method; instance fields belong to an object; static fields belong to the class. Parameters are local to the invocation.",
+    "day": 5,
+    "step": 58,
+    "action": "D005-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveyRecord.java"
+  },
+  {
+    "id": 32,
+    "code": "Q0032",
+    "question": "Do you know the meaning of Pass by Value and Pass by Reference in Java?",
+    "answer": "Java always passes arguments by value. For an object, the copied value is a reference; caller and callee may refer to the same object.",
+    "day": 5,
+    "step": 60,
+    "action": "D005-A04",
+    "status": "introduced",
+    "evidence": "career/project/src/ReferenceDemo.java",
+    "answerGroup": 32
+  },
+  {
+    "id": 2060,
+    "code": "Q2060",
+    "question": "Does Java pass objects by reference or pass references by value?",
+    "answer": "Java always passes arguments by value. For an object, the copied value is a reference; caller and callee may refer to the same object.",
+    "day": 5,
+    "step": 60,
+    "action": "D005-A04",
+    "status": "introduced",
+    "evidence": "career/project/src/ReferenceDemo.java",
+    "answerGroup": 32
+  },
+  {
+    "id": 2061,
+    "code": "Q2061",
+    "question": "What happens when a method reassigns an object parameter?",
+    "answer": "Reassigning a reference parameter changes only the method's local copy. The caller's variable still holds its original reference.",
+    "day": 5,
+    "step": 60,
+    "action": "D005-A04",
+    "status": "introduced",
+    "evidence": "career/project/src/ReferenceDemo.java"
+  },
+  {
+    "id": 2053,
+    "code": "Q2053",
+    "question": "What is the difference between == for primitive values and == for object references?",
+    "answer": "For primitive operands == compares values (after applicable numeric promotion); for object references == tests identity (same object or both null).",
+    "day": 5,
+    "step": 60,
+    "action": "D005-A04",
+    "status": "introduced",
+    "evidence": "career/project/src/ReferenceDemo.java"
+  },
+  {
+    "id": 2054,
+    "code": "Q2054",
+    "question": "What makes up a Java method signature?",
+    "answer": "A Java method signature consists of its name and parameter types (including relevant type parameters under the language rules); the return type is not part of the signature.",
+    "day": 5,
+    "step": 65,
+    "action": "D005-A09",
+    "status": "introduced",
+    "evidence": "career/project/src/FullSurveyBatch.java"
+  },
+  {
+    "id": 109,
+    "code": "Q0109",
+    "question": "Can we call a non-static instance variable or method from a static method? Why can't we call it directly?",
+    "answer": "A static method has no implicit this. It cannot directly access an instance member without an object reference, but can access it through a supplied instance.",
+    "day": 5,
+    "step": 65,
+    "action": "D005-A09",
+    "status": "introduced",
+    "evidence": "career/project/src/FullSurveyBatch.java",
+    "answerGroup": 109
+  },
+  {
+    "id": 112,
+    "code": "Q0112",
+    "question": "Is it possible to access Non-Static Members from inside a Static Method?",
+    "answer": "A static method has no implicit this. It cannot directly access an instance member without an object reference, but can access it through a supplied instance.",
+    "day": 5,
+    "step": 65,
+    "action": "D005-A09",
+    "status": "introduced",
+    "evidence": "career/project/src/FullSurveyBatch.java",
+    "answerGroup": 109
+  }
+]

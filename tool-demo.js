@@ -2004,6 +2004,527 @@ window.ATSJ_DEMO={
     "day": 4,
     "screen": "Workspace / 09-handover.md",
     "questions": []
+  },
+  "D005-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Survey records",
+    "path": "career/day-005/01-assignment.md",
+    "title": "Define full-record batch requirements",
+    "body": "# ATSJ-005 — Full survey record modelling\nReplace count-only batches with records carrying id, count, bytes, latitude and longitude.\nAn absent record is MISSING_RECORD; a null or blank ID is INVALID_ID.\nReuse SurveyValidator for numeric metadata.\nReturn named accepted/rejected totals and first invalid index.\nAn empty array is valid; a null array is a caller error.",
+    "te": "నిన్న count values మాత్రమే array లో పెట్టి bytes, coordinates అన్నీ fixed fixture values గా ఇచ్చాం. అంటే count సరైనదైతే record accept అయ్యేది, actual location తప్పుగా ఉన్నా మన batch కి తెలియదు. ఈరోజు ప్రతి survey కి దాని స్వంత ID, image count, total bytes, latitude, longitude కలిపి ఒక unit గా represent చేయాలి. Object అంటే related state ని ఒకచోట ఉంచే instance; class ఆ state structure ని define చేస్తుంది. ఇప్పటి వరకు main methods ఉన్న classes వాడాం, కానీ per-survey object create చేయలేదు.\n\nRequirement లో మూడు different missing-data cases ఉన్నాయి: array లో slot null అయితే MISSING_RECORD; object ఉంది కానీ ID null లేదా whitespace మాత్రమే అయితే INVALID_ID; మొత్తం array reference null అయితే caller contract violation. Empty array మాత్రం actual object, length zero. ఈ distinctions code లో explicit గా ఉండాలి. Day 003 numeric validation rules మార్చడం లేదు. వాటికి object fields pass చేస్తాం. Day 004 positional int[] result బదులు named result fields ఇవ్వడం వల్ల caller కి result[0] అర్థం guess చేయాల్సిన అవసరం ఉండదు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 57,
+    "day": 5,
+    "screen": "Workspace / 01-assignment.md",
+    "questions": []
+  },
+  "D005-A02": {
+    "time": "09:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey records",
+    "path": "career/project/src/SurveyRecord.java",
+    "title": "Define instance fields and a constructor",
+    "body": "public class SurveyRecord {\n    public final String id;\n    public final int count;\n    public final long bytes;\n    public final double latitude;\n    public final double longitude;\n\n    public SurveyRecord(String id, int count, long bytes, double latitude, double longitude) {\n        this.id = id;\n        this.count = count;\n        this.bytes = bytes;\n        this.latitude = latitude;\n        this.longitude = longitude;\n    }\n}",
+    "te": "Class ని ఒక survey వివరాలు కలిపి ఉంచే structure గా ఊహించండి. మనం కొత్త record create చేసిన ప్రతిసారీ అదే structure తో వేర్వేరు values కలిగిన object వస్తుంది.\n\n```java\npublic final String id;\npublic final int count;\npublic final long bytes;\npublic final double latitude;\npublic final double longitude;\n```\n\nఇవి instance fields: method లో declare చేసిన local variables కాదు; ప్రతి object కి తన values ఉంటాయి. public అంటే other classes వీటిని read చేయగలవు. final అంటే initialization తర్వాత field ని మరో value కి assign చేయలేం. String immutable, మిగిలినవి primitives కాబట్టి ఈ simple object state construction తర్వాత మారదు. Public fields చిన్న lesson కోసం deliberate choice; later encapsulation తో access design refine చేస్తాం.\n\n```java\npublic SurveyRecord(String id, int count, long bytes, double latitude, double longitude) {\n    this.id = id;\n    this.count = count;\n    this.bytes = bytes;\n    this.latitude = latitude;\n    this.longitude = longitude;\n}\n```\n\nConstructor పేరు class పేరుతో exact match అవుతుంది; return type ఉండదు, void కూడా రాయకూడదు. Parentheses లో typed parameters caller నుంచి వస్తాయి. this అంటే ప్రస్తుతం construct అవుతున్న object; this.id field, right side id local parameter. రెండూ same name కాబట్టి shadowing; this లేకుండా id=id అంటే parameter ని దానికే assign చేసినట్టవుతుంది. Final fields initialize కావు కాబట్టి compiler reject చేయగలదు. Constructor data store చేస్తుంది, validate చేయదు: invalid input objects కూడా తయారుచేసి batch validator ద్వారా reject చేయగలం. ఈ parameterized constructor ఉన్నప్పుడు compiler automatic no-argument constructor ఇవ్వదు.",
+    "qs": [
+      [
+        60,
+        "A class defines a type and its members; an object is an instance of that type with its own state."
+      ],
+      [
+        61,
+        "SurveyRecord is a class; new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867) creates one object representing a survey."
+      ],
+      [
+        73,
+        "A constructor initializes a newly created object. It has the same name as its class and no return type."
+      ],
+      [
+        80,
+        "A constructor does not declare or return a value. A bare return; can end it; the new expression evaluates to the constructed reference."
+      ],
+      [
+        82,
+        "Java recognizes a constructor declaration by the class name and absence of a return type."
+      ],
+      [
+        83,
+        "Declaring only a parameterized constructor prevents the compiler from supplying a default no-argument constructor; new SurveyRecord() fails to compile."
+      ],
+      [
+        2048,
+        "A parameter or local variable can shadow a field with the same name. this.id explicitly refers to the current object's field."
+      ],
+      [
+        2049,
+        "Local variables belong to a block or method; instance fields belong to an object; static fields belong to the class. Parameters are local to the invocation."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 58,
+    "day": 5,
+    "screen": "IntelliJ IDEA / SurveyRecord.java",
+    "questions": [
+      {
+        "id": 60,
+        "code": "Q0060",
+        "question": "Can you explain the concepts of classes and objects?",
+        "answer": "A class defines a type and its members; an object is an instance of that type with its own state.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 61,
+        "code": "Q0061",
+        "question": "Can you provide a real-world example of a class and an object?",
+        "answer": "SurveyRecord is a class; new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867) creates one object representing a survey.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 73,
+        "code": "Q0073",
+        "question": "What is a Constructor?",
+        "answer": "A constructor initializes a newly created object. It has the same name as its class and no return type.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 80,
+        "code": "Q0080",
+        "question": "Can a Constructor return anything?",
+        "answer": "A constructor does not declare or return a value. A bare return; can end it; the new expression evaluates to the constructed reference.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 82,
+        "code": "Q0082",
+        "question": "Why does a Constructor have the same name as its Class?",
+        "answer": "Java recognizes a constructor declaration by the class name and absence of a return type.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 83,
+        "code": "Q0083",
+        "question": "What happens if a Class defines only a Parameterized Constructor and you try to create the Object using a No-Argument Constructor?",
+        "answer": "Declaring only a parameterized constructor prevents the compiler from supplying a default no-argument constructor; new SurveyRecord() fails to compile.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 2048,
+        "code": "Q2048",
+        "question": "What is variable shadowing in Java?",
+        "answer": "A parameter or local variable can shadow a field with the same name. this.id explicitly refers to the current object's field.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      },
+      {
+        "id": 2049,
+        "code": "Q2049",
+        "question": "What is the difference between local, instance, and static variable scope?",
+        "answer": "Local variables belong to a block or method; instance fields belong to an object; static fields belong to the class. Parameters are local to the invocation.",
+        "day": 5,
+        "step": 58,
+        "action": "D005-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveyRecord.java"
+      }
+    ]
+  },
+  "D005-A03": {
+    "time": "10:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Object arrays",
+    "path": "career/project/src/RecordArrayDemo.java",
+    "title": "Allocate an object array and populate individual slots",
+    "body": "public class RecordArrayDemo {\n    public static void main(String[] args) {\n        SurveyRecord[] records = new SurveyRecord[3];\n        System.out.println(\"Initial slot: \" + records[0]);\n        records[0] = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n        records[1] = new SurveyRecord(\"SUR-202\", 75, 4200000000L, 91.0, 78.0);\n        System.out.println(\"Length: \" + records.length);\n        System.out.println(\"First ID: \" + records[0].id);\n        System.out.println(\"Second latitude: \" + records[1].latitude);\n        System.out.println(\"Third slot: \" + records[2]);\n    }\n}",
+    "te": "Day 004 లో int[] counts అంటే ప్రతి slot లో integer value. ఇప్పుడు SurveyRecord[] అంటే ప్రతి slot లో SurveyRecord object reference లేదా null.\n\n```java\nSurveyRecord[] records = new SurveyRecord[3];\n```\n\nLeft side type, variable పేరు records; right side new array allocate చేస్తుంది. [3] అంటే capacity length మూడు, indices 0,1,2. ఇది మూడు SurveyRecord objects create చేయదు. Reference slots default null. మొదటి println లో records[0] null ని text గా concatenate చేస్తుంది; field access చేయడం లేదు కాబట్టి exception రాదు.\n\n```java\nrecords[0] = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n```\n\nnew SurveyRecord(...) object allocate చేసి constructor call చేస్తుంది. Arguments order ID, count, bytes, latitude, longitude. L long literal అని Day 002 లో చూశాం. Returned reference ని records[0] slot లో store చేస్తాం. Next slot కి వేరే object create చేస్తున్నాం; latitude 91.0 deliberately invalid. Third slot unassigned, null గానే ఉంటుంది.\n\n```java\nSystem.out.println(\"First ID: \" + records[0].id);\n```\n\nముందు records[0] reference తీసుకుని dot ద్వారా ఆ object field id read చేస్తుంది. records.length fixed array length 3; populated count 2 కాదు. records[2] ని direct print చేస్తే null; records[2].id అంటే null object నుంచి field read చేయడానికి ప్రయత్నం, crash. ఇప్పటి program direct null print మాత్రమే చేస్తుంది. Next reference experiment లో ఒకే object కి రెండు variables ఎలా point చేయవచ్చో చూస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 59,
+    "day": 5,
+    "screen": "IntelliJ IDEA / RecordArrayDemo.java",
+    "questions": []
+  },
+  "D005-A04": {
+    "time": "10:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Object arrays",
+    "path": "career/project/src/ReferenceDemo.java",
+    "title": "Trace aliases and Java pass-by-value semantics",
+    "body": "public class ReferenceDemo {\n    static void replace(SurveyRecord record) {\n        record = new SurveyRecord(\"SUR-999\", 1, 0L, 0, 0);\n        System.out.println(\"Inside method: \" + record.id);\n    }\n    public static void main(String[] args) {\n        SurveyRecord first = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n        SurveyRecord alias = first;\n        System.out.println(\"Same reference: \" + (first == alias));\n        replace(first);\n        System.out.println(\"Caller ID: \" + first.id);\n    }\n}",
+    "te": "Reference variable లో whole object copy కాదు; object ని identify చేసే reference value ఉంటుంది. ఈ difference method call behavior లో ముఖ్యమైనది.\n\n```java\nSurveyRecord alias = first;\nSystem.out.println(\"Same reference: \" + (first == alias));\n```\n\nfirst already object reference. alias assignment reference value copy చేస్తుంది, కొత్త SurveyRecord create చేయదు. Object references మీద == రెండూ ఒకే object ని సూచిస్తున్నాయా check చేస్తుంది. Parentheses comparison ముందుగా evaluate చేయించి boolean ని String తో concatenate చేస్తాయి. Same field values ఉన్న రెండు separately created objects అయినా == false కావచ్చు.\n\n```java\nstatic void replace(SurveyRecord record) {\n    record = new SurveyRecord(\"SUR-999\", 1, 0L, 0, 0);\n    System.out.println(\"Inside method: \" + record.id);\n}\n```\n\nJava arguments అన్నీ pass by value. replace(first) call లో first reference value copy అయ్యి parameter record లో వస్తుంది. Method లో record = new ... అనేది local parameter ని కొత్త object కి reassign చేస్తుంది; caller variable first మారదు. static void method కి returned value లేదు; class లోపల direct call చేయవచ్చు. 0 integer literal double parameter కి widening అవుతుంది. Caller output SUR-201 అని predict చేస్తున్నాం; inside SUR-999. Mutable object అయితే copied reference ద్వారా fields మార్చితే caller అదే object లో మార్పు చూడగలదు; మన SurveyRecord final fields కారణంగా mutation allow కాదు. Reassignment, mutation రెండూ వేరు.",
+    "qs": [
+      [
+        32,
+        "Java always passes arguments by value. For an object, the copied value is a reference; caller and callee may refer to the same object."
+      ],
+      [
+        2060,
+        "Java always passes arguments by value. For an object, the copied value is a reference; caller and callee may refer to the same object."
+      ],
+      [
+        2061,
+        "Reassigning a reference parameter changes only the method's local copy. The caller's variable still holds its original reference."
+      ],
+      [
+        2053,
+        "For primitive operands == compares values (after applicable numeric promotion); for object references == tests identity (same object or both null)."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 60,
+    "day": 5,
+    "screen": "IntelliJ IDEA / ReferenceDemo.java",
+    "questions": [
+      {
+        "id": 32,
+        "code": "Q0032",
+        "question": "Do you know the meaning of Pass by Value and Pass by Reference in Java?",
+        "answer": "Java always passes arguments by value. For an object, the copied value is a reference; caller and callee may refer to the same object.",
+        "day": 5,
+        "step": 60,
+        "action": "D005-A04",
+        "status": "introduced",
+        "evidence": "career/project/src/ReferenceDemo.java",
+        "answerGroup": 32
+      },
+      {
+        "id": 2060,
+        "code": "Q2060",
+        "question": "Does Java pass objects by reference or pass references by value?",
+        "answer": "Java always passes arguments by value. For an object, the copied value is a reference; caller and callee may refer to the same object.",
+        "day": 5,
+        "step": 60,
+        "action": "D005-A04",
+        "status": "introduced",
+        "evidence": "career/project/src/ReferenceDemo.java",
+        "answerGroup": 32
+      },
+      {
+        "id": 2061,
+        "code": "Q2061",
+        "question": "What happens when a method reassigns an object parameter?",
+        "answer": "Reassigning a reference parameter changes only the method's local copy. The caller's variable still holds its original reference.",
+        "day": 5,
+        "step": 60,
+        "action": "D005-A04",
+        "status": "introduced",
+        "evidence": "career/project/src/ReferenceDemo.java"
+      },
+      {
+        "id": 2053,
+        "code": "Q2053",
+        "question": "What is the difference between == for primitive values and == for object references?",
+        "answer": "For primitive operands == compares values (after applicable numeric promotion); for object references == tests identity (same object or both null).",
+        "day": 5,
+        "step": 60,
+        "action": "D005-A04",
+        "status": "introduced",
+        "evidence": "career/project/src/ReferenceDemo.java"
+      }
+    ]
+  },
+  "D005-A05": {
+    "time": "11:05",
+    "app": "PowerShell",
+    "domain": "Object arrays",
+    "path": "career/day-005/setup/01-run-records.ps1",
+    "title": "Compile and observe array slots and reference behavior",
+    "body": "# From career/project\njavac -d out src/SurveyRecord.java src/RecordArrayDemo.java src/ReferenceDemo.java\njava -cp out RecordArrayDemo\njava -cp out ReferenceDemo",
+    "te": "ఇప్పుడు prediction ని actual execution తో compare చేద్దాం.\n\n```powershell\njavac -d out src/SurveyRecord.java src/RecordArrayDemo.java src/ReferenceDemo.java\n```\n\nCompiler కి మూడు source files pass చేశాం, ఎందుకంటే రెండు demo classes SurveyRecord type మీద depend అవుతాయి. -d out compiled class files destination. Exit 0, compiler stdout/stderr empty. Following two successful runs వల్ల required classes load అయ్యాయని కూడా evidence ఉంది.\n\n```powershell\njava -cp out RecordArrayDemo\n```\n```text\nInitial slot: null\nLength: 3\nFirst ID: SUR-201\nSecond latitude: 91.0\nThird slot: null\n```\n\nInitial slot null అని actual output: new array మాత్రమే create అయింది. Length 3 capacity; First ID SUR-201 object field; Second latitude 91.0 stored అయినా validate కాలేదు. Third slot null: only two objects constructed. కాబట్టి non-null array లో null entries ఉండవచ్చు.\n\n```powershell\njava -cp out ReferenceDemo\n```\n```text\nSame reference: true\nInside method: SUR-999\nCaller ID: SUR-201\n```\n\nSame reference true, inside method SUR-999, caller still SUR-201. Reference copy semantics confirm అయ్యాయి. Windows PowerShell UI replay; ఈ actual Java outputs Linux JDK 21.0.12.1 నుంచి capture చేశాం. రెండు programs exit 0. Next draft లో null entry ని field access చేస్తే ఏం అవుతుందో reproduce చేస్తాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/RecordArrayDemo.java src/ReferenceDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out RecordArrayDemo\nInitial slot: null\nLength: 3\nFirst ID: SUR-201\nSecond latitude: 91.0\nThird slot: null\nExit code: 0\n\n[Verified reference]\njava -cp out ReferenceDemo\nSame reference: true\nInside method: SUR-999\nCaller ID: SUR-201\nExit code: 0",
+    "verified": true,
+    "step": 61,
+    "day": 5,
+    "screen": "PowerShell / 01-run-records.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/RecordArrayDemo.java src/ReferenceDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RecordArrayDemo",
+        "output": "Initial slot: null\nLength: 3\nFirst ID: SUR-201\nSecond latitude: 91.0\nThird slot: null",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out ReferenceDemo",
+        "output": "Same reference: true\nInside method: SUR-999\nCaller ID: SUR-201",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D005-A06": {
+    "time": "11:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Full batch",
+    "path": "career/project/src/RecordBatchDraft.java",
+    "title": "Create a draft that exposes an absent-record failure",
+    "body": "public class RecordBatchDraft {\n    public static void main(String[] args) {\n        SurveyRecord[] records = {new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867), null};\n        for (SurveyRecord record : records) {\n            System.out.println(record.id + \": \" + SurveyValidator.validate(record.count, record.bytes, record.latitude, record.longitude));\n        }\n    }\n}",
+    "te": "నిన్న enhanced for loop count values మీద work చేసింది. ఇప్పుడు అదే traversal కి record objects ఇస్తున్నాం.\n\n```java\nSurveyRecord[] records = {new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867), null};\n```\n\nArray initializer braces లో first reference, second explicit null. ఇది deliberate reproduction input. for (SurveyRecord record : records) ప్రతి iteration లో reference value copy అవుతుంది; first iteration object, second null.\n\n```java\nSystem.out.println(record.id + \": \" + SurveyValidator.validate(record.count, record.bytes, record.latitude, record.longitude));\n```\n\nJava println argument expression evaluate చేసిన తర్వాతే print చేస్తుంది. Left నుంచి record.id field read, label concatenate, తరువాత validate method arguments read చేస్తుంది. First record లో fields available కాబట్టి VALID వస్తుంది. Second iteration record null: record.id evaluate చేసే సమయంలోనే NullPointerException. Validator null handling చేయడానికి అవకాశం కూడా రాదు, ఎందుకంటే method arguments తయారయ్యేలోపే exception. ఇది intentionally buggy draft. Final class గా దీన్ని ఉపయోగించం. Actual error text, line, exit code next step లో capture చేసి specific fix చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 62,
+    "day": 5,
+    "screen": "IntelliJ IDEA / RecordBatchDraft.java",
+    "questions": []
+  },
+  "D005-A07": {
+    "time": "12:00",
+    "app": "PowerShell",
+    "domain": "Full batch",
+    "path": "career/day-005/setup/02-reproduce-null.ps1",
+    "title": "Reproduce the null-record crash and inspect the stack trace",
+    "body": "# From career/project\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/RecordBatchDraft.java\njava -cp out RecordBatchDraft",
+    "te": "Compile success అంటే syntax/types valid అని మాత్రమే; null dereference runtime లో జరుగుతుంది. Actual run:\n\n```powershell\njava -cp out RecordBatchDraft\n```\n```text\nSUR-201: VALID\nException in thread \"main\" java.lang.NullPointerException: Cannot read field \"id\" because \"<local5>\" is null\n\tat RecordBatchDraft.main(RecordBatchDraft.java:5)\nExit code: 1\n```\n\nFirst line SUR-201: VALID print అయింది, అంటే మొదటి iteration successful. Exception in thread \"main\" అంటే main execution thread లో uncaught exception. NullPointerException type, Cannot read field \"id\" diagnostic exact failure. <local5> compiler-generated local reference description; variable name output లో తప్పనిసరిగా ఉండదు. Stack trace లో RecordBatchDraft.main(RecordBatchDraft.java:5) అంటే main method, source line 5; అక్కడ println expression లో record.id first access.\n\nProgram exit 1, remaining processing ఆగిపోయింది. Day 004 invalid count కి continue వాడాం; ఇక్కడ record object itself లేదు కాబట్టి first guard field access ముందే ఉండాలి. QA కి minimal reproduction input array, first output line, full error, desired MISSING_RECORD status ఇవ్వాలి. Error ని blindly catch చేసి ignore చేయడం కాదు; absent slot ని known business state గా model చేద్దాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/RecordBatchDraft.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out RecordBatchDraft\nSUR-201: VALID\nException in thread \"main\" java.lang.NullPointerException: Cannot read field \"id\" because \"<local5>\" is null\n\tat RecordBatchDraft.main(RecordBatchDraft.java:5)\nExit code: 1",
+    "verified": true,
+    "step": 63,
+    "day": 5,
+    "screen": "PowerShell / 02-reproduce-null.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/RecordBatchDraft.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RecordBatchDraft",
+        "output": "SUR-201: VALID\nException in thread \"main\" java.lang.NullPointerException: Cannot read field \"id\" because \"<local5>\" is null\n\tat RecordBatchDraft.main(RecordBatchDraft.java:5)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D005-A08": {
+    "time": "13:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Full batch",
+    "path": "career/project/src/BatchResult.java",
+    "title": "Replace positional summary values with named result fields",
+    "body": "public class BatchResult {\n    public final int accepted;\n    public final int rejected;\n    public final int firstInvalidIndex;\n\n    public BatchResult(int accepted, int rejected, int firstInvalidIndex) {\n        this.accepted = accepted;\n        this.rejected = rejected;\n        this.firstInvalidIndex = firstInvalidIndex;\n    }\n}",
+    "te": "Day 004 లో int[] result return చేసి result[0] accepted, result[1] rejected అని convention పెట్టాం. Caller order తప్పుగా గుర్తుపెట్టుకుంటే output semantically wrong అయినా compiler catch చేయదు. ఇప్పుడు summary concept కి separate class ఉపయోగిస్తున్నాం.\n\n```java\npublic final int accepted;\npublic final int rejected;\npublic final int firstInvalidIndex;\n```\n\nFields names వల్ల state meaning స్పష్టంగా ఉంటుంది. firstInvalidIndex = -1 అంటే no invalid item; zero valid index. Constructor మూడు ints receive చేసి this.field = parameter ద్వారా initialize చేస్తుంది. Final field values result construction తర్వాత reassign చేయలేం.\n\n```java\nreturn new BatchResult(accepted, rejected, firstInvalid);\n```\n\nఇది next implementation లో వాడబోయే expression. Return type BatchResult అయితే method object reference return చేస్తుంది, మూడు unrelated primitive return values కాదు. Caller result.accepted, result.rejected read చేయగలదు. ఈ result object constructor validation చేయడం లేదు; counters correctness summarize method responsibility. Later private fields/accessors design చేయవచ్చు; ఇప్పటికి public final named fields తో focus on object modeling.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 64,
+    "day": 5,
+    "screen": "IntelliJ IDEA / BatchResult.java",
+    "questions": []
+  },
+  "D005-A09": {
+    "time": "13:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Full batch",
+    "path": "career/project/src/FullSurveyBatch.java",
+    "title": "Implement guarded record validation and a named batch summary",
+    "body": "public class FullSurveyBatch {\n    public static String status(SurveyRecord record) {\n        if (record == null) return \"MISSING_RECORD\";\n        if (record.id == null || record.id.isBlank()) return \"INVALID_ID\";\n        return SurveyValidator.validate(record.count, record.bytes, record.latitude, record.longitude);\n    }\n    public static BatchResult summarize(SurveyRecord[] records) {\n        if (records == null) throw new IllegalArgumentException(\"records must not be null\");\n        int accepted = 0, rejected = 0, firstInvalid = -1;\n        for (int i = 0; i < records.length; i++) {\n            if (status(records[i]).equals(\"VALID\")) {\n                accepted++;\n            } else {\n                rejected++;\n                if (firstInvalid == -1) firstInvalid = i;\n            }\n        }\n        return new BatchResult(accepted, rejected, firstInvalid);\n    }\n}",
+    "te": "ఇది రెండు methods ఉన్న reusable class. మొదటి method ఒక్క object validate చేస్తుంది; రెండోది array aggregate చేస్తుంది. ఈ separation వల్ల individual status ని UI లేదా future API కూడా reuse చేయవచ్చు.\n\n1. Guard order\n\n```java\npublic static String status(SurveyRecord record) {\n    if (record == null) return \"MISSING_RECORD\";\n    if (record.id == null || record.id.isBlank()) return \"INVALID_ID\";\n    return SurveyValidator.validate(record.count, record.bytes, record.latitude, record.longitude);\n}\n```\n\nrecord == null reference comparison. true అయితే return తో method ముగుస్తుంది; field access జరగదు. రెండో if లో object exists కాబట్టి record.id safe read. ID itself null అయితే || short-circuit వల్ల isBlank call skip అవుతుంది. String.isBlank() empty లేదా whitespace-only String కి true. Blank ID ని invalid అని business rule. Valid ID అయితే Day 003 validator కి object లోని four actual numeric values pass చేస్తాం. Static method లో implicit this లేదు; explicit record reference ద్వారా instance fields access చేయవచ్చు.\n\n2. Batch contract\n\n```java\nif (records == null) throw new IllegalArgumentException(\"records must not be null\");\n```\n\nNull array caller error; throw exception object create చేసి method abnormal completion. Empty array మాత్రం allowed. Counters initialize 0,0,-1. indexed loop status(records[i]) call చేసి equals(\"VALID\") check. Valid అయితే accepted++; otherwise rejected++. firstInvalid == -1 guard first rejected index మాత్రమే save చేస్తుంది; later rejected items overwrite చేయవు.\n\n```java\nreturn new BatchResult(accepted, rejected, firstInvalid);\n```\n\nLoop complete అయిన తర్వాత named object return. Single pass summary; ప్రతి slot కి ఒక్క validation call. Input records మార్చడం లేదు. Next demo five cases తో trace చేసి QA assertions రాస్తాం.",
+    "qs": [
+      [
+        2054,
+        "A Java method signature consists of its name and parameter types (including relevant type parameters under the language rules); the return type is not part of the signature."
+      ],
+      [
+        109,
+        "A static method has no implicit this. It cannot directly access an instance member without an object reference, but can access it through a supplied instance."
+      ],
+      [
+        112,
+        "A static method has no implicit this. It cannot directly access an instance member without an object reference, but can access it through a supplied instance."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 65,
+    "day": 5,
+    "screen": "IntelliJ IDEA / FullSurveyBatch.java",
+    "questions": [
+      {
+        "id": 2054,
+        "code": "Q2054",
+        "question": "What makes up a Java method signature?",
+        "answer": "A Java method signature consists of its name and parameter types (including relevant type parameters under the language rules); the return type is not part of the signature.",
+        "day": 5,
+        "step": 65,
+        "action": "D005-A09",
+        "status": "introduced",
+        "evidence": "career/project/src/FullSurveyBatch.java"
+      },
+      {
+        "id": 109,
+        "code": "Q0109",
+        "question": "Can we call a non-static instance variable or method from a static method? Why can't we call it directly?",
+        "answer": "A static method has no implicit this. It cannot directly access an instance member without an object reference, but can access it through a supplied instance.",
+        "day": 5,
+        "step": 65,
+        "action": "D005-A09",
+        "status": "introduced",
+        "evidence": "career/project/src/FullSurveyBatch.java",
+        "answerGroup": 109
+      },
+      {
+        "id": 112,
+        "code": "Q0112",
+        "question": "Is it possible to access Non-Static Members from inside a Static Method?",
+        "answer": "A static method has no implicit this. It cannot directly access an instance member without an object reference, but can access it through a supplied instance.",
+        "day": 5,
+        "step": 65,
+        "action": "D005-A09",
+        "status": "introduced",
+        "evidence": "career/project/src/FullSurveyBatch.java",
+        "answerGroup": 109
+      }
+    ]
+  },
+  "D005-A10": {
+    "time": "14:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Full batch",
+    "path": "career/project/src/FullSurveyDemo.java",
+    "title": "Build a mixed-record integration example",
+    "body": "public class FullSurveyDemo {\n    public static void main(String[] args) {\n        SurveyRecord[] records = {\n            new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867),\n            new SurveyRecord(\"SUR-202\", 75, 4200000000L, 91.0, 78.0),\n            null,\n            new SurveyRecord(\" \", 5, 20L, 0, 0),\n            new SurveyRecord(\"SUR-205\", 42, 500L, -90, 180)\n        };\n        for (int i = 0; i < records.length; i++) {\n            System.out.println(i + \": \" + FullSurveyBatch.status(records[i]));\n        }\n        BatchResult result = FullSurveyBatch.summarize(records);\n        System.out.println(\"Accepted: \" + result.accepted + \", rejected: \" + result.rejected);\n        System.out.println(\"First invalid index: \" + result.firstInvalidIndex);\n    }\n}",
+    "te": "ఇప్పుడు full batch example లో five slots ఉన్నాయి: valid record, invalid latitude, null record, blank ID, exact boundary valid record. Array initializer లో ప్రతి new SurveyRecord(...) independent reference. Last record latitude -90, longitude 180 inclusive boundaries కాబట్టి valid.\n\n```java\nfor (int i = 0; i < records.length; i++) {\n    System.out.println(i + \": \" + FullSurveyBatch.status(records[i]));\n}\n```\n\nఇక్కడ index print చేస్తున్నాం కాబట్టి indexed loop useful. status(records[i]) reference value pass చేస్తుంది. Null వచ్చినా method first guard MISSING_RECORD return చేస్తుంది. Expected per-slot: 0 VALID, 1 INVALID_LATITUDE, 2 MISSING_RECORD, 3 INVALID_ID, 4 VALID. ఈ loop status display purpose; summary method మరో traversal చేస్తుంది. Small teaching demo లో రెండూ observe చేయడానికి intentional; production design లో need ఉంటే one pass లో per-record results collect చేయవచ్చు.\n\n```java\nBatchResult result = FullSurveyBatch.summarize(records);\nSystem.out.println(\"Accepted: \" + result.accepted + \", rejected: \" + result.rejected);\nSystem.out.println(\"First invalid index: \" + result.firstInvalidIndex);\n```\n\nReturn reference type BatchResult. Dot field access named totals, positional int[] కాదు. Prediction accepted 2, rejected 3, first invalid 1; later invalid index2,3 first value overwrite చేయకూడదు. Prediction actual run కాదు; regression step లో check చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 66,
+    "day": 5,
+    "screen": "IntelliJ IDEA / FullSurveyDemo.java",
+    "questions": []
+  },
+  "D005-A11": {
+    "time": "14:55",
+    "app": "IntelliJ IDEA",
+    "domain": "Full batch",
+    "path": "career/project/src/FullSurveyBatchTest.java",
+    "title": "Write ten record-level and batch-contract assertions",
+    "body": "public class FullSurveyBatchTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    public static void main(String[] args) {\n        SurveyRecord good = new SurveyRecord(\"SUR-201\", 120, 3500000000L, 17.385, 78.4867);\n        SurveyRecord bad = new SurveyRecord(\"SUR-202\", 75, 4200000000L, 91, 78);\n        check(\"valid record\", FullSurveyBatch.status(good).equals(\"VALID\"));\n        check(\"invalid latitude\", FullSurveyBatch.status(bad).equals(\"INVALID_LATITUDE\"));\n        check(\"missing record\", FullSurveyBatch.status(null).equals(\"MISSING_RECORD\"));\n        check(\"blank ID\", FullSurveyBatch.status(new SurveyRecord(\" \", 1, 0L, 0, 0)).equals(\"INVALID_ID\"));\n        check(\"null ID\", FullSurveyBatch.status(new SurveyRecord(null, 1, 0L, 0, 0)).equals(\"INVALID_ID\"));\n        BatchResult mixed = FullSurveyBatch.summarize(new SurveyRecord[]{good, bad, null, good});\n        check(\"mixed totals\", mixed.accepted == 2 && mixed.rejected == 2);\n        check(\"first invalid index\", mixed.firstInvalidIndex == 1);\n        BatchResult empty = FullSurveyBatch.summarize(new SurveyRecord[0]);\n        check(\"empty batch\", empty.accepted == 0 && empty.rejected == 0 && empty.firstInvalidIndex == -1);\n        check(\"all valid\", FullSurveyBatch.summarize(new SurveyRecord[]{good}).firstInvalidIndex == -1);\n        boolean rejectedNull = false;\n        try {\n            FullSurveyBatch.summarize(null);\n        } catch (IllegalArgumentException e) {\n            rejectedNull = e.getMessage().equals(\"records must not be null\");\n        }\n        check(\"null array contract\", rejectedNull);\n        System.out.println(\"10 checks passed\");\n    }\n}",
+    "te": "ఈసారి helper కి expected/actual ints బదులు boolean condition pass చేస్తున్నాం.\n\n```java\nprivate static void check(String label, boolean ok) {\n    if (!ok) throw new AssertionError(label);\n    System.out.println(\"PASS \" + label);\n}\n```\n\nCaller expression ముందుగా evaluate అవుతుంది; true అయితే PASS, false అయితే AssertionError test run stop. Label identifies failed case. First five checks individual status: valid, latitude91, null record, blank ID, null ID. Null ID case record.id == null || ... short-circuit పనిచేస్తుందా చూపుతుంది; blank ID case isBlank behavior.\n\n```java\nBatchResult mixed = FullSurveyBatch.summarize(new SurveyRecord[]{good, bad, null, good});\ncheck(\"mixed totals\", mixed.accepted == 2 && mixed.rejected == 2);\ncheck(\"first invalid index\", mixed.firstInvalidIndex == 1);\n```\n\ngood twice same reference ఉన్నా two slots count అవుతాయి. ఇది unique-survey count కాదు. && రెండు total conditions true కావాలి. First invalid search result 1. Empty array new SurveyRecord[0] returns 0/0/-1. All valid array returns -1.\n\n```java\nboolean rejectedNull = false;\ntry {\n    FullSurveyBatch.summarize(null);\n} catch (IllegalArgumentException e) {\n    rejectedNull = e.getMessage().equals(\"records must not be null\");\n}\ncheck(\"null array contract\", rejectedNull);\n```\n\ntry risky call; catch only expected exception type. e.getMessage() actual message read; equals exact contract string compare. No exception వస్తే rejectedNull false గానే ఉంటుంది, check fails. Unexpected exception type అయితే catch చేయదు; test fails. Ten checks మొత్తం complete అయితేనే final success line.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 67,
+    "day": 5,
+    "screen": "IntelliJ IDEA / FullSurveyBatchTest.java",
+    "questions": []
+  },
+  "D005-A12": {
+    "time": "15:35",
+    "app": "PowerShell",
+    "domain": "Full batch",
+    "path": "career/day-005/setup/03-run-regression.ps1",
+    "title": "Execute corrected full-record batch and regression tests",
+    "body": "# From career/project\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/FullSurveyDemo.java src/FullSurveyBatchTest.java\njava -cp out FullSurveyDemo\njava -cp out FullSurveyBatchTest",
+    "te": "ఇప్పుడు actual corrected code compile/run చేశాం. Compiler కి model, validator, result, service, demo, test files ఇచ్చాం. Exit 0, stdout/stderr లేదు; next programs load అయ్యాయి.\n\n```powershell\njava -cp out FullSurveyDemo\n```\n```text\n0: VALID\n1: INVALID_LATITUDE\n2: MISSING_RECORD\n3: INVALID_ID\n4: VALID\nAccepted: 2, rejected: 3\nFirst invalid index: 1\n```\n\nముందు draft second slot వద్ద crash అయ్యింది; ఇప్పుడు null slot index2 కి MISSING_RECORD status వచ్చింది, index3,4 కూడా process అయ్యాయి. First invalid index1 అంటే latitude error; missing record index2 కాదు, ఎందుకంటే earliest rejected position preserve చేశాం. 2+3=5 input length. Last boundary record valid.\n\n```powershell\njava -cp out FullSurveyBatchTest\n```\n```text\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n```\n\nTen assertions pass, exit 0. Null array contract test intentionally exception catch చేసి message verify చేసింది; whole test run failure కాదు. Blank/null IDs separate cases; empty batch and all valid still correct. ఇది reference test evidence, exhaustive guarantee కాదు. Count-only Day 004 processor unchanged. New full-record pipeline behavior verified on Linux JDK 21.0.12.1; local IntelliJ execution మీ independent practice.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/FullSurveyDemo.java src/FullSurveyBatchTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyDemo\n0: VALID\n1: INVALID_LATITUDE\n2: MISSING_RECORD\n3: INVALID_ID\n4: VALID\nAccepted: 2, rejected: 3\nFirst invalid index: 1\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 68,
+    "day": 5,
+    "screen": "PowerShell / 03-run-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/FullSurveyDemo.java src/FullSurveyBatchTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyDemo",
+        "output": "0: VALID\n1: INVALID_LATITUDE\n2: MISSING_RECORD\n3: INVALID_ID\n4: VALID\nAccepted: 2, rejected: 3\nFirst invalid index: 1",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D005-A13": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Full batch",
+    "path": "career/day-005/02-practice.md",
+    "title": "Design independent full-record edge cases",
+    "body": "Create your own SurveyRecord array with a valid record, a null ID, a negative byte count and an absent record.\nPredict each status, totals and first-invalid index before running.\nAdd independent tests for a null record at index zero and a zero-length array.\nExplain reference aliasing without changing the reference implementation.\nCapture actual output and compare with prediction.",
+    "te": "ఇప్పుడు reference demo values copy చేయకుండా కొత్త inputs తయారు చేయండి. Constructor arguments order ని చూసి మీరే ID, count, bytes, coordinates ఇవ్వండి. Negative byte record కి ID valid ఉంచితే numeric validator INVALID_BYTES ఇవ్వాలి. ID null తో bytes కూడా invalid అయితే ID guard ముందుగా return అవుతుంది; first-error priority explain చేయండి.\n\nNull at index0 test లో firstInvalidIndex expected 0; -1 కాదు. Empty array length0 మరియు null array difference code, observable results తో explain చేయండి. Two variables same object కి point చేస్తే == true; కొత్త constructor call తో same field values ఉన్న మరో object create చేస్తే == false. ఇవి prediction మాత్రమే; మీ separate runnable experiment లో execute చేసి output capture చేయండి.\n\nమీ code compile failure అయితే exact diagnostic read చేసి line identify చేయండి. Reference files మార్చకండి. My Experience లో new skill check చేయడానికి మీ స్వంత evidence ఉపయోగించండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 69,
+    "day": 5,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D005-A14": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Full batch",
+    "path": "career/day-005/03-handover.md",
+    "title": "Review Day 005 delivery and personal competencies",
+    "body": "Delivered: SurveyRecord, object-array and reference experiments, BatchResult, FullSurveyBatch, integration example and ten regression checks.\nReference failure: RecordBatchDraft null dereference reproduced.\nCorrected output: accepted 2, rejected 3, first invalid index 1.\nReference assertions: 10 passed. Learner assessment: pending.\nNext: encapsulation, accessor methods and stronger record contracts.",
+    "te": "ఈరోజు count-only batch నుంచి each survey కి complete state ఉన్న object array కి move అయ్యాం. Constructor object initialize చేస్తుంది; array slots references; method argument reference copy; null slot access failure; guard order fix; named result object. ఇవన్నీ ఒకే engineering problem లో connect అయ్యాయి. Reference draft crash exit 1, corrected demo/test exit 0; evidence వేర్వేరుగా archive చేశాం.\n\nNext day class fields public final గా ఉండడం వల్ల representation direct గా exposed అవుతోంది. Encapsulation అంటే state access ని class responsibilities ద్వారా control చేయడం; getters/accessor methods, stricter object contracts గురించి తరువాత చూద్దాం. ఇప్పటికి code source, test results, scope limitations స్పష్టంగా report చేయండి. My Experience లో independently explain/demonstrate చేయగల skills మాత్రమే confirm చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 70,
+    "day": 5,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -2050,6 +2571,17 @@ window.ATSJ_DAYS=[
     "status": "published",
     "learner": "not assessed",
     "communications": 10
+  },
+  {
+    "day": 5,
+    "title": "Arrays, methods and complete survey record modelling",
+    "start": 57,
+    "end": 70,
+    "actions": 14,
+    "questions": 15,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9
   }
 ];
 
