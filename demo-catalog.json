@@ -1,234 +1,130 @@
 [
   {
-    "app": "IntelliJ IDEA",
-    "title": "Expose aerial survey metadata",
+    "app": "Workspace",
+    "title": "Start your first working day",
     "step": 2,
-    "path": "services/survey-api/src/main/java/com/atsj/SurveyController.java",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/01-orientation.md",
+    "day": 1,
+    "time": "09:00"
   },
   {
-    "app": "React",
-    "title": "Display the survey on a map",
+    "app": "Workspace",
+    "title": "Understand the aerial survey platform",
     "step": 4,
-    "path": "mapping-ui/src/SurveyMap.jsx",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/02-system-overview.md",
+    "day": 1,
+    "time": "09:20"
   },
   {
-    "app": "Docker Desktop",
-    "title": "Containerize the survey API",
+    "app": "Workspace",
+    "title": "Understand Java's role in the backend",
     "step": 6,
-    "path": "services/survey-api/Dockerfile",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/03-java-platform.md",
+    "day": 1,
+    "time": "09:45"
   },
   {
-    "app": "Kubernetes",
-    "title": "Scale the survey API independently",
+    "app": "PowerShell",
+    "title": "Inspect the existing development environment",
     "step": 8,
-    "path": "deploy/survey-api.yaml",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/setup/01-check-java.ps1",
+    "day": 1,
+    "time": "10:05"
   },
   {
-    "app": "AWS S3",
-    "title": "Receive an aerial imagery object",
+    "app": "Workspace",
+    "title": "Understand JDK, runtime and JVM",
     "step": 10,
-    "path": "cloud/s3-upload.json",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/04-jdk-jvm.md",
+    "day": 1,
+    "time": "10:30"
   },
   {
-    "app": "AWS Lambda",
-    "title": "Extract metadata from the imagery event",
+    "app": "PowerShell",
+    "title": "Select and verify JDK 21",
     "step": 12,
-    "path": "cloud/worker/src/main/java/com/atsj/ImageEventHandler.java",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/setup/02-select-jdk.ps1",
+    "day": 1,
+    "time": "10:55"
   },
   {
-    "app": "AWS DynamoDB",
-    "title": "Store searchable imagery metadata",
+    "app": "IntelliJ IDEA",
+    "title": "Create an IntelliJ Java project",
     "step": 14,
-    "path": "cloud/dynamodb-item.json",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/setup/03-ide.md",
+    "day": 1,
+    "time": "11:20"
   },
   {
-    "app": "Database indexing",
-    "title": "Replace a scan with a keyed query",
+    "app": "IntelliJ IDEA",
+    "title": "Practice editor navigation and formatting",
     "step": 16,
-    "path": "performance/imagery-index.json",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/setup/04-navigation.md",
+    "day": 1,
+    "time": "11:45"
   },
   {
-    "app": "Code refactoring",
-    "title": "Refactor the data access code",
+    "app": "PowerShell",
+    "title": "Create source and output folders",
     "step": 18,
-    "path": "services/survey-api/src/main/java/com/atsj/ImageryRepository.java",
-    "day": 0,
-    "time": "Demo"
+    "path": "career/day-001/setup/05-create-workspace.ps1",
+    "day": 1,
+    "time": "12:00"
   },
   {
     "app": "IntelliJ IDEA",
-    "title": "Validate the requested survey ID",
+    "title": "Write the first executable Java class",
     "step": 20,
-    "path": "services/survey-api/src/main/java/com/atsj/SurveyLookup.java",
+    "path": "career/project/src/SurveyDiagnostic.java",
     "day": 1,
-    "time": "09:15"
+    "time": "13:15"
   },
   {
-    "app": "IntelliJ IDEA",
-    "title": "Return 400 or 404 for invalid or missing surveys",
+    "app": "PowerShell",
+    "title": "Compile source into JVM bytecode",
     "step": 22,
-    "path": "services/survey-api/src/main/java/com/atsj/SurveyDetailController.java",
+    "path": "career/day-001/setup/06-compile.ps1",
     "day": 1,
-    "time": "10:45"
+    "time": "13:45"
   },
   {
-    "app": "IntelliJ IDEA",
-    "title": "Add regression tests for API responses",
+    "app": "PowerShell",
+    "title": "Run the first diagnostic",
     "step": 24,
-    "path": "services/survey-api/src/test/java/com/atsj/SurveyDetailControllerTest.java",
+    "path": "career/day-001/setup/07-run.ps1",
     "day": 1,
-    "time": "13:30"
+    "time": "14:10"
   },
   {
-    "app": "React",
-    "title": "Connect map selection to survey details",
+    "app": "PowerShell",
+    "title": "Reproduce a class-name failure and fix it",
     "step": 26,
-    "path": "mapping-ui/src/SurveyStatus.jsx",
+    "path": "career/day-001/setup/08-debug-classpath.ps1",
     "day": 1,
-    "time": "15:30"
+    "time": "14:40"
   },
   {
-    "app": "AWS S3",
-    "title": "Inspect a newly uploaded survey image",
+    "app": "IntelliJ IDEA",
+    "title": "Compare IDE Run with terminal execution",
     "step": 28,
-    "path": "cloud/day02-object.json",
-    "day": 2,
-    "time": "09:15"
+    "path": "career/day-001/setup/09-ide-run.md",
+    "day": 1,
+    "time": "15:20"
   },
   {
-    "app": "AWS Lambda",
-    "title": "Reject malformed imagery event keys",
+    "app": "Workspace",
+    "title": "Complete the independent practice task",
     "step": 30,
-    "path": "cloud/worker/src/main/java/com/atsj/ImageKey.java",
-    "day": 2,
-    "time": "10:45"
+    "path": "career/day-001/05-practice.md",
+    "day": 1,
+    "time": "16:00"
   },
   {
-    "app": "AWS Lambda",
-    "title": "Prevent duplicate upload registration",
+    "app": "Workspace",
+    "title": "Record the first-day handover",
     "step": 32,
-    "path": "cloud/worker/src/main/java/com/atsj/MetadataWriter.java",
-    "day": 2,
-    "time": "13:30"
-  },
-  {
-    "app": "AWS DynamoDB",
-    "title": "Verify the resulting metadata item",
-    "step": 34,
-    "path": "cloud/day02-items.json",
-    "day": 2,
-    "time": "15:30"
-  },
-  {
-    "app": "IntelliJ IDEA",
-    "title": "Define imagery state transitions",
-    "step": 36,
-    "path": "services/imagery-worker/src/main/java/com/atsj/ProcessingStatus.java",
-    "day": 3,
-    "time": "09:15"
-  },
-  {
-    "app": "IntelliJ IDEA",
-    "title": "Claim one image with a conditional update",
-    "step": 38,
-    "path": "services/imagery-worker/src/main/java/com/atsj/ProcessingStore.java",
-    "day": 3,
-    "time": "10:45"
-  },
-  {
-    "app": "Docker Desktop",
-    "title": "Package the worker separately from the API",
-    "step": 40,
-    "path": "services/imagery-worker/Dockerfile",
-    "day": 3,
-    "time": "13:30"
-  },
-  {
-    "app": "Kubernetes",
-    "title": "Define independent worker replicas",
-    "step": 42,
-    "path": "deploy/imagery-worker.yaml",
-    "day": 3,
-    "time": "15:30"
-  },
-  {
-    "app": "AWS DynamoDB",
-    "title": "Inspect the simulated worker outcomes",
-    "step": 44,
-    "path": "cloud/day04-processing-state.json",
-    "day": 4,
-    "time": "09:15"
-  },
-  {
-    "app": "IntelliJ IDEA",
-    "title": "Expose per-survey imagery status",
-    "step": 46,
-    "path": "services/survey-api/src/main/java/com/atsj/ImageryController.java",
-    "day": 4,
-    "time": "10:45"
-  },
-  {
-    "app": "React",
-    "title": "Display processed and failed imagery in the map sidebar",
-    "step": 48,
-    "path": "mapping-ui/src/ImageryStatus.jsx",
-    "day": 4,
-    "time": "13:30"
-  },
-  {
-    "app": "React",
-    "title": "Inspect the map and failure state together",
-    "step": 50,
-    "path": "mapping-ui/scenarios/day04-map.json",
-    "day": 4,
-    "time": "15:30"
-  },
-  {
-    "app": "Database indexing",
-    "title": "Choose a status-specific secondary index",
-    "step": 52,
-    "path": "performance/day05-access-pattern.json",
-    "day": 5,
-    "time": "09:15"
-  },
-  {
-    "app": "Code refactoring",
-    "title": "Replace unbounded reads with a page-sized query",
-    "step": 54,
-    "path": "services/survey-api/src/main/java/com/atsj/ImageryPageRepository.java",
-    "day": 5,
-    "time": "10:45"
-  },
-  {
-    "app": "Database indexing",
-    "title": "Define a controlled scan-versus-query benchmark",
-    "step": 56,
-    "path": "performance/day05-benchmark-plan.json",
-    "day": 5,
-    "time": "13:30"
-  },
-  {
-    "app": "Kubernetes",
-    "title": "Plan worker scaling using workload evidence",
-    "step": 58,
-    "path": "deploy/day05-scale-plan.yaml",
-    "day": 5,
-    "time": "15:30"
+    "path": "career/day-001/06-handover.md",
+    "day": 1,
+    "time": "17:00"
   }
 ]

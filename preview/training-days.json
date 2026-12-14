@@ -1,0 +1,32 @@
+[
+  {
+    "day": 1,
+    "title": "Survey API — validation and error handling",
+    "start": 19,
+    "end": 26
+  },
+  {
+    "day": 2,
+    "title": "Aerial imagery — event-driven metadata",
+    "start": 27,
+    "end": 34
+  },
+  {
+    "day": 3,
+    "title": "Processing microservices — image status workflow",
+    "start": 35,
+    "end": 42
+  },
+  {
+    "day": 4,
+    "title": "React mapping — show processing state and recover failures",
+    "start": 43,
+    "end": 50
+  },
+  {
+    "day": 5,
+    "title": "Performance — bounded queries, indexing and refactoring",
+    "start": 51,
+    "end": 58
+  }
+]
