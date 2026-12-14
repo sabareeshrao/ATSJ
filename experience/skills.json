@@ -283,7 +283,14 @@
       "category": "Debugging & QA",
       "name": "Verify executable loop experiments",
       "step": 54,
-      "proof": "Predict the output before running LoopChecks."
+      "proof": "Predict the output before running LoopChecks.",
+      "additionalEvidence": [
+        {
+          "day": 4,
+          "step": 54,
+          "proof": "Supplemental LoopAuditDemo execution verifies indexed and enhanced traversal, continue and break; see Days 004–008 audit."
+        }
+      ]
     },
     {
       "id": "SK-0033",
