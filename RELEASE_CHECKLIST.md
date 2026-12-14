@@ -37,3 +37,9 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] No generic expected-output placeholders or fabricated verification. Platform-specific examples are explicitly labeled and distinct from observed reference results.
 - [ ] Mentor explains the response and its impact on the next action; successful, failing and corrected cases are visible and readable.
 - [ ] All runtime, build, test, API, database and deployment steps include relevant concrete results; inspect terminal rendering for clipping.
+
+## Beginner-first teaching gate
+
+- [ ] Every action explains its purpose, unfamiliar syntax, execution order, concrete behavior and next dependency at a beginner-accessible level.
+- [ ] Commands explain executable names, flags, parameters, paths and responses; code explains new keywords, punctuation, expressions, data flow, control flow and common mistakes.
+- [ ] Split complex implementations into meaningful logical stages when needed for understanding; do not impose an artificial low step count. Preserve link migrations and evidence. No file-opening-only steps.
