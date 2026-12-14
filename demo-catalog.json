@@ -230,5 +230,109 @@
     "path": "career/day-002/08-handover.md",
     "day": 2,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Review the survey metadata validation assignment",
+    "step": 60,
+    "path": "career/day-003/01-assignment.md",
+    "day": 3,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Calculate image averages and guard division",
+    "step": 62,
+    "path": "career/day-003/02-arithmetic.md",
+    "day": 3,
+    "time": "09:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Translate acceptance rules into boolean comparisons",
+    "step": 64,
+    "path": "career/day-003/03-comparisons.md",
+    "day": 3,
+    "time": "10:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Use short-circuit guards safely",
+    "step": 66,
+    "path": "career/day-003/04-short-circuit.md",
+    "day": 3,
+    "time": "10:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement the first validator draft",
+    "step": 68,
+    "path": "career/project/src/SurveyValidationDraft.java",
+    "day": 3,
+    "time": "11:15"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Reproduce the unexpected NaN result",
+    "step": 70,
+    "path": "career/day-003/setup/01-run-draft.ps1",
+    "day": 3,
+    "time": "11:45"
+  },
+  {
+    "app": "Workspace",
+    "title": "Review QA feedback and refine the acceptance criteria",
+    "step": 72,
+    "path": "career/day-003/05-qa-feedback.md",
+    "day": 3,
+    "time": "13:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Choose explicit conditional branches and error codes",
+    "step": 74,
+    "path": "career/day-003/06-control-flow.md",
+    "day": 3,
+    "time": "13:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement the corrected validator and guarded average",
+    "step": 76,
+    "path": "career/project/src/SurveyValidator.java",
+    "day": 3,
+    "time": "14:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add boundary and regression checks",
+    "step": 78,
+    "path": "career/project/src/SurveyValidationTest.java",
+    "day": 3,
+    "time": "14:45"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute the complete regression checks",
+    "step": 80,
+    "path": "career/day-003/setup/02-run-regression.ps1",
+    "day": 3,
+    "time": "15:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Complete the independent validation assignment",
+    "step": 82,
+    "path": "career/day-003/07-practice.md",
+    "day": 3,
+    "time": "16:15"
+  },
+  {
+    "app": "Workspace",
+    "title": "Share the end-of-day status and next assignment",
+    "step": 84,
+    "path": "career/day-003/08-handover.md",
+    "day": 3,
+    "time": "17:00"
   }
 ]

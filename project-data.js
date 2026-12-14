@@ -1,18 +1,22 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-002",
+  "revision": "atsj-career-003",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
     "Java foundations": "#79bf9c",
     "Data modelling": "#77bfad",
-    "Java conversions": "#d2b47e"
+    "Java conversions": "#d2b47e",
+    "Java operators": "#c5a5e5",
+    "Survey validation": "#84c7b6"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
     "Environment setup": "JDK, IntelliJ and terminal",
     "Java foundations": "Compiler, bytecode and execution",
     "Data modelling": "Typed survey fields and literals",
-    "Java conversions": "Numeric conversions and type experiments"
+    "Java conversions": "Numeric conversions and type experiments",
+    "Java operators": "Arithmetic, comparisons and boolean evaluation",
+    "Survey validation": "Input checks, QA feedback and regression testing"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -517,6 +521,227 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D002-A13"
         }
       ]
+    },
+    "career/day-003/01-assignment.md": {
+      "primary": "Survey validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Review the survey metadata validation assignment",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Review the survey metadata validation assignment",
+          "anchor": "Day 003 · 09:00",
+          "status": "Development action",
+          "lessonId": "D003-A01"
+        }
+      ]
+    },
+    "career/day-003/02-arithmetic.md": {
+      "primary": "Java operators",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Calculate image averages and guard division",
+          "domain": "Java operators",
+          "kind": "declaration",
+          "comment": "Calculate image averages and guard division",
+          "anchor": "Day 003 · 09:35",
+          "status": "Development action",
+          "lessonId": "D003-A02"
+        }
+      ]
+    },
+    "career/day-003/03-comparisons.md": {
+      "primary": "Java operators",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Translate acceptance rules into boolean comparisons",
+          "domain": "Java operators",
+          "kind": "declaration",
+          "comment": "Translate acceptance rules into boolean comparisons",
+          "anchor": "Day 003 · 10:10",
+          "status": "Development action",
+          "lessonId": "D003-A03"
+        }
+      ]
+    },
+    "career/day-003/04-short-circuit.md": {
+      "primary": "Java operators",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Use short-circuit guards safely",
+          "domain": "Java operators",
+          "kind": "declaration",
+          "comment": "Use short-circuit guards safely",
+          "anchor": "Day 003 · 10:45",
+          "status": "Development action",
+          "lessonId": "D003-A04"
+        }
+      ]
+    },
+    "career/project/src/SurveyValidationDraft.java": {
+      "primary": "Survey validation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Implement the first validator draft",
+          "domain": "Survey validation",
+          "kind": "method",
+          "comment": "Implement the first validator draft",
+          "anchor": "Day 003 · 11:15",
+          "status": "Development action",
+          "lessonId": "D003-A05"
+        }
+      ]
+    },
+    "career/day-003/setup/01-run-draft.ps1": {
+      "primary": "Survey validation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce the unexpected NaN result",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Reproduce the unexpected NaN result",
+          "anchor": "Day 003 · 11:45",
+          "status": "Reference execution verified",
+          "lessonId": "D003-A06"
+        }
+      ]
+    },
+    "career/day-003/05-qa-feedback.md": {
+      "primary": "Survey validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Review QA feedback and refine the acceptance criteria",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Review QA feedback and refine the acceptance criteria",
+          "anchor": "Day 003 · 13:15",
+          "status": "Development action",
+          "lessonId": "D003-A07"
+        }
+      ]
+    },
+    "career/day-003/06-control-flow.md": {
+      "primary": "Survey validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Choose explicit conditional branches and error codes",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Choose explicit conditional branches and error codes",
+          "anchor": "Day 003 · 13:45",
+          "status": "Development action",
+          "lessonId": "D003-A08"
+        }
+      ]
+    },
+    "career/project/src/SurveyValidator.java": {
+      "primary": "Survey validation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Implement the corrected validator and guarded average",
+          "domain": "Survey validation",
+          "kind": "method",
+          "comment": "Implement the corrected validator and guarded average",
+          "anchor": "Day 003 · 14:15",
+          "status": "Development action",
+          "lessonId": "D003-A09"
+        }
+      ]
+    },
+    "career/project/src/SurveyValidationTest.java": {
+      "primary": "Survey validation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Add boundary and regression checks",
+          "domain": "Survey validation",
+          "kind": "method",
+          "comment": "Add boundary and regression checks",
+          "anchor": "Day 003 · 14:45",
+          "status": "Development action",
+          "lessonId": "D003-A10"
+        }
+      ]
+    },
+    "career/day-003/setup/02-run-regression.ps1": {
+      "primary": "Survey validation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute the complete regression checks",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Execute the complete regression checks",
+          "anchor": "Day 003 · 15:30",
+          "status": "Reference execution verified",
+          "lessonId": "D003-A11"
+        }
+      ]
+    },
+    "career/day-003/07-practice.md": {
+      "primary": "Survey validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Complete the independent validation assignment",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Complete the independent validation assignment",
+          "anchor": "Day 003 · 16:15",
+          "status": "Development action",
+          "lessonId": "D003-A12"
+        }
+      ]
+    },
+    "career/day-003/08-handover.md": {
+      "primary": "Survey validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Share the end-of-day status and next assignment",
+          "domain": "Survey validation",
+          "kind": "declaration",
+          "comment": "Share the end-of-day status and next assignment",
+          "anchor": "Day 003 · 17:00",
+          "status": "Development action",
+          "lessonId": "D003-A13"
+        }
+      ]
     }
   },
   "sections": [
@@ -533,6 +758,13 @@ window.DEEPRESEARCH_DATA={
       [
         "Data modelling",
         "Java conversions"
+      ]
+    ],
+    [
+      "Day 003",
+      [
+        "Java operators",
+        "Survey validation"
       ]
     ]
   ],
@@ -574,6 +806,24 @@ window.DEEPRESEARCH_DATA={
         "career/day-002/setup/03-run-checks.ps1#L1-L3",
         "career/day-002/07-practice.md#L1-L6",
         "career/day-002/08-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 003 · Arithmetic, comparisons and conditional survey validation",
+      "ids": [
+        "career/day-003/01-assignment.md#L1-L5",
+        "career/day-003/02-arithmetic.md#L1-L9",
+        "career/day-003/03-comparisons.md#L1-L6",
+        "career/day-003/04-short-circuit.md#L1-L6",
+        "career/project/src/SurveyValidationDraft.java#L1-L11",
+        "career/day-003/setup/01-run-draft.ps1#L1-L3",
+        "career/day-003/05-qa-feedback.md#L1-L4",
+        "career/day-003/06-control-flow.md#L1-L7",
+        "career/project/src/SurveyValidator.java#L1-L17",
+        "career/project/src/SurveyValidationTest.java#L1-L22",
+        "career/day-003/setup/02-run-regression.ps1#L1-L3",
+        "career/day-003/07-practice.md#L1-L5",
+        "career/day-003/08-handover.md#L1-L4"
       ]
     }
   ],
@@ -773,6 +1023,97 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The previous engineering action prepares the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-002/08-handover.md#L1-L4",
+      "to": "career/day-003/01-assignment.md#L1-L5",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/01-assignment.md#L1-L5",
+      "to": "career/day-003/02-arithmetic.md#L1-L9",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/02-arithmetic.md#L1-L9",
+      "to": "career/day-003/03-comparisons.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/03-comparisons.md#L1-L6",
+      "to": "career/day-003/04-short-circuit.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/04-short-circuit.md#L1-L6",
+      "to": "career/project/src/SurveyValidationDraft.java#L1-L11",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyValidationDraft.java#L1-L11",
+      "to": "career/day-003/setup/01-run-draft.ps1#L1-L3",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/setup/01-run-draft.ps1#L1-L3",
+      "to": "career/day-003/05-qa-feedback.md#L1-L4",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/05-qa-feedback.md#L1-L4",
+      "to": "career/day-003/06-control-flow.md#L1-L7",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/06-control-flow.md#L1-L7",
+      "to": "career/project/src/SurveyValidator.java#L1-L17",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyValidator.java#L1-L17",
+      "to": "career/project/src/SurveyValidationTest.java#L1-L22",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyValidationTest.java#L1-L22",
+      "to": "career/day-003/setup/02-run-regression.ps1#L1-L3",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/setup/02-run-regression.ps1#L1-L3",
+      "to": "career/day-003/07-practice.md#L1-L5",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-003/07-practice.md#L1-L5",
+      "to": "career/day-003/08-handover.md#L1-L4",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -833,7 +1174,33 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-002/07-practice.md",
     "career/day-002/07-practice.md#L1-L6",
     "file:career/day-002/08-handover.md",
-    "career/day-002/08-handover.md#L1-L4"
+    "career/day-002/08-handover.md#L1-L4",
+    "file:career/day-003/01-assignment.md",
+    "career/day-003/01-assignment.md#L1-L5",
+    "file:career/day-003/02-arithmetic.md",
+    "career/day-003/02-arithmetic.md#L1-L9",
+    "file:career/day-003/03-comparisons.md",
+    "career/day-003/03-comparisons.md#L1-L6",
+    "file:career/day-003/04-short-circuit.md",
+    "career/day-003/04-short-circuit.md#L1-L6",
+    "file:career/project/src/SurveyValidationDraft.java",
+    "career/project/src/SurveyValidationDraft.java#L1-L11",
+    "file:career/day-003/setup/01-run-draft.ps1",
+    "career/day-003/setup/01-run-draft.ps1#L1-L3",
+    "file:career/day-003/05-qa-feedback.md",
+    "career/day-003/05-qa-feedback.md#L1-L4",
+    "file:career/day-003/06-control-flow.md",
+    "career/day-003/06-control-flow.md#L1-L7",
+    "file:career/project/src/SurveyValidator.java",
+    "career/project/src/SurveyValidator.java#L1-L17",
+    "file:career/project/src/SurveyValidationTest.java",
+    "career/project/src/SurveyValidationTest.java#L1-L22",
+    "file:career/day-003/setup/02-run-regression.ps1",
+    "career/day-003/setup/02-run-regression.ps1#L1-L3",
+    "file:career/day-003/07-practice.md",
+    "career/day-003/07-practice.md#L1-L5",
+    "file:career/day-003/08-handover.md",
+    "career/day-003/08-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -893,15 +1260,41 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-002/07-practice.md",
     "career/day-002/07-practice.md#L1-L6",
     "file:career/day-002/08-handover.md",
-    "career/day-002/08-handover.md#L1-L4"
+    "career/day-002/08-handover.md#L1-L4",
+    "file:career/day-003/01-assignment.md",
+    "career/day-003/01-assignment.md#L1-L5",
+    "file:career/day-003/02-arithmetic.md",
+    "career/day-003/02-arithmetic.md#L1-L9",
+    "file:career/day-003/03-comparisons.md",
+    "career/day-003/03-comparisons.md#L1-L6",
+    "file:career/day-003/04-short-circuit.md",
+    "career/day-003/04-short-circuit.md#L1-L6",
+    "file:career/project/src/SurveyValidationDraft.java",
+    "career/project/src/SurveyValidationDraft.java#L1-L11",
+    "file:career/day-003/setup/01-run-draft.ps1",
+    "career/day-003/setup/01-run-draft.ps1#L1-L3",
+    "file:career/day-003/05-qa-feedback.md",
+    "career/day-003/05-qa-feedback.md#L1-L4",
+    "file:career/day-003/06-control-flow.md",
+    "career/day-003/06-control-flow.md#L1-L7",
+    "file:career/project/src/SurveyValidator.java",
+    "career/project/src/SurveyValidator.java#L1-L17",
+    "file:career/project/src/SurveyValidationTest.java",
+    "career/project/src/SurveyValidationTest.java#L1-L22",
+    "file:career/day-003/setup/02-run-regression.ps1",
+    "career/day-003/setup/02-run-regression.ps1#L1-L3",
+    "file:career/day-003/07-practice.md",
+    "career/day-003/07-practice.md#L1-L5",
+    "file:career/day-003/08-handover.md",
+    "career/day-003/08-handover.md#L1-L4"
   ],
   "legacyReplayEvents": {},
   "legacyIdMap": {},
   "replayVersion": 4,
   "audit": {
-    "files": 29,
-    "blocks": 29,
-    "steps": 58
+    "files": 42,
+    "blocks": 42,
+    "steps": 84
   },
   "topics": [
     {
@@ -1048,6 +1441,71 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 002 · Record the delivered work and next assignment",
       "startStep": 58,
       "id": "career/day-002/08-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 003 · Review the survey metadata validation assignment",
+      "startStep": 60,
+      "id": "career/day-003/01-assignment.md#L1-L5"
+    },
+    {
+      "title": "Day 003 · Calculate image averages and guard division",
+      "startStep": 62,
+      "id": "career/day-003/02-arithmetic.md#L1-L9"
+    },
+    {
+      "title": "Day 003 · Translate acceptance rules into boolean comparisons",
+      "startStep": 64,
+      "id": "career/day-003/03-comparisons.md#L1-L6"
+    },
+    {
+      "title": "Day 003 · Use short-circuit guards safely",
+      "startStep": 66,
+      "id": "career/day-003/04-short-circuit.md#L1-L6"
+    },
+    {
+      "title": "Day 003 · Implement the first validator draft",
+      "startStep": 68,
+      "id": "career/project/src/SurveyValidationDraft.java#L1-L11"
+    },
+    {
+      "title": "Day 003 · Reproduce the unexpected NaN result",
+      "startStep": 70,
+      "id": "career/day-003/setup/01-run-draft.ps1#L1-L3"
+    },
+    {
+      "title": "Day 003 · Review QA feedback and refine the acceptance criteria",
+      "startStep": 72,
+      "id": "career/day-003/05-qa-feedback.md#L1-L4"
+    },
+    {
+      "title": "Day 003 · Choose explicit conditional branches and error codes",
+      "startStep": 74,
+      "id": "career/day-003/06-control-flow.md#L1-L7"
+    },
+    {
+      "title": "Day 003 · Implement the corrected validator and guarded average",
+      "startStep": 76,
+      "id": "career/project/src/SurveyValidator.java#L1-L17"
+    },
+    {
+      "title": "Day 003 · Add boundary and regression checks",
+      "startStep": 78,
+      "id": "career/project/src/SurveyValidationTest.java#L1-L22"
+    },
+    {
+      "title": "Day 003 · Execute the complete regression checks",
+      "startStep": 80,
+      "id": "career/day-003/setup/02-run-regression.ps1#L1-L3"
+    },
+    {
+      "title": "Day 003 · Complete the independent validation assignment",
+      "startStep": 82,
+      "id": "career/day-003/07-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 003 · Share the end-of-day status and next assignment",
+      "startStep": 84,
+      "id": "career/day-003/08-handover.md#L1-L4"
     }
   ]
 };

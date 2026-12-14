@@ -861,6 +861,402 @@ window.ATSJ_DEMO={
     "day": 2,
     "screen": "Workspace / 08-handover.md",
     "questions": []
+  },
+  "D003-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Survey validation",
+    "path": "career/day-003/01-assignment.md",
+    "title": "Review the survey metadata validation assignment",
+    "body": "# ATSJ-003 — Validate survey metadata\nYesterday: local Java survey fields and numeric conversions.\nRules: count > 0; bytes >= 0; latitude in [-90, 90]; longitude in [-180, 180].\nBoundary values are accepted. Return the first validation error.\nScope: plain Java, no external connection.",
+    "te": "నిన్న survey details కి types select చేసి code run చేశాం. కానీ correct type ఉన్నంత మాత్రాన value business requirement కి సరిపోతుందని చెప్పలేం. ఉదాహరణకి negative image count కూడా int లో store అవుతుంది. ఈరోజు validation rules ద్వారా invalid data ని ముందే reject చేయాలి. Team requirement చదివి boundary values కూడా acceptance criteria లో ఉన్నాయో చూడండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 60,
+    "day": 3,
+    "screen": "Workspace / 01-assignment.md",
+    "questions": []
+  },
+  "D003-A02": {
+    "time": "09:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Java operators",
+    "path": "career/day-003/02-arithmetic.md",
+    "title": "Calculate image averages and guard division",
+    "body": "int count = 2;\nlong bytes = 5L;\nlong truncated = bytes / count;  // 2\ndouble average = (double) bytes / count; // 2.5\nlong remainder = bytes % count;  // 1\nint a = 2 + 3 * 4;               // 14\nint b = (2 + 3) * 4;             // 20\nint c = 10 - 3 - 2;              // 5\n// Validate count before division.",
+    "te": "నిన్న average కోసం double cast ఎందుకు చేశామో గుర్తుందా? ఇప్పుడు arithmetic operators ని data calculation తో connect చేద్దాం. Integer division fractional part ని తొలగిస్తుంది. Multiplication కి addition కంటే precedence ఎక్కువ. Parentheses తో intended grouping స్పష్టంగా చూపించవచ్చు. Same precedence ఉన్న subtraction left associative. Count zero అయితే division చేయడానికి ముందు condition check అవసరం.",
+    "qs": [
+      [
+        2032,
+        "Java arithmetic operators include +, -, *, / and %, along with unary + and -, and increment/decrement operators ++ and --. Integer division truncates toward zero."
+      ],
+      [
+        2038,
+        "Operator precedence determines how expressions group: multiplication, division and remainder bind more tightly than addition and subtraction. Parentheses make the intended grouping explicit."
+      ],
+      [
+        2039,
+        "Associativity determines grouping when operators share precedence. Subtraction groups left to right: 10-3-2 is (10-3)-2. Assignment groups right to left. Associativity is not the same as operand evaluation order."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 62,
+    "day": 3,
+    "screen": "IntelliJ IDEA / 02-arithmetic.md",
+    "questions": [
+      {
+        "id": 2032,
+        "code": "Q2032",
+        "question": "What are the arithmetic operators available in Java?",
+        "answer": "Java arithmetic operators include +, -, *, / and %, along with unary + and -, and increment/decrement operators ++ and --. Integer division truncates toward zero.",
+        "day": 3,
+        "step": 62,
+        "action": "D003-A02",
+        "status": "introduced",
+        "evidence": "career/day-003/02-arithmetic.md"
+      },
+      {
+        "id": 2038,
+        "code": "Q2038",
+        "question": "What is operator precedence in Java?",
+        "answer": "Operator precedence determines how expressions group: multiplication, division and remainder bind more tightly than addition and subtraction. Parentheses make the intended grouping explicit.",
+        "day": 3,
+        "step": 62,
+        "action": "D003-A02",
+        "status": "introduced",
+        "evidence": "career/day-003/02-arithmetic.md"
+      },
+      {
+        "id": 2039,
+        "code": "Q2039",
+        "question": "How does associativity affect evaluation of Java expressions?",
+        "answer": "Associativity determines grouping when operators share precedence. Subtraction groups left to right: 10-3-2 is (10-3)-2. Assignment groups right to left. Associativity is not the same as operand evaluation order.",
+        "day": 3,
+        "step": 62,
+        "action": "D003-A02",
+        "status": "introduced",
+        "evidence": "career/day-003/02-arithmetic.md"
+      }
+    ]
+  },
+  "D003-A03": {
+    "time": "10:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Java operators",
+    "path": "career/day-003/03-comparisons.md",
+    "title": "Translate acceptance rules into boolean comparisons",
+    "body": "boolean countOk = count > 0;\nboolean bytesOk = bytes >= 0;\nboolean latOk = latitude >= -90 && latitude <= 90;\nboolean lonOk = longitude >= -180 && longitude <= 180;\nboolean allOk = countOk && bytesOk && latOk && lonOk;\n// Equality: == and !=. Relational: <, <=, >, >=.",
+    "te": "ఇప్పుడు requirement లో ఉన్న range ని Java boolean expressions గా రాస్తున్నాం. Latitude -90 నుంచి 90 వరకు inclusive కాబట్టి >=, <= అవసరం. కేవలం > వాడితే boundary కూడా reject అవుతుంది. ప్రతి comparison true లేదా false result ఇస్తుంది. అన్నీ valid అయితేనే final validation true కావాలి. ఈ expressions తర్వాత actual method లో ఉపయోగిస్తాం.",
+    "qs": [
+      [
+        2033,
+        "The relational comparison operators are <, <=, > and >=. The equality operators == and != also produce boolean results. Use inclusive comparisons when boundaries are permitted."
+      ],
+      [
+        2034,
+        "Boolean logical operators include !, &&, ||, and the non-short-circuit boolean operators &, | and ^. && requires both conditions; || requires at least one; ! negates."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 64,
+    "day": 3,
+    "screen": "IntelliJ IDEA / 03-comparisons.md",
+    "questions": [
+      {
+        "id": 2033,
+        "code": "Q2033",
+        "question": "What are the relational operators available in Java?",
+        "answer": "The relational comparison operators are <, <=, > and >=. The equality operators == and != also produce boolean results. Use inclusive comparisons when boundaries are permitted.",
+        "day": 3,
+        "step": 64,
+        "action": "D003-A03",
+        "status": "introduced",
+        "evidence": "career/day-003/03-comparisons.md"
+      },
+      {
+        "id": 2034,
+        "code": "Q2034",
+        "question": "What are the logical operators available in Java?",
+        "answer": "Boolean logical operators include !, &&, ||, and the non-short-circuit boolean operators &, | and ^. && requires both conditions; || requires at least one; ! negates.",
+        "day": 3,
+        "step": 64,
+        "action": "D003-A03",
+        "status": "introduced",
+        "evidence": "career/day-003/03-comparisons.md"
+      }
+    ]
+  },
+  "D003-A04": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Java operators",
+    "path": "career/day-003/04-short-circuit.md",
+    "title": "Use short-circuit guards safely",
+    "body": "boolean safe = count > 0 && bytes / count >= 0;\n// When count is zero, && skips the division.\nboolean invalid = count <= 0 || bytes < 0;\n// When count is invalid, || skips its second operand.\n// Boolean & and | evaluate both operands.\nString label = count > 0 ? \"PRESENT\" : \"MISSING\";",
+    "te": "Logical AND లో first condition false అయితే second operand evaluate చేయాల్సిన అవసరం లేదు. అందువల్ల count zero అయినప్పుడు division avoid అవుతుంది. & కూడా boolean operands మీద పనిచేస్తుంది కానీ రెండూ evaluate చేస్తుంది. || లో first true అయితే second skip అవుతుంది. Ternary operator చిన్న value selection కి ఉపయోగపడుతుంది; complicated validation rules కోసం readable if statements మంచివి.",
+    "qs": [
+      [
+        2029,
+        "Both && and boolean & require both operands to be true. && skips the right operand when the left is false; & evaluates both operands."
+      ],
+      [
+        2030,
+        "Both || and boolean | return true when at least one operand is true. || skips the right operand when the left is true; | evaluates both."
+      ],
+      [
+        2031,
+        "Short-circuit evaluation avoids evaluating a right-hand boolean operand when the left operand already determines the result. It is useful for safe null or zero guards."
+      ],
+      [
+        2037,
+        "The conditional operator condition ? valueIfTrue : valueIfFalse selects one of two expressions. Use it for a concise value choice, not deeply nested logic."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 66,
+    "day": 3,
+    "screen": "IntelliJ IDEA / 04-short-circuit.md",
+    "questions": [
+      {
+        "id": 2029,
+        "code": "Q2029",
+        "question": "What is the difference between && and & when used with boolean expressions?",
+        "answer": "Both && and boolean & require both operands to be true. && skips the right operand when the left is false; & evaluates both operands.",
+        "day": 3,
+        "step": 66,
+        "action": "D003-A04",
+        "status": "introduced",
+        "evidence": "career/day-003/04-short-circuit.md"
+      },
+      {
+        "id": 2030,
+        "code": "Q2030",
+        "question": "What is the difference between || and | when used with boolean expressions?",
+        "answer": "Both || and boolean | return true when at least one operand is true. || skips the right operand when the left is true; | evaluates both.",
+        "day": 3,
+        "step": 66,
+        "action": "D003-A04",
+        "status": "introduced",
+        "evidence": "career/day-003/04-short-circuit.md"
+      },
+      {
+        "id": 2031,
+        "code": "Q2031",
+        "question": "What is short-circuit evaluation in Java?",
+        "answer": "Short-circuit evaluation avoids evaluating a right-hand boolean operand when the left operand already determines the result. It is useful for safe null or zero guards.",
+        "day": 3,
+        "step": 66,
+        "action": "D003-A04",
+        "status": "introduced",
+        "evidence": "career/day-003/04-short-circuit.md"
+      },
+      {
+        "id": 2037,
+        "code": "Q2037",
+        "question": "What is the ternary operator, and when would you use it?",
+        "answer": "The conditional operator condition ? valueIfTrue : valueIfFalse selects one of two expressions. Use it for a concise value choice, not deeply nested logic.",
+        "day": 3,
+        "step": 66,
+        "action": "D003-A04",
+        "status": "introduced",
+        "evidence": "career/day-003/04-short-circuit.md"
+      }
+    ]
+  },
+  "D003-A05": {
+    "time": "11:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey validation",
+    "path": "career/project/src/SurveyValidationDraft.java",
+    "title": "Implement the first validator draft",
+    "body": "public class SurveyValidationDraft {\n    public static boolean valid(int count, long bytes, double latitude, double longitude) {\n        return count > 0 && bytes >= 0\n            && !(latitude < -90 || latitude > 90)\n            && !(longitude < -180 || longitude > 180);\n    }\n    public static void main(String[] args) {\n        System.out.println(\"Normal: \" + valid(120, 3500000000L, 17.385, 78.4867));\n        System.out.println(\"NaN: \" + valid(120, 3500000000L, Double.NaN, 78.4867));\n    }\n}",
+    "te": "Requirement ని ఒక్క boolean expression లో combine చేశాం. Count, bytes valid ఉండాలి. Coordinates outside range కాకూడదని negation ఉపయోగించాం. Normal numbers కి ఈ approach పనిచేస్తుంది అనిపిస్తుంది. కానీ unusual floating-point values తో ఏం జరుగుతుందో ఇంకా test చేయలేదు. Code first attempt ని draft గా ఉంచి QA feedback తర్వాత improve చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 68,
+    "day": 3,
+    "screen": "IntelliJ IDEA / SurveyValidationDraft.java",
+    "questions": []
+  },
+  "D003-A06": {
+    "time": "11:45",
+    "app": "PowerShell",
+    "domain": "Survey validation",
+    "path": "career/day-003/setup/01-run-draft.ps1",
+    "title": "Reproduce the unexpected NaN result",
+    "body": "# From career/project\njavac -d out src/SurveyValidationDraft.java\njava -cp out SurveyValidationDraft",
+    "te": "Normal sample true వచ్చింది. QA ఇచ్చిన NaN case కూడా true వచ్చింది, ఇది bug. Java లో NaN తో < లేదా > comparison false అవుతుంది. Outside range expression false అవ్వడంతో మన negation true ఇస్తోంది. అంటే 'outside కాదు' అనేది అన్ని floating-point values కి 'inside' అని అర్థం కాదు. Explicit finite check అవసరం.",
+    "qs": [],
+    "result": "Normal: true\nNaN: true",
+    "verified": true,
+    "step": 70,
+    "day": 3,
+    "screen": "PowerShell / 01-run-draft.ps1",
+    "questions": []
+  },
+  "D003-A07": {
+    "time": "13:15",
+    "app": "Workspace",
+    "domain": "Survey validation",
+    "path": "career/day-003/05-qa-feedback.md",
+    "title": "Review QA feedback and refine the acceptance criteria",
+    "body": "QA finding: NaN latitude was accepted.\nExpected: reject NaN and positive/negative infinity for both coordinates.\nKeep inclusive endpoints. Return the first failed rule.\nPreserve draft for reproduction; use SurveyValidator for corrected behavior.",
+    "te": "QA message లో bug reproduce చేయడానికి exact input, actual output, expected output ఉన్నాయి. Developer గా వెంటనే random changes చేయకుండా failing case ని understand చేయాలి. ఇప్పుడు Double.isFinite ద్వారా NaN, infinity reject చేసి తర్వాత range compare చేస్తాం. Draft file ని reproduction కోసం ఉంచుతాం; corrected class మాత్రమే కొత్త implementation గా ఉపయోగిస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 72,
+    "day": 3,
+    "screen": "Workspace / 05-qa-feedback.md",
+    "questions": []
+  },
+  "D003-A08": {
+    "time": "13:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey validation",
+    "path": "career/day-003/06-control-flow.md",
+    "title": "Choose explicit conditional branches and error codes",
+    "body": "if (count <= 0) return \"INVALID_COUNT\";\nif (bytes < 0) return \"INVALID_BYTES\";\nif (!Double.isFinite(latitude) || latitude < -90 || latitude > 90) {\n    return \"INVALID_LATITUDE\";\n}\n// First failed rule returns immediately.\nreturn \"VALID\"; // excerpt; longitude check added in final class",
+    "te": "ఇప్పుడు boolean true/false మాత్రమే కాకుండా invalid reason కూడా caller కి ఇవ్వాలి. Separate if statements తో మొదటి failed rule వద్ద return చేస్తున్నాం. Braces తో multiple statements ని block గా group చేయవచ్చు. if-else-if ladder లో కూడా మొదటి true branch execute అవుతుంది. మన method లో early return వల్ల remaining checks run కావు; అది intentional error priority.",
+    "qs": [
+      [
+        2009,
+        "An if executes a block when its condition is true. if-else selects between two branches. An if-else-if ladder tests conditions in order and executes the first true branch, or the final else if none match."
+      ],
+      [
+        2027,
+        "Java evaluates chained if-else-if conditions top to bottom, stops at the first true condition, and skips the remaining branches."
+      ],
+      [
+        2028,
+        "A statement is an executable language construct. A block groups zero or more statements within braces and introduces a local scope."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 74,
+    "day": 3,
+    "screen": "IntelliJ IDEA / 06-control-flow.md",
+    "questions": [
+      {
+        "id": 2009,
+        "code": "Q2009",
+        "question": "What is the difference between if, if-else, and an if-else-if ladder in Java?",
+        "answer": "An if executes a block when its condition is true. if-else selects between two branches. An if-else-if ladder tests conditions in order and executes the first true branch, or the final else if none match.",
+        "day": 3,
+        "step": 74,
+        "action": "D003-A08",
+        "status": "introduced",
+        "evidence": "career/day-003/06-control-flow.md"
+      },
+      {
+        "id": 2027,
+        "code": "Q2027",
+        "question": "How does Java evaluate chained if-else conditions?",
+        "answer": "Java evaluates chained if-else-if conditions top to bottom, stops at the first true condition, and skips the remaining branches.",
+        "day": 3,
+        "step": 74,
+        "action": "D003-A08",
+        "status": "introduced",
+        "evidence": "career/day-003/06-control-flow.md"
+      },
+      {
+        "id": 2028,
+        "code": "Q2028",
+        "question": "What is the difference between a statement and a block in Java?",
+        "answer": "A statement is an executable language construct. A block groups zero or more statements within braces and introduces a local scope.",
+        "day": 3,
+        "step": 74,
+        "action": "D003-A08",
+        "status": "introduced",
+        "evidence": "career/day-003/06-control-flow.md"
+      }
+    ]
+  },
+  "D003-A09": {
+    "time": "14:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey validation",
+    "path": "career/project/src/SurveyValidator.java",
+    "title": "Implement the corrected validator and guarded average",
+    "body": "public class SurveyValidator {\n    public static String validate(int count, long bytes, double latitude, double longitude) {\n        if (count <= 0) return \"INVALID_COUNT\";\n        if (bytes < 0) return \"INVALID_BYTES\";\n        if (!Double.isFinite(latitude) || latitude < -90 || latitude > 90) {\n            return \"INVALID_LATITUDE\";\n        }\n        if (!Double.isFinite(longitude) || longitude < -180 || longitude > 180) {\n            return \"INVALID_LONGITUDE\";\n        }\n        return \"VALID\";\n    }\n    public static double averageBytes(int count, long bytes) {\n        if (count <= 0 || bytes < 0) return Double.NaN;\n        return (double) bytes / count;\n    }\n}",
+    "te": "Final class లో first count, bytes validate చేస్తున్నాం. తర్వాత coordinates finite ఉన్నాయా మరియు range లో ఉన్నాయా check చేస్తున్నాం. Failure అయితే meaningful error code వస్తుంది. averageBytes లో invalid count లేదా bytes ఉంటే NaN return చేస్తున్నాం; ఇది ఈ small local method contract మాత్రమే. Future API లో explicit validation response design చేయాలి. ఇప్పుడు code correct అని assume చేయకుండా regression tests run చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 76,
+    "day": 3,
+    "screen": "IntelliJ IDEA / SurveyValidator.java",
+    "questions": []
+  },
+  "D003-A10": {
+    "time": "14:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey validation",
+    "path": "career/project/src/SurveyValidationTest.java",
+    "title": "Add boundary and regression checks",
+    "body": "public class SurveyValidationTest {\n    private static void check(String label, String expected, String actual) {\n        if (!expected.equals(actual)) throw new AssertionError(label + \": \" + actual);\n        System.out.println(\"PASS \" + label + \" -> \" + actual);\n    }\n    public static void main(String[] args) {\n        check(\"normal\", \"VALID\", SurveyValidator.validate(120, 3500000000L, 17.385, 78.4867));\n        check(\"zero count\", \"INVALID_COUNT\", SurveyValidator.validate(0, 0, 0, 0));\n        check(\"negative count\", \"INVALID_COUNT\", SurveyValidator.validate(-1, 0, 0, 0));\n        check(\"negative bytes\", \"INVALID_BYTES\", SurveyValidator.validate(1, -1, 0, 0));\n        check(\"lower boundaries\", \"VALID\", SurveyValidator.validate(1, 0, -90, -180));\n        check(\"upper boundaries\", \"VALID\", SurveyValidator.validate(1, 0, 90, 180));\n        check(\"latitude outside\", \"INVALID_LATITUDE\", SurveyValidator.validate(1, 0, 90.01, 0));\n        check(\"longitude outside\", \"INVALID_LONGITUDE\", SurveyValidator.validate(1, 0, 0, -180.01));\n        check(\"NaN latitude\", \"INVALID_LATITUDE\", SurveyValidator.validate(1, 0, Double.NaN, 0));\n        check(\"infinite longitude\", \"INVALID_LONGITUDE\", SurveyValidator.validate(1, 0, 0, Double.POSITIVE_INFINITY));\n        if (SurveyValidator.averageBytes(2, 5) != 2.5) throw new AssertionError(\"fractional average\");\n        if (!Double.isNaN(SurveyValidator.averageBytes(0, 5))) throw new AssertionError(\"zero count guard\");\n        System.out.println(\"PASS fractional average and zero count guard\");\n        System.out.println(\"12 checks passed\");\n    }\n}",
+    "te": "QA bug fix తర్వాత అదే NaN case ని test లో permanent గా add చేస్తున్నాం. Negative count, zero count, negative bytes, inclusive boundaries, invalid coordinates, infinity అన్నీ cover చేస్తున్నాం. check method expected result తో actual result compare చేస్తుంది. mismatch అయితే AssertionError throw చేసి run fail అవుతుంది. ఇది plain Java test harness; JUnit తర్వాత introduce చేస్తాం. Average calculation కి కూడా two checks ఉన్నాయి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 78,
+    "day": 3,
+    "screen": "IntelliJ IDEA / SurveyValidationTest.java",
+    "questions": []
+  },
+  "D003-A11": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Survey validation",
+    "path": "career/day-003/setup/02-run-regression.ps1",
+    "title": "Execute the complete regression checks",
+    "body": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyValidationTest.java\njava -cp out SurveyValidationTest",
+    "te": "ఇప్పుడు 12 checks pass అయ్యాయి. ముఖ్యంగా మొదట true వచ్చిన NaN case ఇప్పుడు INVALID_LATITUDE ఇస్తోంది. Boundary values మాత్రం valid గానే ఉన్నాయి. ఒక bug fix వల్ల previously correct behavior break కాలేదని regression checks చూపిస్తున్నాయి. ఈ output ని review discussion లో evidence గా share చేయవచ్చు. కానీ test coverage అన్ని future inputs ని prove చేయదు.",
+    "qs": [],
+    "result": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+    "verified": true,
+    "step": 80,
+    "day": 3,
+    "screen": "PowerShell / 02-run-regression.ps1",
+    "questions": []
+  },
+  "D003-A12": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Survey validation",
+    "path": "career/day-003/07-practice.md",
+    "title": "Complete the independent validation assignment",
+    "body": "Add independent checks for negative infinity and NaN longitude.\nVerify priority when both count and bytes are invalid.\nExplain why !(latitude < -90 || latitude > 90) accepts NaN.\nCompare && and & with a zero-count guard.\nRecord your output without changing the reference tests.",
+    "te": "ఇప్పటివరకు mentor తో కలిసి fix చేశాం. ఇప్పుడు మీరే additional cases రాయండి. Longitude NaN, negative infinity, multiple invalid fields ఉన్నప్పుడు first error ఏది వస్తుందో predict చేసి run చేయండి. && స్థానంలో & వాడితే zero count తో division ఏం అవుతుందో కూడా reproduce చేయండి. Interview question కి answer చెప్పే ముందు output ని మీరే observe చేయడం ముఖ్యం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 82,
+    "day": 3,
+    "screen": "Workspace / 07-practice.md",
+    "questions": []
+  },
+  "D003-A13": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Survey validation",
+    "path": "career/day-003/08-handover.md",
+    "title": "Share the end-of-day status and next assignment",
+    "body": "Delivered: draft validator, corrected validator, regression test harness.\nReference execution: draft defect reproduced; 12 checks passed.\nLearner verification: pending.\nNext: repeated survey records, loops and batch validation.",
+    "te": "ఈరోజు arithmetic, comparison, logical operators ని real validation task లో ఉపయోగించాం. QA defect identify చేసి fix చేశాం, tests ద్వారా evidence collect చేశాం. Team కి status communicate చేసేటప్పుడు completed work, test results, pending items స్పష్టంగా చెప్పాలి. రేపు ఒక record కాకుండా multiple records validate చేయడానికి loops introduce చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 84,
+    "day": 3,
+    "screen": "Workspace / 08-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -872,7 +1268,8 @@ window.ATSJ_DAYS=[
     "actions": 16,
     "questions": 14,
     "status": "published",
-    "learner": "not assessed"
+    "learner": "not assessed",
+    "communications": 8
   },
   {
     "day": 2,
@@ -882,7 +1279,19 @@ window.ATSJ_DAYS=[
     "actions": 13,
     "questions": 13,
     "status": "published",
-    "learner": "not assessed"
+    "learner": "not assessed",
+    "communications": 7
+  },
+  {
+    "day": 3,
+    "title": "Arithmetic, comparisons and conditional survey validation",
+    "start": 59,
+    "end": 84,
+    "actions": 13,
+    "questions": 12,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 14
   }
 ];
 

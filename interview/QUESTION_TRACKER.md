@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 27 introduced, 2281 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 39 introduced, 2269 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -41,5 +41,22 @@ Status: 27 introduced, 2281 unmapped, 0 learner-verified. A mapped question is n
 | Q0030 | Can primitive data types store a null value? | 46 | Introduced; practice pending |
 | Q0025 | How do you convert an Integer to a String and a String to an Integer? | 50 | Introduced; practice pending |
 | Q2042 | What happens when an integer arithmetic operation overflows in Java? | 50 | Introduced; practice pending |
+
+## Day 003
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2032 | What are the arithmetic operators available in Java? | 62 | Introduced; practice pending |
+| Q2038 | What is operator precedence in Java? | 62 | Introduced; practice pending |
+| Q2039 | How does associativity affect evaluation of Java expressions? | 62 | Introduced; practice pending |
+| Q2033 | What are the relational operators available in Java? | 64 | Introduced; practice pending |
+| Q2034 | What are the logical operators available in Java? | 64 | Introduced; practice pending |
+| Q2029 | What is the difference between && and & when used with boolean expressions? | 66 | Introduced; practice pending |
+| Q2030 | What is the difference between \|\| and \| when used with boolean expressions? | 66 | Introduced; practice pending |
+| Q2031 | What is short-circuit evaluation in Java? | 66 | Introduced; practice pending |
+| Q2037 | What is the ternary operator, and when would you use it? | 66 | Introduced; practice pending |
+| Q2009 | What is the difference between if, if-else, and an if-else-if ladder in Java? | 74 | Introduced; practice pending |
+| Q2027 | How does Java evaluate chained if-else conditions? | 74 | Introduced; practice pending |
+| Q2028 | What is the difference between a statement and a block in Java? | 74 | Introduced; practice pending |
 
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.

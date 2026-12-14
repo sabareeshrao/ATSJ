@@ -98,5 +98,25 @@ window.TRANSCRIPT_TERMINAL={
       "output",
       "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException"
     ]
+  ],
+  "D003-A06": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "Normal: true\nNaN: true"
+    ]
+  ],
+  "D003-A11": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed"
+    ]
   ]
 };
