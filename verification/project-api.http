@@ -1,0 +1,4 @@
+GET http://localhost:8080/api/projects/SUR-101
+Accept: application/json
+
+GET http://localhost:8080/api/projects/UNKNOWN

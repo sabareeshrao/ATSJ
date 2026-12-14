@@ -1,0 +1,5 @@
+Request URL|http://localhost:5173/api/projects/SUR-101
+Method|GET
+Status|200 OK
+Response|{"id":"SUR-101","name":"Hyderabad Survey","status":"READY"}
+Note|Vite development proxy forwards /api to localhost:8080

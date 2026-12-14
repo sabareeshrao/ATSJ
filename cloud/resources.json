@@ -1,0 +1,1 @@
+{"bucket":"atsj-demo-imagery-example","object":"SUR-101/preview.tif","event":"ObjectCreated","lambda":"image-metadata","table":"ImageryMetadata","partitionKey":"projectId","sortKey":"objectKey"}
