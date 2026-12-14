@@ -126,5 +126,109 @@
     "path": "career/day-001/06-handover.md",
     "day": 1,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Review the next survey diagnostic requirement",
+    "step": 34,
+    "path": "career/day-002/01-assignment.md",
+    "day": 2,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Choose types from actual data requirements",
+    "step": 36,
+    "path": "career/day-002/02-types.md",
+    "day": 2,
+    "time": "09:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Read literal values and numeric separators",
+    "step": 38,
+    "path": "career/day-002/03-literals.md",
+    "day": 2,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement a typed survey detail program",
+    "step": 40,
+    "path": "career/project/src/SurveyDetails.java",
+    "day": 2,
+    "time": "10:45"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and verify survey information",
+    "step": 42,
+    "path": "career/day-002/setup/01-run-details.ps1",
+    "day": 2,
+    "time": "11:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Investigate widening and narrowing conversions",
+    "step": 44,
+    "path": "career/day-002/04-conversions.md",
+    "day": 2,
+    "time": "12:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Distinguish missing data from a zero count",
+    "step": 46,
+    "path": "career/day-002/05-nullability.md",
+    "day": 2,
+    "time": "13:20"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Reproduce the primitive-null compiler error",
+    "step": 48,
+    "path": "career/day-002/setup/02-negative-compile.md",
+    "day": 2,
+    "time": "13:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Separate numeric parsing from casting and check overflow",
+    "step": 50,
+    "path": "career/day-002/06-overflow-parsing.md",
+    "day": 2,
+    "time": "14:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement reproducible type-conversion experiments",
+    "step": 52,
+    "path": "career/project/src/SurveyTypeChecks.java",
+    "day": 2,
+    "time": "14:40"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run the conversion checks and compare outputs",
+    "step": 54,
+    "path": "career/day-002/setup/03-run-checks.ps1",
+    "day": 2,
+    "time": "15:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Complete a new survey record independently",
+    "step": 56,
+    "path": "career/day-002/07-practice.md",
+    "day": 2,
+    "time": "16:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record the delivered work and next assignment",
+    "step": 58,
+    "path": "career/day-002/08-handover.md",
+    "day": 2,
+    "time": "17:00"
   }
 ]

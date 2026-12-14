@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 14 introduced, 2294 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 27 introduced, 2281 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -23,5 +23,23 @@ Status: 14 introduced, 2294 unmapped, 0 learner-verified. A mapped question is n
 | Q0020 | Why is the main method public and static? | 20 | Introduced; practice pending |
 | Q0015 | If you were explaining to new developers how Java code executes, how would you describe the role of JVM in running a simple Java program that prints Hello World? | 24 | Introduced; practice pending |
 | Q0005 | Can you tell me the tools that you are familiar with while working as a Java developer? | 30 | Introduced; practice pending |
+
+## Day 002
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2050 | What are Java literals, and what kinds of literals does Java support? | 38 | Introduced; practice pending |
+| Q2051 | How do binary, octal, hexadecimal, and decimal integer literals work in Java? | 38 | Introduced; practice pending |
+| Q2052 | What are numeric literal underscores, and where are they allowed? | 38 | Introduced; practice pending |
+| Q0023 | What is Type Casting in Java? | 44 | Introduced; practice pending |
+| Q2043 | What is numeric promotion in Java expressions? | 44 | Introduced; practice pending |
+| Q2044 | What is widening primitive conversion? | 44 | Introduced; practice pending |
+| Q2045 | What is narrowing primitive conversion? | 44 | Introduced; practice pending |
+| Q2046 | When is an explicit cast required in Java? | 44 | Introduced; practice pending |
+| Q2047 | What happens when a narrowing cast loses information? | 44 | Introduced; practice pending |
+| Q0028 | Can Primitive Data Types be null in Java? | 46 | Introduced; practice pending |
+| Q0030 | Can primitive data types store a null value? | 46 | Introduced; practice pending |
+| Q0025 | How do you convert an Integer to a String and a String to an Integer? | 50 | Introduced; practice pending |
+| Q2042 | What happens when an integer arithmetic operation overflows in Java? | 50 | Introduced; practice pending |
 
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.

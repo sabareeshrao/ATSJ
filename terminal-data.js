@@ -68,5 +68,35 @@ window.TRANSCRIPT_TERMINAL={
       "output",
       "Expected: same three lines. IDE interaction not executed in the verification environment."
     ]
+  ],
+  "D002-A05": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes"
+    ]
+  ],
+  "D002-A08": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\n1 error"
+    ]
+  ],
+  "D002-A11": [
+    [
+      "note",
+      "Reference execution verified on Linux / OpenJDK 21"
+    ],
+    [
+      "output",
+      "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException"
+    ]
   ]
 };

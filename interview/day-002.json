@@ -1,0 +1,145 @@
+[
+  {
+    "id": 2050,
+    "code": "Q2050",
+    "question": "What are Java literals, and what kinds of literals does Java support?",
+    "answer": "Literals are source-code representations of values: integer, floating-point, character, string (including text blocks), boolean and null literals.",
+    "day": 2,
+    "step": 38,
+    "action": "D002-A03",
+    "status": "introduced",
+    "evidence": "career/day-002/03-literals.md"
+  },
+  {
+    "id": 2051,
+    "code": "Q2051",
+    "question": "How do binary, octal, hexadecimal, and decimal integer literals work in Java?",
+    "answer": "Decimal uses base 10, hexadecimal has 0x, binary has 0b and octal uses a leading 0. For example, 120, 0x78, 0b1111000 and 0170 represent the same integer.",
+    "day": 2,
+    "step": 38,
+    "action": "D002-A03",
+    "status": "introduced",
+    "evidence": "career/day-002/03-literals.md"
+  },
+  {
+    "id": 2052,
+    "code": "Q2052",
+    "question": "What are numeric literal underscores, and where are they allowed?",
+    "answer": "Underscores improve readability within numeric literals, for example 3_500_000_000L. They must be between digits, not next to a decimal point or a literal suffix, or at the start or end.",
+    "day": 2,
+    "step": 38,
+    "action": "D002-A03",
+    "status": "introduced",
+    "evidence": "career/day-002/03-literals.md"
+  },
+  {
+    "id": 23,
+    "code": "Q0023",
+    "question": "What is Type Casting in Java?",
+    "answer": "Type casting converts an expression to another type. Widening primitive conversions are usually implicit; narrowing commonly requires an explicit cast and may lose information.",
+    "day": 2,
+    "step": 44,
+    "action": "D002-A06",
+    "status": "introduced",
+    "evidence": "career/day-002/04-conversions.md"
+  },
+  {
+    "id": 2043,
+    "code": "Q2043",
+    "question": "What is numeric promotion in Java expressions?",
+    "answer": "Binary numeric promotion converts operands to a common numeric type: double, float, long, or otherwise int. In particular, byte and short operands generally promote to int in arithmetic.",
+    "day": 2,
+    "step": 44,
+    "action": "D002-A06",
+    "status": "introduced",
+    "evidence": "career/day-002/04-conversions.md"
+  },
+  {
+    "id": 2044,
+    "code": "Q2044",
+    "question": "What is widening primitive conversion?",
+    "answer": "A widening primitive conversion converts to a type with a wider representable range, for example int to long. It is generally implicit, but some integer-to-floating-point widening conversions can lose precision.",
+    "day": 2,
+    "step": 44,
+    "action": "D002-A06",
+    "status": "introduced",
+    "evidence": "career/day-002/04-conversions.md"
+  },
+  {
+    "id": 2045,
+    "code": "Q2045",
+    "question": "What is narrowing primitive conversion?",
+    "answer": "A narrowing primitive conversion converts to a narrower type, for example double to int. It generally requires an explicit cast and may truncate or discard bits.",
+    "day": 2,
+    "step": 44,
+    "action": "D002-A06",
+    "status": "introduced",
+    "evidence": "career/day-002/04-conversions.md"
+  },
+  {
+    "id": 2046,
+    "code": "Q2046",
+    "question": "When is an explicit cast required in Java?",
+    "answer": "An explicit cast is generally required for narrowing primitive conversions and for reference downcasts when no implicit conversion applies. Representable constant-expression assignments have special rules.",
+    "day": 2,
+    "step": 44,
+    "action": "D002-A06",
+    "status": "introduced",
+    "evidence": "career/day-002/04-conversions.md"
+  },
+  {
+    "id": 2047,
+    "code": "Q2047",
+    "question": "What happens when a narrowing cast loses information?",
+    "answer": "Narrowing may truncate fractional parts, discard high-order bits, or otherwise lose precision. For example, (int)12.75 is 12. A narrowing cast is not a range validation mechanism.",
+    "day": 2,
+    "step": 44,
+    "action": "D002-A06",
+    "status": "introduced",
+    "evidence": "career/day-002/04-conversions.md"
+  },
+  {
+    "id": 28,
+    "code": "Q0028",
+    "question": "Can Primitive Data Types be null in Java?",
+    "answer": "No. Primitive values cannot be null; wrapper references such as Integer may be null. Unboxing a null wrapper throws NullPointerException.",
+    "day": 2,
+    "step": 46,
+    "action": "D002-A07",
+    "status": "introduced",
+    "evidence": "career/day-002/05-nullability.md"
+  },
+  {
+    "id": 30,
+    "code": "Q0030",
+    "question": "Can primitive data types store a null value?",
+    "answer": "No. A primitive variable stores a primitive value, not null. Use an appropriate reference type if absence must be represented.",
+    "day": 2,
+    "step": 46,
+    "action": "D002-A07",
+    "status": "introduced",
+    "evidence": "career/day-002/05-nullability.md"
+  },
+  {
+    "id": 25,
+    "code": "Q0025",
+    "question": "How do you convert an Integer to a String and a String to an Integer?",
+    "answer": "Use Integer.toString(value) or String.valueOf(value) to produce text; Integer.parseInt(text) returns int and Integer.valueOf(text) returns Integer. Invalid numeric text throws NumberFormatException.",
+    "day": 2,
+    "step": 50,
+    "action": "D002-A09",
+    "status": "introduced",
+    "evidence": "career/day-002/06-overflow-parsing.md"
+  },
+  {
+    "id": 2042,
+    "code": "Q2042",
+    "question": "What happens when an integer arithmetic operation overflows in Java?",
+    "answer": "Ordinary int and long addition, subtraction and multiplication wrap modulo 2^32 or 2^64 rather than throwing on overflow. Integer.MAX_VALUE + 1 produces Integer.MIN_VALUE; Math.addExact can detect overflow.",
+    "day": 2,
+    "step": 50,
+    "action": "D002-A09",
+    "status": "introduced",
+    "evidence": "career/day-002/06-overflow-parsing.md"
+  }
+]

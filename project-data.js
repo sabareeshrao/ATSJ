@@ -1,14 +1,18 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-001",
+  "revision": "atsj-career-002",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
-    "Java foundations": "#79bf9c"
+    "Java foundations": "#79bf9c",
+    "Data modelling": "#77bfad",
+    "Java conversions": "#d2b47e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
     "Environment setup": "JDK, IntelliJ and terminal",
-    "Java foundations": "Compiler, bytecode and execution"
+    "Java foundations": "Compiler, bytecode and execution",
+    "Data modelling": "Typed survey fields and literals",
+    "Java conversions": "Numeric conversions and type experiments"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -292,6 +296,227 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D001-A16"
         }
       ]
+    },
+    "career/day-002/01-assignment.md": {
+      "primary": "Data modelling",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Review the next survey diagnostic requirement",
+          "domain": "Data modelling",
+          "kind": "declaration",
+          "comment": "Review the next survey diagnostic requirement",
+          "anchor": "Day 002 · 09:00",
+          "status": "Development action",
+          "lessonId": "D002-A01"
+        }
+      ]
+    },
+    "career/day-002/02-types.md": {
+      "primary": "Data modelling",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Choose types from actual data requirements",
+          "domain": "Data modelling",
+          "kind": "declaration",
+          "comment": "Choose types from actual data requirements",
+          "anchor": "Day 002 · 09:25",
+          "status": "Development action",
+          "lessonId": "D002-A02"
+        }
+      ]
+    },
+    "career/day-002/03-literals.md": {
+      "primary": "Data modelling",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Read literal values and numeric separators",
+          "domain": "Data modelling",
+          "kind": "declaration",
+          "comment": "Read literal values and numeric separators",
+          "anchor": "Day 002 · 10:00",
+          "status": "Development action",
+          "lessonId": "D002-A03"
+        }
+      ]
+    },
+    "career/project/src/SurveyDetails.java": {
+      "primary": "Data modelling",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Implement a typed survey detail program",
+          "domain": "Data modelling",
+          "kind": "method",
+          "comment": "Implement a typed survey detail program",
+          "anchor": "Day 002 · 10:45",
+          "status": "Development action",
+          "lessonId": "D002-A04"
+        }
+      ]
+    },
+    "career/day-002/setup/01-run-details.ps1": {
+      "primary": "Data modelling",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Compile and verify survey information",
+          "domain": "Data modelling",
+          "kind": "declaration",
+          "comment": "Compile and verify survey information",
+          "anchor": "Day 002 · 11:25",
+          "status": "Reference execution verified",
+          "lessonId": "D002-A05"
+        }
+      ]
+    },
+    "career/day-002/04-conversions.md": {
+      "primary": "Java conversions",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Investigate widening and narrowing conversions",
+          "domain": "Java conversions",
+          "kind": "declaration",
+          "comment": "Investigate widening and narrowing conversions",
+          "anchor": "Day 002 · 12:00",
+          "status": "Development action",
+          "lessonId": "D002-A06"
+        }
+      ]
+    },
+    "career/day-002/05-nullability.md": {
+      "primary": "Java conversions",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Distinguish missing data from a zero count",
+          "domain": "Java conversions",
+          "kind": "declaration",
+          "comment": "Distinguish missing data from a zero count",
+          "anchor": "Day 002 · 13:20",
+          "status": "Development action",
+          "lessonId": "D002-A07"
+        }
+      ]
+    },
+    "career/day-002/setup/02-negative-compile.md": {
+      "primary": "Java conversions",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Reproduce the primitive-null compiler error",
+          "domain": "Java conversions",
+          "kind": "declaration",
+          "comment": "Reproduce the primitive-null compiler error",
+          "anchor": "Day 002 · 13:45",
+          "status": "Reference execution verified",
+          "lessonId": "D002-A08"
+        }
+      ]
+    },
+    "career/day-002/06-overflow-parsing.md": {
+      "primary": "Java conversions",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Separate numeric parsing from casting and check overflow",
+          "domain": "Java conversions",
+          "kind": "declaration",
+          "comment": "Separate numeric parsing from casting and check overflow",
+          "anchor": "Day 002 · 14:10",
+          "status": "Development action",
+          "lessonId": "D002-A09"
+        }
+      ]
+    },
+    "career/project/src/SurveyTypeChecks.java": {
+      "primary": "Java conversions",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Implement reproducible type-conversion experiments",
+          "domain": "Java conversions",
+          "kind": "method",
+          "comment": "Implement reproducible type-conversion experiments",
+          "anchor": "Day 002 · 14:40",
+          "status": "Development action",
+          "lessonId": "D002-A10"
+        }
+      ]
+    },
+    "career/day-002/setup/03-run-checks.ps1": {
+      "primary": "Java conversions",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Run the conversion checks and compare outputs",
+          "domain": "Java conversions",
+          "kind": "declaration",
+          "comment": "Run the conversion checks and compare outputs",
+          "anchor": "Day 002 · 15:20",
+          "status": "Reference execution verified",
+          "lessonId": "D002-A11"
+        }
+      ]
+    },
+    "career/day-002/07-practice.md": {
+      "primary": "Data modelling",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Complete a new survey record independently",
+          "domain": "Data modelling",
+          "kind": "declaration",
+          "comment": "Complete a new survey record independently",
+          "anchor": "Day 002 · 16:00",
+          "status": "Development action",
+          "lessonId": "D002-A12"
+        }
+      ]
+    },
+    "career/day-002/08-handover.md": {
+      "primary": "Data modelling",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Record the delivered work and next assignment",
+          "domain": "Data modelling",
+          "kind": "declaration",
+          "comment": "Record the delivered work and next assignment",
+          "anchor": "Day 002 · 17:00",
+          "status": "Development action",
+          "lessonId": "D002-A13"
+        }
+      ]
     }
   },
   "sections": [
@@ -301,6 +526,13 @@ window.DEEPRESEARCH_DATA={
         "Orientation",
         "Environment setup",
         "Java foundations"
+      ]
+    ],
+    [
+      "Day 002",
+      [
+        "Data modelling",
+        "Java conversions"
       ]
     ]
   ],
@@ -324,6 +556,24 @@ window.DEEPRESEARCH_DATA={
         "career/day-001/setup/09-ide-run.md#L1-L5",
         "career/day-001/05-practice.md#L1-L7",
         "career/day-001/06-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 002 · Java variables, data types and survey identifiers",
+      "ids": [
+        "career/day-002/01-assignment.md#L1-L5",
+        "career/day-002/02-types.md#L1-L10",
+        "career/day-002/03-literals.md#L1-L11",
+        "career/project/src/SurveyDetails.java#L1-L16",
+        "career/day-002/setup/01-run-details.ps1#L1-L3",
+        "career/day-002/04-conversions.md#L1-L9",
+        "career/day-002/05-nullability.md#L1-L5",
+        "career/day-002/setup/02-negative-compile.md#L1-L6",
+        "career/day-002/06-overflow-parsing.md#L1-L5",
+        "career/project/src/SurveyTypeChecks.java#L1-L22",
+        "career/day-002/setup/03-run-checks.ps1#L1-L3",
+        "career/day-002/07-practice.md#L1-L6",
+        "career/day-002/08-handover.md#L1-L4"
       ]
     }
   ],
@@ -432,6 +682,97 @@ window.DEEPRESEARCH_DATA={
       "evidence": "Day 001 workflow: previous action prepares the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-001/06-handover.md#L1-L5",
+      "to": "career/day-002/01-assignment.md#L1-L5",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/01-assignment.md#L1-L5",
+      "to": "career/day-002/02-types.md#L1-L10",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/02-types.md#L1-L10",
+      "to": "career/day-002/03-literals.md#L1-L11",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/03-literals.md#L1-L11",
+      "to": "career/project/src/SurveyDetails.java#L1-L16",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyDetails.java#L1-L16",
+      "to": "career/day-002/setup/01-run-details.ps1#L1-L3",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/setup/01-run-details.ps1#L1-L3",
+      "to": "career/day-002/04-conversions.md#L1-L9",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/04-conversions.md#L1-L9",
+      "to": "career/day-002/05-nullability.md#L1-L5",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/05-nullability.md#L1-L5",
+      "to": "career/day-002/setup/02-negative-compile.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/setup/02-negative-compile.md#L1-L6",
+      "to": "career/day-002/06-overflow-parsing.md#L1-L5",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/06-overflow-parsing.md#L1-L5",
+      "to": "career/project/src/SurveyTypeChecks.java#L1-L22",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveyTypeChecks.java#L1-L22",
+      "to": "career/day-002/setup/03-run-checks.ps1#L1-L3",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/setup/03-run-checks.ps1#L1-L3",
+      "to": "career/day-002/07-practice.md#L1-L6",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-002/07-practice.md#L1-L6",
+      "to": "career/day-002/08-handover.md#L1-L4",
+      "evidence": "The previous engineering action prepares the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -466,7 +807,33 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-001/05-practice.md",
     "career/day-001/05-practice.md#L1-L7",
     "file:career/day-001/06-handover.md",
-    "career/day-001/06-handover.md#L1-L5"
+    "career/day-001/06-handover.md#L1-L5",
+    "file:career/day-002/01-assignment.md",
+    "career/day-002/01-assignment.md#L1-L5",
+    "file:career/day-002/02-types.md",
+    "career/day-002/02-types.md#L1-L10",
+    "file:career/day-002/03-literals.md",
+    "career/day-002/03-literals.md#L1-L11",
+    "file:career/project/src/SurveyDetails.java",
+    "career/project/src/SurveyDetails.java#L1-L16",
+    "file:career/day-002/setup/01-run-details.ps1",
+    "career/day-002/setup/01-run-details.ps1#L1-L3",
+    "file:career/day-002/04-conversions.md",
+    "career/day-002/04-conversions.md#L1-L9",
+    "file:career/day-002/05-nullability.md",
+    "career/day-002/05-nullability.md#L1-L5",
+    "file:career/day-002/setup/02-negative-compile.md",
+    "career/day-002/setup/02-negative-compile.md#L1-L6",
+    "file:career/day-002/06-overflow-parsing.md",
+    "career/day-002/06-overflow-parsing.md#L1-L5",
+    "file:career/project/src/SurveyTypeChecks.java",
+    "career/project/src/SurveyTypeChecks.java#L1-L22",
+    "file:career/day-002/setup/03-run-checks.ps1",
+    "career/day-002/setup/03-run-checks.ps1#L1-L3",
+    "file:career/day-002/07-practice.md",
+    "career/day-002/07-practice.md#L1-L6",
+    "file:career/day-002/08-handover.md",
+    "career/day-002/08-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -500,15 +867,41 @@ window.DEEPRESEARCH_DATA={
     "file:career/day-001/05-practice.md",
     "career/day-001/05-practice.md#L1-L7",
     "file:career/day-001/06-handover.md",
-    "career/day-001/06-handover.md#L1-L5"
+    "career/day-001/06-handover.md#L1-L5",
+    "file:career/day-002/01-assignment.md",
+    "career/day-002/01-assignment.md#L1-L5",
+    "file:career/day-002/02-types.md",
+    "career/day-002/02-types.md#L1-L10",
+    "file:career/day-002/03-literals.md",
+    "career/day-002/03-literals.md#L1-L11",
+    "file:career/project/src/SurveyDetails.java",
+    "career/project/src/SurveyDetails.java#L1-L16",
+    "file:career/day-002/setup/01-run-details.ps1",
+    "career/day-002/setup/01-run-details.ps1#L1-L3",
+    "file:career/day-002/04-conversions.md",
+    "career/day-002/04-conversions.md#L1-L9",
+    "file:career/day-002/05-nullability.md",
+    "career/day-002/05-nullability.md#L1-L5",
+    "file:career/day-002/setup/02-negative-compile.md",
+    "career/day-002/setup/02-negative-compile.md#L1-L6",
+    "file:career/day-002/06-overflow-parsing.md",
+    "career/day-002/06-overflow-parsing.md#L1-L5",
+    "file:career/project/src/SurveyTypeChecks.java",
+    "career/project/src/SurveyTypeChecks.java#L1-L22",
+    "file:career/day-002/setup/03-run-checks.ps1",
+    "career/day-002/setup/03-run-checks.ps1#L1-L3",
+    "file:career/day-002/07-practice.md",
+    "career/day-002/07-practice.md#L1-L6",
+    "file:career/day-002/08-handover.md",
+    "career/day-002/08-handover.md#L1-L4"
   ],
   "legacyReplayEvents": {},
   "legacyIdMap": {},
   "replayVersion": 4,
   "audit": {
-    "files": 16,
-    "blocks": 16,
-    "steps": 32
+    "files": 29,
+    "blocks": 29,
+    "steps": 58
   },
   "topics": [
     {
@@ -590,6 +983,71 @@ window.DEEPRESEARCH_DATA={
       "title": "Record the first-day handover",
       "startStep": 32,
       "id": "career/day-001/06-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 002 · Review the next survey diagnostic requirement",
+      "startStep": 34,
+      "id": "career/day-002/01-assignment.md#L1-L5"
+    },
+    {
+      "title": "Day 002 · Choose types from actual data requirements",
+      "startStep": 36,
+      "id": "career/day-002/02-types.md#L1-L10"
+    },
+    {
+      "title": "Day 002 · Read literal values and numeric separators",
+      "startStep": 38,
+      "id": "career/day-002/03-literals.md#L1-L11"
+    },
+    {
+      "title": "Day 002 · Implement a typed survey detail program",
+      "startStep": 40,
+      "id": "career/project/src/SurveyDetails.java#L1-L16"
+    },
+    {
+      "title": "Day 002 · Compile and verify survey information",
+      "startStep": 42,
+      "id": "career/day-002/setup/01-run-details.ps1#L1-L3"
+    },
+    {
+      "title": "Day 002 · Investigate widening and narrowing conversions",
+      "startStep": 44,
+      "id": "career/day-002/04-conversions.md#L1-L9"
+    },
+    {
+      "title": "Day 002 · Distinguish missing data from a zero count",
+      "startStep": 46,
+      "id": "career/day-002/05-nullability.md#L1-L5"
+    },
+    {
+      "title": "Day 002 · Reproduce the primitive-null compiler error",
+      "startStep": 48,
+      "id": "career/day-002/setup/02-negative-compile.md#L1-L6"
+    },
+    {
+      "title": "Day 002 · Separate numeric parsing from casting and check overflow",
+      "startStep": 50,
+      "id": "career/day-002/06-overflow-parsing.md#L1-L5"
+    },
+    {
+      "title": "Day 002 · Implement reproducible type-conversion experiments",
+      "startStep": 52,
+      "id": "career/project/src/SurveyTypeChecks.java#L1-L22"
+    },
+    {
+      "title": "Day 002 · Run the conversion checks and compare outputs",
+      "startStep": 54,
+      "id": "career/day-002/setup/03-run-checks.ps1#L1-L3"
+    },
+    {
+      "title": "Day 002 · Complete a new survey record independently",
+      "startStep": 56,
+      "id": "career/day-002/07-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 002 · Record the delivered work and next assignment",
+      "startStep": 58,
+      "id": "career/day-002/08-handover.md#L1-L4"
     }
   ]
 };

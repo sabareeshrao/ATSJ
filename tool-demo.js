@@ -450,6 +450,417 @@ window.ATSJ_DEMO={
     "day": 1,
     "screen": "Workspace / 06-handover.md",
     "questions": []
+  },
+  "D002-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Data modelling",
+    "path": "career/day-002/01-assignment.md",
+    "title": "Review the next survey diagnostic requirement",
+    "body": "# Day 002 — Survey information\nYesterday: verified the local Java diagnostic.\nToday: represent a survey ID, imagery count, total bytes, location and review state.\nAcceptance: compile and display survey details; investigate data-type errors.\nUse sample data only. No external system connection.",
+    "te": "నిన్న మన Java environment పని చేస్తోందని diagnostic program ద్వారా verify చేశాం. కానీ ఆ program లో survey information మొత్తం hardcoded messages రూపంలో ఉంది. ఈరోజు data కి సరైన types ఇవ్వాలి. Image count ఒక integer, మొత్తం file size పెద్ద సంఖ్య, location కి decimal values, review status కి boolean అవసరం. ఈ చిన్న assignment నుంచే తర్వాత API లో పంపించే data model కి foundation ఏర్పడుతుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 34,
+    "day": 2,
+    "screen": "Workspace / 01-assignment.md",
+    "questions": []
+  },
+  "D002-A02": {
+    "time": "09:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Data modelling",
+    "path": "career/day-002/02-types.md",
+    "title": "Choose types from actual data requirements",
+    "body": "String surveyId = \"SUR-101\";\nint imageCount = 120;\nlong totalBytes = 3_500_000_000L;\ndouble latitude = 17.3850;\ndouble longitude = 78.4867;\nboolean reviewed = false;\nchar zone = 'A';\n\nPrimitive types: byte, short, int, long, float, double, char, boolean.\nString is a reference type, not a primitive.",
+    "te": "Variable అంటే value ని store చేయడానికి పేరు ఇచ్చిన స్థానం అని మొదట అర్థం చేసుకుందాం. ప్రతి value కి ఒక type ఉంటుంది. SUR-101 లో letters, digits రెండూ ఉన్నాయి కాబట్టి String. Count కి int సరిపోతుంది కానీ 3.5 billion bytes int range దాటుతుంది కాబట్టి long అవసరం. Latitude, longitude కోసం double వాడుతున్నాం; ఇవి approximate floating-point values. Exact decimal arithmetic అవసరమైతే BigDecimal గురించి తర్వాత నేర్చుకుంటాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 36,
+    "day": 2,
+    "screen": "IntelliJ IDEA / 02-types.md",
+    "questions": []
+  },
+  "D002-A03": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Data modelling",
+    "path": "career/day-002/03-literals.md",
+    "title": "Read literal values and numeric separators",
+    "body": "int decimal = 120;\nint hexadecimal = 0x78;\nint binary = 0b1111000;\nint octal = 0170;\nlong bytes = 3_500_000_000L;\nfloat scale = 1.25F;\ndouble latitude = 17.3850;\nchar zone = 'A';\nString id = \"SUR-101\";\nboolean reviewed = false;\nString note = null;",
+    "te": "Source code లో direct గా రాసే values ని literals అంటాం. 120, 0x78, 0b1111000, 0170 అన్నీ వేర్వేరు notation లో ఒకే value. Leading zero ఉన్న integer literal octal కావచ్చు కాబట్టి జాగ్రత్త. పెద్ద సంఖ్యను చదవడానికి underscores ఉపయోగించవచ్చు; అవి numeric value ని మార్చవు. L suffix long literal ని, F suffix float literal ని సూచిస్తాయి. String కి double quotes, char కి single quotes వాడతాం.",
+    "qs": [
+      [
+        2050,
+        "Literals are source-code representations of values: integer, floating-point, character, string (including text blocks), boolean and null literals."
+      ],
+      [
+        2051,
+        "Decimal uses base 10, hexadecimal has 0x, binary has 0b and octal uses a leading 0. For example, 120, 0x78, 0b1111000 and 0170 represent the same integer."
+      ],
+      [
+        2052,
+        "Underscores improve readability within numeric literals, for example 3_500_000_000L. They must be between digits, not next to a decimal point or a literal suffix, or at the start or end."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 38,
+    "day": 2,
+    "screen": "IntelliJ IDEA / 03-literals.md",
+    "questions": [
+      {
+        "id": 2050,
+        "code": "Q2050",
+        "question": "What are Java literals, and what kinds of literals does Java support?",
+        "answer": "Literals are source-code representations of values: integer, floating-point, character, string (including text blocks), boolean and null literals.",
+        "day": 2,
+        "step": 38,
+        "action": "D002-A03",
+        "status": "introduced",
+        "evidence": "career/day-002/03-literals.md"
+      },
+      {
+        "id": 2051,
+        "code": "Q2051",
+        "question": "How do binary, octal, hexadecimal, and decimal integer literals work in Java?",
+        "answer": "Decimal uses base 10, hexadecimal has 0x, binary has 0b and octal uses a leading 0. For example, 120, 0x78, 0b1111000 and 0170 represent the same integer.",
+        "day": 2,
+        "step": 38,
+        "action": "D002-A03",
+        "status": "introduced",
+        "evidence": "career/day-002/03-literals.md"
+      },
+      {
+        "id": 2052,
+        "code": "Q2052",
+        "question": "What are numeric literal underscores, and where are they allowed?",
+        "answer": "Underscores improve readability within numeric literals, for example 3_500_000_000L. They must be between digits, not next to a decimal point or a literal suffix, or at the start or end.",
+        "day": 2,
+        "step": 38,
+        "action": "D002-A03",
+        "status": "introduced",
+        "evidence": "career/day-002/03-literals.md"
+      }
+    ]
+  },
+  "D002-A04": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Data modelling",
+    "path": "career/project/src/SurveyDetails.java",
+    "title": "Implement a typed survey detail program",
+    "body": "public class SurveyDetails {\n    public static void main(String[] args) {\n        final String surveyId = \"SUR-101\";\n        int imageCount = 120;\n        long totalBytes = 3_500_000_000L;\n        double latitude = 17.3850;\n        double longitude = 78.4867;\n        boolean reviewed = false;\n        char zone = 'A';\n        double averageBytes = (double) totalBytes / imageCount;\n        System.out.println(surveyId + \" | \" + zone + \" | \" + reviewed);\n        System.out.println(\"Images: \" + imageCount + \", bytes: \" + totalBytes);\n        System.out.println(\"Location: \" + latitude + \", \" + longitude);\n        System.out.printf(java.util.Locale.ROOT, \"Average: %.2f bytes%n\", averageBytes);\n    }\n}",
+    "te": "ఇప్పుడు notes లో చూసిన values ని runnable class లోకి తీసుకొస్తున్నాం. surveyId కి final పెట్టాం కాబట్టి ఈ local variable ని మరో value కి reassign చేయలేం. Count, bytes వేర్వేరు types లో ఉండటం గమనించండి. Average bytes calculate చేసే ముందు totalBytes ని double కి cast చేస్తున్నాం. లేకపోతే long division fractional part ని discard చేస్తుంది. Output format కోసం printf వాడుతున్నాం; Locale.ROOT decimal formatting consistent గా ఉంచుతుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 40,
+    "day": 2,
+    "screen": "IntelliJ IDEA / SurveyDetails.java",
+    "questions": []
+  },
+  "D002-A05": {
+    "time": "11:25",
+    "app": "PowerShell",
+    "domain": "Data modelling",
+    "path": "career/day-002/setup/01-run-details.ps1",
+    "title": "Compile and verify survey information",
+    "body": "# From career/project\njavac -d out src/SurveyDetails.java\njava -cp out SurveyDetails",
+    "te": "ఇప్పుడు మొదటి program compile, run చేద్దాం. Image count 120, total bytes 3500000000 గా print అవుతున్నాయి. Average సుమారు 29.17 million bytes. Latitude లో చివరి zero print కాకపోవడం value తప్పు అని కాదు; double default representation unnecessary trailing zeros చూపించదు. Actual output తో expected output compare చేస్తే model సరైన data ని తీసుకుంటోందో తెలుస్తుంది.",
+    "qs": [],
+    "result": "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes",
+    "verified": true,
+    "step": 42,
+    "day": 2,
+    "screen": "PowerShell / 01-run-details.ps1",
+    "questions": []
+  },
+  "D002-A06": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Java conversions",
+    "path": "career/day-002/04-conversions.md",
+    "title": "Investigate widening and narrowing conversions",
+    "body": "int count = 120;\nlong widened = count;            // implicit widening\ndouble resolution = 12.75;\nint narrowed = (int) resolution; // explicit narrowing\nbyte a = 40, b = 50;\nint promoted = a + b;            // binary numeric promotion\n\n// byte invalid = a + b;         // int result requires conversion\n// int invalid = resolution;     // explicit cast required",
+    "te": "ఇక్కడ చిన్న type నుంచి పెద్ద range ఉన్న type కి conversion automatic గా జరగవచ్చు. int నుంచి long కి widening safe. కానీ double నుంచి int కి మారినప్పుడు decimal భాగం పోతుంది; explicit cast ద్వారా మనం ఆ loss accept చేస్తున్నాం. అన్ని widening conversions exact కావు: long నుంచి double కి precision తగ్గవచ్చు. byte values add చేసినా Java వాటిని int గా promote చేస్తుంది. కాబట్టి result ని byte లో పెట్టాలంటే range check లేదా cast అవసరం.",
+    "qs": [
+      [
+        23,
+        "Type casting converts an expression to another type. Widening primitive conversions are usually implicit; narrowing commonly requires an explicit cast and may lose information."
+      ],
+      [
+        2043,
+        "Binary numeric promotion converts operands to a common numeric type: double, float, long, or otherwise int. In particular, byte and short operands generally promote to int in arithmetic."
+      ],
+      [
+        2044,
+        "A widening primitive conversion converts to a type with a wider representable range, for example int to long. It is generally implicit, but some integer-to-floating-point widening conversions can lose precision."
+      ],
+      [
+        2045,
+        "A narrowing primitive conversion converts to a narrower type, for example double to int. It generally requires an explicit cast and may truncate or discard bits."
+      ],
+      [
+        2046,
+        "An explicit cast is generally required for narrowing primitive conversions and for reference downcasts when no implicit conversion applies. Representable constant-expression assignments have special rules."
+      ],
+      [
+        2047,
+        "Narrowing may truncate fractional parts, discard high-order bits, or otherwise lose precision. For example, (int)12.75 is 12. A narrowing cast is not a range validation mechanism."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 44,
+    "day": 2,
+    "screen": "IntelliJ IDEA / 04-conversions.md",
+    "questions": [
+      {
+        "id": 23,
+        "code": "Q0023",
+        "question": "What is Type Casting in Java?",
+        "answer": "Type casting converts an expression to another type. Widening primitive conversions are usually implicit; narrowing commonly requires an explicit cast and may lose information.",
+        "day": 2,
+        "step": 44,
+        "action": "D002-A06",
+        "status": "introduced",
+        "evidence": "career/day-002/04-conversions.md"
+      },
+      {
+        "id": 2043,
+        "code": "Q2043",
+        "question": "What is numeric promotion in Java expressions?",
+        "answer": "Binary numeric promotion converts operands to a common numeric type: double, float, long, or otherwise int. In particular, byte and short operands generally promote to int in arithmetic.",
+        "day": 2,
+        "step": 44,
+        "action": "D002-A06",
+        "status": "introduced",
+        "evidence": "career/day-002/04-conversions.md"
+      },
+      {
+        "id": 2044,
+        "code": "Q2044",
+        "question": "What is widening primitive conversion?",
+        "answer": "A widening primitive conversion converts to a type with a wider representable range, for example int to long. It is generally implicit, but some integer-to-floating-point widening conversions can lose precision.",
+        "day": 2,
+        "step": 44,
+        "action": "D002-A06",
+        "status": "introduced",
+        "evidence": "career/day-002/04-conversions.md"
+      },
+      {
+        "id": 2045,
+        "code": "Q2045",
+        "question": "What is narrowing primitive conversion?",
+        "answer": "A narrowing primitive conversion converts to a narrower type, for example double to int. It generally requires an explicit cast and may truncate or discard bits.",
+        "day": 2,
+        "step": 44,
+        "action": "D002-A06",
+        "status": "introduced",
+        "evidence": "career/day-002/04-conversions.md"
+      },
+      {
+        "id": 2046,
+        "code": "Q2046",
+        "question": "When is an explicit cast required in Java?",
+        "answer": "An explicit cast is generally required for narrowing primitive conversions and for reference downcasts when no implicit conversion applies. Representable constant-expression assignments have special rules.",
+        "day": 2,
+        "step": 44,
+        "action": "D002-A06",
+        "status": "introduced",
+        "evidence": "career/day-002/04-conversions.md"
+      },
+      {
+        "id": 2047,
+        "code": "Q2047",
+        "question": "What happens when a narrowing cast loses information?",
+        "answer": "Narrowing may truncate fractional parts, discard high-order bits, or otherwise lose precision. For example, (int)12.75 is 12. A narrowing cast is not a range validation mechanism.",
+        "day": 2,
+        "step": 44,
+        "action": "D002-A06",
+        "status": "introduced",
+        "evidence": "career/day-002/04-conversions.md"
+      }
+    ]
+  },
+  "D002-A07": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Java conversions",
+    "path": "career/day-002/05-nullability.md",
+    "title": "Distinguish missing data from a zero count",
+    "body": "int imageCount = 0;          // known count\nInteger optionalCount = null; // unknown count\n// int invalid = null;       // compile-time error\n// int crash = optionalCount;// unboxing null throws NullPointerException\n",
+    "te": "Zero images అంటే మనకు count తెలుసు, అది zero. కానీ count ఇంకా calculate కాలేదంటే unknown state కావచ్చు. Primitive int లో null store చేయలేం. Integer reference మాత్రం null కావచ్చు. Integer నుంచి int కి automatic unboxing చేసినప్పుడు null ఉంటే NullPointerException వస్తుంది. Data model లో missing value మరియు zero మధ్య distinction ఉంచడం ముఖ్యమైన engineering decision.",
+    "qs": [
+      [
+        28,
+        "No. Primitive values cannot be null; wrapper references such as Integer may be null. Unboxing a null wrapper throws NullPointerException."
+      ],
+      [
+        30,
+        "No. A primitive variable stores a primitive value, not null. Use an appropriate reference type if absence must be represented."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 46,
+    "day": 2,
+    "screen": "IntelliJ IDEA / 05-nullability.md",
+    "questions": [
+      {
+        "id": 28,
+        "code": "Q0028",
+        "question": "Can Primitive Data Types be null in Java?",
+        "answer": "No. Primitive values cannot be null; wrapper references such as Integer may be null. Unboxing a null wrapper throws NullPointerException.",
+        "day": 2,
+        "step": 46,
+        "action": "D002-A07",
+        "status": "introduced",
+        "evidence": "career/day-002/05-nullability.md"
+      },
+      {
+        "id": 30,
+        "code": "Q0030",
+        "question": "Can primitive data types store a null value?",
+        "answer": "No. A primitive variable stores a primitive value, not null. Use an appropriate reference type if absence must be represented.",
+        "day": 2,
+        "step": 46,
+        "action": "D002-A07",
+        "status": "introduced",
+        "evidence": "career/day-002/05-nullability.md"
+      }
+    ]
+  },
+  "D002-A08": {
+    "time": "13:45",
+    "app": "PowerShell",
+    "domain": "Java conversions",
+    "path": "career/day-002/setup/02-negative-compile.md",
+    "title": "Reproduce the primitive-null compiler error",
+    "body": "Create a temporary file outside the project:\nclass InvalidPrimitive { int count = null; }\n\nRun javac InvalidPrimitive.java.\nExpected: compilation failure.\nDelete the temporary file; keep the project build clean.",
+    "te": "ముందు comment లో invalid assignment చూశాం. ఇప్పుడు temporary file లో దాన్ని compile చేసి compiler ఎలా react అవుతుందో చూస్తాం. incompatible types అని error వస్తోంది. ఇది runtime exception కాదు; program run అవ్వకముందే type checker reject చేస్తుంది. ఇలాంటి failure ని actual source tree లో permanent గా ఉంచకూడదు. Separate experiment తో verify చేసి clean project కి తిరిగి వస్తాం.",
+    "qs": [],
+    "result": "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\n1 error",
+    "verified": true,
+    "step": 48,
+    "day": 2,
+    "screen": "PowerShell / 02-negative-compile.md",
+    "questions": []
+  },
+  "D002-A09": {
+    "time": "14:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Java conversions",
+    "path": "career/day-002/06-overflow-parsing.md",
+    "title": "Separate numeric parsing from casting and check overflow",
+    "body": "String text = Integer.toString(120);\nint parsed = Integer.parseInt(text);\nint overflow = Integer.MAX_VALUE + 1;\n// Integer.parseInt(\"SUR-101\") throws NumberFormatException.\n// Math.addExact(Integer.MAX_VALUE, 1) throws ArithmeticException.",
+    "te": "Survey ID లో SUR- prefix ఉంది కాబట్టి దాన్ని మొత్తం integer గా parse చేయడం తప్పు. Numeric text మాత్రమే Integer.parseInt తీసుకోగలదు. Parsing మరియు cast ఒకటే కాదు. మరో సమస్య int range దాటితే addition silent గా wrap అవుతుంది. File size calculations లో long ఎంచుకోవడం, అవసరమైతే Math.addExact తో overflow detect చేయడం ఉపయోగపడుతుంది. ఈ examples తర్వాత actual type-check program లో run చేస్తాం.",
+    "qs": [
+      [
+        25,
+        "Use Integer.toString(value) or String.valueOf(value) to produce text; Integer.parseInt(text) returns int and Integer.valueOf(text) returns Integer. Invalid numeric text throws NumberFormatException."
+      ],
+      [
+        2042,
+        "Ordinary int and long addition, subtraction and multiplication wrap modulo 2^32 or 2^64 rather than throwing on overflow. Integer.MAX_VALUE + 1 produces Integer.MIN_VALUE; Math.addExact can detect overflow."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 50,
+    "day": 2,
+    "screen": "IntelliJ IDEA / 06-overflow-parsing.md",
+    "questions": [
+      {
+        "id": 25,
+        "code": "Q0025",
+        "question": "How do you convert an Integer to a String and a String to an Integer?",
+        "answer": "Use Integer.toString(value) or String.valueOf(value) to produce text; Integer.parseInt(text) returns int and Integer.valueOf(text) returns Integer. Invalid numeric text throws NumberFormatException.",
+        "day": 2,
+        "step": 50,
+        "action": "D002-A09",
+        "status": "introduced",
+        "evidence": "career/day-002/06-overflow-parsing.md"
+      },
+      {
+        "id": 2042,
+        "code": "Q2042",
+        "question": "What happens when an integer arithmetic operation overflows in Java?",
+        "answer": "Ordinary int and long addition, subtraction and multiplication wrap modulo 2^32 or 2^64 rather than throwing on overflow. Integer.MAX_VALUE + 1 produces Integer.MIN_VALUE; Math.addExact can detect overflow.",
+        "day": 2,
+        "step": 50,
+        "action": "D002-A09",
+        "status": "introduced",
+        "evidence": "career/day-002/06-overflow-parsing.md"
+      }
+    ]
+  },
+  "D002-A10": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Java conversions",
+    "path": "career/project/src/SurveyTypeChecks.java",
+    "title": "Implement reproducible type-conversion experiments",
+    "body": "public class SurveyTypeChecks {\n    public static void main(String[] args) {\n        int count = 120;\n        long widened = count;\n        double resolution = 12.75;\n        int narrowed = (int) resolution;\n        byte a = 40, b = 50;\n        int promoted = a + b;\n        Integer optionalCount = null;\n        System.out.println(\"Widened: \" + widened + \", narrowed: \" + narrowed);\n        System.out.println(\"Promoted: \" + promoted + \", optional: \" + optionalCount);\n        System.out.println(\"Bases: \" + 120 + \", \" + 0x78 + \", \" + 0b1111000 + \", \" + 0170);\n        System.out.println(\"Overflow: \" + (Integer.MAX_VALUE + 1));\n        String text = Integer.toString(count);\n        System.out.println(\"Parsed: \" + Integer.parseInt(text));\n        try {\n            Integer.parseInt(\"SUR-101\");\n        } catch (NumberFormatException e) {\n            System.out.println(\"Invalid integer: NumberFormatException\");\n        }\n    }\n}",
+    "te": "ఇప్పుడు separate SurveyTypeChecks class లో conversions, primitive promotion, nullable wrapper, integer literal bases, overflow, parsing అన్నింటినీ ఒకదాని తర్వాత ఒకటి print చేస్తున్నాం. Main survey program clean గా ఉంటుంది; ఈ class మన experiments కోసం. Invalid parsing ని catch చేసి error type చూపిస్తున్నాం. Exception handling detail తరువాత వస్తుంది; ప్రస్తుతానికి invalid input ని valid number గా treat చేయలేమని observe చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 52,
+    "day": 2,
+    "screen": "IntelliJ IDEA / SurveyTypeChecks.java",
+    "questions": []
+  },
+  "D002-A11": {
+    "time": "15:20",
+    "app": "PowerShell",
+    "domain": "Java conversions",
+    "path": "career/day-002/setup/03-run-checks.ps1",
+    "title": "Run the conversion checks and compare outputs",
+    "body": "# From career/project\njavac -d out src/SurveyDetails.java src/SurveyTypeChecks.java\njava -cp out SurveyTypeChecks",
+    "te": "Output లో widened 120 అలాగే ఉంది, narrowed 12 అవుతోంది. byte addition result 90, optional value null. నాలుగు integer literal notations ఒకే 120 ఇస్తున్నాయి. Overflow value negative అయ్యింది; అది application error కాదు, Java integer arithmetic rule. చివరగా SUR-101 parse చేయడంలో NumberFormatException వచ్చింది. ఇప్పుడు interview లో conversions గురించి అడిగితే మీకు observed output తో explain చేయడం సాధ్యమవుతుంది.",
+    "qs": [],
+    "result": "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException",
+    "verified": true,
+    "step": 54,
+    "day": 2,
+    "screen": "PowerShell / 03-run-checks.ps1",
+    "questions": []
+  },
+  "D002-A12": {
+    "time": "16:00",
+    "app": "Workspace",
+    "domain": "Data modelling",
+    "path": "career/day-002/07-practice.md",
+    "title": "Complete a new survey record independently",
+    "body": "Create SurveyPractice.java in your own workspace.\nUse SUR-102, 75 images, 4_200_000_000L bytes, a location and a boolean status.\nCalculate the mean image size with fractional precision.\nExplain why long and double are used.\nRepeat with a malformed numeric input and document the error.\nDo not change the existing reference classes.",
+    "te": "ఇప్పుడు reference solution చూడకుండా కొత్త survey values తో మీరే program రాయండి. Total bytes int range దాటుతుందని గుర్తించి long ఎంచుకోవాలి. Average లో fractional precision రావడానికి division ముందు operand type ని ఆలోచించాలి. ఒకసారి compile చేసి output inspect చేయండి. తర్వాత deliberately invalid numeric input ఇచ్చి error observe చేయండి. మీ result record చేసిన తర్వాతే task complete అని mark చేయాలి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 56,
+    "day": 2,
+    "screen": "Workspace / 07-practice.md",
+    "questions": []
+  },
+  "D002-A13": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Data modelling",
+    "path": "career/day-002/08-handover.md",
+    "title": "Record the delivered work and next assignment",
+    "body": "Delivered: SurveyDetails.java and SurveyTypeChecks.java.\nVerified: compilation, reference output, numeric conversions, overflow and primitive-null rejection.\nPending: local learner practice and independent explanations.\nNext: arithmetic, comparisons and conditional survey validation.",
+    "te": "ఈరోజు మనం data types గురించి definitions మాత్రమే చదవలేదు. Survey record కి values choose చేసి code compile చేశాం, conversion behavior ని output ద్వారా verify చేశాం, deliberate error కూడా reproduce చేశాం. రేపు survey ID, count, location validity check చేయడానికి operators మరియు conditions ఉపయోగిస్తాం. ఈరోజు నేర్చుకున్న types అక్కడ direct గా ఉపయోగపడతాయి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 58,
+    "day": 2,
+    "screen": "Workspace / 08-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -462,6 +873,16 @@ window.ATSJ_DAYS=[
     "questions": 14,
     "status": "published",
     "learner": "not assessed"
+  },
+  {
+    "day": 2,
+    "title": "Java variables, data types and survey identifiers",
+    "start": 33,
+    "end": 58,
+    "actions": 13,
+    "questions": 13,
+    "status": "published",
+    "learner": "not assessed"
   }
 ];
 
@@ -472,17 +893,17 @@ let enabled=true,key="";
 const paths=new Map(Object.values(ds).map(d=>[d.path,d]));
 daySelect.add(new Option("Working day",""));for(const d of days)daySelect.add(new Option("Day "+String(d.day).padStart(3,"0")+" · "+d.title,d.start));
 daySelect.onchange=()=>{if(daySelect.value)ide.setStep(Number(daySelect.value));daySelect.value=""};
-toolSelect.add(new Option("Software · jump",""));for(const app of [...new Set(Object.values(ds).map(d=>d.app))]){const g=document.createElement("optgroup");g.label=app;for(const d of Object.values(ds).filter(x=>x.app===app))g.append(new Option(d.time+" · "+d.title,d.step));toolSelect.append(g)}
+toolSelect.add(new Option("Software · jump",""));for(const app of [...new Set(Object.values(ds).map(d=>d.app))]){const g=document.createElement("optgroup");g.label=app;for(const d of Object.values(ds).filter(x=>x.app===app))g.append(new Option("Day "+String(d.day).padStart(3,"0")+" · "+d.time+" · "+d.title,d.step));toolSelect.append(g)}
 toolSelect.onchange=()=>{if(toolSelect.value)ide.setStep(Number(toolSelect.value));toolSelect.value=""};
 toggle.onclick=()=>{enabled=!enabled;toggle.setAttribute("aria-pressed",String(enabled));key="";render()};
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function render(){
  const s=ide.state,e=ide.replay[s.step-1],b=s.selected||e?.block,d=ds[b?.lessonId]||paths.get(s.activePath)||paths.get(e?.path),now=paths.get(e?.path);
  const k=s.step+"|"+(b?.lessonId||"")+"|"+s.activePath+"|"+enabled;if(k===key)return;key=k;
- right.dataset.theme=enabled?(d?.app==="PowerShell"?"powershell":d?.app==="Workspace"?"workspace":"intellij"):"intellij";right.dataset.software=d?.app||"IntelliJ IDEA";$("dayClock").textContent=now?"Day 001 · "+now.time:"Day 001 · 09:00";
+ right.dataset.theme=enabled?(d?.app==="PowerShell"?"powershell":d?.app==="Workspace"?"workspace":"intellij"):"intellij";right.dataset.software=d?.app||"IntelliJ IDEA";$("dayClock").textContent=now?"Day "+String(now.day).padStart(3,"0")+" · "+now.time:"Day 001 · 09:00";
  const show=!!(enabled&&d&&b&&b.number<=s.step&&d.app!=="IntelliJ IDEA");host.hidden=!show;editor.style.visibility=show?"hidden":"";
  if(show){host.replaceChildren();const header=el("div",undefined,"toolHead");header.append(el("strong",d.app==="PowerShell"?"Windows PowerShell":"ATSJ · Engineering workspace"),el("span","REPLAY","toolTag"));host.append(header);
- const nav=el("div",undefined,"toolNav");for(const x of d.app==="PowerShell"?["Terminal","Commands","Output"]:["Day 001","Assignment","Engineering notes"])nav.append(el("span",x));host.append(nav);
+ const nav=el("div",undefined,"toolNav");for(const x of d.app==="PowerShell"?["Terminal","Commands","Output"]:["Day "+String(d.day).padStart(3,"0"),"Assignment","Engineering notes"])nav.append(el("span",x));host.append(nav);
  const body=el("div",undefined,"toolBody");body.append(el("div",d.time+" · "+d.screen,"toolSectionTitle"),el("h3",d.title),el("pre",d.body,"toolCode"));
  if(d.result)body.append(el("div",d.result,"toolResult"));
  body.append(el("div",d.verified?"Reference command verified with OpenJDK 21 on Linux.":"Guided replay · complete the action in your local workspace.","toolCaption"));host.append(body)}
