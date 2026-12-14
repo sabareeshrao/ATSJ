@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 74 introduced, 2234 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 84 introduced, 2224 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -109,6 +109,21 @@ Status: 74 introduced, 2234 unmapped, 0 learner-verified. A mapped question is n
 | Q0227 | Can you name some predefined immutable classes in Java? | 75 | Introduced; practice pending |
 | Q0098 | Can we modify a final object reference? | 77 | Introduced; practice pending |
 
+## Day 007
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0075 | Can a Constructor be overloaded? | 84 | Introduced; practice pending |
+| Q0139 | Do you know about method overloading? | 85 | Introduced; practice pending |
+| Q0140 | Can method overloading be determined at runtime? | 88 | Introduced; practice pending |
+| Q0141 | How does Java resolve a call to an overloaded method? | 88 | Introduced; practice pending |
+| Q0143 | How will Java choose which overloaded method to call if one method takes int and the other takes Integer? | 88 | Introduced; practice pending |
+| Q0146 | You have overloaded methods getData(String) and getData(Object). Which one is called when you pass null? | 88 | Introduced; practice pending |
+| Q0142 | What happens if we change only the return type in method overloading? | 90 | Introduced; practice pending |
+| Q0144 | Can a Method be Overloaded by changing only its Return Type? | 90 | Introduced; practice pending |
+| Q2055 | Can two methods differ only by return type and still be overloaded? | 90 | Introduced; practice pending |
+| Q0145 | Give a scenario where Method Overloading could lead to errors if it is not properly managed. | 91 | Introduced; practice pending |
+
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.
 
 Equivalent prompts share one explanation: Q0006/Q0007/Q0008, Q0009/Q0010 and Q0028/Q0030. All original questions remain in the registry.
@@ -116,3 +131,5 @@ Equivalent prompts share one explanation: Q0006/Q0007/Q0008, Q0009/Q0010 and Q00
 Day 005 shared answers: Q0032/Q2060 and Q0109/Q0112.
 
 Day 006 shared answer: Q0218/Q0219.
+
+Day 007 shared answer: Q0142/Q0144/Q2055.

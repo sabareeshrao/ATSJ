@@ -11,3 +11,7 @@ Eight additional verified Linux commands, including one intentional null-derefer
 ## Day 006
 
 Nine observed Linux command responses including one intentional private-field compile error, corrected accessor/import output, 12 new and 10 previous regression assertions. [Actual outputs](../career/day-006/VERIFICATION.md).
+
+## Day 007
+
+Fourteen observed Linux command responses, including two intentional compiler failures, corrected executions, seven overload-selection cases and 10 new plus 22 previous regression assertions. [Actual outputs](../career/day-007/VERIFICATION.md).
