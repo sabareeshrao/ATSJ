@@ -3474,6 +3474,395 @@ window.ATSJ_DEMO={
     "day": 7,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D008-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Variable arity",
+    "path": "career/day-008/01-contract.md",
+    "title": "Define the batch submission contract",
+    "body": "# ATSJ-008 — Batch submission convenience\nSupport zero, one, many survey arguments and an existing SurveyRecord array.\nUse MANUAL only when the source is omitted.\nValidate explicit source even for empty batches. Reject null arrays separately from null records.\nPreserve input order, metadata and existing single-record validation.\nReturn all prepared submissions or throw; no persistence or partial success response.\nKeep earlier filtering import behavior separate.",
+    "te": "నిన్న SubmissionService.prepare(raw) ద్వారా ఒక్క survey ని submission object గా మార్చాం. ఇప్పుడు team కి ఒకే source నుంచి రెండు, పది లేదా సున్నా surveys రావచ్చు. ప్రతి record కోసం caller అదే prepare method manually repeat చేస్తే boilerplate పెరుగుతుంది. గతంలో arrays ద్వారా batch process చేశాం; ఇప్పుడు caller కి array variable create చేయకుండానే multiple values pass చేసే convenience ఇవ్వాలి. Java లో దీన్ని variable arity లేదా varargs అంటారు. Arity అంటే method call లో arguments సంఖ్య.\n\nముందుగా కొత్త requirement కి పాత Day 006 import తో difference గుర్తించాలి. AcceptedSurveyImport.collect invalid entries ని skip చేసి valid entries మాత్రమే compact array లో ఇస్తుంది. ఈ batch submission contract మాత్రం strict: ఏదైనా invalid record ఉంటే exception, caller కి partial array return కాదు. ఇది database transaction కాదు; ఇప్పటివరకు local objects మాత్రమే తయారు చేస్తున్నాం, external persistence జరగదు. Zero input valid empty batch; null array missing input; array లో null element missing record. ఇవి మూడు different cases.\n\nSource ఇవ్వకపోతే MANUAL. Explicit source blank అయినా empty batch ఉన్నా reject చేయాలి. Raw survey coordinates ఎప్పుడూ default చేయకూడదు. Day 007 overload resolution knowledge ఉపయోగించి మొదట చిన్న int example లో మూడు dots syntax అర్థం చేసుకుని తరువాత actual survey API build చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 100,
+    "day": 8,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D008-A02": {
+    "time": "09:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Variable arity",
+    "path": "career/project/src/VarargsDemo.java",
+    "title": "Implement varargs and fixed-arity overload examples",
+    "body": "public class VarargsDemo {\n    static int total(int... counts) {\n        int sum = 0;\n        for (int count : counts) sum += count;\n        return sum;\n    }\n    static String choose(int count) { return \"fixed\"; }\n    static String choose(int... counts) { return \"varargs\"; }\n    public static void main(String[] args) {\n        int[] counts = {4, 6, 8};\n        System.out.println(\"Zero: \" + total());\n        System.out.println(\"One: \" + total(4));\n        System.out.println(\"Many: \" + total(4, 6, 8));\n        System.out.println(\"Array: \" + total(counts));\n        System.out.println(\"Choose one: \" + choose(4));\n        System.out.println(\"Choose many: \" + choose(4, 6));\n        System.out.println(\"Choose array: \" + choose(counts));\n    }\n}",
+    "te": "ముందు int[] method parameter అంటే caller ఒక array reference ఇవ్వాలి. Varargs syntax అదే array semantics కి flexible call syntax ఇస్తుంది.\n\n```java\nstatic int total(int... counts) {\n    int sum = 0;\n    for (int count : counts) sum += count;\n    return sum;\n}\n```\n\nint అనేది element type; ... మూడు dots contiguous token, variable-arity parameter declaration. counts అనేది parameter name. Method body లో counts type int[] లాగా ఉంటుంది; length, indexing, enhanced for అన్నీ normal arrays rules. sum += count compound assignment: ఇక్కడ int sum కోసం sum = sum + count కి equivalent. Initial sum 0; total(4,6,8) call లో compiler int[]{4,6,8} array supply చేస్తుంది. Loop trace 0→4→10→18. total() లో zero-length array; loop zero iterations, return 0. total(4) one-element array; sum4. total(counts) existing compatible array ని directly reference value గా pass చేయగలదు, తప్పనిసరిగా కొత్త array copy కాదు. ఈ example array contents mutate చేయదు. Varargs array large integer sums overflow కావచ్చు; simple syntax demonstration మాత్రమే.\n\n```java\nstatic String choose(int count) { return \"fixed\"; }\nstatic String choose(int... counts) { return \"varargs\"; }\n```\n\nSignature choose(int) vs choose(int[]) different. choose(4) కి fixed int method strict invocation phase లో applicable; compiler variable-arity phase కి వెళ్లదు. choose(4,6) first method కి too many arguments, second variable-arity conversion applicable. choose(counts) లో int[] argument directly matches varargs declaration in fixed-arity mode. Return label \"varargs\" అంటే declaration ఏదో చెబుతోంది, array packing జరిగింది అనే proof కాదు. ఇదే nuanced rule: varargs method కూడా fixed-arity call గా resolve కావచ్చు.\n\nmain లో int[] counts={4,6,8} initializer; println nested total or choose result evaluate చేసి concatenate చేస్తుంది. Seven lines predict చేద్దాం. Next terminal actual output చూడటం ద్వారా call form and selected method verify చేస్తాం.",
+    "qs": [
+      [
+        2056,
+        "Varargs allow zero or more arguments of a declared element type using Type... name as the final parameter, for example static int total(int... counts). An existing compatible array can also be supplied."
+      ],
+      [
+        2057,
+        "Inside the method, a varargs parameter is an array of the element type; int... counts is treated as int[] counts. Zero supplied varargs normally produces an empty array, while an explicitly supplied null array remains null."
+      ],
+      [
+        2059,
+        "Java checks strict fixed-arity applicability, then loose fixed-arity applicability, and only then variable arity. A varargs declaration may itself be applicable in fixed-arity mode when passed an array. Among applicable candidates the most specific wins or ambiguity is reported."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 101,
+    "day": 8,
+    "screen": "IntelliJ IDEA / VarargsDemo.java",
+    "questions": [
+      {
+        "id": 2056,
+        "code": "Q2056",
+        "question": "What are varargs in Java, and how are they declared?",
+        "answer": "Varargs allow zero or more arguments of a declared element type using Type... name as the final parameter, for example static int total(int... counts). An existing compatible array can also be supplied.",
+        "day": 8,
+        "step": 101,
+        "action": "D008-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/VarargsDemo.java"
+      },
+      {
+        "id": 2057,
+        "code": "Q2057",
+        "question": "How are varargs represented inside a method?",
+        "answer": "Inside the method, a varargs parameter is an array of the element type; int... counts is treated as int[] counts. Zero supplied varargs normally produces an empty array, while an explicitly supplied null array remains null.",
+        "day": 8,
+        "step": 101,
+        "action": "D008-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/VarargsDemo.java"
+      },
+      {
+        "id": 2059,
+        "code": "Q2059",
+        "question": "How does Java choose between overloaded methods when varargs are involved?",
+        "answer": "Java checks strict fixed-arity applicability, then loose fixed-arity applicability, and only then variable arity. A varargs declaration may itself be applicable in fixed-arity mode when passed an array. Among applicable candidates the most specific wins or ambiguity is reported.",
+        "day": 8,
+        "step": 101,
+        "action": "D008-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/VarargsDemo.java"
+      }
+    ]
+  },
+  "D008-A03": {
+    "time": "10:15",
+    "app": "PowerShell",
+    "domain": "Variable arity",
+    "path": "career/day-008/setup/01-run-varargs.ps1",
+    "title": "Execute and trace seven varargs invocation cases",
+    "body": "# From career/project; out directory available.\njavac -d out src/VarargsDemo.java\njava -cp out VarargsDemo",
+    "te": "ఇప్పుడు VarargsDemo.java compile చేసి predicted values compare చేద్దాం.\n\n```powershell\njavac -d out src/VarargsDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\n-d out bytecode destination; source path src/VarargsDemo.java. Compiler no stdout/stderr, exit0. Main class successfully execute కావడం compiled artifact accessible అనే additional evidence.\n\n```powershell\njava -cp out VarargsDemo\n```\n```text\nZero: 0\nOne: 4\nMany: 18\nArray: 18\nChoose one: fixed\nChoose many: varargs\nChoose array: varargs\nExit code: 0\n```\n\nZero:0 అంటే no arguments call కి array length0 వచ్చి sum initial value return అయింది. One:4 అంటే one element. Many:18 లో 4+6+8. Array:18 existing array same values traverse చేసింది. Choose one:fixed అంటే choose(int) selected; Choose many:varargs లో two scalars pack అయ్యాయి. Choose array:varargs లో existing int[] matches choose(int[]) declaration without packing. Label చూసి మాత్రమే memory allocation infer చేయకూడదు; syntax and applicability rules కలిసి interpret చేయాలి.\n\nఈ execution actual Linux JDK 21.0.12.1. PowerShell interface guided replay; commands javac/java portable అయినా OS environment identical కాదు. ఇప్పుడు fixed required source argument plus flexible counts ఎలా declare చేయాలో చూద్దాం. Parameter order తప్పైతే Java compiler ఏం చెబుతుందో next fixture.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/VarargsDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out VarargsDemo\nZero: 0\nOne: 4\nMany: 18\nArray: 18\nChoose one: fixed\nChoose many: varargs\nChoose array: varargs\nExit code: 0",
+    "verified": true,
+    "step": 102,
+    "day": 8,
+    "screen": "PowerShell / 01-run-varargs.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/VarargsDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out VarargsDemo",
+        "output": "Zero: 0\nOne: 4\nMany: 18\nArray: 18\nChoose one: fixed\nChoose many: varargs\nChoose array: varargs",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D008-A04": {
+    "time": "10:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Parameter contract",
+    "path": "career/project/fixtures/VarargsOrderDraft.java",
+    "title": "Create a negative fixture with misplaced varargs",
+    "body": "public class VarargsOrderDraft {\n    static void report(int... counts, String source) { }\n}",
+    "te": "Day 008 API లో source mandatory fixed argument, survey list variable-length argument కావాలి. మొదట తప్పు declaration ఎందుకు reject అవుతుందో చూడాలి.\n\n```java\nstatic void report(int... counts, String source) { }\n```\n\nstatic class method; void no return value. report method name; parentheses లో రెండు parameter declarations comma తో separate చేశాం. int... counts zero-or-more integer arguments absorb చేయడానికి intended. తరువాత String source పెట్టాం. Java rule ప్రకారం variable-arity parameter last position లోనే ఉండాలి. ఒక method లో maximum one varargs parameter; అది చివర ఉండాలనే restriction వల్ల two varargs parameters possible కాదు.\n\nఇక్కడ method body empty అయినా syntax rule apply అవుతుంది; runtime behavior అవసరం లేదు. Compiler signature declaration ని inspect చేసి reject చేస్తుంది. Caller కి ఎన్ని integers varargs లో భాగం, subsequent positional parameter ఎక్కడ అనే flexible mapping Java ఈ syntax ద్వారా support చేయదు. ఇది syntax constraint, Java could theoretically define different language rules కానీ current Java rule ఇదే. Source ని ముందు పెట్టి counts last లో పెడితే clear contract. Negative fixture src/ బయట ఉంచాం; next step compile diagnostic capture.",
+    "qs": [
+      [
+        2058,
+        "No. A variable-arity parameter must be the last formal parameter; only one varargs parameter can be declared in a method. For example report(String source, int... counts) is valid, while report(int... counts, String source) is not."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 103,
+    "day": 8,
+    "screen": "IntelliJ IDEA / VarargsOrderDraft.java",
+    "questions": [
+      {
+        "id": 2058,
+        "code": "Q2058",
+        "question": "Can a method have parameters after a varargs parameter?",
+        "answer": "No. A variable-arity parameter must be the last formal parameter; only one varargs parameter can be declared in a method. For example report(String source, int... counts) is valid, while report(int... counts, String source) is not.",
+        "day": 8,
+        "step": 103,
+        "action": "D008-A04",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/VarargsOrderDraft.java"
+      }
+    ]
+  },
+  "D008-A05": {
+    "time": "11:15",
+    "app": "PowerShell",
+    "domain": "Parameter contract",
+    "path": "career/day-008/setup/02-reproduce-order-error.ps1",
+    "title": "Capture the compiler error for varargs parameter order",
+    "body": "# From career/project; out directory available.\njavac -d out fixtures/VarargsOrderDraft.java",
+    "te": "ఇప్పుడు deliberate negative file మాత్రమే compile చేస్తున్నాం.\n\n```powershell\njavac -d out fixtures/VarargsOrderDraft.java\n```\n```text\nfixtures/VarargsOrderDraft.java:2: error: varargs parameter must be the last parameter\n    static void report(int... counts, String source) { }\n                              ^\n1 error\nExit code: 1\n```\n\nfixtures/VarargsOrderDraft.java:2 అంటే source file line2 లో declaration problem. Exact diagnostic \"varargs parameter must be the last parameter\". Caret counts parameter దగ్గర చూపిస్తోంది. 1 error; exit1. ఇక్కడ previous Day 007 ambiguous method call error తో difference: valid candidates మధ్య compiler choose చేయలేకపోవడం కాదు, method declaration grammar itself invalid. Method కి main లేకపోవడం issue కాదు; javac main లేకుండా class compile చేయగలదు. First fix order of parameters; compiler error వచ్చినప్పుడు source label value change చేయడం లేదా extra cast పెట్టడం ఉపయోగం లేదు.\n\nSource folder లో this negative class include చేయకపోవడం వల్ల valid build intact. ఇప్పుడు corrected separate file create చేసి fixed String argument first, varargs int last syntax verify చేద్దాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out fixtures/VarargsOrderDraft.java\nfixtures/VarargsOrderDraft.java:2: error: varargs parameter must be the last parameter\n    static void report(int... counts, String source) { }\n                              ^\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 104,
+    "day": 8,
+    "screen": "PowerShell / 02-reproduce-order-error.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out fixtures/VarargsOrderDraft.java",
+        "output": "fixtures/VarargsOrderDraft.java:2: error: varargs parameter must be the last parameter\n    static void report(int... counts, String source) { }\n                              ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D008-A06": {
+    "time": "11:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Parameter contract",
+    "path": "career/project/src/VarargsOrderDemo.java",
+    "title": "Correct the signature and exercise a required prefix argument",
+    "body": "public class VarargsOrderDemo {\n    static void report(String source, int... counts) {\n        System.out.println(source + \": \" + counts.length);\n    }\n    public static void main(String[] args) {\n        report(\"IMPORT\", 4, 6);\n        report(\"MANUAL\");\n    }\n}",
+    "te": "Correct declaration ఇప్పుడు ఇలా ఉంటుంది.\n\n```java\nstatic void report(String source, int... counts) {\n    System.out.println(source + \": \" + counts.length);\n}\n```\n\nString source first fixed argument, int... counts final parameter. Caller తప్పనిసరిగా first String pass చేయాలి; counts zero or more. counts.length array field, parentheses అవసరం లేదు. println కి String source, separator \": \", numeric length concatenation. ఈ method aggregate sum కాదు, supplied counts సంఖ్య మాత్రమే report చేస్తుంది.\n\n```java\nreport(\"IMPORT\", 4, 6);\nreport(\"MANUAL\");\n```\n\nFirst call compiler first argument source parameter కి bind చేస్తుంది; remaining two ints array {4,6}. counts.length=2. Second call source MANUAL మాత్రమే; empty int[] supply, length0. report() without source compile కాదు. report(\"IMPORT\",new int[]{4,6}) కూడా legal, existing array direct argument. Explicit null array pass చేస్తే counts.length null dereference అవుతుంది; this tiny demonstration null handling చేయదు, actual batch method లో guard add చేస్తాం. Parameter order fix తో Java variable-length syntax valid అవుతుందో next execute.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 105,
+    "day": 8,
+    "screen": "IntelliJ IDEA / VarargsOrderDemo.java",
+    "questions": []
+  },
+  "D008-A07": {
+    "time": "12:00",
+    "app": "PowerShell",
+    "domain": "Parameter contract",
+    "path": "career/day-008/setup/03-verify-order-fix.ps1",
+    "title": "Verify the corrected varargs declaration and output",
+    "body": "# From career/project; out directory available.\njavac -d out src/VarargsOrderDemo.java\njava -cp out VarargsOrderDemo",
+    "te": "ముందు fixture declaration compile failed. ఇప్పుడు corrected VarargsOrderDemo source compile చేస్తున్నాం.\n\n```powershell\njavac -d out src/VarargsOrderDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out VarargsOrderDemo\n```\n```text\nIMPORT: 2\nMANUAL: 0\nExit code: 0\n```\n\nIMPORT:2 అంటే mandatory source కి remaining two int values correctly grouped. MANUAL:0 అంటే source provided అయినా trailing varargs omit చేయవచ్చు. Exit0. Original error కి precise correction parameter order మాత్రమే. Variable-arity argument count flexible, mandatory prefix argument count flexible కాదు.\n\nఈ example actual result Day 008 batch API కి foundation: prepareAllFrom(String source, SurveyRecord... records) signature లో same pattern ఉపయోగించవచ్చు. Count list స్థానంలో raw record references ఉంటాయి. Empty record list valid అయినా source validate చేయాలి. Next class లో default and explicit APIs distinct names ఎంచుకుంటాం; Day 007 unrelated overload null ambiguity గుర్తుంచుకుని caller intent readable గా ఉంచుతాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/VarargsOrderDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out VarargsOrderDemo\nIMPORT: 2\nMANUAL: 0\nExit code: 0",
+    "verified": true,
+    "step": 106,
+    "day": 8,
+    "screen": "PowerShell / 03-verify-order-fix.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/VarargsOrderDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out VarargsOrderDemo",
+        "output": "IMPORT: 2\nMANUAL: 0",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D008-A08": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Batch submission",
+    "path": "career/project/src/BatchSubmissionService.java",
+    "title": "Implement a strict varargs batch preparation API",
+    "body": "public final class BatchSubmissionService {\n    public static SurveySubmission[] prepareAll(SurveyRecord... records) {\n        return prepareAllFrom(\"MANUAL\", records);\n    }\n    public static SurveySubmission[] prepareAllFrom(String source, SurveyRecord... records) {\n        if (source == null || source.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        if (records == null) throw new IllegalArgumentException(\"MISSING_ARRAY\");\n        SurveySubmission[] result = new SurveySubmission[records.length];\n        for (int i = 0; i < records.length; i++) {\n            result[i] = SubmissionService.prepare(records[i], source);\n        }\n        return result;\n    }\n}",
+    "te": "ఇప్పుడు actual survey workflow కి varargs connect చేద్దాం. Existing SubmissionService ఒక్క record validate చేసి SurveySubmission return చేస్తుంది. కొత్త batch class అదే service ని loop లో reuse చేస్తుంది; duplicate numeric validation rules రాయడం లేదు.\n\n```java\npublic static SurveySubmission[] prepareAll(SurveyRecord... records) {\n    return prepareAllFrom(\"MANUAL\", records);\n}\n```\n\nReturn type SurveySubmission[] అంటే submission reference array. Parameter SurveyRecord... records అంటే raw object references zero/many or existing array. prepareAll(a,b) call variable-arity array create చేయవచ్చు. prepareAllFrom(\"MANUAL\", records) లో records ఇప్పటికే SurveyRecord[] కాబట్టి direct array argument; nested packing లేదు. Default source one method లో explicit. prepareAllFrom అనే separate name mandatory label intent clear చేస్తుంది; two similarly named varargs overloads కి null ambiguity introduce చేయడం అవసరం లేదు.\n\n```java\npublic static SurveySubmission[] prepareAllFrom(String source, SurveyRecord... records) {\n    if (source == null || source.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    if (records == null) throw new IllegalArgumentException(\"MISSING_ARRAY\");\n```\n\nFirst guard source null అయితే || short-circuit; isBlank call skip. Blank or empty String invalid. Guard loop ముందు ఉండడం వల్ల zero records ఉన్నా invalid source reject అవుతుంది. Second guard records array reference null: length access ముందే MISSING_ARRAY. Array non-null కానీ slot null అయితే different situation; existing SubmissionService.prepare will reject MISSING_RECORD. Error priority first source, then array, then first invalid record.\n\n```java\nSurveySubmission[] result = new SurveySubmission[records.length];\nfor (int i = 0; i < records.length; i++) {\n    result[i] = SubmissionService.prepare(records[i], source);\n}\nreturn result;\n```\n\nOutput array capacity exactly input length. i starts0, condition i<length, i++ after successful body. records[i] raw reference; prepare validates, constructs accepted and submission objects; returned reference result[i] లో assign. Input array read మాత్రమే, mutation లేదు. Failure at any index exception propagates; method return reach కాదు. Prior local objects exist briefly but caller partial result receive చేయడు. External side effects లేవు; transaction/rollback guarantee అని generalize చేయకూడదు. All valid అయితే every slot populated, order same; zero array loop skip, return length0. Time O(n) validation calls; result array O(n) additional storage. Source label repeated guard in individual constructor intentional boundary protection. Next integration caller లో zero/one/many/array forms and two null shapes observe చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 107,
+    "day": 8,
+    "screen": "IntelliJ IDEA / BatchSubmissionService.java",
+    "questions": []
+  },
+  "D008-A09": {
+    "time": "13:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Batch submission",
+    "path": "career/project/src/BatchSubmissionDemo.java",
+    "title": "Exercise array forwarding, defaults and typed null inputs",
+    "body": "public class BatchSubmissionDemo {\n    public static void main(String[] args) {\n        SurveyRecord a = new SurveyRecord(\"SUR-501\", 4, 9L, 17.385, 78.4867);\n        SurveyRecord b = new SurveyRecord(\"SUR-502\", 2, 7L, -90, 180);\n        SurveyRecord[] inputs = {a, b};\n        for (SurveySubmission item : BatchSubmissionService.prepareAllFrom(\"IMPORT\", inputs)) {\n            System.out.println(item.getSurvey().getId() + \" | \" + item.getSource());\n        }\n        System.out.println(\"Default: \" + BatchSubmissionService.prepareAll(a)[0].getSource());\n        System.out.println(\"Empty: \" + BatchSubmissionService.prepareAll().length);\n        try { BatchSubmissionService.prepareAll((SurveyRecord[]) null); }\n        catch (IllegalArgumentException e) { System.out.println(\"Null array: \" + e.getMessage()); }\n        try { BatchSubmissionService.prepareAll(a, (SurveyRecord) null); }\n        catch (IllegalArgumentException e) { System.out.println(\"Null element: \" + e.getMessage()); }\n    }\n}",
+    "te": "ఇప్పుడు రెండు raw survey objects a,b create చేశాం; a actual latitude17.385, b boundary -90/180 valid. SurveyRecord[] inputs={a,b} లో references store, objects copy కాదు.\n\n```java\nfor (SurveySubmission item : BatchSubmissionService.prepareAllFrom(\"IMPORT\", inputs)) {\n    System.out.println(item.getSurvey().getId() + \" | \" + item.getSource());\n}\n```\n\nEnhanced for colon right side expression first evaluate అవుతుంది. prepareAllFrom valid array process చేసి result array return చేస్తుంది. Each item SurveySubmission reference; getSurvey() result AcceptedSurvey, getId() ID, getSource() IMPORT. Order SUR-501 then SUR-502. No sorting logic.\n\n```java\nSystem.out.println(\"Default: \" + BatchSubmissionService.prepareAll(a)[0].getSource());\nSystem.out.println(\"Empty: \" + BatchSubmissionService.prepareAll().length);\n```\n\nprepareAll(a) one-element result array; [0] first object reference access, getSource MANUAL. This indexing safe for valid single input by contract. Empty call array length0; index0 access చేయకూడదు. Now null distinction:\n\n```java\ntry { BatchSubmissionService.prepareAll((SurveyRecord[]) null); }\ncatch (IllegalArgumentException e) { System.out.println(\"Null array: \" + e.getMessage()); }\ntry { BatchSubmissionService.prepareAll(a, (SurveyRecord) null); }\ncatch (IllegalArgumentException e) { System.out.println(\"Null element: \" + e.getMessage()); }\n```\n\nFirst cast (SurveyRecord[]) null expression type array, direct fixed-arity call, no array object exists. Second call two arguments; (SurveyRecord) null explicitly element type. Compiler wraps a and null into two-slot array. First slot valid, second missing; old validator returns MISSING_RECORD. Cast null ని actual object గా మార్చదు. catch specific IllegalArgumentException, print actual message, continue main. Predicted outputs six lines; two expected failures caught, program exit0 if correct. Next reference run.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 108,
+    "day": 8,
+    "screen": "IntelliJ IDEA / BatchSubmissionDemo.java",
+    "questions": []
+  },
+  "D008-A10": {
+    "time": "14:25",
+    "app": "PowerShell",
+    "domain": "Batch submission",
+    "path": "career/day-008/setup/04-run-batch.ps1",
+    "title": "Execute batch preparation and inspect both null cases",
+    "body": "# From career/project; out directory available.\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/BatchSubmissionDemo.java\nls out/BatchSubmissionService.class out/BatchSubmissionDemo.class\njava -cp out BatchSubmissionDemo",
+    "te": "ఇప్పుడు new batch model caller మరియు dependencies compile చేస్తున్నాం. Earlier files unchanged.\n\n```powershell\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/BatchSubmissionDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\nls out/BatchSubmissionService.class out/BatchSubmissionDemo.class\n```\n```text\nout/BatchSubmissionDemo.class\nout/BatchSubmissionService.class\nExit code: 0\n```\n\nls Linux listing actual generated BatchSubmissionDemo.class and BatchSubmissionService.class; Windows alias formatting వేరు. Compile exit0, no stdout/stderr. Next main execute.\n\n```powershell\njava -cp out BatchSubmissionDemo\n```\n```text\nSUR-501 | IMPORT\nSUR-502 | IMPORT\nDefault: MANUAL\nEmpty: 0\nNull array: MISSING_ARRAY\nNull element: MISSING_RECORD\nExit code: 0\n```\n\nSUR-501 | IMPORT, SUR-502 | IMPORT order preserved, source explicit. Default:MANUAL one-record convenience path. Empty:0 means valid zero-element result. Null array:MISSING_ARRAY అంటే no container object; Null element:MISSING_RECORD అంటే container exists, one record absent. రెండూ deliberately caught exceptions కాబట్టి whole demo exit0. Partial result print కాలేదు; caller catch receives error. Actual run proves returned statuses for these cases, but does not prove external transaction behavior. No database or network operations here. Next structured tests verify source even empty, input references unchanged and original coordinates preserved.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/BatchSubmissionDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\nls out/BatchSubmissionService.class out/BatchSubmissionDemo.class\nout/BatchSubmissionDemo.class\nout/BatchSubmissionService.class\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionDemo\nSUR-501 | IMPORT\nSUR-502 | IMPORT\nDefault: MANUAL\nEmpty: 0\nNull array: MISSING_ARRAY\nNull element: MISSING_RECORD\nExit code: 0",
+    "verified": true,
+    "step": 109,
+    "day": 8,
+    "screen": "PowerShell / 04-run-batch.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/BatchSubmissionDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "ls out/BatchSubmissionService.class out/BatchSubmissionDemo.class",
+        "output": "out/BatchSubmissionDemo.class\nout/BatchSubmissionService.class",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionDemo",
+        "output": "SUR-501 | IMPORT\nSUR-502 | IMPORT\nDefault: MANUAL\nEmpty: 0\nNull array: MISSING_ARRAY\nNull element: MISSING_RECORD",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D008-A11": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Batch submission",
+    "path": "career/project/src/BatchSubmissionTest.java",
+    "title": "Write twelve assertions for strict batch and varargs behavior",
+    "body": "public class BatchSubmissionTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    private static void rejects(String expected, String source, SurveyRecord... records) {\n        try {\n            BatchSubmissionService.prepareAllFrom(source, records);\n            throw new AssertionError(\"Expected rejection: \" + expected);\n        } catch (IllegalArgumentException e) {\n            check(expected, expected.equals(e.getMessage()));\n        }\n    }\n    public static void main(String[] args) {\n        SurveyRecord a = new SurveyRecord(\"SUR-501\", 4, 9L, 17.385, 78.4867);\n        SurveyRecord b = new SurveyRecord(\"SUR-502\", 2, 7L, -90, 180);\n        SurveyRecord[] inputs = {a, b};\n        SurveySubmission[] result = BatchSubmissionService.prepareAllFrom(\"IMPORT\", inputs);\n        check(\"zero arguments\", BatchSubmissionService.prepareAll().length == 0);\n        check(\"one argument default\", BatchSubmissionService.prepareAll(a)[0].getSource().equals(\"MANUAL\"));\n        check(\"multiple arguments\", BatchSubmissionService.prepareAll(a, b).length == 2);\n        check(\"array order\", result.length == 2 && result[0].getSurvey().getId().equals(\"SUR-501\")\n                && result[1].getSurvey().getId().equals(\"SUR-502\"));\n        check(\"explicit source\", result[0].getSource().equals(\"IMPORT\") && result[1].getSource().equals(\"IMPORT\"));\n        check(\"input unchanged\", inputs[0] == a && inputs[1] == b);\n        check(\"coordinate preserved\", result[0].getSurvey().getLatitude() == 17.385);\n        rejects(\"INVALID_SOURCE\", \" \");\n        rejects(\"INVALID_SOURCE\", null, a);\n        rejects(\"MISSING_ARRAY\", \"IMPORT\", (SurveyRecord[]) null);\n        rejects(\"MISSING_RECORD\", \"IMPORT\", a, (SurveyRecord) null);\n        rejects(\"INVALID_LATITUDE\", \"IMPORT\", a, new SurveyRecord(\"X\", 1, 0L, 91, 0));\n        System.out.println(\"12 checks passed\");\n    }\n}",
+    "te": "ఇప్పుడు reference output human inspect మాత్రమే కాక automated assertions add చేద్దాం. Day 007 check(String label, boolean ok) helper pattern unchanged. New rejection helper itself varargs method:\n\n```java\nprivate static void rejects(String expected, String source, SurveyRecord... records) {\n    try {\n        BatchSubmissionService.prepareAllFrom(source, records);\n        throw new AssertionError(\"Expected rejection: \" + expected);\n    } catch (IllegalArgumentException e) {\n        check(expected, expected.equals(e.getMessage()));\n    }\n}\n```\n\nexpected and source required String parameters, records final varargs. Helper forwards existing records array unchanged. No exception అయితే AssertionError intentional failure; catch IllegalArgumentException only. Exception message equality exact contract verify. This avoids five repeated try/catch blocks.\n\nFirst seven checks valid paths: zero arguments result length0; one argument default MANUAL; multiple arguments length2; array order check first result SUR-501 second SUR-502. && short-circuit length2 false అయితే index accesses skip. Explicit source both entries IMPORT. Input unchanged compares reference identity inputs[0]==a and inputs[1]==b; not deep equality, raw fields final. Coordinate comparison actual value copied unchanged, no calculation rounding.\n\n```java\nrejects(\"INVALID_SOURCE\", \" \");\nrejects(\"INVALID_SOURCE\", null, a);\nrejects(\"MISSING_ARRAY\", \"IMPORT\", (SurveyRecord[]) null);\nrejects(\"MISSING_RECORD\", \"IMPORT\", a, (SurveyRecord) null);\nrejects(\"INVALID_LATITUDE\", \"IMPORT\", a, new SurveyRecord(\"X\", 1, 0L, 91, 0));\n```\n\nFirst invalid source with zero trailing records proves validation before loop. Second null source with nonempty records. Third typed array null passes through helper. Fourth valid record followed by typed missing element, no partial array returned. Fifth invalid latitude after valid first record proves existing numeric rule preserved and strict failure. Seven positive + five negative=12 assertions. Same INVALID_SOURCE label two distinct input cases. Test code not JUnit yet, plain main harness. Next actual execute plus previous suites.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 110,
+    "day": 8,
+    "screen": "IntelliJ IDEA / BatchSubmissionTest.java",
+    "questions": []
+  },
+  "D008-A12": {
+    "time": "15:35",
+    "app": "PowerShell",
+    "domain": "Batch submission",
+    "path": "career/day-008/setup/05-regression.ps1",
+    "title": "Execute twelve new and thirty-two earlier regression assertions",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/BatchSubmissionTest.java src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\njava -cp out BatchSubmissionTest\njava -cp out SubmissionTest\njava -cp out AcceptedSurveyTest\njava -cp out FullSurveyBatchTest",
+    "te": "Compile test class and earlier regression classes with -cp out to resolve existing compiled dependencies.\n\n```powershell\njavac -cp out -d out src/BatchSubmissionTest.java src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out BatchSubmissionTest\n```\n```text\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n```\n\n12 checks passed. Seven success cases verify flexible calling, order, sources and input unchanged. Five rejection cases verify contract; exact messages match. Previous Day 007 single-submission API must still work:\n\n```powershell\njava -cp out SubmissionTest\n```\n```text\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n```\n\nTen previous checks pass, default source and constructor guards unchanged.\n\n```powershell\njava -cp out AcceptedSurveyTest\n```\n```text\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n```\n\nDay 006 twelve checks pass; filtering AcceptedSurveyImport behavior remains separate from strict batch preparation.\n\n```powershell\njava -cp out FullSurveyBatchTest\n```\n```text\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n```\n\nDay 005 ten checks pass; raw batch summaries unchanged. Total 12+10+12+10=44 assertions executed. ఇందులో 12 new checks, 32 regression repeats; కొత్త skill count artificially పెంచడం కాదు. Compiler fixture exit1 expected, corrected class exit0. Reference runs Linux JDK 21; local IDE practice pending. Test coverage defined cases వరకు మాత్రమే; concurrent array mutation, memory exhaustion, persistence guarantees test చేయలేదు.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/BatchSubmissionTest.java src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 111,
+    "day": 8,
+    "screen": "PowerShell / 05-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/BatchSubmissionTest.java src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D008-A13": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Batch submission",
+    "path": "career/day-008/02-practice.md",
+    "title": "Design independent varargs and strict-batch experiments",
+    "body": "Use new valid records with distinct IDs and coordinates.\nPredict then execute prepareAll(), prepareAll(a), prepareAll(a,b,c), and prepareAll(existingArray).\nCompare typed null array with a one-element array containing null.\nTry empty and blank source with zero records.\nCreate a separate varargs declaration with a required trailing argument, then fix its order.\nAdd an independent test that a valid first element followed by an invalid second element throws without returning an array.\nCapture actual outputs and exit codes.",
+    "te": "ఇప్పుడు reference sample copy చేయకుండా మూడు surveys మీరే create చేయండి. IDs distinct, counts positive, coordinates valid. prepareAll() length0, one record length1, three records length3. Existing array variable pass చేస్తే length same; output order and source compare. Prediction ముందే రాసి actual output తరువాత note చేయండి.\n\nNull reference difference independent గా prove చేయండి: prepareAll((SurveyRecord[]) null) MISSING_ARRAY. prepareAll((SurveyRecord) null) one null element packed, MISSING_RECORD. Empty String explicit source with no records INVALID_SOURCE. No source argument default MANUAL; null explicitly supplied default కాదు.\n\nSeparate fixture లో method(int... values,String label) compile చేసి exact error capture; correct method(String label,int... values) run. Test valid first, invalid second input; method result assignment completes only if call returns normally. Catch branch లో error assert చేయండి; partial result never returned. ఇది local function behavior, external transaction కాదు. Checklist లో own evidence capture చేసిన తర్వాత మాత్రమే skill mark చేయాలి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 112,
+    "day": 8,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D008-A14": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Batch submission",
+    "path": "career/day-008/03-handover.md",
+    "title": "Record batch API delivery and learning review",
+    "body": "Delivered: VarargsDemo, negative order fixture, corrected order example, BatchSubmissionService, demo and tests.\nVerified: seven invocation results, compiler diagnostic and correction, null-array vs null-record output, twelve new checks and thirty-two previous checks.\nDesign: strict fail-fast local preparation; explicit source required for prepareAllFrom; no database or external side effects.\nNext: enums and controlled source categories.\nLearner assessment pending.",
+    "te": "ఈరోజు varargs ద్వారా zero/many arguments ఒక array రూపంలో method కి ఎలా వస్తాయో అర్థం చేసుకున్నాం. Fixed-arity overload precedence మరియు existing array direct forwarding మధ్య difference actual output తో చూశాం. Varargs parameter last ఉండాలనే compiler rule fixture ద్వారా verify చేశాం. Batch API లో required source first, records last, default convenience separate name. Strict contract fail-fast; previous filtering method unchanged.\n\nHandover లో exact command results, compiler error, corrected output, 44 total assertions record చేశాం. Existing code and navigation intact. Design limitations: any nonblank source currently accepted, returned array mutable, no external persistence. Next day enum introduce చేస్తే source categories MANUAL, IMPORT వంటి controlled values గా represent చేయవచ్చు; business requirements decide allowed categories. ఇప్పుడు independent exercise complete చేసి My Experience లో demonstrated skills మాత్రమే confirm చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 113,
+    "day": 8,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -3550,6 +3939,17 @@ window.ATSJ_DAYS=[
     "end": 99,
     "actions": 17,
     "questions": 10,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
+  },
+  {
+    "day": 8,
+    "title": "Variable-arity methods, fixed-arity precedence and batch API convenience",
+    "start": 100,
+    "end": 113,
+    "actions": 14,
+    "questions": 4,
     "status": "published",
     "learner": "not assessed",
     "communications": 8

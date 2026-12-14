@@ -75,5 +75,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 8
+  },
+  {
+    "day": 8,
+    "title": "Variable-arity methods, fixed-arity precedence and batch API convenience",
+    "start": 100,
+    "end": 113,
+    "actions": 14,
+    "questions": 4,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
   }
 ]

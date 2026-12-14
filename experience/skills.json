@@ -372,6 +372,11 @@
           "day": 6,
           "step": 79,
           "proof": "Check exception types and exact messages at the construction boundary."
+        },
+        {
+          "day": 8,
+          "step": 110,
+          "proof": "Verify exact exception codes for strict batch input contracts."
         }
       ]
     },
@@ -427,6 +432,11 @@
           "day": 7,
           "step": 97,
           "proof": "Verify the validated model and raw batch remain compatible with submission API."
+        },
+        {
+          "day": 8,
+          "step": 111,
+          "proof": "Rerun three prior suites alongside new batch tests."
         }
       ]
     },
@@ -444,7 +454,14 @@
       "category": "Development",
       "name": "Design overloaded APIs with explicit omission semantics",
       "step": 85,
-      "proof": "Distinguish omitted source, explicit source and invalid null without defaulting mandatory metadata."
+      "proof": "Distinguish omitted source, explicit source and invalid null without defaulting mandatory metadata.",
+      "additionalEvidence": [
+        {
+          "day": 8,
+          "step": 107,
+          "proof": "Apply omission semantics to a variable-arity batch entry point."
+        }
+      ]
     },
     {
       "id": "SK-0049",
@@ -452,7 +469,14 @@
       "category": "Core Java",
       "name": "Predict overload selection from argument types",
       "step": 89,
-      "proof": "Trace exact matches, primitive widening, boxing and declared reference types."
+      "proof": "Trace exact matches, primitive widening, boxing and declared reference types.",
+      "additionalEvidence": [
+        {
+          "day": 8,
+          "step": 102,
+          "proof": "Extend overload selection to fixed-arity versus variable-arity applicability."
+        }
+      ]
     },
     {
       "id": "SK-0050",
@@ -468,7 +492,38 @@
       "category": "Core Java",
       "name": "Disambiguate reference overloads with typed arguments",
       "step": 94,
-      "proof": "Explain why casting null changes its compile-time type but does not create an object."
+      "proof": "Explain why casting null changes its compile-time type but does not create an object.",
+      "additionalEvidence": [
+        {
+          "day": 8,
+          "step": 108,
+          "proof": "Apply typed null casts to distinguish a null array and a null element."
+        }
+      ]
+    },
+    {
+      "id": "SK-0052",
+      "day": 8,
+      "category": "Core Java",
+      "name": "Declare and invoke variable-arity methods",
+      "step": 101,
+      "proof": "Explain Type... parameters, zero arguments and direct array forwarding."
+    },
+    {
+      "id": "SK-0053",
+      "day": 8,
+      "category": "Debugging & QA",
+      "name": "Correct invalid varargs parameter placement",
+      "step": 104,
+      "proof": "Reproduce the last-parameter compiler diagnostic and verify required-prefix correction."
+    },
+    {
+      "id": "SK-0054",
+      "day": 8,
+      "category": "Development",
+      "name": "Design a strict varargs batch preparation API",
+      "step": 107,
+      "proof": "Explain zero versus null arrays, fail-fast behavior and source validation before traversal."
     }
   ],
   "reviews": [
@@ -569,6 +624,20 @@
         "Outlook"
       ],
       "task": "Create independent source choices and typed-null overload experiments; capture actual evidence."
+    },
+    {
+      "day": 8,
+      "achievement": "Varargs invocation, fixed-arity precedence and strict batch preparation; twelve new and thirty-two previous assertions passed.",
+      "next": "Enums and controlled source categories",
+      "reference": "Seven invocation cases, compiler order error, corrected output, null-array and null-element cases, 44 assertions",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create independent variable-arity calls, typed null inputs and strict-batch rejection cases."
     }
   ],
   "technologies": [

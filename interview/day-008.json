@@ -1,0 +1,46 @@
+[
+  {
+    "id": 2056,
+    "code": "Q2056",
+    "question": "What are varargs in Java, and how are they declared?",
+    "answer": "Varargs allow zero or more arguments of a declared element type using Type... name as the final parameter, for example static int total(int... counts). An existing compatible array can also be supplied.",
+    "day": 8,
+    "step": 101,
+    "action": "D008-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/VarargsDemo.java"
+  },
+  {
+    "id": 2057,
+    "code": "Q2057",
+    "question": "How are varargs represented inside a method?",
+    "answer": "Inside the method, a varargs parameter is an array of the element type; int... counts is treated as int[] counts. Zero supplied varargs normally produces an empty array, while an explicitly supplied null array remains null.",
+    "day": 8,
+    "step": 101,
+    "action": "D008-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/VarargsDemo.java"
+  },
+  {
+    "id": 2059,
+    "code": "Q2059",
+    "question": "How does Java choose between overloaded methods when varargs are involved?",
+    "answer": "Java checks strict fixed-arity applicability, then loose fixed-arity applicability, and only then variable arity. A varargs declaration may itself be applicable in fixed-arity mode when passed an array. Among applicable candidates the most specific wins or ambiguity is reported.",
+    "day": 8,
+    "step": 101,
+    "action": "D008-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/VarargsDemo.java"
+  },
+  {
+    "id": 2058,
+    "code": "Q2058",
+    "question": "Can a method have parameters after a varargs parameter?",
+    "answer": "No. A variable-arity parameter must be the last formal parameter; only one varargs parameter can be declared in a method. For example report(String source, int... counts) is valid, while report(int... counts, String source) is not.",
+    "day": 8,
+    "step": 103,
+    "action": "D008-A04",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/VarargsOrderDraft.java"
+  }
+]

@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-007",
+  "revision": "atsj-career-008",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -18,7 +18,10 @@ window.DEEPRESEARCH_DATA={
     "Validated import": "#8ccfc1",
     "Submission API": "#b7d99e",
     "Overload resolution": "#a9c6ed",
-    "Overload diagnostics": "#f0c6a0"
+    "Overload diagnostics": "#f0c6a0",
+    "Variable arity": "#b7d99e",
+    "Parameter contract": "#a9c6ed",
+    "Batch submission": "#8ccfc1"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -38,7 +41,10 @@ window.DEEPRESEARCH_DATA={
     "Validated import": "Compact accepted arrays and invariant testing",
     "Submission API": "Constructor delegation, explicit defaults and service overloads",
     "Overload resolution": "Compile-time selection, widening, boxing and specificity",
-    "Overload diagnostics": "Conflicting signatures and ambiguous invocation"
+    "Overload diagnostics": "Conflicting signatures and ambiguous invocation",
+    "Variable arity": "Zero or many arguments, arrays and fixed-arity selection",
+    "Parameter contract": "Varargs final-position compiler rule",
+    "Batch submission": "Strict reusable preparation with explicit source and typed nulls"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -1733,6 +1739,244 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D007-A17"
         }
       ]
+    },
+    "career/day-008/01-contract.md": {
+      "primary": "Variable arity",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define the batch submission contract",
+          "domain": "Variable arity",
+          "kind": "declaration",
+          "comment": "Define the batch submission contract",
+          "anchor": "Day 008 · 09:00",
+          "status": "Development action",
+          "lessonId": "D008-A01"
+        }
+      ]
+    },
+    "career/project/src/VarargsDemo.java": {
+      "primary": "Variable arity",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Implement varargs and fixed-arity overload examples",
+          "domain": "Variable arity",
+          "kind": "method",
+          "comment": "Implement varargs and fixed-arity overload examples",
+          "anchor": "Day 008 · 09:30",
+          "status": "Development action",
+          "lessonId": "D008-A02"
+        }
+      ]
+    },
+    "career/day-008/setup/01-run-varargs.ps1": {
+      "primary": "Variable arity",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute and trace seven varargs invocation cases",
+          "domain": "Variable arity",
+          "kind": "declaration",
+          "comment": "Execute and trace seven varargs invocation cases",
+          "anchor": "Day 008 · 10:15",
+          "status": "Reference execution verified",
+          "lessonId": "D008-A03"
+        }
+      ]
+    },
+    "career/project/fixtures/VarargsOrderDraft.java": {
+      "primary": "Parameter contract",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Create a negative fixture with misplaced varargs",
+          "domain": "Parameter contract",
+          "kind": "method",
+          "comment": "Create a negative fixture with misplaced varargs",
+          "anchor": "Day 008 · 10:50",
+          "status": "Development action",
+          "lessonId": "D008-A04"
+        }
+      ]
+    },
+    "career/day-008/setup/02-reproduce-order-error.ps1": {
+      "primary": "Parameter contract",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Capture the compiler error for varargs parameter order",
+          "domain": "Parameter contract",
+          "kind": "declaration",
+          "comment": "Capture the compiler error for varargs parameter order",
+          "anchor": "Day 008 · 11:15",
+          "status": "Reference execution verified",
+          "lessonId": "D008-A05"
+        }
+      ]
+    },
+    "career/project/src/VarargsOrderDemo.java": {
+      "primary": "Parameter contract",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Correct the signature and exercise a required prefix argument",
+          "domain": "Parameter contract",
+          "kind": "method",
+          "comment": "Correct the signature and exercise a required prefix argument",
+          "anchor": "Day 008 · 11:35",
+          "status": "Development action",
+          "lessonId": "D008-A06"
+        }
+      ]
+    },
+    "career/day-008/setup/03-verify-order-fix.ps1": {
+      "primary": "Parameter contract",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify the corrected varargs declaration and output",
+          "domain": "Parameter contract",
+          "kind": "declaration",
+          "comment": "Verify the corrected varargs declaration and output",
+          "anchor": "Day 008 · 12:00",
+          "status": "Reference execution verified",
+          "lessonId": "D008-A07"
+        }
+      ]
+    },
+    "career/project/src/BatchSubmissionService.java": {
+      "primary": "Batch submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Implement a strict varargs batch preparation API",
+          "domain": "Batch submission",
+          "kind": "method",
+          "comment": "Implement a strict varargs batch preparation API",
+          "anchor": "Day 008 · 13:00",
+          "status": "Development action",
+          "lessonId": "D008-A08"
+        }
+      ]
+    },
+    "career/project/src/BatchSubmissionDemo.java": {
+      "primary": "Batch submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Exercise array forwarding, defaults and typed null inputs",
+          "domain": "Batch submission",
+          "kind": "method",
+          "comment": "Exercise array forwarding, defaults and typed null inputs",
+          "anchor": "Day 008 · 13:50",
+          "status": "Development action",
+          "lessonId": "D008-A09"
+        }
+      ]
+    },
+    "career/day-008/setup/04-run-batch.ps1": {
+      "primary": "Batch submission",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute batch preparation and inspect both null cases",
+          "domain": "Batch submission",
+          "kind": "declaration",
+          "comment": "Execute batch preparation and inspect both null cases",
+          "anchor": "Day 008 · 14:25",
+          "status": "Reference execution verified",
+          "lessonId": "D008-A10"
+        }
+      ]
+    },
+    "career/project/src/BatchSubmissionTest.java": {
+      "primary": "Batch submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Write twelve assertions for strict batch and varargs behavior",
+          "domain": "Batch submission",
+          "kind": "method",
+          "comment": "Write twelve assertions for strict batch and varargs behavior",
+          "anchor": "Day 008 · 15:00",
+          "status": "Development action",
+          "lessonId": "D008-A11"
+        }
+      ]
+    },
+    "career/day-008/setup/05-regression.ps1": {
+      "primary": "Batch submission",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Execute twelve new and thirty-two earlier regression assertions",
+          "domain": "Batch submission",
+          "kind": "declaration",
+          "comment": "Execute twelve new and thirty-two earlier regression assertions",
+          "anchor": "Day 008 · 15:35",
+          "status": "Reference execution verified",
+          "lessonId": "D008-A12"
+        }
+      ]
+    },
+    "career/day-008/02-practice.md": {
+      "primary": "Batch submission",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Design independent varargs and strict-batch experiments",
+          "domain": "Batch submission",
+          "kind": "declaration",
+          "comment": "Design independent varargs and strict-batch experiments",
+          "anchor": "Day 008 · 16:15",
+          "status": "Development action",
+          "lessonId": "D008-A13"
+        }
+      ]
+    },
+    "career/day-008/03-handover.md": {
+      "primary": "Batch submission",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Record batch API delivery and learning review",
+          "domain": "Batch submission",
+          "kind": "declaration",
+          "comment": "Record batch API delivery and learning review",
+          "anchor": "Day 008 · 17:00",
+          "status": "Development action",
+          "lessonId": "D008-A14"
+        }
+      ]
     }
   },
   "sections": [
@@ -1787,6 +2031,14 @@ window.DEEPRESEARCH_DATA={
         "Submission API",
         "Overload resolution",
         "Overload diagnostics"
+      ]
+    ],
+    [
+      "Day 008",
+      [
+        "Variable arity",
+        "Parameter contract",
+        "Batch submission"
       ]
     ]
   ],
@@ -1923,6 +2175,25 @@ window.DEEPRESEARCH_DATA={
         "career/day-007/setup/05-run-regression.ps1#L1-L5",
         "career/day-007/02-practice.md#L1-L6",
         "career/day-007/03-handover.md#L1-L6"
+      ]
+    },
+    {
+      "name": "Day 008 · Variable-arity methods, fixed-arity precedence and batch API convenience",
+      "ids": [
+        "career/day-008/01-contract.md#L1-L7",
+        "career/project/src/VarargsDemo.java#L1-L19",
+        "career/day-008/setup/01-run-varargs.ps1#L1-L3",
+        "career/project/fixtures/VarargsOrderDraft.java#L1-L3",
+        "career/day-008/setup/02-reproduce-order-error.ps1#L1-L2",
+        "career/project/src/VarargsOrderDemo.java#L1-L9",
+        "career/day-008/setup/03-verify-order-fix.ps1#L1-L3",
+        "career/project/src/BatchSubmissionService.java#L1-L14",
+        "career/project/src/BatchSubmissionDemo.java#L1-L16",
+        "career/day-008/setup/04-run-batch.ps1#L1-L4",
+        "career/project/src/BatchSubmissionTest.java#L1-L34",
+        "career/day-008/setup/05-regression.ps1#L1-L6",
+        "career/day-008/02-practice.md#L1-L7",
+        "career/day-008/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -2612,6 +2883,104 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-007/03-handover.md#L1-L6",
+      "to": "career/day-008/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/01-contract.md#L1-L7",
+      "to": "career/project/src/VarargsDemo.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/VarargsDemo.java#L1-L19",
+      "to": "career/day-008/setup/01-run-varargs.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/setup/01-run-varargs.ps1#L1-L3",
+      "to": "career/project/fixtures/VarargsOrderDraft.java#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/VarargsOrderDraft.java#L1-L3",
+      "to": "career/day-008/setup/02-reproduce-order-error.ps1#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/setup/02-reproduce-order-error.ps1#L1-L2",
+      "to": "career/project/src/VarargsOrderDemo.java#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/VarargsOrderDemo.java#L1-L9",
+      "to": "career/day-008/setup/03-verify-order-fix.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/setup/03-verify-order-fix.ps1#L1-L3",
+      "to": "career/project/src/BatchSubmissionService.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/BatchSubmissionService.java#L1-L14",
+      "to": "career/project/src/BatchSubmissionDemo.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/BatchSubmissionDemo.java#L1-L16",
+      "to": "career/day-008/setup/04-run-batch.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/setup/04-run-batch.ps1#L1-L4",
+      "to": "career/project/src/BatchSubmissionTest.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/BatchSubmissionTest.java#L1-L34",
+      "to": "career/day-008/setup/05-regression.ps1#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/setup/05-regression.ps1#L1-L6",
+      "to": "career/day-008/02-practice.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-008/02-practice.md#L1-L7",
+      "to": "career/day-008/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -2713,7 +3082,21 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/SubmissionTest.java#L1-L34",
     "career/day-007/setup/05-run-regression.ps1#L1-L5",
     "career/day-007/02-practice.md#L1-L6",
-    "career/day-007/03-handover.md#L1-L6"
+    "career/day-007/03-handover.md#L1-L6",
+    "career/day-008/01-contract.md#L1-L7",
+    "career/project/src/VarargsDemo.java#L1-L19",
+    "career/day-008/setup/01-run-varargs.ps1#L1-L3",
+    "career/project/fixtures/VarargsOrderDraft.java#L1-L3",
+    "career/day-008/setup/02-reproduce-order-error.ps1#L1-L2",
+    "career/project/src/VarargsOrderDemo.java#L1-L9",
+    "career/day-008/setup/03-verify-order-fix.ps1#L1-L3",
+    "career/project/src/BatchSubmissionService.java#L1-L14",
+    "career/project/src/BatchSubmissionDemo.java#L1-L16",
+    "career/day-008/setup/04-run-batch.ps1#L1-L4",
+    "career/project/src/BatchSubmissionTest.java#L1-L34",
+    "career/day-008/setup/05-regression.ps1#L1-L6",
+    "career/day-008/02-practice.md#L1-L7",
+    "career/day-008/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -2948,9 +3331,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 99,
-    "blocks": 99,
-    "steps": 99,
+    "files": 113,
+    "blocks": 113,
+    "steps": 113,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -3448,6 +3831,76 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 007 · Record the overloaded API delivery and next learning objective",
       "startStep": 99,
       "id": "career/day-007/03-handover.md#L1-L6"
+    },
+    {
+      "title": "Day 008 · Define the batch submission contract",
+      "startStep": 100,
+      "id": "career/day-008/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 008 · Implement varargs and fixed-arity overload examples",
+      "startStep": 101,
+      "id": "career/project/src/VarargsDemo.java#L1-L19"
+    },
+    {
+      "title": "Day 008 · Execute and trace seven varargs invocation cases",
+      "startStep": 102,
+      "id": "career/day-008/setup/01-run-varargs.ps1#L1-L3"
+    },
+    {
+      "title": "Day 008 · Create a negative fixture with misplaced varargs",
+      "startStep": 103,
+      "id": "career/project/fixtures/VarargsOrderDraft.java#L1-L3"
+    },
+    {
+      "title": "Day 008 · Capture the compiler error for varargs parameter order",
+      "startStep": 104,
+      "id": "career/day-008/setup/02-reproduce-order-error.ps1#L1-L2"
+    },
+    {
+      "title": "Day 008 · Correct the signature and exercise a required prefix argument",
+      "startStep": 105,
+      "id": "career/project/src/VarargsOrderDemo.java#L1-L9"
+    },
+    {
+      "title": "Day 008 · Verify the corrected varargs declaration and output",
+      "startStep": 106,
+      "id": "career/day-008/setup/03-verify-order-fix.ps1#L1-L3"
+    },
+    {
+      "title": "Day 008 · Implement a strict varargs batch preparation API",
+      "startStep": 107,
+      "id": "career/project/src/BatchSubmissionService.java#L1-L14"
+    },
+    {
+      "title": "Day 008 · Exercise array forwarding, defaults and typed null inputs",
+      "startStep": 108,
+      "id": "career/project/src/BatchSubmissionDemo.java#L1-L16"
+    },
+    {
+      "title": "Day 008 · Execute batch preparation and inspect both null cases",
+      "startStep": 109,
+      "id": "career/day-008/setup/04-run-batch.ps1#L1-L4"
+    },
+    {
+      "title": "Day 008 · Write twelve assertions for strict batch and varargs behavior",
+      "startStep": 110,
+      "id": "career/project/src/BatchSubmissionTest.java#L1-L34"
+    },
+    {
+      "title": "Day 008 · Execute twelve new and thirty-two earlier regression assertions",
+      "startStep": 111,
+      "id": "career/day-008/setup/05-regression.ps1#L1-L6"
+    },
+    {
+      "title": "Day 008 · Design independent varargs and strict-batch experiments",
+      "startStep": 112,
+      "id": "career/day-008/02-practice.md#L1-L7"
+    },
+    {
+      "title": "Day 008 · Record batch API delivery and learning review",
+      "startStep": 113,
+      "id": "career/day-008/03-handover.md#L1-L5"
     }
   ]
 };

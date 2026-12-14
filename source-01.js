@@ -295,5 +295,47 @@ window.DEEPRESEARCH_SOURCE_PARTS={
   },
   "career/day-007/03-handover.md": {
     "text": "Delivered: SurveySubmission, SubmissionService, runnable overload examples and negative compiler fixtures.\nDefault MANUAL applies only to source omission; raw numeric metadata stays mandatory.\nObserved two expected compiler failures and corrected executions.\n10 new assertions and 22 prior regression assertions passed.\nNo existing source changed; learner assessment pending.\nNext: variable-arity methods, fixed-arity precedence and batch API convenience.\n"
+  },
+  "career/day-008/01-contract.md": {
+    "text": "# ATSJ-008 — Batch submission convenience\nSupport zero, one, many survey arguments and an existing SurveyRecord array.\nUse MANUAL only when the source is omitted.\nValidate explicit source even for empty batches. Reject null arrays separately from null records.\nPreserve input order, metadata and existing single-record validation.\nReturn all prepared submissions or throw; no persistence or partial success response.\nKeep earlier filtering import behavior separate.\n"
+  },
+  "career/project/src/VarargsDemo.java": {
+    "text": "public class VarargsDemo {\n    static int total(int... counts) {\n        int sum = 0;\n        for (int count : counts) sum += count;\n        return sum;\n    }\n    static String choose(int count) { return \"fixed\"; }\n    static String choose(int... counts) { return \"varargs\"; }\n    public static void main(String[] args) {\n        int[] counts = {4, 6, 8};\n        System.out.println(\"Zero: \" + total());\n        System.out.println(\"One: \" + total(4));\n        System.out.println(\"Many: \" + total(4, 6, 8));\n        System.out.println(\"Array: \" + total(counts));\n        System.out.println(\"Choose one: \" + choose(4));\n        System.out.println(\"Choose many: \" + choose(4, 6));\n        System.out.println(\"Choose array: \" + choose(counts));\n    }\n}\n"
+  },
+  "career/day-008/setup/01-run-varargs.ps1": {
+    "text": "# From career/project; out directory available.\njavac -d out src/VarargsDemo.java\njava -cp out VarargsDemo\n"
+  },
+  "career/project/fixtures/VarargsOrderDraft.java": {
+    "text": "public class VarargsOrderDraft {\n    static void report(int... counts, String source) { }\n}\n"
+  },
+  "career/day-008/setup/02-reproduce-order-error.ps1": {
+    "text": "# From career/project; out directory available.\njavac -d out fixtures/VarargsOrderDraft.java\n"
+  },
+  "career/project/src/VarargsOrderDemo.java": {
+    "text": "public class VarargsOrderDemo {\n    static void report(String source, int... counts) {\n        System.out.println(source + \": \" + counts.length);\n    }\n    public static void main(String[] args) {\n        report(\"IMPORT\", 4, 6);\n        report(\"MANUAL\");\n    }\n}\n"
+  },
+  "career/day-008/setup/03-verify-order-fix.ps1": {
+    "text": "# From career/project; out directory available.\njavac -d out src/VarargsOrderDemo.java\njava -cp out VarargsOrderDemo\n"
+  },
+  "career/project/src/BatchSubmissionService.java": {
+    "text": "public final class BatchSubmissionService {\n    public static SurveySubmission[] prepareAll(SurveyRecord... records) {\n        return prepareAllFrom(\"MANUAL\", records);\n    }\n    public static SurveySubmission[] prepareAllFrom(String source, SurveyRecord... records) {\n        if (source == null || source.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        if (records == null) throw new IllegalArgumentException(\"MISSING_ARRAY\");\n        SurveySubmission[] result = new SurveySubmission[records.length];\n        for (int i = 0; i < records.length; i++) {\n            result[i] = SubmissionService.prepare(records[i], source);\n        }\n        return result;\n    }\n}\n"
+  },
+  "career/project/src/BatchSubmissionDemo.java": {
+    "text": "public class BatchSubmissionDemo {\n    public static void main(String[] args) {\n        SurveyRecord a = new SurveyRecord(\"SUR-501\", 4, 9L, 17.385, 78.4867);\n        SurveyRecord b = new SurveyRecord(\"SUR-502\", 2, 7L, -90, 180);\n        SurveyRecord[] inputs = {a, b};\n        for (SurveySubmission item : BatchSubmissionService.prepareAllFrom(\"IMPORT\", inputs)) {\n            System.out.println(item.getSurvey().getId() + \" | \" + item.getSource());\n        }\n        System.out.println(\"Default: \" + BatchSubmissionService.prepareAll(a)[0].getSource());\n        System.out.println(\"Empty: \" + BatchSubmissionService.prepareAll().length);\n        try { BatchSubmissionService.prepareAll((SurveyRecord[]) null); }\n        catch (IllegalArgumentException e) { System.out.println(\"Null array: \" + e.getMessage()); }\n        try { BatchSubmissionService.prepareAll(a, (SurveyRecord) null); }\n        catch (IllegalArgumentException e) { System.out.println(\"Null element: \" + e.getMessage()); }\n    }\n}\n"
+  },
+  "career/day-008/setup/04-run-batch.ps1": {
+    "text": "# From career/project; out directory available.\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/BatchSubmissionDemo.java\nls out/BatchSubmissionService.class out/BatchSubmissionDemo.class\njava -cp out BatchSubmissionDemo\n"
+  },
+  "career/project/src/BatchSubmissionTest.java": {
+    "text": "public class BatchSubmissionTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    private static void rejects(String expected, String source, SurveyRecord... records) {\n        try {\n            BatchSubmissionService.prepareAllFrom(source, records);\n            throw new AssertionError(\"Expected rejection: \" + expected);\n        } catch (IllegalArgumentException e) {\n            check(expected, expected.equals(e.getMessage()));\n        }\n    }\n    public static void main(String[] args) {\n        SurveyRecord a = new SurveyRecord(\"SUR-501\", 4, 9L, 17.385, 78.4867);\n        SurveyRecord b = new SurveyRecord(\"SUR-502\", 2, 7L, -90, 180);\n        SurveyRecord[] inputs = {a, b};\n        SurveySubmission[] result = BatchSubmissionService.prepareAllFrom(\"IMPORT\", inputs);\n        check(\"zero arguments\", BatchSubmissionService.prepareAll().length == 0);\n        check(\"one argument default\", BatchSubmissionService.prepareAll(a)[0].getSource().equals(\"MANUAL\"));\n        check(\"multiple arguments\", BatchSubmissionService.prepareAll(a, b).length == 2);\n        check(\"array order\", result.length == 2 && result[0].getSurvey().getId().equals(\"SUR-501\")\n                && result[1].getSurvey().getId().equals(\"SUR-502\"));\n        check(\"explicit source\", result[0].getSource().equals(\"IMPORT\") && result[1].getSource().equals(\"IMPORT\"));\n        check(\"input unchanged\", inputs[0] == a && inputs[1] == b);\n        check(\"coordinate preserved\", result[0].getSurvey().getLatitude() == 17.385);\n        rejects(\"INVALID_SOURCE\", \" \");\n        rejects(\"INVALID_SOURCE\", null, a);\n        rejects(\"MISSING_ARRAY\", \"IMPORT\", (SurveyRecord[]) null);\n        rejects(\"MISSING_RECORD\", \"IMPORT\", a, (SurveyRecord) null);\n        rejects(\"INVALID_LATITUDE\", \"IMPORT\", a, new SurveyRecord(\"X\", 1, 0L, 91, 0));\n        System.out.println(\"12 checks passed\");\n    }\n}\n"
+  },
+  "career/day-008/setup/05-regression.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/BatchSubmissionTest.java src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\njava -cp out BatchSubmissionTest\njava -cp out SubmissionTest\njava -cp out AcceptedSurveyTest\njava -cp out FullSurveyBatchTest\n"
+  },
+  "career/day-008/02-practice.md": {
+    "text": "Use new valid records with distinct IDs and coordinates.\nPredict then execute prepareAll(), prepareAll(a), prepareAll(a,b,c), and prepareAll(existingArray).\nCompare typed null array with a one-element array containing null.\nTry empty and blank source with zero records.\nCreate a separate varargs declaration with a required trailing argument, then fix its order.\nAdd an independent test that a valid first element followed by an invalid second element throws without returning an array.\nCapture actual outputs and exit codes.\n"
+  },
+  "career/day-008/03-handover.md": {
+    "text": "Delivered: VarargsDemo, negative order fixture, corrected order example, BatchSubmissionService, demo and tests.\nVerified: seven invocation results, compiler diagnostic and correction, null-array vs null-record output, twelve new checks and thirty-two previous checks.\nDesign: strict fail-fast local preparation; explicit source required for prepareAllFrom; no database or external side effects.\nNext: enums and controlled source categories.\nLearner assessment pending.\n"
   }
 };

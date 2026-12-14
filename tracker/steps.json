@@ -889,5 +889,131 @@
     "day": 7,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the batch submission contract",
+    "step": 100,
+    "path": "career/day-008/01-contract.md",
+    "day": 8,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement varargs and fixed-arity overload examples",
+    "step": 101,
+    "path": "career/project/src/VarargsDemo.java",
+    "day": 8,
+    "time": "09:30",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute and trace seven varargs invocation cases",
+    "step": 102,
+    "path": "career/day-008/setup/01-run-varargs.ps1",
+    "day": 8,
+    "time": "10:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a negative fixture with misplaced varargs",
+    "step": 103,
+    "path": "career/project/fixtures/VarargsOrderDraft.java",
+    "day": 8,
+    "time": "10:50",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Capture the compiler error for varargs parameter order",
+    "step": 104,
+    "path": "career/day-008/setup/02-reproduce-order-error.ps1",
+    "day": 8,
+    "time": "11:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct the signature and exercise a required prefix argument",
+    "step": 105,
+    "path": "career/project/src/VarargsOrderDemo.java",
+    "day": 8,
+    "time": "11:35",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Verify the corrected varargs declaration and output",
+    "step": 106,
+    "path": "career/day-008/setup/03-verify-order-fix.ps1",
+    "day": 8,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement a strict varargs batch preparation API",
+    "step": 107,
+    "path": "career/project/src/BatchSubmissionService.java",
+    "day": 8,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise array forwarding, defaults and typed null inputs",
+    "step": 108,
+    "path": "career/project/src/BatchSubmissionDemo.java",
+    "day": 8,
+    "time": "13:50",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute batch preparation and inspect both null cases",
+    "step": 109,
+    "path": "career/day-008/setup/04-run-batch.ps1",
+    "day": 8,
+    "time": "14:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write twelve assertions for strict batch and varargs behavior",
+    "step": 110,
+    "path": "career/project/src/BatchSubmissionTest.java",
+    "day": 8,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute twelve new and thirty-two earlier regression assertions",
+    "step": 111,
+    "path": "career/day-008/setup/05-regression.ps1",
+    "day": 8,
+    "time": "15:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Design independent varargs and strict-batch experiments",
+    "step": 112,
+    "path": "career/day-008/02-practice.md",
+    "day": 8,
+    "time": "16:15",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record batch API delivery and learning review",
+    "step": 113,
+    "path": "career/day-008/03-handover.md",
+    "day": 8,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

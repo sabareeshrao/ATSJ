@@ -823,6 +823,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Hi Arjun,\nThe overloaded submission API and constructor chain are available. The two compiler failures and their corrections are recorded. Ten new and 22 prior assertions passed; source and coordinate contracts are preserved. Independent practice is pending.\nRegards,\nGraduate Developer",
       "to": "Arjun; CC: Priya, Rahul",
       "relatedAction": "Record the overloaded API delivery and next learning objective"
+    },
+    {
+      "id": "COM-065",
+      "day": 8,
+      "step": 100,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up",
+      "body": "Add a convenient batch preparation API without changing the existing single-record or filtering import contracts.",
+      "to": "Engineering team",
+      "relatedAction": "Define the batch submission contract"
+    },
+    {
+      "id": "COM-066",
+      "day": 8,
+      "step": 100,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-008 batch contract",
+      "body": "Hi,\nZero records are valid. An explicitly blank or null source must fail even for an empty batch. Reject a null array separately from a null record. Return all prepared submissions or throw; do not persist anything yet.\nThanks,\nSneha",
+      "to": "You; CC: Arjun, Rahul",
+      "relatedAction": "Define the batch submission contract"
+    },
+    {
+      "id": "COM-067",
+      "day": 8,
+      "step": 104,
+      "time": "11:15",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Compiler finding",
+      "body": "The declaration failed because the variable-arity parameter is not last. Preserve this negative fixture outside src and demonstrate the corrected required-prefix signature.",
+      "to": "Engineering team",
+      "relatedAction": "Capture the compiler error for varargs parameter order"
+    },
+    {
+      "id": "COM-068",
+      "day": 8,
+      "step": 107,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "API review",
+      "body": "Use prepareAll for the default source and prepareAllFrom for explicit source. Keep the strict batch contract separate from the filtering import and reuse the single-record preparation method.",
+      "to": "Engineering team",
+      "relatedAction": "Implement a strict varargs batch preparation API"
+    },
+    {
+      "id": "COM-069",
+      "day": 8,
+      "step": 109,
+      "time": "14:25",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Null-input evidence",
+      "body": "The actual run returned MISSING_ARRAY for a typed null array and MISSING_RECORD for a null element after a valid record. Preserve both cases in the regression suite.",
+      "to": "Engineering team",
+      "relatedAction": "Execute batch preparation and inspect both null cases"
+    },
+    {
+      "id": "COM-070",
+      "day": 8,
+      "step": 110,
+      "time": "15:00",
+      "channel": "Outlook",
+      "from": "qa",
+      "subject": "Batch regression requirements",
+      "body": "Hi,\nVerify zero, one, multiple and array inputs, input order and unchanged references, source validation on empty input, and failure after a valid record. Rerun the three earlier suites.\nRahul",
+      "to": "You; CC: Priya",
+      "relatedAction": "Write twelve assertions for strict batch and varargs behavior"
+    },
+    {
+      "id": "COM-071",
+      "day": 8,
+      "step": 111,
+      "time": "15:35",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Reference checks",
+      "body": "Twelve new assertions and thirty-two earlier assertions passed. The negative compiler fixture remains isolated from the normal build.",
+      "to": "Engineering team",
+      "relatedAction": "Execute twelve new and thirty-two earlier regression assertions"
+    },
+    {
+      "id": "COM-072",
+      "day": 8,
+      "step": 113,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 008 status — ATSJ-008",
+      "body": "Hi Arjun,\nThe strict variable-arity batch API, diagnostic fixture and corrected examples are complete. All 44 reference assertions passed. Independent local practice is pending. Next: controlled source categories.\nRegards,\nGraduate Developer",
+      "to": "Arjun; CC: Priya, Rahul",
+      "relatedAction": "Record batch API delivery and learning review"
     }
   ]
 };
