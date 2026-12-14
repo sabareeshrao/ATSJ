@@ -1,0 +1,3 @@
+# Mentor formatting audit
+
+Checked all 56 current mentor narratives. The formatter identifies 52 standalone code blocks across 24 lessons. All 56 narrations preserve their non-whitespace characters exactly. Day 001 JDK selection contains three separate command blocks; the first Java class contains three separate syntax examples; the indexed-loop snippet preserves indentation. Embedded source expressions and technical tokens use inline code styling. Future fenced examples are supported. No replay numbering, code, skill IDs or original questions were changed. Browser rendering remains unverified.

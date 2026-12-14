@@ -43,3 +43,8 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] Every action explains its purpose, unfamiliar syntax, execution order, concrete behavior and next dependency at a beginner-accessible level.
 - [ ] Commands explain executable names, flags, parameters, paths and responses; code explains new keywords, punctuation, expressions, data flow, control flow and common mistakes.
 - [ ] Split complex implementations into meaningful logical stages when needed for understanding; do not impose an artificial low step count. Preserve link migrations and evidence. No file-opening-only steps.
+
+## Mentor visual formatting
+
+- [ ] Standalone commands and code examples use separate styled code blocks; inline syntax is distinguishable from explanatory text.
+- [ ] Multiline code indentation, mentor font adjustment, scrolling and resizable window remain intact. No clipped commands, unformatted walls of text or unsafe HTML injection.
