@@ -244,5 +244,56 @@ window.DEEPRESEARCH_SOURCE_PARTS={
   },
   "career/day-006/03-handover.md": {
     "text": "Delivered: AcceptedSurvey, accessor demo, compact accepted-object import, integration example and tests.\nReference evidence: private field access rejected at compile time; accessor correction executed successfully.\nTwelve new assertions passed; ten prior Day 005 assertions passed again.\nRaw model and older source files preserved. Valid imports are checked twice; returned arrays remain mutable.\nLearner assessment pending.\nNext: method and constructor overloading, explicit defaults and reusable API design.\n"
+  },
+  "career/day-007/01-contract.md": {
+    "text": "# ATSJ-007 — Overloaded submission API\nKeep SurveyRecord, AcceptedSurvey and previous validators unchanged.\nA submission contains one AcceptedSurvey and a source label.\nIf omitted, source defaults to MANUAL. An explicit source must be non-null and non-blank.\nNever invent missing coordinates or numeric survey metadata.\nProvide one-argument and two-argument constructors and prepare methods.\nUse isolated overload-resolution fixtures, then run regression suites.\n"
+  },
+  "career/project/src/SurveySubmission.java": {
+    "text": "public final class SurveySubmission {\n    private final AcceptedSurvey survey;\n    private final String source;\n\n    public SurveySubmission(AcceptedSurvey survey) {\n        this(survey, \"MANUAL\");\n    }\n    public SurveySubmission(AcceptedSurvey survey, String source) {\n        if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        if (source == null || source.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        this.survey = survey;\n        this.source = source;\n    }\n    public AcceptedSurvey getSurvey() { return survey; }\n    public String getSource() { return source; }\n}\n"
+  },
+  "career/project/src/SubmissionService.java": {
+    "text": "public final class SubmissionService {\n    public static SurveySubmission prepare(SurveyRecord raw) {\n        return new SurveySubmission(AcceptedSurvey.from(raw));\n    }\n    public static SurveySubmission prepare(SurveyRecord raw, String source) {\n        return new SurveySubmission(AcceptedSurvey.from(raw), source);\n    }\n}\n"
+  },
+  "career/project/src/SubmissionDemo.java": {
+    "text": "public class SubmissionDemo {\n    public static void main(String[] args) {\n        SurveyRecord raw = new SurveyRecord(\"SUR-401\", 4, 9L, 17.385, 78.4867);\n        SurveySubmission manual = SubmissionService.prepare(raw);\n        SurveySubmission imported = SubmissionService.prepare(raw, \"IMPORT\");\n        System.out.println(manual.getSurvey().getId() + \" | \" + manual.getSource());\n        System.out.println(imported.getSurvey().getId() + \" | \" + imported.getSource());\n        System.out.println(\"Average: \" + imported.getSurvey().averageBytes());\n        System.out.println(\"Latitude: \" + imported.getSurvey().getLatitude());\n    }\n}\n"
+  },
+  "career/day-007/setup/01-run-submissions.ps1": {
+    "text": "# From career/project; out directory available.\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/SubmissionDemo.java\nls out/SubmissionService.class out/SurveySubmission.class\njava -cp out SubmissionDemo\n"
+  },
+  "career/project/src/OverloadResolution.java": {
+    "text": "public class OverloadResolution {\n    static String select(int value) { return \"int\"; }\n    static String select(long value) { return \"long\"; }\n    static String select(Integer value) { return \"Integer\"; }\n    static String widen(long value) { return \"long\"; }\n    static String widen(Integer value) { return \"Integer\"; }\n    static String describe(Object value) { return \"Object\"; }\n    static String describe(String value) { return \"String\"; }\n\n    public static void main(String[] args) {\n        short small = 4;\n        Integer boxed = 4;\n        Object text = \"SUR-401\";\n        System.out.println(\"int literal: \" + select(4));\n        System.out.println(\"long literal: \" + select(4L));\n        System.out.println(\"short: \" + select(small));\n        System.out.println(\"wrapper: \" + select(boxed));\n        System.out.println(\"widen or box: \" + widen(4));\n        System.out.println(\"null: \" + describe(null));\n        System.out.println(\"Object variable: \" + describe(text));\n    }\n}\n"
+  },
+  "career/day-007/setup/02-run-resolution.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/OverloadResolution.java\njava -cp out OverloadResolution\n"
+  },
+  "career/project/fixtures/ReturnOnlyDraft.java": {
+    "text": "public class ReturnOnlyDraft {\n    static int count() { return 1; }\n    static long count() { return 1L; }\n}\n"
+  },
+  "career/project/fixtures/AmbiguousNullDraft.java": {
+    "text": "public class AmbiguousNullDraft {\n    static String label(String value) { return \"String\"; }\n    static String label(Integer value) { return \"Integer\"; }\n    public static void main(String[] args) {\n        System.out.println(label(null));\n    }\n}\n"
+  },
+  "career/day-007/setup/03-reproduce-errors.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out fixtures/ReturnOnlyDraft.java\njavac -cp out -d out fixtures/AmbiguousNullDraft.java\n"
+  },
+  "career/project/src/ReturnTypeDemo.java": {
+    "text": "public class ReturnTypeDemo {\n    static int count() { return 1; }\n    static long countAsLong() { return 1L; }\n    public static void main(String[] args) {\n        System.out.println(\"int result: \" + count());\n        System.out.println(\"long result: \" + countAsLong());\n    }\n}\n"
+  },
+  "career/project/src/ExplicitNullDemo.java": {
+    "text": "public class ExplicitNullDemo {\n    static String label(String value) { return \"String\"; }\n    static String label(Integer value) { return \"Integer\"; }\n    public static void main(String[] args) {\n        System.out.println(label((String) null));\n        System.out.println(label((Integer) null));\n    }\n}\n"
+  },
+  "career/day-007/setup/04-verify-corrections.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/ReturnTypeDemo.java src/ExplicitNullDemo.java\njava -cp out ReturnTypeDemo\njava -cp out ExplicitNullDemo\n"
+  },
+  "career/project/src/SubmissionTest.java": {
+    "text": "public class SubmissionTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    private static void checkRejection(String expected, SurveyRecord raw, String source) {\n        try {\n            SubmissionService.prepare(raw, source);\n            throw new AssertionError(\"Expected rejection: \" + expected);\n        } catch (IllegalArgumentException e) {\n            check(expected, expected.equals(e.getMessage()));\n        }\n    }\n    public static void main(String[] args) {\n        SurveyRecord raw = new SurveyRecord(\"SUR-401\", 4, 9L, 17.385, 78.4867);\n        AcceptedSurvey survey = AcceptedSurvey.from(raw);\n        check(\"constructor default\", new SurveySubmission(survey).getSource().equals(\"MANUAL\"));\n        check(\"constructor explicit\", new SurveySubmission(survey, \"IMPORT\").getSource().equals(\"IMPORT\"));\n        SurveySubmission implicit = SubmissionService.prepare(raw);\n        SurveySubmission explicit = SubmissionService.prepare(raw, \"MANUAL\");\n        check(\"overload defaults agree\", implicit.getSource().equals(explicit.getSource()));\n        check(\"explicit source preserved\", SubmissionService.prepare(raw, \"IMPORT\").getSource().equals(\"IMPORT\"));\n        check(\"coordinate preserved\", implicit.getSurvey().getLatitude() == 17.385);\n        check(\"fractional average\", implicit.getSurvey().averageBytes() == 2.25);\n        checkRejection(\"INVALID_SOURCE\", raw, \" \");\n        checkRejection(\"INVALID_SOURCE\", raw, null);\n        boolean missing = false;\n        try { new SurveySubmission(null); }\n        catch (IllegalArgumentException e) { missing = \"MISSING_ACCEPTED_SURVEY\".equals(e.getMessage()); }\n        check(\"missing accepted survey\", missing);\n        checkRejection(\"INVALID_LATITUDE\", new SurveyRecord(\"X\", 1, 0L, 91, 0), \"MANUAL\");\n        System.out.println(\"10 checks passed\");\n    }\n}\n"
+  },
+  "career/day-007/setup/05-run-regression.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\njava -cp out SubmissionTest\njava -cp out AcceptedSurveyTest\njava -cp out FullSurveyBatchTest\n"
+  },
+  "career/day-007/02-practice.md": {
+    "text": "Create a separate caller for a new valid survey with count 8 and bytes 11.\nCompare prepare(raw) with prepare(raw, \"MANUAL\") and prepare(raw, \"PARTNER\").\nTest an explicit empty source and a raw record with an invalid coordinate.\nPredict overload selection for a byte variable, an int literal and an Object variable.\nCreate two temporary unrelated-reference overloads and reproduce a null ambiguity.\nKeep negative fixtures out of src/; capture command, actual output, exit code and interpretation.\n"
+  },
+  "career/day-007/03-handover.md": {
+    "text": "Delivered: SurveySubmission, SubmissionService, runnable overload examples and negative compiler fixtures.\nDefault MANUAL applies only to source omission; raw numeric metadata stays mandatory.\nObserved two expected compiler failures and corrected executions.\n10 new assertions and 22 prior regression assertions passed.\nNo existing source changed; learner assessment pending.\nNext: variable-arity methods, fixed-arity precedence and batch API convenience.\n"
   }
 };

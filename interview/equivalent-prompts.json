@@ -47,5 +47,14 @@
       219
     ],
     "reason": "Related yes/how immutable-class prompts share a complete explanation; both original wordings retained."
+  },
+  {
+    "canonical": 142,
+    "ids": [
+      142,
+      144,
+      2055
+    ],
+    "reason": "Return-type-only overload prompts share one explanation; original wordings retained."
   }
 ]

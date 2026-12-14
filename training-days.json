@@ -64,5 +64,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 8
+  },
+  {
+    "day": 7,
+    "title": "Method and constructor overloading, explicit defaults and reusable API design",
+    "start": 83,
+    "end": 99,
+    "actions": 17,
+    "questions": 10,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
   }
 ]

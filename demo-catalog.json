@@ -654,5 +654,141 @@
     "path": "career/day-006/03-handover.md",
     "day": 6,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define an explicit default for submission metadata",
+    "step": 83,
+    "path": "career/day-007/01-contract.md",
+    "day": 7,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Overload constructors and delegate default initialization",
+    "step": 84,
+    "path": "career/project/src/SurveySubmission.java",
+    "day": 7,
+    "time": "09:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose overloaded preparation methods with a common validation boundary",
+    "step": 85,
+    "path": "career/project/src/SubmissionService.java",
+    "day": 7,
+    "time": "10:05"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a caller exercising implicit and explicit source choices",
+    "step": 86,
+    "path": "career/project/src/SubmissionDemo.java",
+    "day": 7,
+    "time": "10:45"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and observe both submission overloads",
+    "step": 87,
+    "path": "career/day-007/setup/01-run-submissions.ps1",
+    "day": 7,
+    "time": "11:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Trace exact matches, widening, boxing and reference specificity",
+    "step": 88,
+    "path": "career/project/src/OverloadResolution.java",
+    "day": 7,
+    "time": "11:45"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute and interpret seven overload-selection cases",
+    "step": 89,
+    "path": "career/day-007/setup/02-run-resolution.ps1",
+    "day": 7,
+    "time": "12:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct an invalid return-type-only overload",
+    "step": 90,
+    "path": "career/project/fixtures/ReturnOnlyDraft.java",
+    "day": 7,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct an ambiguous null call between unrelated types",
+    "step": 91,
+    "path": "career/project/fixtures/AmbiguousNullDraft.java",
+    "day": 7,
+    "time": "13:25"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Reproduce both compiler failures and distinguish their causes",
+    "step": 92,
+    "path": "career/day-007/setup/03-reproduce-errors.ps1",
+    "day": 7,
+    "time": "13:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct conflicting signatures with descriptive method names",
+    "step": 93,
+    "path": "career/project/src/ReturnTypeDemo.java",
+    "day": 7,
+    "time": "14:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Resolve nullable overload calls with explicit reference casts",
+    "step": 94,
+    "path": "career/project/src/ExplicitNullDemo.java",
+    "day": 7,
+    "time": "14:35"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and run both corrected overload experiments",
+    "step": 95,
+    "path": "career/day-007/setup/04-verify-corrections.ps1",
+    "day": 7,
+    "time": "14:55"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test overload equivalence, preserved metadata and explicit rejection",
+    "step": 96,
+    "path": "career/project/src/SubmissionTest.java",
+    "day": 7,
+    "time": "15:15"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute submission checks and both earlier regression suites",
+    "step": 97,
+    "path": "career/day-007/setup/05-run-regression.ps1",
+    "day": 7,
+    "time": "15:45"
+  },
+  {
+    "app": "Workspace",
+    "title": "Design independent overload and default-policy exercises",
+    "step": 98,
+    "path": "career/day-007/02-practice.md",
+    "day": 7,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record the overloaded API delivery and next learning objective",
+    "step": 99,
+    "path": "career/day-007/03-handover.md",
+    "day": 7,
+    "time": "17:00"
   }
 ]

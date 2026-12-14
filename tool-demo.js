@@ -2931,6 +2931,549 @@ window.ATSJ_DEMO={
     "day": 6,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D007-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Submission API",
+    "path": "career/day-007/01-contract.md",
+    "title": "Define an explicit default for submission metadata",
+    "body": "# ATSJ-007 — Overloaded submission API\nKeep SurveyRecord, AcceptedSurvey and previous validators unchanged.\nA submission contains one AcceptedSurvey and a source label.\nIf omitted, source defaults to MANUAL. An explicit source must be non-null and non-blank.\nNever invent missing coordinates or numeric survey metadata.\nProvide one-argument and two-argument constructors and prepare methods.\nUse isolated overload-resolution fixtures, then run regression suites.",
+    "te": "Day 006 లో raw survey record ని validated AcceptedSurvey object గా మార్చాం. ఇప్పుడు survey processing request ఎక్కడి నుంచి వచ్చిందో source label కూడా తెలుసుకోవాలి. Analyst manual entry చేస్తే MANUAL; external file import workflow అయితే IMPORT. Existing AcceptedSurvey class లో unrelated request information కలపకుండా SurveySubmission అనే wrapper object create చేస్తాం. Wrapper అంటే ఇక్కడ ఇంకో object reference తో additional metadata ని కలిపే class; Integer wrapper అనే language concept తో confuse అవ్వొద్దు.\n\nDefault value అంటే caller optional choice ఇవ్వనప్పుడు documented value use చేయడం. Source label ఇవ్వకపోతే MANUAL అనే business decision. కానీ null లేదా whitespace explicitly ఇచ్చినా silently MANUAL గా convert చేయకూడదు. Omission మరియు invalid input వేరు. Latitude, longitude, count, bytes mandatory: location తెలియకపోతే 0,0 అని default చేయడం geographic meaning మార్చేస్తుంది.\n\nJava ordinary method parameters కి default argument declaration syntax లేదు. Same name తో different parameter lists declare చేసి convenience entry point ఇవ్వొచ్చు. దాన్నే overloading అంటాం. Constructor కూడా overload చేయొచ్చు. ఈరోజు goal fewer repeated validation rules, clearer API, predictable compile-time selection; inheritance లేదా overriding ఇప్పుడే అవసరం లేదు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 83,
+    "day": 7,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D007-A02": {
+    "time": "09:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Submission API",
+    "path": "career/project/src/SurveySubmission.java",
+    "title": "Overload constructors and delegate default initialization",
+    "body": "public final class SurveySubmission {\n    private final AcceptedSurvey survey;\n    private final String source;\n\n    public SurveySubmission(AcceptedSurvey survey) {\n        this(survey, \"MANUAL\");\n    }\n    public SurveySubmission(AcceptedSurvey survey, String source) {\n        if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        if (source == null || source.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        this.survey = survey;\n        this.source = source;\n    }\n    public AcceptedSurvey getSurvey() { return survey; }\n    public String getSource() { return source; }\n}",
+    "te": "AcceptedSurvey ఇప్పటికే validated. Submission కి source అనే కొత్త field మాత్రమే add చేయాలి. Day 006 private final design reuse చేస్తాం.\n\n```java\nprivate final AcceptedSurvey survey;\nprivate final String source;\n```\n\nsurvey field type AcceptedSurvey, కాబట్టి raw SurveyRecord direct గా assign చేయలేం. source String. Fields private; getters ద్వారా read. రెండూ final, underlying AcceptedSurvey and String immutable API ద్వారా state change కాదు.\n\n```java\npublic SurveySubmission(AcceptedSurvey survey) {\n    this(survey, \"MANUAL\");\n}\n```\n\nఇది one-argument constructor. this(...) అంటే current object మీద another constructor call; this.survey అంటే field access, రెండూ different syntax. Java 21 లో explicit constructor invocation first statement గా ఉండాలి. survey reference మరియు \"MANUAL\" రెండు arguments కాబట్టి two-parameter constructor select అవుతుంది. కొత్త రెండో object create చేయడం కాదు; అదే object initialization delegate అవుతోంది.\n\n```java\npublic SurveySubmission(AcceptedSurvey survey, String source) {\n    if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n    if (source == null || source.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    this.survey = survey;\n    this.source = source;\n}\n```\n\nఈ constructor canonical initialization path. survey null అయితే first guard; source null అయితే || short-circuit ద్వారా isBlank skip. Valid values ఉన్నప్పుడు మాత్రమే final fields initialize. Both overloads same checks పొందుతాయి. One-argument లో source validation duplicate చేయలేదు. Constructor name class name తో same, return type లేదు. Parameter count/type ద్వారా distinguish. this(...) recursion చేస్తే compiler reject; chain చివర concrete initialization ఉండాలి. Public constructor ఉన్నా AcceptedSurvey type boundary maintain అవుతుంది. Getters getSurvey(), getSource() values return చేస్తాయి; source label set చేసిన తర్వాత mutate చేయలేం.",
+    "qs": [
+      [
+        75,
+        "Yes. Constructors can have distinct parameter lists. SurveySubmission(AcceptedSurvey) delegates to SurveySubmission(AcceptedSurvey, String) using this(...), centralizing validation and default initialization."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 84,
+    "day": 7,
+    "screen": "IntelliJ IDEA / SurveySubmission.java",
+    "questions": [
+      {
+        "id": 75,
+        "code": "Q0075",
+        "question": "Can a Constructor be overloaded?",
+        "answer": "Yes. Constructors can have distinct parameter lists. SurveySubmission(AcceptedSurvey) delegates to SurveySubmission(AcceptedSurvey, String) using this(...), centralizing validation and default initialization.",
+        "day": 7,
+        "step": 84,
+        "action": "D007-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SurveySubmission.java"
+      }
+    ]
+  },
+  "D007-A03": {
+    "time": "10:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Submission API",
+    "path": "career/project/src/SubmissionService.java",
+    "title": "Expose overloaded preparation methods with a common validation boundary",
+    "body": "public final class SubmissionService {\n    public static SurveySubmission prepare(SurveyRecord raw) {\n        return new SurveySubmission(AcceptedSurvey.from(raw));\n    }\n    public static SurveySubmission prepare(SurveyRecord raw, String source) {\n        return new SurveySubmission(AcceptedSurvey.from(raw), source);\n    }\n}",
+    "te": "Caller కి raw SurveyRecord ఉంటుంది; AcceptedSurvey.from(raw) call చేసి తరువాత submission constructor call చేయడం ప్రతి caller responsibility కాకూడదు. SubmissionService రెండు convenient entry points ఇస్తుంది.\n\n```java\npublic static SurveySubmission prepare(SurveyRecord raw) {\n    return new SurveySubmission(AcceptedSurvey.from(raw));\n}\n```\n\npublic API; static కాబట్టి service object create చేయకుండా call చేయగలం. Return type SurveySubmission. Method పేరు prepare; parameter list లో SurveyRecord raw ఒక్కటి. Return expression లో innermost AcceptedSurvey.from(raw) first evaluate అవుతుంది. Invalid raw అయితే factory exception; outer new SurveySubmission constructor execute కాదు. Valid అయితే one-argument constructor source default తీసుకుంటుంది.\n\n```java\npublic static SurveySubmission prepare(SurveyRecord raw, String source) {\n    return new SurveySubmission(AcceptedSurvey.from(raw), source);\n}\n```\n\nSecond declaration same method name, కానీ second parameter String additional. Compiler call వద్ద argument count and types compare చేస్తుంది. prepare(raw) first; prepare(raw,\"IMPORT\") second. Source value null explicitly ఇచ్చినా two-argument overload select అవుతుంది; constructor reject చేస్తుంది. Argument omitted vs argument null concept clear.\n\nMethod signature లో method name + parameter types relevant; parameter variable name మార్చినా different signature కాదు. Return type alone change కూడా overload కాదు. Two methods return same type ఉన్నా valid. Validation rules AcceptedSurvey.from లోనే ఉన్నాయి; source default constructor లో ఒక్కచోట. API design లో callers కి convenience ఇస్తూ invariant ఒక్క path లో maintain చేయడం ముఖ్యం.",
+    "qs": [
+      [
+        139,
+        "Method overloading declares methods with the same name and different parameter lists. SubmissionService.prepare(SurveyRecord) and prepare(SurveyRecord, String) are examples. The compiler selects an applicable overload from the arguments."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 85,
+    "day": 7,
+    "screen": "IntelliJ IDEA / SubmissionService.java",
+    "questions": [
+      {
+        "id": 139,
+        "code": "Q0139",
+        "question": "Do you know about method overloading?",
+        "answer": "Method overloading declares methods with the same name and different parameter lists. SubmissionService.prepare(SurveyRecord) and prepare(SurveyRecord, String) are examples. The compiler selects an applicable overload from the arguments.",
+        "day": 7,
+        "step": 85,
+        "action": "D007-A03",
+        "status": "introduced",
+        "evidence": "career/project/src/SubmissionService.java"
+      }
+    ]
+  },
+  "D007-A04": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Submission API",
+    "path": "career/project/src/SubmissionDemo.java",
+    "title": "Build a caller exercising implicit and explicit source choices",
+    "body": "public class SubmissionDemo {\n    public static void main(String[] args) {\n        SurveyRecord raw = new SurveyRecord(\"SUR-401\", 4, 9L, 17.385, 78.4867);\n        SurveySubmission manual = SubmissionService.prepare(raw);\n        SurveySubmission imported = SubmissionService.prepare(raw, \"IMPORT\");\n        System.out.println(manual.getSurvey().getId() + \" | \" + manual.getSource());\n        System.out.println(imported.getSurvey().getId() + \" | \" + imported.getSource());\n        System.out.println(\"Average: \" + imported.getSurvey().averageBytes());\n        System.out.println(\"Latitude: \" + imported.getSurvey().getLatitude());\n    }\n}",
+    "te": "ఇప్పుడు API ఉపయోగించే caller రాస్తున్నాం. SurveyRecord raw variable ఒక raw input reference. SUR-401 ID, count4, bytes9, actual coordinates 17.385,78.4867. Day 006 model validation reuse.\n\n```java\nSurveySubmission manual = SubmissionService.prepare(raw);\nSurveySubmission imported = SubmissionService.prepare(raw, \"IMPORT\");\n```\n\nFirst call argument count1. Compiler prepare(SurveyRecord) resolve చేస్తుంది. Inside from() validated AcceptedSurvey create చేసి constructor this(survey,\"MANUAL\") ద్వారా source initialize చేస్తుంది. Second call argument count2, String literal IMPORT. Explicit source override కాదు: different overload, caller choice. Two submission objects separate; raw same reference అయినా each factory creates its accepted representation.\n\n```java\nSystem.out.println(manual.getSurvey().getId() + \" | \" + manual.getSource());\n```\n\nChained method calls ఎలా read చేయాలి? manual.getSurvey() AcceptedSurvey reference return చేస్తుంది. ఆ result మీద getId() call String SUR-401 ఇస్తుంది. manual.getSource() MANUAL. + operator labels concatenate చేస్తుంది. Imported case IMPORT. Next averageBytes() old numeric behavior 9/4 → 2.25. getLatitude() actual 17.385 unchanged. ఇవి predictions. Source default మాత్రమే effect; coordinates invent చేయలేదు. Next command run చేసి observable evidence తో compare చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 86,
+    "day": 7,
+    "screen": "IntelliJ IDEA / SubmissionDemo.java",
+    "questions": []
+  },
+  "D007-A05": {
+    "time": "11:15",
+    "app": "PowerShell",
+    "domain": "Submission API",
+    "path": "career/day-007/setup/01-run-submissions.ps1",
+    "title": "Compile and observe both submission overloads",
+    "body": "# From career/project; out directory available.\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/SubmissionDemo.java\nls out/SubmissionService.class out/SurveySubmission.class\njava -cp out SubmissionDemo",
+    "te": "ఇప్పుడు model, service, caller compile/run చేసి constructor chaining and method overload behavior verify చేస్తున్నాం.\n\n```powershell\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/SubmissionDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\njavac కి old dependencies మరియు new classes explicit గా ఇచ్చాం. -d out bytecode destination. Exit0, stdout/stderr empty అంటే compile successful. Linux ls command two generated classes ఉందని చూపిస్తోంది; Windows PowerShell ls alias output format వేరుగా ఉండవచ్చు.\n\n```powershell\nls out/SubmissionService.class out/SurveySubmission.class\n```\n```text\nout/SubmissionService.class\nout/SurveySubmission.class\nExit code: 0\n```\n\n```powershell\njava -cp out SubmissionDemo\n```\n```text\nSUR-401 | MANUAL\nSUR-401 | IMPORT\nAverage: 2.25\nLatitude: 17.385\nExit code: 0\n```\n\nFirst output SUR-401 | MANUAL: one-argument constructor this(...) default path correct. Second SUR-401 | IMPORT: two-argument source preserve అయింది. Average 2.25 అంటే AcceptedSurvey arithmetic utility integer division కాకుండా fraction retain చేసింది. Latitude 17.385 అంటే convenience overload actual metadata మార్చలేదు. Exit0; exception లేదు. ఈ reference execution Linux OpenJDK 21.0.12.1; PowerShell and IntelliJ interface replay. ఇప్పటివరకు overloads argument count ద్వారా select అయ్యాయి. Same count, different types ఉంటే compiler ఏది choose చేస్తుందో next experiment.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/SubmissionDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\nls out/SubmissionService.class out/SurveySubmission.class\nout/SubmissionService.class\nout/SurveySubmission.class\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionDemo\nSUR-401 | MANUAL\nSUR-401 | IMPORT\nAverage: 2.25\nLatitude: 17.385\nExit code: 0",
+    "verified": true,
+    "step": 87,
+    "day": 7,
+    "screen": "PowerShell / 01-run-submissions.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/SubmissionDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "ls out/SubmissionService.class out/SurveySubmission.class",
+        "output": "out/SubmissionService.class\nout/SurveySubmission.class",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionDemo",
+        "output": "SUR-401 | MANUAL\nSUR-401 | IMPORT\nAverage: 2.25\nLatitude: 17.385",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D007-A06": {
+    "time": "11:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Overload resolution",
+    "path": "career/project/src/OverloadResolution.java",
+    "title": "Trace exact matches, widening, boxing and reference specificity",
+    "body": "public class OverloadResolution {\n    static String select(int value) { return \"int\"; }\n    static String select(long value) { return \"long\"; }\n    static String select(Integer value) { return \"Integer\"; }\n    static String widen(long value) { return \"long\"; }\n    static String widen(Integer value) { return \"Integer\"; }\n    static String describe(Object value) { return \"Object\"; }\n    static String describe(String value) { return \"String\"; }\n\n    public static void main(String[] args) {\n        short small = 4;\n        Integer boxed = 4;\n        Object text = \"SUR-401\";\n        System.out.println(\"int literal: \" + select(4));\n        System.out.println(\"long literal: \" + select(4L));\n        System.out.println(\"short: \" + select(small));\n        System.out.println(\"wrapper: \" + select(boxed));\n        System.out.println(\"widen or box: \" + widen(4));\n        System.out.println(\"null: \" + describe(null));\n        System.out.println(\"Object variable: \" + describe(text));\n    }\n}",
+    "te": "prepare example లో argument count తేడా ఉంది. ఇప్పుడు ఒకే count ఉన్న overloads చూడండి.\n\n```java\nstatic String select(int value) { return \"int\"; }\nstatic String select(long value) { return \"long\"; }\nstatic String select(Integer value) { return \"Integer\"; }\n```\n\nమూడు methods same name, one parameter, different types. Access modifier లేదు కాబట్టి package-private; అదే class main వాటిని call చేయగలదు. static అంటే class method. Return label ఏ declaration select అయ్యిందో observe చేయడానికి మాత్రమే. 4 literal int; 4L long; Integer boxed=4 autoboxing, reference type. short small=4 లో constant value short range లో fit అవుతుంది. select(small) కి short signature లేదు; int, long రెండూ widening candidates, int more specific. Wrapper variable type Integer అయితే exact reference match boxing/unboxing అవసరం లేకుండా select(Integer).\n\n```java\nstatic String widen(long value) { return \"long\"; }\nstatic String widen(Integer value) { return \"Integer\"; }\n```\n\nwiden(4) కి int exact లేదు. Java fixed-arity strict invocation phase లో primitive widening (int→long) applicable; boxing later loose invocation phase. కాబట్టి long, Integer కాదు. Rule అన్ని conversions blindly shortest distance కాదు: compiler phases, applicable methods, most-specific selection. Varargs phase తరువాత నేర్చుకుంటాం.\n\n```java\nstatic String describe(Object value) { return \"Object\"; }\nstatic String describe(String value) { return \"String\"; }\n```\n\nString is subtype of Object. describe(null) reference overloads రెండింటికీ applicable; String more specific కాబట్టి String. Object text=\"SUR-401\"; actual object String అయినా variable declared type Object. describe(text) కి String parameter applicable కాదు without cast; Object select అవుతుంది. Overload resolution compile-time argument types మీద ఆధారపడుతుంది. Runtime object type ఆధారంగా overriding dispatch అనే different mechanism later. Seven outputs predict చేసి next execute చేద్దాం.",
+    "qs": [
+      [
+        140,
+        "Overload selection is performed at compile time using the declared argument types and applicable conversion rules. Runtime dispatch of an overridden instance method is a separate concept."
+      ],
+      [
+        141,
+        "The compiler checks applicable overloads in phases: strict fixed-arity invocation, loose invocation (including boxing/unboxing), then variable arity if needed. Within a successful phase it selects the most specific applicable method, or reports ambiguity."
+      ],
+      [
+        143,
+        "For overloads int and Integer, an int expression selects int and an Integer expression selects Integer because each is an exact match. With only long and Integer overloads, int widening to long is applicable before boxing."
+      ],
+      [
+        146,
+        "getData(String) is selected for null because both reference overloads apply and String is more specific than Object. Null does not always resolve unambiguously when unrelated reference types are involved."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 88,
+    "day": 7,
+    "screen": "IntelliJ IDEA / OverloadResolution.java",
+    "questions": [
+      {
+        "id": 140,
+        "code": "Q0140",
+        "question": "Can method overloading be determined at runtime?",
+        "answer": "Overload selection is performed at compile time using the declared argument types and applicable conversion rules. Runtime dispatch of an overridden instance method is a separate concept.",
+        "day": 7,
+        "step": 88,
+        "action": "D007-A06",
+        "status": "introduced",
+        "evidence": "career/project/src/OverloadResolution.java"
+      },
+      {
+        "id": 141,
+        "code": "Q0141",
+        "question": "How does Java resolve a call to an overloaded method?",
+        "answer": "The compiler checks applicable overloads in phases: strict fixed-arity invocation, loose invocation (including boxing/unboxing), then variable arity if needed. Within a successful phase it selects the most specific applicable method, or reports ambiguity.",
+        "day": 7,
+        "step": 88,
+        "action": "D007-A06",
+        "status": "introduced",
+        "evidence": "career/project/src/OverloadResolution.java"
+      },
+      {
+        "id": 143,
+        "code": "Q0143",
+        "question": "How will Java choose which overloaded method to call if one method takes int and the other takes Integer?",
+        "answer": "For overloads int and Integer, an int expression selects int and an Integer expression selects Integer because each is an exact match. With only long and Integer overloads, int widening to long is applicable before boxing.",
+        "day": 7,
+        "step": 88,
+        "action": "D007-A06",
+        "status": "introduced",
+        "evidence": "career/project/src/OverloadResolution.java"
+      },
+      {
+        "id": 146,
+        "code": "Q0146",
+        "question": "You have overloaded methods getData(String) and getData(Object). Which one is called when you pass null?",
+        "answer": "getData(String) is selected for null because both reference overloads apply and String is more specific than Object. Null does not always resolve unambiguously when unrelated reference types are involved.",
+        "day": 7,
+        "step": 88,
+        "action": "D007-A06",
+        "status": "introduced",
+        "evidence": "career/project/src/OverloadResolution.java"
+      }
+    ]
+  },
+  "D007-A07": {
+    "time": "12:10",
+    "app": "PowerShell",
+    "domain": "Overload resolution",
+    "path": "career/day-007/setup/02-run-resolution.ps1",
+    "title": "Execute and interpret seven overload-selection cases",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/OverloadResolution.java\njava -cp out OverloadResolution",
+    "te": "ఇప్పుడు compile-time predictions actual program labels తో check చేద్దాం. Compiler exit0 అంటే ప్రతి call కి unique applicable overload select అయింది.\n\n```powershell\njavac -cp out -d out src/OverloadResolution.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out OverloadResolution\n```\n```text\nint literal: int\nlong literal: long\nshort: int\nwrapper: Integer\nwiden or box: long\nnull: String\nObject variable: Object\nExit code: 0\n```\n\nint literal→int, long literal→long, short→int: primitive exact or widening rules. wrapper→Integer exact reference type; widen or box→long strict phase before boxing. null→String because String more specific than Object. Object variable→Object despite actual String instance. Last two outputs particularly important: same method name అని runtime value చూసి select చేయడం కాదు.\n\nProgram output labels manually chosen, compiler method signatures reflective గా inspect చేయలేదు; each body distinct return value ద్వారా executed branch observable. All seven cases exit0. ఇప్పుడు compiler resolve చేయలేని cases నేర్చుకోవాలి. Return type మాత్రమే మార్చడం, unrelated reference overloads కి null pass చేయడం రెండు different error categories. Negative source files separate fixtures directory లో ఉంచుతాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/OverloadResolution.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out OverloadResolution\nint literal: int\nlong literal: long\nshort: int\nwrapper: Integer\nwiden or box: long\nnull: String\nObject variable: Object\nExit code: 0",
+    "verified": true,
+    "step": 89,
+    "day": 7,
+    "screen": "PowerShell / 02-run-resolution.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/OverloadResolution.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out OverloadResolution",
+        "output": "int literal: int\nlong literal: long\nshort: int\nwrapper: Integer\nwiden or box: long\nnull: String\nObject variable: Object",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D007-A08": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Overload diagnostics",
+    "path": "career/project/fixtures/ReturnOnlyDraft.java",
+    "title": "Construct an invalid return-type-only overload",
+    "body": "public class ReturnOnlyDraft {\n    static int count() { return 1; }\n    static long count() { return 1L; }\n}",
+    "te": "Method signature గురించి ముందు discussion లో return type alone కాదు అన్నాం. ఇప్పుడు compiler rule ని deliberate fixture ద్వారా prove చేద్దాం.\n\n```java\nstatic int count() { return 1; }\nstatic long count() { return 1L; }\n```\n\nFirst method count(), no parameters, returns int 1. Second count(), no parameters, returns long 1L. Name same, parameter list empty in both. Return type different అయినా Java source-language signatures same. long x = count(); అని caller expected result type పెట్టినా compiler ఈ two declarations ని accept చేయదు. int return ఉన్న valid single method result long variable కి widen కావచ్చు; assignment destination overload selector కాదు.\n\nఈ class intentionally main లేకుండా ఉంది. Compile declaration conflict observe చేయడమే objective, runtime program కాదు. fixtures/ReturnOnlyDraft.java లో ఉంచాం; src build తో కలపకూడదు. Next second fixture కూడా create చేసి two distinct errors compare చేస్తాం.",
+    "qs": [
+      [
+        142,
+        "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists."
+      ],
+      [
+        144,
+        "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists."
+      ],
+      [
+        2055,
+        "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 90,
+    "day": 7,
+    "screen": "IntelliJ IDEA / ReturnOnlyDraft.java",
+    "questions": [
+      {
+        "id": 142,
+        "code": "Q0142",
+        "question": "What happens if we change only the return type in method overloading?",
+        "answer": "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists.",
+        "day": 7,
+        "step": 90,
+        "action": "D007-A08",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/ReturnOnlyDraft.java",
+        "answerGroup": 142
+      },
+      {
+        "id": 144,
+        "code": "Q0144",
+        "question": "Can a Method be Overloaded by changing only its Return Type?",
+        "answer": "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists.",
+        "day": 7,
+        "step": 90,
+        "action": "D007-A08",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/ReturnOnlyDraft.java",
+        "answerGroup": 142
+      },
+      {
+        "id": 2055,
+        "code": "Q2055",
+        "question": "Can two methods differ only by return type and still be overloaded?",
+        "answer": "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists.",
+        "day": 7,
+        "step": 90,
+        "action": "D007-A08",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/ReturnOnlyDraft.java",
+        "answerGroup": 142
+      }
+    ]
+  },
+  "D007-A09": {
+    "time": "13:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Overload diagnostics",
+    "path": "career/project/fixtures/AmbiguousNullDraft.java",
+    "title": "Construct an ambiguous null call between unrelated types",
+    "body": "public class AmbiguousNullDraft {\n    static String label(String value) { return \"String\"; }\n    static String label(Integer value) { return \"Integer\"; }\n    public static void main(String[] args) {\n        System.out.println(label(null));\n    }\n}",
+    "te": "ముందు describe(Object), describe(String) లో null argument కి String more specific కాబట్టి correct selection వచ్చింది. ఇప్పుడు String and Integer రెండు unrelated types ఉన్నప్పుడు ఏం జరుగుతుందో చూద్దాం.\n\n```java\nstatic String label(String value) { return \"String\"; }\nstatic String label(Integer value) { return \"Integer\"; }\n```\n\nDeclarations రెండూ valid. String parameter type మరియు Integer parameter type వేరు. Neither one subtype of the other. Null literal reference type value లేకపోవడాన్ని represent చేస్తుంది; both reference parameters కి compatible.\n\n```java\nSystem.out.println(label(null));\n```\n\nCompiler label(null) call కి both candidates applicable అంటుంది. Most-specific unique method లేదు. Return type రెండింటికీ String అయినా ambiguity solve కాదు. Expected error reference to label is ambiguous. ReturnOnlyDraft లో declarations themselves conflict; here declarations valid but call ambiguous. First error fix method signatures, second fix call-site intent or API design. Null check method body లో పెట్టినా ప్రయోజనం లేదు; call compile అవ్వకముందే issue. Production API లో unrelated nullable overloads avoid చేయడం మంచిది.",
+    "qs": [
+      [
+        145,
+        "Overloads label(String) and label(Integer) are both applicable to label(null), and neither is more specific. The compiler reports ambiguity. Use an explicit typed argument when intentional, or choose distinct API names to avoid this design trap."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 91,
+    "day": 7,
+    "screen": "IntelliJ IDEA / AmbiguousNullDraft.java",
+    "questions": [
+      {
+        "id": 145,
+        "code": "Q0145",
+        "question": "Give a scenario where Method Overloading could lead to errors if it is not properly managed.",
+        "answer": "Overloads label(String) and label(Integer) are both applicable to label(null), and neither is more specific. The compiler reports ambiguity. Use an explicit typed argument when intentional, or choose distinct API names to avoid this design trap.",
+        "day": 7,
+        "step": 91,
+        "action": "D007-A09",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/AmbiguousNullDraft.java"
+      }
+    ]
+  },
+  "D007-A10": {
+    "time": "13:50",
+    "app": "PowerShell",
+    "domain": "Overload diagnostics",
+    "path": "career/day-007/setup/03-reproduce-errors.ps1",
+    "title": "Reproduce both compiler failures and distinguish their causes",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out fixtures/ReturnOnlyDraft.java\njavac -cp out -d out fixtures/AmbiguousNullDraft.java",
+    "te": "Negative files normal src directory లో లేవు. ఒక్కో fixture కి separate javac command ఇచ్చాం కాబట్టి exact diagnostic independently capture చేయగలం.\n\n```powershell\njavac -cp out -d out fixtures/ReturnOnlyDraft.java\n```\n```text\nfixtures/ReturnOnlyDraft.java:3: error: method count() is already defined in class ReturnOnlyDraft\n    static long count() { return 1L; }\n                ^\n1 error\nExit code: 1\n```\n\nline3 రెండో count declaration. \"method count() is already defined\" అంటే first declaration తో same signature. Caret method name దగ్గర. Exit1 compilation failed. Class run చేయలేదు.\n\n```powershell\njavac -cp out -d out fixtures/AmbiguousNullDraft.java\n```\n```text\nfixtures/AmbiguousNullDraft.java:5: error: reference to label is ambiguous\n        System.out.println(label(null));\n                           ^\n  both method label(String) in AmbiguousNullDraft and method label(Integer) in AmbiguousNullDraft match\n1 error\nExit code: 1\n```\n\nline5 label(null) call దగ్గర \"reference to label is ambiguous\". Compiler రెండు candidate signatures explicitly చూపిస్తోంది. This time method declarations accepted in isolation but invocation can't resolve. Exit1. Runtime NullPointerException కాదు, null argument value method లోకి ఇంకా వెళ్లలేదు.\n\nDebugging approach: first error లో declarations change చేయాలి; second error లో argument static type clarify చేయాలి లేదా distinct method names. Type cast syntax (String) null అనేది null ని String object గా create చేయదు; compile-time type context clarify చేస్తుంది. Next two corrected runnable files తో both fixes independently prove చేస్తాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out fixtures/ReturnOnlyDraft.java\nfixtures/ReturnOnlyDraft.java:3: error: method count() is already defined in class ReturnOnlyDraft\n    static long count() { return 1L; }\n                ^\n1 error\nExit code: 1\n\n[Verified reference]\njavac -cp out -d out fixtures/AmbiguousNullDraft.java\nfixtures/AmbiguousNullDraft.java:5: error: reference to label is ambiguous\n        System.out.println(label(null));\n                           ^\n  both method label(String) in AmbiguousNullDraft and method label(Integer) in AmbiguousNullDraft match\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 92,
+    "day": 7,
+    "screen": "PowerShell / 03-reproduce-errors.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out fixtures/ReturnOnlyDraft.java",
+        "output": "fixtures/ReturnOnlyDraft.java:3: error: method count() is already defined in class ReturnOnlyDraft\n    static long count() { return 1L; }\n                ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "javac -cp out -d out fixtures/AmbiguousNullDraft.java",
+        "output": "fixtures/AmbiguousNullDraft.java:5: error: reference to label is ambiguous\n        System.out.println(label(null));\n                           ^\n  both method label(String) in AmbiguousNullDraft and method label(Integer) in AmbiguousNullDraft match\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D007-A11": {
+    "time": "14:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Overload diagnostics",
+    "path": "career/project/src/ReturnTypeDemo.java",
+    "title": "Correct conflicting signatures with descriptive method names",
+    "body": "public class ReturnTypeDemo {\n    static int count() { return 1; }\n    static long countAsLong() { return 1L; }\n    public static void main(String[] args) {\n        System.out.println(\"int result: \" + count());\n        System.out.println(\"long result: \" + countAsLong());\n    }\n}",
+    "te": "ReturnOnlyDraft declaration error fix కోసం return type మార్చడం కాదు, API names distinguish చేస్తున్నాం.\n\n```java\nstatic int count() { return 1; }\nstatic long countAsLong() { return 1L; }\n```\n\ncount() and countAsLong() names different; both no parameters అయినా signatures different. Technically ఇక ఇవి overload pair కాదు, two named methods. Business caller కి which representation కావాలో name ద్వారా explicit choice. Numeric count API design లో int range, long range meaning ఉంటుంది; unnecessary conversion methods create చేయొద్దు. ఇది minimal compiler correction example.\n\n```java\nSystem.out.println(\"int result: \" + count());\nSystem.out.println(\"long result: \" + countAsLong());\n```\n\nFirst call int1, second long1L; String conversion వల్ల printed numeric text రెండింటికీ 1. Output alone types distinguish చేయదు; declarations return types చెబుతాయి. Labels caller's method choice show చేస్తాయి. Next corrected compile/run లో both calls success observe చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 93,
+    "day": 7,
+    "screen": "IntelliJ IDEA / ReturnTypeDemo.java",
+    "questions": []
+  },
+  "D007-A12": {
+    "time": "14:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Overload diagnostics",
+    "path": "career/project/src/ExplicitNullDemo.java",
+    "title": "Resolve nullable overload calls with explicit reference casts",
+    "body": "public class ExplicitNullDemo {\n    static String label(String value) { return \"String\"; }\n    static String label(Integer value) { return \"Integer\"; }\n    public static void main(String[] args) {\n        System.out.println(label((String) null));\n        System.out.println(label((Integer) null));\n    }\n}",
+    "te": "AmbiguousNullDraft లో valid overload declarations ఉన్నాయి, caller మాత్రం null literal తో intent specify చేయలేదు. ఇప్పుడు cast syntax ద్వారా compile-time argument type narrow చేస్తున్నాం.\n\n```java\nSystem.out.println(label((String) null));\nSystem.out.println(label((Integer) null));\n```\n\nParentheses (String) reference cast. null ఏ object ని refer చేయదు, cast వల్ల object create కాదు. Expression type String అవుతుంది; Integer overload applicable కాదు. First call label(String) return \"String\". (Integer) null expression type Integer; label(Integer) return \"Integer\". Neither method dereference value, కాబట్టి runtime null safe in this experiment. Method లో value.length() వంటి call చేస్తే still NullPointerException రావచ్చు; cast null check substitute కాదు.\n\nఇలాంటి cast ambiguity resolve చేయడానికి useful in intentional calls/tests. Ordinary application API లో caller ప్రతి null కి cast పెట్టాల్సి వస్తే overload design rethink చేయాలి. Example లో String vs Integer meaning different, distinct names may be clearer. Next corrected commands execute చేసి compiler errors gone, output labels expected match verify చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 94,
+    "day": 7,
+    "screen": "IntelliJ IDEA / ExplicitNullDemo.java",
+    "questions": []
+  },
+  "D007-A13": {
+    "time": "14:55",
+    "app": "PowerShell",
+    "domain": "Overload diagnostics",
+    "path": "career/day-007/setup/04-verify-corrections.ps1",
+    "title": "Compile and run both corrected overload experiments",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/ReturnTypeDemo.java src/ExplicitNullDemo.java\njava -cp out ReturnTypeDemo\njava -cp out ExplicitNullDemo",
+    "te": "Two corrected files ని compiler కి ఇస్తున్నాం. Earlier invalid fixtures touch చేయలేదు, reproduction preserve చేశాం.\n\n```powershell\njavac -cp out -d out src/ReturnTypeDemo.java src/ExplicitNullDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\nCompile exit0 అంటే conflicting declarations/ambiguous call ఇప్పుడు లేవు.\n\n```powershell\njava -cp out ReturnTypeDemo\n```\n```text\nint result: 1\nlong result: 1\nExit code: 0\n```\n\nDifferent method names select అయ్యాయి, both return numeric1. int and long representation same printed text అని గుర్తుంచుకోండి. Type information source declarations లో ఉంది, output 1L గా ఉండాల్సిన rule లేదు.\n\n```powershell\njava -cp out ExplicitNullDemo\n```\n```text\nString\nInteger\nExit code: 0\n```\n\nString, Integer labels explicit cast selection confirm చేశాయి. Previous label(null) compile కాలేదు; typed null calls execute అయ్యాయి. This is concrete before/after evidence, not just changing syntax and assuming success. ఇప్పుడు actual submission API కి regression tests రాస్తాం. Negative educational fixtures isolate చేయడం వల్ల normal src build break కాదు.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/ReturnTypeDemo.java src/ExplicitNullDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out ReturnTypeDemo\nint result: 1\nlong result: 1\nExit code: 0\n\n[Verified reference]\njava -cp out ExplicitNullDemo\nString\nInteger\nExit code: 0",
+    "verified": true,
+    "step": 95,
+    "day": 7,
+    "screen": "PowerShell / 04-verify-corrections.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/ReturnTypeDemo.java src/ExplicitNullDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out ReturnTypeDemo",
+        "output": "int result: 1\nlong result: 1",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out ExplicitNullDemo",
+        "output": "String\nInteger",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D007-A14": {
+    "time": "15:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Submission API",
+    "path": "career/project/src/SubmissionTest.java",
+    "title": "Test overload equivalence, preserved metadata and explicit rejection",
+    "body": "public class SubmissionTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    private static void checkRejection(String expected, SurveyRecord raw, String source) {\n        try {\n            SubmissionService.prepare(raw, source);\n            throw new AssertionError(\"Expected rejection: \" + expected);\n        } catch (IllegalArgumentException e) {\n            check(expected, expected.equals(e.getMessage()));\n        }\n    }\n    public static void main(String[] args) {\n        SurveyRecord raw = new SurveyRecord(\"SUR-401\", 4, 9L, 17.385, 78.4867);\n        AcceptedSurvey survey = AcceptedSurvey.from(raw);\n        check(\"constructor default\", new SurveySubmission(survey).getSource().equals(\"MANUAL\"));\n        check(\"constructor explicit\", new SurveySubmission(survey, \"IMPORT\").getSource().equals(\"IMPORT\"));\n        SurveySubmission implicit = SubmissionService.prepare(raw);\n        SurveySubmission explicit = SubmissionService.prepare(raw, \"MANUAL\");\n        check(\"overload defaults agree\", implicit.getSource().equals(explicit.getSource()));\n        check(\"explicit source preserved\", SubmissionService.prepare(raw, \"IMPORT\").getSource().equals(\"IMPORT\"));\n        check(\"coordinate preserved\", implicit.getSurvey().getLatitude() == 17.385);\n        check(\"fractional average\", implicit.getSurvey().averageBytes() == 2.25);\n        checkRejection(\"INVALID_SOURCE\", raw, \" \");\n        checkRejection(\"INVALID_SOURCE\", raw, null);\n        boolean missing = false;\n        try { new SurveySubmission(null); }\n        catch (IllegalArgumentException e) { missing = \"MISSING_ACCEPTED_SURVEY\".equals(e.getMessage()); }\n        check(\"missing accepted survey\", missing);\n        checkRejection(\"INVALID_LATITUDE\", new SurveyRecord(\"X\", 1, 0L, 91, 0), \"MANUAL\");\n        System.out.println(\"10 checks passed\");\n    }\n}",
+    "te": "Convenience overload ఇచ్చినప్పుడు behavior accidentally change కాకుండా ten checks రాస్తాం. Day 006 helper style reuse.\n\n```java\ncheck(\"constructor default\", new SurveySubmission(survey).getSource().equals(\"MANUAL\"));\ncheck(\"constructor explicit\", new SurveySubmission(survey, \"IMPORT\").getSource().equals(\"IMPORT\"));\n```\n\nNested new expression first constructor execute, result reference మీద getSource(), String.equals compare, boolean result check కి pass. First default MANUAL, second explicit IMPORT. implicit and explicit variables two service calls; source equality check ద్వారా omitted source, explicit MANUAL equivalent contract verify. Fourth explicit IMPORT preserve check. Fifth latitude==17.385 same stored double literal copied; exact comparison ఈ particular preservation case కి appropriate, calculated floating point values general tolerance కావచ్చు. Sixth average 2.25 exactly representable.\n\n```java\nprivate static void checkRejection(String expected, SurveyRecord raw, String source) {\n    try {\n        SubmissionService.prepare(raw, source);\n        throw new AssertionError(\"Expected rejection: \" + expected);\n    } catch (IllegalArgumentException e) {\n        check(expected, expected.equals(e.getMessage()));\n    }\n}\n```\n\nHelper explicitly two-argument prepare call. Blank \" \" మరియు null source రెండూ INVALID_SOURCE; repeated label intentional two different inputs. No exception అయితే AssertionError; catch specific IllegalArgumentException మాత్రమే. Separate missing accepted survey case new SurveySubmission(null) one-argument constructor selected, this delegates, first guard catches missing survey. boolean missing initially false; catch exact message match true. Last invalid latitude case raw factory fails before source construction. Total six successful behavior checks + four rejection checks=10. Next actual run all three suites to confirm earlier Day 005/006 remain compatible.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 96,
+    "day": 7,
+    "screen": "IntelliJ IDEA / SubmissionTest.java",
+    "questions": []
+  },
+  "D007-A15": {
+    "time": "15:45",
+    "app": "PowerShell",
+    "domain": "Submission API",
+    "path": "career/day-007/setup/05-run-regression.ps1",
+    "title": "Execute submission checks and both earlier regression suites",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\njava -cp out SubmissionTest\njava -cp out AcceptedSurveyTest\njava -cp out FullSurveyBatchTest",
+    "te": "ఇప్పుడు SubmissionTest తో పాటు prior AcceptedSurveyTest, FullSurveyBatchTest compile చేస్తున్నాం. AcceptedSurveyImport old test dependency కూడా source list లో ఉంది.\n\n```powershell\njavac -cp out -d out src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out SubmissionTest\n```\n```text\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n```\n\nTen checks passed. Two PASS INVALID_SOURCE lines duplicate test కాదు: explicit whitespace and null separate input cases. Missing accepted survey failure constructor chain through first guard. INVALID_LATITUDE previous domain rules still protect submission. Coordinate preserved and fractional average checks convenience API silent data corruption చేయలేదని evidence.\n\n```powershell\njava -cp out AcceptedSurveyTest\n```\n```text\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n```\n\nDay 006 twelve checks pass. Private validated model behavior unchanged.\n\n```powershell\njava -cp out FullSurveyBatchTest\n```\n```text\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n```\n\nDay 005 ten checks pass. Total 32 regression assertions executed (10 new +22 old), not 32 new skills. Linux reference only, local IDE execution unverified. Current source accepts any non-blank label, not restricted enumeration; this is intended current contract. Later source categories could be validated with enum, but today's focus overloading and explicit defaults.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 97,
+    "day": 7,
+    "screen": "PowerShell / 05-run-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D007-A16": {
+    "time": "16:20",
+    "app": "Workspace",
+    "domain": "Submission API",
+    "path": "career/day-007/02-practice.md",
+    "title": "Design independent overload and default-policy exercises",
+    "body": "Create a separate caller for a new valid survey with count 8 and bytes 11.\nCompare prepare(raw) with prepare(raw, \"MANUAL\") and prepare(raw, \"PARTNER\").\nTest an explicit empty source and a raw record with an invalid coordinate.\nPredict overload selection for a byte variable, an int literal and an Object variable.\nCreate two temporary unrelated-reference overloads and reproduce a null ambiguity.\nKeep negative fixtures out of src/; capture command, actual output, exit code and interpretation.",
+    "te": "ఇప్పుడు మీరు కొత్త raw survey create చేయండి. count8, bytes11 అయితే average prediction 1.375. Real coordinates ఎంచుకుని output లో preserve అయ్యాయో check చేయండి. prepare(raw) default MANUAL; prepare(raw,\"MANUAL\") same source; prepare(raw,\"PARTNER\") explicit label. Empty string explicit invalid; missing source default కాదు. Invalid coordinate valid source ఇచ్చినా domain factory reject చేయాలి.\n\nOverloadResolution లో byte variable ని select కి pass చేస్తే primitive widening ద్వారా int candidate predict చేయండి. Object type variable actual String value ఉన్నా describe(Object) compile-time selection. మీ own experiment లో predict first, compile/run second, actual output record third.\n\nTemporary two unrelated reference overloads create చేసి untyped null compile failure reproduce చేయండి. Cast correction తో one call explicit type choose చేయండి. Cast value non-null చేయదని explanation ఇవ్వాలి. Reference files overwrite చేయకుండా separate source/fixture వాడండి. Independently demonstrate చేస్తేనే checklist skills confirm చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 98,
+    "day": 7,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D007-A17": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Submission API",
+    "path": "career/day-007/03-handover.md",
+    "title": "Record the overloaded API delivery and next learning objective",
+    "body": "Delivered: SurveySubmission, SubmissionService, runnable overload examples and negative compiler fixtures.\nDefault MANUAL applies only to source omission; raw numeric metadata stays mandatory.\nObserved two expected compiler failures and corrected executions.\n10 new assertions and 22 prior regression assertions passed.\nNo existing source changed; learner assessment pending.\nNext: variable-arity methods, fixed-arity precedence and batch API convenience.",
+    "te": "Day 007 లో constructor overloading ద్వారా source default ఒక్కచోట define చేశాం. this(...) constructor chain same object initialize చేస్తుంది. Service prepare overloads raw input validate చేసి caller కి convenient signatures ఇస్తాయి. Compiler selection exact match, widening, boxing, reference specificity ఆధారంగా ఎలా జరుగుతుందో seven cases observe చేశాం. Return-only conflict and ambiguous null errors రెండు separate categories అని actual diagnostics తో prove చేశాం.\n\nDelivery evidence లో 10 new assertions and 22 previous assertions pass; prior source unchanged. Limitations: source labels any non-blank String; no external API or production integration. Learner own execution pending. Next variable-arity method Type... values introduce చేసి zero/many arguments, existing array and fixed-arity overload precedence explore చేస్తాం. That requires array understanding already Day 004–006 లో ఉంది. Today skills check only after independent practice.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 99,
+    "day": 7,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -2996,6 +3539,17 @@ window.ATSJ_DAYS=[
     "end": 82,
     "actions": 12,
     "questions": 9,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
+  },
+  {
+    "day": 7,
+    "title": "Method and constructor overloading, explicit defaults and reusable API design",
+    "start": 83,
+    "end": 99,
+    "actions": 17,
+    "questions": 10,
     "status": "published",
     "learner": "not assessed",
     "communications": 8

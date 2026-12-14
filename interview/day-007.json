@@ -1,0 +1,115 @@
+[
+  {
+    "id": 75,
+    "code": "Q0075",
+    "question": "Can a Constructor be overloaded?",
+    "answer": "Yes. Constructors can have distinct parameter lists. SurveySubmission(AcceptedSurvey) delegates to SurveySubmission(AcceptedSurvey, String) using this(...), centralizing validation and default initialization.",
+    "day": 7,
+    "step": 84,
+    "action": "D007-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SurveySubmission.java"
+  },
+  {
+    "id": 139,
+    "code": "Q0139",
+    "question": "Do you know about method overloading?",
+    "answer": "Method overloading declares methods with the same name and different parameter lists. SubmissionService.prepare(SurveyRecord) and prepare(SurveyRecord, String) are examples. The compiler selects an applicable overload from the arguments.",
+    "day": 7,
+    "step": 85,
+    "action": "D007-A03",
+    "status": "introduced",
+    "evidence": "career/project/src/SubmissionService.java"
+  },
+  {
+    "id": 140,
+    "code": "Q0140",
+    "question": "Can method overloading be determined at runtime?",
+    "answer": "Overload selection is performed at compile time using the declared argument types and applicable conversion rules. Runtime dispatch of an overridden instance method is a separate concept.",
+    "day": 7,
+    "step": 88,
+    "action": "D007-A06",
+    "status": "introduced",
+    "evidence": "career/project/src/OverloadResolution.java"
+  },
+  {
+    "id": 141,
+    "code": "Q0141",
+    "question": "How does Java resolve a call to an overloaded method?",
+    "answer": "The compiler checks applicable overloads in phases: strict fixed-arity invocation, loose invocation (including boxing/unboxing), then variable arity if needed. Within a successful phase it selects the most specific applicable method, or reports ambiguity.",
+    "day": 7,
+    "step": 88,
+    "action": "D007-A06",
+    "status": "introduced",
+    "evidence": "career/project/src/OverloadResolution.java"
+  },
+  {
+    "id": 143,
+    "code": "Q0143",
+    "question": "How will Java choose which overloaded method to call if one method takes int and the other takes Integer?",
+    "answer": "For overloads int and Integer, an int expression selects int and an Integer expression selects Integer because each is an exact match. With only long and Integer overloads, int widening to long is applicable before boxing.",
+    "day": 7,
+    "step": 88,
+    "action": "D007-A06",
+    "status": "introduced",
+    "evidence": "career/project/src/OverloadResolution.java"
+  },
+  {
+    "id": 146,
+    "code": "Q0146",
+    "question": "You have overloaded methods getData(String) and getData(Object). Which one is called when you pass null?",
+    "answer": "getData(String) is selected for null because both reference overloads apply and String is more specific than Object. Null does not always resolve unambiguously when unrelated reference types are involved.",
+    "day": 7,
+    "step": 88,
+    "action": "D007-A06",
+    "status": "introduced",
+    "evidence": "career/project/src/OverloadResolution.java"
+  },
+  {
+    "id": 142,
+    "code": "Q0142",
+    "question": "What happens if we change only the return type in method overloading?",
+    "answer": "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists.",
+    "day": 7,
+    "step": 90,
+    "action": "D007-A08",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/ReturnOnlyDraft.java",
+    "answerGroup": 142
+  },
+  {
+    "id": 144,
+    "code": "Q0144",
+    "question": "Can a Method be Overloaded by changing only its Return Type?",
+    "answer": "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists.",
+    "day": 7,
+    "step": 90,
+    "action": "D007-A08",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/ReturnOnlyDraft.java",
+    "answerGroup": 142
+  },
+  {
+    "id": 2055,
+    "code": "Q2055",
+    "question": "Can two methods differ only by return type and still be overloaded?",
+    "answer": "No. Java method signatures distinguish the name and parameter types (with the applicable generic-signature rules), not the return type alone. Two zero-argument count() declarations with different return types conflict. Use distinct method names or genuinely different parameter lists.",
+    "day": 7,
+    "step": 90,
+    "action": "D007-A08",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/ReturnOnlyDraft.java",
+    "answerGroup": 142
+  },
+  {
+    "id": 145,
+    "code": "Q0145",
+    "question": "Give a scenario where Method Overloading could lead to errors if it is not properly managed.",
+    "answer": "Overloads label(String) and label(Integer) are both applicable to label(null), and neither is more specific. The compiler reports ambiguity. Use an explicit typed argument when intentional, or choose distinct API names to avoid this design trap.",
+    "day": 7,
+    "step": 91,
+    "action": "D007-A09",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/AmbiguousNullDraft.java"
+  }
+]

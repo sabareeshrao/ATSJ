@@ -942,5 +942,239 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D007-A05": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/SubmissionDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "ls out/SubmissionService.class out/SurveySubmission.class"
+    ],
+    [
+      "output",
+      "out/SubmissionService.class\nout/SurveySubmission.class"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out SubmissionDemo"
+    ],
+    [
+      "output",
+      "SUR-401 | MANUAL\nSUR-401 | IMPORT\nAverage: 2.25\nLatitude: 17.385"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D007-A07": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/OverloadResolution.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out OverloadResolution"
+    ],
+    [
+      "output",
+      "int literal: int\nlong literal: long\nshort: int\nwrapper: Integer\nwiden or box: long\nnull: String\nObject variable: Object"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D007-A10": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out fixtures/ReturnOnlyDraft.java"
+    ],
+    [
+      "error",
+      "fixtures/ReturnOnlyDraft.java:3: error: method count() is already defined in class ReturnOnlyDraft\n    static long count() { return 1L; }\n                ^\n1 error"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out fixtures/AmbiguousNullDraft.java"
+    ],
+    [
+      "error",
+      "fixtures/AmbiguousNullDraft.java:5: error: reference to label is ambiguous\n        System.out.println(label(null));\n                           ^\n  both method label(String) in AmbiguousNullDraft and method label(Integer) in AmbiguousNullDraft match\n1 error"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D007-A13": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/ReturnTypeDemo.java src/ExplicitNullDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out ReturnTypeDemo"
+    ],
+    [
+      "output",
+      "int result: 1\nlong result: 1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out ExplicitNullDemo"
+    ],
+    [
+      "output",
+      "String\nInteger"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D007-A15": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/AcceptedSurveyImport.java src/SubmissionTest.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out SubmissionTest"
+    ],
+    [
+      "output",
+      "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out AcceptedSurveyTest"
+    ],
+    [
+      "output",
+      "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out FullSurveyBatchTest"
+    ],
+    [
+      "output",
+      "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

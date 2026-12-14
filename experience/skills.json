@@ -87,7 +87,14 @@
       "category": "Core Java",
       "name": "Explain widening, narrowing and numeric promotion",
       "step": 22,
-      "proof": "Predict narrowing and byte addition results."
+      "proof": "Predict narrowing and byte addition results.",
+      "additionalEvidence": [
+        {
+          "day": 7,
+          "step": 89,
+          "proof": "Apply primitive widening and boxing to overload selection."
+        }
+      ]
     },
     {
       "id": "SK-0012",
@@ -298,6 +305,11 @@
           "day": 6,
           "step": 72,
           "proof": "Extend constructor modelling with private access and validated factory."
+        },
+        {
+          "day": 7,
+          "step": 84,
+          "proof": "Extend constructor initialization with a delegating overload."
         }
       ]
     },
@@ -409,7 +421,54 @@
       "category": "Debugging & QA",
       "name": "Test validated-construction invariants and prior compatibility",
       "step": 79,
-      "proof": "Assert exact rejection codes and rerun the previous suite without modifying its source."
+      "proof": "Assert exact rejection codes and rerun the previous suite without modifying its source.",
+      "additionalEvidence": [
+        {
+          "day": 7,
+          "step": 97,
+          "proof": "Verify the validated model and raw batch remain compatible with submission API."
+        }
+      ]
+    },
+    {
+      "id": "SK-0047",
+      "day": 7,
+      "category": "Core Java",
+      "name": "Delegate overloaded constructors with this(...)",
+      "step": 84,
+      "proof": "Explain both constructor signatures, one initialization path and the explicit default."
+    },
+    {
+      "id": "SK-0048",
+      "day": 7,
+      "category": "Development",
+      "name": "Design overloaded APIs with explicit omission semantics",
+      "step": 85,
+      "proof": "Distinguish omitted source, explicit source and invalid null without defaulting mandatory metadata."
+    },
+    {
+      "id": "SK-0049",
+      "day": 7,
+      "category": "Core Java",
+      "name": "Predict overload selection from argument types",
+      "step": 89,
+      "proof": "Trace exact matches, primitive widening, boxing and declared reference types."
+    },
+    {
+      "id": "SK-0050",
+      "day": 7,
+      "category": "Debugging & QA",
+      "name": "Diagnose conflicting signatures and ambiguous overload calls",
+      "step": 92,
+      "proof": "Reproduce both compiler messages and distinguish declaration and invocation failures."
+    },
+    {
+      "id": "SK-0051",
+      "day": 7,
+      "category": "Core Java",
+      "name": "Disambiguate reference overloads with typed arguments",
+      "step": 94,
+      "proof": "Explain why casting null changes its compile-time type but does not create an object."
     }
   ],
   "reviews": [
@@ -496,6 +555,20 @@
         "Outlook"
       ],
       "task": "Create independent invalid construction and mixed import cases; verify exact messages and order."
+    },
+    {
+      "day": 7,
+      "achievement": "Overloaded constructors and preparation APIs, resolution experiments and two corrected compiler failures; ten new and 22 prior assertions passed.",
+      "next": "Variable-arity methods, fixed-arity precedence and batch API convenience",
+      "reference": "Submission output, seven overload selections, two compiler diagnostics and corrected outputs, 32 assertions",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create independent source choices and typed-null overload experiments; capture actual evidence."
     }
   ],
   "technologies": [

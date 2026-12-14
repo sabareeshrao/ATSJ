@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-006",
+  "revision": "atsj-career-007",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -15,7 +15,10 @@ window.DEEPRESEARCH_DATA={
     "Full batch": "#8ccfc1",
     "Encapsulation": "#b7d99e",
     "Access control": "#a9c6ed",
-    "Validated import": "#8ccfc1"
+    "Validated import": "#8ccfc1",
+    "Submission API": "#b7d99e",
+    "Overload resolution": "#a9c6ed",
+    "Overload diagnostics": "#f0c6a0"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -32,7 +35,10 @@ window.DEEPRESEARCH_DATA={
     "Full batch": "Null-safe full-record validation and named results",
     "Encapsulation": "Private final state and controlled construction",
     "Access control": "Compiler-enforced visibility and public accessors",
-    "Validated import": "Compact accepted arrays and invariant testing"
+    "Validated import": "Compact accepted arrays and invariant testing",
+    "Submission API": "Constructor delegation, explicit defaults and service overloads",
+    "Overload resolution": "Compile-time selection, widening, boxing and specificity",
+    "Overload diagnostics": "Conflicting signatures and ambiguous invocation"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -1438,6 +1444,295 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D006-A12"
         }
       ]
+    },
+    "career/day-007/01-contract.md": {
+      "primary": "Submission API",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define an explicit default for submission metadata",
+          "domain": "Submission API",
+          "kind": "declaration",
+          "comment": "Define an explicit default for submission metadata",
+          "anchor": "Day 007 · 09:00",
+          "status": "Development action",
+          "lessonId": "D007-A01"
+        }
+      ]
+    },
+    "career/project/src/SurveySubmission.java": {
+      "primary": "Submission API",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Overload constructors and delegate default initialization",
+          "domain": "Submission API",
+          "kind": "method",
+          "comment": "Overload constructors and delegate default initialization",
+          "anchor": "Day 007 · 09:30",
+          "status": "Development action",
+          "lessonId": "D007-A02"
+        }
+      ]
+    },
+    "career/project/src/SubmissionService.java": {
+      "primary": "Submission API",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Expose overloaded preparation methods with a common validation boundary",
+          "domain": "Submission API",
+          "kind": "method",
+          "comment": "Expose overloaded preparation methods with a common validation boundary",
+          "anchor": "Day 007 · 10:05",
+          "status": "Development action",
+          "lessonId": "D007-A03"
+        }
+      ]
+    },
+    "career/project/src/SubmissionDemo.java": {
+      "primary": "Submission API",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Build a caller exercising implicit and explicit source choices",
+          "domain": "Submission API",
+          "kind": "method",
+          "comment": "Build a caller exercising implicit and explicit source choices",
+          "anchor": "Day 007 · 10:45",
+          "status": "Development action",
+          "lessonId": "D007-A04"
+        }
+      ]
+    },
+    "career/day-007/setup/01-run-submissions.ps1": {
+      "primary": "Submission API",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Compile and observe both submission overloads",
+          "domain": "Submission API",
+          "kind": "declaration",
+          "comment": "Compile and observe both submission overloads",
+          "anchor": "Day 007 · 11:15",
+          "status": "Reference execution verified",
+          "lessonId": "D007-A05"
+        }
+      ]
+    },
+    "career/project/src/OverloadResolution.java": {
+      "primary": "Overload resolution",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Trace exact matches, widening, boxing and reference specificity",
+          "domain": "Overload resolution",
+          "kind": "method",
+          "comment": "Trace exact matches, widening, boxing and reference specificity",
+          "anchor": "Day 007 · 11:45",
+          "status": "Development action",
+          "lessonId": "D007-A06"
+        }
+      ]
+    },
+    "career/day-007/setup/02-run-resolution.ps1": {
+      "primary": "Overload resolution",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute and interpret seven overload-selection cases",
+          "domain": "Overload resolution",
+          "kind": "declaration",
+          "comment": "Execute and interpret seven overload-selection cases",
+          "anchor": "Day 007 · 12:10",
+          "status": "Reference execution verified",
+          "lessonId": "D007-A07"
+        }
+      ]
+    },
+    "career/project/fixtures/ReturnOnlyDraft.java": {
+      "primary": "Overload diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Construct an invalid return-type-only overload",
+          "domain": "Overload diagnostics",
+          "kind": "method",
+          "comment": "Construct an invalid return-type-only overload",
+          "anchor": "Day 007 · 13:00",
+          "status": "Development action",
+          "lessonId": "D007-A08"
+        }
+      ]
+    },
+    "career/project/fixtures/AmbiguousNullDraft.java": {
+      "primary": "Overload diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Construct an ambiguous null call between unrelated types",
+          "domain": "Overload diagnostics",
+          "kind": "method",
+          "comment": "Construct an ambiguous null call between unrelated types",
+          "anchor": "Day 007 · 13:25",
+          "status": "Development action",
+          "lessonId": "D007-A09"
+        }
+      ]
+    },
+    "career/day-007/setup/03-reproduce-errors.ps1": {
+      "primary": "Overload diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce both compiler failures and distinguish their causes",
+          "domain": "Overload diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce both compiler failures and distinguish their causes",
+          "anchor": "Day 007 · 13:50",
+          "status": "Reference execution verified",
+          "lessonId": "D007-A10"
+        }
+      ]
+    },
+    "career/project/src/ReturnTypeDemo.java": {
+      "primary": "Overload diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Correct conflicting signatures with descriptive method names",
+          "domain": "Overload diagnostics",
+          "kind": "method",
+          "comment": "Correct conflicting signatures with descriptive method names",
+          "anchor": "Day 007 · 14:15",
+          "status": "Development action",
+          "lessonId": "D007-A11"
+        }
+      ]
+    },
+    "career/project/src/ExplicitNullDemo.java": {
+      "primary": "Overload diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Resolve nullable overload calls with explicit reference casts",
+          "domain": "Overload diagnostics",
+          "kind": "method",
+          "comment": "Resolve nullable overload calls with explicit reference casts",
+          "anchor": "Day 007 · 14:35",
+          "status": "Development action",
+          "lessonId": "D007-A12"
+        }
+      ]
+    },
+    "career/day-007/setup/04-verify-corrections.ps1": {
+      "primary": "Overload diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Compile and run both corrected overload experiments",
+          "domain": "Overload diagnostics",
+          "kind": "declaration",
+          "comment": "Compile and run both corrected overload experiments",
+          "anchor": "Day 007 · 14:55",
+          "status": "Reference execution verified",
+          "lessonId": "D007-A13"
+        }
+      ]
+    },
+    "career/project/src/SubmissionTest.java": {
+      "primary": "Submission API",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Test overload equivalence, preserved metadata and explicit rejection",
+          "domain": "Submission API",
+          "kind": "method",
+          "comment": "Test overload equivalence, preserved metadata and explicit rejection",
+          "anchor": "Day 007 · 15:15",
+          "status": "Development action",
+          "lessonId": "D007-A14"
+        }
+      ]
+    },
+    "career/day-007/setup/05-run-regression.ps1": {
+      "primary": "Submission API",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Execute submission checks and both earlier regression suites",
+          "domain": "Submission API",
+          "kind": "declaration",
+          "comment": "Execute submission checks and both earlier regression suites",
+          "anchor": "Day 007 · 15:45",
+          "status": "Reference execution verified",
+          "lessonId": "D007-A15"
+        }
+      ]
+    },
+    "career/day-007/02-practice.md": {
+      "primary": "Submission API",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Design independent overload and default-policy exercises",
+          "domain": "Submission API",
+          "kind": "declaration",
+          "comment": "Design independent overload and default-policy exercises",
+          "anchor": "Day 007 · 16:20",
+          "status": "Development action",
+          "lessonId": "D007-A16"
+        }
+      ]
+    },
+    "career/day-007/03-handover.md": {
+      "primary": "Submission API",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Record the overloaded API delivery and next learning objective",
+          "domain": "Submission API",
+          "kind": "declaration",
+          "comment": "Record the overloaded API delivery and next learning objective",
+          "anchor": "Day 007 · 17:00",
+          "status": "Development action",
+          "lessonId": "D007-A17"
+        }
+      ]
     }
   },
   "sections": [
@@ -1484,6 +1779,14 @@ window.DEEPRESEARCH_DATA={
         "Encapsulation",
         "Access control",
         "Validated import"
+      ]
+    ],
+    [
+      "Day 007",
+      [
+        "Submission API",
+        "Overload resolution",
+        "Overload diagnostics"
       ]
     ]
   ],
@@ -1598,6 +1901,28 @@ window.DEEPRESEARCH_DATA={
         "career/day-006/setup/03-regression.ps1#L1-L5",
         "career/day-006/02-practice.md#L1-L6",
         "career/day-006/03-handover.md#L1-L6"
+      ]
+    },
+    {
+      "name": "Day 007 · Method and constructor overloading, explicit defaults and reusable API design",
+      "ids": [
+        "career/day-007/01-contract.md#L1-L7",
+        "career/project/src/SurveySubmission.java#L1-L16",
+        "career/project/src/SubmissionService.java#L1-L8",
+        "career/project/src/SubmissionDemo.java#L1-L11",
+        "career/day-007/setup/01-run-submissions.ps1#L1-L4",
+        "career/project/src/OverloadResolution.java#L1-L22",
+        "career/day-007/setup/02-run-resolution.ps1#L1-L3",
+        "career/project/fixtures/ReturnOnlyDraft.java#L1-L4",
+        "career/project/fixtures/AmbiguousNullDraft.java#L1-L7",
+        "career/day-007/setup/03-reproduce-errors.ps1#L1-L3",
+        "career/project/src/ReturnTypeDemo.java#L1-L8",
+        "career/project/src/ExplicitNullDemo.java#L1-L8",
+        "career/day-007/setup/04-verify-corrections.ps1#L1-L4",
+        "career/project/src/SubmissionTest.java#L1-L34",
+        "career/day-007/setup/05-run-regression.ps1#L1-L5",
+        "career/day-007/02-practice.md#L1-L6",
+        "career/day-007/03-handover.md#L1-L6"
       ]
     }
   ],
@@ -2168,6 +2493,125 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-006/03-handover.md#L1-L6",
+      "to": "career/day-007/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/01-contract.md#L1-L7",
+      "to": "career/project/src/SurveySubmission.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SurveySubmission.java#L1-L16",
+      "to": "career/project/src/SubmissionService.java#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SubmissionService.java#L1-L8",
+      "to": "career/project/src/SubmissionDemo.java#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SubmissionDemo.java#L1-L11",
+      "to": "career/day-007/setup/01-run-submissions.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/setup/01-run-submissions.ps1#L1-L4",
+      "to": "career/project/src/OverloadResolution.java#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/OverloadResolution.java#L1-L22",
+      "to": "career/day-007/setup/02-run-resolution.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/setup/02-run-resolution.ps1#L1-L3",
+      "to": "career/project/fixtures/ReturnOnlyDraft.java#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/ReturnOnlyDraft.java#L1-L4",
+      "to": "career/project/fixtures/AmbiguousNullDraft.java#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/AmbiguousNullDraft.java#L1-L7",
+      "to": "career/day-007/setup/03-reproduce-errors.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/setup/03-reproduce-errors.ps1#L1-L3",
+      "to": "career/project/src/ReturnTypeDemo.java#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/ReturnTypeDemo.java#L1-L8",
+      "to": "career/project/src/ExplicitNullDemo.java#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/ExplicitNullDemo.java#L1-L8",
+      "to": "career/day-007/setup/04-verify-corrections.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/setup/04-verify-corrections.ps1#L1-L4",
+      "to": "career/project/src/SubmissionTest.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SubmissionTest.java#L1-L34",
+      "to": "career/day-007/setup/05-run-regression.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/setup/05-run-regression.ps1#L1-L5",
+      "to": "career/day-007/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-007/02-practice.md#L1-L6",
+      "to": "career/day-007/03-handover.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -2252,7 +2696,24 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/AcceptedSurveyTest.java#L1-L38",
     "career/day-006/setup/03-regression.ps1#L1-L5",
     "career/day-006/02-practice.md#L1-L6",
-    "career/day-006/03-handover.md#L1-L6"
+    "career/day-006/03-handover.md#L1-L6",
+    "career/day-007/01-contract.md#L1-L7",
+    "career/project/src/SurveySubmission.java#L1-L16",
+    "career/project/src/SubmissionService.java#L1-L8",
+    "career/project/src/SubmissionDemo.java#L1-L11",
+    "career/day-007/setup/01-run-submissions.ps1#L1-L4",
+    "career/project/src/OverloadResolution.java#L1-L22",
+    "career/day-007/setup/02-run-resolution.ps1#L1-L3",
+    "career/project/fixtures/ReturnOnlyDraft.java#L1-L4",
+    "career/project/fixtures/AmbiguousNullDraft.java#L1-L7",
+    "career/day-007/setup/03-reproduce-errors.ps1#L1-L3",
+    "career/project/src/ReturnTypeDemo.java#L1-L8",
+    "career/project/src/ExplicitNullDemo.java#L1-L8",
+    "career/day-007/setup/04-verify-corrections.ps1#L1-L4",
+    "career/project/src/SubmissionTest.java#L1-L34",
+    "career/day-007/setup/05-run-regression.ps1#L1-L5",
+    "career/day-007/02-practice.md#L1-L6",
+    "career/day-007/03-handover.md#L1-L6"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -2487,9 +2948,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 82,
-    "blocks": 82,
-    "steps": 82,
+    "files": 99,
+    "blocks": 99,
+    "steps": 99,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -2902,6 +3363,91 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 006 · Record the validated-model delivery and review personal skills",
       "startStep": 82,
       "id": "career/day-006/03-handover.md#L1-L6"
+    },
+    {
+      "title": "Day 007 · Define an explicit default for submission metadata",
+      "startStep": 83,
+      "id": "career/day-007/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 007 · Overload constructors and delegate default initialization",
+      "startStep": 84,
+      "id": "career/project/src/SurveySubmission.java#L1-L16"
+    },
+    {
+      "title": "Day 007 · Expose overloaded preparation methods with a common validation boundary",
+      "startStep": 85,
+      "id": "career/project/src/SubmissionService.java#L1-L8"
+    },
+    {
+      "title": "Day 007 · Build a caller exercising implicit and explicit source choices",
+      "startStep": 86,
+      "id": "career/project/src/SubmissionDemo.java#L1-L11"
+    },
+    {
+      "title": "Day 007 · Compile and observe both submission overloads",
+      "startStep": 87,
+      "id": "career/day-007/setup/01-run-submissions.ps1#L1-L4"
+    },
+    {
+      "title": "Day 007 · Trace exact matches, widening, boxing and reference specificity",
+      "startStep": 88,
+      "id": "career/project/src/OverloadResolution.java#L1-L22"
+    },
+    {
+      "title": "Day 007 · Execute and interpret seven overload-selection cases",
+      "startStep": 89,
+      "id": "career/day-007/setup/02-run-resolution.ps1#L1-L3"
+    },
+    {
+      "title": "Day 007 · Construct an invalid return-type-only overload",
+      "startStep": 90,
+      "id": "career/project/fixtures/ReturnOnlyDraft.java#L1-L4"
+    },
+    {
+      "title": "Day 007 · Construct an ambiguous null call between unrelated types",
+      "startStep": 91,
+      "id": "career/project/fixtures/AmbiguousNullDraft.java#L1-L7"
+    },
+    {
+      "title": "Day 007 · Reproduce both compiler failures and distinguish their causes",
+      "startStep": 92,
+      "id": "career/day-007/setup/03-reproduce-errors.ps1#L1-L3"
+    },
+    {
+      "title": "Day 007 · Correct conflicting signatures with descriptive method names",
+      "startStep": 93,
+      "id": "career/project/src/ReturnTypeDemo.java#L1-L8"
+    },
+    {
+      "title": "Day 007 · Resolve nullable overload calls with explicit reference casts",
+      "startStep": 94,
+      "id": "career/project/src/ExplicitNullDemo.java#L1-L8"
+    },
+    {
+      "title": "Day 007 · Compile and run both corrected overload experiments",
+      "startStep": 95,
+      "id": "career/day-007/setup/04-verify-corrections.ps1#L1-L4"
+    },
+    {
+      "title": "Day 007 · Test overload equivalence, preserved metadata and explicit rejection",
+      "startStep": 96,
+      "id": "career/project/src/SubmissionTest.java#L1-L34"
+    },
+    {
+      "title": "Day 007 · Execute submission checks and both earlier regression suites",
+      "startStep": 97,
+      "id": "career/day-007/setup/05-run-regression.ps1#L1-L5"
+    },
+    {
+      "title": "Day 007 · Design independent overload and default-policy exercises",
+      "startStep": 98,
+      "id": "career/day-007/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 007 · Record the overloaded API delivery and next learning objective",
+      "startStep": 99,
+      "id": "career/day-007/03-handover.md#L1-L6"
     }
   ]
 };
