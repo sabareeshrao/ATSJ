@@ -56,5 +56,13 @@
       2055
     ],
     "reason": "Return-type-only overload prompts share one explanation; original wordings retained."
+  },
+  {
+    "canonical": 242,
+    "ids": [
+      242,
+      2072
+    ],
+    "reason": "Both prompts compare enum type safety with unrestricted constants; retain original wording."
   }
 ]

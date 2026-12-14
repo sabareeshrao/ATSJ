@@ -86,5 +86,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 8
+  },
+  {
+    "day": 9,
+    "title": "Enums and controlled source categories",
+    "start": 114,
+    "end": 127,
+    "actions": 14,
+    "questions": 5,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
   }
 ]

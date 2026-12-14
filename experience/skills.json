@@ -393,7 +393,14 @@
       "category": "Core Java",
       "name": "Encapsulate immutable state with private final fields",
       "step": 72,
-      "proof": "Explain field vs class final, private visibility and why this model needs no setters."
+      "proof": "Explain field vs class final, private visibility and why this model needs no setters.",
+      "additionalEvidence": [
+        {
+          "day": 9,
+          "step": 118,
+          "proof": "Apply immutable state design to enum-valued fields."
+        }
+      ]
     },
     {
       "id": "SK-0042",
@@ -444,6 +451,11 @@
           "day": 8,
           "step": 111,
           "proof": "Rerun three prior suites alongside new batch tests."
+        },
+        {
+          "day": 9,
+          "step": 125,
+          "proof": "Run 17 new assertions and four previous suites."
         }
       ]
     },
@@ -491,7 +503,14 @@
       "category": "Debugging & QA",
       "name": "Diagnose conflicting signatures and ambiguous overload calls",
       "step": 92,
-      "proof": "Reproduce both compiler messages and distinguish declaration and invocation failures."
+      "proof": "Reproduce both compiler messages and distinguish declaration and invocation failures.",
+      "additionalEvidence": [
+        {
+          "day": 9,
+          "step": 121,
+          "proof": "Diagnose an incompatible enum argument type at compile time."
+        }
+      ]
     },
     {
       "id": "SK-0051",
@@ -530,7 +549,38 @@
       "category": "Development",
       "name": "Design a strict varargs batch preparation API",
       "step": 107,
-      "proof": "Explain zero versus null arrays, fail-fast behavior and source validation before traversal."
+      "proof": "Explain zero versus null arrays, fail-fast behavior and source validation before traversal.",
+      "additionalEvidence": [
+        {
+          "day": 9,
+          "step": 119,
+          "proof": "Reuse the strict batch implementation through a typed adapter."
+        }
+      ]
+    },
+    {
+      "id": "SK-0055",
+      "day": 9,
+      "category": "Core Java",
+      "name": "Define enum constants with associated fields and constructors",
+      "step": 115,
+      "proof": "Explain fixed constants, enum constructor, name, values, label and identity."
+    },
+    {
+      "id": "SK-0056",
+      "day": 9,
+      "category": "Development",
+      "name": "Parse external text into a controlled enum domain",
+      "step": 117,
+      "proof": "Demonstrate exact-case matching, stable unknown/invalid codes and preserve original cause."
+    },
+    {
+      "id": "SK-0057",
+      "day": 9,
+      "category": "Development",
+      "name": "Introduce a typed domain API without breaking a legacy contract",
+      "step": 119,
+      "proof": "Trace typed calls, adapter reuse, source null guard, output type and old free-text compatibility."
     }
   ],
   "reviews": [
@@ -645,6 +695,20 @@
         "Outlook"
       ],
       "task": "Create independent variable-arity calls, typed null inputs and strict-batch rejection cases."
+    },
+    {
+      "day": 9,
+      "achievement": "Controlled enum source domain, typed submission adapter and external parsing; 17 new and 44 prior assertions passed.",
+      "next": "Switch statements and enum-driven routing",
+      "reference": "Enum values, compiler type mismatch, corrected integration and 61 assertions",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently test enum constants, exact-case parser, typed null and legacy compatibility."
     }
   ],
   "technologies": [

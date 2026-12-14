@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-008",
+  "revision": "atsj-career-009",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -21,7 +21,10 @@ window.DEEPRESEARCH_DATA={
     "Overload diagnostics": "#f0c6a0",
     "Variable arity": "#b7d99e",
     "Parameter contract": "#a9c6ed",
-    "Batch submission": "#8ccfc1"
+    "Batch submission": "#8ccfc1",
+    "Source categories": "#b7d99e",
+    "Typed submission": "#a9c6ed",
+    "Type diagnostics": "#f0c6a0"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -44,7 +47,10 @@ window.DEEPRESEARCH_DATA={
     "Overload diagnostics": "Conflicting signatures and ambiguous invocation",
     "Variable arity": "Zero or many arguments, arrays and fixed-arity selection",
     "Parameter contract": "Varargs final-position compiler rule",
-    "Batch submission": "Strict reusable preparation with explicit source and typed nulls"
+    "Batch submission": "Strict reusable preparation with explicit source and typed nulls",
+    "Source categories": "Enum constants, labels, identity and strict parsing",
+    "Typed submission": "Type-safe models and backward-compatible batch adapter",
+    "Type diagnostics": "Compiler-enforced enum parameter types"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -1977,6 +1983,244 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D008-A14"
         }
       ]
+    },
+    "career/day-009/01-contract.md": {
+      "primary": "Source categories",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define controlled source categories without breaking earlier clients",
+          "domain": "Source categories",
+          "kind": "declaration",
+          "comment": "Define controlled source categories without breaking earlier clients",
+          "anchor": "Day 009 · 09:00",
+          "status": "Development action",
+          "lessonId": "D009-A01"
+        }
+      ]
+    },
+    "career/project/src/SourceCategory.java": {
+      "primary": "Source categories",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Define enum constants, labels and an external text parser",
+          "domain": "Source categories",
+          "kind": "method",
+          "comment": "Define enum constants, labels and an external text parser",
+          "anchor": "Day 009 · 09:35",
+          "status": "Development action",
+          "lessonId": "D009-A02"
+        }
+      ]
+    },
+    "career/project/src/SourceCategoryDemo.java": {
+      "primary": "Source categories",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Explore enum iteration, identity and case-sensitive parsing",
+          "domain": "Source categories",
+          "kind": "method",
+          "comment": "Explore enum iteration, identity and case-sensitive parsing",
+          "anchor": "Day 009 · 10:25",
+          "status": "Development action",
+          "lessonId": "D009-A03"
+        }
+      ]
+    },
+    "career/day-009/setup/01-enum-demo.ps1": {
+      "primary": "Source categories",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Compile and verify enum values, labels and parsing",
+          "domain": "Source categories",
+          "kind": "declaration",
+          "comment": "Compile and verify enum values, labels and parsing",
+          "anchor": "Day 009 · 11:00",
+          "status": "Reference execution verified",
+          "lessonId": "D009-A04"
+        }
+      ]
+    },
+    "career/project/src/TypedSubmission.java": {
+      "primary": "Typed submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Introduce a typed submission model with enum-valued state",
+          "domain": "Typed submission",
+          "kind": "method",
+          "comment": "Introduce a typed submission model with enum-valued state",
+          "anchor": "Day 009 · 11:40",
+          "status": "Development action",
+          "lessonId": "D009-A05"
+        }
+      ]
+    },
+    "career/project/src/TypedSubmissionService.java": {
+      "primary": "Typed submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Build a typed batch API and explicit external-string adapter",
+          "domain": "Typed submission",
+          "kind": "method",
+          "comment": "Build a typed batch API and explicit external-string adapter",
+          "anchor": "Day 009 · 13:00",
+          "status": "Development action",
+          "lessonId": "D009-A06"
+        }
+      ]
+    },
+    "career/project/fixtures/EnumStringDraft.java": {
+      "primary": "Type diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Construct a negative String-to-enum call",
+          "domain": "Type diagnostics",
+          "kind": "method",
+          "comment": "Construct a negative String-to-enum call",
+          "anchor": "Day 009 · 13:40",
+          "status": "Development action",
+          "lessonId": "D009-A07"
+        }
+      ]
+    },
+    "career/day-009/setup/02-type-check.ps1": {
+      "primary": "Type diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Capture the incompatible String-to-enum compiler error",
+          "domain": "Type diagnostics",
+          "kind": "declaration",
+          "comment": "Capture the incompatible String-to-enum compiler error",
+          "anchor": "Day 009 · 14:00",
+          "status": "Reference execution verified",
+          "lessonId": "D009-A08"
+        }
+      ]
+    },
+    "career/project/src/TypedSubmissionDemo.java": {
+      "primary": "Typed submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Implement valid enum calls and external-source integration",
+          "domain": "Typed submission",
+          "kind": "method",
+          "comment": "Implement valid enum calls and external-source integration",
+          "anchor": "Day 009 · 14:25",
+          "status": "Development action",
+          "lessonId": "D009-A09"
+        }
+      ]
+    },
+    "career/day-009/setup/03-run-typed.ps1": {
+      "primary": "Typed submission",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify corrected typed calls and external validation",
+          "domain": "Typed submission",
+          "kind": "declaration",
+          "comment": "Verify corrected typed calls and external validation",
+          "anchor": "Day 009 · 14:50",
+          "status": "Reference execution verified",
+          "lessonId": "D009-A10"
+        }
+      ]
+    },
+    "career/project/src/TypedSubmissionTest.java": {
+      "primary": "Typed submission",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 42,
+          "name": "Implement seventeen enum and compatibility assertions",
+          "domain": "Typed submission",
+          "kind": "method",
+          "comment": "Implement seventeen enum and compatibility assertions",
+          "anchor": "Day 009 · 15:10",
+          "status": "Development action",
+          "lessonId": "D009-A11"
+        }
+      ]
+    },
+    "career/day-009/setup/04-regression.ps1": {
+      "primary": "Typed submission",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Execute the new enum suite and four previous regression suites",
+          "domain": "Typed submission",
+          "kind": "declaration",
+          "comment": "Execute the new enum suite and four previous regression suites",
+          "anchor": "Day 009 · 15:40",
+          "status": "Reference execution verified",
+          "lessonId": "D009-A12"
+        }
+      ]
+    },
+    "career/day-009/02-practice.md": {
+      "primary": "Typed submission",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Design independent enum and boundary-validation exercises",
+          "domain": "Typed submission",
+          "kind": "declaration",
+          "comment": "Design independent enum and boundary-validation exercises",
+          "anchor": "Day 009 · 16:20",
+          "status": "Development action",
+          "lessonId": "D009-A13"
+        }
+      ]
+    },
+    "career/day-009/03-handover.md": {
+      "primary": "Typed submission",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Document typed source delivery and remaining design trade-offs",
+          "domain": "Typed submission",
+          "kind": "declaration",
+          "comment": "Document typed source delivery and remaining design trade-offs",
+          "anchor": "Day 009 · 17:00",
+          "status": "Development action",
+          "lessonId": "D009-A14"
+        }
+      ]
     }
   },
   "sections": [
@@ -2039,6 +2283,14 @@ window.DEEPRESEARCH_DATA={
         "Variable arity",
         "Parameter contract",
         "Batch submission"
+      ]
+    ],
+    [
+      "Day 009",
+      [
+        "Source categories",
+        "Typed submission",
+        "Type diagnostics"
       ]
     ]
   ],
@@ -2194,6 +2446,25 @@ window.DEEPRESEARCH_DATA={
         "career/day-008/setup/05-regression.ps1#L1-L6",
         "career/day-008/02-practice.md#L1-L7",
         "career/day-008/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 009 · Enums and controlled source categories",
+      "ids": [
+        "career/day-009/01-contract.md#L1-L6",
+        "career/project/src/SourceCategory.java#L1-L21",
+        "career/project/src/SourceCategoryDemo.java#L1-L14",
+        "career/day-009/setup/01-enum-demo.ps1#L1-L3",
+        "career/project/src/TypedSubmission.java#L1-L13",
+        "career/project/src/TypedSubmissionService.java#L1-L17",
+        "career/project/fixtures/EnumStringDraft.java#L1-L5",
+        "career/day-009/setup/02-type-check.ps1#L1-L3",
+        "career/project/src/TypedSubmissionDemo.java#L1-L14",
+        "career/day-009/setup/03-run-typed.ps1#L1-L3",
+        "career/project/src/TypedSubmissionTest.java#L1-L42",
+        "career/day-009/setup/04-regression.ps1#L1-L7",
+        "career/day-009/02-practice.md#L1-L5",
+        "career/day-009/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -2981,6 +3252,104 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-008/03-handover.md#L1-L5",
+      "to": "career/day-009/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-009/01-contract.md#L1-L6",
+      "to": "career/project/src/SourceCategory.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SourceCategory.java#L1-L21",
+      "to": "career/project/src/SourceCategoryDemo.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/SourceCategoryDemo.java#L1-L14",
+      "to": "career/day-009/setup/01-enum-demo.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-009/setup/01-enum-demo.ps1#L1-L3",
+      "to": "career/project/src/TypedSubmission.java#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/TypedSubmission.java#L1-L13",
+      "to": "career/project/src/TypedSubmissionService.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/TypedSubmissionService.java#L1-L17",
+      "to": "career/project/fixtures/EnumStringDraft.java#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/EnumStringDraft.java#L1-L5",
+      "to": "career/day-009/setup/02-type-check.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-009/setup/02-type-check.ps1#L1-L3",
+      "to": "career/project/src/TypedSubmissionDemo.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/TypedSubmissionDemo.java#L1-L14",
+      "to": "career/day-009/setup/03-run-typed.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-009/setup/03-run-typed.ps1#L1-L3",
+      "to": "career/project/src/TypedSubmissionTest.java#L1-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/TypedSubmissionTest.java#L1-L42",
+      "to": "career/day-009/setup/04-regression.ps1#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-009/setup/04-regression.ps1#L1-L7",
+      "to": "career/day-009/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-009/02-practice.md#L1-L5",
+      "to": "career/day-009/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -3096,7 +3465,21 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/BatchSubmissionTest.java#L1-L34",
     "career/day-008/setup/05-regression.ps1#L1-L6",
     "career/day-008/02-practice.md#L1-L7",
-    "career/day-008/03-handover.md#L1-L5"
+    "career/day-008/03-handover.md#L1-L5",
+    "career/day-009/01-contract.md#L1-L6",
+    "career/project/src/SourceCategory.java#L1-L21",
+    "career/project/src/SourceCategoryDemo.java#L1-L14",
+    "career/day-009/setup/01-enum-demo.ps1#L1-L3",
+    "career/project/src/TypedSubmission.java#L1-L13",
+    "career/project/src/TypedSubmissionService.java#L1-L17",
+    "career/project/fixtures/EnumStringDraft.java#L1-L5",
+    "career/day-009/setup/02-type-check.ps1#L1-L3",
+    "career/project/src/TypedSubmissionDemo.java#L1-L14",
+    "career/day-009/setup/03-run-typed.ps1#L1-L3",
+    "career/project/src/TypedSubmissionTest.java#L1-L42",
+    "career/day-009/setup/04-regression.ps1#L1-L7",
+    "career/day-009/02-practice.md#L1-L5",
+    "career/day-009/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -3331,9 +3714,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 113,
-    "blocks": 113,
-    "steps": 113,
+    "files": 127,
+    "blocks": 127,
+    "steps": 127,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -3901,6 +4284,76 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 008 · Record batch API delivery and learning review",
       "startStep": 113,
       "id": "career/day-008/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 009 · Define controlled source categories without breaking earlier clients",
+      "startStep": 114,
+      "id": "career/day-009/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 009 · Define enum constants, labels and an external text parser",
+      "startStep": 115,
+      "id": "career/project/src/SourceCategory.java#L1-L21"
+    },
+    {
+      "title": "Day 009 · Explore enum iteration, identity and case-sensitive parsing",
+      "startStep": 116,
+      "id": "career/project/src/SourceCategoryDemo.java#L1-L14"
+    },
+    {
+      "title": "Day 009 · Compile and verify enum values, labels and parsing",
+      "startStep": 117,
+      "id": "career/day-009/setup/01-enum-demo.ps1#L1-L3"
+    },
+    {
+      "title": "Day 009 · Introduce a typed submission model with enum-valued state",
+      "startStep": 118,
+      "id": "career/project/src/TypedSubmission.java#L1-L13"
+    },
+    {
+      "title": "Day 009 · Build a typed batch API and explicit external-string adapter",
+      "startStep": 119,
+      "id": "career/project/src/TypedSubmissionService.java#L1-L17"
+    },
+    {
+      "title": "Day 009 · Construct a negative String-to-enum call",
+      "startStep": 120,
+      "id": "career/project/fixtures/EnumStringDraft.java#L1-L5"
+    },
+    {
+      "title": "Day 009 · Capture the incompatible String-to-enum compiler error",
+      "startStep": 121,
+      "id": "career/day-009/setup/02-type-check.ps1#L1-L3"
+    },
+    {
+      "title": "Day 009 · Implement valid enum calls and external-source integration",
+      "startStep": 122,
+      "id": "career/project/src/TypedSubmissionDemo.java#L1-L14"
+    },
+    {
+      "title": "Day 009 · Verify corrected typed calls and external validation",
+      "startStep": 123,
+      "id": "career/day-009/setup/03-run-typed.ps1#L1-L3"
+    },
+    {
+      "title": "Day 009 · Implement seventeen enum and compatibility assertions",
+      "startStep": 124,
+      "id": "career/project/src/TypedSubmissionTest.java#L1-L42"
+    },
+    {
+      "title": "Day 009 · Execute the new enum suite and four previous regression suites",
+      "startStep": 125,
+      "id": "career/day-009/setup/04-regression.ps1#L1-L7"
+    },
+    {
+      "title": "Day 009 · Design independent enum and boundary-validation exercises",
+      "startStep": 126,
+      "id": "career/day-009/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 009 · Document typed source delivery and remaining design trade-offs",
+      "startStep": 127,
+      "id": "career/day-009/03-handover.md#L1-L5"
     }
   ]
 };

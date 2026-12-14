@@ -3863,6 +3863,403 @@ window.ATSJ_DEMO={
     "day": 8,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D009-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Source categories",
+    "path": "career/day-009/01-contract.md",
+    "title": "Define controlled source categories without breaking earlier clients",
+    "body": "# ATSJ-009 — Controlled source categories\nNew typed API accepts MANUAL, IMPORT and PARTNER only.\nOmitted source defaults to MANUAL. Explicit null or blank text gives INVALID_SOURCE. Unknown or incorrectly cased text gives UNKNOWN_SOURCE.\nThe external text boundary uses exact enum names; no silent trimming or case normalization.\nKeep earlier free-text APIs and source files unchanged.\nPreserve strict batch order, numeric validation and empty/null distinctions.",
+    "te": "నిన్న BatchSubmissionService లో source String nonblank అయితే accept చేశాం. అంటే \"IMPORT\", \"PARTNER\" మాత్రమే కాదు, \"EMAIL\" అనే unexpected label కూడా valid అయ్యేది. అది Day 008 contract ప్రకారం bug కాదు; అప్పటికి allowed categories define చేయలేదు. ఇప్పుడు downstream reporting కి fixed source categories అవసరం అనుకుందాం. Manual entry, file import, partner feed అనే మూడు choices మాత్రమే కొత్త API లో support చేస్తాం.\n\nString అంటే arbitrary text; String field కి compiler \"EMAIL\" తప్పు category అని చెప్పలేదు. Java enum అంటే finite set of named values కోసం ఒక ప్రత్యేక type. SourceCategory parameter declare చేస్తే caller String literal ని నేరుగా ఇవ్వలేడు. అయితే null ఇంకా reference value కాబట్టి runtime guard అవసరం. Browser/CSV/HTTP నుంచి వచ్చేది text కావచ్చు; type-safe internal method లోకి పంపేముందు parse చేయాలి.\n\nCase-sensitive policy deliberate: IMPORT accepted, import unknown. Blank/null invalid, unknown nonblank different error. Omitted source మాత్రమే MANUAL. Coordinates, counts actual input నుంచే. Existing clients free text వాడే అవకాశం ఉంది కాబట్టి old API silently restrict చేయము. New typed API alongside old one, regression tests రెండింటినీ cover చేస్తాయి. ఈ design ద్వారా compile-time restrictions, runtime input validation మధ్య difference practical గా నేర్చుకుంటాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 114,
+    "day": 9,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D009-A02": {
+    "time": "09:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Source categories",
+    "path": "career/project/src/SourceCategory.java",
+    "title": "Define enum constants, labels and an external text parser",
+    "body": "public enum SourceCategory {\n    MANUAL(\"Manual entry\"),\n    IMPORT(\"File import\"),\n    PARTNER(\"Partner feed\");\n\n    private final String label;\n\n    SourceCategory(String label) {\n        this.label = label;\n    }\n    public String getLabel() { return label; }\n\n    public static SourceCategory fromExternal(String text) {\n        if (text == null || text.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        try {\n            return SourceCategory.valueOf(text);\n        } catch (IllegalArgumentException e) {\n            throw new IllegalArgumentException(\"UNKNOWN_SOURCE\", e);\n        }\n    }\n}",
+    "te": "ఇప్పుడు enum declaration ని top నుంచి చదువుదాం.\n\n```java\npublic enum SourceCategory {\n    MANUAL(\"Manual entry\"),\n    IMPORT(\"File import\"),\n    PARTNER(\"Partner feed\");\n```\n\npublic access modifier; enum keyword ఒక ప్రత్యేక reference type declare చేస్తుంది. SourceCategory type పేరు. Braces type body. MANUAL, IMPORT, PARTNER ordinary String variables కాదు; SourceCategory type యొక్క predefined instances. Convention uppercase names. Comma constants separate చేస్తుంది; last constant తరువాత semicolon ఎందుకంటే తరువాత fields, constructor, methods ఉన్నాయి. Parentheses లో each constant కి associated String argument. Enum constants class initialization లో create అవుతాయి; caller new SourceCategory(...) చేయలేడు.\n\n```java\nprivate final String label;\n\nSourceCategory(String label) {\n    this.label = label;\n}\npublic String getLabel() { return label; }\n```\n\nlabel human-readable description, constant name కి separate. Constructor name enum type name తో same; return type లేదు. Access modifier ఇవ్వకపోతే enum constructor implicitly private. public constructor allowed కాదు. Each constant argument constructor కి వెళ్తుంది: IMPORT → \"File import\" → this.label. final initialization తరువాత label reassign కాదు. getLabel() instance method. Built-in name() exact identifier String return చేస్తుంది, display label కాదు.\n\n```java\npublic static SourceCategory fromExternal(String text) {\n    if (text == null || text.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    try {\n        return SourceCategory.valueOf(text);\n    } catch (IllegalArgumentException e) {\n        throw new IllegalArgumentException(\"UNKNOWN_SOURCE\", e);\n    }\n}\n```\n\nvalueOf(String) compiler-provided static enum method; exact constant name lookup. IMPORT returns same IMPORT instance; lowercase or unknown throws IllegalArgumentException. Null guard ముందు ఉంది కాబట్టి built-in null error expose కాదు. Catch లో new exception constructor కి message plus e అనే original cause pass చేస్తున్నాం: caller stable UNKNOWN_SOURCE code పొందుతుంది; diagnostic cause preserve అవుతుంది. This is exception translation, not swallowing the error. Parser doesn't trim or uppercase by design. Next demo values(), name(), label and equality verify చేస్తుంది.",
+    "qs": [
+      [
+        243,
+        "An enum is a special Java reference type with a fixed set of named constants, each an instance of that enum type. It may contain fields, constructors and methods."
+      ],
+      [
+        244,
+        "Enums model a finite domain of allowed choices, such as survey sources, making states explicit and restricting typed APIs to the declared enum values (apart from null)."
+      ],
+      [
+        242,
+        "An enum defines a distinct type with a fixed set of named instances, unlike separate String or int constants that do not restrict the accepted parameter type. It gives compile-time checking, identity comparisons, associated fields and methods, and standard values()/valueOf() support. Null and external strings still require validation."
+      ],
+      [
+        2072,
+        "An enum defines a distinct type with a fixed set of named instances, unlike separate String or int constants that do not restrict the accepted parameter type. It gives compile-time checking, identity comparisons, associated fields and methods, and standard values()/valueOf() support. Null and external strings still require validation."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 115,
+    "day": 9,
+    "screen": "IntelliJ IDEA / SourceCategory.java",
+    "questions": [
+      {
+        "id": 243,
+        "code": "Q0243",
+        "question": "Can you explain Enum in Java?",
+        "answer": "An enum is a special Java reference type with a fixed set of named constants, each an instance of that enum type. It may contain fields, constructors and methods.",
+        "day": 9,
+        "step": 115,
+        "action": "D009-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SourceCategory.java"
+      },
+      {
+        "id": 244,
+        "code": "Q0244",
+        "question": "What's the purpose of using Enum?",
+        "answer": "Enums model a finite domain of allowed choices, such as survey sources, making states explicit and restricting typed APIs to the declared enum values (apart from null).",
+        "day": 9,
+        "step": 115,
+        "action": "D009-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SourceCategory.java"
+      },
+      {
+        "id": 242,
+        "code": "Q0242",
+        "question": "Can you tell me the advantages of Enum over constants?",
+        "answer": "An enum defines a distinct type with a fixed set of named instances, unlike separate String or int constants that do not restrict the accepted parameter type. It gives compile-time checking, identity comparisons, associated fields and methods, and standard values()/valueOf() support. Null and external strings still require validation.",
+        "day": 9,
+        "step": 115,
+        "action": "D009-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SourceCategory.java",
+        "answerGroup": 242
+      },
+      {
+        "id": 2072,
+        "code": "Q2072",
+        "question": "What is an enum in Java, and how is it different from a set of constants?",
+        "answer": "An enum defines a distinct type with a fixed set of named instances, unlike separate String or int constants that do not restrict the accepted parameter type. It gives compile-time checking, identity comparisons, associated fields and methods, and standard values()/valueOf() support. Null and external strings still require validation.",
+        "day": 9,
+        "step": 115,
+        "action": "D009-A02",
+        "status": "introduced",
+        "evidence": "career/project/src/SourceCategory.java",
+        "answerGroup": 242
+      }
+    ]
+  },
+  "D009-A03": {
+    "time": "10:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Source categories",
+    "path": "career/project/src/SourceCategoryDemo.java",
+    "title": "Explore enum iteration, identity and case-sensitive parsing",
+    "body": "public class SourceCategoryDemo {\n    public static void main(String[] args) {\n        for (SourceCategory category : SourceCategory.values()) {\n            System.out.println(category.name() + \" | \" + category.getLabel());\n        }\n        SourceCategory parsed = SourceCategory.fromExternal(\"IMPORT\");\n        System.out.println(\"Same constant: \" + (parsed == SourceCategory.IMPORT));\n        try {\n            SourceCategory.fromExternal(\"import\");\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Lowercase: \" + e.getMessage());\n        }\n    }\n}",
+    "te": "ఇప్పుడు enum constants ని ఒక్కొక్కటిగా print చేద్దాం. ప్రతి enum కి compiler generated values() method ఉంటుంది.\n\n```java\nfor (SourceCategory category : SourceCategory.values()) {\n    System.out.println(category.name() + \" | \" + category.getLabel());\n}\n```\n\nvalues() SourceCategory[] return చేస్తుంది, declaration order లో constants ఉంటాయి. Enhanced for లో category parameter కాదు, iteration variable. category.name() built-in Enum method; getLabel() మన method. name output MANUAL, label Manual entry. name external code గా use చేయవచ్చు కానీ later rename చేస్తే compatibility break కావచ్చు. ordinal() అనే built-in zero-based declaration position కూడా ఉంది; order మారితే value మారుతుంది, కాబట్టి external durable identifier గా ordinal వాడకూడదు. ఈ example ordinal print చేయదు.\n\n```java\nSourceCategory parsed = SourceCategory.fromExternal(\"IMPORT\");\nSystem.out.println(\"Same constant: \" + (parsed == SourceCategory.IMPORT));\n```\n\nparsed enum reference. SourceCategory.IMPORT static constant access. == enum references identity compare చేస్తుంది; valueOf existing canonical instance return చేస్తుంది కాబట్టి true predict. Strings లో content equals అవసరం; enum constants కి identity comparison idiomatic. Parentheses comparison ముందుగా evaluate చేయిస్తాయి. చివర try/catch లో \"import\" parser కి ఇస్తాం; exact-case policy కారణంగా UNKNOWN_SOURCE expect. Program controlled exception catch చేసి message print చేస్తుంది. Predictions మాత్రమే; actual next terminal step.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 116,
+    "day": 9,
+    "screen": "IntelliJ IDEA / SourceCategoryDemo.java",
+    "questions": []
+  },
+  "D009-A04": {
+    "time": "11:00",
+    "app": "PowerShell",
+    "domain": "Source categories",
+    "path": "career/day-009/setup/01-enum-demo.ps1",
+    "title": "Compile and verify enum values, labels and parsing",
+    "body": "# From career/project; out directory available.\njavac -d out src/SourceCategory.java src/SourceCategoryDemo.java\njava -cp out SourceCategoryDemo",
+    "te": "ఇప్పుడు new enum and demo actual run చేద్దాం.\n\n```powershell\njavac -d out src/SourceCategory.java src/SourceCategoryDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\njavac కి రెండు source paths ఇచ్చాం. Demo SourceCategory type మీద depend అవుతుంది కాబట్టి రెండూ available. -d out class files destination. Exit0, stdout/stderr empty; main successful execution proves compiled classes accessible.\n\n```powershell\njava -cp out SourceCategoryDemo\n```\n```text\nMANUAL | Manual entry\nIMPORT | File import\nPARTNER | Partner feed\nSame constant: true\nLowercase: UNKNOWN_SOURCE\nExit code: 0\n```\n\nమొదటి మూడు lines declaration order and labels. MANUAL | Manual entry: constant identifier and descriptive label వేరు. IMPORT, PARTNER same pattern. Same constant:true అంటే parsed reference identical canonical enum instance. Lowercase:UNKNOWN_SOURCE అంటే valueOf case mismatch exception మన boundary translate చేసింది. Catch controlled గా handle చేయడంతో exit0. Linux OpenJDK reference; Windows PowerShell/IDE visual replay మాత్రమే.\n\nఈ output enum domain works అని చూపిస్తోంది కానీ business model source String గా ఉంటే caller unrestricted label pass చేయగలడు. Type enforcement benefit పొందాలంటే model field and service parameter SourceCategory కావాలి. Next typed object create చేద్దాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SourceCategory.java src/SourceCategoryDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SourceCategoryDemo\nMANUAL | Manual entry\nIMPORT | File import\nPARTNER | Partner feed\nSame constant: true\nLowercase: UNKNOWN_SOURCE\nExit code: 0",
+    "verified": true,
+    "step": 117,
+    "day": 9,
+    "screen": "PowerShell / 01-enum-demo.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SourceCategory.java src/SourceCategoryDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SourceCategoryDemo",
+        "output": "MANUAL | Manual entry\nIMPORT | File import\nPARTNER | Partner feed\nSame constant: true\nLowercase: UNKNOWN_SOURCE",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D009-A05": {
+    "time": "11:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Typed submission",
+    "path": "career/project/src/TypedSubmission.java",
+    "title": "Introduce a typed submission model with enum-valued state",
+    "body": "public final class TypedSubmission {\n    private final AcceptedSurvey survey;\n    private final SourceCategory source;\n\n    public TypedSubmission(AcceptedSurvey survey, SourceCategory source) {\n        if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        this.survey = survey;\n        this.source = source;\n    }\n    public AcceptedSurvey getSurvey() { return survey; }\n    public SourceCategory getSource() { return source; }\n}",
+    "te": "Day 007 SurveySubmission లో AcceptedSurvey survey, String source fields ఉన్నాయి. ఇప్పుడు existing class మార్చకుండా new TypedSubmission model తీసుకొస్తున్నాం.\n\n```java\nprivate final AcceptedSurvey survey;\nprivate final SourceCategory source;\n```\n\nSecond field type SourceCategory; ఇక arbitrary String store చేయలేం. public final class subclassing restrict చేస్తుంది; private fields ordinary external direct access restrict; final initialization after assignment stable. AcceptedSurvey మరియు enum label immutable API; typed source change చేయడానికి setter లేదు.\n\n```java\npublic TypedSubmission(AcceptedSurvey survey, SourceCategory source) {\n    if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n    if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    this.survey = survey;\n    this.source = source;\n}\n```\n\nConstructor two required arguments. Enum type valid nonnull constant set restrict చేస్తుంది, కానీ null valid reference expression కాబట్టి guard necessary. SourceCategory.IMPORT valid; \"IMPORT\" String incompatible at compile time. Raw record direct constructor parameter కి fit కాదు because AcceptedSurvey expected. Domain validity Day 006 validated factory నుంచి వస్తుంది. We do not revalidate accepted fields here. Source null guard constructor invariant enforce చేస్తుంది even if caller service bypass చేస్తే.\n\n```java\npublic SourceCategory getSource() { return source; }\n```\n\nReturn type now SourceCategory, String కాదు. Caller getSource().name() exact code లేదా getLabel() description తీసుకోవచ్చు. Downstream comparison source == SourceCategory.IMPORT; typo string comparison కాదు. Next service new typed model కి old batch behavior reuse చేస్తుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 118,
+    "day": 9,
+    "screen": "IntelliJ IDEA / TypedSubmission.java",
+    "questions": []
+  },
+  "D009-A06": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Typed submission",
+    "path": "career/project/src/TypedSubmissionService.java",
+    "title": "Build a typed batch API and explicit external-string adapter",
+    "body": "public final class TypedSubmissionService {\n    public static TypedSubmission[] prepareAll(SurveyRecord... records) {\n        return prepareAllFrom(SourceCategory.MANUAL, records);\n    }\n    public static TypedSubmission[] prepareAllFrom(SourceCategory source, SurveyRecord... records) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        SurveySubmission[] legacy = BatchSubmissionService.prepareAllFrom(source.name(), records);\n        TypedSubmission[] result = new TypedSubmission[legacy.length];\n        for (int i = 0; i < legacy.length; i++) {\n            result[i] = new TypedSubmission(legacy[i].getSurvey(), source);\n        }\n        return result;\n    }\n    public static TypedSubmission[] prepareExternal(String source, SurveyRecord... records) {\n        return prepareAllFrom(SourceCategory.fromExternal(source), records);\n    }\n}",
+    "te": "ఇప్పుడే కొత్త model తయారైంది. Day 008 strict batch implementation already verified. దాని validation loop మళ్లీ duplicate రాయకుండా small adapter approach తీసుకుంటున్నాం: existing service result ని new typed representation కి convert చేస్తాం.\n\n```java\npublic static TypedSubmission[] prepareAll(SurveyRecord... records) {\n    return prepareAllFrom(SourceCategory.MANUAL, records);\n}\n```\n\nVarargs Day 008 syntax; records body లో SurveyRecord[]. Default now enum constant MANUAL, quoted String కాదు. prepareAllFrom gets same array reference. Return type TypedSubmission[]; empty input allowed. Next explicit source method.\n\n```java\npublic static TypedSubmission[] prepareAllFrom(SourceCategory source, SurveyRecord... records) {\n    if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    SurveySubmission[] legacy = BatchSubmissionService.prepareAllFrom(source.name(), records);\n```\n\nsource enum type. Guard before .name() call, null source throws controlled code rather than NullPointerException. source.name() converts enum constant to exact String name required by older service. legacy variable అంటే earlier representation result array. Existing service handles missing array, missing record, invalid coordinates and strict fail-fast. Any failure propagates before typed conversion. Empty successful legacy array length0.\n\n```java\nTypedSubmission[] result = new TypedSubmission[legacy.length];\nfor (int i = 0; i < legacy.length; i++) {\n    result[i] = new TypedSubmission(legacy[i].getSurvey(), source);\n}\nreturn result;\n```\n\nLoop legacy slots traverse; getSurvey() existing AcceptedSurvey reference. New TypedSubmission stores same accepted object and enum category. Data not re-parsed, coordinates not recreated, order stable. Example legacy [SUR-601 IMPORT, SUR-602 IMPORT] → typed [SUR-601 SourceCategory.IMPORT, SUR-602 SourceCategory.IMPORT]. This adds one conversion traversal and allocations, O(n) extra memory; backward-compatible teaching design, not claimed optimal. Earlier free-text API remains separate and can still accept arbitrary nonblank labels.\n\n```java\npublic static TypedSubmission[] prepareExternal(String source, SurveyRecord... records) {\n    return prepareAllFrom(SourceCategory.fromExternal(source), records);\n}\n```\n\nOuter method accepts external text. Inner fromExternal evaluated first; bad text fails before raw preparation. Successful parsed enum forwarded to typed API. Separate method name makes intent obvious and avoids String vs enum overload null ambiguity. Now compile-time negative example to prove typed internal caller cannot accidentally pass String.",
+    "qs": [
+      [
+        248,
+        "In the ATSJ practice project, SourceCategory represents MANUAL, IMPORT and PARTNER. The typed model stores the enum; the external adapter parses incoming strings and rejects unknown values. Describe actual practice truthfully; do not claim employment or production experience."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 119,
+    "day": 9,
+    "screen": "IntelliJ IDEA / TypedSubmissionService.java",
+    "questions": [
+      {
+        "id": 248,
+        "code": "Q0248",
+        "question": "Have you worked with Enum in your project?",
+        "answer": "In the ATSJ practice project, SourceCategory represents MANUAL, IMPORT and PARTNER. The typed model stores the enum; the external adapter parses incoming strings and rejects unknown values. Describe actual practice truthfully; do not claim employment or production experience.",
+        "day": 9,
+        "step": 119,
+        "action": "D009-A06",
+        "status": "introduced",
+        "evidence": "career/project/src/TypedSubmissionService.java"
+      }
+    ]
+  },
+  "D009-A07": {
+    "time": "13:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Type diagnostics",
+    "path": "career/project/fixtures/EnumStringDraft.java",
+    "title": "Construct a negative String-to-enum call",
+    "body": "public class EnumStringDraft {\n    public static void main(String[] args) {\n        TypedSubmissionService.prepareAllFrom(\"IMPORT\");\n    }\n}",
+    "te": "ముందు source was String. New signature prepareAllFrom(SourceCategory source, SurveyRecord... records). ఇప్పుడు intentional mistake చూద్దాం.\n\n```java\nTypedSubmissionService.prepareAllFrom(\"IMPORT\");\n```\n\n\"IMPORT\" double quotes లో String literal. Even though characters enum name కి match అవుతున్నాయి, Java implicit conversion String→enum చేయదు. First argument required SourceCategory; trailing varargs zero arguments valid, so error missing records కాదు. Compiler type mismatch expected. Compile failure before method body; external parser run కాదు.\n\nCorrect internal form:\n\n```java\nTypedSubmissionService.prepareAllFrom(SourceCategory.IMPORT);\n```\n\nSourceCategory.IMPORT is actual enum constant. External text genuinely input అయితే prepareExternal(\"IMPORT\") method explicitly call చేయాలి. Cast (SourceCategory) \"IMPORT\" valid conversion కాదు: String and enum unrelated types. Intentional invalid fixture src బయట ఉంది. Next terminal compile model first and then negative file separately; exact diagnostic compare.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 120,
+    "day": 9,
+    "screen": "IntelliJ IDEA / EnumStringDraft.java",
+    "questions": []
+  },
+  "D009-A08": {
+    "time": "14:00",
+    "app": "PowerShell",
+    "domain": "Type diagnostics",
+    "path": "career/day-009/setup/02-type-check.ps1",
+    "title": "Capture the incompatible String-to-enum compiler error",
+    "body": "# From career/project; out directory available.\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/SourceCategory.java src/TypedSubmission.java src/TypedSubmissionService.java\njavac -cp out -d out fixtures/EnumStringDraft.java",
+    "te": "ముందుగా old dependencies and new model/service compile చేస్తున్నాం. Compiler కి source paths explicitly ఇచ్చాం, so fixture check missing dependency వల్ల fail కాకూడదు.\n\n```powershell\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/SourceCategory.java src/TypedSubmission.java src/TypedSubmissionService.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\nExit0. -d out means generated classes in output directory. Next -cp out compiled dependencies resolve చేస్తుంది.\n\n```powershell\njavac -cp out -d out fixtures/EnumStringDraft.java\n```\n```text\nfixtures/EnumStringDraft.java:3: error: incompatible types: String cannot be converted to SourceCategory\n        TypedSubmissionService.prepareAllFrom(\"IMPORT\");\n                                              ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error\nExit code: 1\n```\n\nFile line3, incompatible types: String cannot be converted to SourceCategory. ఇది expected type mismatch. Note says messages simplified; -Xdiags:verbose optional compiler flag for fuller diagnostic, not executed here. Error count1, exit1. Java launcher run చేయలేదు; compile-time protection demonstrated. Earlier Day 007 ambiguity multiple candidates issue; here one typed signature incompatible. Fix String to actual enum constant or external parsing path, not change method type back to String. Next valid integration source will show both paths.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/SourceCategory.java src/TypedSubmission.java src/TypedSubmissionService.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njavac -cp out -d out fixtures/EnumStringDraft.java\nfixtures/EnumStringDraft.java:3: error: incompatible types: String cannot be converted to SourceCategory\n        TypedSubmissionService.prepareAllFrom(\"IMPORT\");\n                                              ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 121,
+    "day": 9,
+    "screen": "PowerShell / 02-type-check.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/SourceCategory.java src/TypedSubmission.java src/TypedSubmissionService.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "javac -cp out -d out fixtures/EnumStringDraft.java",
+        "output": "fixtures/EnumStringDraft.java:3: error: incompatible types: String cannot be converted to SourceCategory\n        TypedSubmissionService.prepareAllFrom(\"IMPORT\");\n                                              ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D009-A09": {
+    "time": "14:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Typed submission",
+    "path": "career/project/src/TypedSubmissionDemo.java",
+    "title": "Implement valid enum calls and external-source integration",
+    "body": "public class TypedSubmissionDemo {\n    public static void main(String[] args) {\n        SurveyRecord a = new SurveyRecord(\"SUR-601\", 4, 9L, 17.385, 78.4867);\n        SurveyRecord b = new SurveyRecord(\"SUR-602\", 2, 7L, -90, 180);\n        TypedSubmission[] result = TypedSubmissionService.prepareAllFrom(SourceCategory.IMPORT, a, b);\n        for (TypedSubmission item : result) {\n            System.out.println(item.getSurvey().getId() + \" | \" + item.getSource().name());\n        }\n        System.out.println(\"Default: \" + TypedSubmissionService.prepareAll(a)[0].getSource());\n        System.out.println(\"External: \" + TypedSubmissionService.prepareExternal(\"PARTNER\", b)[0].getSource());\n        try { TypedSubmissionService.prepareExternal(\"EMAIL\", a); }\n        catch (IllegalArgumentException e) { System.out.println(\"Unknown: \" + e.getMessage()); }\n    }\n}",
+    "te": "ఇప్పుడు valid records a,b construct చేశాం. a count4 bytes9 latitude17.385; b boundary coordinates -90,180. Both existing validator pass. New typed call:\n\n```java\nTypedSubmission[] result = TypedSubmissionService.prepareAllFrom(SourceCategory.IMPORT, a, b);\n```\n\nFirst argument enum constant, remaining two SurveyRecord references varargs array. Service source.name() IMPORT passes to previous strict method, then typed result objects build. Array reference result receives only if whole call returns normally. No partial response.\n\n```java\nfor (TypedSubmission item : result) {\n    System.out.println(item.getSurvey().getId() + \" | \" + item.getSource().name());\n}\n```\n\ngetSource() returns SourceCategory, .name() returns identifier text. getSurvey().getId() chained call old accepted domain. Expected two lines ordered SUR-601, SUR-602. Default call prepareAll(a)[0].getSource() MANUAL. println concatenation enum object invokes String conversion; default Enum.toString returns name, our enum doesn't override it. For external text, prepareExternal(\"PARTNER\", b) parser succeeds, typed result source PARTNER.\n\n```java\ntry { TypedSubmissionService.prepareExternal(\"EMAIL\", a); }\ncatch (IllegalArgumentException e) { System.out.println(\"Unknown: \" + e.getMessage()); }\n```\n\nEMAIL nonblank but not defined category; fromExternal throws UNKNOWN_SOURCE before calling strict batch. Catch prints message; program continues normally. Older service still accepts EMAIL because earlier contract remains. This is not contradictory: new API stricter, old API unchanged. Next actual compile and output.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 122,
+    "day": 9,
+    "screen": "IntelliJ IDEA / TypedSubmissionDemo.java",
+    "questions": []
+  },
+  "D009-A10": {
+    "time": "14:50",
+    "app": "PowerShell",
+    "domain": "Typed submission",
+    "path": "career/day-009/setup/03-run-typed.ps1",
+    "title": "Verify corrected typed calls and external validation",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/TypedSubmissionDemo.java\njava -cp out TypedSubmissionDemo",
+    "te": "Negative fixture compile failed; ఇప్పుడు corrected caller compile.\n\n```powershell\njavac -cp out -d out src/TypedSubmissionDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\n-cp out model dependencies available, -d out main class output. Exit0, no diagnostics.\n\n```powershell\njava -cp out TypedSubmissionDemo\n```\n```text\nSUR-601 | IMPORT\nSUR-602 | IMPORT\nDefault: MANUAL\nExternal: PARTNER\nUnknown: UNKNOWN_SOURCE\nExit code: 0\n```\n\nSUR-601 | IMPORT, SUR-602 | IMPORT → typed category preserved, input relative order intact. Default MANUAL → omitted source path. External PARTNER → exact String parsed at boundary. Unknown UNKNOWN_SOURCE → nonblank unknown string rejected. ఇది runtime boundary validation, earlier String direct call failed compile-time. Two layers different purposes. Exit0 because exception caught.\n\nOutput confirms representative cases; complete test harness needed for null text, typed null source, lowercase, invalid raw metadata, empty batch and backward compatibility. Next tests specifically ensure no regression to prior APIs.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/TypedSubmissionDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionDemo\nSUR-601 | IMPORT\nSUR-602 | IMPORT\nDefault: MANUAL\nExternal: PARTNER\nUnknown: UNKNOWN_SOURCE\nExit code: 0",
+    "verified": true,
+    "step": 123,
+    "day": 9,
+    "screen": "PowerShell / 03-run-typed.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/TypedSubmissionDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionDemo",
+        "output": "SUR-601 | IMPORT\nSUR-602 | IMPORT\nDefault: MANUAL\nExternal: PARTNER\nUnknown: UNKNOWN_SOURCE",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D009-A11": {
+    "time": "15:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Typed submission",
+    "path": "career/project/src/TypedSubmissionTest.java",
+    "title": "Implement seventeen enum and compatibility assertions",
+    "body": "public class TypedSubmissionTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    private static void rejects(String expected, String source, SurveyRecord... records) {\n        try {\n            TypedSubmissionService.prepareExternal(source, records);\n            throw new AssertionError(\"Expected rejection: \" + expected);\n        } catch (IllegalArgumentException e) {\n            check(expected, expected.equals(e.getMessage()));\n        }\n    }\n    public static void main(String[] args) {\n        SurveyRecord a = new SurveyRecord(\"SUR-601\", 4, 9L, 17.385, 78.4867);\n        SurveyRecord b = new SurveyRecord(\"SUR-602\", 2, 7L, -90, 180);\n        check(\"three categories\", SourceCategory.values().length == 3);\n        check(\"enum identity\", SourceCategory.fromExternal(\"IMPORT\") == SourceCategory.IMPORT);\n        check(\"display label\", SourceCategory.IMPORT.getLabel().equals(\"File import\"));\n        check(\"default\", TypedSubmissionService.prepareAll(a)[0].getSource() == SourceCategory.MANUAL);\n        TypedSubmission[] result = TypedSubmissionService.prepareAllFrom(SourceCategory.IMPORT, a, b);\n        check(\"order and typed source\", result.length == 2 && result[0].getSurvey().getId().equals(\"SUR-601\")\n                && result[1].getSurvey().getId().equals(\"SUR-602\") && result[0].getSource() == SourceCategory.IMPORT\n                && result[1].getSource() == SourceCategory.IMPORT);\n        check(\"metadata preserved\", result[0].getSurvey().getLatitude() == 17.385 && result[0].getSurvey().averageBytes() == 2.25);\n        check(\"external partner\", TypedSubmissionService.prepareExternal(\"PARTNER\", b)[0].getSource() == SourceCategory.PARTNER);\n        check(\"empty batch\", TypedSubmissionService.prepareAll().length == 0);\n        rejects(\"UNKNOWN_SOURCE\", \"EMAIL\", a);\n        rejects(\"UNKNOWN_SOURCE\", \"import\");\n        rejects(\"INVALID_SOURCE\", \" \");\n        rejects(\"INVALID_SOURCE\", null);\n        rejects(\"MISSING_ARRAY\", \"IMPORT\", (SurveyRecord[]) null);\n        rejects(\"MISSING_RECORD\", \"IMPORT\", a, (SurveyRecord) null);\n        rejects(\"INVALID_LATITUDE\", \"IMPORT\", new SurveyRecord(\"X\", 1, 0L, 91, 0));\n        boolean missing = false;\n        try { TypedSubmissionService.prepareAllFrom(null); }\n        catch (IllegalArgumentException e) { missing = \"INVALID_SOURCE\".equals(e.getMessage()); }\n        check(\"typed null source\", missing);\n        check(\"legacy contract unchanged\", BatchSubmissionService.prepareAllFrom(\"EMAIL\", a)[0].getSource().equals(\"EMAIL\"));\n        System.out.println(\"17 checks passed\");\n    }\n}",
+    "te": "ఇప్పుడు plain Java test harness pattern reuse. check(label, ok) false అయితే AssertionError, true అయితే PASS. First three assertions enum definition contract: values().length == 3, parsed identity == IMPORT, label equals File import. Fourth default typed MANUAL. Fifth order and source check result length before index access using && short-circuit. Sixth metadata exact latitude copied and average 9/4=2.25. Seventh external partner, eighth empty typed batch. ఇవి eight successful checks.\n\n```java\nrejects(\"UNKNOWN_SOURCE\", \"EMAIL\", a);\nrejects(\"UNKNOWN_SOURCE\", \"import\");\nrejects(\"INVALID_SOURCE\", \" \");\nrejects(\"INVALID_SOURCE\", null);\n```\n\nHelper expected message, text source, trailing records varargs. EMAIL unsupported, lowercase mismatch both UNKNOWN_SOURCE but distinct input cases. Whitespace and null both INVALID_SOURCE. Source checked even when no records. rejects helper calls prepareExternal; no exception means intentional AssertionError; catch IllegalArgumentException only, compares exact code. Typed null source needs separate try/catch because helper is String boundary.\n\n```java\nrejects(\"MISSING_ARRAY\", \"IMPORT\", (SurveyRecord[]) null);\nrejects(\"MISSING_RECORD\", \"IMPORT\", a, (SurveyRecord) null);\nrejects(\"INVALID_LATITUDE\", \"IMPORT\", new SurveyRecord(\"X\", 1, 0L, 91, 0));\n```\n\nValid source parsed, old batch input checks still propagate. First null array versus one null element distinct; invalid latitude earlier validator rejects. Total seven rejects calls (four source + three batch). Then typed null check uses prepareAllFrom(null) source required enum, trailing zero arguments. Guard checks null before name. Final test:\n\n```java\ncheck(\"legacy contract unchanged\", BatchSubmissionService.prepareAllFrom(\"EMAIL\", a)[0].getSource().equals(\"EMAIL\"));\n```\n\nThis proves previous free-text contract not changed: same text rejected by new boundary but accepted old. Eight success + seven rejects + typed null + compatibility =17. A test isn't equivalent to learner mastery; next actual run 17 new and 44 previous.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 124,
+    "day": 9,
+    "screen": "IntelliJ IDEA / TypedSubmissionTest.java",
+    "questions": []
+  },
+  "D009-A12": {
+    "time": "15:40",
+    "app": "PowerShell",
+    "domain": "Typed submission",
+    "path": "career/day-009/setup/04-regression.ps1",
+    "title": "Execute the new enum suite and four previous regression suites",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/TypedSubmissionTest.java src/BatchSubmissionTest.java src/SubmissionTest.java src/AcceptedSurveyImport.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\njava -cp out TypedSubmissionTest\njava -cp out BatchSubmissionTest\njava -cp out SubmissionTest\njava -cp out AcceptedSurveyTest\njava -cp out FullSurveyBatchTest",
+    "te": "Compile test class and previous suites against out compiled dependencies. AcceptedSurveyImport required for earlier suite.\n\n```powershell\njavac -cp out -d out src/TypedSubmissionTest.java src/BatchSubmissionTest.java src/SubmissionTest.java src/AcceptedSurveyImport.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out TypedSubmissionTest\n```\n```text\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0\n```\n\n17 checks passed. Notice repeated UNKNOWN_SOURCE and INVALID_SOURCE labels; those are distinct test inputs, not inflated assertions. Typed null source and legacy unchanged are independent important cases. Next earlier four suites re-run:\n\n```powershell\njava -cp out BatchSubmissionTest\n```\n```text\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n```\n```powershell\njava -cp out SubmissionTest\n```\n```text\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n```\n```powershell\njava -cp out AcceptedSurveyTest\n```\n```text\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n```\n```powershell\njava -cp out FullSurveyBatchTest\n```\n```text\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n```\n\n12 +10+12+10 =44 prior checks; 17 new +44 =61 total. All exit0. These verify selected cases, not concurrency or external database transactions. New typed adapter retains old behavior and adds stricter domain only for new API. Prior source unchanged. Actual reference Linux OpenJDK 21.0.12.1. No learner-local IDE run claimed.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/TypedSubmissionTest.java src/BatchSubmissionTest.java src/SubmissionTest.java src/AcceptedSurveyImport.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 125,
+    "day": 9,
+    "screen": "PowerShell / 04-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/TypedSubmissionTest.java src/BatchSubmissionTest.java src/SubmissionTest.java src/AcceptedSurveyImport.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D009-A13": {
+    "time": "16:20",
+    "app": "Workspace",
+    "domain": "Typed submission",
+    "path": "career/day-009/02-practice.md",
+    "title": "Design independent enum and boundary-validation exercises",
+    "body": "Create new raw records with distinct IDs and coordinates. Call the typed API with each of the three constants.\nPredict and run the external parser for IMPORT, import, EMAIL, empty string and null.\nUse a temporary fixture to pass a String to the enum parameter; capture the compiler diagnostic and correct it.\nVerify empty batch, a null record, and compatibility of the older free-text API.\nExplain why name and display label differ and why ordinal should not be a durable external identifier.",
+    "te": "ఇప్పుడు sample IDs copy చేయకుండా కొత్త valid records create చేయండి. SourceCategory.MANUAL, IMPORT, PARTNER ప్రతి constant తో typed API call చేసి output capture. fromExternal(\"IMPORT\") successful; \"import\" UNKNOWN_SOURCE; \"EMAIL\" UNKNOWN_SOURCE; empty string, null INVALID_SOURCE. Predictions note చేసి actual output compare.\n\nTemporary fixture లో prepareAllFrom(\"PARTNER\") compile error reproduce; corrected SourceCategory.PARTNER call or prepareExternal(\"PARTNER\") use. First is enum argument, second String boundary; both valid but responsibilities differ. Empty typed batch returns length0 with valid source; null source fails even with no records. Old free-text method \"EMAIL\" still accepts: compatibility requirement explain.\n\nname() exact constant identifier, getLabel() human-readable description. ordinal() declaration order position; reorder enum constants చేస్తే ordinal changes. Therefore persistent external code కోసం ordinal వద్దు. ఈ exercise code reference files modify చేయకుండా separate class/fixture లో చేయండి. Actual outputs capture చేసిన తర్వాత My Experience competencies assess చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 126,
+    "day": 9,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D009-A14": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Typed submission",
+    "path": "career/day-009/03-handover.md",
+    "title": "Document typed source delivery and remaining design trade-offs",
+    "body": "Delivered: SourceCategory, typed submission model, typed and external APIs, compile-failure fixture, demos and 17 assertions.\nVerified: exact enum values and labels, case-sensitive parser, type diagnostic and corrected output; 61 assertions total including 44 previous checks.\nOld free-text API unchanged. New typed API uses adapter and additional allocation; no external persistence.\nNext: switch statements and enum-driven routing.\nLearner assessment pending.",
+    "te": "Day 009 లో arbitrary source String నుంచి controlled enum domain కి move అయ్యాం, existing API break చేయకుండా. Enum constants predefined instances, label custom field, constructor initialization. valueOf exact identifier parse; name code, getLabel description, == identity. External parser invalid vs unknown code differentiate; typed API null guard ఇంకా necessary. Compiler direct String argument reject చేసింది, corrected enum caller run అయ్యింది.\n\nAdapter existing strict batch service reuse చేసి AcceptedSurvey reference retain చేస్తుంది. Extra array conversion cost ఉంది; future optimize when requirements justify. Old API still accepts free text, new callers only defined categories. No production or database action. 61 reference assertions executed; independent local skill proof pending. Next day enum values ఆధారంగా switch statement/expression ద్వారా routing decisions implement చేస్తాం. అప్పటివరకు enum and boundary validation own experiments complete చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 127,
+    "day": 9,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -3950,6 +4347,17 @@ window.ATSJ_DAYS=[
     "end": 113,
     "actions": 14,
     "questions": 4,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8
+  },
+  {
+    "day": 9,
+    "title": "Enums and controlled source categories",
+    "start": 114,
+    "end": 127,
+    "actions": 14,
+    "questions": 5,
     "status": "published",
     "learner": "not assessed",
     "communications": 8

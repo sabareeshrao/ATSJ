@@ -1394,5 +1394,205 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D009-A04": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SourceCategory.java src/SourceCategoryDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out SourceCategoryDemo"
+    ],
+    [
+      "output",
+      "MANUAL | Manual entry\nIMPORT | File import\nPARTNER | Partner feed\nSame constant: true\nLowercase: UNKNOWN_SOURCE"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D009-A08": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyRecord.java src/SurveyValidator.java src/BatchResult.java src/FullSurveyBatch.java src/AcceptedSurvey.java src/SurveySubmission.java src/SubmissionService.java src/BatchSubmissionService.java src/SourceCategory.java src/TypedSubmission.java src/TypedSubmissionService.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out fixtures/EnumStringDraft.java"
+    ],
+    [
+      "error",
+      "fixtures/EnumStringDraft.java:3: error: incompatible types: String cannot be converted to SourceCategory\n        TypedSubmissionService.prepareAllFrom(\"IMPORT\");\n                                              ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D009-A10": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/TypedSubmissionDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out TypedSubmissionDemo"
+    ],
+    [
+      "output",
+      "SUR-601 | IMPORT\nSUR-602 | IMPORT\nDefault: MANUAL\nExternal: PARTNER\nUnknown: UNKNOWN_SOURCE"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D009-A12": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/TypedSubmissionTest.java src/BatchSubmissionTest.java src/SubmissionTest.java src/AcceptedSurveyImport.java src/AcceptedSurveyTest.java src/FullSurveyBatchTest.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out TypedSubmissionTest"
+    ],
+    [
+      "output",
+      "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out BatchSubmissionTest"
+    ],
+    [
+      "output",
+      "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out SubmissionTest"
+    ],
+    [
+      "output",
+      "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out AcceptedSurveyTest"
+    ],
+    [
+      "output",
+      "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out FullSurveyBatchTest"
+    ],
+    [
+      "output",
+      "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

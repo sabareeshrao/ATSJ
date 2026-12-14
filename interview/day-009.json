@@ -1,0 +1,59 @@
+[
+  {
+    "id": 243,
+    "code": "Q0243",
+    "question": "Can you explain Enum in Java?",
+    "answer": "An enum is a special Java reference type with a fixed set of named constants, each an instance of that enum type. It may contain fields, constructors and methods.",
+    "day": 9,
+    "step": 115,
+    "action": "D009-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SourceCategory.java"
+  },
+  {
+    "id": 244,
+    "code": "Q0244",
+    "question": "What's the purpose of using Enum?",
+    "answer": "Enums model a finite domain of allowed choices, such as survey sources, making states explicit and restricting typed APIs to the declared enum values (apart from null).",
+    "day": 9,
+    "step": 115,
+    "action": "D009-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SourceCategory.java"
+  },
+  {
+    "id": 242,
+    "code": "Q0242",
+    "question": "Can you tell me the advantages of Enum over constants?",
+    "answer": "An enum defines a distinct type with a fixed set of named instances, unlike separate String or int constants that do not restrict the accepted parameter type. It gives compile-time checking, identity comparisons, associated fields and methods, and standard values()/valueOf() support. Null and external strings still require validation.",
+    "day": 9,
+    "step": 115,
+    "action": "D009-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SourceCategory.java",
+    "answerGroup": 242
+  },
+  {
+    "id": 2072,
+    "code": "Q2072",
+    "question": "What is an enum in Java, and how is it different from a set of constants?",
+    "answer": "An enum defines a distinct type with a fixed set of named instances, unlike separate String or int constants that do not restrict the accepted parameter type. It gives compile-time checking, identity comparisons, associated fields and methods, and standard values()/valueOf() support. Null and external strings still require validation.",
+    "day": 9,
+    "step": 115,
+    "action": "D009-A02",
+    "status": "introduced",
+    "evidence": "career/project/src/SourceCategory.java",
+    "answerGroup": 242
+  },
+  {
+    "id": 248,
+    "code": "Q0248",
+    "question": "Have you worked with Enum in your project?",
+    "answer": "In the ATSJ practice project, SourceCategory represents MANUAL, IMPORT and PARTNER. The typed model stores the enum; the external adapter parses incoming strings and rejects unknown values. Describe actual practice truthfully; do not claim employment or production experience.",
+    "day": 9,
+    "step": 119,
+    "action": "D009-A06",
+    "status": "introduced",
+    "evidence": "career/project/src/TypedSubmissionService.java"
+  }
+]

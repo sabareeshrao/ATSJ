@@ -919,6 +919,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Hi Arjun,\nThe strict variable-arity batch API, diagnostic fixture and corrected examples are complete. All 44 reference assertions passed. Independent local practice is pending. Next: controlled source categories.\nRegards,\nGraduate Developer",
       "to": "Arjun; CC: Priya, Rahul",
       "relatedAction": "Record batch API delivery and learning review"
+    },
+    {
+      "id": "COM-073",
+      "day": 9,
+      "step": 114,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up",
+      "body": "Introduce controlled source categories in a separate typed API. Keep the existing free-text submission paths compatible.",
+      "to": "Engineering team",
+      "relatedAction": "Define controlled source categories without breaking earlier clients"
+    },
+    {
+      "id": "COM-074",
+      "day": 9,
+      "step": 114,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-009 source policy",
+      "body": "Hi,\nThe new typed source domain supports MANUAL, IMPORT and PARTNER. Exact external codes only: unknown nonblank text is UNKNOWN_SOURCE; blank or null is INVALID_SOURCE. Do not normalize case or substitute missing coordinates.\nThanks,\nSneha",
+      "to": "You; CC: Arjun, Rahul",
+      "relatedAction": "Define controlled source categories without breaking earlier clients"
+    },
+    {
+      "id": "COM-075",
+      "day": 9,
+      "step": 118,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Typed model review",
+      "body": "Keep the enum field non-null and expose its actual type from getSource(). A label is for display, not an external identifier.",
+      "to": "Engineering team",
+      "relatedAction": "Introduce a typed submission model with enum-valued state"
+    },
+    {
+      "id": "COM-076",
+      "day": 9,
+      "step": 119,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Compatibility adapter",
+      "body": "Reuse the strict batch service, then map validated results to typed submissions. Keep external text parsing separate from internal typed calls.",
+      "to": "Engineering team",
+      "relatedAction": "Build a typed batch API and explicit external-string adapter"
+    },
+    {
+      "id": "COM-077",
+      "day": 9,
+      "step": 121,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Compiler finding",
+      "body": "The negative fixture rejects a String argument to the SourceCategory parameter. Keep the diagnostic and demonstrate the valid enum call separately.",
+      "to": "Engineering team",
+      "relatedAction": "Capture the incompatible String-to-enum compiler error"
+    },
+    {
+      "id": "COM-078",
+      "day": 9,
+      "step": 124,
+      "time": "15:10",
+      "channel": "Outlook",
+      "from": "qa",
+      "subject": "Enum regression requirements",
+      "body": "Hi,\nVerify exact-case parsing, unknown and blank inputs, typed null, order, empty batches, invalid raw data and that the older free-text API still accepts its documented inputs. Rerun the four earlier suites.\nRahul",
+      "to": "You; CC: Priya",
+      "relatedAction": "Implement seventeen enum and compatibility assertions"
+    },
+    {
+      "id": "COM-079",
+      "day": 9,
+      "step": 125,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Reference checks",
+      "body": "Seventeen new assertions and 44 earlier checks passed. The legacy free-text path remains compatible; the new typed boundary rejects EMAIL.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the new enum suite and four previous regression suites"
+    },
+    {
+      "id": "COM-080",
+      "day": 9,
+      "step": 127,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 009 status — ATSJ-009",
+      "body": "Hi Arjun,\nThe typed source model and external parser are available. The compiler diagnostic and corrected executions are recorded. All 61 reference checks passed; independent practice is pending. Next: enum-driven routing.\nRegards,\nGraduate Developer",
+      "to": "Arjun; CC: Priya, Rahul",
+      "relatedAction": "Document typed source delivery and remaining design trade-offs"
     }
   ]
 };
