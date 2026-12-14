@@ -1,0 +1,32 @@
+# Required release checklist
+
+Use this checklist for every new working day or curriculum revision. It is a contributor review gate, not an automatic test suite.
+
+## Before authoring
+
+- [ ] Read AGENTS.md, the latest repository head, day tracker, previous lesson and current code.
+- [ ] Identify the new engineering objective and prerequisites; check prior topics and skills for semantic overlap.
+- [ ] Select original interview questions not already introduced, or mark purposeful revision.
+- [ ] Plan only substantive actions; eliminate file-opening-only steps and redundant narration.
+- [ ] Identify the genuinely new information each communication will deliver.
+- [ ] Identify new competencies versus existing competencies needing additional evidence.
+
+## Before publishing
+
+- [ ] Every replay event references a valid learning block; one action per normal step; no synthetic file-opening events.
+- [ ] Day ranges are contiguous, counts equal actual events and catalogue entries, and stable lesson IDs are unique.
+- [ ] No unnecessary duplicate titles, bodies, mentor explanations, question answers or checklist skills; review near-duplicates manually.
+- [ ] Original question IDs and wording preserved; equivalent prompts grouped; question mappings point to correct days and steps.
+- [ ] All communication arrivals have valid action steps and times; English only, no stale pop-ups.
+- [ ] Skill IDs remain stable; evidence links resolve; learner ratings are not auto-assigned.
+- [ ] Code and test outputs are actually verified, or clearly labelled unverified.
+- [ ] Tracker, My Experience, day selector, typed day entry and interview-node display are intact.
+- [ ] All data copies, archives, daily notes, progress totals and navigation links agree.
+- [ ] Existing legacy bookmark migrations remain valid.
+- [ ] Browser and mobile layouts tested where available; disclose anything not tested.
+
+## After committing
+
+- [ ] Re-fetch the commit and registries from main; confirm the intended update landed.
+- [ ] Check Pages deployment status and live rendering where available; disclose pending or unavailable checks.
+- [ ] Provide the current simulator link, day tracker and concise progress report.

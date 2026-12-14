@@ -1,0 +1,53 @@
+# ATSJ repository instructions
+
+These rules apply to every new working day, revision, audit and contributor. Read this file, the latest day registry, the competency registry and the existing replay before planning or modifying the project. The repository is the source of truth; do not rely on a previous chat's progress report.
+
+## 1. Mandatory anti-redundancy rules
+
+- One replay step per substantive engineering action. Open or create the relevant file automatically as part of that action. Do not add a separate file-opening, file-selection, or navigation-only step.
+- Every step must introduce a new concept, meaningful code change, command execution, verification, defect investigation, engineering decision, or useful professional interaction. Do not inflate action or day counts.
+- Explain a concept fully at its first appropriate occurrence. Later steps should briefly connect to that concept and focus on a genuinely new application, edge case, trade-off, integration or debugging problem.
+- Review the prior days, lesson titles, mentor narration, code, questions and competencies before adding a day. Check semantic overlap, not only exact duplicate text.
+- Preserve distinct engineering stages such as implementation, execution, defect reproduction, correction and regression testing when each adds evidence or understanding. Do not merge merely to reduce counts.
+- Avoid repetitive filler in mentor narration, requirements, status updates, tests and summaries. Do not create artificial notes or files solely to manufacture more steps.
+- Do not treat the provisional 750-day curriculum as a quota. Extend or shorten the plan according to real learning requirements.
+
+## 2. Interview questions
+
+- Preserve the original 2,308-question inventory, wording, IDs and source metadata. Never invent or silently delete original questions.
+- Introduce questions at the actual relevant engineering action, after prerequisites are established. Never force a daily question quota.
+- Group truly equivalent prompts under one shared answer while retaining each original ID and wording in the searchable registry and mappings. Maintain interview/equivalent-prompts.json. Related but distinct questions need distinct explanations.
+- Revisit introduced questions as revision or application, not new coverage. Distinguish introduced from independently verified; never infer learner mastery from replay completion.
+- Clicking a question-linked coordinate must reveal its questions and answers; keep the first answer expanded and related variants together.
+
+## 3. Mentor and professional communications
+
+- Mentor explanations: natural modern Telugu-English mix in Telugu script, connected to previous actions, beginner-friendly and technically accurate. Avoid translation tone and third-person instructor commentary.
+- Professional communications and interview answers: English only.
+- Keep the recurring engineering team and consistent responsibilities. Teams, Outlook and meetings must each contribute distinct information: requirements, clarification, feedback, defects, decisions or handover evidence.
+- Show communications only at the exact arrival step. Hide the panel on quiet steps; do not display stale messages. Group simultaneous arrivals and retain the separate repository archive. Do not send actual external messages.
+- Maintain the project as an independent engineering learning journey. Do not claim real employment, production access or learner accomplishments that have not been demonstrated.
+
+## 4. Personal experience and UI
+
+- Keep the existing split-screen workspace, coordinate map, software-specific editor/terminal, and movable adjustable mentor and communication windows.
+- My Experience must be checklist-first: light, colorful, compact, grouped by day, with actual checkboxes and a simple progress bar. No oversized metric boxes, unnecessary charts or excessive text.
+- Reuse stable competency IDs. When a later task practices an existing skill, link new evidence or increase depth instead of creating another equivalent checklist item. Introduce a separate competency only for a genuinely distinct ability.
+- Never mark a skill mastered automatically. Preserve browser-local assessments and the storage key atsj.personal-experience.v1.
+- Keep the Tracker concise, with direct clickable steps and separate searchable interview questions. Keep My Experience beside Tracker and the day-end review shortcut.
+- All three pages must support typed day-number navigation (Enter or Go) as well as the dropdown. Validate against actually published days; support future days without hardcoding a maximum.
+
+## 5. Replay and data integrity
+
+- Current replay version: 5. Normal events are substantive block IDs, not synthetic file-opening events. Keep block IDs, lesson IDs, paths and old link migrations stable.
+- Current links use #step=N&rv=5 (or a stable lesson ID). Retain the historical version 4 mapping so older links resolve to the same action. Do not overwrite the old 112-step legacy sequence.
+- Synchronize project-data.js events/phases/topics, source-01.js, mentor-te.js, terminal-data.js, tool-demo.js, demo-catalog.json, training-days.json, interview mappings/status/day records, communications datasets/archives, experience/skills.json and written trackers.
+- Tracker navigation is derived from demo-catalog.json. Update tracker/steps.json if retained as a compatibility artifact.
+- Each published day must have actual action and replay counts, exact step range, communication times, question counts, evidence links, independent exercises and next assignment. Keep existing Java source history intact.
+- Compile and execute runnable reference code and regression tests. Record actual outputs and environment. Label Windows/IDE replay separately from verified execution. Do not claim browser testing, deployment success or learner verification without evidence.
+
+## 6. Required release process
+
+Before every day or change, follow [the release checklist](RELEASE_CHECKLIST.md). Resolve failures before publishing where feasible; otherwise explicitly disclose the blocker and do not mark unverified work verified. Check the current main branch and commit against its actual head; verify the resulting commit and tracker after publication. Provide direct page links, concise progress totals, and any remaining verification limitations.
+
+The historical [redundancy audit](REDUNDANCY_AUDIT.md) records why these rules were introduced: 112 replay events were reduced to 56 meaningful actions without deleting learning content.

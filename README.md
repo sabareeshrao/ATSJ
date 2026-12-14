@@ -23,6 +23,10 @@ The English-only floating Communications panel includes timestamped Teams, Outlo
 
 My Experience is accessible beside Tracker and at each day-end. Personal skill levels are stored in this browser, separately from curriculum coverage. Download a JSON backup for portability.
 
+## Contributor instructions
+
+**Required before every update:** read [AGENTS.md](AGENTS.md) and complete [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). See the [redundancy audit](REDUNDANCY_AUDIT.md) for the original correction.
+
 ## Replay rules
 
 One step per substantive action. File creation/opening is part of the action. Revisit concepts only when adding a new application, edge case, or engineering insight. Equivalent interview prompts share answers without losing original IDs or wording. Extend existing competency evidence rather than duplicating skills. Current links use `#step=N&rv=5`; unversioned historical step links migrate from the former 112-step sequence.
