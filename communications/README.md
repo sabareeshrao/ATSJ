@@ -23,3 +23,5 @@ English-only project communication replay. Events appear only at their exact rep
 - [Day 003](day-003.md) — 14 records
 
 - [Day 004](day-004.md) — 10 records
+
+Replay version 5: file-opening and action steps merged. Communications use the corresponding action and remain visible only at their arrival step.

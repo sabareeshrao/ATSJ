@@ -2,10 +2,10 @@
 
 | Day | Status | Working-day title | Actions | Replay steps | Questions introduced | Learner completion |
 |---|---|---|---:|---|---:|---|
-| 001 | Published | Graduate onboarding and Java environment | 16 | 1–32 | 14 | Not assessed |
-| 002 | Published | Java variables, data types and survey identifiers | 13 | 33–58 | 13 | Not assessed |
-| 003 | Published | Arithmetic, comparisons and conditional survey validation | 13 | 59–84 | 12 | Not assessed |
-| 004 | Published | Loops and batch survey validation | 14 | 85–112 | 11 | Not assessed |
+| 001 | Published | Graduate onboarding and Java environment | 16 | 1–16 | 14 | Not assessed |
+| 002 | Published | Java variables, data types and survey identifiers | 13 | 17–29 | 13 | Not assessed |
+| 003 | Published | Arithmetic, comparisons and conditional survey validation | 13 | 30–42 | 12 | Not assessed |
+| 004 | Published | Loops and batch survey validation | 14 | 43–56 | 11 | Not assessed |
 | 005 | Planned | Arrays, methods and complete survey record modelling | — | — | — | Not started |
 | 006–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
@@ -29,3 +29,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 ## Personal competency tracking
 
 [My Experience](https://sabareeshrao.github.io/ATSJ/experience/) · [competency registry](experience/skills.json). Learner levels are self-assessed and stored locally; reference results do not establish personal mastery.
+
+## Replay consolidation
+
+56 substantive actions / 56 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.

@@ -5,3 +5,5 @@ Stable competency IDs and evidence steps are stored in skills.json. Add new comp
 Visual design: light, Google-inspired palette with color-coded metrics, competency categories, a cumulative knowledge-growth chart and independent-progress ring. Colors distinguish categories and assessment levels; no progress values are fabricated.
 
 Version 10: checklist-first layout. No metric cards or graphs. All introduced skills are shown by day, checked at level 3 or higher, with a single progress bar. Existing ratings remain stored under the same key; unchecking explicitly resets that skill to unassessed. Daily review is optional and collapsed.
+
+Replay version 5: competency evidence steps migrated; original SK IDs and browser storage key retained.
