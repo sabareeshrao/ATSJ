@@ -4,7 +4,7 @@ const {people,messages}=window.ATSJ_COMMUNICATIONS,ide=window.CODE_IDE,$=x=>docu
 let eventState={step:-1,dismissed:false,channel:"Teams"},font=13,lastKey="",min=false,drag=null;
 function arrivals(messages,step){return messages.filter(m=>m.step===step)}
 function transition(state,step,items){if(state.step!==step){const channels=[...new Set(items.map(m=>m.channel))];return {step,dismissed:false,channel:channels.length>1?"All new":channels[0]||"Teams"}}return state}
-const byStep=new Map(Object.values(window.ATSJ_DEMO).flatMap(d=>[[d.step,d],[d.step-1,d]]));
+const byStep=new Map(Object.values(window.ATSJ_DEMO).map(d=>[d.step,d]));
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function show(v){eventState={...eventState,dismissed:!v};render(true)}
 function setMin(v){min=v;pane.dataset.min=String(v);$("commsMin").textContent=v?"□":"−";$("commsMin").setAttribute("aria-expanded",String(!v))}
