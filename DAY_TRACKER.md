@@ -21,3 +21,5 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 003 | 9 | 3 | 2 | 14 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
+
+Communication display rule: exact-step arrivals only; the window is hidden on quiet steps, with no earlier messages carried forward. Archive counts are unchanged.

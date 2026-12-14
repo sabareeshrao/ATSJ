@@ -1,6 +1,6 @@
 # Engineering communications
 
-English-only project communication replay. Events are revealed by their exact replay step. All records are local scenario data, not live Teams or Outlook messages.
+English-only project communication replay. Events appear only at their exact replay step. The floating panel and toolbar control are hidden on quiet steps; no earlier messages appear. Simultaneous arrivals are grouped in All new. Closing the window dismisses only the current step; a later arrival automatically opens it. All records are local scenario data, not live Teams or Outlook messages.
 
 ## Team
 

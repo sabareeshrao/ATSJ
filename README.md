@@ -17,4 +17,4 @@ Progress: 3 published days / provisional 750-day curriculum; 42 actions, 84 repl
 
 The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–003 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
 
-The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all three days. Previous messages remain available; later messages are revealed only at their replay step. No external messages are sent.
+The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all three days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
