@@ -1,0 +1,5 @@
+# Command response audit — Days 001–004
+
+All 14 terminal/IDE execution checkpoints have concrete command-response records. Nine Java source files were copied from the repository and compiled using OpenJDK 21.0.12.1 on Linux. All runnable classes were executed; both intentional failures returned exit 1, the corrected run returned exit 0, 12 validation assertions and 9 batch assertions passed. Windows PowerShell directory listings, PATH selection and IntelliJ Run window are representative examples, not observed Windows/IDE output. The environment does not have PowerShell or IntelliJ. Reference Java outputs are actual Linux results. No learner execution is inferred.
+
+See [commands.json](commands.json) for command, output, exit code, platform and verification flags. Browser rendering remains unverified.

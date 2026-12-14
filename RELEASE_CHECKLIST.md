@@ -30,3 +30,10 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] Re-fetch the commit and registries from main; confirm the intended update landed.
 - [ ] Check Pages deployment status and live rendering where available; disclose pending or unavailable checks.
 - [ ] Provide the current simulator link, day tracker and concise progress report.
+
+## Concrete execution evidence (mandatory)
+
+- [ ] Every execution step has command-by-command response data, including actual output, errors, exit/status and silent-command evidence.
+- [ ] No generic expected-output placeholders or fabricated verification. Platform-specific examples are explicitly labeled and distinct from observed reference results.
+- [ ] Mentor explains the response and its impact on the next action; successful, failing and corrected cases are visible and readable.
+- [ ] All runtime, build, test, API, database and deployment steps include relevant concrete results; inspect terminal rendering for clipping.

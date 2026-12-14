@@ -1,0 +1,331 @@
+{
+  "D001-A04": [
+    {
+      "command": "Get-Command java,javac -ErrorAction SilentlyContinue",
+      "output": "CommandType  Name       Source\n-----------  ----       ------\nApplication  java.exe   C:\\Program Files\\Java\\jdk-17\\bin\\java.exe\nApplication  javac.exe  C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "java -version",
+      "output": "openjdk version \"17.0.16\"",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "javac -version",
+      "output": "javac 17.0.16",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "where.exe java",
+      "output": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+      "exit": 0,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "where.exe javac",
+      "output": "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+      "exit": 0,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "command -v java; command -v javac",
+      "output": "/usr/bin/java\n/usr/bin/javac",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -version",
+      "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "javac -version",
+      "output": "javac 21.0.12.1",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D001-A06": [
+    {
+      "command": "$env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21'",
+      "output": "",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\"",
+      "output": "",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "Test-Path \"$env:JAVA_HOME\\bin\\javac.exe\"",
+      "output": "True",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "java -version",
+      "output": "openjdk version \"21.0.8\"",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "javac -version",
+      "output": "javac 21.0.8",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "where.exe java",
+      "output": "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe\nC:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+      "exit": 0,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "java -version",
+      "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "javac -version",
+      "output": "javac 21.0.12.1",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D001-A09": [
+    {
+      "command": "New-Item -ItemType Directory -Force -Path career/project/src",
+      "output": "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   src",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "Set-Location career/project",
+      "output": "",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "New-Item -ItemType Directory -Force -Path out",
+      "output": "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "Get-ChildItem",
+      "output": "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out\nd-----   src",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    }
+  ],
+  "D001-A11": [
+    {
+      "command": "javac -d out src/SurveyDiagnostic.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "Get-ChildItem out",
+      "output": "    Directory: C:\\ATSJ\\career\\project\\out\nMode     Name\n----     ----\n-a----   SurveyDiagnostic.class",
+      "exit": null,
+      "platform": "Windows PowerShell example (not executed)",
+      "verified": false
+    },
+    {
+      "command": "ls -1 out",
+      "output": "SurveyDiagnostic.class",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "javap -classpath out -c SurveyDiagnostic",
+      "output": "Compiled from \"SurveyDiagnostic.java\"\npublic class SurveyDiagnostic {\n  public SurveyDiagnostic();\n    Code:\n       0: aload_0\n       1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       4: return\n\n  public static void main(java.lang.String[]);\n    Code:\n       0: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n       3: ldc           #13                 // String ATSJ local diagnostic\n       5: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n       8: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      11: ldc           #21                 // String Survey ID: SUR-101\n      13: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      16: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      19: ldc           #23                 // String Environment: READY\n      21: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      24: return\n}",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D001-A12": [
+    {
+      "command": "java -cp out SurveyDiagnostic",
+      "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D001-A13": [
+    {
+      "command": "java -cp out SurveyDiagnostics",
+      "output": "Error: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics",
+      "exit": 1,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyDiagnostic",
+      "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D001-A14": [
+    {
+      "command": "java -cp out SurveyDiagnostic",
+      "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "IntelliJ IDEA → Run SurveyDiagnostic",
+      "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+      "exit": null,
+      "platform": "IntelliJ Run tool-window example (IDE not executed)",
+      "verified": false
+    }
+  ],
+  "D002-A05": [
+    {
+      "command": "javac -d out src/SurveyDetails.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyDetails",
+      "output": "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D002-A08": [
+    {
+      "command": "javac InvalidPrimitive.java",
+      "output": "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\nclass InvalidPrimitive { int count = null; }\n                                     ^\n1 error",
+      "exit": 1,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D002-A11": [
+    {
+      "command": "javac -d out src/SurveyDetails.java src/SurveyTypeChecks.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyTypeChecks",
+      "output": "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D003-A06": [
+    {
+      "command": "javac -d out src/SurveyValidationDraft.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyValidationDraft",
+      "output": "Normal: true\nNaN: true",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D003-A11": [
+    {
+      "command": "javac -d out src/SurveyValidator.java src/SurveyValidationTest.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyValidationTest",
+      "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D004-A08": [
+    {
+      "command": "javac -d out src/SurveyValidator.java src/SurveyBatch.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyBatch",
+      "output": "Accepted: 3, rejected: 2\nFirst invalid index: 1",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ],
+  "D004-A12": [
+    {
+      "command": "javac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out SurveyBatchTest",
+      "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    },
+    {
+      "command": "java -cp out LoopChecks",
+      "output": "While count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21",
+      "verified": true
+    }
+  ]
+}

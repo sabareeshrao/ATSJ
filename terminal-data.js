@@ -2,141 +2,661 @@ window.TRANSCRIPT_TERMINAL={
   "D001-A04": [
     [
       "note",
-      "Local practice / expected output"
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "Get-Command java,javac -ErrorAction SilentlyContinue"
     ],
     [
       "output",
-      "Expected setup check: identify installed Java versions or missing commands. Windows replay, not a live shell."
+      "CommandType  Name       Source\n-----------  ----       ------\nApplication  java.exe   C:\\Program Files\\Java\\jdk-17\\bin\\java.exe\nApplication  javac.exe  C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "java -version"
+    ],
+    [
+      "output",
+      "openjdk version \"17.0.16\""
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "javac -version"
+    ],
+    [
+      "output",
+      "javac 17.0.16"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "where.exe java"
+    ],
+    [
+      "output",
+      "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "where.exe javac"
+    ],
+    [
+      "output",
+      "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "command -v java; command -v javac"
+    ],
+    [
+      "output",
+      "/usr/bin/java\n/usr/bin/javac"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -version"
+    ],
+    [
+      "output",
+      "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -version"
+    ],
+    [
+      "output",
+      "javac 21.0.12.1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D001-A06": [
     [
       "note",
-      "Local practice / expected output"
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "$env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21'"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\""
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "Test-Path \"$env:JAVA_HOME\\bin\\javac.exe\""
     ],
     [
       "output",
-      "Reference: JDK 21.0.12.1 verified on Linux. Windows setup is a local practice task."
+      "True"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "java -version"
+    ],
+    [
+      "output",
+      "openjdk version \"21.0.8\""
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "javac -version"
+    ],
+    [
+      "output",
+      "javac 21.0.8"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "where.exe java"
+    ],
+    [
+      "output",
+      "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe\nC:\\Program Files\\Java\\jdk-17\\bin\\java.exe"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -version"
+    ],
+    [
+      "output",
+      "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -version"
+    ],
+    [
+      "output",
+      "javac 21.0.12.1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D001-A09": [
     [
       "note",
-      "Local practice / expected output"
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "New-Item -ItemType Directory -Force -Path career/project/src"
     ],
     [
       "output",
-      "Expected: src and out directories."
+      "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   src"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "Set-Location career/project"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "New-Item -ItemType Directory -Force -Path out"
+    ],
+    [
+      "output",
+      "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "Get-ChildItem"
+    ],
+    [
+      "output",
+      "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out\nd-----   src"
     ]
   ],
   "D001-A11": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyDiagnostic.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Windows PowerShell example (not executed)"
+    ],
+    [
+      "command",
+      "Get-ChildItem out"
     ],
     [
       "output",
-      "Verified on Linux with OpenJDK 21.0.12.1: javac succeeded. javap main contains getstatic, ldc, invokevirtual and return instructions."
+      "    Directory: C:\\ATSJ\\career\\project\\out\nMode     Name\n----     ----\n-a----   SurveyDiagnostic.class"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "ls -1 out"
+    ],
+    [
+      "output",
+      "SurveyDiagnostic.class"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javap -classpath out -c SurveyDiagnostic"
+    ],
+    [
+      "output",
+      "Compiled from \"SurveyDiagnostic.java\"\npublic class SurveyDiagnostic {\n  public SurveyDiagnostic();\n    Code:\n       0: aload_0\n       1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       4: return\n\n  public static void main(java.lang.String[]);\n    Code:\n       0: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n       3: ldc           #13                 // String ATSJ local diagnostic\n       5: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n       8: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      11: ldc           #21                 // String Survey ID: SUR-101\n      13: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      16: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      19: ldc           #23                 // String Environment: READY\n      21: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      24: return\n}"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D001-A12": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyDiagnostic"
+    ],
+    [
+      "output",
+      "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D001-A13": [
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyDiagnostics"
+    ],
+    [
+      "error",
+      "Error: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyDiagnostic"
+    ],
+    [
+      "output",
+      "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D001-A14": [
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyDiagnostic"
+    ],
+    [
+      "output",
+      "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "IntelliJ Run tool-window example (IDE not executed)"
+    ],
+    [
+      "command",
+      "IntelliJ IDEA → Run SurveyDiagnostic"
     ],
     [
       "output",
       "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY"
     ]
   ],
-  "D001-A13": [
-    [
-      "note",
-      "Reference execution verified on Linux / OpenJDK 21"
-    ],
-    [
-      "output",
-      "Error: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics\nExit code: 1\nCorrect command: exit 0; diagnostic printed again."
-    ]
-  ],
-  "D001-A14": [
-    [
-      "note",
-      "Local practice / expected output"
-    ],
-    [
-      "output",
-      "Expected: same three lines. IDE interaction not executed in the verification environment."
-    ]
-  ],
   "D002-A05": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyDetails.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyDetails"
     ],
     [
       "output",
       "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D002-A08": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
     ],
     [
-      "output",
-      "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\n1 error"
+      "command",
+      "javac InvalidPrimitive.java"
+    ],
+    [
+      "error",
+      "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\nclass InvalidPrimitive { int count = null; }\n                                     ^\n1 error"
+    ],
+    [
+      "note",
+      "Exit code: 1"
     ]
   ],
   "D002-A11": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyDetails.java src/SurveyTypeChecks.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyTypeChecks"
     ],
     [
       "output",
       "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D003-A06": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyValidationDraft.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyValidationDraft"
     ],
     [
       "output",
       "Normal: true\nNaN: true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D003-A11": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyValidator.java src/SurveyValidationTest.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyValidationTest"
     ],
     [
       "output",
       "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D004-A08": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyValidator.java src/SurveyBatch.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyBatch"
     ],
     [
       "output",
       "Accepted: 3, rejected: 2\nFirst invalid index: 1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ],
   "D004-A12": [
     [
       "note",
-      "Reference execution verified on Linux / OpenJDK 21"
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "javac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out SurveyBatchTest"
     ],
     [
       "output",
-      "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n\nWhile count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1"
+      "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux reference / OpenJDK 21"
+    ],
+    [
+      "command",
+      "java -cp out LoopChecks"
+    ],
+    [
+      "output",
+      "While count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
     ]
   ]
 };

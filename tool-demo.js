@@ -65,13 +65,72 @@ window.ATSJ_DEMO={
     "path": "career/day-001/setup/01-check-java.ps1",
     "title": "Inspect the existing development environment",
     "body": "Get-Command java,javac -ErrorAction SilentlyContinue\njava -version\njavac -version\nwhere.exe java\nwhere.exe javac",
-    "te": "కొత్త software install చేయడానికి ముందు ఇప్పటికే system లో ఉందా check చేయాలి. java command runtime version చూపిస్తుంది, javac compiler version చూపిస్తుంది. where.exe ద్వారా command ఏ executable కి resolve అవుతుందో తెలుసుకోవచ్చు. ఒకవేళ java మాత్రమే పనిచేసి javac పనిచేయకపోతే full development kit configure కాలేదేమో పరిశీలించాలి.",
-    "result": "Expected setup check: identify installed Java versions or missing commands. Windows replay, not a live shell.",
+    "te": "ఈ Windows example లో java, javac రెండూ JDK 17 directory నుంచి resolve అవుతున్నాయి. Source column, where.exe paths, version output మూడు compare చేయండి. 21 కావాలంటే PATH order మార్చాలి. Linux reference లో నిజంగా 21.0.12.1 వచ్చింది; మీ machine లో versions, paths భిన్నంగా ఉండవచ్చు.",
+    "result": "[Windows PowerShell example (not executed)]\nGet-Command java,javac -ErrorAction SilentlyContinue\nCommandType  Name       Source\n-----------  ----       ------\nApplication  java.exe   C:\\Program Files\\Java\\jdk-17\\bin\\java.exe\nApplication  javac.exe  C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe\n\n[Windows PowerShell example (not executed)]\njava -version\nopenjdk version \"17.0.16\"\n\n[Windows PowerShell example (not executed)]\njavac -version\njavac 17.0.16\n\n[Windows PowerShell example (not executed)]\nwhere.exe java\nC:\\Program Files\\Java\\jdk-17\\bin\\java.exe\nExit code: 0\n\n[Windows PowerShell example (not executed)]\nwhere.exe javac\nC:\\Program Files\\Java\\jdk-17\\bin\\javac.exe\nExit code: 0\n\n[Verified reference]\ncommand -v java; command -v javac\n/usr/bin/java\n/usr/bin/javac\nExit code: 0\n\n[Verified reference]\njava -version\nopenjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\nExit code: 0\n\n[Verified reference]\njavac -version\njavac 21.0.12.1\nExit code: 0",
     "step": 4,
     "day": 1,
     "screen": "PowerShell / 01-check-java.ps1",
     "questions": [],
-    "qs": []
+    "qs": [],
+    "responses": [
+      {
+        "command": "Get-Command java,javac -ErrorAction SilentlyContinue",
+        "output": "CommandType  Name       Source\n-----------  ----       ------\nApplication  java.exe   C:\\Program Files\\Java\\jdk-17\\bin\\java.exe\nApplication  javac.exe  C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "java -version",
+        "output": "openjdk version \"17.0.16\"",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "javac -version",
+        "output": "javac 17.0.16",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "where.exe java",
+        "output": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "exit": 0,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "where.exe javac",
+        "output": "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+        "exit": 0,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "command -v java; command -v javac",
+        "output": "/usr/bin/java\n/usr/bin/javac",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -version",
+        "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "javac -version",
+        "output": "javac 21.0.12.1",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ],
+    "verified": false
   },
   "D001-A05": {
     "time": "10:30",
@@ -141,8 +200,8 @@ window.ATSJ_DEMO={
     "path": "career/day-001/setup/02-select-jdk.ps1",
     "title": "Select and verify JDK 21",
     "body": "# Install JDK 21 from a trusted distribution first.\n# Replace the example with the actual installation directory.\n$env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21'\n$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\"\nTest-Path \"$env:JAVA_HOME\\bin\\javac.exe\"\njava -version\njavac -version\nwhere.exe java",
-    "te": "మన project కి JDK 21 baseline గా తీసుకుంటున్నాం. JAVA_HOME లో JDK root directory ఉండాలి; PATH లో bin folder ముందుకు తెస్తే correct java, javac commands resolve అవుతాయి. Multiple JDK versions ఒకే machine లో install చేయవచ్చు. కానీ project SDK, terminal version match అవ్వాలి. ఈ PowerShell changes current session కి మాత్రమే apply అవుతాయి. మీ actual installation path substitute చేయాలి.",
-    "result": "Reference: JDK 21.0.12.1 verified on Linux. Windows setup is a local practice task.",
+    "te": "Test-Path True అంటే javac.exe ఆ directory లో ఉంది. JAVA_HOME set చేయడం మాత్రమే సరిపోదు; Path లో bin ముందుకు వచ్చిందో where.exe ద్వారా చూడండి. ఈ Windows example లో 21 మొదట, 17 తర్వాత ఉంది. java, javac రెండూ 21 చూపాలి. Linux reference output వేరుగా ఇచ్చాం. Install చేయకపోతే Test-Path False వస్తుంది; ముందుగా JDK install చేయాలి.",
+    "result": "[Windows PowerShell example (not executed)]\n$env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21'\n(No stdout/stderr)\n\n[Windows PowerShell example (not executed)]\n$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\"\n(No stdout/stderr)\n\n[Windows PowerShell example (not executed)]\nTest-Path \"$env:JAVA_HOME\\bin\\javac.exe\"\nTrue\n\n[Windows PowerShell example (not executed)]\njava -version\nopenjdk version \"21.0.8\"\n\n[Windows PowerShell example (not executed)]\njavac -version\njavac 21.0.8\n\n[Windows PowerShell example (not executed)]\nwhere.exe java\nC:\\Program Files\\Java\\jdk-21\\bin\\java.exe\nC:\\Program Files\\Java\\jdk-17\\bin\\java.exe\nExit code: 0\n\n[Verified reference]\njava -version\nopenjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\nExit code: 0\n\n[Verified reference]\njavac -version\njavac 21.0.12.1\nExit code: 0",
     "qs": [
       [
         13,
@@ -164,7 +223,66 @@ window.ATSJ_DEMO={
         "status": "introduced",
         "evidence": "career/day-001/setup/02-select-jdk.ps1"
       }
-    ]
+    ],
+    "responses": [
+      {
+        "command": "$env:JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21'",
+        "output": "",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\"",
+        "output": "",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "Test-Path \"$env:JAVA_HOME\\bin\\javac.exe\"",
+        "output": "True",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "java -version",
+        "output": "openjdk version \"21.0.8\"",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "javac -version",
+        "output": "javac 21.0.8",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "where.exe java",
+        "output": "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe\nC:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "exit": 0,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "java -version",
+        "output": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "javac -version",
+        "output": "javac 21.0.12.1",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ],
+    "verified": false
   },
   "D001-A07": {
     "time": "11:20",
@@ -285,13 +403,44 @@ window.ATSJ_DEMO={
     "path": "career/day-001/setup/05-create-workspace.ps1",
     "title": "Create source and output folders",
     "body": "# From the repository root\nNew-Item -ItemType Directory -Force -Path career/project/src\nSet-Location career/project\nNew-Item -ItemType Directory -Force -Path out\nGet-ChildItem",
-    "te": "Project లో source code మరియు generated output ఒకే folder లో ఉంచడం కంటే separate చేయడం మంచిది. src లో మన .java files ఉంటాయి; out లో compiled .class files వస్తాయి. ఇప్పుడే complex folder structure అవసరం లేదు. తర్వాత Maven conventional layout introduce చేసినప్పుడు ఈ separation ఎందుకు useful అనేది మరింత clear అవుతుంది.",
-    "result": "Expected: src and out directories.",
+    "te": "Get-ChildItem లో src, out directories కనిపిస్తున్నాయి. src లో Java source files ఉంటాయి; out లో compiled .class files వస్తాయి. Set-Location output ఇవ్వకపోవడం సాధారణం. ఇప్పుడు current directory career/project కాబట్టి javac -d out src/... relative paths సరిగ్గా resolve అవుతాయి.",
+    "result": "[Windows PowerShell example (not executed)]\nNew-Item -ItemType Directory -Force -Path career/project/src\n    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   src\n\n[Windows PowerShell example (not executed)]\nSet-Location career/project\n(No stdout/stderr)\n\n[Windows PowerShell example (not executed)]\nNew-Item -ItemType Directory -Force -Path out\n    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out\n\n[Windows PowerShell example (not executed)]\nGet-ChildItem\n    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out\nd-----   src",
     "step": 9,
     "day": 1,
     "screen": "PowerShell / 05-create-workspace.ps1",
     "questions": [],
-    "qs": []
+    "qs": [],
+    "responses": [
+      {
+        "command": "New-Item -ItemType Directory -Force -Path career/project/src",
+        "output": "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   src",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "Set-Location career/project",
+        "output": "",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "New-Item -ItemType Directory -Force -Path out",
+        "output": "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "Get-ChildItem",
+        "output": "    Directory: C:\\ATSJ\\career\\project\nMode     Name\n----     ----\nd-----   out\nd-----   src",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      }
+    ],
+    "verified": false
   },
   "D001-A10": {
     "time": "13:15",
@@ -346,14 +495,44 @@ window.ATSJ_DEMO={
     "path": "career/day-001/setup/06-compile.ps1",
     "title": "Compile source into JVM bytecode",
     "body": "# From career/project\njavac -d out src/SurveyDiagnostic.java\nGet-ChildItem out\njavap -classpath out -c SurveyDiagnostic",
-    "te": "మనం Java file save చేశాం కానీ execute చేయడానికి ముందు compile చేయాలి. javac -d out ద్వారా compiled bytecode out folder లో వస్తుంది. javap -c తో .class file లో instructions inspect చేయవచ్చు. దీని ద్వారా మన println statements JVM కి ఎలా translate అయ్యాయో basic understanding వస్తుంది. Source code, bytecode రెండూ వేరు. .class file CPU-specific native executable కాదు.",
-    "result": "Verified on Linux with OpenJDK 21.0.12.1: javac succeeded. javap main contains getstatic, ldc, invokevirtual and return instructions.",
-    "verified": true,
+    "te": "javac success అయితే terminal లో text రాకపోవచ్చు; exit code 0, SurveyDiagnostic.class file రెండూ evidence. javap output లో getstatic System.out ని load చేస్తుంది, ldc string constant ని push చేస్తుంది, invokevirtual println ని call చేస్తుంది. 24: return దగ్గర main ముగుస్తుంది. Source code నుంచి bytecode ఎలా తయారైందో actual instructions లో చూడండి.",
+    "result": "[Verified reference]\njavac -d out src/SurveyDiagnostic.java\n(No stdout/stderr)\nExit code: 0\n\n[Windows PowerShell example (not executed)]\nGet-ChildItem out\n    Directory: C:\\ATSJ\\career\\project\\out\nMode     Name\n----     ----\n-a----   SurveyDiagnostic.class\n\n[Verified reference]\nls -1 out\nSurveyDiagnostic.class\nExit code: 0\n\n[Verified reference]\njavap -classpath out -c SurveyDiagnostic\nCompiled from \"SurveyDiagnostic.java\"\npublic class SurveyDiagnostic {\n  public SurveyDiagnostic();\n    Code:\n       0: aload_0\n       1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       4: return\n\n  public static void main(java.lang.String[]);\n    Code:\n       0: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n       3: ldc           #13                 // String ATSJ local diagnostic\n       5: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n       8: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      11: ldc           #21                 // String Survey ID: SUR-101\n      13: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      16: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      19: ldc           #23                 // String Environment: READY\n      21: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      24: return\n}\nExit code: 0",
+    "verified": false,
     "step": 11,
     "day": 1,
     "screen": "PowerShell / 06-compile.ps1",
     "questions": [],
-    "qs": []
+    "qs": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyDiagnostic.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "Get-ChildItem out",
+        "output": "    Directory: C:\\ATSJ\\career\\project\\out\nMode     Name\n----     ----\n-a----   SurveyDiagnostic.class",
+        "exit": null,
+        "platform": "Windows PowerShell example (not executed)",
+        "verified": false
+      },
+      {
+        "command": "ls -1 out",
+        "output": "SurveyDiagnostic.class",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "javap -classpath out -c SurveyDiagnostic",
+        "output": "Compiled from \"SurveyDiagnostic.java\"\npublic class SurveyDiagnostic {\n  public SurveyDiagnostic();\n    Code:\n       0: aload_0\n       1: invokespecial #1                  // Method java/lang/Object.\"<init>\":()V\n       4: return\n\n  public static void main(java.lang.String[]);\n    Code:\n       0: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n       3: ldc           #13                 // String ATSJ local diagnostic\n       5: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n       8: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      11: ldc           #21                 // String Survey ID: SUR-101\n      13: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      16: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;\n      19: ldc           #23                 // String Environment: READY\n      21: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V\n      24: return\n}",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D001-A12": {
     "time": "14:10",
@@ -363,7 +542,7 @@ window.ATSJ_DEMO={
     "title": "Run the first diagnostic",
     "body": "# From career/project\njava -cp out SurveyDiagnostic",
     "te": "ఇప్పుడు java launcher కి classpath out అని చెబుతున్నాం. SurveyDiagnostic class ని locate చేసి main method execute చేస్తుంది. Program run చేసినప్పుడు మూడు messages రావాలి. Source file path ఇవ్వడం లేదు; compiled class name ఇస్తున్నాం. మన local JDK, compiler, classpath basics సరిగ్గా connect అయ్యాయి. ఈ output ఏ external system ready అని prove చేయదు; program execution ని మాత్రమే verify చేస్తుంది.",
-    "result": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+    "result": "[Verified reference]\njava -cp out SurveyDiagnostic\nATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY\nExit code: 0",
     "verified": true,
     "qs": [
       [
@@ -386,6 +565,15 @@ window.ATSJ_DEMO={
         "status": "introduced",
         "evidence": "career/day-001/setup/07-run.ps1"
       }
+    ],
+    "responses": [
+      {
+        "command": "java -cp out SurveyDiagnostic",
+        "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
     ]
   },
   "D001-A13": {
@@ -395,14 +583,30 @@ window.ATSJ_DEMO={
     "path": "career/day-001/setup/08-debug-classpath.ps1",
     "title": "Reproduce a class-name failure and fix it",
     "body": "# Intentional typo (extra s)\njava -cp out SurveyDiagnostics\n# Correct class name\njava -cp out SurveyDiagnostic",
-    "te": "Developer గా errors రావడం normal. ఇక్కడ class name చివర extra s పెట్టడం వల్ల launcher కి expected class దొరకదు. Error చదివితే ClassNotFoundException కనిపిస్తుంది. మొదట output folder లో actual .class file పేరు check చేసి, తర్వాత command correct చేయాలి. Random గా JDK reinstall చేయడం అవసరం లేదు. ఈ చిన్న experiment debugging లో evidence-based approach నేర్పుతుంది.",
-    "result": "Error: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics\nExit code: 1\nCorrect command: exit 0; diagnostic printed again.",
+    "te": "మొదటి command లో SurveyDiagnostics అనే తప్పు class name వల్ల ClassNotFoundException, exit 1 వచ్చాయి. రెండో command లో exact class name SurveyDiagnostic ఇచ్చినప్పుడు మూడు diagnostic lines, exit 0 వచ్చాయి. కేవలం error చదవడం కాదు; correction తర్వాత actual output compare చేయాలి.",
+    "result": "[Verified reference]\njava -cp out SurveyDiagnostics\nError: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics\nExit code: 1\n\n[Verified reference]\njava -cp out SurveyDiagnostic\nATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY\nExit code: 0",
     "verified": true,
     "step": 13,
     "day": 1,
     "screen": "PowerShell / 08-debug-classpath.ps1",
     "questions": [],
-    "qs": []
+    "qs": [],
+    "responses": [
+      {
+        "command": "java -cp out SurveyDiagnostics",
+        "output": "Error: Could not find or load main class SurveyDiagnostics\nCaused by: java.lang.ClassNotFoundException: SurveyDiagnostics",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyDiagnostic",
+        "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D001-A14": {
     "time": "15:20",
@@ -411,13 +615,30 @@ window.ATSJ_DEMO={
     "path": "career/day-001/setup/09-ide-run.md",
     "title": "Compare IDE Run with terminal execution",
     "body": "Open src/SurveyDiagnostic.java.\nUse the gutter Run action beside main.\nChoose the JDK 21 run configuration.\nCompare Run tool-window output with java -cp out SurveyDiagnostic.\nInspect the module SDK and output directory if results differ.",
-    "te": "Terminal లో compile చేసి run చేయడం అర్థమైంది కాబట్టి ఇప్పుడు IntelliJ లో Run action ఉపయోగించవచ్చు. IDE మనకి build, classpath, launcher setup automate చేస్తుంది. కానీ లోపల Java execution fundamentals అదే. IDE లో success వచ్చి terminal లో failure వస్తే versions లేదా classpath వేరుగా ఉన్నాయేమో check చేయాలి. IntelliJ UI replay ని actual machine లో practice చేయండి.",
-    "result": "Expected: same three lines. IDE interaction not executed in the verification environment.",
+    "te": "IntelliJ Run window లో కనిపించాల్సిన program output మూడు lines. కింద అదే Java program ని Linux terminal లో execute చేసిన నిజమైన reference ఉంది. IDE launch command, path, timing machine మీద ఆధారపడతాయి. Program output మాత్రం ఒకటే ఉండాలి.",
+    "result": "[Verified reference]\njava -cp out SurveyDiagnostic\nATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY\nExit code: 0\n\n[IntelliJ Run tool-window example (IDE not executed)]\nIntelliJ IDEA → Run SurveyDiagnostic\nATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
     "step": 14,
     "day": 1,
     "screen": "IntelliJ IDEA / 09-ide-run.md",
     "questions": [],
-    "qs": []
+    "qs": [],
+    "responses": [
+      {
+        "command": "java -cp out SurveyDiagnostic",
+        "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "IntelliJ IDEA → Run SurveyDiagnostic",
+        "output": "ATSJ local diagnostic\nSurvey ID: SUR-101\nEnvironment: READY",
+        "exit": null,
+        "platform": "IntelliJ Run tool-window example (IDE not executed)",
+        "verified": false
+      }
+    ],
+    "verified": false
   },
   "D001-A15": {
     "time": "16:00",
@@ -584,12 +805,28 @@ window.ATSJ_DEMO={
     "body": "# From career/project\njavac -d out src/SurveyDetails.java\njava -cp out SurveyDetails",
     "te": "ఇప్పుడు మొదటి program compile, run చేద్దాం. Image count 120, total bytes 3500000000 గా print అవుతున్నాయి. Average సుమారు 29.17 million bytes. Latitude లో చివరి zero print కాకపోవడం value తప్పు అని కాదు; double default representation unnecessary trailing zeros చూపించదు. Actual output తో expected output compare చేస్తే model సరైన data ని తీసుకుంటోందో తెలుస్తుంది.",
     "qs": [],
-    "result": "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes",
+    "result": "[Verified reference]\njavac -d out src/SurveyDetails.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyDetails\nSUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes\nExit code: 0",
     "verified": true,
     "step": 21,
     "day": 2,
     "screen": "PowerShell / 01-run-details.ps1",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyDetails.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyDetails",
+        "output": "SUR-101 | A | false\nImages: 120, bytes: 3500000000\nLocation: 17.385, 78.4867\nAverage: 29166666.67 bytes",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D002-A06": {
     "time": "12:00",
@@ -758,12 +995,21 @@ window.ATSJ_DEMO={
     "body": "Create a temporary file outside the project:\nclass InvalidPrimitive { int count = null; }\n\nRun javac InvalidPrimitive.java.\nExpected: compilation failure.\nDelete the temporary file; keep the project build clean.",
     "te": "ముందు comment లో invalid assignment చూశాం. ఇప్పుడు temporary file లో దాన్ని compile చేసి compiler ఎలా react అవుతుందో చూస్తాం. incompatible types అని error వస్తోంది. ఇది runtime exception కాదు; program run అవ్వకముందే type checker reject చేస్తుంది. ఇలాంటి failure ని actual source tree లో permanent గా ఉంచకూడదు. Separate experiment తో verify చేసి clean project కి తిరిగి వస్తాం.",
     "qs": [],
-    "result": "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\n1 error",
+    "result": "[Verified reference]\njavac InvalidPrimitive.java\nInvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\nclass InvalidPrimitive { int count = null; }\n                                     ^\n1 error\nExit code: 1",
     "verified": true,
     "step": 24,
     "day": 2,
     "screen": "PowerShell / 02-negative-compile.md",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac InvalidPrimitive.java",
+        "output": "InvalidPrimitive.java:1: error: incompatible types: <null> cannot be converted to int\nclass InvalidPrimitive { int count = null; }\n                                     ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D002-A09": {
     "time": "14:10",
@@ -838,12 +1084,28 @@ window.ATSJ_DEMO={
     "body": "# From career/project\njavac -d out src/SurveyDetails.java src/SurveyTypeChecks.java\njava -cp out SurveyTypeChecks",
     "te": "Output లో widened 120 అలాగే ఉంది, narrowed 12 అవుతోంది. byte addition result 90, optional value null. నాలుగు integer literal notations ఒకే 120 ఇస్తున్నాయి. Overflow value negative అయ్యింది; అది application error కాదు, Java integer arithmetic rule. చివరగా SUR-101 parse చేయడంలో NumberFormatException వచ్చింది. ఇప్పుడు interview లో conversions గురించి అడిగితే మీకు observed output తో explain చేయడం సాధ్యమవుతుంది.",
     "qs": [],
-    "result": "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException",
+    "result": "[Verified reference]\njavac -d out src/SurveyDetails.java src/SurveyTypeChecks.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyTypeChecks\nWidened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException\nExit code: 0",
     "verified": true,
     "step": 27,
     "day": 2,
     "screen": "PowerShell / 03-run-checks.ps1",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyDetails.java src/SurveyTypeChecks.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyTypeChecks",
+        "output": "Widened: 120, narrowed: 12\nPromoted: 90, optional: null\nBases: 120, 120, 120, 120\nOverflow: -2147483648\nParsed: 120\nInvalid integer: NumberFormatException",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D002-A12": {
     "time": "16:00",
@@ -1107,12 +1369,28 @@ window.ATSJ_DEMO={
     "body": "# From career/project\njavac -d out src/SurveyValidationDraft.java\njava -cp out SurveyValidationDraft",
     "te": "Normal sample true వచ్చింది. QA ఇచ్చిన NaN case కూడా true వచ్చింది, ఇది bug. Java లో NaN తో < లేదా > comparison false అవుతుంది. Outside range expression false అవ్వడంతో మన negation true ఇస్తోంది. అంటే 'outside కాదు' అనేది అన్ని floating-point values కి 'inside' అని అర్థం కాదు. Explicit finite check అవసరం.",
     "qs": [],
-    "result": "Normal: true\nNaN: true",
+    "result": "[Verified reference]\njavac -d out src/SurveyValidationDraft.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationDraft\nNormal: true\nNaN: true\nExit code: 0",
     "verified": true,
     "step": 35,
     "day": 3,
     "screen": "PowerShell / 01-run-draft.ps1",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyValidationDraft.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationDraft",
+        "output": "Normal: true\nNaN: true",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D003-A07": {
     "time": "13:15",
@@ -1234,12 +1512,28 @@ window.ATSJ_DEMO={
     "body": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyValidationTest.java\njava -cp out SurveyValidationTest",
     "te": "ఇప్పుడు 12 checks pass అయ్యాయి. ముఖ్యంగా మొదట true వచ్చిన NaN case ఇప్పుడు INVALID_LATITUDE ఇస్తోంది. Boundary values మాత్రం valid గానే ఉన్నాయి. ఒక bug fix వల్ల previously correct behavior break కాలేదని regression checks చూపిస్తున్నాయి. ఈ output ని review discussion లో evidence గా share చేయవచ్చు. కానీ test coverage అన్ని future inputs ని prove చేయదు.",
     "qs": [],
-    "result": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+    "result": "[Verified reference]\njavac -d out src/SurveyValidator.java src/SurveyValidationTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0",
     "verified": true,
     "step": 40,
     "day": 3,
     "screen": "PowerShell / 02-run-regression.ps1",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyValidator.java src/SurveyValidationTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D003-A12": {
     "time": "16:15",
@@ -1569,12 +1863,28 @@ window.ATSJ_DEMO={
     "body": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyBatch.java\njava -cp out SurveyBatch",
     "te": "Output లో accepted 3, rejected 2 వచ్చింది. Input లో 0, -1 invalid కాబట్టి వాటిని skip చేశాం; మిగతా values కూడా process అయ్యాయి. First invalid index 1 అంటే రెండవ element. Day 003 code ని duplicate చేయకుండా reuse చేశాం. ఇప్పుడు normal sample పని చేసింది కాబట్టి empty array, all-invalid batch కూడా check చేయాలి.",
     "qs": [],
-    "result": "Accepted: 3, rejected: 2\nFirst invalid index: 1",
+    "result": "[Verified reference]\njavac -d out src/SurveyValidator.java src/SurveyBatch.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatch\nAccepted: 3, rejected: 2\nFirst invalid index: 1\nExit code: 0",
     "verified": true,
     "step": 50,
     "day": 4,
     "screen": "PowerShell / 01-run-batch.ps1",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyValidator.java src/SurveyBatch.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatch",
+        "output": "Accepted: 3, rejected: 2\nFirst invalid index: 1",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D004-A09": {
     "time": "14:10",
@@ -1633,12 +1943,35 @@ window.ATSJ_DEMO={
     "body": "# From career/project\njavac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java\njava -cp out SurveyBatchTest\njava -cp out LoopChecks",
     "te": "అన్ని తొమ్మిది assertions pass అయ్యాయి. LoopChecks output ద్వారా counter evaluation order కూడా confirm అయింది. Reference output ని handover లో record చేయాలి. మీ local practice లో కొత్త array values పెట్టి predict చేసి run చేయండి. Test results చూడడం మాత్రమే mastery కాదు; ఎందుకు ఆ output వచ్చిందో explain చేయగలగాలి.",
     "qs": [],
-    "result": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n\nWhile count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1",
+    "result": "[Verified reference]\njavac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out LoopChecks\nWhile count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1\nExit code: 0",
     "verified": true,
     "step": 54,
     "day": 4,
     "screen": "PowerShell / 02-regression.ps1",
-    "questions": []
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SurveyValidator.java src/SurveyBatch.java src/SurveyBatchTest.java src/LoopChecks.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      },
+      {
+        "command": "java -cp out LoopChecks",
+        "output": "While count: 3\nDo-while attempts: 1\nPostfix: 2, now: 3\nPrefix: 4, now: 4\nPost-decrement: 4, now: 3\nPre-decrement: 2, now: 2\nVisited before break: 1",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21",
+        "verified": true
+      }
+    ]
   },
   "D004-A13": {
     "time": "16:15",
@@ -1740,8 +2073,7 @@ function render(){
  if(show){host.replaceChildren();const header=el("div",undefined,"toolHead");header.append(el("strong",d.app==="PowerShell"?"Windows PowerShell":"ATSJ · Engineering workspace"),el("span","REPLAY","toolTag"));host.append(header);
  const nav=el("div",undefined,"toolNav");for(const x of d.app==="PowerShell"?["Terminal","Commands","Output"]:["Day "+String(d.day).padStart(3,"0"),"Assignment","Engineering notes"])nav.append(el("span",x));host.append(nav);
  const body=el("div",undefined,"toolBody");body.append(el("div",d.time+" · "+d.screen,"toolSectionTitle"),el("h3",d.title),el("pre",d.body,"toolCode"));
- if(d.result)body.append(el("div",d.result,"toolResult"));
- body.append(el("div",d.verified?"Reference command verified with OpenJDK 21 on Linux.":"Guided replay · complete the action in your local workspace.","toolCaption"));host.append(body)}
+ if(d.responses?.length){const output=el("section",undefined,"commandResponses");output.append(el("h3","Command responses"));let lastPlatform="";for(const r of d.responses){if(r.platform!==lastPlatform){output.append(el("div",r.verified?"Verified reference · "+r.platform:r.platform,"responseSource"));lastPlatform=r.platform}const group=el("div",undefined,"responseBlock");group.append(el("pre",r.command,"responseCommand"));if(r.output)group.append(el("pre",r.output,r.exit!==null&&r.exit!==0?"responseError":"responseOutput"));else group.append(el("div","No stdout/stderr","responseSilent"));if(r.exit!==null)group.append(el("div","Exit code: "+r.exit,r.exit===0?"responseExit":"responseExit responseFailure"));output.append(group)}body.append(output)}else if(d.result)body.append(el("pre",d.result,"toolResult"));host.append(body)}
  qhost.replaceChildren();const selectedDemo=s.selected?ds[s.selected.lessonId]||paths.get(s.selected.path):e?.block?ds[e.block.lessonId]||paths.get(e.path):paths.get(s.activePath||e?.path);const qs=selectedDemo?.questions||[];qhost.hidden=!qs.length;
  if(qs.length){qhost.append(el("div","Interview questions · "+qs.length,"interviewTitle"));if(selectedDemo.step>s.step)qhost.append(el("div","Preview of a later checkpoint","interviewNotice"));const groups=new Map();for(const q of qs){const key=q.answerGroup||q.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(q)}for(const [i,group] of [...groups.values()].entries()){const q=group[0],item=el("details",undefined,"interviewQuestion"),summary=el("summary");summary.append(el("span",q.code+" · ","qid"),document.createTextNode(q.question));item.append(summary);for(const alt of group.slice(1)){const text=el("p");text.append(el("span",alt.code+" · ","qid"),document.createTextNode(alt.question));item.append(text)}item.append(el("p",q.answer));item.open=i===0;qhost.append(item)}qhost.scrollTop=0}
 }
