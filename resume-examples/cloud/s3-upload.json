@@ -1,0 +1,6 @@
+{
+  "bucket": "atsj-training-imagery-example",
+  "key": "SUR-101/preview.tif",
+  "contentType": "image/tiff",
+  "event": "s3:ObjectCreated:*"
+}

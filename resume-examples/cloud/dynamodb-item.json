@@ -1,0 +1,10 @@
+{
+  "table": "ImageryMetadata",
+  "partitionKey": "projectId",
+  "sortKey": "objectKey",
+  "item": {
+    "projectId": "SUR-101",
+    "objectKey": "SUR-101/preview.tif",
+    "status": "RECEIVED"
+  }
+}

@@ -1,72 +1,92 @@
 window.TRANSCRIPT_TERMINAL={
-  "ATSJ-004": [
+  "ATSJ-R001": [
     [
       "note",
-      "Simulated / not executed · DBeaver"
+      "Simulated · IntelliJ IDEA"
     ],
     [
       "output",
-      "1 row · SUR-101 | Hyderabad Survey | READY"
+      "Sample JSON response · SUR-101 / READY / 17.3850, 78.4867"
     ]
   ],
-  "ATSJ-006": [
+  "ATSJ-R002": [
     [
       "note",
-      "Simulated / not executed · Terminal"
+      "Simulated · React"
     ],
     [
       "output",
-      "Simulated: Tomcat started on port 8080"
+      "Illustrative map marker · SUR-101"
     ]
   ],
-  "ATSJ-007": [
+  "ATSJ-R003": [
     [
       "note",
-      "Simulated / not executed · Postman"
+      "Simulated · Docker Desktop"
     ],
     [
       "output",
-      "200 OK · {\"id\":\"SUR-101\",\"name\":\"Hyderabad Survey\",\"status\":\"READY\"}\n404 Not Found · empty body (demo implementation)"
+      "Planned image · survey-api:0.1 · not built"
     ]
   ],
-  "ATSJ-012": [
+  "ATSJ-R004": [
     [
       "note",
-      "Simulated / not executed · GitHub Actions"
+      "Simulated · Kubernetes"
     ],
     [
       "output",
-      "Simulated job plan · checkout → setup Java → verify (not executed)"
+      "Desired replicas: 2 · cluster not provisioned"
     ]
   ],
-  "ATSJ-013": [
+  "ATSJ-R005": [
     [
       "note",
-      "Simulated / not executed · Docker Desktop"
+      "Simulated · AWS S3"
     ],
     [
       "output",
-      "Demo image: atsj-api:0.1 · not built"
+      "Synthetic object · SUR-101/preview.tif"
     ]
   ],
-  "ATSJ-014": [
+  "ATSJ-R006": [
     [
       "note",
-      "Simulated / not executed · AWS Console"
+      "Simulated · AWS Lambda"
     ],
     [
       "output",
-      "S3 → Lambda → DynamoDB · illustrative"
+      "Synthetic execution · metadata registered as RECEIVED"
     ]
   ],
-  "ATSJ-015": [
+  "ATSJ-R007": [
     [
       "note",
-      "Simulated / not executed · Kubernetes"
+      "Simulated · AWS DynamoDB"
     ],
     [
       "output",
-      "Desired replicas: 2 · actual cluster not provisioned"
+      "Synthetic item · SUR-101 / preview.tif / RECEIVED"
+    ]
+  ],
+  "ATSJ-R008": [
+    [
+      "note",
+      "Simulated · Database indexing"
+    ],
+    [
+      "output",
+      "Comparison only · no measured latency or cost claims"
+    ]
+  ],
+  "ATSJ-R009": [
+    [
+      "note",
+      "Simulated · Code refactoring"
+    ],
+    [
+      "output",
+      "Illustrative code change · benchmark pending"
     ]
   ]
 };

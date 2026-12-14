@@ -1,98 +1,56 @@
 [
   {
-    "app": "Slack",
-    "title": "Morning stand-up",
-    "step": 2,
-    "path": "communication/standup.md"
-  },
-  {
-    "app": "Jira",
-    "title": "Review acceptance criteria",
-    "step": 4,
-    "path": "tickets/ATSJ-101.md"
-  },
-  {
-    "app": "Confluence",
-    "title": "Read the API contract",
-    "step": 6,
-    "path": "docs/project-api.md"
-  },
-  {
-    "app": "DBeaver",
-    "title": "Create and seed the project table",
-    "step": 8,
-    "path": "database/V001__projects.sql"
-  },
-  {
     "app": "IntelliJ IDEA",
-    "title": "Implement the Java endpoint",
-    "step": 10,
-    "path": "application/backend/src/main/java/com/atsj/ProjectController.java"
+    "title": "Expose aerial survey metadata",
+    "step": 2,
+    "path": "services/survey-api/src/main/java/com/atsj/SurveyController.java"
   },
   {
-    "app": "Terminal",
-    "title": "Start the backend locally",
-    "step": 12,
-    "path": "execution/run-local.sh"
-  },
-  {
-    "app": "Postman",
-    "title": "Test success and missing project",
-    "step": 14,
-    "path": "verification/project-api.http"
-  },
-  {
-    "app": "VS Code",
-    "title": "Render the project in React",
-    "step": 16,
-    "path": "application/frontend/src/ProjectCard.jsx"
-  },
-  {
-    "app": "Chrome DevTools",
-    "title": "Inspect the frontend network request",
-    "step": 18,
-    "path": "verification/browser-network.txt"
-  },
-  {
-    "app": "GeoPlatform",
-    "title": "Verify the product feature",
-    "step": 20,
-    "path": "product/survey-card.json"
-  },
-  {
-    "app": "GitHub",
-    "title": "Review and commit the change",
-    "step": 22,
-    "path": "reviews/PR-101.md"
-  },
-  {
-    "app": "GitHub Actions",
-    "title": "Inspect a build pipeline",
-    "step": 24,
-    "path": ".github/workflows/example-ci.yml"
+    "app": "React",
+    "title": "Display the survey on a map",
+    "step": 4,
+    "path": "mapping-ui/src/SurveyMap.jsx"
   },
   {
     "app": "Docker Desktop",
-    "title": "Package the backend image",
-    "step": 26,
-    "path": "deployment/Dockerfile"
-  },
-  {
-    "app": "AWS Console",
-    "title": "Plan object storage and metadata",
-    "step": 28,
-    "path": "cloud/resources.json"
+    "title": "Containerize the survey API",
+    "step": 6,
+    "path": "services/survey-api/Dockerfile"
   },
   {
     "app": "Kubernetes",
-    "title": "Inspect deployment configuration",
-    "step": 30,
-    "path": "deployment/k8s.yaml"
+    "title": "Scale the survey API independently",
+    "step": 8,
+    "path": "deploy/survey-api.yaml"
   },
   {
-    "app": "Grafana",
-    "title": "Inspect production-style metrics",
-    "step": 32,
-    "path": "observability/metrics.json"
+    "app": "AWS S3",
+    "title": "Receive an aerial imagery object",
+    "step": 10,
+    "path": "cloud/s3-upload.json"
+  },
+  {
+    "app": "AWS Lambda",
+    "title": "Extract metadata from the imagery event",
+    "step": 12,
+    "path": "cloud/worker/src/main/java/com/atsj/ImageEventHandler.java"
+  },
+  {
+    "app": "AWS DynamoDB",
+    "title": "Store searchable imagery metadata",
+    "step": 14,
+    "path": "cloud/dynamodb-item.json"
+  },
+  {
+    "app": "Database indexing",
+    "title": "Replace a scan with a keyed query",
+    "step": 16,
+    "path": "performance/imagery-index.json"
+  },
+  {
+    "app": "Code refactoring",
+    "title": "Refactor the data access code",
+    "step": 18,
+    "path": "services/survey-api/src/main/java/com/atsj/ImageryRepository.java"
   }
 ]

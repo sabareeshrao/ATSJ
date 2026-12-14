@@ -1,50 +1,29 @@
 window.DEEPRESEARCH_SOURCE_PARTS={
-  "communication/standup.md": {
-    "text": "Maya · Lead|Please implement a read-only survey project endpoint for ATSJ-101.\nRavi · QA|Use the seeded project SUR-101. Check both HTTP response and UI.\nYou|I will verify the database, API and deployment.\n"
+  "services/survey-api/src/main/java/com/atsj/SurveyController.java": {
+    "text": "package com.atsj;\nimport org.springframework.web.bind.annotation.*;\nimport java.util.List;\n@RestController\n@RequestMapping(\"/api/surveys\")\npublic class SurveyController {\n    @GetMapping\n    public List<Survey> list() {\n        return List.of(new Survey(\"SUR-101\", \"Hyderabad survey\", \"READY\",\n            17.3850, 78.4867));\n    }\n    record Survey(String id, String name, String status,\n                  double latitude, double longitude) {}\n}\n"
   },
-  "tickets/ATSJ-101.md": {
-    "text": "Status|In progress\nAssignee|Junior Java developer\nAcceptance criteria|GET /api/projects/SUR-101 → 200 with name and status\nMissing ID|404\nUI|Display the same project and status\n"
+  "mapping-ui/src/SurveyMap.jsx": {
+    "text": "import {useEffect, useState} from \"react\";\nimport {MapContainer, Marker, Popup, TileLayer} from \"react-leaflet\";\nexport default function SurveyMap() {\n  const [surveys, setSurveys] = useState([]);\n  useEffect(() => { fetch(\"/api/surveys\")\n    .then(r => { if (!r.ok) throw Error(\"API failed\"); return r.json(); })\n    .then(setSurveys).catch(console.error); }, []);\n  return <MapContainer center={[17.385,78.4867]} zoom={12} style={{height: 360}}>\n    <TileLayer url=\"https://tile.openstreetmap.org/{z}/{x}/{y}.png\"\n      attribution=\"&copy; OpenStreetMap contributors\"/>\n    {surveys.map(s => <Marker key={s.id} position={[s.latitude,s.longitude]}>\n      <Popup>{s.name} · {s.status}</Popup>\n    </Marker>)}\n  </MapContainer>;\n}\n"
   },
-  "docs/project-api.md": {
-    "text": "Endpoint|GET /api/projects/{id}\nResponse|{\"id\":\"SUR-101\",\"name\":\"Hyderabad Survey\",\"status\":\"READY\"}\nError|404 PROJECT_NOT_FOUND\nStorage|PostgreSQL projects table\n"
+  "services/survey-api/Dockerfile": {
+    "text": "FROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY target/survey-api.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\",\"-jar\",\"app.jar\"]\n"
   },
-  "database/V001__projects.sql": {
-    "text": "CREATE TABLE projects (id VARCHAR(30) PRIMARY KEY, name VARCHAR(100) NOT NULL, status VARCHAR(20) NOT NULL);\nINSERT INTO projects VALUES ('SUR-101', 'Hyderabad Survey', 'READY');\nSELECT id, name, status FROM projects WHERE id = 'SUR-101';\n"
+  "deploy/survey-api.yaml": {
+    "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: survey-api\nspec:\n  replicas: 2\n  selector:\n    matchLabels: {app: survey-api}\n  template:\n    metadata:\n      labels: {app: survey-api}\n    spec:\n      containers:\n        - name: api\n          image: example.invalid/survey-api:0.1\n          ports:\n            - containerPort: 8080\n"
   },
-  "application/backend/src/main/java/com/atsj/ProjectController.java": {
-    "text": "package com.atsj;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.jdbc.core.JdbcTemplate;\nimport org.springframework.web.bind.annotation.*;\nimport java.util.Map;\n@RestController\n@RequestMapping(\"/api/projects\")\npublic class ProjectController {\n  private final JdbcTemplate jdbc;\n  public ProjectController(JdbcTemplate jdbc) { this.jdbc = jdbc; }\n  @GetMapping(\"/{id}\")\n  public ResponseEntity<Map<String,Object>> find(@PathVariable String id) {\n    var rows = jdbc.queryForList(\"SELECT id, name, status FROM projects WHERE id = ?\", id);\n    return rows.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(rows.get(0));\n  }\n}\n"
+  "cloud/s3-upload.json": {
+    "text": "{\n  \"bucket\": \"atsj-training-imagery-example\",\n  \"key\": \"SUR-101/preview.tif\",\n  \"contentType\": \"image/tiff\",\n  \"event\": \"s3:ObjectCreated:*\"\n}\n"
   },
-  "execution/run-local.sh": {
-    "text": "cd application/backend\nmvn spring-boot:run\n"
+  "cloud/worker/src/main/java/com/atsj/ImageEventHandler.java": {
+    "text": "package com.atsj;\nimport com.amazonaws.services.lambda.runtime.Context;\nimport com.amazonaws.services.lambda.runtime.RequestHandler;\nimport com.amazonaws.services.lambda.runtime.events.S3Event;\nimport software.amazon.awssdk.services.dynamodb.DynamoDbClient;\nimport software.amazon.awssdk.services.dynamodb.model.AttributeValue;\nimport java.util.Map;\npublic class ImageEventHandler implements RequestHandler<S3Event,Void> {\n  private final DynamoDbClient db = DynamoDbClient.create();\n  public Void handleRequest(S3Event event, Context context) {\n    for (var record : event.getRecords()) {\n      String key = record.getS3().getObject().getUrlDecodedKey();\n      String projectId = key.split(\"/\", 2)[0];\n      db.putItem(r -> r.tableName(\"ImageryMetadata\").item(Map.of(\n        \"projectId\", AttributeValue.fromS(projectId),\n        \"objectKey\", AttributeValue.fromS(key),\n        \"status\", AttributeValue.fromS(\"RECEIVED\"))));\n    }\n    return null;\n  }\n}\n"
   },
-  "verification/project-api.http": {
-    "text": "GET http://localhost:8080/api/projects/SUR-101\nAccept: application/json\n\nGET http://localhost:8080/api/projects/UNKNOWN\n"
+  "cloud/dynamodb-item.json": {
+    "text": "{\n  \"table\": \"ImageryMetadata\",\n  \"partitionKey\": \"projectId\",\n  \"sortKey\": \"objectKey\",\n  \"item\": {\n    \"projectId\": \"SUR-101\",\n    \"objectKey\": \"SUR-101/preview.tif\",\n    \"status\": \"RECEIVED\"\n  }\n}\n"
   },
-  "application/frontend/src/ProjectCard.jsx": {
-    "text": "import {useEffect,useState} from 'react';\nexport default function ProjectCard(){\n  const [project,setProject]=useState(null);\n  const [error,setError]=useState('');\n  useEffect(()=>{fetch('/api/projects/SUR-101')\n    .then(r=>{if(!r.ok)throw Error('Project unavailable');return r.json();})\n    .then(setProject).catch(e=>setError(e.message));},[]);\n  if(error)return <p>{error}</p>;\n  return project ? <article><h2>{project.name}</h2><p>{project.id} · {project.status}</p></article> : <p>Loading…</p>;\n}\n"
+  "performance/imagery-index.json": {
+    "text": "{\n  \"before\": \"Scan all items and filter by projectId\",\n  \"after\": \"Query partition key projectId = SUR-101\",\n  \"index\": \"Table primary key: projectId + objectKey\",\n  \"note\": \"For status-only searches, evaluate a separate GSI.\"\n}\n"
   },
-  "verification/browser-network.txt": {
-    "text": "Request URL|http://localhost:5173/api/projects/SUR-101\nMethod|GET\nStatus|200 OK\nResponse|{\"id\":\"SUR-101\",\"name\":\"Hyderabad Survey\",\"status\":\"READY\"}\nNote|Vite development proxy forwards /api to localhost:8080\n"
-  },
-  "product/survey-card.json": {
-    "text": "{\"id\":\"SUR-101\",\"name\":\"Hyderabad Survey\",\"status\":\"READY\",\"view\":\"Project overview\"}\n"
-  },
-  "reviews/PR-101.md": {
-    "text": "Branch|feature/ATSJ-101-project-details\nChanged files|V001__projects.sql, ProjectController.java, ProjectCard.jsx\nReview|Parameter binding is correct; add integration tests before real merge.\nDemo disposition|Approved for illustrative replay\n"
-  },
-  ".github/workflows/example-ci.yml": {
-    "text": "name: Example CI\non: [pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '21'\n      - run: mvn -f application/backend/pom.xml verify\n"
-  },
-  "deployment/Dockerfile": {
-    "text": "FROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY target/atsj.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\",\"-jar\",\"app.jar\"]\n"
-  },
-  "cloud/resources.json": {
-    "text": "{\"bucket\":\"atsj-demo-imagery-example\",\"object\":\"SUR-101/preview.tif\",\"event\":\"ObjectCreated\",\"lambda\":\"image-metadata\",\"table\":\"ImageryMetadata\",\"partitionKey\":\"projectId\",\"sortKey\":\"objectKey\"}\n"
-  },
-  "deployment/k8s.yaml": {
-    "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: atsj-api\nspec:\n  replicas: 2\n  selector:\n    matchLabels: {app: atsj-api}\n  template:\n    metadata:\n      labels: {app: atsj-api}\n    spec:\n      containers:\n        - name: api\n          image: example.invalid/atsj-api:0.1\n          ports:\n            - containerPort: 8080\n"
-  },
-  "observability/metrics.json": {
-    "text": "{\"window\":\"5m\",\"requestsPerSecond\":12,\"p95LatencyMs\":85,\"errorRatePercent\":0.2,\"metricSource\":\"synthetic demo\"}\n"
+  "services/survey-api/src/main/java/com/atsj/ImageryRepository.java": {
+    "text": "package com.atsj;\nimport java.util.List;\nimport java.util.Map;\nimport software.amazon.awssdk.services.dynamodb.DynamoDbClient;\nimport software.amazon.awssdk.services.dynamodb.model.AttributeValue;\npublic class ImageryRepository {\n  private final DynamoDbClient db;\n  public ImageryRepository(DynamoDbClient db) { this.db = db; }\n  public List<Map<String,AttributeValue>> findBySurvey(String id) {\n    var request = software.amazon.awssdk.services.dynamodb.model.QueryRequest.builder()\n      .tableName(\"ImageryMetadata\")\n      .keyConditionExpression(\"projectId = :id\")\n      .expressionAttributeValues(Map.of(\":id\", AttributeValue.fromS(id)))\n      .build();\n    var items = new java.util.ArrayList<Map<String,AttributeValue>>();\n    db.queryPaginator(request).forEach(page -> items.addAll(page.items()));\n    return items;\n  }\n}\n"
   }
 };

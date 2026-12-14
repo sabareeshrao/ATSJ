@@ -1,0 +1,6 @@
+{
+  "before": "Scan all items and filter by projectId",
+  "after": "Query partition key projectId = SUR-101",
+  "index": "Table primary key: projectId + objectKey",
+  "note": "For status-only searches, evaluate a separate GSI."
+}

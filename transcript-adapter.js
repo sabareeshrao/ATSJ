@@ -2,7 +2,7 @@
 'use strict';
 const ide=window.CODE_IDE,d=window.DEEPRESEARCH_DATA,$=id=>document.getElementById(id);
 const menu=$('topicIndex'),box=$('mentorBody'),panel=$('mentorPane'),handle=$('mentorHandle'),resize=$('mentorResize'),term=$('terminalPane'),log=$('terminalLog');
-const STORAGE='atsj.demo.ui.v2';
+const STORAGE='atsj.resume.demo.ui.v2';
 const clamp=(v,min,max)=>Math.min(Math.max(v,min),Math.max(min,max));
 const viewport=()=>({w:document.documentElement.clientWidth,h:document.documentElement.clientHeight});
 const defaults=()=>{const {w,h}=viewport();return {x:20,y:Math.max(65,h-310),w:Math.min(420,w-24),h:240,font:14,mentor:true,terminal:true,termHeight:170}};
