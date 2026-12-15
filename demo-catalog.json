@@ -1014,5 +1014,117 @@
     "path": "career/day-009/03-handover.md",
     "day": 9,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define source-driven processing routes and priority",
+    "step": 128,
+    "path": "career/day-010/01-contract.md",
+    "day": 10,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write the initial colon-style switch and identify its control flow",
+    "step": 129,
+    "path": "career/project/fixtures/RouteFallthroughDraft.java",
+    "day": 10,
+    "time": "09:30"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Reproduce the incorrect MANUAL routing result",
+    "step": 130,
+    "path": "career/day-010/setup/01-reproduce-fallthrough.ps1",
+    "day": 10,
+    "time": "10:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct case termination and guard missing sources",
+    "step": 131,
+    "path": "career/project/src/RouteStatement.java",
+    "day": 10,
+    "time": "10:45"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Verify the corrected routing statement",
+    "step": 132,
+    "path": "career/day-010/setup/02-verify-fallthrough.ps1",
+    "day": 10,
+    "time": "11:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Investigate a non-exhaustive switch expression",
+    "step": 133,
+    "path": "career/project/fixtures/IncompleteRouteDraft.java",
+    "day": 10,
+    "time": "11:45"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Capture the compiler's exhaustiveness diagnostic",
+    "step": 134,
+    "path": "career/day-010/setup/03-exhaustiveness-error.ps1",
+    "day": 10,
+    "time": "12:05"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement exhaustive arrow rules and yield-based priority",
+    "step": 135,
+    "path": "career/project/src/RoutePolicy.java",
+    "day": 10,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a runnable routing and threshold demonstration",
+    "step": 136,
+    "path": "career/project/src/RouteDemo.java",
+    "day": 10,
+    "time": "13:50"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile exhaustive switch and verify all routing outputs",
+    "step": 137,
+    "path": "career/day-010/setup/04-run-policy.ps1",
+    "day": 10,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add twelve route, parity and boundary assertions",
+    "step": 138,
+    "path": "career/project/src/RoutePolicyTest.java",
+    "day": 10,
+    "time": "15:00"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute routing regression and verify both defect closures",
+    "step": 139,
+    "path": "career/day-010/setup/05-run-tests.ps1",
+    "day": 10,
+    "time": "15:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice control flow and test an independent routing rule",
+    "step": 140,
+    "path": "career/day-010/02-practice.md",
+    "day": 10,
+    "time": "16:15"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record verified route policy delivery",
+    "step": 141,
+    "path": "career/day-010/03-handover.md",
+    "day": 10,
+    "time": "17:00"
   }
 ]

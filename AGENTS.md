@@ -74,3 +74,7 @@ The historical [redundancy audit](REDUNDANCY_AUDIT.md) records why these rules w
 ## 10. Refresh-safe replay links
 
 - The canonical simulator entry is https://sabareeshrao.github.io/ATSJ/. Each replay navigation must update the URL to the current step and replay version, and save the view. Refresh restores the current action rather than the original entry link. Explicit deep links take precedence over unrelated saved state; matching saved state preserves the view. Keep legacy migration and back/forward navigation intact.
+
+## 11. Bug lifecycle in engineering communications
+
+- Every reproduced defect or intentional negative fixture must have a stable ID, opening step and verified closure step (or null if unresolved), with exact execution evidence. Red BUG · NOT FIXED until verified; green FIXED only at/after successful correction evidence. Never mark fixed from source edits alone. Status is derived from replay position, never the latest global state. Show chips in a dedicated footer; status-only panels may appear while a defect is open or at its verified closure, without repeating old communications. Same-step failure and correction are shown as fixed at the end of that step; future steps should separate reproduction and correction when meaningful. Expected validation rejections are not defects.

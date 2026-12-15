@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-009",
+  "revision": "atsj-career-010",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -24,7 +24,10 @@ window.DEEPRESEARCH_DATA={
     "Batch submission": "#8ccfc1",
     "Source categories": "#b7d99e",
     "Typed submission": "#a9c6ed",
-    "Type diagnostics": "#f0c6a0"
+    "Type diagnostics": "#f0c6a0",
+    "Routing policy": "#8ccfc1",
+    "Traditional switch": "#b7d99e",
+    "Switch expressions": "#a9c6ed"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -50,7 +53,10 @@ window.DEEPRESEARCH_DATA={
     "Batch submission": "Strict reusable preparation with explicit source and typed nulls",
     "Source categories": "Enum constants, labels, identity and strict parsing",
     "Typed submission": "Type-safe models and backward-compatible batch adapter",
-    "Type diagnostics": "Compiler-enforced enum parameter types"
+    "Type diagnostics": "Compiler-enforced enum parameter types",
+    "Routing policy": "Source-specific route and priority decisions",
+    "Traditional switch": "Colon labels, fall-through, break and verified correction",
+    "Switch expressions": "Exhaustiveness, arrow labels, grouped cases and yield"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -2221,6 +2227,244 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D009-A14"
         }
       ]
+    },
+    "career/day-010/01-contract.md": {
+      "primary": "Routing policy",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define source-driven processing routes and priority",
+          "domain": "Routing policy",
+          "kind": "declaration",
+          "comment": "Define source-driven processing routes and priority",
+          "anchor": "Day 010 · 09:00",
+          "status": "Development action",
+          "lessonId": "D010-A01"
+        }
+      ]
+    },
+    "career/project/fixtures/RouteFallthroughDraft.java": {
+      "primary": "Traditional switch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Write the initial colon-style switch and identify its control flow",
+          "domain": "Traditional switch",
+          "kind": "method",
+          "comment": "Write the initial colon-style switch and identify its control flow",
+          "anchor": "Day 010 · 09:30",
+          "status": "Development action",
+          "lessonId": "D010-A02"
+        }
+      ]
+    },
+    "career/day-010/setup/01-reproduce-fallthrough.ps1": {
+      "primary": "Traditional switch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce the incorrect MANUAL routing result",
+          "domain": "Traditional switch",
+          "kind": "declaration",
+          "comment": "Reproduce the incorrect MANUAL routing result",
+          "anchor": "Day 010 · 10:10",
+          "status": "Reference execution verified",
+          "lessonId": "D010-A03"
+        }
+      ]
+    },
+    "career/project/src/RouteStatement.java": {
+      "primary": "Traditional switch",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Correct case termination and guard missing sources",
+          "domain": "Traditional switch",
+          "kind": "method",
+          "comment": "Correct case termination and guard missing sources",
+          "anchor": "Day 010 · 10:45",
+          "status": "Development action",
+          "lessonId": "D010-A04"
+        }
+      ]
+    },
+    "career/day-010/setup/02-verify-fallthrough.ps1": {
+      "primary": "Traditional switch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify the corrected routing statement",
+          "domain": "Traditional switch",
+          "kind": "declaration",
+          "comment": "Verify the corrected routing statement",
+          "anchor": "Day 010 · 11:15",
+          "status": "Reference execution verified",
+          "lessonId": "D010-A05"
+        }
+      ]
+    },
+    "career/project/fixtures/IncompleteRouteDraft.java": {
+      "primary": "Switch expressions",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Investigate a non-exhaustive switch expression",
+          "domain": "Switch expressions",
+          "kind": "method",
+          "comment": "Investigate a non-exhaustive switch expression",
+          "anchor": "Day 010 · 11:45",
+          "status": "Development action",
+          "lessonId": "D010-A06"
+        }
+      ]
+    },
+    "career/day-010/setup/03-exhaustiveness-error.ps1": {
+      "primary": "Switch expressions",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Capture the compiler's exhaustiveness diagnostic",
+          "domain": "Switch expressions",
+          "kind": "declaration",
+          "comment": "Capture the compiler's exhaustiveness diagnostic",
+          "anchor": "Day 010 · 12:05",
+          "status": "Reference execution verified",
+          "lessonId": "D010-A07"
+        }
+      ]
+    },
+    "career/project/src/RoutePolicy.java": {
+      "primary": "Switch expressions",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Implement exhaustive arrow rules and yield-based priority",
+          "domain": "Switch expressions",
+          "kind": "method",
+          "comment": "Implement exhaustive arrow rules and yield-based priority",
+          "anchor": "Day 010 · 13:00",
+          "status": "Development action",
+          "lessonId": "D010-A08"
+        }
+      ]
+    },
+    "career/project/src/RouteDemo.java": {
+      "primary": "Routing policy",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Build a runnable routing and threshold demonstration",
+          "domain": "Routing policy",
+          "kind": "method",
+          "comment": "Build a runnable routing and threshold demonstration",
+          "anchor": "Day 010 · 13:50",
+          "status": "Development action",
+          "lessonId": "D010-A09"
+        }
+      ]
+    },
+    "career/day-010/setup/04-run-policy.ps1": {
+      "primary": "Routing policy",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Compile exhaustive switch and verify all routing outputs",
+          "domain": "Routing policy",
+          "kind": "declaration",
+          "comment": "Compile exhaustive switch and verify all routing outputs",
+          "anchor": "Day 010 · 14:20",
+          "status": "Reference execution verified",
+          "lessonId": "D010-A10"
+        }
+      ]
+    },
+    "career/project/src/RoutePolicyTest.java": {
+      "primary": "Routing policy",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Add twelve route, parity and boundary assertions",
+          "domain": "Routing policy",
+          "kind": "method",
+          "comment": "Add twelve route, parity and boundary assertions",
+          "anchor": "Day 010 · 15:00",
+          "status": "Development action",
+          "lessonId": "D010-A11"
+        }
+      ]
+    },
+    "career/day-010/setup/05-run-tests.ps1": {
+      "primary": "Routing policy",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute routing regression and verify both defect closures",
+          "domain": "Routing policy",
+          "kind": "declaration",
+          "comment": "Execute routing regression and verify both defect closures",
+          "anchor": "Day 010 · 15:40",
+          "status": "Reference execution verified",
+          "lessonId": "D010-A12"
+        }
+      ]
+    },
+    "career/day-010/02-practice.md": {
+      "primary": "Routing policy",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Practice control flow and test an independent routing rule",
+          "domain": "Routing policy",
+          "kind": "declaration",
+          "comment": "Practice control flow and test an independent routing rule",
+          "anchor": "Day 010 · 16:15",
+          "status": "Development action",
+          "lessonId": "D010-A13"
+        }
+      ]
+    },
+    "career/day-010/03-handover.md": {
+      "primary": "Routing policy",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Record verified route policy delivery",
+          "domain": "Routing policy",
+          "kind": "declaration",
+          "comment": "Record verified route policy delivery",
+          "anchor": "Day 010 · 17:00",
+          "status": "Development action",
+          "lessonId": "D010-A14"
+        }
+      ]
     }
   },
   "sections": [
@@ -2291,6 +2535,14 @@ window.DEEPRESEARCH_DATA={
         "Source categories",
         "Typed submission",
         "Type diagnostics"
+      ]
+    ],
+    [
+      "Day 010",
+      [
+        "Routing policy",
+        "Traditional switch",
+        "Switch expressions"
       ]
     ]
   ],
@@ -2465,6 +2717,25 @@ window.DEEPRESEARCH_DATA={
         "career/day-009/setup/04-regression.ps1#L1-L7",
         "career/day-009/02-practice.md#L1-L5",
         "career/day-009/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 010 · Switch statements, switch expressions and enum-driven routing",
+      "ids": [
+        "career/day-010/01-contract.md#L1-L7",
+        "career/project/fixtures/RouteFallthroughDraft.java#L1-L16",
+        "career/day-010/setup/01-reproduce-fallthrough.ps1#L1-L3",
+        "career/project/src/RouteStatement.java#L1-L18",
+        "career/day-010/setup/02-verify-fallthrough.ps1#L1-L3",
+        "career/project/fixtures/IncompleteRouteDraft.java#L1-L8",
+        "career/day-010/setup/03-exhaustiveness-error.ps1#L1-L2",
+        "career/project/src/RoutePolicy.java#L1-L21",
+        "career/project/src/RouteDemo.java#L1-L12",
+        "career/day-010/setup/04-run-policy.ps1#L1-L3",
+        "career/project/src/RoutePolicyTest.java#L1-L27",
+        "career/day-010/setup/05-run-tests.ps1#L1-L3",
+        "career/day-010/02-practice.md#L1-L1",
+        "career/day-010/03-handover.md#L1-L4"
       ]
     }
   ],
@@ -3350,6 +3621,104 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-009/03-handover.md#L1-L5",
+      "to": "career/day-010/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/01-contract.md#L1-L7",
+      "to": "career/project/fixtures/RouteFallthroughDraft.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/RouteFallthroughDraft.java#L1-L16",
+      "to": "career/day-010/setup/01-reproduce-fallthrough.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/setup/01-reproduce-fallthrough.ps1#L1-L3",
+      "to": "career/project/src/RouteStatement.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/RouteStatement.java#L1-L18",
+      "to": "career/day-010/setup/02-verify-fallthrough.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/setup/02-verify-fallthrough.ps1#L1-L3",
+      "to": "career/project/fixtures/IncompleteRouteDraft.java#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/fixtures/IncompleteRouteDraft.java#L1-L8",
+      "to": "career/day-010/setup/03-exhaustiveness-error.ps1#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/setup/03-exhaustiveness-error.ps1#L1-L2",
+      "to": "career/project/src/RoutePolicy.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/RoutePolicy.java#L1-L21",
+      "to": "career/project/src/RouteDemo.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/RouteDemo.java#L1-L12",
+      "to": "career/day-010/setup/04-run-policy.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/setup/04-run-policy.ps1#L1-L3",
+      "to": "career/project/src/RoutePolicyTest.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/src/RoutePolicyTest.java#L1-L27",
+      "to": "career/day-010/setup/05-run-tests.ps1#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/setup/05-run-tests.ps1#L1-L3",
+      "to": "career/day-010/02-practice.md#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-010/02-practice.md#L1-L1",
+      "to": "career/day-010/03-handover.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -3479,7 +3848,21 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/TypedSubmissionTest.java#L1-L42",
     "career/day-009/setup/04-regression.ps1#L1-L7",
     "career/day-009/02-practice.md#L1-L5",
-    "career/day-009/03-handover.md#L1-L5"
+    "career/day-009/03-handover.md#L1-L5",
+    "career/day-010/01-contract.md#L1-L7",
+    "career/project/fixtures/RouteFallthroughDraft.java#L1-L16",
+    "career/day-010/setup/01-reproduce-fallthrough.ps1#L1-L3",
+    "career/project/src/RouteStatement.java#L1-L18",
+    "career/day-010/setup/02-verify-fallthrough.ps1#L1-L3",
+    "career/project/fixtures/IncompleteRouteDraft.java#L1-L8",
+    "career/day-010/setup/03-exhaustiveness-error.ps1#L1-L2",
+    "career/project/src/RoutePolicy.java#L1-L21",
+    "career/project/src/RouteDemo.java#L1-L12",
+    "career/day-010/setup/04-run-policy.ps1#L1-L3",
+    "career/project/src/RoutePolicyTest.java#L1-L27",
+    "career/day-010/setup/05-run-tests.ps1#L1-L3",
+    "career/day-010/02-practice.md#L1-L1",
+    "career/day-010/03-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -3714,9 +4097,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 127,
-    "blocks": 127,
-    "steps": 127,
+    "files": 141,
+    "blocks": 141,
+    "steps": 141,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -4354,6 +4737,76 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 009 · Document typed source delivery and remaining design trade-offs",
       "startStep": 127,
       "id": "career/day-009/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 010 · Define source-driven processing routes and priority",
+      "startStep": 128,
+      "id": "career/day-010/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 010 · Write the initial colon-style switch and identify its control flow",
+      "startStep": 129,
+      "id": "career/project/fixtures/RouteFallthroughDraft.java#L1-L16"
+    },
+    {
+      "title": "Day 010 · Reproduce the incorrect MANUAL routing result",
+      "startStep": 130,
+      "id": "career/day-010/setup/01-reproduce-fallthrough.ps1#L1-L3"
+    },
+    {
+      "title": "Day 010 · Correct case termination and guard missing sources",
+      "startStep": 131,
+      "id": "career/project/src/RouteStatement.java#L1-L18"
+    },
+    {
+      "title": "Day 010 · Verify the corrected routing statement",
+      "startStep": 132,
+      "id": "career/day-010/setup/02-verify-fallthrough.ps1#L1-L3"
+    },
+    {
+      "title": "Day 010 · Investigate a non-exhaustive switch expression",
+      "startStep": 133,
+      "id": "career/project/fixtures/IncompleteRouteDraft.java#L1-L8"
+    },
+    {
+      "title": "Day 010 · Capture the compiler's exhaustiveness diagnostic",
+      "startStep": 134,
+      "id": "career/day-010/setup/03-exhaustiveness-error.ps1#L1-L2"
+    },
+    {
+      "title": "Day 010 · Implement exhaustive arrow rules and yield-based priority",
+      "startStep": 135,
+      "id": "career/project/src/RoutePolicy.java#L1-L21"
+    },
+    {
+      "title": "Day 010 · Build a runnable routing and threshold demonstration",
+      "startStep": 136,
+      "id": "career/project/src/RouteDemo.java#L1-L12"
+    },
+    {
+      "title": "Day 010 · Compile exhaustive switch and verify all routing outputs",
+      "startStep": 137,
+      "id": "career/day-010/setup/04-run-policy.ps1#L1-L3"
+    },
+    {
+      "title": "Day 010 · Add twelve route, parity and boundary assertions",
+      "startStep": 138,
+      "id": "career/project/src/RoutePolicyTest.java#L1-L27"
+    },
+    {
+      "title": "Day 010 · Execute routing regression and verify both defect closures",
+      "startStep": 139,
+      "id": "career/day-010/setup/05-run-tests.ps1#L1-L3"
+    },
+    {
+      "title": "Day 010 · Practice control flow and test an independent routing rule",
+      "startStep": 140,
+      "id": "career/day-010/02-practice.md#L1-L1"
+    },
+    {
+      "title": "Day 010 · Record verified route policy delivery",
+      "startStep": 141,
+      "id": "career/day-010/03-handover.md#L1-L4"
     }
   ]
 };

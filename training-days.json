@@ -97,5 +97,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 8
+  },
+  {
+    "day": 10,
+    "title": "Switch statements, switch expressions and enum-driven routing",
+    "start": 128,
+    "end": 141,
+    "actions": 14,
+    "questions": 7,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9
   }
 ]

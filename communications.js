@@ -1,6 +1,6 @@
 (()=>{
 "use strict";
-const {people,messages}=window.ATSJ_COMMUNICATIONS,ide=window.CODE_IDE,$=x=>document.getElementById(x),pane=$("commsPane"),body=$("commsBody"),handle=$("commsHandle"),resize=$("commsResize"),toggle=$("toggleComms"),buttons=[...pane.querySelectorAll("nav button")];
+const {people,messages,defects=[]}=window.ATSJ_COMMUNICATIONS,ide=window.CODE_IDE,$=x=>document.getElementById(x),pane=$("commsPane"),body=$("commsBody"),handle=$("commsHandle"),resize=$("commsResize"),toggle=$("toggleComms"),buttons=[...pane.querySelectorAll("nav button")];
 let eventState={step:-1,dismissed:false,channel:"Teams"},font=13,lastKey="",min=false,drag=null;
 function arrivals(messages,step){return messages.filter(m=>m.step===step)}
 function transition(state,step,items){if(state.step!==step){const channels=[...new Set(items.map(m=>m.channel))];return {step,dismissed:false,channel:channels.length>1?"All new":channels[0]||"Teams"}}return state}
@@ -18,14 +18,17 @@ window.addEventListener("resize",clamp);toggle.onclick=()=>show(pane.hidden);$("
 for(const b of buttons)b.onclick=()=>{eventState={...eventState,channel:b.dataset.channel};render(true)};
 function render(force=false){
  const step=ide.state.step,current=byStep.get(step),day=current?.day||1,items=arrivals(messages,step),changed=eventState.step!==step;
+ const statuses=window.ATSJ_BUG_STATUS(defects,day,step),footer=$("commsBugStatus"),statusOnly=statuses.some(d=>!d.fixed||d.verifiedAt===step),visible=items.length>0||statusOnly;
+ footer.replaceChildren();footer.hidden=!statuses.length;
+ if(statuses.length){footer.append(el("div","Bug status · current replay step","bugHeading"));for(const d of statuses){const row=el("div",undefined,"bugRow"),chip=el("span",d.fixed?"FIXED":"BUG · NOT FIXED","bugChip");chip.dataset.fixed=String(d.fixed);const desc=el("span",d.id+" · "+d.title,"bugDesc");row.append(chip,desc);if(d.fixed)row.title="Verified at step "+d.verifiedAt+": "+d.proof;footer.append(row)}}
  eventState=transition(eventState,step,items);
  if(changed){setMin(false);body.replaceChildren()}
  const channel=eventState.channel,key=step+"|"+channel+"|"+eventState.dismissed;
  if(!force&&key===lastKey)return;lastKey=key;
- toggle.hidden=items.length===0;toggle.disabled=items.length===0;
+ toggle.hidden=!visible;toggle.disabled=!visible;
  $("commsCount").textContent=items.length?"("+items.length+")":"";
- pane.hidden=!items.length||eventState.dismissed;toggle.setAttribute("aria-pressed",String(!pane.hidden));
- if(!items.length){body.replaceChildren();$("commsContext").textContent="";for(const b of buttons)b.hidden=true;return}
+ pane.hidden=!visible||eventState.dismissed;toggle.setAttribute("aria-pressed",String(!pane.hidden));
+ if(!items.length){body.replaceChildren();$("commsContext").textContent=visible?"Day "+String(day).padStart(3,"0")+" · Bug status update":"";for(const b of buttons)b.hidden=true;return}
  const channels=[...new Set(items.map(m=>m.channel))];
  pane.dataset.channel=channel==="All new"?"Teams":channel;
  $("commsContext").textContent="Day "+String(day).padStart(3,"0")+" · "+(current?.time||"09:00")+" · "+items.length+" new at this step";

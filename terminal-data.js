@@ -1594,5 +1594,159 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D010-A03": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out RouteFallthroughDraft"
+    ],
+    [
+      "output",
+      "MANUAL -> BULK\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D010-A05": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/RouteStatement.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out RouteStatement"
+    ],
+    [
+      "output",
+      "MANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D010-A07": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out fixtures/IncompleteRouteDraft.java"
+    ],
+    [
+      "error",
+      "fixtures/IncompleteRouteDraft.java:3: error: the switch expression does not cover all possible input values\n        return switch (source) {\n               ^\n1 error"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D010-A10": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/RoutePolicy.java src/RouteDemo.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out RouteDemo"
+    ],
+    [
+      "output",
+      "MANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT 99: NORMAL\nIMPORT 100: HIGH\nPARTNER 100: NORMAL\nNull: INVALID_SOURCE"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D010-A12": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "javac -cp out -d out src/RoutePolicyTest.java"
+    ],
+    [
+      "note",
+      "No stdout/stderr"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.12.1"
+    ],
+    [
+      "command",
+      "java -cp out RoutePolicyTest"
+    ],
+    [
+      "output",
+      "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

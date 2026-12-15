@@ -581,6 +581,38 @@
       "name": "Introduce a typed domain API without breaking a legacy contract",
       "step": 119,
       "proof": "Trace typed calls, adapter reuse, source null guard, output type and old free-text compatibility."
+    },
+    {
+      "id": "SK-0058",
+      "day": 10,
+      "category": "Core Java",
+      "name": "Trace traditional switch fall-through and break",
+      "step": 129,
+      "proof": "Predict case execution and distinguish switch exit from method return."
+    },
+    {
+      "id": "SK-0059",
+      "day": 10,
+      "category": "Debugging & QA",
+      "name": "Verify semantic defects even when commands exit successfully",
+      "step": 132,
+      "proof": "Compare exact expected and observed routing outputs before and after a correction."
+    },
+    {
+      "id": "SK-0060",
+      "day": 10,
+      "category": "Core Java",
+      "name": "Write exhaustive switch expressions using arrow rules and yield",
+      "step": 135,
+      "proof": "Handle every enum constant, grouped labels, block results and null guards."
+    },
+    {
+      "id": "SK-0061",
+      "day": 10,
+      "category": "Development",
+      "name": "Encode and test source-specific routing policy",
+      "step": 138,
+      "proof": "Verify route labels, boundary priorities and parity with earlier implementation."
     }
   ],
   "reviews": [
@@ -709,6 +741,20 @@
         "Outlook"
       ],
       "task": "Independently test enum constants, exact-case parser, typed null and legacy compatibility."
+    },
+    {
+      "day": 10,
+      "achievement": "Corrected fall-through, exhaustive switch expression, grouped labels and priority; 12 new checks passed.",
+      "next": "Package organization and domain/service responsibilities",
+      "reference": "Two reproduced defects, two verified corrections, 12 assertions",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce fall-through and incomplete switch; correct and verify independently."
     }
   ],
   "technologies": [

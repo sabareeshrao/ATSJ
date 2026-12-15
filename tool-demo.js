@@ -4260,6 +4260,414 @@ window.ATSJ_DEMO={
     "day": 9,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D010-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Routing policy",
+    "path": "career/day-010/01-contract.md",
+    "title": "Define source-driven processing routes and priority",
+    "body": "# ATSJ-010 — Routing policy\nMANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT with at least 100 images -> HIGH; all other valid combinations -> NORMAL.\nReject null source and non-positive image count.\nRoutes are decision labels, not actual queue operations. Preserve existing enum and APIs.",
+    "te": "నిన్న source ని String నుంచి SourceCategory enum గా మార్చాం. ఇప్పుడు ఆ source ని ఉపయోగించి ఒక survey ఏ processing route కి వెళ్లాలో decide చేద్దాం. Manual entry కి review, file import కి bulk processing, partner feed కి partner check. ఈ labels ఇప్పటికి Strings మాత్రమే; నిజంగా queue లో message publish చేయడం లేదు. ఈ రోజు business requirement ప్రకారం IMPORT లో image count 100 లేదా ఎక్కువైతే HIGH priority. 99 అయితే NORMAL; PARTNER లో 100 ఉన్నా NORMAL. Count positive ఉండాలి. ఇవి learning project కోసం define చేసిన rules.\n\nDay 003 if/else branches గుర్తున్నాయా? ఒక variable value ని multiple known constants తో compare చేయాలి అంటే switch syntax cleaner గా ఉండొచ్చు. మొదట traditional colon-style switch statement రాస్తాం. అందులో break మర్చిపోతే code compile అయినా wrong result రావచ్చు. తర్వాత actual failure reproduce, correction verify చేసి modern switch expression కి మారుదాం. Enum లో future constant add అయితే missing route compiler గుర్తించే విధంగా exhaustive expression design చేస్తాం. Code correction మరియు test verification మధ్య status red గానే ఉంటుంది; execution evidence వచ్చిన తర్వాతే green.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 128,
+    "day": 10,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D010-A02": {
+    "time": "09:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Traditional switch",
+    "path": "career/project/fixtures/RouteFallthroughDraft.java",
+    "title": "Write the initial colon-style switch and identify its control flow",
+    "body": "public class RouteFallthroughDraft {\n    static String route(SourceCategory source) {\n        String queue = \"UNASSIGNED\";\n        switch (source) {\n            case MANUAL: queue = \"REVIEW\";\n            case IMPORT: queue = \"BULK\"; break;\n            case PARTNER: queue = \"PARTNER_CHECK\"; break;\n        }\n        return queue;\n    }\n    public static void main(String[] args) {\n        for (SourceCategory source : SourceCategory.values()) {\n            System.out.println(source + \" -> \" + route(source));\n        }\n    }\n}",
+    "te": "ముందు చిన్న routing method రాస్తున్నాం. ఇది deliberate defect fixture; normal source build లో వాడకూడదు.\n\n```java\nstatic String route(SourceCategory source) {\n    String queue = \"UNASSIGNED\";\n    switch (source) {\n        case MANUAL: queue = \"REVIEW\";\n        case IMPORT: queue = \"BULK\"; break;\n        case PARTNER: queue = \"PARTNER_CHECK\"; break;\n    }\n    return queue;\n}\n```\n\nstatic అంటే class method, String return type, route method పేరు. Parentheses లో SourceCategory source typed parameter. queue local variable ని మొదట UNASSIGNED తో initialize చేశాం. switch keyword తరువాత parentheses లో selector expression source. Java selector evaluate చేసి matching case label దగ్గర execution start చేస్తుంది. Enum case labels లో MANUAL అని unqualified name రాస్తున్నాం. Colon అంటే traditional case group; colon తరువాత statements execute అవుతాయి.\n\nMANUAL match అయితే queue=REVIEW assignment మొదట జరుగుతుంది. కానీ break లేదు! Java next label కి వచ్చిందని automatically stop చేయదు. IMPORT group లో queue=BULK కూడా execute చేసి break వద్ద switch నుంచి బయటపడుతుంది. IMPORT label రెండోసారి match check జరగదు. PARTNER input నేరుగా third case enter అవుతుంది. Return queue switch తరువాత current value caller కి ఇస్తుంది. Compiler కి ఇది legal fall-through behavior; business logic తప్పు అని compiler తెలుసుకోదు. Main లో values() loop ద్వారా మూడు enum constants independently call చేసి output print చేస్తున్నాం. Next terminal actual result తో prediction compare చేస్తాం.",
+    "qs": [
+      [
+        2010,
+        "A traditional switch evaluates a selector, transfers control to the matching case or default, and executes statements. Colon-style groups can fall through until break, return, throw, or the end of the switch."
+      ],
+      [
+        2011,
+        "Traditional Java switch selectors include byte, short, char, int, their corresponding wrappers, enum types and String. Traditional switch does not accept long, float, double or boolean selectors."
+      ],
+      [
+        2012,
+        "Fall-through occurs in colon-style switch groups when execution continues into the following group without a control transfer such as break, return or throw. It can be intentional or a logic defect."
+      ],
+      [
+        2013,
+        "break exits the nearest enclosing switch or loop. In a colon-style switch, it prevents unintended execution of subsequent case groups."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 129,
+    "day": 10,
+    "screen": "IntelliJ IDEA / RouteFallthroughDraft.java",
+    "questions": [
+      {
+        "id": 2010,
+        "code": "Q2010",
+        "question": "How does a switch statement work in Java?",
+        "answer": "A traditional switch evaluates a selector, transfers control to the matching case or default, and executes statements. Colon-style groups can fall through until break, return, throw, or the end of the switch.",
+        "day": 10,
+        "step": 129,
+        "action": "D010-A02",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+      },
+      {
+        "id": 2011,
+        "code": "Q2011",
+        "question": "What data types can be used in a traditional switch statement?",
+        "answer": "Traditional Java switch selectors include byte, short, char, int, their corresponding wrappers, enum types and String. Traditional switch does not accept long, float, double or boolean selectors.",
+        "day": 10,
+        "step": 129,
+        "action": "D010-A02",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+      },
+      {
+        "id": 2012,
+        "code": "Q2012",
+        "question": "What is fall-through in a switch statement, and when can it happen?",
+        "answer": "Fall-through occurs in colon-style switch groups when execution continues into the following group without a control transfer such as break, return or throw. It can be intentional or a logic defect.",
+        "day": 10,
+        "step": 129,
+        "action": "D010-A02",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+      },
+      {
+        "id": 2013,
+        "code": "Q2013",
+        "question": "Why is break commonly used inside a traditional switch statement?",
+        "answer": "break exits the nearest enclosing switch or loop. In a colon-style switch, it prevents unintended execution of subsequent case groups.",
+        "day": 10,
+        "step": 129,
+        "action": "D010-A02",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+      }
+    ]
+  },
+  "D010-A03": {
+    "time": "10:10",
+    "app": "PowerShell",
+    "domain": "Traditional switch",
+    "path": "career/day-010/setup/01-reproduce-fallthrough.ps1",
+    "title": "Reproduce the incorrect MANUAL routing result",
+    "body": "# From career/project; out directory available.\njavac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java\njava -cp out RouteFallthroughDraft",
+    "te": "ఇప్పుడు code compile చేసి run చేస్తున్నాం.\n\n```powershell\njavac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n\njavac compiler కి SourceCategory.java and negative behavior fixture paths ఇచ్చాం. -d out generated .class files directory. Exit0 అంటే syntax/type checks pass అయ్యాయి. కానీ correct business result guarantee కాదు.\n\n```powershell\njava -cp out RouteFallthroughDraft\n```\n```text\nMANUAL -> BULK\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nExit code: 0\n```\n\nమొదటి line MANUAL -> BULK. Requirement MANUAL -> REVIEW. Actual state trace: UNASSIGNED → REVIEW → BULK → break → return BULK. IMPORT కి UNASSIGNED → BULK → break. PARTNER కి UNASSIGNED → PARTNER_CHECK → break. మూడు calls లో ఒక్కటి incorrect. Exit0 అయినా bug ఉంది! QA status red: BUG-010-A not yet fixed. ఇది compiler failure కాదు, semantic logic failure. Error message లేకపోవడం కూడా debugging లో important lesson. Next step correct case termination, then run same inputs; source code edit alone does not verify fix.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out RouteFallthroughDraft\nMANUAL -> BULK\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nExit code: 0",
+    "verified": true,
+    "step": 130,
+    "day": 10,
+    "screen": "PowerShell / 01-reproduce-fallthrough.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RouteFallthroughDraft",
+        "output": "MANUAL -> BULK\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D010-A04": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Traditional switch",
+    "path": "career/project/src/RouteStatement.java",
+    "title": "Correct case termination and guard missing sources",
+    "body": "public class RouteStatement {\n    static String route(SourceCategory source) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        String queue;\n        switch (source) {\n            case MANUAL: queue = \"REVIEW\"; break;\n            case IMPORT: queue = \"BULK\"; break;\n            case PARTNER: queue = \"PARTNER_CHECK\"; break;\n            default: throw new IllegalArgumentException(\"UNKNOWN_SOURCE\");\n        }\n        return queue;\n    }\n    public static void main(String[] args) {\n        for (SourceCategory source : SourceCategory.values()) {\n            System.out.println(source + \" -> \" + route(source));\n        }\n    }\n}",
+    "te": "ఇప్పుడు source code లో defect కి smallest meaningful correction చేద్దాం.\n\n```java\ncase MANUAL: queue = \"REVIEW\"; break;\ncase IMPORT: queue = \"BULK\"; break;\ncase PARTNER: queue = \"PARTNER_CHECK\"; break;\n```\n\nప్రతి case లో assignment తరువాత break; ఉంది. break switch నుంచి బయటకు వస్తుంది, route method నుంచి return కాదు. Switch తరువాత return queue execute అవుతుంది. Day 004 loop break తో concept related కానీ ఇక్కడ nearest enclosing switch target. If break తీసేస్తే MANUAL assignment overwrite అవుతుంది. ఇప్పుడు String queue; initializer లేకుండా declare చేశాం. Compiler ప్రతి normally completing path queue assign అవుతుందా అనే definite assignment rule check చేస్తుంది.\n\n```java\nif (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n// ...\ndefault: throw new IllegalArgumentException(\"UNKNOWN_SOURCE\");\n```\n\nNull source guard switch ముందే. Null enum value కి traditional switch default automatically match అవదు. default is fallback when no case matches; currently all three constants covered. Throw abnormal completion కాబట్టి queue assignment unnecessary on that path. Explicit default future enum category వస్తే silently UNASSIGNED return కాకుండా error. Code now corrected, but status stays red until actual successful execution. Next run all three categories, same input as defective fixture.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 131,
+    "day": 10,
+    "screen": "IntelliJ IDEA / RouteStatement.java",
+    "questions": []
+  },
+  "D010-A05": {
+    "time": "11:15",
+    "app": "PowerShell",
+    "domain": "Traditional switch",
+    "path": "career/day-010/setup/02-verify-fallthrough.ps1",
+    "title": "Verify the corrected routing statement",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/RouteStatement.java\njava -cp out RouteStatement",
+    "te": "ముందు compiled draft నుండి actual incorrect output చూశాం. ఇప్పుడు corrected class compile చేస్తున్నాం.\n\n```powershell\njavac -cp out -d out src/RouteStatement.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out RouteStatement\n```\n```text\nMANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nExit code: 0\n```\n\nMANUAL -> REVIEW ఇప్పుడు requirement కి exact match. IMPORT, PARTNER previous correct values unchanged. Same three enum inputs compare చేశాం: only incorrect branch changed; other routes preserved. Exit0 plus observed expected values కలిసి fix evidence. BUG-010-A green FIXED now. Original negative fixture retain చేస్తున్నాం so previous lesson reproducible. ఈ statement style works, కానీ return value కోసం temporary variable and break repetition ఉంది. Modern switch expression direct value produce చేయగలదు. Next example compiler exhaustiveness ఎలా enforce చేస్తుందో చూద్దాం.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/RouteStatement.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out RouteStatement\nMANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nExit code: 0",
+    "verified": true,
+    "step": 132,
+    "day": 10,
+    "screen": "PowerShell / 02-verify-fallthrough.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/RouteStatement.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RouteStatement",
+        "output": "MANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D010-A06": {
+    "time": "11:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Switch expressions",
+    "path": "career/project/fixtures/IncompleteRouteDraft.java",
+    "title": "Investigate a non-exhaustive switch expression",
+    "body": "public class IncompleteRouteDraft {\n    static String route(SourceCategory source) {\n        return switch (source) {\n            case MANUAL -> \"REVIEW\";\n            case IMPORT -> \"BULK\";\n        };\n    }\n}",
+    "te": "Java modern switch expression లో switch itself value produce చేస్తుంది. Traditional statement control flow run చేస్తుంది; expression result ని variable కి assign లేదా method నుంచి return చేయవచ్చు.\n\n```java\nreturn switch (source) {\n    case MANUAL -> \"REVIEW\";\n    case IMPORT -> \"BULK\";\n};\n```\n\nreturn keyword తరువాత switch expression. Arrow -> అంటే matching rule యొక్క result expression; colon-style fall-through లేదు. String literals result values. Closing brace తరువాత semicolon ఎందుకంటే entire return statement ముగుస్తోంది. ఇక్కడ PARTNER case deliberately missing. SourceCategory మూడు constants కలిగి ఉంది. Switch expression exhaustive ఉండాలి: every possible non-null selector value handled, otherwise compiler reject. Null separate concern; exhaustive enum cases alone null safe కాదు. Negative fixture intentionally incomplete. Next javac diagnostic actual చూడాలి, status failure reproduced వరకు bug claim కాదు.",
+    "qs": [
+      [
+        2256,
+        "A switch expression produces a value and must be exhaustive. It can use arrow rules or colon groups; a traditional switch statement is primarily a control-flow statement and need not produce a value."
+      ],
+      [
+        2258,
+        "An arrow rule, case X -> expression or block, executes only its matching rule and does not fall through into the next case. A switch expression may use an expression directly or yield from a block."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 133,
+    "day": 10,
+    "screen": "IntelliJ IDEA / IncompleteRouteDraft.java",
+    "questions": [
+      {
+        "id": 2256,
+        "code": "Q2256",
+        "question": "What is a switch expression, and how does it differ from a traditional switch statement?",
+        "answer": "A switch expression produces a value and must be exhaustive. It can use arrow rules or colon groups; a traditional switch statement is primarily a control-flow statement and need not produce a value.",
+        "day": 10,
+        "step": 133,
+        "action": "D010-A06",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/IncompleteRouteDraft.java"
+      },
+      {
+        "id": 2258,
+        "code": "Q2258",
+        "question": "What are arrow labels in modern switch syntax?",
+        "answer": "An arrow rule, case X -> expression or block, executes only its matching rule and does not fall through into the next case. A switch expression may use an expression directly or yield from a block.",
+        "day": 10,
+        "step": 133,
+        "action": "D010-A06",
+        "status": "introduced",
+        "evidence": "career/project/fixtures/IncompleteRouteDraft.java"
+      }
+    ]
+  },
+  "D010-A07": {
+    "time": "12:05",
+    "app": "PowerShell",
+    "domain": "Switch expressions",
+    "path": "career/day-010/setup/03-exhaustiveness-error.ps1",
+    "title": "Capture the compiler's exhaustiveness diagnostic",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out fixtures/IncompleteRouteDraft.java",
+    "te": "ఇప్పుడు existing SourceCategory compiled class classpath లో ఉంది. Negative source ని independently compile చేస్తాం.\n\n```powershell\njavac -cp out -d out fixtures/IncompleteRouteDraft.java\n```\n```text\nfixtures/IncompleteRouteDraft.java:3: error: the switch expression does not cover all possible input values\n        return switch (source) {\n               ^\n1 error\nExit code: 1\n```\n\nError line3 లో return switch expression దగ్గర ఉంది. \"does not cover all possible input values\" అంటే compiler possible enum constants లో at least one missing అని detect చేసింది. 1 error, exit1; method execute కాలేదు. BUG-010-B now red. Day 010 earlier fall-through compiler catch చేయలేదు; ఈసారి expression exhaustiveness compiler check చేసింది. రెండు failures difference: one legal code gives wrong output; other invalid source cannot compile. Fix missing PARTNER arrow rule. Default rule add చేయడం కూడా exhaustive చేయగలదు, కానీ అన్ని enum categories explicitly cover చేస్తే future source recompile లో new enum constant missing route compiler flag చేయగలదు. Next corrected policy and priority rule implement.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out fixtures/IncompleteRouteDraft.java\nfixtures/IncompleteRouteDraft.java:3: error: the switch expression does not cover all possible input values\n        return switch (source) {\n               ^\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 134,
+    "day": 10,
+    "screen": "PowerShell / 03-exhaustiveness-error.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out fixtures/IncompleteRouteDraft.java",
+        "output": "fixtures/IncompleteRouteDraft.java:3: error: the switch expression does not cover all possible input values\n        return switch (source) {\n               ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D010-A08": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Switch expressions",
+    "path": "career/project/src/RoutePolicy.java",
+    "title": "Implement exhaustive arrow rules and yield-based priority",
+    "body": "public final class RoutePolicy {\n    public static String queue(SourceCategory source) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        return switch (source) {\n            case MANUAL -> \"REVIEW\";\n            case IMPORT -> \"BULK\";\n            case PARTNER -> \"PARTNER_CHECK\";\n        };\n    }\n    public static String priority(SourceCategory source, int imageCount) {\n        if (imageCount <= 0) throw new IllegalArgumentException(\"INVALID_COUNT\");\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        return switch (source) {\n            case MANUAL, PARTNER -> \"NORMAL\";\n            case IMPORT -> {\n                if (imageCount >= 100) yield \"HIGH\";\n                yield \"NORMAL\";\n            }\n        };\n    }\n}",
+    "te": "ఇప్పుడు production-like decision policy separate class లో define చేస్తున్నాం. Existing submission models మార్చడం లేదు. Caller typed source and count ఇస్తుంది; returned route label later queue integration కి ఉపయోగించవచ్చు.\n\n```java\npublic static String queue(SourceCategory source) {\n    if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    return switch (source) {\n        case MANUAL -> \"REVIEW\";\n        case IMPORT -> \"BULK\";\n        case PARTNER -> \"PARTNER_CHECK\";\n    };\n}\n```\n\nFirst guard null source ని controlled error గా reject చేస్తుంది. return switch expression లో selector value ఒక్కసారి evaluate అవుతుంది. MANUAL అయితే REVIEW result; IMPORT అయితే BULK; PARTNER అయితే PARTNER_CHECK. No break needed. Each arrow rule exclusive. All enum constants listed; no default by deliberate choice. Enum add చేసి policy recompile చేస్తే compiler missing case detect చేయగలదు. This is compile-time coverage, not general binary compatibility guarantee.\n\n```java\npublic static String priority(SourceCategory source, int imageCount) {\n    if (imageCount <= 0) throw new IllegalArgumentException(\"INVALID_COUNT\");\n    if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n    return switch (source) {\n        case MANUAL, PARTNER -> \"NORMAL\";\n        case IMPORT -> {\n            if (imageCount >= 100) yield \"HIGH\";\n            yield \"NORMAL\";\n        }\n    };\n}\n```\n\nPriority method two parameters; source enum, imageCount primitive int. <=0 invalid guard first, null source second. Both invalid అయితే INVALID_COUNT first. case MANUAL, PARTNER comma-separated labels share one rule because same result. IMPORT block braces multiple statements allow చేస్తాయి. yield keyword switch expression కి value అందించి ఆ expression computation ముగిస్తుంది. return method నుంచి బయటకు వస్తుంది; yield surrounding switch expression value ఇస్తుంది. Count100 condition true అయితే yield HIGH; second yield execute కాదు. Count99 false అయితే next yield NORMAL. Both paths result produce చేస్తాయి. Count valid but source PARTNER అయితే threshold check branch enter కాదు. This is why priority rule is source-specific. Fix not yet green; next compile/run confirms.",
+    "qs": [
+      [
+        2257,
+        "yield supplies a result value from a block or statement group to the enclosing switch expression. It completes that expression rather than returning directly from the surrounding method."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 135,
+    "day": 10,
+    "screen": "IntelliJ IDEA / RoutePolicy.java",
+    "questions": [
+      {
+        "id": 2257,
+        "code": "Q2257",
+        "question": "What is the yield keyword in a switch expression?",
+        "answer": "yield supplies a result value from a block or statement group to the enclosing switch expression. It completes that expression rather than returning directly from the surrounding method.",
+        "day": 10,
+        "step": 135,
+        "action": "D010-A08",
+        "status": "introduced",
+        "evidence": "career/project/src/RoutePolicy.java"
+      }
+    ]
+  },
+  "D010-A09": {
+    "time": "13:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Routing policy",
+    "path": "career/project/src/RouteDemo.java",
+    "title": "Build a runnable routing and threshold demonstration",
+    "body": "public class RouteDemo {\n    public static void main(String[] args) {\n        for (SourceCategory source : SourceCategory.values()) {\n            System.out.println(source.name() + \" -> \" + RoutePolicy.queue(source));\n        }\n        System.out.println(\"IMPORT 99: \" + RoutePolicy.priority(SourceCategory.IMPORT, 99));\n        System.out.println(\"IMPORT 100: \" + RoutePolicy.priority(SourceCategory.IMPORT, 100));\n        System.out.println(\"PARTNER 100: \" + RoutePolicy.priority(SourceCategory.PARTNER, 100));\n        try { RoutePolicy.queue(null); }\n        catch (IllegalArgumentException e) { System.out.println(\"Null: \" + e.getMessage()); }\n    }\n}",
+    "te": "ఇప్పుడు testable caller. values() returns SourceCategory[]; enhanced for each constant route method కి pass చేస్తుంది. \n\n```java\nSystem.out.println(source.name() + \" -> \" + RoutePolicy.queue(source));\n```\n\nsource.name exact enum identifier, + concatenates label, queue(source) returned String. Expected three lines same as corrected traditional statement. Priority boundary test design:\n\n```java\nRoutePolicy.priority(SourceCategory.IMPORT, 99)\nRoutePolicy.priority(SourceCategory.IMPORT, 100)\nRoutePolicy.priority(SourceCategory.PARTNER, 100)\n```\n\nఈ standalone expressions explanation కోసం, actual source println calls లో ఉన్నాయి. First 99 below threshold → NORMAL. Second 100 inclusive >= → HIGH. Third partner same count → NORMAL. Different source same numeric input isolates source condition. Then queue(null) call inside try; catch IllegalArgumentException prints message. Guard prevents NullPointerException. These predictions need actual output next. Actual route decision is just a label; no broker, threads, storage or real queue processing.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 136,
+    "day": 10,
+    "screen": "IntelliJ IDEA / RouteDemo.java",
+    "questions": []
+  },
+  "D010-A10": {
+    "time": "14:20",
+    "app": "PowerShell",
+    "domain": "Routing policy",
+    "path": "career/day-010/setup/04-run-policy.ps1",
+    "title": "Compile exhaustive switch and verify all routing outputs",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/RoutePolicy.java src/RouteDemo.java\njava -cp out RouteDemo",
+    "te": "ఇప్పుడు RoutePolicy and RouteDemo compile/run చేస్తాం.\n\n```powershell\njavac -cp out -d out src/RoutePolicy.java src/RouteDemo.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out RouteDemo\n```\n```text\nMANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT 99: NORMAL\nIMPORT 100: HIGH\nPARTNER 100: NORMAL\nNull: INVALID_SOURCE\nExit code: 0\n```\n\nCompile exit0 now: incomplete expression error gone. Every enum route correct. IMPORT 99 NORMAL, IMPORT 100 HIGH prove inclusive threshold behavior; PARTNER 100 NORMAL proves grouped rule ignores import threshold. Null INVALID_SOURCE caught, main exits0. BUG-010-B green FIXED now, based on successful compilation and observed all-category outputs. BUG-010-A remains fixed. Next tests both traditional and modern implementations agree, so refactor behavior regression detect చేయొచ్చు.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/RoutePolicy.java src/RouteDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out RouteDemo\nMANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT 99: NORMAL\nIMPORT 100: HIGH\nPARTNER 100: NORMAL\nNull: INVALID_SOURCE\nExit code: 0",
+    "verified": true,
+    "step": 137,
+    "day": 10,
+    "screen": "PowerShell / 04-run-policy.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/RoutePolicy.java src/RouteDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RouteDemo",
+        "output": "MANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT 99: NORMAL\nIMPORT 100: HIGH\nPARTNER 100: NORMAL\nNull: INVALID_SOURCE",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D010-A11": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Routing policy",
+    "path": "career/project/src/RoutePolicyTest.java",
+    "title": "Add twelve route, parity and boundary assertions",
+    "body": "public class RoutePolicyTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    public static void main(String[] args) {\n        check(\"manual route\", RoutePolicy.queue(SourceCategory.MANUAL).equals(\"REVIEW\"));\n        check(\"import route\", RoutePolicy.queue(SourceCategory.IMPORT).equals(\"BULK\"));\n        check(\"partner route\", RoutePolicy.queue(SourceCategory.PARTNER).equals(\"PARTNER_CHECK\"));\n        for (SourceCategory source : SourceCategory.values()) {\n            check(\"statement parity \" + source, RoutePolicy.queue(source).equals(RouteStatement.route(source)));\n        }\n        check(\"import below threshold\", RoutePolicy.priority(SourceCategory.IMPORT, 99).equals(\"NORMAL\"));\n        check(\"import at threshold\", RoutePolicy.priority(SourceCategory.IMPORT, 100).equals(\"HIGH\"));\n        check(\"partner not import\", RoutePolicy.priority(SourceCategory.PARTNER, 100).equals(\"NORMAL\"));\n        boolean nullRejected = false;\n        try { RoutePolicy.queue(null); }\n        catch (IllegalArgumentException e) { nullRejected = \"INVALID_SOURCE\".equals(e.getMessage()); }\n        check(\"null route rejected\", nullRejected);\n        boolean countRejected = false;\n        try { RoutePolicy.priority(SourceCategory.IMPORT, 0); }\n        catch (IllegalArgumentException e) { countRejected = \"INVALID_COUNT\".equals(e.getMessage()); }\n        check(\"invalid count rejected\", countRejected);\n        check(\"external parser preserved\", SourceCategory.fromExternal(\"IMPORT\") == SourceCategory.IMPORT);\n        System.out.println(\"12 checks passed\");\n    }\n}",
+    "te": "ముందు manually outputs compare చేశాం. ఇప్పుడు automated checks రాస్తాం. Day 009 check helper pattern reuse; no new test framework yet.\n\n```java\ncheck(\"manual route\", RoutePolicy.queue(SourceCategory.MANUAL).equals(\"REVIEW\"));\n```\n\nqueue call returns String; equals compares contents; boolean passed to check. false అయితే throw AssertionError(label), stops test run. First three assertions expected business labels independently verify చేస్తాయి. Next loop:\n\n```java\nfor (SourceCategory source : SourceCategory.values()) {\n    check(\"statement parity \" + source, RoutePolicy.queue(source).equals(RouteStatement.route(source)));\n}\n```\n\nప్రతి enum value కి modern vs old corrected statement outputs compare. Three iterations = three assertions, not one. Parity alone enough కాదు: both methods same wrong label return చేయవచ్చు, అందుకే first expected-value tests independent. Next three priority checks threshold99,100 and non-import100.\n\n```java\nboolean nullRejected = false;\ntry { RoutePolicy.queue(null); }\ncatch (IllegalArgumentException e) { nullRejected = \"INVALID_SOURCE\".equals(e.getMessage()); }\ncheck(\"null route rejected\", nullRejected);\n```\n\nFlag false; expected exception catches, exact message true అయితే only pass. No exception అయితే false remains. Invalid count uses same pattern for 0. Finally parser identity check existing SourceCategory.fromExternal(\"IMPORT\") still works. Total 3 expected +3 parity +3 priority +2 guards +1 parser =12. Test helper assertions are reference evidence, not learner skill completion.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 138,
+    "day": 10,
+    "screen": "IntelliJ IDEA / RoutePolicyTest.java",
+    "questions": []
+  },
+  "D010-A12": {
+    "time": "15:40",
+    "app": "PowerShell",
+    "domain": "Routing policy",
+    "path": "career/day-010/setup/05-run-tests.ps1",
+    "title": "Execute routing regression and verify both defect closures",
+    "body": "# From career/project; out directory available.\njavac -cp out -d out src/RoutePolicyTest.java\njava -cp out RoutePolicyTest",
+    "te": "ఇప్పుడు compiler -cp out existing policy classes locate చేస్తుంది. Test class out కి compile.\n\n```powershell\njavac -cp out -d out src/RoutePolicyTest.java\n```\n```text\n(No stdout/stderr)\nExit code: 0\n```\n```powershell\njava -cp out RoutePolicyTest\n```\n```text\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n```\n\nAll twelve passed, including manual route direct expectation (original fall-through regression), three parity checks (refactor evidence), threshold and null/count conditions. Both defect chips remain green because actual correction runs happened at earlier steps and these assertions reinforce closure. Day 009 source enum unchanged; parser check passed. Previous five full test suites ఈ execution లో rerun చేయలేదు; so 12 verified new checks only, earlier 61 historical results separate. Linux JDK reference actual; Windows and IntelliJ UI replay.",
+    "qs": [],
+    "result": "[Verified reference]\njavac -cp out -d out src/RoutePolicyTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 139,
+    "day": 10,
+    "screen": "PowerShell / 05-run-tests.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "javac -cp out -d out src/RoutePolicyTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.12.1",
+        "verified": true
+      }
+    ]
+  },
+  "D010-A13": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Routing policy",
+    "path": "career/day-010/02-practice.md",
+    "title": "Practice control flow and test an independent routing rule",
+    "body": "Create a temporary switch statement that intentionally falls through on a different enum case. Predict, run, correct and compare. Create a switch expression missing one case, capture compiler output, then add the missing rule. Test priority with 1, 99, 100, 101 and 0. Explain yield versus return. Keep temporary fixtures outside src/.",
+    "te": "ఇప్పుడు మీరు independent example create చేయండి. Different case లో break omit చేసి state overwrite predict చేయండి. Actual output capture చేసి, break add చేసి same input run చేయండి. Red to green change అంటే code edited కాదు; verified correct behavior. Switch expression లో one category omit చేసి compiler diagnostic capture చేసి add చేయండి. Priority boundary count1,99,100,101 valid; 0 invalid. Source enum null case guard check. yield expression result ఇస్తుంది, return method exit చేస్తుంది అని own words లో explain చేయండి. Existing source files modify చేయకుండా separate practice fixture use చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 140,
+    "day": 10,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D010-A14": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Routing policy",
+    "path": "career/day-010/03-handover.md",
+    "title": "Record verified route policy delivery",
+    "body": "Delivered: traditional switch correction, exhaustive switch expression, grouped labels, yield-based priority, demo and twelve assertions.\nBoth defects reproduced and corrected with actual verification.\nNext: package organization and separating domain/service responsibilities.\nLearner assessment pending.",
+    "te": "ఈ రోజు రెండు bugs reproduce చేశాం: missing break వల్ల wrong route, incomplete switch expression వల్ల compile error. మొదట expected vs actual behavior establish, then change, verify same scenario. Status indicator replay step ఆధారంగా మారుతుంది; past step కి తిరిగితే future fix prematurely చూపదు. Arrow rules, grouped labels, yield and exhaustive coverage ద్వారా simpler policy create చేశాం. Next project code organization లో packages introduce చేసి domain and service responsibilities separate చేద్దాం. Independent practice తరువాత మాత్రమే personal competency mark చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 141,
+    "day": 10,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[
@@ -4361,6 +4769,17 @@ window.ATSJ_DAYS=[
     "status": "published",
     "learner": "not assessed",
     "communications": 8
+  },
+  {
+    "day": 10,
+    "title": "Switch statements, switch expressions and enum-driven routing",
+    "start": 128,
+    "end": 141,
+    "actions": 14,
+    "questions": 7,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9
   }
 ];
 

@@ -379,5 +379,47 @@ window.DEEPRESEARCH_SOURCE_PARTS={
   },
   "career/day-009/03-handover.md": {
     "text": "Delivered: SourceCategory, typed submission model, typed and external APIs, compile-failure fixture, demos and 17 assertions.\nVerified: exact enum values and labels, case-sensitive parser, type diagnostic and corrected output; 61 assertions total including 44 previous checks.\nOld free-text API unchanged. New typed API uses adapter and additional allocation; no external persistence.\nNext: switch statements and enum-driven routing.\nLearner assessment pending.\n"
+  },
+  "career/day-010/01-contract.md": {
+    "text": "# ATSJ-010 — Routing policy\nMANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT with at least 100 images -> HIGH; all other valid combinations -> NORMAL.\nReject null source and non-positive image count.\nRoutes are decision labels, not actual queue operations. Preserve existing enum and APIs.\n"
+  },
+  "career/project/fixtures/RouteFallthroughDraft.java": {
+    "text": "public class RouteFallthroughDraft {\n    static String route(SourceCategory source) {\n        String queue = \"UNASSIGNED\";\n        switch (source) {\n            case MANUAL: queue = \"REVIEW\";\n            case IMPORT: queue = \"BULK\"; break;\n            case PARTNER: queue = \"PARTNER_CHECK\"; break;\n        }\n        return queue;\n    }\n    public static void main(String[] args) {\n        for (SourceCategory source : SourceCategory.values()) {\n            System.out.println(source + \" -> \" + route(source));\n        }\n    }\n}\n"
+  },
+  "career/day-010/setup/01-reproduce-fallthrough.ps1": {
+    "text": "# From career/project; out directory available.\njavac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java\njava -cp out RouteFallthroughDraft\n"
+  },
+  "career/project/src/RouteStatement.java": {
+    "text": "public class RouteStatement {\n    static String route(SourceCategory source) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        String queue;\n        switch (source) {\n            case MANUAL: queue = \"REVIEW\"; break;\n            case IMPORT: queue = \"BULK\"; break;\n            case PARTNER: queue = \"PARTNER_CHECK\"; break;\n            default: throw new IllegalArgumentException(\"UNKNOWN_SOURCE\");\n        }\n        return queue;\n    }\n    public static void main(String[] args) {\n        for (SourceCategory source : SourceCategory.values()) {\n            System.out.println(source + \" -> \" + route(source));\n        }\n    }\n}\n"
+  },
+  "career/day-010/setup/02-verify-fallthrough.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/RouteStatement.java\njava -cp out RouteStatement\n"
+  },
+  "career/project/fixtures/IncompleteRouteDraft.java": {
+    "text": "public class IncompleteRouteDraft {\n    static String route(SourceCategory source) {\n        return switch (source) {\n            case MANUAL -> \"REVIEW\";\n            case IMPORT -> \"BULK\";\n        };\n    }\n}\n"
+  },
+  "career/day-010/setup/03-exhaustiveness-error.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out fixtures/IncompleteRouteDraft.java\n"
+  },
+  "career/project/src/RoutePolicy.java": {
+    "text": "public final class RoutePolicy {\n    public static String queue(SourceCategory source) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        return switch (source) {\n            case MANUAL -> \"REVIEW\";\n            case IMPORT -> \"BULK\";\n            case PARTNER -> \"PARTNER_CHECK\";\n        };\n    }\n    public static String priority(SourceCategory source, int imageCount) {\n        if (imageCount <= 0) throw new IllegalArgumentException(\"INVALID_COUNT\");\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        return switch (source) {\n            case MANUAL, PARTNER -> \"NORMAL\";\n            case IMPORT -> {\n                if (imageCount >= 100) yield \"HIGH\";\n                yield \"NORMAL\";\n            }\n        };\n    }\n}\n"
+  },
+  "career/project/src/RouteDemo.java": {
+    "text": "public class RouteDemo {\n    public static void main(String[] args) {\n        for (SourceCategory source : SourceCategory.values()) {\n            System.out.println(source.name() + \" -> \" + RoutePolicy.queue(source));\n        }\n        System.out.println(\"IMPORT 99: \" + RoutePolicy.priority(SourceCategory.IMPORT, 99));\n        System.out.println(\"IMPORT 100: \" + RoutePolicy.priority(SourceCategory.IMPORT, 100));\n        System.out.println(\"PARTNER 100: \" + RoutePolicy.priority(SourceCategory.PARTNER, 100));\n        try { RoutePolicy.queue(null); }\n        catch (IllegalArgumentException e) { System.out.println(\"Null: \" + e.getMessage()); }\n    }\n}\n"
+  },
+  "career/day-010/setup/04-run-policy.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/RoutePolicy.java src/RouteDemo.java\njava -cp out RouteDemo\n"
+  },
+  "career/project/src/RoutePolicyTest.java": {
+    "text": "public class RoutePolicyTest {\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n    }\n    public static void main(String[] args) {\n        check(\"manual route\", RoutePolicy.queue(SourceCategory.MANUAL).equals(\"REVIEW\"));\n        check(\"import route\", RoutePolicy.queue(SourceCategory.IMPORT).equals(\"BULK\"));\n        check(\"partner route\", RoutePolicy.queue(SourceCategory.PARTNER).equals(\"PARTNER_CHECK\"));\n        for (SourceCategory source : SourceCategory.values()) {\n            check(\"statement parity \" + source, RoutePolicy.queue(source).equals(RouteStatement.route(source)));\n        }\n        check(\"import below threshold\", RoutePolicy.priority(SourceCategory.IMPORT, 99).equals(\"NORMAL\"));\n        check(\"import at threshold\", RoutePolicy.priority(SourceCategory.IMPORT, 100).equals(\"HIGH\"));\n        check(\"partner not import\", RoutePolicy.priority(SourceCategory.PARTNER, 100).equals(\"NORMAL\"));\n        boolean nullRejected = false;\n        try { RoutePolicy.queue(null); }\n        catch (IllegalArgumentException e) { nullRejected = \"INVALID_SOURCE\".equals(e.getMessage()); }\n        check(\"null route rejected\", nullRejected);\n        boolean countRejected = false;\n        try { RoutePolicy.priority(SourceCategory.IMPORT, 0); }\n        catch (IllegalArgumentException e) { countRejected = \"INVALID_COUNT\".equals(e.getMessage()); }\n        check(\"invalid count rejected\", countRejected);\n        check(\"external parser preserved\", SourceCategory.fromExternal(\"IMPORT\") == SourceCategory.IMPORT);\n        System.out.println(\"12 checks passed\");\n    }\n}\n"
+  },
+  "career/day-010/setup/05-run-tests.ps1": {
+    "text": "# From career/project; out directory available.\njavac -cp out -d out src/RoutePolicyTest.java\njava -cp out RoutePolicyTest\n"
+  },
+  "career/day-010/02-practice.md": {
+    "text": "Create a temporary switch statement that intentionally falls through on a different enum case. Predict, run, correct and compare. Create a switch expression missing one case, capture compiler output, then add the missing rule. Test priority with 1, 99, 100, 101 and 0. Explain yield versus return. Keep temporary fixtures outside src/.\n"
+  },
+  "career/day-010/03-handover.md": {
+    "text": "Delivered: traditional switch correction, exhaustive switch expression, grouped labels, yield-based priority, demo and twelve assertions.\nBoth defects reproduced and corrected with actual verification.\nNext: package organization and separating domain/service responsibilities.\nLearner assessment pending.\n"
   }
 };

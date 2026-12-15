@@ -759,5 +759,78 @@
       "platform": "Linux / OpenJDK 21.0.12.1",
       "verified": true
     }
+  ],
+  "D010-A03": [
+    {
+      "command": "javac -d out src/SourceCategory.java fixtures/RouteFallthroughDraft.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    },
+    {
+      "command": "java -cp out RouteFallthroughDraft",
+      "output": "MANUAL -> BULK\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    }
+  ],
+  "D010-A05": [
+    {
+      "command": "javac -cp out -d out src/RouteStatement.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    },
+    {
+      "command": "java -cp out RouteStatement",
+      "output": "MANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    }
+  ],
+  "D010-A07": [
+    {
+      "command": "javac -cp out -d out fixtures/IncompleteRouteDraft.java",
+      "output": "fixtures/IncompleteRouteDraft.java:3: error: the switch expression does not cover all possible input values\n        return switch (source) {\n               ^\n1 error",
+      "exit": 1,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    }
+  ],
+  "D010-A10": [
+    {
+      "command": "javac -cp out -d out src/RoutePolicy.java src/RouteDemo.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    },
+    {
+      "command": "java -cp out RouteDemo",
+      "output": "MANUAL -> REVIEW\nIMPORT -> BULK\nPARTNER -> PARTNER_CHECK\nIMPORT 99: NORMAL\nIMPORT 100: HIGH\nPARTNER 100: NORMAL\nNull: INVALID_SOURCE",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    }
+  ],
+  "D010-A12": [
+    {
+      "command": "javac -cp out -d out src/RoutePolicyTest.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    },
+    {
+      "command": "java -cp out RoutePolicyTest",
+      "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21.0.12.1",
+      "verified": true
+    }
   ]
 }

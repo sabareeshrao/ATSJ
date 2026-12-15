@@ -1,0 +1,1 @@
+Create a temporary switch statement that intentionally falls through on a different enum case. Predict, run, correct and compare. Create a switch expression missing one case, capture compiler output, then add the missing rule. Test priority with 1, 99, 100, 101 and 0. Explain yield versus return. Keep temporary fixtures outside src/.

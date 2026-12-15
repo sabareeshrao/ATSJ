@@ -50,3 +50,5 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] Multiline code indentation, mentor font adjustment, scrolling and resizable window remain intact. No clipped commands, unformatted walls of text or unsafe HTML injection.
 
 - [ ] Verify refresh resumes the current step from the canonical URL and after navigation from a deep link; verify legacy links, Back/Forward and stored-view fallback.
+
+- [ ] Verify defect opening and closure evidence, red before closure, green at closure, reverse navigation, no future status leaks, no stale messages, and fixed footer layout.

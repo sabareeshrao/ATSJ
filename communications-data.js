@@ -1015,6 +1015,204 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Hi Arjun,\nThe typed source model and external parser are available. The compiler diagnostic and corrected executions are recorded. All 61 reference checks passed; independent practice is pending. Next: enum-driven routing.\nRegards,\nGraduate Developer",
       "to": "Arjun; CC: Priya, Rahul",
       "relatedAction": "Document typed source delivery and remaining design trade-offs"
+    },
+    {
+      "id": "COM-081",
+      "day": 10,
+      "step": 128,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up",
+      "body": "Use the typed source domain for routing decisions. No actual broker or queue operation is in scope.",
+      "to": "Engineering team",
+      "relatedAction": "Define source-driven processing routes and priority"
+    },
+    {
+      "id": "COM-082",
+      "day": 10,
+      "step": 128,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-010 routing rules",
+      "body": "MANUAL goes to REVIEW, IMPORT to BULK and PARTNER to PARTNER_CHECK. Imports with at least 100 images are HIGH priority. Other valid cases are NORMAL. Reject missing source and invalid counts.",
+      "to": "Engineering team",
+      "relatedAction": "Define source-driven processing routes and priority"
+    },
+    {
+      "id": "COM-083",
+      "day": 10,
+      "step": 130,
+      "time": "10:10",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "BUG-010-A — Incorrect route",
+      "body": "MANUAL returned BULK instead of REVIEW. The process exited successfully, so this is a logic defect. Please reproduce and correct the fall-through.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the incorrect MANUAL routing result"
+    },
+    {
+      "id": "COM-084",
+      "day": 10,
+      "step": 131,
+      "time": "10:45",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Correction review",
+      "body": "Add the missing break; keep the defect open until all three source values have been executed again.",
+      "to": "Engineering team",
+      "relatedAction": "Correct case termination and guard missing sources"
+    },
+    {
+      "id": "COM-085",
+      "day": 10,
+      "step": 132,
+      "time": "11:15",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "BUG-010-A — Fix verified",
+      "body": "The corrected output is MANUAL -> REVIEW, IMPORT -> BULK, PARTNER -> PARTNER_CHECK. The original case now passes.",
+      "to": "Engineering team",
+      "relatedAction": "Verify the corrected routing statement"
+    },
+    {
+      "id": "COM-086",
+      "day": 10,
+      "step": 134,
+      "time": "12:05",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "BUG-010-B — Missing enum case",
+      "body": "The switch expression failed compilation because PARTNER was not handled. Keep the negative fixture and verify the exhaustive correction.",
+      "to": "Engineering team",
+      "relatedAction": "Capture the compiler's exhaustiveness diagnostic"
+    },
+    {
+      "id": "COM-087",
+      "day": 10,
+      "step": 137,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "BUG-010-B — Fix verified",
+      "body": "All three enum routes compile and run; priority threshold and null rejection also match the requirements.",
+      "to": "Engineering team",
+      "relatedAction": "Compile exhaustive switch and verify all routing outputs"
+    },
+    {
+      "id": "COM-088",
+      "day": 10,
+      "step": 139,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Routing regression result",
+      "body": "All 12 new assertions passed, including manual route and statement/expression parity. Earlier full suites were not rerun in this reference run.",
+      "to": "Engineering team",
+      "relatedAction": "Execute routing regression and verify both defect closures"
+    },
+    {
+      "id": "COM-089",
+      "day": 10,
+      "step": 141,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 010 status — ATSJ-010",
+      "body": "Both routing defects are verified fixed. Twelve new assertions passed. The route policy returns labels only; independent practice is pending.",
+      "to": "Engineering team",
+      "relatedAction": "Record verified route policy delivery"
+    }
+  ],
+  "defects": [
+    {
+      "id": "BUG-001-A",
+      "title": "Launcher class name mismatch",
+      "day": 1,
+      "opened": 13,
+      "verifiedAt": 13,
+      "proof": "java -cp out SurveyDiagnostic succeeded in the same step"
+    },
+    {
+      "id": "BUG-002-A",
+      "title": "Primitive cannot store null",
+      "day": 2,
+      "opened": 24,
+      "verifiedAt": 27,
+      "proof": "SurveyTypeChecks ran with optional: null"
+    },
+    {
+      "id": "BUG-003-A",
+      "title": "NaN accepted by validator",
+      "day": 3,
+      "opened": 35,
+      "verifiedAt": 40,
+      "proof": "SurveyValidationTest passed NaN regression"
+    },
+    {
+      "id": "BUG-005-A",
+      "title": "Null record dereference",
+      "day": 5,
+      "opened": 63,
+      "verifiedAt": 68,
+      "proof": "FullSurveyBatchTest passed missing record and corrected demo continued"
+    },
+    {
+      "id": "BUG-006-A",
+      "title": "Private field access",
+      "day": 6,
+      "opened": 74,
+      "verifiedAt": 76,
+      "proof": "AcceptedSurveyDemo compiled and ran with getters"
+    },
+    {
+      "id": "BUG-007-A",
+      "title": "Return-type-only overload",
+      "day": 7,
+      "opened": 92,
+      "verifiedAt": 95,
+      "proof": "ReturnTypeDemo compiled and ran"
+    },
+    {
+      "id": "BUG-007-B",
+      "title": "Ambiguous null overload",
+      "day": 7,
+      "opened": 92,
+      "verifiedAt": 95,
+      "proof": "ExplicitNullDemo compiled and ran"
+    },
+    {
+      "id": "BUG-008-A",
+      "title": "Varargs parameter not last",
+      "day": 8,
+      "opened": 104,
+      "verifiedAt": 106,
+      "proof": "VarargsOrderDemo compiled and ran"
+    },
+    {
+      "id": "BUG-009-A",
+      "title": "String passed to enum parameter",
+      "day": 9,
+      "opened": 121,
+      "verifiedAt": 123,
+      "proof": "TypedSubmissionDemo compiled and ran"
+    },
+    {
+      "id": "BUG-010-A",
+      "title": "MANUAL routed to BULK",
+      "day": 10,
+      "opened": 130,
+      "verifiedAt": 132,
+      "proof": "RouteStatement produced all three correct routes"
+    },
+    {
+      "id": "BUG-010-B",
+      "title": "Non-exhaustive switch expression",
+      "day": 10,
+      "opened": 134,
+      "verifiedAt": 137,
+      "proof": "RouteDemo compiled and printed every route"
     }
   ]
 };

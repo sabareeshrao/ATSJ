@@ -1,0 +1,79 @@
+[
+  {
+    "id": 2010,
+    "code": "Q2010",
+    "question": "How does a switch statement work in Java?",
+    "answer": "A traditional switch evaluates a selector, transfers control to the matching case or default, and executes statements. Colon-style groups can fall through until break, return, throw, or the end of the switch.",
+    "day": 10,
+    "step": 129,
+    "action": "D010-A02",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+  },
+  {
+    "id": 2011,
+    "code": "Q2011",
+    "question": "What data types can be used in a traditional switch statement?",
+    "answer": "Traditional Java switch selectors include byte, short, char, int, their corresponding wrappers, enum types and String. Traditional switch does not accept long, float, double or boolean selectors.",
+    "day": 10,
+    "step": 129,
+    "action": "D010-A02",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+  },
+  {
+    "id": 2012,
+    "code": "Q2012",
+    "question": "What is fall-through in a switch statement, and when can it happen?",
+    "answer": "Fall-through occurs in colon-style switch groups when execution continues into the following group without a control transfer such as break, return or throw. It can be intentional or a logic defect.",
+    "day": 10,
+    "step": 129,
+    "action": "D010-A02",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+  },
+  {
+    "id": 2013,
+    "code": "Q2013",
+    "question": "Why is break commonly used inside a traditional switch statement?",
+    "answer": "break exits the nearest enclosing switch or loop. In a colon-style switch, it prevents unintended execution of subsequent case groups.",
+    "day": 10,
+    "step": 129,
+    "action": "D010-A02",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/RouteFallthroughDraft.java"
+  },
+  {
+    "id": 2256,
+    "code": "Q2256",
+    "question": "What is a switch expression, and how does it differ from a traditional switch statement?",
+    "answer": "A switch expression produces a value and must be exhaustive. It can use arrow rules or colon groups; a traditional switch statement is primarily a control-flow statement and need not produce a value.",
+    "day": 10,
+    "step": 133,
+    "action": "D010-A06",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/IncompleteRouteDraft.java"
+  },
+  {
+    "id": 2258,
+    "code": "Q2258",
+    "question": "What are arrow labels in modern switch syntax?",
+    "answer": "An arrow rule, case X -> expression or block, executes only its matching rule and does not fall through into the next case. A switch expression may use an expression directly or yield from a block.",
+    "day": 10,
+    "step": 133,
+    "action": "D010-A06",
+    "status": "introduced",
+    "evidence": "career/project/fixtures/IncompleteRouteDraft.java"
+  },
+  {
+    "id": 2257,
+    "code": "Q2257",
+    "question": "What is the yield keyword in a switch expression?",
+    "answer": "yield supplies a result value from a block or statement group to the enclosing switch expression. It completes that expression rather than returning directly from the surrounding method.",
+    "day": 10,
+    "step": 135,
+    "action": "D010-A08",
+    "status": "introduced",
+    "evidence": "career/project/src/RoutePolicy.java"
+  }
+]
