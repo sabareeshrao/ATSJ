@@ -1,0 +1,5 @@
+# Independent build practice
+1. From a separate checkout with a full JDK 21, GNU Make and POSIX shell, run make test; record tool versions, counts and exit status. In the reference environment set JAVAC to the compiler-module command as documented.
+2. In a disposable separate checkout, intentionally remove set -e from only the packaged test loop. Use the diagnostic override from setup/02b-failure-probe.sh and predict the shell result. Restore set -e, re-run and explain why Make now stops. Do not commit the broken version.
+3. Explain the three output roots, recipe/prerequisite distinction and difference between compiler and launcher classpaths. Try make demo, then create a marker in build and prove a fresh build removes it. Check source and fixtures survive make clean.
+4. Add your own focused main-based test in the appropriate package, update the explicit test list and demonstrate failure/repair with concrete exit codes. Do not count this as a learner achievement until independently demonstrated.

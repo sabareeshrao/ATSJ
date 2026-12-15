@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 151 introduced, 2157 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 153 introduced, 2155 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -255,3 +255,10 @@ Shared answers: Q0161/Q0178 and Q0148/Q0150.
 | Q0277 | While designing a File Handling module, how would you decide which Exceptions should be Checked and which should be Unchecked? | 243 | Introduced; practice pending |
 
 Shared answer: Q2099/Q2100.
+
+## Day 017
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2224 | What does the javac command do? | 251 | Introduced; practice pending |
+| Q0896 | Why are unit test cases important? | 264 | Introduced; practice pending |

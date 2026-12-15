@@ -174,5 +174,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 17,
+    "title": "Repeatable project build and test workflow",
+    "start": 248,
+    "end": 266,
+    "actions": 19,
+    "questions": 2,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

@@ -1675,6 +1675,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "The parser defect is verified fixed. All 33 new and 197 prior assertions passed. Restricted local TSV and non-atomic late-failure behavior are documented. Next: repeatable build/test tooling.",
       "to": "Engineering team",
       "relatedAction": "Record file-intake acceptance evidence and prepare the next build workflow"
+    },
+    {
+      "id": "COM-136",
+      "day": 17,
+      "step": 248,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-017",
+      "body": "Make the project build and regression execution repeatable without rewriting application classes. Preserve historical test coverage.",
+      "to": "Engineering team",
+      "relatedAction": "Define the repeatable project build and test contract"
+    },
+    {
+      "id": "COM-137",
+      "day": 17,
+      "step": 248,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Acceptance criteria for the local build",
+      "body": "Provide a documented clean build, separate production and test outputs, a production-only demo, and reliable nonzero failure status.",
+      "to": "Engineering team",
+      "relatedAction": "Define the repeatable project build and test contract"
+    },
+    {
+      "id": "COM-138",
+      "day": 17,
+      "step": 252,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Reference compiler flag blocked",
+      "body": "The modular compiler reports release version 21 not supported; ct.sym is absent. Keep the explicit UTF-8 encoding and target the actual Java 21 runtime, then verify compilation.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the unsupported release flag in the modular reference compiler"
+    },
+    {
+      "id": "COM-139",
+      "day": 17,
+      "step": 256,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Test runner incorrectly returned success",
+      "body": "A missing test entry raised ClassNotFoundException, but the subsequent parser probe succeeded and make returned zero. Correct failure propagation and repeat the same input.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce a false-success test build using a controlled missing-class entry"
+    },
+    {
+      "id": "COM-140",
+      "day": 17,
+      "step": 258,
+      "time": "13:20",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Fail-fast correction verified",
+      "body": "The corrected recipe stopped at MissingTest, returned make exit 2, and did not execute the later successful probe. Retain the exact negative evidence.",
+      "to": "Engineering team",
+      "relatedAction": "Repeat the missing-class probe and verify corrected failure propagation"
+    },
+    {
+      "id": "COM-141",
+      "day": 17,
+      "step": 264,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Repeatable build acceptance",
+      "body": "The default clean build completed all 14 assertion-test mains and the parser probe; 230 assertions passed. Production-only fixture and nine artifact/cleanup checks passed.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the default build and all regressions from a clean state"
+    },
+    {
+      "id": "COM-142",
+      "day": 17,
+      "step": 266,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 017 handover — ATSJ-017",
+      "body": "Local Make workflow is documented and verified. Both runner/toolchain issues are closed. Dependency-managed build and CI remain future work. Next: package and launch a Java artifact.",
+      "to": "Engineering team",
+      "relatedAction": "Record build tooling acceptance and prepare application packaging"
     }
   ],
   "defects": [
@@ -1829,6 +1913,22 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 232,
       "verifiedAt": 240,
       "proof": "ManifestParserProbe before correction: INVALID_COLUMN_COUNT, AssertionError, exit 1; corrected probe: INVALID_NUMERIC_FIELD, Numeric cause preserved true, exit 0."
+    },
+    {
+      "id": "BUG-017-A",
+      "title": "Initial release flag unsupported in reference compiler",
+      "day": 17,
+      "opened": 252,
+      "verifiedAt": 253,
+      "proof": "Initial make compile with --release 21: error release version 21 not supported / exit 2; corrected JDK 21 source/target compile 31 production, 7 test, 45 historical sources / exit 0."
+    },
+    {
+      "id": "BUG-017-B",
+      "title": "Shell test loop masks an earlier missing-class failure",
+      "day": 17,
+      "opened": 256,
+      "verifiedAt": 258,
+      "proof": "Initial MissingTest then parser probe: ClassNotFoundException followed by successful probe / make exit 0; corrected set -e: same missing class, no later probe, make exit 2."
     }
   ]
 };

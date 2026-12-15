@@ -7,7 +7,14 @@
       "category": "Environment",
       "name": "Configure JDK and verify JAVA_HOME/PATH",
       "step": 6,
-      "proof": "Verify java and javac resolve to the intended installation."
+      "proof": "Verify java and javac resolve to the intended installation.",
+      "evidence": [
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0002",
@@ -45,6 +52,11 @@
           "day": 11,
           "step": 155,
           "path": "career/day-011/VERIFICATION.md"
+        },
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
         }
       ]
     },
@@ -60,6 +72,11 @@
           "day": 11,
           "step": 152,
           "path": "career/day-011/VERIFICATION.md"
+        },
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
         }
       ]
     },
@@ -238,6 +255,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
         }
       ]
     },
@@ -711,6 +733,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
         }
       ]
     },
@@ -748,7 +775,14 @@
       "category": "Development",
       "name": "Organize named packages and select explicit imports",
       "step": 143,
-      "proof": "Explain namespace identity, source-root layout, same-package name resolution and qualified types."
+      "proof": "Explain namespace identity, source-root layout, same-package name resolution and qualified types.",
+      "evidence": [
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0063",
@@ -1080,6 +1114,56 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0081",
+      "day": 17,
+      "category": "Development",
+      "name": "Define repeatable Make targets and source/output roots",
+      "step": 250,
+      "proof": "Explain variable expansion, prerequisite graph, phony targets, recipe tabs, source sets, compiler flags and separate production/test classpaths.",
+      "evidence": [
+        {
+          "day": 17,
+          "step": 264,
+          "path": "career/day-017/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0082",
+      "day": 17,
+      "category": "Development",
+      "name": "Make test orchestration propagate shell failures",
+      "step": 255,
+      "proof": "Reproduce a masked missing-class failure, explain loop exit status and escaped dollars, verify fail-fast correction and aggregate test result.",
+      "evidence": [
+        {
+          "day": 17,
+          "step": 258,
+          "path": "career/day-017/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0083",
+      "day": 17,
+      "category": "Development",
+      "name": "Verify clean-build artifact isolation and stale output removal",
+      "step": 263,
+      "proof": "Demonstrate generated-directory cleanup, regenerated class outputs, test isolation, retained source and fixture, and full default build.",
+      "evidence": [
+        {
+          "day": 17,
+          "step": 263,
+          "path": "career/day-017/VERIFICATION.md"
         }
       ]
     }
@@ -1308,6 +1392,21 @@
         "Outlook"
       ],
       "task": "Build an independent manifest, predict per-line codes and totals, verify repeat import, file-level failures and resource ownership."
+    },
+    {
+      "day": 17,
+      "achievement": "Repeatable GNU Make build with isolated outputs, explicit test lists, verified fail-fast handling and production-only demo.",
+      "next": "Java application packaging and artifact launch",
+      "reference": "230 previous assertions revalidated, parser probe, two build issues corrected, nine artifact checks passed",
+      "tech": [
+        "Java",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently clean-build, reproduce and correct a masked test failure, add an explicit test entry and verify artifact isolation."
     }
   ],
   "technologies": [

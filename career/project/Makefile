@@ -1,0 +1,49 @@
+# GNU Make / POSIX shell; JDK 21. Run from career/project.
+.DEFAULT_GOAL := test
+JAVA ?= java
+JAVAC ?= javac
+JAVAC_FLAGS := -source 21 -target 21 -encoding UTF-8
+MAIN_SOURCES := $(sort $(wildcard packaged/src/main/java/com/atsj/survey/*/*.java))
+TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java))
+HISTORICAL_SOURCES := $(sort $(wildcard src/*.java))
+PACKAGED_CP := build/packaged/main:build/packaged/test
+PACKAGED_TESTS := com.atsj.survey.service.ManifestImportTest \
+    com.atsj.survey.service.ManifestParserProbe \
+    com.atsj.survey.service.SurveyInterfaceTest \
+    com.atsj.survey.service.SurveyUpdateEqualityTest \
+    com.atsj.survey.service.SurveyRegistryTest \
+    com.atsj.survey.service.RoutingServiceTest \
+    com.atsj.survey.service.ExternalIntakeServiceTest
+HISTORICAL_TESTS := AcceptedSurveyTest BatchSubmissionTest FullSurveyBatchTest \
+    RoutePolicyTest SubmissionTest SurveyBatchTest SurveyValidationTest TypedSubmissionTest
+
+.PHONY: clean compile test-packaged test-historical test demo
+clean:
+	rm -rf build
+
+compile: clean
+	mkdir -p build/packaged/main build/packaged/test build/historical
+	@echo "Compiling $(words $(MAIN_SOURCES)) packaged production sources"
+	@$(JAVAC) $(JAVAC_FLAGS) -d build/packaged/main $(MAIN_SOURCES)
+	@echo "Compiling $(words $(TEST_SOURCES)) packaged test sources"
+	@$(JAVAC) $(JAVAC_FLAGS) -cp build/packaged/main -d build/packaged/test $(TEST_SOURCES)
+	@echo "Compiling $(words $(HISTORICAL_SOURCES)) historical sources"
+	@$(JAVAC) $(JAVAC_FLAGS) -d build/historical $(HISTORICAL_SOURCES)
+
+test-packaged: compile
+	@set -e; for test in $(PACKAGED_TESTS); do \
+	    echo "=== $$test ==="; \
+	    $(JAVA) -cp "$(PACKAGED_CP)" "$$test"; \
+	done
+
+test-historical: compile
+	@set -e; for test in $(HISTORICAL_TESTS); do \
+	    echo "=== $$test ==="; \
+	    $(JAVA) -cp build/historical "$$test"; \
+	done
+
+test: test-packaged test-historical
+	@echo "All configured test entry points completed successfully."
+
+demo: compile
+	$(JAVA) -cp build/packaged/main com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv

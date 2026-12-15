@@ -2221,5 +2221,176 @@
     "day": 16,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the repeatable project build and test contract",
+    "step": 248,
+    "path": "career/day-017/01-contract.md",
+    "day": 17,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect actual JDK, compiler and GNU Make availability",
+    "step": 249,
+    "path": "career/day-017/setup/01-environment.sh",
+    "day": 17,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare tool commands, source sets and isolated classpaths",
+    "step": 250,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement clean compilation with distinct production, test and historical roots",
+    "step": 251,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce the unsupported release flag in the modular reference compiler",
+    "step": 252,
+    "path": "career/day-017/setup/02-release-probe.sh",
+    "day": 17,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Select JDK 21 source and target flags and prove compilation",
+    "step": 253,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Maintain an explicit inventory of packaged test entry points",
+    "step": 254,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct the initial packaged test target and inspect shell sequencing",
+    "step": 255,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce a false-success test build using a controlled missing-class entry",
+    "step": 256,
+    "path": "career/day-017/setup/02b-failure-probe.sh",
+    "day": 17,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Make the packaged test recipe fail fast with explicit shell error handling",
+    "step": 257,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Repeat the missing-class probe and verify corrected failure propagation",
+    "step": 258,
+    "path": "career/day-017/setup/02c-fixed-probe.sh",
+    "day": 17,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Configure historical test execution and aggregate the complete test target",
+    "step": 259,
+    "path": "career/project/Makefile",
+    "day": 17,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute all configured packaged tests in the isolated classpath",
+    "step": 260,
+    "path": "career/day-017/setup/03-packaged.sh",
+    "day": 17,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute all eight historical test entry points separately",
+    "step": 261,
+    "path": "career/day-017/setup/04-historical.sh",
+    "day": 17,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the actual manifest using only the rebuilt production classpath",
+    "step": 262,
+    "path": "career/day-017/setup/05-demo.sh",
+    "day": 17,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify stale output removal, isolated artifacts and safe cleanup",
+    "step": 263,
+    "path": "career/day-017/setup/06-clean-rebuild.sh",
+    "day": 17,
+    "time": "15:05",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the default build and all regressions from a clean state",
+    "step": 264,
+    "path": "career/day-017/setup/07-full-build.sh",
+    "day": 17,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice clean rebuild, failure diagnosis and test registration independently",
+    "step": 265,
+    "path": "career/day-017/02-practice.md",
+    "day": 17,
+    "time": "16:15",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record build tooling acceptance and prepare application packaging",
+    "step": 266,
+    "path": "career/day-017/03-handover.md",
+    "day": 17,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

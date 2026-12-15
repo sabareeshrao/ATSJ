@@ -55,3 +55,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 016
 
 26 observed Linux command responses, one trailing-empty-field diagnostic failure corrected, actual mixed/empty/missing/wrong-header file responses, and 230 passing assertions (33 new, 197 prior). [Actual outputs](../career/day-016/VERIFICATION.md).
+
+## Day 017
+
+14 observed Linux command responses. Initial compiler flag failure and masked shell-loop test failure reproduced and corrected; actual clean build, all 230 regression assertions, parser probe, production-only demo and nine artifact checks passed. [Actual outputs](../career/day-017/VERIFICATION.md).

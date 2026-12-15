@@ -4,3 +4,7 @@
 - 26 observed Linux command responses. Actual parser diagnostic defect reproduced with exit 1 and corrected probe exit 0. Mixed file actual 11 attempted/4 accepted/7 rejected/37 images. Header-only, bad header, missing file and missing argument responses recorded. 33 new and 197 prior assertions passed (230 total), including real malformed UTF-8 and controlled simulated late I/O failure. M07 defined acceptance criteria verified; M06 build tooling still open, no advanced milestone claim.
 - Trusted local restricted TSV; not CSV, not untrusted upload processing, not transactional. Previous successful inserts remain after late file-level failure and outcomes retained in memory.
 - Production-script Node DOM-double navigation, exact-step communication and bug status checks, data integrity and JavaScript syntax checks run locally. Browser/mobile visuals, actual browser refresh/back-forward and Windows/IntelliJ execution not claimed verified. Learner assessment pending.
+
+## Day 017 preflight re-audit
+
+Main commit 7ba1c09d507064b101502e30997d2e1fcd403ace and both deployment workflows verified successful. All 178 locally present tracked file hashes matched main. Navigation and communication/bug display passed at all 247 prior steps. Fresh packaged compile, corrected parser probe, mixed manifest demo, all 33 manifest and 20 interface assertions passed. No unfinished Day 16 acceptance issue; actual application source remains unchanged. All 230 prior Java assertions revalidated during Day 17 clean build.

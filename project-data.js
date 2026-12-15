@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-016",
+  "revision": "atsj-career-017",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -59,7 +59,12 @@ window.DEEPRESEARCH_DATA={
     "Manifest I/O": "#8ccfc1",
     "Manifest workflow": "#b9cea1",
     "Manifest diagnostics": "#e0ab8b",
-    "Manifest verification": "#b5a4dd"
+    "Manifest verification": "#b5a4dd",
+    "Build design": "#80b8ac",
+    "Build environment": "#98c8de",
+    "Build diagnostics": "#e0ab8b",
+    "Test orchestration": "#b5a4dd",
+    "Build verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -120,7 +125,12 @@ window.DEEPRESEARCH_DATA={
     "Manifest I/O": "Owned reader, checked I/O and insert-only processing",
     "Manifest workflow": "CLI input and file-level response",
     "Manifest diagnostics": "Actual parsing failure and corrected file executions",
-    "Manifest verification": "Boundary, resource ownership and regression checks"
+    "Manifest verification": "Boundary, resource ownership and regression checks",
+    "Build design": "Repeatable build contract, source sets and root isolation",
+    "Build environment": "Actual JDK and Make versions",
+    "Build diagnostics": "Compiler and shell exit-status defect reproduction and correction",
+    "Test orchestration": "Explicit test entry points and fail-fast recipe dependencies",
+    "Build verification": "Actual build, test, demo and cleanup outputs"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4181,6 +4191,293 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D016-A21"
         }
       ]
+    },
+    "career/day-017/01-contract.md": {
+      "primary": "Build design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Define the repeatable project build and test contract",
+          "domain": "Build design",
+          "kind": "declaration",
+          "comment": "Define the repeatable project build and test contract",
+          "anchor": "Day 017 · 09:00",
+          "status": "Development action",
+          "lessonId": "D017-A01"
+        }
+      ]
+    },
+    "career/day-017/setup/01-environment.sh": {
+      "primary": "Build environment",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Inspect actual JDK, compiler and GNU Make availability",
+          "domain": "Build environment",
+          "kind": "declaration",
+          "comment": "Inspect actual JDK, compiler and GNU Make availability",
+          "anchor": "Day 017 · 09:20",
+          "status": "Development action",
+          "lessonId": "D017-A02"
+        }
+      ]
+    },
+    "career/project/Makefile": {
+      "primary": "Build design",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 2,
+          "end": 9,
+          "name": "Declare tool commands, source sets and isolated classpaths",
+          "domain": "Build design",
+          "kind": "declaration",
+          "comment": "Declare tool commands, source sets and isolated classpaths",
+          "anchor": "Day 017 · 09:40",
+          "status": "Development action",
+          "lessonId": "D017-A03"
+        },
+        {
+          "start": 20,
+          "end": 31,
+          "name": "Implement clean compilation with distinct production, test and historical roots",
+          "domain": "Build design",
+          "kind": "declaration",
+          "comment": "Implement clean compilation with distinct production, test and historical roots",
+          "anchor": "Day 017 · 10:00",
+          "status": "Development action",
+          "lessonId": "D017-A04"
+        },
+        {
+          "start": 5,
+          "end": 5,
+          "name": "Select JDK 21 source and target flags and prove compilation",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Select JDK 21 source and target flags and prove compilation",
+          "anchor": "Day 017 · 10:40",
+          "status": "Development action",
+          "lessonId": "D017-A06"
+        },
+        {
+          "start": 10,
+          "end": 16,
+          "name": "Maintain an explicit inventory of packaged test entry points",
+          "domain": "Test orchestration",
+          "kind": "declaration",
+          "comment": "Maintain an explicit inventory of packaged test entry points",
+          "anchor": "Day 017 · 11:00",
+          "status": "Development action",
+          "lessonId": "D017-A07"
+        },
+        {
+          "start": 33,
+          "end": 37,
+          "name": "Construct the initial packaged test target and inspect shell sequencing",
+          "domain": "Test orchestration",
+          "kind": "declaration",
+          "comment": "Construct the initial packaged test target and inspect shell sequencing",
+          "anchor": "Day 017 · 11:20",
+          "status": "Development action",
+          "lessonId": "D017-A08"
+        },
+        {
+          "start": 34,
+          "end": 34,
+          "name": "Make the packaged test recipe fail fast with explicit shell error handling",
+          "domain": "Test orchestration",
+          "kind": "declaration",
+          "comment": "Make the packaged test recipe fail fast with explicit shell error handling",
+          "anchor": "Day 017 · 13:00",
+          "status": "Development action",
+          "lessonId": "D017-A10"
+        },
+        {
+          "start": 39,
+          "end": 49,
+          "name": "Configure historical test execution and aggregate the complete test target",
+          "domain": "Test orchestration",
+          "kind": "declaration",
+          "comment": "Configure historical test execution and aggregate the complete test target",
+          "anchor": "Day 017 · 13:40",
+          "status": "Development action",
+          "lessonId": "D017-A12"
+        }
+      ]
+    },
+    "career/day-017/setup/02-release-probe.sh": {
+      "primary": "Build diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce the unsupported release flag in the modular reference compiler",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the unsupported release flag in the modular reference compiler",
+          "anchor": "Day 017 · 10:20",
+          "status": "Development action",
+          "lessonId": "D017-A05"
+        }
+      ]
+    },
+    "career/day-017/setup/02b-failure-probe.sh": {
+      "primary": "Build diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce a false-success test build using a controlled missing-class entry",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce a false-success test build using a controlled missing-class entry",
+          "anchor": "Day 017 · 11:40",
+          "status": "Development action",
+          "lessonId": "D017-A09"
+        }
+      ]
+    },
+    "career/day-017/setup/02c-fixed-probe.sh": {
+      "primary": "Build diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Repeat the missing-class probe and verify corrected failure propagation",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Repeat the missing-class probe and verify corrected failure propagation",
+          "anchor": "Day 017 · 13:20",
+          "status": "Development action",
+          "lessonId": "D017-A11"
+        }
+      ]
+    },
+    "career/day-017/setup/03-packaged.sh": {
+      "primary": "Build verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute all configured packaged tests in the isolated classpath",
+          "domain": "Build verification",
+          "kind": "declaration",
+          "comment": "Execute all configured packaged tests in the isolated classpath",
+          "anchor": "Day 017 · 14:00",
+          "status": "Development action",
+          "lessonId": "D017-A13"
+        }
+      ]
+    },
+    "career/day-017/setup/04-historical.sh": {
+      "primary": "Build verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute all eight historical test entry points separately",
+          "domain": "Build verification",
+          "kind": "declaration",
+          "comment": "Execute all eight historical test entry points separately",
+          "anchor": "Day 017 · 14:20",
+          "status": "Development action",
+          "lessonId": "D017-A14"
+        }
+      ]
+    },
+    "career/day-017/setup/05-demo.sh": {
+      "primary": "Build verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Run the actual manifest using only the rebuilt production classpath",
+          "domain": "Build verification",
+          "kind": "declaration",
+          "comment": "Run the actual manifest using only the rebuilt production classpath",
+          "anchor": "Day 017 · 14:40",
+          "status": "Development action",
+          "lessonId": "D017-A15"
+        }
+      ]
+    },
+    "career/day-017/setup/06-clean-rebuild.sh": {
+      "primary": "Build verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Verify stale output removal, isolated artifacts and safe cleanup",
+          "domain": "Build verification",
+          "kind": "declaration",
+          "comment": "Verify stale output removal, isolated artifacts and safe cleanup",
+          "anchor": "Day 017 · 15:05",
+          "status": "Development action",
+          "lessonId": "D017-A16"
+        }
+      ]
+    },
+    "career/day-017/setup/07-full-build.sh": {
+      "primary": "Build verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute the default build and all regressions from a clean state",
+          "domain": "Build verification",
+          "kind": "declaration",
+          "comment": "Execute the default build and all regressions from a clean state",
+          "anchor": "Day 017 · 15:40",
+          "status": "Development action",
+          "lessonId": "D017-A17"
+        }
+      ]
+    },
+    "career/day-017/02-practice.md": {
+      "primary": "Build design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice clean rebuild, failure diagnosis and test registration independently",
+          "domain": "Build design",
+          "kind": "declaration",
+          "comment": "Practice clean rebuild, failure diagnosis and test registration independently",
+          "anchor": "Day 017 · 16:15",
+          "status": "Development action",
+          "lessonId": "D017-A18"
+        }
+      ]
+    },
+    "career/day-017/03-handover.md": {
+      "primary": "Build design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Record build tooling acceptance and prepare application packaging",
+          "domain": "Build design",
+          "kind": "declaration",
+          "comment": "Record build tooling acceptance and prepare application packaging",
+          "anchor": "Day 017 · 17:00",
+          "status": "Development action",
+          "lessonId": "D017-A19"
+        }
+      ]
     }
   },
   "sections": [
@@ -4321,6 +4618,16 @@ window.DEEPRESEARCH_DATA={
         "Manifest workflow",
         "Manifest diagnostics",
         "Manifest verification"
+      ]
+    ],
+    [
+      "Day 017",
+      [
+        "Build design",
+        "Build environment",
+        "Build diagnostics",
+        "Test orchestration",
+        "Build verification"
       ]
     ]
   ],
@@ -4650,6 +4957,30 @@ window.DEEPRESEARCH_DATA={
         "career/day-016/setup/04-regression.ps1#L1-L11",
         "career/day-016/02-practice.md#L1-L6",
         "career/day-016/03-handover.md#L1-L9"
+      ]
+    },
+    {
+      "name": "Day 017 · Repeatable project build and test workflow",
+      "ids": [
+        "career/day-017/01-contract.md#L1-L9",
+        "career/day-017/setup/01-environment.sh#L1-L5",
+        "career/project/Makefile#L2-L9",
+        "career/project/Makefile#L20-L31",
+        "career/day-017/setup/02-release-probe.sh#L1-L3",
+        "career/project/Makefile#L5-L5",
+        "career/project/Makefile#L10-L16",
+        "career/project/Makefile#L33-L37",
+        "career/day-017/setup/02b-failure-probe.sh#L1-L3",
+        "career/project/Makefile#L34-L34",
+        "career/day-017/setup/02c-fixed-probe.sh#L1-L2",
+        "career/project/Makefile#L39-L49",
+        "career/day-017/setup/03-packaged.sh#L1-L2",
+        "career/day-017/setup/04-historical.sh#L1-L2",
+        "career/day-017/setup/05-demo.sh#L1-L2",
+        "career/day-017/setup/06-clean-rebuild.sh#L1-L14",
+        "career/day-017/setup/07-full-build.sh#L1-L2",
+        "career/day-017/02-practice.md#L1-L5",
+        "career/day-017/03-handover.md#L1-L8"
       ]
     }
   ],
@@ -6375,6 +6706,139 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-016/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-017/01-contract.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/03-handover.md#L1-L9"
+    },
+    {
+      "to": "career/day-017/setup/01-environment.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/01-contract.md#L1-L9"
+    },
+    {
+      "to": "career/project/Makefile#L2-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/01-environment.sh#L1-L5"
+    },
+    {
+      "to": "career/project/Makefile#L20-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L2-L9"
+    },
+    {
+      "to": "career/day-017/setup/02-release-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L20-L31"
+    },
+    {
+      "to": "career/project/Makefile#L5-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/02-release-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/project/Makefile#L10-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L5-L5"
+    },
+    {
+      "to": "career/project/Makefile#L33-L37",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L10-L16"
+    },
+    {
+      "to": "career/day-017/setup/02b-failure-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L33-L37"
+    },
+    {
+      "to": "career/project/Makefile#L34-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/02b-failure-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/day-017/setup/02c-fixed-probe.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L34-L34"
+    },
+    {
+      "to": "career/project/Makefile#L39-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/02c-fixed-probe.sh#L1-L2"
+    },
+    {
+      "to": "career/day-017/setup/03-packaged.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L39-L49"
+    },
+    {
+      "to": "career/day-017/setup/04-historical.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/03-packaged.sh#L1-L2"
+    },
+    {
+      "to": "career/day-017/setup/05-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/04-historical.sh#L1-L2"
+    },
+    {
+      "to": "career/day-017/setup/06-clean-rebuild.sh#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/05-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/day-017/setup/07-full-build.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/06-clean-rebuild.sh#L1-L14"
+    },
+    {
+      "to": "career/day-017/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/setup/07-full-build.sh#L1-L2"
+    },
+    {
+      "to": "career/day-017/03-handover.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -6624,7 +7088,26 @@ window.DEEPRESEARCH_DATA={
     "career/day-016/setup/03-manifest-tests.ps1#L1-L5",
     "career/day-016/setup/04-regression.ps1#L1-L11",
     "career/day-016/02-practice.md#L1-L6",
-    "career/day-016/03-handover.md#L1-L9"
+    "career/day-016/03-handover.md#L1-L9",
+    "career/day-017/01-contract.md#L1-L9",
+    "career/day-017/setup/01-environment.sh#L1-L5",
+    "career/project/Makefile#L2-L9",
+    "career/project/Makefile#L20-L31",
+    "career/day-017/setup/02-release-probe.sh#L1-L3",
+    "career/project/Makefile#L5-L5",
+    "career/project/Makefile#L10-L16",
+    "career/project/Makefile#L33-L37",
+    "career/day-017/setup/02b-failure-probe.sh#L1-L3",
+    "career/project/Makefile#L34-L34",
+    "career/day-017/setup/02c-fixed-probe.sh#L1-L2",
+    "career/project/Makefile#L39-L49",
+    "career/day-017/setup/03-packaged.sh#L1-L2",
+    "career/day-017/setup/04-historical.sh#L1-L2",
+    "career/day-017/setup/05-demo.sh#L1-L2",
+    "career/day-017/setup/06-clean-rebuild.sh#L1-L14",
+    "career/day-017/setup/07-full-build.sh#L1-L2",
+    "career/day-017/02-practice.md#L1-L5",
+    "career/day-017/03-handover.md#L1-L8"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -6859,9 +7342,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 222,
-    "blocks": 247,
-    "steps": 247,
+    "files": 235,
+    "blocks": 266,
+    "steps": 266,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -8099,6 +8582,101 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 016 · Record file-intake acceptance evidence and prepare the next build workflow",
       "startStep": 247,
       "id": "career/day-016/03-handover.md#L1-L9"
+    },
+    {
+      "title": "Day 017 · Define the repeatable project build and test contract",
+      "startStep": 248,
+      "id": "career/day-017/01-contract.md#L1-L9"
+    },
+    {
+      "title": "Day 017 · Inspect actual JDK, compiler and GNU Make availability",
+      "startStep": 249,
+      "id": "career/day-017/setup/01-environment.sh#L1-L5"
+    },
+    {
+      "title": "Day 017 · Declare tool commands, source sets and isolated classpaths",
+      "startStep": 250,
+      "id": "career/project/Makefile#L2-L9"
+    },
+    {
+      "title": "Day 017 · Implement clean compilation with distinct production, test and historical roots",
+      "startStep": 251,
+      "id": "career/project/Makefile#L20-L31"
+    },
+    {
+      "title": "Day 017 · Reproduce the unsupported release flag in the modular reference compiler",
+      "startStep": 252,
+      "id": "career/day-017/setup/02-release-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 017 · Select JDK 21 source and target flags and prove compilation",
+      "startStep": 253,
+      "id": "career/project/Makefile#L5-L5"
+    },
+    {
+      "title": "Day 017 · Maintain an explicit inventory of packaged test entry points",
+      "startStep": 254,
+      "id": "career/project/Makefile#L10-L16"
+    },
+    {
+      "title": "Day 017 · Construct the initial packaged test target and inspect shell sequencing",
+      "startStep": 255,
+      "id": "career/project/Makefile#L33-L37"
+    },
+    {
+      "title": "Day 017 · Reproduce a false-success test build using a controlled missing-class entry",
+      "startStep": 256,
+      "id": "career/day-017/setup/02b-failure-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 017 · Make the packaged test recipe fail fast with explicit shell error handling",
+      "startStep": 257,
+      "id": "career/project/Makefile#L34-L34"
+    },
+    {
+      "title": "Day 017 · Repeat the missing-class probe and verify corrected failure propagation",
+      "startStep": 258,
+      "id": "career/day-017/setup/02c-fixed-probe.sh#L1-L2"
+    },
+    {
+      "title": "Day 017 · Configure historical test execution and aggregate the complete test target",
+      "startStep": 259,
+      "id": "career/project/Makefile#L39-L49"
+    },
+    {
+      "title": "Day 017 · Execute all configured packaged tests in the isolated classpath",
+      "startStep": 260,
+      "id": "career/day-017/setup/03-packaged.sh#L1-L2"
+    },
+    {
+      "title": "Day 017 · Execute all eight historical test entry points separately",
+      "startStep": 261,
+      "id": "career/day-017/setup/04-historical.sh#L1-L2"
+    },
+    {
+      "title": "Day 017 · Run the actual manifest using only the rebuilt production classpath",
+      "startStep": 262,
+      "id": "career/day-017/setup/05-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 017 · Verify stale output removal, isolated artifacts and safe cleanup",
+      "startStep": 263,
+      "id": "career/day-017/setup/06-clean-rebuild.sh#L1-L14"
+    },
+    {
+      "title": "Day 017 · Execute the default build and all regressions from a clean state",
+      "startStep": 264,
+      "id": "career/day-017/setup/07-full-build.sh#L1-L2"
+    },
+    {
+      "title": "Day 017 · Practice clean rebuild, failure diagnosis and test registration independently",
+      "startStep": 265,
+      "id": "career/day-017/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 017 · Record build tooling acceptance and prepare application packaging",
+      "startStep": 266,
+      "id": "career/day-017/03-handover.md#L1-L8"
     }
   ]
 };

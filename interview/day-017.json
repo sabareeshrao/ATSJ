@@ -1,0 +1,24 @@
+[
+  {
+    "id": 2224,
+    "code": "Q2224",
+    "question": "What does the javac command do?",
+    "answer": "javac is the Java compiler: it checks Java source for syntactic and type errors and generates JVM bytecode class files. The Makefile invokes it with JDK 21 source/target, UTF-8, -d to select the output root and -cp to resolve already compiled dependencies for tests. Compiling successfully does not execute the program or prove business behavior. The modular reference compiler is invoked with java -m jdk.compiler/com.sun.tools.javac.Main because standalone javac is unavailable.",
+    "day": 17,
+    "step": 251,
+    "action": "D017-A04",
+    "status": "introduced",
+    "evidence": "career/project/Makefile"
+  },
+  {
+    "id": 896,
+    "code": "Q0896",
+    "question": "Why are unit test cases important?",
+    "answer": "Unit tests check small units against explicit behavioral expectations, including boundary cases and failure paths. They make regressions visible when code changes and help diagnose which contract broke. Here the main-based assertion suites validate survey-domain, registry and parser behavior; broader file-I/O and build checks complement them. The aggregate Make target fails on a nonzero test exit, preventing one later success from concealing an earlier failed check. Passing tests is evidence for covered behavior, not proof of all possible inputs.",
+    "day": 17,
+    "step": 264,
+    "action": "D017-A17",
+    "status": "introduced",
+    "evidence": "career/day-017/setup/07-full-build.sh"
+  }
+]
