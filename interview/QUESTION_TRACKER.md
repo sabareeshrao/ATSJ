@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 134 introduced, 2174 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 144 introduced, 2164 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -224,3 +224,20 @@ Day 012 shared answer: Q0263/Q0268.
 | Q0197 | Can you describe how hashCode() and equals() work together in Collections? | 206 | Introduced; practice pending |
 
 Shared answers: Q0195/Q0207, Q0196/Q0198/Q0201, Q0205/Q0206, Q0204/Q0212.
+
+## Day 015
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0161 | What is an Interface? | 212 | Introduced; practice pending |
+| Q0178 | What is an interface in Java, and why do we use it if you cannot write anything concrete in it? | 212 | Introduced; practice pending |
+| Q0176 | How does abstraction help in achieving loose coupling in a software application? | 214 | Introduced; practice pending |
+| Q0803 | What is the difference between Loose Coupling and Tight Coupling? | 214 | Introduced; practice pending |
+| Q1136 | How would you implement Dependency Injection without using a Framework like Spring? | 214 | Introduced; practice pending |
+| Q0179 | Can an Interface be declared final? | 218 | Introduced; practice pending |
+| Q0183 | Can you provide examples of when to use an interface versus when to extend a class? | 218 | Introduced; practice pending |
+| Q0148 | How does Java achieve polymorphism? | 218 | Introduced; practice pending |
+| Q0150 | Can you tell me how Java implements polymorphism? | 218 | Introduced; practice pending |
+| Q0149 | Can you provide a real-life example where polymorphism is beneficial? | 222 | Introduced; practice pending |
+
+Shared answers: Q0161/Q0178 and Q0148/Q0150.

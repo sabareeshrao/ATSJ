@@ -1507,6 +1507,90 @@
       "body": "Both corrected demos exited 0. The new suite passed 32 checks and prior suites passed 145. Registry remains single-threaded and in memory. Next: interface contract.",
       "to": "Engineering team",
       "relatedAction": "Record acceptance evidence and next interface assignment"
+    },
+    {
+      "id": "COM-122",
+      "day": 15,
+      "step": 211,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-015",
+      "body": "Expose the registry contract without changing the existing implementation behavior. Keep database work off the scope of this day.",
+      "to": "Engineering team",
+      "relatedAction": "Separate registry capabilities from consumers without changing the contract"
+    },
+    {
+      "id": "COM-123",
+      "day": 15,
+      "step": 211,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Inventory report acceptance",
+      "body": "Report the number of accepted images, not the number of surveys. The report must return zero for an empty registry and reflect an accepted correction on the next read.",
+      "to": "Engineering team",
+      "relatedAction": "Separate registry capabilities from consumers without changing the contract"
+    },
+    {
+      "id": "COM-124",
+      "day": 15,
+      "step": 214,
+      "time": "10:25",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Read capability boundary",
+      "body": "The report needs snapshot only. Accept the narrow interface by constructor; do not instantiate a registry inside the report or expose its mutable map.",
+      "to": "Engineering team",
+      "relatedAction": "Inject only the snapshot dependency through the report constructor"
+    },
+    {
+      "id": "COM-125",
+      "day": 15,
+      "step": 218,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Interface migration diagnostic",
+      "body": "The client compile failed because SurveyRegistry did not explicitly implement SurveyStore. Add the declaration and compatible overrides; preserve all prior method bodies.",
+      "to": "Engineering team",
+      "relatedAction": "Adapt the existing final registry with implements and Override annotations"
+    },
+    {
+      "id": "COM-126",
+      "day": 15,
+      "step": 220,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Isolated consumer test",
+      "body": "Use a fixed read-only test implementation as well as the real registry. Assert one snapshot per invocation, empty results, null dependency rejection and an image total beyond int range.",
+      "to": "Engineering team",
+      "relatedAction": "Create a test-only fixed snapshot implementation and assertion helpers"
+    },
+    {
+      "id": "COM-127",
+      "day": 15,
+      "step": 223,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Consumer and interface test evidence",
+      "body": "20 new assertions passed, including real-registry updates and fixed-source substitution. Re-run Day 14 and the earlier Java suites before handover.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and run the 20 interface and inventory assertions"
+    },
+    {
+      "id": "COM-128",
+      "day": 15,
+      "step": 226,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 015 handover — ATSJ-015",
+      "body": "The corrected interface client and report ran successfully. All 20 new checks and 177 previous assertions passed. The next task is safe local manifest file input and per-row diagnostics.",
+      "to": "Engineering team",
+      "relatedAction": "Record interface adoption evidence and the next file-input assignment"
     }
   ],
   "defects": [
@@ -1645,6 +1729,14 @@
       "opened": 197,
       "verifiedAt": 202,
       "proof": "EqualityDemo before override: Same metadata=false, Distinct values=2, exit 1; corrected: Same metadata=true, Distinct values=1, exit 0."
+    },
+    {
+      "id": "BUG-015-A",
+      "title": "Concrete registry not declared to implement its new interface",
+      "day": 15,
+      "opened": 217,
+      "verifiedAt": 219,
+      "proof": "Pre-adaptation compiler: SurveyRegistry cannot be converted to SurveyStore, exit 1; corrected full compile exit 0 and RegistryInterfaceDemo reports 0/30/32 with size 2, exit 0."
     }
   ]
 }

@@ -1888,5 +1888,149 @@
     "day": 14,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Separate registry capabilities from consumers without changing the contract",
+    "step": 211,
+    "path": "career/day-015/01-contract.md",
+    "day": 15,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare a minimal read-only snapshot interface",
+    "step": 212,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
+    "day": 15,
+    "time": "09:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Extend the read capability with full exact-ID registry operations",
+    "step": 213,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java",
+    "day": 15,
+    "time": "09:55",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Inject only the snapshot dependency through the report constructor",
+    "step": 214,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
+    "day": 15,
+    "time": "10:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Calculate inventory image total from one fresh ordered snapshot",
+    "step": 215,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
+    "day": 15,
+    "time": "10:55",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Wire a full-store reference and a read-only report into one caller",
+    "step": 216,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java",
+    "day": 15,
+    "time": "11:25",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile the client against the unadapted registry and inspect the type error",
+    "step": 217,
+    "path": "career/day-015/setup/01-reproduce-interface.ps1",
+    "day": 15,
+    "time": "11:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Adapt the existing final registry with implements and Override annotations",
+    "step": 218,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "day": 15,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Recompile and execute the interface-based registry and inventory workflow",
+    "step": 219,
+    "path": "career/day-015/setup/02-run-interface.ps1",
+    "day": 15,
+    "time": "13:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a test-only fixed snapshot implementation and assertion helpers",
+    "step": 220,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
+    "day": 15,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify the full and read-only references observe the same registry state",
+    "step": 221,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
+    "day": 15,
+    "time": "14:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test alternate source substitution, snapshot call count and long range",
+    "step": 222,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
+    "day": 15,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and run the 20 interface and inventory assertions",
+    "step": 223,
+    "path": "career/day-015/setup/03-interface-tests.ps1",
+    "day": 15,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Re-run prior registry, equality, routing, intake and historical test suites",
+    "step": 224,
+    "path": "career/day-015/setup/04-regression.ps1",
+    "day": 15,
+    "time": "15:55",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice type substitution and snapshot reporting independently",
+    "step": 225,
+    "path": "career/day-015/02-practice.md",
+    "day": 15,
+    "time": "16:25",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record interface adoption evidence and the next file-input assignment",
+    "step": 226,
+    "path": "career/day-015/03-handover.md",
+    "day": 15,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

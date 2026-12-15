@@ -108,6 +108,13 @@
           "step": 89,
           "proof": "Apply primitive widening and boxing to overload selection."
         }
+      ],
+      "evidence": [
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
+        }
       ]
     },
     {
@@ -140,7 +147,14 @@
       "category": "Core Java",
       "name": "Explain integer overflow and appropriate numeric range",
       "step": 27,
-      "proof": "Predict Integer.MAX_VALUE + 1 and select long for imagery sizes."
+      "proof": "Predict Integer.MAX_VALUE + 1 and select long for imagery sizes.",
+      "evidence": [
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0016",
@@ -232,7 +246,14 @@
       "category": "Core Java",
       "name": "Select enhanced for when index is unnecessary",
       "step": 45,
-      "proof": "Explain why reassigning an element variable does not replace an array entry."
+      "proof": "Explain why reassigning an element variable does not replace an array entry.",
+      "evidence": [
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0026",
@@ -724,6 +745,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
         }
       ]
     },
@@ -827,6 +853,11 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        },
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
         }
       ]
     },
@@ -847,6 +878,11 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        },
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
         }
       ]
     },
@@ -867,6 +903,11 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        },
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
         }
       ]
     },
@@ -882,6 +923,11 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        },
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
         }
       ]
     },
@@ -912,6 +958,36 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0076",
+      "day": 15,
+      "category": "Core Java",
+      "name": "Declare and extend interface contracts; adapt concrete implementations",
+      "step": 213,
+      "proof": "Explain abstract method signatures, extends versus implements, reference widening and compiler diagnostics; verify the real registry retains all contract behaviors.",
+      "evidence": [
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0077",
+      "day": 15,
+      "category": "Development",
+      "name": "Inject a narrow dependency and verify consumer substitution",
+      "step": 214,
+      "proof": "Pass a snapshot interface by constructor, explain runtime dispatch and read-only capability; test same report with actual registry and a fixed test source, null guard and snapshot call count.",
+      "evidence": [
+        {
+          "day": 15,
+          "step": 223,
+          "path": "career/day-015/VERIFICATION.md"
         }
       ]
     }
@@ -1112,6 +1188,20 @@
         "Outlook"
       ],
       "task": "Replace existing metadata, verify old snapshot and order, test distinct reference/equal metadata, all fields and hashed lookup."
+    },
+    {
+      "day": 15,
+      "achievement": "Interface-based registry API, read-only snapshot capability and constructor-injected inventory report with interchangeable snapshot implementations.",
+      "next": "Safe local manifest file input",
+      "reference": "20 new and 177 previous assertions passed; incompatible-type failure reproduced and corrected",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Use both interface types, register and correct a survey, run the report against a test-only snapshot source and verify long boundary and null dependency."
     }
   ],
   "technologies": [

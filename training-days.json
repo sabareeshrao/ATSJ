@@ -152,5 +152,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 15,
+    "title": "Interface-based registry contract",
+    "start": 211,
+    "end": 226,
+    "actions": 16,
+    "questions": 10,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

@@ -47,3 +47,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 014
 
 19 observed Linux command responses, one pre-change equality failure, corrected update/equality executions and 177 passing assertions (32 new, 145 prior). [Actual outputs](../career/day-014/VERIFICATION.md).
+
+## Day 015
+
+18 observed Linux command responses, one pre-adaptation interface-type compile failure, corrected interface workflow, and 197 passing assertions (20 new, 177 prior). [Actual outputs](../career/day-015/VERIFICATION.md).

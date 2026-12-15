@@ -16,10 +16,11 @@
 | 012 | Published | Structured exception handling and error contracts | 17 | 161–177 | 8 | Not assessed |
 | 013 | Published | Collection-based survey registry foundations | 17 | 178–194 | 9 | Not assessed |
 | 014 | Published | Explicit updates, ID and value equality contracts | 16 | 195–210 | 12 | Not assessed |
-| 015 | Planned | Interface-based registry contract | — | — | — | Not started |
-| 016–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 015 | Published | Interface-based registry contract | 16 | 211–226 | 10 | Not assessed |
+| 016 | Planned | Safe local manifest file input | — | — | — | Not started |
+| 017–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 14. Original questions: 2308. Introduced: 134. Unmapped: 2174. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 15. Original questions: 2308. Introduced: 144. Unmapped: 2164. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -41,6 +42,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 012 | 5 | 2 | 1 | 8 |
 | 013 | 4 | 2 | 1 | 7 |
 | 014 | 4 | 2 | 1 | 7 |
+| 015 | 4 | 2 | 1 | 7 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -52,7 +54,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 210 substantive actions / 210 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 226 substantive actions / 226 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -69,3 +71,5 @@ The first 112 replay events were consolidated into 56 substantive actions. Curre
 [Day 013](career/day-013/README.md) · [Actual execution evidence](career/day-013/VERIFICATION.md).
 
 [Day 014](career/day-014/README.md) · [Actual execution evidence](career/day-014/VERIFICATION.md).
+
+[Day 015](career/day-015/README.md) · [Actual execution evidence](career/day-015/VERIFICATION.md).

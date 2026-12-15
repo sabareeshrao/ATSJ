@@ -1177,26 +1177,26 @@
   },
   {
     "id": 148,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 218,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
     "learner_verified": false
   },
   {
     "id": 149,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 222,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
     "learner_verified": false
   },
   {
     "id": 150,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 218,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
     "learner_verified": false
   },
   {
@@ -1281,10 +1281,10 @@
   },
   {
     "id": 161,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 212,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
     "learner_verified": false
   },
   {
@@ -1401,10 +1401,10 @@
   },
   {
     "id": 176,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 214,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
     "learner_verified": false
   },
   {
@@ -1417,18 +1417,18 @@
   },
   {
     "id": 178,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 212,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
     "learner_verified": false
   },
   {
     "id": 179,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 218,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
     "learner_verified": false
   },
   {
@@ -1457,10 +1457,10 @@
   },
   {
     "id": 183,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 218,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
     "learner_verified": false
   },
   {
@@ -6417,10 +6417,10 @@
   },
   {
     "id": 803,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 214,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
     "learner_verified": false
   },
   {
@@ -9081,10 +9081,10 @@
   },
   {
     "id": 1136,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 15,
+    "step": 214,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
     "learner_verified": false
   },
   {

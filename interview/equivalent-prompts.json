@@ -105,5 +105,21 @@
       212
     ],
     "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
+  },
+  {
+    "canonical": 161,
+    "ids": [
+      161,
+      178
+    ],
+    "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
+  },
+  {
+    "canonical": 148,
+    "ids": [
+      148,
+      150
+    ],
+    "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
   }
 ]

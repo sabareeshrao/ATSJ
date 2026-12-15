@@ -1,0 +1,116 @@
+[
+  {
+    "id": 161,
+    "code": "Q0161",
+    "question": "What is an Interface?",
+    "answer": "A Java interface is a reference type declaring a contract that implementing classes satisfy. Abstract instance methods specify signatures without bodies; concrete implementations provide behavior. Modern Java also permits default, static and private methods under their rules, so the premise that an interface cannot contain concrete code is incomplete. SurveySnapshotSource exposes only snapshot(), allowing a report to use any compatible source without knowing storage internals.",
+    "day": 15,
+    "step": 212,
+    "action": "D015-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
+    "answerGroup": 161
+  },
+  {
+    "id": 178,
+    "code": "Q0178",
+    "question": "What is an interface in Java, and why do we use it if you cannot write anything concrete in it?",
+    "answer": "A Java interface is a reference type declaring a contract that implementing classes satisfy. Abstract instance methods specify signatures without bodies; concrete implementations provide behavior. Modern Java also permits default, static and private methods under their rules, so the premise that an interface cannot contain concrete code is incomplete. SurveySnapshotSource exposes only snapshot(), allowing a report to use any compatible source without knowing storage internals.",
+    "day": 15,
+    "step": 212,
+    "action": "D015-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
+    "answerGroup": 161
+  },
+  {
+    "id": 176,
+    "code": "Q0176",
+    "question": "How does abstraction help in achieving loose coupling in a software application?",
+    "answer": "Abstraction separates what a component needs from how it is supplied. SurveyInventoryReport declares a SurveySnapshotSource dependency rather than a SurveyRegistry; it calls snapshot() without depending on LinkedHashMap or creating storage. A compatible implementation can be supplied without changing the report, while behavioral contract tests protect substitutes.",
+    "day": 15,
+    "step": 214,
+    "action": "D015-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java"
+  },
+  {
+    "id": 803,
+    "code": "Q0803",
+    "question": "What is the difference between Loose Coupling and Tight Coupling?",
+    "answer": "Tight coupling means a consumer depends on specific implementation details, for example constructing SurveyRegistry internally and accessing its map. Loose coupling means depending on a stable, narrow capability and selecting the implementation externally. The report accepts SurveySnapshotSource by constructor, so a real registry or test source can provide snapshots; it still depends on the documented snapshot contract.",
+    "day": 15,
+    "step": 214,
+    "action": "D015-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java"
+  },
+  {
+    "id": 1136,
+    "code": "Q1136",
+    "question": "How would you implement Dependency Injection without using a Framework like Spring?",
+    "answer": "Manual constructor injection: declare a private final field typed as the needed interface, accept that interface in the constructor, reject null, assign this.source = source, and let the caller instantiate and pass the implementation. For example new SurveyInventoryReport(new SurveyRegistry()) after the registry implements SurveyStore, or pass a FixedSnapshotSource in tests. No Spring container is required.",
+    "day": 15,
+    "step": 214,
+    "action": "D015-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java"
+  },
+  {
+    "id": 179,
+    "code": "Q0179",
+    "question": "Can an Interface be declared final?",
+    "answer": "No. An interface cannot be declared final, because an interface contract is intended to be implemented or extended. A final concrete class can implement interfaces; SurveyRegistry is final and implements SurveyStore. final prevents subclassing that class, not interface implementation.",
+    "day": 15,
+    "step": 218,
+    "action": "D015-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 183,
+    "code": "Q0183",
+    "question": "Can you provide examples of when to use an interface versus when to extend a class?",
+    "answer": "Use an interface when consumers need a capability contract across potentially unrelated classes; use class inheritance when a true is-a relationship and shared state or behavior justify it. SurveySnapshotSource defines read capability without storage; SurveyRegistry and a fixed test source both implement it. Neither needs to inherit the other’s storage or constructors.",
+    "day": 15,
+    "step": 218,
+    "action": "D015-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 148,
+    "code": "Q0148",
+    "question": "How does Java achieve polymorphism?",
+    "answer": "Java supports compile-time method overloading and runtime polymorphism through overriding and interface implementations. A reference typed as an interface may hold a compatible concrete object. A call such as source.snapshot() is checked against the declared interface at compile time and dispatched to the concrete implementation at runtime. SurveyStore extends SurveySnapshotSource; SurveyRegistry implements it.",
+    "day": 15,
+    "step": 218,
+    "action": "D015-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "answerGroup": 148
+  },
+  {
+    "id": 150,
+    "code": "Q0150",
+    "question": "Can you tell me how Java implements polymorphism?",
+    "answer": "Java supports compile-time method overloading and runtime polymorphism through overriding and interface implementations. A reference typed as an interface may hold a compatible concrete object. A call such as source.snapshot() is checked against the declared interface at compile time and dispatched to the concrete implementation at runtime. SurveyStore extends SurveySnapshotSource; SurveyRegistry implements it.",
+    "day": 15,
+    "step": 218,
+    "action": "D015-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "answerGroup": 148
+  },
+  {
+    "id": 149,
+    "code": "Q0149",
+    "question": "Can you provide a real-life example where polymorphism is beneficial?",
+    "answer": "For an inventory report, the same SurveyInventoryReport can consume snapshots from a live in-memory SurveyRegistry or a test-only FixedSnapshotSource. The caller supplies one implementation of SurveySnapshotSource. The report invokes snapshot() and totals the counts without changing its own implementation; this is runtime polymorphism applied to a practical reporting workflow.",
+    "day": 15,
+    "step": 222,
+    "action": "D015-A12",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java"
+  }
+]

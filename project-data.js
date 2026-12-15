@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-014",
+  "revision": "atsj-career-015",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -46,7 +46,13 @@ window.DEEPRESEARCH_DATA={
     "Update implementation": "#9bb9df",
     "Equality implementation": "#b7d99e",
     "Update workflow": "#b9cea1",
-    "Equality verification": "#b5a4dd"
+    "Equality verification": "#b5a4dd",
+    "Interface design": "#88b8a9",
+    "Interface consumer": "#b7d99e",
+    "Interface workflow": "#b9cea1",
+    "Interface diagnostics": "#e0ab8b",
+    "Interface implementation": "#9bb9df",
+    "Interface verification": "#b5a4dd"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -94,7 +100,13 @@ window.DEEPRESEARCH_DATA={
     "Update implementation": "Existing-ID-only registry replacement",
     "Equality implementation": "Exact value equality and consistent hashes",
     "Update workflow": "Caller-observable replacement and retained snapshots",
-    "Equality verification": "Equality laws, update contracts and regression evidence"
+    "Equality verification": "Equality laws, update contracts and regression evidence",
+    "Interface design": "Separate read and full registry contracts",
+    "Interface consumer": "Constructor injection and snapshot reporting",
+    "Interface workflow": "A caller uses the same concrete object through interfaces",
+    "Interface diagnostics": "Actual type-assignment failure and corrected execution",
+    "Interface implementation": "Explicit implementation without changing registry behavior",
+    "Interface verification": "Substitution and regression test evidence"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -3229,6 +3241,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 014 · 10:15",
           "status": "Development action",
           "lessonId": "D014-A04"
+        },
+        {
+          "start": 8,
+          "end": 33,
+          "name": "Adapt the existing final registry with implements and Override annotations",
+          "domain": "Interface implementation",
+          "kind": "declaration",
+          "comment": "Adapt the existing final registry with implements and Override annotations",
+          "anchor": "Day 015 · 13:00",
+          "status": "Development action",
+          "lessonId": "D015-A08"
         }
       ]
     },
@@ -3586,6 +3609,243 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D014-A16"
         }
       ]
+    },
+    "career/day-015/01-contract.md": {
+      "primary": "Interface design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Separate registry capabilities from consumers without changing the contract",
+          "domain": "Interface design",
+          "kind": "declaration",
+          "comment": "Separate registry capabilities from consumers without changing the contract",
+          "anchor": "Day 015 · 09:00",
+          "status": "Development action",
+          "lessonId": "D015-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java": {
+      "primary": "Interface design",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Declare a minimal read-only snapshot interface",
+          "domain": "Interface design",
+          "kind": "declaration",
+          "comment": "Declare a minimal read-only snapshot interface",
+          "anchor": "Day 015 · 09:25",
+          "status": "Development action",
+          "lessonId": "D015-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java": {
+      "primary": "Interface design",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Extend the read capability with full exact-ID registry operations",
+          "domain": "Interface design",
+          "kind": "declaration",
+          "comment": "Extend the read capability with full exact-ID registry operations",
+          "anchor": "Day 015 · 09:55",
+          "status": "Development action",
+          "lessonId": "D015-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java": {
+      "primary": "Interface consumer",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Inject only the snapshot dependency through the report constructor",
+          "domain": "Interface consumer",
+          "kind": "declaration",
+          "comment": "Inject only the snapshot dependency through the report constructor",
+          "anchor": "Day 015 · 10:25",
+          "status": "Development action",
+          "lessonId": "D015-A04"
+        },
+        {
+          "start": 14,
+          "end": 22,
+          "name": "Calculate inventory image total from one fresh ordered snapshot",
+          "domain": "Interface consumer",
+          "kind": "declaration",
+          "comment": "Calculate inventory image total from one fresh ordered snapshot",
+          "anchor": "Day 015 · 10:55",
+          "status": "Development action",
+          "lessonId": "D015-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java": {
+      "primary": "Interface workflow",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Wire a full-store reference and a read-only report into one caller",
+          "domain": "Interface workflow",
+          "kind": "declaration",
+          "comment": "Wire a full-store reference and a read-only report into one caller",
+          "anchor": "Day 015 · 11:25",
+          "status": "Development action",
+          "lessonId": "D015-A06"
+        }
+      ]
+    },
+    "career/day-015/setup/01-reproduce-interface.ps1": {
+      "primary": "Interface diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Compile the client against the unadapted registry and inspect the type error",
+          "domain": "Interface diagnostics",
+          "kind": "declaration",
+          "comment": "Compile the client against the unadapted registry and inspect the type error",
+          "anchor": "Day 015 · 11:50",
+          "status": "Development action",
+          "lessonId": "D015-A07"
+        }
+      ]
+    },
+    "career/day-015/setup/02-run-interface.ps1": {
+      "primary": "Interface diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Recompile and execute the interface-based registry and inventory workflow",
+          "domain": "Interface diagnostics",
+          "kind": "declaration",
+          "comment": "Recompile and execute the interface-based registry and inventory workflow",
+          "anchor": "Day 015 · 13:25",
+          "status": "Development action",
+          "lessonId": "D015-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java": {
+      "primary": "Interface verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Create a test-only fixed snapshot implementation and assertion helpers",
+          "domain": "Interface verification",
+          "kind": "declaration",
+          "comment": "Create a test-only fixed snapshot implementation and assertion helpers",
+          "anchor": "Day 015 · 14:00",
+          "status": "Development action",
+          "lessonId": "D015-A10"
+        },
+        {
+          "start": 36,
+          "end": 58,
+          "name": "Verify the full and read-only references observe the same registry state",
+          "domain": "Interface verification",
+          "kind": "declaration",
+          "comment": "Verify the full and read-only references observe the same registry state",
+          "anchor": "Day 015 · 14:30",
+          "status": "Development action",
+          "lessonId": "D015-A11"
+        },
+        {
+          "start": 60,
+          "end": 81,
+          "name": "Test alternate source substitution, snapshot call count and long range",
+          "domain": "Interface verification",
+          "kind": "declaration",
+          "comment": "Test alternate source substitution, snapshot call count and long range",
+          "anchor": "Day 015 · 15:00",
+          "status": "Development action",
+          "lessonId": "D015-A12"
+        }
+      ]
+    },
+    "career/day-015/setup/03-interface-tests.ps1": {
+      "primary": "Interface verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile and run the 20 interface and inventory assertions",
+          "domain": "Interface verification",
+          "kind": "declaration",
+          "comment": "Compile and run the 20 interface and inventory assertions",
+          "anchor": "Day 015 · 15:30",
+          "status": "Development action",
+          "lessonId": "D015-A13"
+        }
+      ]
+    },
+    "career/day-015/setup/04-regression.ps1": {
+      "primary": "Interface verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Re-run prior registry, equality, routing, intake and historical test suites",
+          "domain": "Interface verification",
+          "kind": "declaration",
+          "comment": "Re-run prior registry, equality, routing, intake and historical test suites",
+          "anchor": "Day 015 · 15:55",
+          "status": "Development action",
+          "lessonId": "D015-A14"
+        }
+      ]
+    },
+    "career/day-015/02-practice.md": {
+      "primary": "Interface design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice type substitution and snapshot reporting independently",
+          "domain": "Interface design",
+          "kind": "declaration",
+          "comment": "Practice type substitution and snapshot reporting independently",
+          "anchor": "Day 015 · 16:25",
+          "status": "Development action",
+          "lessonId": "D015-A15"
+        }
+      ]
+    },
+    "career/day-015/03-handover.md": {
+      "primary": "Interface design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Record interface adoption evidence and the next file-input assignment",
+          "domain": "Interface design",
+          "kind": "declaration",
+          "comment": "Record interface adoption evidence and the next file-input assignment",
+          "anchor": "Day 015 · 17:00",
+          "status": "Development action",
+          "lessonId": "D015-A16"
+        }
+      ]
     }
   },
   "sections": [
@@ -3703,6 +3963,17 @@ window.DEEPRESEARCH_DATA={
         "Equality implementation",
         "Update workflow",
         "Equality verification"
+      ]
+    ],
+    [
+      "Day 015",
+      [
+        "Interface design",
+        "Interface consumer",
+        "Interface workflow",
+        "Interface diagnostics",
+        "Interface implementation",
+        "Interface verification"
       ]
     ]
   ],
@@ -3985,6 +4256,27 @@ window.DEEPRESEARCH_DATA={
         "career/day-014/setup/04-regression.ps1#L1-L11",
         "career/day-014/02-practice.md#L1-L7",
         "career/day-014/03-handover.md#L1-L8"
+      ]
+    },
+    {
+      "name": "Day 015 · Interface-based registry contract",
+      "ids": [
+        "career/day-015/01-contract.md#L1-L7",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java#L1-L9",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java#L1-L17",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L1-L12",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L14-L22",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java#L1-L26",
+        "career/day-015/setup/01-reproduce-interface.ps1#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L8-L33",
+        "career/day-015/setup/02-run-interface.ps1#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L1-L34",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L36-L58",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L60-L81",
+        "career/day-015/setup/03-interface-tests.ps1#L1-L5",
+        "career/day-015/setup/04-regression.ps1#L1-L11",
+        "career/day-015/02-practice.md#L1-L6",
+        "career/day-015/03-handover.md#L1-L9"
       ]
     }
   ],
@@ -5451,6 +5743,118 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-014/02-practice.md#L1-L7"
+    },
+    {
+      "to": "career/day-015/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/03-handover.md#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java#L1-L17"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L14-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L14-L22"
+    },
+    {
+      "to": "career/day-015/setup/01-reproduce-interface.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java#L1-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L8-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/setup/01-reproduce-interface.ps1#L1-L4"
+    },
+    {
+      "to": "career/day-015/setup/02-run-interface.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L8-L33"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/setup/02-run-interface.ps1#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L36-L58",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L60-L81",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L36-L58"
+    },
+    {
+      "to": "career/day-015/setup/03-interface-tests.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L60-L81"
+    },
+    {
+      "to": "career/day-015/setup/04-regression.ps1#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/setup/03-interface-tests.ps1#L1-L5"
+    },
+    {
+      "to": "career/day-015/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "to": "career/day-015/03-handover.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -5663,7 +6067,23 @@ window.DEEPRESEARCH_DATA={
     "career/day-014/setup/03-update-equality-tests.ps1#L1-L5",
     "career/day-014/setup/04-regression.ps1#L1-L11",
     "career/day-014/02-practice.md#L1-L7",
-    "career/day-014/03-handover.md#L1-L8"
+    "career/day-014/03-handover.md#L1-L8",
+    "career/day-015/01-contract.md#L1-L7",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java#L1-L9",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java#L1-L17",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L1-L12",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L14-L22",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java#L1-L26",
+    "career/day-015/setup/01-reproduce-interface.ps1#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L8-L33",
+    "career/day-015/setup/02-run-interface.ps1#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L1-L34",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L36-L58",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L60-L81",
+    "career/day-015/setup/03-interface-tests.ps1#L1-L5",
+    "career/day-015/setup/04-regression.ps1#L1-L11",
+    "career/day-015/02-practice.md#L1-L6",
+    "career/day-015/03-handover.md#L1-L9"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -5898,9 +6318,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 195,
-    "blocks": 210,
-    "steps": 210,
+    "files": 207,
+    "blocks": 226,
+    "steps": 226,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -6953,6 +7373,86 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 014 · Record acceptance evidence and next interface assignment",
       "startStep": 210,
       "id": "career/day-014/03-handover.md#L1-L8"
+    },
+    {
+      "title": "Day 015 · Separate registry capabilities from consumers without changing the contract",
+      "startStep": 211,
+      "id": "career/day-015/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 015 · Declare a minimal read-only snapshot interface",
+      "startStep": 212,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java#L1-L9"
+    },
+    {
+      "title": "Day 015 · Extend the read capability with full exact-ID registry operations",
+      "startStep": 213,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java#L1-L17"
+    },
+    {
+      "title": "Day 015 · Inject only the snapshot dependency through the report constructor",
+      "startStep": 214,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L1-L12"
+    },
+    {
+      "title": "Day 015 · Calculate inventory image total from one fresh ordered snapshot",
+      "startStep": 215,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java#L14-L22"
+    },
+    {
+      "title": "Day 015 · Wire a full-store reference and a read-only report into one caller",
+      "startStep": 216,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java#L1-L26"
+    },
+    {
+      "title": "Day 015 · Compile the client against the unadapted registry and inspect the type error",
+      "startStep": 217,
+      "id": "career/day-015/setup/01-reproduce-interface.ps1#L1-L4"
+    },
+    {
+      "title": "Day 015 · Adapt the existing final registry with implements and Override annotations",
+      "startStep": 218,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L8-L33"
+    },
+    {
+      "title": "Day 015 · Recompile and execute the interface-based registry and inventory workflow",
+      "startStep": 219,
+      "id": "career/day-015/setup/02-run-interface.ps1#L1-L5"
+    },
+    {
+      "title": "Day 015 · Create a test-only fixed snapshot implementation and assertion helpers",
+      "startStep": 220,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L1-L34"
+    },
+    {
+      "title": "Day 015 · Verify the full and read-only references observe the same registry state",
+      "startStep": 221,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L36-L58"
+    },
+    {
+      "title": "Day 015 · Test alternate source substitution, snapshot call count and long range",
+      "startStep": 222,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java#L60-L81"
+    },
+    {
+      "title": "Day 015 · Compile and run the 20 interface and inventory assertions",
+      "startStep": 223,
+      "id": "career/day-015/setup/03-interface-tests.ps1#L1-L5"
+    },
+    {
+      "title": "Day 015 · Re-run prior registry, equality, routing, intake and historical test suites",
+      "startStep": 224,
+      "id": "career/day-015/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "title": "Day 015 · Practice type substitution and snapshot reporting independently",
+      "startStep": 225,
+      "id": "career/day-015/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 015 · Record interface adoption evidence and the next file-input assignment",
+      "startStep": 226,
+      "id": "career/day-015/03-handover.md#L1-L9"
     }
   ]
 };

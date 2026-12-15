@@ -6857,6 +6857,558 @@ window.ATSJ_DEMO={
     "day": 14,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D015-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Interface design",
+    "path": "career/day-015/01-contract.md",
+    "title": "Separate registry capabilities from consumers without changing the contract",
+    "body": "# Day 015 — Interface-based registry contract\nKeep the registry's exact-ID insert, replace-only update, lookup, size and ordered snapshot semantics.\nExpose a narrow read capability, SurveySnapshotSource, and the full SurveyStore interface that extends it.\nAdapt SurveyRegistry to implement SurveyStore without changing its storage or validation logic.\nBuild a read-only inventory report that receives a snapshot source in its constructor and totals image counts from one fresh snapshot per invocation.\nUse a long accumulator; empty snapshot gives zero. Reject a null report dependency.\nVerify the same report against the real store and a test-only fixed snapshot source. No Spring, persistence, concurrent writes or dispatch.",
+    "te": "నిన్నటి వరకు SurveyRegistry class లో insert-only register, existing-ID update, exact lookup, size, ordered snapshot అన్నీ implement చేసి test చేశాం. AcceptedSurvey immutable value; ID domain identity. ఈరోజు ఆ behavior rewrite చేయడం కాదు. కొత్త requirement: inventory report కి register/update privileges లేదా LinkedHashMap implementation details అవసరం లేదు. Available accepted records తీసుకుని total images calculate చేయాలి. Registry map లో values ఎలా store అవుతాయో report తెలుసుకోవాల్సిన అవసరం ఎందుకు?\n\nఇక్కడ interface అంటే caller మరియు implementation మధ్య agreement. Method signatures ఏవి usable అనేది compiler enforce చేస్తుంది; method behavior (duplicate reject, missing update refuse, ordered immutable snapshot) documented contract, tests తో verify చేస్తాం. Full SurveyStore కి register/update/find/size plus snapshot capability ఉంటుంది. Read-only SurveySnapshotSource మాత్రం snapshot ఒక్కటే expose చేస్తుంది. Report constructor కి రెండో capability ఇవ్వడం వల్ల accidental update call compile అవదు.\n\nConcrete example: SUR-1502 count 10, SUR-1501 count 20. Report total 30. First ID correction to 12 accepted తర్వాత కొత్త report call 32. Old snapshot count 10 retain. Empty source total 0. Two max int counts sum int range దాటవచ్చు, accumulator long. Real registry తో report work అవ్వాలి; separate fixed test source తో కూడా. Storage database/threads introduce చేయడం లేదు. Existing checks all pass again before touching Day 14 code. Next first read capability define చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 211,
+    "day": 15,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D015-A02": {
+    "time": "09:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface design",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
+    "title": "Declare a minimal read-only snapshot interface",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic interface SurveySnapshotSource {\n    // Independent, unmodifiable values in first-registration order; never null.\n    List<AcceptedSurvey> snapshot();\n}",
+    "te": "ఇప్పుడు `SurveySnapshotSource.java` file లో first own interface declare చేస్తున్నాం. Map and List interfaces previous days లో users గా చూశాం; ఇప్పుడు మన product కి required capability design చేస్తున్నాం. `public interface SurveySnapshotSource` లో public ఇతర packages use చేయడానికి visibility ఇస్తుంది. interface keyword class లా storage fields and constructor ఇవ్వదు; contract type ను define చేస్తుంది. `new SurveySnapshotSource()` directly instantiate చేయలేం; implementing class object కావాలి. Modern Java interfaces default/static/private methods కూడా support చేస్తాయి, కానీ ఈ contract లో వాటి implementation అవసరం లేదు.\n\n```java\nList<AcceptedSurvey> snapshot();\n```\n\nMethod signature return type typed List, name snapshot, empty parentheses no arguments, semicolon body లేదు. Interface abstract instance method implicit public abstract; explicit keywords అవసరం లేదు. Any concrete implementation must supply compatible public method. Import java.util.List and AcceptedSurvey compile-time reference resolution కోసం. Comment behavior important: independent unmodifiable snapshot, first-registration order, never null. Interface syntax alone collection mutability/order guarantee enforce చేయదు; implementation and tests enforce చేయాలి.\n\nRead-only reference అంటే exposed methods ద్వారా writes లేవు, underlying registry immutable అని కాదు. Other full-store reference updates చేస్తే next snapshot reflect అవుతుంది. Earlier captured list still stable, accepted values immutable. Report needs this capability alone. Next full interface inherits it without duplicating declaration.",
+    "qs": [
+      [
+        161,
+        "A Java interface is a reference type declaring a contract that implementing classes satisfy. Abstract instance methods specify signatures without bodies; concrete implementations provide behavior. Modern Java also permits default, static and private methods under their rules, so the premise that an interface cannot contain concrete code is incomplete. SurveySnapshotSource exposes only snapshot(), allowing a report to use any compatible source without knowing storage internals."
+      ],
+      [
+        178,
+        "A Java interface is a reference type declaring a contract that implementing classes satisfy. Abstract instance methods specify signatures without bodies; concrete implementations provide behavior. Modern Java also permits default, static and private methods under their rules, so the premise that an interface cannot contain concrete code is incomplete. SurveySnapshotSource exposes only snapshot(), allowing a report to use any compatible source without knowing storage internals."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 212,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveySnapshotSource.java",
+    "questions": [
+      {
+        "id": 161,
+        "code": "Q0161",
+        "question": "What is an Interface?",
+        "answer": "A Java interface is a reference type declaring a contract that implementing classes satisfy. Abstract instance methods specify signatures without bodies; concrete implementations provide behavior. Modern Java also permits default, static and private methods under their rules, so the premise that an interface cannot contain concrete code is incomplete. SurveySnapshotSource exposes only snapshot(), allowing a report to use any compatible source without knowing storage internals.",
+        "day": 15,
+        "step": 212,
+        "action": "D015-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
+        "answerGroup": 161
+      },
+      {
+        "id": 178,
+        "code": "Q0178",
+        "question": "What is an interface in Java, and why do we use it if you cannot write anything concrete in it?",
+        "answer": "A Java interface is a reference type declaring a contract that implementing classes satisfy. Abstract instance methods specify signatures without bodies; concrete implementations provide behavior. Modern Java also permits default, static and private methods under their rules, so the premise that an interface cannot contain concrete code is incomplete. SurveySnapshotSource exposes only snapshot(), allowing a report to use any compatible source without knowing storage internals.",
+        "day": 15,
+        "step": 212,
+        "action": "D015-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveySnapshotSource.java",
+        "answerGroup": 161
+      }
+    ]
+  },
+  "D015-A03": {
+    "time": "09:55",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface design",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStore.java",
+    "title": "Extend the read capability with full exact-ID registry operations",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic interface SurveyStore extends SurveySnapshotSource {\n    // Insert-only: false for an existing exact ID. Null: IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\").\n    boolean register(AcceptedSurvey survey);\n\n    // Replace an existing exact ID only; false if absent. Null: IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\").\n    boolean update(AcceptedSurvey replacement);\n\n    // Exact case-sensitive ID; null if missing. Null/blank key: IllegalArgumentException(\"INVALID_ID\").\n    AcceptedSurvey find(String id);\n\n    // Number of distinct registered IDs.\n    int size();\n}",
+    "te": "`public interface SurveyStore extends SurveySnapshotSource` లో extends interface-to-interface inheritance. Child interface parent contract పొందుతుంది. కాబట్టి snapshot() మళ్లీ declare చేయకుండా register, update, find, size signatures మాత్రమే add చేస్తున్నాం. SurveyStore reference ఉన్న caller ఈ ఐదు methods access చేయగలడు; SurveySnapshotSource typed caller మాత్రం snapshot() మాత్రమే. Class inheritance extends తో confusion వద్దు: interface extends interface, class implements interface (next step).\n\n```java\nboolean register(AcceptedSurvey survey);\nboolean update(AcceptedSurvey replacement);\nAcceptedSurvey find(String id);\nint size();\n```\n\nregister and update boolean meanings existing semantics: register true only new key, duplicate false. update true existing key replace, missing false; never upsert. Null input IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\"). find valid missing ID null return; null/blank query throws INVALID_ID. size distinct IDs count. Method declarations omit algorithm deliberately — map.putIfAbsent, Map.replace belongs to class, not this signature.\n\nImplementation selection independent కానీ behavior interchangeable ఉండాలి. Different implementation returning false on every register would compile yet violate semantic contract. That's why tests still essential. Interface extension full store has snapshot capability, so full store object can be supplied to report that only needs read interface. Report need not know any concrete registry constructor. Next constructor injection explicit Java code లో చూద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 213,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyStore.java",
+    "questions": []
+  },
+  "D015-A04": {
+    "time": "10:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface consumer",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
+    "title": "Inject only the snapshot dependency through the report constructor",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyInventoryReport {\n    private final SurveySnapshotSource source;\n\n    public SurveyInventoryReport(SurveySnapshotSource source) {\n        if (source == null) throw new IllegalArgumentException(\"MISSING_SNAPSHOT_SOURCE\");\n        this.source = source;\n    }",
+    "te": "Report service లో `private final SurveySnapshotSource source;` field type concrete SurveyRegistry కాదు. private అంటే external code direct access కాదు; final means initialized reference reassign చేయలేం, source backing state change కాకూడదు అని కాదు. Class final prohibits subclassing, not interface participation. Constructor same class name SurveyInventoryReport with no return type; caller source object supplied.\n\n```java\npublic SurveyInventoryReport(SurveySnapshotSource source) {\n    if (source == null) throw new IllegalArgumentException(\"MISSING_SNAPSHOT_SOURCE\");\n    this.source = source;\n}\n```\n\nParameter source and instance field source same name. `this.source` receiver field, right-side source constructor argument. Null guard before assignment: valid report always has source reference; invalid null dependency fails early with stable message. New constructor does not call snapshot or make own SurveyRegistry. Dependency injection means object receives dependency from outside instead of creating it itself; no Spring, decorators or magic. Caller explicitly chooses implementation with new and passes it in.\n\nIf field was SurveyRegistry and constructor created `new SurveyRegistry()` internally, report would be tied to empty private registry, existing registered entries visible కావు. If type SurveyStore, report could access writes unnecessarily. Narrow type only read methods exposes. Concrete registry state changes through external writer; report asks current snapshot when used. Test with fixed source later proves decoupling. First implement actual calculation.",
+    "qs": [
+      [
+        176,
+        "Abstraction separates what a component needs from how it is supplied. SurveyInventoryReport declares a SurveySnapshotSource dependency rather than a SurveyRegistry; it calls snapshot() without depending on LinkedHashMap or creating storage. A compatible implementation can be supplied without changing the report, while behavioral contract tests protect substitutes."
+      ],
+      [
+        803,
+        "Tight coupling means a consumer depends on specific implementation details, for example constructing SurveyRegistry internally and accessing its map. Loose coupling means depending on a stable, narrow capability and selecting the implementation externally. The report accepts SurveySnapshotSource by constructor, so a real registry or test source can provide snapshots; it still depends on the documented snapshot contract."
+      ],
+      [
+        1136,
+        "Manual constructor injection: declare a private final field typed as the needed interface, accept that interface in the constructor, reject null, assign this.source = source, and let the caller instantiate and pass the implementation. For example new SurveyInventoryReport(new SurveyRegistry()) after the registry implements SurveyStore, or pass a FixedSnapshotSource in tests. No Spring container is required."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 214,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyInventoryReport.java",
+    "questions": [
+      {
+        "id": 176,
+        "code": "Q0176",
+        "question": "How does abstraction help in achieving loose coupling in a software application?",
+        "answer": "Abstraction separates what a component needs from how it is supplied. SurveyInventoryReport declares a SurveySnapshotSource dependency rather than a SurveyRegistry; it calls snapshot() without depending on LinkedHashMap or creating storage. A compatible implementation can be supplied without changing the report, while behavioral contract tests protect substitutes.",
+        "day": 15,
+        "step": 214,
+        "action": "D015-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java"
+      },
+      {
+        "id": 803,
+        "code": "Q0803",
+        "question": "What is the difference between Loose Coupling and Tight Coupling?",
+        "answer": "Tight coupling means a consumer depends on specific implementation details, for example constructing SurveyRegistry internally and accessing its map. Loose coupling means depending on a stable, narrow capability and selecting the implementation externally. The report accepts SurveySnapshotSource by constructor, so a real registry or test source can provide snapshots; it still depends on the documented snapshot contract.",
+        "day": 15,
+        "step": 214,
+        "action": "D015-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java"
+      },
+      {
+        "id": 1136,
+        "code": "Q1136",
+        "question": "How would you implement Dependency Injection without using a Framework like Spring?",
+        "answer": "Manual constructor injection: declare a private final field typed as the needed interface, accept that interface in the constructor, reject null, assign this.source = source, and let the caller instantiate and pass the implementation. For example new SurveyInventoryReport(new SurveyRegistry()) after the registry implements SurveyStore, or pass a FixedSnapshotSource in tests. No Spring container is required.",
+        "day": 15,
+        "step": 214,
+        "action": "D015-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java"
+      }
+    ]
+  },
+  "D015-A05": {
+    "time": "10:55",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface consumer",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryReport.java",
+    "title": "Calculate inventory image total from one fresh ordered snapshot",
+    "body": "    public long totalImages() {\n        List<AcceptedSurvey> surveys = source.snapshot();\n        long total = 0L;\n        for (AcceptedSurvey survey : surveys) {\n            total += survey.getCount();\n        }\n        return total;\n    }\n}",
+    "te": "Constructor dependency ready, now report method. `public long totalImages()` no arguments; result long. Each invocation first `List<AcceptedSurvey> surveys = source.snapshot();` calls declared method on source reference. At runtime implementing class method runs; this is dynamic dispatch. Store implementation creates independent unmodifiable list, test source can provide fixed list. We call once per report, not once per survey or in loop condition. Therefore one consistent snapshot for this calculation under current sequential scope.\n\n```java\nlong total = 0L;\nfor (AcceptedSurvey survey : surveys) {\n    total += survey.getCount();\n}\nreturn total;\n```\n\n0L long literal. Enhanced for each accepted value; count int from getter. Compound assignment += adds and stores result; long + int promotes int to long (no int-only overflow before assignment). If two int maximums 2,147,483,647 each, total 4,294,967,294 fits long but not int. Empty list loop zero iterations -> 0L. Counts already positive validated at factory; report doesn't revalidate existing accepted metadata. No map size substitution because size records not images.\n\nTrace 10 + 20 = 30. After replacement 12 + 20 = 32. total is local variable each call, no stale cached value, no cumulative double count. Previous snapshot values don't mutate. Scope single-threaded; one snapshot does not guarantee thread safety of underlying map. Next link full caller so compiler checks relationship.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 215,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyInventoryReport.java",
+    "questions": []
+  },
+  "D015-A06": {
+    "time": "11:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java",
+    "title": "Wire a full-store reference and a read-only report into one caller",
+    "body": "package com.atsj.survey.cli;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.service.SurveyStore;\nimport com.atsj.survey.service.SurveyInventoryReport;\n\npublic class RegistryInterfaceDemo {\n    public static void main(String[] args) {\n        SurveyStore store = new SurveyRegistry();\n        SurveyInventoryReport report = new SurveyInventoryReport(store);\n        AcceptedSurvey first = AcceptedSurvey.from(new SurveyRecord(\"SUR-1502\", 10, 100L, 0, 0));\n        AcceptedSurvey second = AcceptedSurvey.from(new SurveyRecord(\"SUR-1501\", 20, 200L, 0, 0));\n        System.out.println(\"Empty inventory=\" + report.totalImages());\n        System.out.println(\"Registered first=\" + store.register(first));\n        System.out.println(\"Registered second=\" + store.register(second));\n        System.out.println(\"Before correction total=\" + report.totalImages());\n        AcceptedSurvey corrected = AcceptedSurvey.from(new SurveyRecord(\"SUR-1502\", 12, 120L, 0, 0));\n        System.out.println(\"Duplicate refused=\" + !store.register(corrected));\n        System.out.println(\"Correction accepted=\" + store.update(corrected));\n        System.out.println(\"After correction total=\" + report.totalImages());\n        System.out.println(\"Stored count=\" + store.find(\"SUR-1502\").getCount());\n        System.out.println(\"Registry size=\" + store.size());\n    }\n}",
+    "te": "ఇప్పుడు consuming CLI లో type declarations read చేయండి. `SurveyStore store = new SurveyRegistry();` left side interface reference, right side concrete object creation. We expect SurveyRegistry to implement contract; currently Day 14 class declaration hasn't been adapted yet. Compiler will require nominal relationship even when public methods names match. Next step compile చేసి real error inspect చేద్దాం; code ఇంకా successful అని claim కాదు.\n\n```java\nSurveyInventoryReport report = new SurveyInventoryReport(store);\n```\n\nConstructor accepts SurveySnapshotSource; SurveyStore extends parent so same reference value can widen implicitly. No new store copy, both writer store and read dependency refer to same underlying instance. report cannot call register through its field type. Store uses register first/second, then report reads 30. Corrected object same ID count 12; println duplicate refused = !store.register(corrected) so true means actual register result false, not duplicate inserted. store.update(corrected) expected true. Report same object instance invoked again to read fresh snapshot, 32. find accesses current accepted value and size 2. \n\nEmpty inventory before registration 0; no null source. Exact same previous update contract retained. We anticipate real compile error because class currently not implements SurveyStore; distinguish type checking from runtime behavior. Once adaptation done, rerun exact compile and execute demo before marking fixed.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 216,
+    "day": 15,
+    "screen": "IntelliJ IDEA / RegistryInterfaceDemo.java",
+    "questions": []
+  },
+  "D015-A07": {
+    "time": "11:50",
+    "app": "PowerShell",
+    "domain": "Interface diagnostics",
+    "path": "career/day-015/setup/01-reproduce-interface.ps1",
+    "title": "Compile the client against the unadapted registry and inspect the type error",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Historical failure: before SurveyRegistry declared implements SurveyStore.\njavac -d packaged/out (Get-ChildItem packaged/src/main/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE",
+    "te": "ఇప్పుడు actual build attempt. PowerShell guided syntax Get-ChildItem ... -Recurse -Filter *.java collects all main source file full paths, javac -d packaged/out outputs class files. $LASTEXITCODE native compiler status. Linux లో standalone javac executable లేదు; JDK compiler module `java -m jdk.compiler/com.sun.tools.javac.Main` used. Source wildcard per package; classpath not needed for full independent source build. \n\nObserved compiler response: RegistryInterfaceDemo.java:11 incompatible types: SurveyRegistry cannot be converted to SurveyStore. Caret new SurveyRegistry expression మీద. Exit code 1. JVM execution stage కాదు, compile stage unsuccessful; do not run stale classes and claim current build works. Class has correct methods already but Java nominal typing makes declaration relationship explicit. Java structural typing లా names match automatically compatible అవ్వదు. \n\nBUG-015-A opens red now. Problem cast తో suppress చేయకూడదు; `(SurveyStore) ...` unsupported actual relationship would not solve. Correct fix existing class explicitly implements interface, methods compatible public signatures; no behavioral changes required. Existing Day 14 compiled code did behave correctly. Current new client is migration failing until class adapts. After code edit compile success and demo evidence needed before green chip.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\npackaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java:11: error: incompatible types: SurveyRegistry cannot be converted to SurveyStore\n        SurveyStore store = new SurveyRegistry();\n                            ^\n1 error\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\npackaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java:11: error: incompatible types: SurveyRegistry cannot be converted to SurveyStore\n        SurveyStore store = new SurveyRegistry();\n                            ^\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 217,
+    "day": 15,
+    "screen": "PowerShell / 01-reproduce-interface.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java",
+        "output": "packaged/src/main/java/com/atsj/survey/cli/RegistryInterfaceDemo.java:11: error: incompatible types: SurveyRegistry cannot be converted to SurveyStore\n        SurveyStore store = new SurveyRegistry();\n                            ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D015-A08": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "title": "Adapt the existing final registry with implements and Override annotations",
+    "body": "public final class SurveyRegistry implements SurveyStore {\n    private final Map<String, AcceptedSurvey> byId = new LinkedHashMap<>();\n    @Override\n    public boolean register(AcceptedSurvey survey) {\n        if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        return byId.putIfAbsent(survey.getId(), survey) == null;\n    }\n    @Override\n    public AcceptedSurvey find(String id) {\n        if (id == null || id.isBlank()) throw new IllegalArgumentException(\"INVALID_ID\");\n        return byId.get(id);\n    }\n    @Override\n    public int size() {\n        return byId.size();\n    }\n    @Override\n    public List<AcceptedSurvey> snapshot() {\n        return List.copyOf(byId.values());\n    }\n    @Override\n    public boolean update(AcceptedSurvey replacement) {\n        if (replacement == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        return byId.replace(replacement.getId(), replacement) != null;\n    }\n}",
+    "te": "Compiler type error root cause resolve చేద్దాం. `public final class SurveyRegistry implements SurveyStore` లో implements explicitly satisfies interface. final class can implement interfaces, cannot be extended. Java class can implement multiple interfaces if needed, but here one full SurveyStore inherits snapshot parent, class must fulfill all five. Interface itself final declare చేయలేం because implementations needed. Class public allows CLI different package use.\n\nExisting method bodies untouched: register putIfAbsent; find exact key; size; snapshot List.copyOf; update replace. Previous guard messages, ordering same. Each method కి @Override annotation now existing blank lines లో add చేశాం (old stable code ranges retained). Compiler validates method signature overrides inherited interface method: name, parameter types, compatible return type and public access. Typo change or missing abstract method means concrete class compile failure. Method body semantics compiler cannot prove correct; regression verifies. \n\nA caller typed SurveyStore is now legal; `SurveySnapshotSource readOnly = store` also legal via extension chain. At runtime same SurveyRegistry object, dispatch from reference to actual implementation. Implementation remains private LinkedHashMap, no public data access. We don't extend a new class or duplicate storage. Next compile and run the previously failing client; code edit alone not sufficient proof, defect stays red until observed success.",
+    "qs": [
+      [
+        179,
+        "No. An interface cannot be declared final, because an interface contract is intended to be implemented or extended. A final concrete class can implement interfaces; SurveyRegistry is final and implements SurveyStore. final prevents subclassing that class, not interface implementation."
+      ],
+      [
+        183,
+        "Use an interface when consumers need a capability contract across potentially unrelated classes; use class inheritance when a true is-a relationship and shared state or behavior justify it. SurveySnapshotSource defines read capability without storage; SurveyRegistry and a fixed test source both implement it. Neither needs to inherit the other’s storage or constructors."
+      ],
+      [
+        148,
+        "Java supports compile-time method overloading and runtime polymorphism through overriding and interface implementations. A reference typed as an interface may hold a compatible concrete object. A call such as source.snapshot() is checked against the declared interface at compile time and dispatched to the concrete implementation at runtime. SurveyStore extends SurveySnapshotSource; SurveyRegistry implements it."
+      ],
+      [
+        150,
+        "Java supports compile-time method overloading and runtime polymorphism through overriding and interface implementations. A reference typed as an interface may hold a compatible concrete object. A call such as source.snapshot() is checked against the declared interface at compile time and dispatched to the concrete implementation at runtime. SurveyStore extends SurveySnapshotSource; SurveyRegistry implements it."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 218,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyRegistry.java",
+    "questions": [
+      {
+        "id": 179,
+        "code": "Q0179",
+        "question": "Can an Interface be declared final?",
+        "answer": "No. An interface cannot be declared final, because an interface contract is intended to be implemented or extended. A final concrete class can implement interfaces; SurveyRegistry is final and implements SurveyStore. final prevents subclassing that class, not interface implementation.",
+        "day": 15,
+        "step": 218,
+        "action": "D015-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      },
+      {
+        "id": 183,
+        "code": "Q0183",
+        "question": "Can you provide examples of when to use an interface versus when to extend a class?",
+        "answer": "Use an interface when consumers need a capability contract across potentially unrelated classes; use class inheritance when a true is-a relationship and shared state or behavior justify it. SurveySnapshotSource defines read capability without storage; SurveyRegistry and a fixed test source both implement it. Neither needs to inherit the other’s storage or constructors.",
+        "day": 15,
+        "step": 218,
+        "action": "D015-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      },
+      {
+        "id": 148,
+        "code": "Q0148",
+        "question": "How does Java achieve polymorphism?",
+        "answer": "Java supports compile-time method overloading and runtime polymorphism through overriding and interface implementations. A reference typed as an interface may hold a compatible concrete object. A call such as source.snapshot() is checked against the declared interface at compile time and dispatched to the concrete implementation at runtime. SurveyStore extends SurveySnapshotSource; SurveyRegistry implements it.",
+        "day": 15,
+        "step": 218,
+        "action": "D015-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+        "answerGroup": 148
+      },
+      {
+        "id": 150,
+        "code": "Q0150",
+        "question": "Can you tell me how Java implements polymorphism?",
+        "answer": "Java supports compile-time method overloading and runtime polymorphism through overriding and interface implementations. A reference typed as an interface may hold a compatible concrete object. A call such as source.snapshot() is checked against the declared interface at compile time and dispatched to the concrete implementation at runtime. SurveyStore extends SurveySnapshotSource; SurveyRegistry implements it.",
+        "day": 15,
+        "step": 218,
+        "action": "D015-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+        "answerGroup": 148
+      }
+    ]
+  },
+  "D015-A09": {
+    "time": "13:25",
+    "app": "PowerShell",
+    "domain": "Interface diagnostics",
+    "path": "career/day-015/setup/02-run-interface.ps1",
+    "title": "Recompile and execute the interface-based registry and inventory workflow",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -d packaged/out (Get-ChildItem packaged/src/main/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.RegistryInterfaceDemo\n$LASTEXITCODE",
+    "te": "ఇప్పుడు same compilation command retry చేశాం after implements addition and @Override checks. Actual response no stdout/stderr, exit 0: prior incompatible types error no longer present. Then Java launcher `java -cp packaged/out com.atsj.survey.cli.RegistryInterfaceDemo` package-qualified main name, classpath compiled root. Exit 0. BUG-015-A closes at this exact verified action 219, not at source edit. \n\nOutput interpretation line by line: empty inventory=0 because snapshot empty. Registered first/second=true, two entries inserted. Before correction total=30 (10+20). Duplicate refused=true because !false; original remains. Correction accepted=true existing key replacement. After correction total=32 (12+20); stored count=12 and Registry size=2. Report object same, no new constructor, each invocation reads current accepted snapshot. \n\nThis proves interface assignment and runtime behavior across both capabilities. It doesn't prove alternative implementation substitution or int boundary yet. Could still be a hidden hard dependency on concrete class inside report. Need test-only independent implementation of narrow contract, then report with both sources. Existing update and equality baseline check also re-run after tests. Real command evidence included, PowerShell guide not executed.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.RegistryInterfaceDemo\nEmpty inventory=0\nRegistered first=true\nRegistered second=true\nBefore correction total=30\nDuplicate refused=true\nCorrection accepted=true\nAfter correction total=32\nStored count=12\nRegistry size=2\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.RegistryInterfaceDemo\nEmpty inventory=0\nRegistered first=true\nRegistered second=true\nBefore correction total=30\nDuplicate refused=true\nCorrection accepted=true\nAfter correction total=32\nStored count=12\nRegistry size=2\nExit code: 0",
+    "verified": true,
+    "step": 219,
+    "day": 15,
+    "screen": "PowerShell / 02-run-interface.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.RegistryInterfaceDemo",
+        "output": "Empty inventory=0\nRegistered first=true\nRegistered second=true\nBefore correction total=30\nDuplicate refused=true\nCorrection accepted=true\nAfter correction total=32\nStored count=12\nRegistry size=2",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D015-A10": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
+    "title": "Create a test-only fixed snapshot implementation and assertion helpers",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic class SurveyInterfaceTest {\n    private static int passed;\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static AcceptedSurvey survey(String id, int count) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, 0L, 0, 0));\n    }\n\n    // Test-only implementation of the read capability, not a writable store.\n    private static final class FixedSnapshotSource implements SurveySnapshotSource {\n        private final List<AcceptedSurvey> values;\n        private int calls;\n\n        private FixedSnapshotSource(List<AcceptedSurvey> values) {\n            this.values = List.copyOf(values);\n        }\n\n        @Override\n        public List<AcceptedSurvey> snapshot() {\n            calls++;\n            return values;\n        }\n    }",
+    "te": "New test class లో existing check helper pattern familiar: boolean condition false => AssertionError, else passed count and label. survey(...) helper accepted raw via factory; bytes zero allowed, coordinates valid. New concept test double: real registry setup అవసరం లేకుండా report expected input control చేయడం. \n\n```java\nprivate static final class FixedSnapshotSource implements SurveySnapshotSource {\n    private final List<AcceptedSurvey> values;\n    private int calls;\n    ...\n}\n```\n\nThis is a nested class inside test class. private means enclosing test only uses it; static nested type doesn't require enclosing SurveyInterfaceTest instance (static main can create directly). final prohibits subclass; implements narrow interface only, not SurveyStore. Constructor copies supplied list with List.copyOf, guaranteeing unmodifiable stored snapshot. Immutable AcceptedSurvey values, no writer operations. `calls` starts zero by default for instance int. snapshot override increments calls and returns immutable values. Counter measures how many times report reads data, not real registry count; return type List<AcceptedSurvey>. \n\nThis isn't another production store and shouldn't fake register/update methods. Only snapshot contract needed. If report constructor required concrete SurveyRegistry, new FixedSnapshotSource could not pass, making coupling apparent. Test double lets us verify report in isolation using 7+11 and overflow boundary. Next real store contract test and same report behavior.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 220,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyInterfaceTest.java",
+    "questions": []
+  },
+  "D015-A11": {
+    "time": "14:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
+    "title": "Verify the full and read-only references observe the same registry state",
+    "body": "    public static void main(String[] args) {\n        SurveyStore store = new SurveyRegistry();\n        SurveySnapshotSource readOnly = store;\n        SurveyInventoryReport report = new SurveyInventoryReport(readOnly);\n        check(store.size() == 0 && readOnly.snapshot().isEmpty(), \"empty store through interface\");\n        check(report.totalImages() == 0L, \"empty inventory reports zero\");\n        AcceptedSurvey first = survey(\"SUR-1502\", 10);\n        AcceptedSurvey second = survey(\"SUR-1501\", 20);\n        check(store.register(first) && store.register(second), \"register through interface\");\n        check(store.find(new String(\"SUR-1502\")) == first, \"exact ID lookup through interface\");\n        check(report.totalImages() == 30L, \"real inventory sum\");\n        List<AcceptedSurvey> before = readOnly.snapshot();\n        AcceptedSurvey replacement = survey(\"SUR-1502\", 12);\n        check(!store.register(replacement), \"interface preserves insert-only rule\");\n        check(store.update(replacement), \"interface accepts existing correction\");\n        check(report.totalImages() == 32L, \"existing report reads fresh snapshot after update\");\n        check(store.find(\"SUR-1502\") == replacement && store.size() == 2, \"updated value and same size\");\n        check(before.get(0) == first && readOnly.snapshot().get(0) == replacement,\n                \"old snapshot retains old value\");\n        check(readOnly.snapshot().get(1) == second, \"first-registration order retained\");\n        check(!store.update(survey(\"SUR-1599\", 1)) && store.find(\"SUR-1599\") == null,\n                \"missing correction does not insert\");\n        check(report.totalImages() == 32L, \"rejected change leaves inventory intact\");",
+    "te": "Test real implementation via declared interfaces. `SurveyStore store = new SurveyRegistry(); SurveySnapshotSource readOnly = store;` second assignment is reference widening, not cloning. Both point to same object, different accessible method sets. Report takes readOnly, never needs register. First check empty size/snapshot and total zero. Register values 10/20, find via distinct String same text compares reference to first object, report sum 30. \n\nCapture readOnly.snapshot before update. Register corrected false, update true, existing report.totalImages() returns 32. find returns replacement ref and size remains 2. `before.get(0) == first && readOnly.snapshot().get(0) == replacement` tests independent old membership/value, no alias mutation. Next index second same order. Missing update false && find null; report still 32. These assertions reuse specific prior contract via new interface reference, not mark day 13/14 concepts newly learned.\n\nFocus on abstraction preserving observable behavior: type adaptation shouldn't silently change business semantics. Report does not cache stale total and doesn't create separate registry. Runtime output follows same path through interface methods. Now alternate read-only source verifies substitute input without needing writer operations.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 221,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyInterfaceTest.java",
+    "questions": []
+  },
+  "D015-A12": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Interface verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java",
+    "title": "Test alternate source substitution, snapshot call count and long range",
+    "body": "        FixedSnapshotSource stub = new FixedSnapshotSource(\n                List.of(survey(\"SUR-A\", 7), survey(\"SUR-B\", 11)));\n        SurveyInventoryReport testReport = new SurveyInventoryReport(stub);\n        check(stub.calls == 0, \"constructor does not read data\");\n        check(testReport.totalImages() == 18L, \"report accepts a different snapshot implementation\");\n        check(stub.calls == 1, \"one snapshot per report invocation\");\n        check(testReport.totalImages() == 18L && stub.calls == 2, \"second invocation takes a fresh snapshot\");\n        check(new SurveyInventoryReport(new FixedSnapshotSource(List.of())).totalImages() == 0L,\n                \"empty read-only source\");\n        FixedSnapshotSource large = new FixedSnapshotSource(\n                List.of(survey(\"SUR-C\", Integer.MAX_VALUE), survey(\"SUR-D\", Integer.MAX_VALUE)));\n        check(new SurveyInventoryReport(large).totalImages() == 4294967294L,\n                \"long total avoids int overflow\");\n        try {\n            new SurveyInventoryReport(null);\n            throw new AssertionError(\"Expected missing snapshot source\");\n        } catch (IllegalArgumentException e) {\n            check(\"MISSING_SNAPSHOT_SOURCE\".equals(e.getMessage()), \"null dependency rejected\");\n        }\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Create FixedSnapshotSource using `List.of(survey(\"SUR-A\", 7), survey(\"SUR-B\", 11))`; List.of factory creates unmodifiable list (no null elements). New SurveyInventoryReport(stub) legal because stub implements read interface. Same report class as real registry; no special test branch. `stub.calls == 0` constructor must not read snapshot before total invoked. total=18, calls=1: exactly one snapshot per calculation. Repeated call total=18 and calls=2: fresh snapshot on next invocation rather than cache. Fixed source data stays same deliberately; real registry test proves changes visible.\n\n```java\ncheck(new SurveyInventoryReport(large).totalImages() == 4294967294L,\n        \"long total avoids int overflow\");\n```\n\nlarge holds two AcceptedSurvey counts Integer.MAX_VALUE = 2,147,483,647, valid count positive. Expected combined long exact 4,294,967,294. Suffix L tells compiler literal long, cannot fit int. Test catches wrong int accumulator even if returned long (would already overflow). Empty List.of inferred type by constructor, total zero. null report dependency constructor must throw expected IllegalArgumentException with stable code. \n\nFull test proves substitution of narrow capability and correct aggregation, not general equivalence of two writable stores. Concrete behavior comes from implementation object. Next compile and run 20 explicit assertions, actual stdout shows labels.",
+    "qs": [
+      [
+        149,
+        "For an inventory report, the same SurveyInventoryReport can consume snapshots from a live in-memory SurveyRegistry or a test-only FixedSnapshotSource. The caller supplies one implementation of SurveySnapshotSource. The report invokes snapshot() and totals the counts without changing its own implementation; this is runtime polymorphism applied to a practical reporting workflow."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 222,
+    "day": 15,
+    "screen": "IntelliJ IDEA / SurveyInterfaceTest.java",
+    "questions": [
+      {
+        "id": 149,
+        "code": "Q0149",
+        "question": "Can you provide a real-life example where polymorphism is beneficial?",
+        "answer": "For an inventory report, the same SurveyInventoryReport can consume snapshots from a live in-memory SurveyRegistry or a test-only FixedSnapshotSource. The caller supplies one implementation of SurveySnapshotSource. The report invokes snapshot() and totals the counts without changing its own implementation; this is runtime polymorphism applied to a practical reporting workflow.",
+        "day": 15,
+        "step": 222,
+        "action": "D015-A12",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInterfaceTest.java"
+      }
+    ]
+  },
+  "D015-A13": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Interface verification",
+    "path": "career/day-015/setup/03-interface-tests.ps1",
+    "title": "Compile and run the 20 interface and inventory assertions",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -cp packaged/out -d packaged/out (Get-ChildItem packaged/src/test/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest\n$LASTEXITCODE",
+    "te": "Time to execute test code, not just read it. `-cp packaged/out` main bytecode available to compiler, `-d packaged/out` compiled test classes go into matching package folders. Test root wildcard service/*.java builds all service tests; Linux actual compiler module equivalent, no stdout/stderr and exit 0. Then java -cp packaged/out with full SurveyInterfaceTest name executes main. Each assertion helper checks behavior; failure would throw AssertionError and stop with nonzero exit.\n\nActual 20 checks passed. First group empty/register/find/total and existing correction through interface, old snapshot, order, missing update, unchanged report. Second group constructor no read, alternative source accepted, one snapshot per call, empty source, long total, null dependency. Important new evidence: report is genuinely coupled only to read capability, reference assignment alone isn't enough — both runtime implementations work. \n\nA passed boundary with long avoids silent int overflow; previous day's equals/hash remains outside this new feature but must pass regression. New test-only stub isn't verified full writable implementation; exact claim only snapshot contract consumer. Next execute prior packaged tests plus historical core suites. Learner assessment not automatic.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 223,
+    "day": 15,
+    "screen": "PowerShell / 03-interface-tests.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest",
+        "output": "PASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D015-A14": {
+    "time": "15:55",
+    "app": "PowerShell",
+    "domain": "Interface verification",
+    "path": "career/day-015/setup/04-regression.ps1",
+    "title": "Re-run prior registry, equality, routing, intake and historical test suites",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\nforeach ($test in @(\"SurveyUpdateEqualityTest\", \"SurveyRegistryTest\", \"RoutingServiceTest\", \"ExternalIntakeServiceTest\")) {\n    java -cp packaged/out \"com.atsj.survey.service.$test\"\n    $LASTEXITCODE\n}\njavac -d out (Get-ChildItem src -Filter *.java).FullName\n$LASTEXITCODE\nforeach ($test in @(\"AcceptedSurveyTest\", \"BatchSubmissionTest\", \"FullSurveyBatchTest\", \"RoutePolicyTest\", \"SubmissionTest\", \"SurveyBatchTest\", \"SurveyValidationTest\", \"TypedSubmissionTest\")) {\n    java -cp out $test\n    $LASTEXITCODE\n}",
+    "te": "ఇప్పుడు main SurveyRegistry declaration changed; method bodies same అయినా existing clients still use concrete type. Need evidence all previous paths still compile and run. Four packaged suites run against today's compiled classes: SurveyUpdateEqualityTest 32, SurveyRegistryTest 21, RoutingServiceTest 11, ExternalIntakeServiceTest 19 = 83. This retains Day 14 equality/hash contract and correction semantics, Day 13 collection behavior, earlier routes and error handling. \n\nHistorical un-packaged Java src separate; compile `-d out src/*.java` with JDK compiler module; no output exit 0. Eight original test mains via `java -cp out TestName` return 94 checks. Total 83+94=177 prior checks, with today's 20 = 197. Actual command outputs and exit status below. PowerShell equivalent foreach uses array of test class names, each native exit captured; no real Windows claims. \n\nWhy both? Interface API evolution should preserve compatible concrete callers; packaged tests actual verify. Historical source files remain unchanged. Earlier source history and 210 original replay IDs preserved. This is quality regression for tested contract, not database performance/concurrency proof. Next independent practice and review, then file input assignment.\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n```\n\n```text\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 224,
+    "day": 15,
+    "screen": "PowerShell / 04-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest",
+        "output": "PASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyRegistryTest",
+        "output": "PASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest",
+        "output": "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest",
+        "output": "PASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D015-A15": {
+    "time": "16:25",
+    "app": "Workspace",
+    "domain": "Interface design",
+    "path": "career/day-015/02-practice.md",
+    "title": "Practice type substitution and snapshot reporting independently",
+    "body": "# Independent practice — interface substitution\nDeclare a SurveyStore reference assigned to a SurveyRegistry; create a SurveySnapshotSource reference to the same object.\nUse the store to register two nonalphabetical IDs and correct one accepted survey. Verify report total, size, exact lookup and old snapshot.\nTry calling update through the read-only reference in a separate scratch file; inspect the compiler error, then use the full store reference.\nImplement your own test-only snapshot source using a fixed unmodifiable list; supply it to the same report constructor and predict the result.\nTest an empty source, a null source and two Integer.MAX_VALUE counts. Compare the command responses with your predictions before assessment.",
+    "te": "Independent exercise: choose different IDs and counts (e.g. SUR-42 count 4, SUR-11 count 6). `SurveyStore store = new SurveyRegistry(); SurveySnapshotSource readOnly = store;` pass readOnly to report. Predict 10, correct SUR-42 count 8, predict 14 while old snapshot still 4. Verify missing update false, size and order unchanged. Do not assume red negative example from prior replay covers your new code. \n\nIn a separate scratch source, try calling `readOnly.update(...)`. Compiler will reject method not in declared type (prediction; execute yourself and inspect actual diagnostic). Then use full store typed reference instead; don't cast to defeat capability. Explain compile-time type vs runtime object. Build own FixedSnapshotSource implementing only snapshot, input 3 accepted values; same report class receives it. Predict sum, empty result, long boundary. Test null guard and count snapshot calls. \n\nAs you work, explain why interface method signatures alone do not enforce business rules; tests prove behavior. Constructor injection means caller owns dependency selection, not necessarily framework. A read-only reference is not a frozen registry; external write visible on next snapshot. Record actual commands, stdout, exit status, then mark My Experience only after independent proof.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 225,
+    "day": 15,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D015-A16": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Interface design",
+    "path": "career/day-015/03-handover.md",
+    "title": "Record interface adoption evidence and the next file-input assignment",
+    "body": "# Day 015 handover\nSurveySnapshotSource exposes ordered unmodifiable snapshots; SurveyStore extends it with exact-ID registry operations.\nSurveyRegistry implements both capabilities through the full interface; existing methods retain their behavior.\nSurveyInventoryReport takes a read capability via its constructor and totals one fresh snapshot using long.\nPre-adaptation client failed compilation; explicit implementation corrected it. The corrected demo printed 0, 30 and 32 images for empty, registered and corrected state.\n20 new assertions and 177 prior checks passed (197 total); test-only fixed source proves report substitution, not a second writable store.\nM07 interface evidence added; file input remains outstanding. M06 and advanced-phase prerequisites remain open.\nNext: safe local manifest file input, resource ownership and per-row validation; no change to registry semantics.\nLearner assessment pending.",
+    "te": "Day 15 chain recap: Day 14 registry already validated exact-ID replacement and full value equality. Today interface split distinguishes read snapshot from full store. SurveyStore extends SurveySnapshotSource; SurveyRegistry explicitly implements, no existing method behavior rewrite. Pre-adaptation client failed compile with incompatible types, corrected build/CLI exit 0: totals 0/30/32, duplicate refused true, update true, same size. BUG-015-A verified at step 219. \n\nReport constructor takes read capability; totalImages reads one fresh snapshot and sums long. Separate test-only FixedSnapshotSource proves caller works without real registry; 20 new assertions pass, 177 prior pass, 197 total. No storage/persistence/threads introduced. M07 interfaces evidence extends equality and collections; local file input remains. M06 formal build tooling open; do not automatically mark advanced milestones verified. \n\nNext assignment: reading local survey manifest file into raw records, resource closure, line-specific diagnostics and per-row validation via existing factory. Must preserve existing checked error contract and avoid silently accepting malformed rows. For now complete independent exercise, explain interface reference, injection and runtime dispatch. Review question answers and competency checklist, but learner level not assessed automatically. Verification file contains actual command-by-command evidence.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 226,
+    "day": 15,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.
