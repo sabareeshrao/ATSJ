@@ -1,0 +1,17 @@
+# Bug status footer
+
+Status reflects the current replay step, not the final state. Red is open/unverified; green appears at the verified correction step. During an open defect or closure, a status-only panel may appear without repeating earlier messages. The Day 001 class-name problem is reproduced and corrected within step 13, so the end-of-step chip is green. Expected validation rejections are not bugs. Negative examples are intentionally isolated.
+
+| ID | Issue | Reproduced at | Verified at | Evidence |
+|---|---|---:|---:|---|
+| BUG-001-A | Launcher class name mismatch | [13](https://sabareeshrao.github.io/ATSJ/#step=13&rv=5) | [13](https://sabareeshrao.github.io/ATSJ/#step=13&rv=5) | java -cp out SurveyDiagnostic succeeded in the same step |
+| BUG-002-A | Primitive cannot store null | [24](https://sabareeshrao.github.io/ATSJ/#step=24&rv=5) | [27](https://sabareeshrao.github.io/ATSJ/#step=27&rv=5) | SurveyTypeChecks ran with optional: null |
+| BUG-003-A | NaN accepted by validator | [35](https://sabareeshrao.github.io/ATSJ/#step=35&rv=5) | [40](https://sabareeshrao.github.io/ATSJ/#step=40&rv=5) | SurveyValidationTest passed NaN regression |
+| BUG-005-A | Null record dereference | [63](https://sabareeshrao.github.io/ATSJ/#step=63&rv=5) | [68](https://sabareeshrao.github.io/ATSJ/#step=68&rv=5) | FullSurveyBatchTest passed missing record and corrected demo continued |
+| BUG-006-A | Private field access | [74](https://sabareeshrao.github.io/ATSJ/#step=74&rv=5) | [76](https://sabareeshrao.github.io/ATSJ/#step=76&rv=5) | AcceptedSurveyDemo compiled and ran with getters |
+| BUG-007-A | Return-type-only overload | [92](https://sabareeshrao.github.io/ATSJ/#step=92&rv=5) | [95](https://sabareeshrao.github.io/ATSJ/#step=95&rv=5) | ReturnTypeDemo compiled and ran |
+| BUG-007-B | Ambiguous null overload | [92](https://sabareeshrao.github.io/ATSJ/#step=92&rv=5) | [95](https://sabareeshrao.github.io/ATSJ/#step=95&rv=5) | ExplicitNullDemo compiled and ran |
+| BUG-008-A | Varargs parameter not last | [104](https://sabareeshrao.github.io/ATSJ/#step=104&rv=5) | [106](https://sabareeshrao.github.io/ATSJ/#step=106&rv=5) | VarargsOrderDemo compiled and ran |
+| BUG-009-A | String passed to enum parameter | [121](https://sabareeshrao.github.io/ATSJ/#step=121&rv=5) | [123](https://sabareeshrao.github.io/ATSJ/#step=123&rv=5) | TypedSubmissionDemo compiled and ran |
+| BUG-010-A | MANUAL routed to BULK | [130](https://sabareeshrao.github.io/ATSJ/#step=130&rv=5) | [132](https://sabareeshrao.github.io/ATSJ/#step=132&rv=5) | RouteStatement produced all three correct routes |
+| BUG-010-B | Non-exhaustive switch expression | [134](https://sabareeshrao.github.io/ATSJ/#step=134&rv=5) | [137](https://sabareeshrao.github.io/ATSJ/#step=137&rv=5) | RouteDemo compiled and printed every route |

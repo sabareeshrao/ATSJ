@@ -27,3 +27,7 @@ Thirteen Linux command responses, including one intentional compiler failure, it
 ## Day 009
 
 Twelve observed Linux command responses including the incompatible enum-argument diagnostic, corrected calls, 17 new and 44 previous assertions. [Actual outputs](../career/day-009/VERIFICATION.md).
+
+## Day 010
+
+Nine observed commands, one semantic failure and one compiler failure, verified corrections and 12 new assertions. Earlier full suites not rerun. [Evidence](../career/day-010/VERIFICATION.md).

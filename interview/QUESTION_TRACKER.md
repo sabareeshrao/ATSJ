@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 93 introduced, 2215 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 100 introduced, 2208 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -142,6 +142,18 @@ Status: 93 introduced, 2215 unmapped, 0 learner-verified. A mapped question is n
 | Q0242 | Can you tell me the advantages of Enum over constants? | 115 | Introduced; practice pending |
 | Q2072 | What is an enum in Java, and how is it different from a set of constants? | 115 | Introduced; practice pending |
 | Q0248 | Have you worked with Enum in your project? | 119 | Introduced; practice pending |
+
+## Day 010
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2010 | How does a switch statement work in Java? | 129 | Introduced; practice pending |
+| Q2011 | What data types can be used in a traditional switch statement? | 129 | Introduced; practice pending |
+| Q2012 | What is fall-through in a switch statement, and when can it happen? | 129 | Introduced; practice pending |
+| Q2013 | Why is break commonly used inside a traditional switch statement? | 129 | Introduced; practice pending |
+| Q2256 | What is a switch expression, and how does it differ from a traditional switch statement? | 133 | Introduced; practice pending |
+| Q2258 | What are arrow labels in modern switch syntax? | 133 | Introduced; practice pending |
+| Q2257 | What is the yield keyword in a switch expression? | 135 | Introduced; practice pending |
 
 Remaining questions are retained in [question-status.json](question-status.json); do not assign arbitrary days or mark mastery without evidence.
 

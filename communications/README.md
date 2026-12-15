@@ -35,3 +35,6 @@ Replay version 5: file-opening and action steps merged. Communications use the c
 - [Day 008](day-008.md) — 8 records
 
 - [Day 009](day-009.md) — 8 records
+
+- [Day 010](day-010.md) — 9 records
+- [Bug status registry](BUG_STATUS.md)
