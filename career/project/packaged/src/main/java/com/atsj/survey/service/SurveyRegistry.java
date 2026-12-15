@@ -1,0 +1,28 @@
+package com.atsj.survey.service;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import com.atsj.survey.domain.AcceptedSurvey;
+
+public final class SurveyRegistry {
+    private final Map<String, AcceptedSurvey> byId = new LinkedHashMap<>();
+
+    public boolean register(AcceptedSurvey survey) {
+        if (survey == null) throw new IllegalArgumentException("MISSING_ACCEPTED_SURVEY");
+        return byId.putIfAbsent(survey.getId(), survey) == null;
+    }
+
+    public AcceptedSurvey find(String id) {
+        if (id == null || id.isBlank()) throw new IllegalArgumentException("INVALID_ID");
+        return byId.get(id);
+    }
+
+    public int size() {
+        return byId.size();
+    }
+
+    public List<AcceptedSurvey> snapshot() {
+        return List.copyOf(byId.values());
+    }
+}

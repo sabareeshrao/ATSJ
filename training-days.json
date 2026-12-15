@@ -130,5 +130,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 8
+  },
+  {
+    "day": 13,
+    "title": "Collection-based survey registry foundations",
+    "start": 178,
+    "end": 194,
+    "actions": 17,
+    "questions": 9,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

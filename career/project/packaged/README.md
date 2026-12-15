@@ -9,3 +9,7 @@ Compile from career/project with a JDK; the actual reference compiler and output
 ## Day 012 extension
 
 Add error/SurveyInputException, ExternalIntakeService and IntakeDemo without altering Day 011 source. Recover per item only at CLI, preserve known parser cause, and return stable input error codes. Negative fixtures excluded from main compilation. See [actual reference evidence](../../day-012/VERIFICATION.md).
+
+## Day 013 extension
+
+Add SurveyRegistry and RegistryDemo, storing immutable AcceptedSurvey objects by exact ID in LinkedHashMap. Insert-only duplicate rejection, lookup and unmodifiable ordered snapshots; no persistence or update API yet. See [actual reference evidence](../../day-013/VERIFICATION.md).

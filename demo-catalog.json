@@ -1414,5 +1414,141 @@
     "path": "career/day-012/03-handover.md",
     "day": 12,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the in-memory survey registry contract",
+    "step": 178,
+    "path": "career/day-013/01-contract.md",
+    "day": 13,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Reproduce a silent-overwrite design using Map.put",
+    "step": 179,
+    "path": "career/project/packaged/fixtures/OverwriteRegistryDraft.java",
+    "day": 13,
+    "time": "09:25"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and expose the duplicate replacement defect",
+    "step": 180,
+    "path": "career/day-013/setup/01-reproduce-overwrite.ps1",
+    "day": 13,
+    "time": "09:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Introduce typed, instance-owned LinkedHashMap storage",
+    "step": 181,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "day": 13,
+    "time": "10:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement duplicate-safe registration with putIfAbsent",
+    "step": 182,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "day": 13,
+    "time": "10:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add exact ID lookup and size without exposing storage",
+    "step": 183,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "day": 13,
+    "time": "11:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Return an independent unmodifiable ordered List snapshot",
+    "step": 184,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "day": 13,
+    "time": "11:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise unique and duplicate registration by ID",
+    "step": 185,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java",
+    "day": 13,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compare a missing lookup and an earlier snapshot to new registry state",
+    "step": 186,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java",
+    "day": 13,
+    "time": "13:25"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute the corrected duplicate-safe registry flow",
+    "step": 187,
+    "path": "career/day-013/setup/02-run-registry.ps1",
+    "day": 13,
+    "time": "13:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define registry assertions and valid-survey fixture helper",
+    "step": 188,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java",
+    "day": 13,
+    "time": "14:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test ID-value equality, duplicate preservation and invalid lookup inputs",
+    "step": 189,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java",
+    "day": 13,
+    "time": "14:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test list ordering, snapshot isolation and mutation rejection",
+    "step": 190,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java",
+    "day": 13,
+    "time": "15:05"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and run all registry contract assertions",
+    "step": 191,
+    "path": "career/day-013/setup/03-registry-tests.ps1",
+    "day": 13,
+    "time": "15:30"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Re-run packaged and historical core Java regression suites",
+    "step": 192,
+    "path": "career/day-013/setup/04-regression.ps1",
+    "day": 13,
+    "time": "15:55"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice collection selection and state traces independently",
+    "step": 193,
+    "path": "career/day-013/02-practice.md",
+    "day": 13,
+    "time": "16:25"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record registry acceptance evidence and next engineering assignment",
+    "step": 194,
+    "path": "career/day-013/03-handover.md",
+    "day": 13,
+    "time": "17:00"
   }
 ]

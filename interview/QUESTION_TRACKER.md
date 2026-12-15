@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 113 introduced, 2195 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 122 introduced, 2186 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -191,3 +191,17 @@ Day 009 shared answer: Q0242/Q2072.
 | Q0268 | How does a try-catch block work in Java, and what is the purpose of the finally block? | 170 | Introduced; practice pending |
 
 Day 012 shared answer: Q0263/Q0268.
+
+## Day 013
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0304 | Can you explain the concept of the Java Collection Framework? | 178 | Introduced; practice pending |
+| Q0375 | What happens internally when you put a key into a HashMap that already exists? | 179 | Introduced; practice pending |
+| Q0428 | What are the benefits of using Generics in Java? | 181 | Introduced; practice pending |
+| Q0299 | You need to store large data, preserve insertion order and perform fast lookups. Which collection would you choose and why? | 181 | Introduced; practice pending |
+| Q0311 | How does polymorphism benefit the Java Collections Framework? | 181 | Introduced; practice pending |
+| Q0361 | Why should we use immutable objects as keys in a Map? | 182 | Introduced; practice pending |
+| Q0386 | What's the usage of Map in your project? | 183 | Introduced; practice pending |
+| Q0307 | What is the difference between a Sorted Collection and an Ordered Collection? | 184 | Introduced; practice pending |
+| Q0362 | Why is HashMap not ordered like LinkedHashMap? | 184 | Introduced; practice pending |

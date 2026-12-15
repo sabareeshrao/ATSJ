@@ -1,0 +1,101 @@
+[
+  {
+    "id": 304,
+    "code": "Q0304",
+    "question": "Can you explain the concept of the Java Collection Framework?",
+    "answer": "The Java Collections Framework provides reusable interfaces, concrete implementations and algorithms for representing and processing groups of objects. List represents an ordered indexed sequence, Set represents unique elements, and Map associates unique keys with values; Map belongs to the framework but is not a Collection subtype. Our registry uses a Map for ID lookup and returns a List for ordered reporting.",
+    "day": 13,
+    "step": 178,
+    "action": "D013-A01",
+    "status": "introduced",
+    "evidence": "career/day-013/01-contract.md"
+  },
+  {
+    "id": 375,
+    "code": "Q0375",
+    "question": "What happens internally when you put a key into a HashMap that already exists?",
+    "answer": "For an existing equal key, a HashMap locates the corresponding mapping using the key hash and equality and replaces its value; put returns the old value and the number of mappings does not increase. LinkedHashMap inherits this logical behavior. Our fixture visibly changes count 10 to 99 without changing size, so registration must not use unconditional put.",
+    "day": 13,
+    "step": 179,
+    "action": "D013-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/fixtures/OverwriteRegistryDraft.java"
+  },
+  {
+    "id": 428,
+    "code": "Q0428",
+    "question": "What are the benefits of using Generics in Java?",
+    "answer": "Generics parameterize a Java type with type arguments, providing compile-time type checking, type-safe retrieval without explicit casts and reusable code. Map<String, AcceptedSurvey> restricts keys and values to the intended types; <> lets the compiler infer type arguments from context.",
+    "day": 13,
+    "step": 181,
+    "action": "D013-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 299,
+    "code": "Q0299",
+    "question": "You need to store large data, preserve insertion order and perform fast lookups. Which collection would you choose and why?",
+    "answer": "For data that fits in memory, LinkedHashMap is suitable when unique-key lookup is frequent and first insertion order must be preserved. Its hash-based lookup is expected constant time with well-distributed hashes; it uses extra memory for linked ordering, is not sorted and is not thread-safe. Large data beyond memory needs a different storage approach.",
+    "day": 13,
+    "step": 181,
+    "action": "D013-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 311,
+    "code": "Q0311",
+    "question": "How does polymorphism benefit the Java Collections Framework?",
+    "answer": "A variable typed as an interface such as Map<String, AcceptedSurvey> can hold any compatible implementation, including LinkedHashMap. Calls use the common interface contract; choose the implementation for ordering/performance needs. Replacing implementations still requires respecting the business contract.",
+    "day": 13,
+    "step": 181,
+    "action": "D013-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 361,
+    "code": "Q0361",
+    "question": "Why should we use immutable objects as keys in a Map?",
+    "answer": "Immutable Map keys keep the equality and hashCode inputs stable after insertion. If fields used for equality/hashing change, lookup may fail even when the same object reference still exists in the map. String IDs are immutable and use content equality; the registry does not use mutable survey objects as keys.",
+    "day": 13,
+    "step": 182,
+    "action": "D013-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 386,
+    "code": "Q0386",
+    "question": "What's the usage of Map in your project?",
+    "answer": "In this ATSJ learning project the Map associates a stable String survey ID with an immutable AcceptedSurvey. register uses putIfAbsent to refuse duplicate IDs, find uses get for direct lookup, size counts mappings, and an ordered List snapshot supports display without exposing the mutable map.",
+    "day": 13,
+    "step": 183,
+    "action": "D013-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 307,
+    "code": "Q0307",
+    "question": "What is the difference between a Sorted Collection and an Ordered Collection?",
+    "answer": "An ordered collection has a defined traversal sequence, such as first insertion order in a LinkedHashMap. A sorted collection imposes a comparison order, such as key order in a TreeMap. Registering SUR-902 before SUR-901 demonstrates insertion order is not alphabetical sorting.",
+    "day": 13,
+    "step": 184,
+    "action": "D013-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  },
+  {
+    "id": 362,
+    "code": "Q0362",
+    "question": "Why is HashMap not ordered like LinkedHashMap?",
+    "answer": "HashMap does not promise an iteration sequence. LinkedHashMap maintains a linked order among its entries in addition to the hash table, normally preserving insertion order (or access order when explicitly configured). This registry uses the default insertion ordering.",
+    "day": 13,
+    "step": 184,
+    "action": "D013-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+  }
+]

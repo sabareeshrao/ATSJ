@@ -5717,6 +5717,552 @@ window.ATSJ_DEMO={
     "day": 12,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D013-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Registry design",
+    "path": "career/day-013/01-contract.md",
+    "title": "Define the in-memory survey registry contract",
+    "body": "# Day 013 — Survey registry acceptance contract\nRegister only AcceptedSurvey objects; invalid raw inputs still belong to the existing validated factory and external intake boundary.\nUse the exact, case-sensitive survey ID as the key; no trimming or normalization is introduced.\nA duplicate ID must return false and leave the original object untouched; updates are a separate future operation.\nProvide direct lookup (null for a missing valid ID), reject null/blank lookup arguments, report size and preserve registration order.\nReturn an unmodifiable point-in-time List of immutable survey references, not the live map.\nThe registry is per-instance, in-memory, single-threaded; no database persistence or dispatch.",
+    "te": "ఇప్పటివరకు survey record వచ్చాక దానిలో count, bytes, coordinates validate చేసి AcceptedSurvey గా మార్చాం. Day 12 లో ఒక invalid input వచ్చినా మిగిలిన rows process అవుతాయని చూశాం. కానీ valid surveys ని తర్వాత మళ్లీ ID ద్వారా retrieve చేయాలంటే ఇప్పటి arrays సరిపడే abstraction కాదు. Array length creation సమయంలో fix అవుతుంది; కొత్త records కోసం capacity మార్చాలంటే కొత్త array allocate/copy చేయాలి. ID తో search చేస్తే elements ఒక్కొక్కటిగా inspect చేయవలసి రావచ్చు.\n\nJava Collections Framework అంటే objects ని group చేయడానికి reusable interfaces, implementations, algorithms. `List` అంటే ordered sequence, elements కి zero-based index; duplicates ఉండవచ్చు. `Set` అంటే unique elements collection; order implementation మీద ఆధారపడుతుంది. `Map` అంటే key → value association; duplicate keys ఉండవు, values duplicate కావచ్చు. Map collections framework లో భాగమే కానీ Collection interface కి subtype కాదు. ఈ రోజు మనకు unique survey ID → AcceptedSurvey అవసరం కాబట్టి Map సరైన foundation.\n\n```text\nSUR-902 -> AcceptedSurvey(count=10)\nSUR-901 -> AcceptedSurvey(count=20)\nDuplicate SUR-902 -> reject, original unchanged\n```\n\nమూడు requirements: ID తో direct lookup, first successful registration order, duplicate rejection. Data memory లో మాత్రమే ఉంటుంది, process close అయితే registry పోతుంది. DB, multiple threads, updates ఇంకా చేయడం లేదు. Raw data validity existing AcceptedSurvey factory responsibility; registry already accepted object మాత్రమే store చేస్తుంది. Exact ID text (case, spaces) preserve చేస్తాం; null/blank query invalid. ఈ contract ని first demonstrate చేసి తరువాత implementation, verification చేద్దాం.",
+    "qs": [
+      [
+        304,
+        "The Java Collections Framework provides reusable interfaces, concrete implementations and algorithms for representing and processing groups of objects. List represents an ordered indexed sequence, Set represents unique elements, and Map associates unique keys with values; Map belongs to the framework but is not a Collection subtype. Our registry uses a Map for ID lookup and returns a List for ordered reporting."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 178,
+    "day": 13,
+    "screen": "Workspace / 01-contract.md",
+    "questions": [
+      {
+        "id": 304,
+        "code": "Q0304",
+        "question": "Can you explain the concept of the Java Collection Framework?",
+        "answer": "The Java Collections Framework provides reusable interfaces, concrete implementations and algorithms for representing and processing groups of objects. List represents an ordered indexed sequence, Set represents unique elements, and Map associates unique keys with values; Map belongs to the framework but is not a Collection subtype. Our registry uses a Map for ID lookup and returns a List for ordered reporting.",
+        "day": 13,
+        "step": 178,
+        "action": "D013-A01",
+        "status": "introduced",
+        "evidence": "career/day-013/01-contract.md"
+      }
+    ]
+  },
+  "D013-A02": {
+    "time": "09:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry diagnostics",
+    "path": "career/project/packaged/fixtures/OverwriteRegistryDraft.java",
+    "title": "Reproduce a silent-overwrite design using Map.put",
+    "body": "package com.atsj.survey.cli;\n\nimport java.util.Map;\nimport java.util.LinkedHashMap;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic class OverwriteRegistryDraft {\n    public static void main(String[] args) {\n        Map<String, AcceptedSurvey> byId = new LinkedHashMap<>();\n        AcceptedSurvey original = AcceptedSurvey.from(new SurveyRecord(\"SUR-901\", 10, 100L, 0, 0));\n        AcceptedSurvey duplicate = AcceptedSurvey.from(new SurveyRecord(\"SUR-901\", 99, 990L, 0, 0));\n        byId.put(original.getId(), original);\n        AcceptedSurvey previous = byId.put(duplicate.getId(), duplicate);\n        System.out.println(\"Previous count=\" + previous.getCount());\n        System.out.println(\"Stored count=\" + byId.get(\"SUR-901\").getCount());\n        System.out.println(\"Registry size=\" + byId.size());\n        if (byId.get(\"SUR-901\") != original) {\n            throw new AssertionError(\"Duplicate replaced original survey\");\n        }\n    }\n}",
+    "te": "ముందు చిన్న trial fixture రాస్తున్నాం. Java source package CLI లో ఉన్నా file fixtures directory లోనే ఉంటుంది; normal production compile కి include చేయము. Map and LinkedHashMap java.util package నుంచి import చేస్తున్నాం. Full class hierarchy details later; ఇప్పుడు type-safe storage ఎలా declare చేయాలో చూద్దాం.\n\n```java\nMap<String, AcceptedSurvey> byId = new LinkedHashMap<>();\n```\n\nMap ఒక interface, అంటే operations contract. Angle brackets లో first argument key type String, second value type AcceptedSurvey. Variable ద్వారా compatible values మాత్రమే put చేయగలం; compiler types enforce చేస్తుంది. `new LinkedHashMap<>()` actual object allocate చేస్తుంది; diamond syntax <> declared types నుంచి compiler infer చేస్తుంది. LinkedHashMap hash-based lookup తో పాటు insertion order maintain చేస్తుంది.\n\nరెండు accepted objects create చేస్తున్నాం: ఇద్దరిదీ SUR-901 ID, original count 10, duplicate count 99. Metadata పరంగా రెండూ valid కావచ్చు; business identity మాత్రం same. `put(key, value)` absent key అయితే add, equal key already ఉంటే value replace చేస్తుంది; previous value return అవుతుంది. ఇక్కడ previous accepted object reference capture చేసి count print చేస్తున్నాం. Map size ఒకటే కనుక count ని మాత్రమే test చేస్తే bug miss అవుతుంది. చివర `byId.get(\"SUR-901\") != original` reference comparison ద్వారా original record retain అయ్యిందా check; false కావాల్సిన expression true అయితే AssertionError. ఇది intentional negative fixture. Actual output next.",
+    "qs": [
+      [
+        375,
+        "For an existing equal key, a HashMap locates the corresponding mapping using the key hash and equality and replaces its value; put returns the old value and the number of mappings does not increase. LinkedHashMap inherits this logical behavior. Our fixture visibly changes count 10 to 99 without changing size, so registration must not use unconditional put."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 179,
+    "day": 13,
+    "screen": "IntelliJ IDEA / OverwriteRegistryDraft.java",
+    "questions": [
+      {
+        "id": 375,
+        "code": "Q0375",
+        "question": "What happens internally when you put a key into a HashMap that already exists?",
+        "answer": "For an existing equal key, a HashMap locates the corresponding mapping using the key hash and equality and replaces its value; put returns the old value and the number of mappings does not increase. LinkedHashMap inherits this logical behavior. Our fixture visibly changes count 10 to 99 without changing size, so registration must not use unconditional put.",
+        "day": 13,
+        "step": 179,
+        "action": "D013-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/fixtures/OverwriteRegistryDraft.java"
+      }
+    ]
+  },
+  "D013-A03": {
+    "time": "09:45",
+    "app": "PowerShell",
+    "domain": "Registry diagnostics",
+    "path": "career/day-013/setup/01-reproduce-overwrite.ps1",
+    "title": "Compile and expose the duplicate replacement defect",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/OverwriteRegistryDraft.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.OverwriteRegistryDraft\n$LASTEXITCODE",
+    "te": "ఇప్పుడు draft compile/run చేద్దాం. Windows PowerShell guide లో `javac -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/OverwriteRegistryDraft.java`. -sourcepath dependency source classes ఎక్కడ search చేయాలో compiler కి చెబుతుంది; -d compiled class output root. Reference Linux machine standalone javac లేదు కాబట్టి JDK compiler module invoke చేశాం. Actual compile exit 0; compile-time type checks pass అయ్యాయి. అది business contract correct అని మాత్రం కాదు.\n\n```text\nPrevious count=10\nStored count=99\nRegistry size=1\nException in thread \"main\" java.lang.AssertionError: Duplicate replaced original survey\n```\n\njava -cp packaged/out fully qualified class run చేస్తే actual exit 1. Previous count 10 అంటే put existing mapping old value return చేసిందని అర్థం. Stored count 99 అంటే same key కి కొత్త reference set అయింది. Registry size 1 అంటే duplicate key map లో separate slot కాలేదు; overwrite జరిగింది. AssertionError line 19 points to our explicit contract check. Java Map itself incorrectly పనిచేయలేదు; మన chosen operation requirement కి wrong. BUG-013-A open at this step, editor change alone fix కాదు. Need insert-only semantics plus confirmation old count remains 10, new unique record accepted. Status indicator independent; quiet communication step లో panel open కాదు.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/OverwriteRegistryDraft.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.OverwriteRegistryDraft\nPrevious count=10\nStored count=99\nRegistry size=1\nException in thread \"main\" java.lang.AssertionError: Duplicate replaced original survey\n\tat com.atsj.survey.cli.OverwriteRegistryDraft.main(OverwriteRegistryDraft.java:19)\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/OverwriteRegistryDraft.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.OverwriteRegistryDraft\nPrevious count=10\nStored count=99\nRegistry size=1\nException in thread \"main\" java.lang.AssertionError: Duplicate replaced original survey\n\tat com.atsj.survey.cli.OverwriteRegistryDraft.main(OverwriteRegistryDraft.java:19)\nExit code: 1",
+    "verified": true,
+    "step": 180,
+    "day": 13,
+    "screen": "PowerShell / 01-reproduce-overwrite.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/OverwriteRegistryDraft.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.OverwriteRegistryDraft",
+        "output": "Previous count=10\nStored count=99\nRegistry size=1\nException in thread \"main\" java.lang.AssertionError: Duplicate replaced original survey\n\tat com.atsj.survey.cli.OverwriteRegistryDraft.main(OverwriteRegistryDraft.java:19)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D013-A04": {
+    "time": "10:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "title": "Introduce typed, instance-owned LinkedHashMap storage",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyRegistry {\n    private final Map<String, AcceptedSurvey> byId = new LinkedHashMap<>();",
+    "te": "ఇప్పుడు fixture lesson ని real service లో apply చేద్దాం. Registry class final అంటే ఇంకో class extend చేసి behavior మార్చలేం. Existing AcceptedSurvey final immutable value; registry మాత్రం mutable state owner. `private final Map<String, AcceptedSurvey> byId = new LinkedHashMap<>();` లో private callers direct map mutation చేయకుండా hide చేస్తుంది; final map reference ని మరో map కి reassign చేయనివ్వదు, entries change కావడం మాత్రం allowed. final reference అంటే immutable collection అని కాదు.\n\n```java\nprivate final Map<String, AcceptedSurvey> byId = new LinkedHashMap<>();\n```\n\nMap interface type గా field declare చేయడం వల్ల public code implementation details మీద depend కాదు. LinkedHashMap concrete implementation hash-based table తో entries insertion sequence track చేస్తుంది. Ordinary HashMap iteration order contract లేదు; sorted order కావాలంటే TreeMap వంటి option, మనకు registration sequence కావాలి. Hash-based lookup expected constant time under good hash distribution, but not guaranteed worst case; no benchmark ran today.\n\nGenerics అంటే compile-time type parameterization. String key కి int ఇవ్వడం లేదా AcceptedSurvey value స్థానంలో RouteDecision ఇవ్వడం compile issue. Retrieval కి manually cast చేయనవసరం లేదు. String immutable and equality content-based కాబట్టి same ID text stable key. Field static కాదు; ప్రతి new SurveyRegistry instance own map పొందుతుంది. Constructor explicitly define చేయలేదు కాబట్టి compiler default no-arg constructor ఇస్తుంది. Concurrent access safe కాదు; separate instances and memory lifetime tests later verify. Next insert policy.",
+    "qs": [
+      [
+        428,
+        "Generics parameterize a Java type with type arguments, providing compile-time type checking, type-safe retrieval without explicit casts and reusable code. Map<String, AcceptedSurvey> restricts keys and values to the intended types; <> lets the compiler infer type arguments from context."
+      ],
+      [
+        299,
+        "For data that fits in memory, LinkedHashMap is suitable when unique-key lookup is frequent and first insertion order must be preserved. Its hash-based lookup is expected constant time with well-distributed hashes; it uses extra memory for linked ordering, is not sorted and is not thread-safe. Large data beyond memory needs a different storage approach."
+      ],
+      [
+        311,
+        "A variable typed as an interface such as Map<String, AcceptedSurvey> can hold any compatible implementation, including LinkedHashMap. Calls use the common interface contract; choose the implementation for ordering/performance needs. Replacing implementations still requires respecting the business contract."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 181,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistry.java",
+    "questions": [
+      {
+        "id": 428,
+        "code": "Q0428",
+        "question": "What are the benefits of using Generics in Java?",
+        "answer": "Generics parameterize a Java type with type arguments, providing compile-time type checking, type-safe retrieval without explicit casts and reusable code. Map<String, AcceptedSurvey> restricts keys and values to the intended types; <> lets the compiler infer type arguments from context.",
+        "day": 13,
+        "step": 181,
+        "action": "D013-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      },
+      {
+        "id": 299,
+        "code": "Q0299",
+        "question": "You need to store large data, preserve insertion order and perform fast lookups. Which collection would you choose and why?",
+        "answer": "For data that fits in memory, LinkedHashMap is suitable when unique-key lookup is frequent and first insertion order must be preserved. Its hash-based lookup is expected constant time with well-distributed hashes; it uses extra memory for linked ordering, is not sorted and is not thread-safe. Large data beyond memory needs a different storage approach.",
+        "day": 13,
+        "step": 181,
+        "action": "D013-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      },
+      {
+        "id": 311,
+        "code": "Q0311",
+        "question": "How does polymorphism benefit the Java Collections Framework?",
+        "answer": "A variable typed as an interface such as Map<String, AcceptedSurvey> can hold any compatible implementation, including LinkedHashMap. Calls use the common interface contract; choose the implementation for ordering/performance needs. Replacing implementations still requires respecting the business contract.",
+        "day": 13,
+        "step": 181,
+        "action": "D013-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      }
+    ]
+  },
+  "D013-A05": {
+    "time": "10:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "title": "Implement duplicate-safe registration with putIfAbsent",
+    "body": "\n    public boolean register(AcceptedSurvey survey) {\n        if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        return byId.putIfAbsent(survey.getId(), survey) == null;\n    }",
+    "te": "Draft bug కి direct correction ఇదే. Method declaration public boolean register(AcceptedSurvey survey) లో caller కి true/false result వస్తుంది; boolean success of registration only, raw survey validity already validated. Static కాదు, so method calls belong to one registry instance. Null object ఇచ్చినప్పుడు `survey == null` checks reference before getId; existing internal misuse convention ప్రకారం IllegalArgumentException with stable MISSING_ACCEPTED_SURVEY code. Day 12 checked external input contract ని ఇక్కడ మార్చట్లేదు.\n\n```java\npublic boolean register(AcceptedSurvey survey) {\n    if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n    return byId.putIfAbsent(survey.getId(), survey) == null;\n}\n```\n\nStep-by-step: survey.getId() returns immutable String. putIfAbsent map లో key check చేస్తుంది. Absent అయితే supplied value associate చేసి prior value null return చేస్తుంది. Existing non-null mapping అయితే overwrite చేయకుండా existing value return చేస్తుంది. మన map never stores null values — null argument rejected, accepted factory ensures valid ID. కాబట్టి returned null అంటే exactly fresh registration. `== null` turns that result into boolean true. Existing value reference returned అయితే false. First record 10 stays; duplicate 99 rejected. Key comparison content-based, not object-reference identity.\n\nputIfAbsent అనే method name concurrency guarantee కాదు; LinkedHashMap single-threaded assumption లోనే use చేస్తున్నాం. Multiple threads కోసం future design different. Explicit update later method కావాలి; register silently replace చేయకూడదు. Bug status stays red until runtime proof.",
+    "qs": [
+      [
+        361,
+        "Immutable Map keys keep the equality and hashCode inputs stable after insertion. If fields used for equality/hashing change, lookup may fail even when the same object reference still exists in the map. String IDs are immutable and use content equality; the registry does not use mutable survey objects as keys."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 182,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistry.java",
+    "questions": [
+      {
+        "id": 361,
+        "code": "Q0361",
+        "question": "Why should we use immutable objects as keys in a Map?",
+        "answer": "Immutable Map keys keep the equality and hashCode inputs stable after insertion. If fields used for equality/hashing change, lookup may fail even when the same object reference still exists in the map. String IDs are immutable and use content equality; the registry does not use mutable survey objects as keys.",
+        "day": 13,
+        "step": 182,
+        "action": "D013-A05",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      }
+    ]
+  },
+  "D013-A06": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "title": "Add exact ID lookup and size without exposing storage",
+    "body": "\n    public AcceptedSurvey find(String id) {\n        if (id == null || id.isBlank()) throw new IllegalArgumentException(\"INVALID_ID\");\n        return byId.get(id);\n    }\n\n    public int size() {\n        return byId.size();\n    }",
+    "te": "Registration path సిద్ధమైంది. Next caller ఇచ్చిన ID ద్వారా already accepted survey ని retrieve చేయాలి. `public AcceptedSurvey find(String id)` return type object reference; return null for a valid but absent ID explicitly contract. Bad query (null or blank) vs normal missing key distinguish చెయ్యాలి.\n\n```java\npublic AcceptedSurvey find(String id) {\n    if (id == null || id.isBlank()) throw new IllegalArgumentException(\"INVALID_ID\");\n    return byId.get(id);\n}\npublic int size() {\n    return byId.size();\n}\n```\n\nShort-circuit ||: left condition true అయితే right evaluation skip అవుతుంది, so null ID మీద isBlank() call కాదు. Java String isBlank considers empty or whitespace-only. Exact ID policy: SUR-902 and sur-902 different. Nonblank spaces around ID are not trimmed. Normalization silently introduce చేస్తే previously distinct keys merge అయ్యే ప్రమాదం; later domain migration separate decision. String equality/comparison Map does based on equals and hashCode; even new String(\"SUR-902\") distinct reference అయినా same text mapping. No need loop through array.\n\nMap.get returns null for missing key; Map generally may allow null value too, but registry forbids null so ambiguity లేదు. Caller missing result check చేసి మాత్రమే getter call చేయాలి. size() current key-value mappings count, capacity కాదు. Neither method mutates map. Return original AcceptedSurvey reference safe because class immutable; we do not expose byId. Next list snapshot for ordered UI/reporting.",
+    "qs": [
+      [
+        386,
+        "In this ATSJ learning project the Map associates a stable String survey ID with an immutable AcceptedSurvey. register uses putIfAbsent to refuse duplicate IDs, find uses get for direct lookup, size counts mappings, and an ordered List snapshot supports display without exposing the mutable map."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 183,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistry.java",
+    "questions": [
+      {
+        "id": 386,
+        "code": "Q0386",
+        "question": "What's the usage of Map in your project?",
+        "answer": "In this ATSJ learning project the Map associates a stable String survey ID with an immutable AcceptedSurvey. register uses putIfAbsent to refuse duplicate IDs, find uses get for direct lookup, size counts mappings, and an ordered List snapshot supports display without exposing the mutable map.",
+        "day": 13,
+        "step": 183,
+        "action": "D013-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      }
+    ]
+  },
+  "D013-A07": {
+    "time": "11:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "title": "Return an independent unmodifiable ordered List snapshot",
+    "body": "\n    public List<AcceptedSurvey> snapshot() {\n        return List.copyOf(byId.values());\n    }\n}",
+    "te": "Map లో lookup efficient కానీ report లో records first registration order లో iterate చేయాలి. Public byId return చేస్తే caller put/remove చేసి invariants bypass చేయగలడు. byId.values() కూడా live view: map మారితే view కూడా మారుతుంది; operations through values view potentially remove mappings. మన caller కి stable read-only point-in-time list ఇవ్వాలి.\n\n```java\npublic List<AcceptedSurvey> snapshot() {\n    return List.copyOf(byId.values());\n}\n```\n\nList<AcceptedSurvey> అంటే indexed ordered sequence; get(0) first element, size() number of elements. Unlike map, List duplicate elements allow (our source unique IDs). List.copyOf static factory Java 10+ accepts a Collection. Map.values() Collection of values in LinkedHashMap insertion order. copyOf creates unmodifiable list containing element references in that iteration order. Caller list.add/remove/set attempt చేస్తే UnsupportedOperationException. Map later new record register చేసినా old list membership/size change కాదు. This is a shallow snapshot, not deep cloning: AcceptedSurvey immutable fields so reference share safe. Null elements copyOf rejects; our registry never inserts null.\n\nOrder means defined sequence, not necessarily sorted. Register SUR-902 then SUR-901, list should stay 902 then 901. Sorting by ID requirement future independent. LinkedHashMap stores ordered entry links in addition to hash structure; HashMap alone doesn't guarantee traversal order. Snapshot construction iterates all elements, cost linear in size, so don't call per single lookup. Tests check old snapshot independent and modification rejected.",
+    "qs": [
+      [
+        307,
+        "An ordered collection has a defined traversal sequence, such as first insertion order in a LinkedHashMap. A sorted collection imposes a comparison order, such as key order in a TreeMap. Registering SUR-902 before SUR-901 demonstrates insertion order is not alphabetical sorting."
+      ],
+      [
+        362,
+        "HashMap does not promise an iteration sequence. LinkedHashMap maintains a linked order among its entries in addition to the hash table, normally preserving insertion order (or access order when explicitly configured). This registry uses the default insertion ordering."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 184,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistry.java",
+    "questions": [
+      {
+        "id": 307,
+        "code": "Q0307",
+        "question": "What is the difference between a Sorted Collection and an Ordered Collection?",
+        "answer": "An ordered collection has a defined traversal sequence, such as first insertion order in a LinkedHashMap. A sorted collection imposes a comparison order, such as key order in a TreeMap. Registering SUR-902 before SUR-901 demonstrates insertion order is not alphabetical sorting.",
+        "day": 13,
+        "step": 184,
+        "action": "D013-A07",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      },
+      {
+        "id": 362,
+        "code": "Q0362",
+        "question": "Why is HashMap not ordered like LinkedHashMap?",
+        "answer": "HashMap does not promise an iteration sequence. LinkedHashMap maintains a linked order among its entries in addition to the hash table, normally preserving insertion order (or access order when explicitly configured). This registry uses the default insertion ordering.",
+        "day": 13,
+        "step": 184,
+        "action": "D013-A07",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java"
+      }
+    ]
+  },
+  "D013-A08": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java",
+    "title": "Exercise unique and duplicate registration by ID",
+    "body": "package com.atsj.survey.cli;\n\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyRegistry;\n\npublic class RegistryDemo {\n    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        AcceptedSurvey original = AcceptedSurvey.from(new SurveyRecord(\"SUR-902\", 10, 100L, 0, 0));\n        AcceptedSurvey second = AcceptedSurvey.from(new SurveyRecord(\"SUR-901\", 20, 200L, 0, 0));\n        AcceptedSurvey duplicate = AcceptedSurvey.from(new SurveyRecord(\"SUR-902\", 99, 990L, 0, 0));\n\n        System.out.println(\"Register SUR-902=\" + registry.register(original));\n        System.out.println(\"Register SUR-901=\" + registry.register(second));\n        System.out.println(\"Duplicate SUR-902=\" + registry.register(duplicate));\n        System.out.println(\"Stored count=\" + registry.find(new String(\"SUR-902\")).getCount());",
+    "te": "Service implementation complete; now caller-facing scenario. New independent RegistryDemo builds one instance and three AcceptedSurvey objects through existing factory. Counts 10,20,99 all valid metadata. Notice first ID SUR-902 then SUR-901; intentionally nonalphabetical so insertion vs sorting observable. Third duplicate uses same SUR-902 but count 99, same identity from Map viewpoint though separate object.\n\n```java\nSystem.out.println(\"Register SUR-902=\" + registry.register(original));\nSystem.out.println(\"Register SUR-901=\" + registry.register(second));\nSystem.out.println(\"Duplicate SUR-902=\" + registry.register(duplicate));\nSystem.out.println(\"Stored count=\" + registry.find(new String(\"SUR-902\")).getCount());\n```\n\nEach line first evaluate argument expression, register once and returned boolean concatenate with label then print. Predict true, true, false. In last line new String used only as explicit demonstration distinct object reference and identical text. Map equality matches original ID based on content; getCount 10 should be retained. In everyday code string literal enough; no need new String allocation. Chained getter safe here because earlier successfully registered; arbitrary lookup requires null guard.\n\nNo DB/queue or actual survey processing; valid immutable metadata in memory only. Day 12 intake facade still exists unchanged. CLI just starts with accepted data rather than duplicating parser logic. Next illustrate missing query and snapshot.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 185,
+    "day": 13,
+    "screen": "IntelliJ IDEA / RegistryDemo.java",
+    "questions": []
+  },
+  "D013-A09": {
+    "time": "13:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java",
+    "title": "Compare a missing lookup and an earlier snapshot to new registry state",
+    "body": "\n        AcceptedSurvey missing = registry.find(\"SUR-999\");\n        System.out.println(\"Missing SUR-999=\" + (missing == null));\n        List<AcceptedSurvey> before = registry.snapshot();\n        AcceptedSurvey third = AcceptedSurvey.from(new SurveyRecord(\"SUR-903\", 30, 300L, 0, 0));\n        registry.register(third);\n        System.out.println(\"Snapshot size=\" + before.size() + \" Registry size=\" + registry.size());\n        for (AcceptedSurvey survey : registry.snapshot()) {\n            System.out.println(survey.getId() + \" count=\" + survey.getCount());\n        }\n    }\n}",
+    "te": "ఇప్పుడు a valid ID that's not registered test చేస్తున్నాం. `AcceptedSurvey missing = registry.find(\"SUR-999\");` null return normal absence. `(missing == null)` boolean check true; getter call చేయకూడదు. Parentheses important: + string concatenation precedence same expression లో higher than equality; parentheses force boolean evaluation before print.\n\n```java\nList<AcceptedSurvey> before = registry.snapshot();\nAcceptedSurvey third = AcceptedSurvey.from(new SurveyRecord(\"SUR-903\", 30, 300L, 0, 0));\nregistry.register(third);\nSystem.out.println(\"Snapshot size=\" + before.size() + \" Registry size=\" + registry.size());\n```\n\nbefore variable holds earlier unmodifiable list point-in-time 2 records. Third valid distinct ID append, map size 3. before size stays 2, new snapshot size 3. We call snapshot again inside enhanced for; expression evaluated once for loop's iterable, not per element. Each iteration survey variable holds reference to AcceptedSurvey; getter values print ID and count. Since LinkedHashMap insertion order, expected output 902,901,903. 902 count still 10. If snapshot were live view, before size would become 3; if caller could modify our map invariant would leak. This scenario shows both. The output here is prediction until next actual command; tests later verify mutation refused and separate instance state.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 186,
+    "day": 13,
+    "screen": "IntelliJ IDEA / RegistryDemo.java",
+    "questions": []
+  },
+  "D013-A10": {
+    "time": "13:50",
+    "app": "PowerShell",
+    "domain": "Registry diagnostics",
+    "path": "career/day-013/setup/02-run-registry.ps1",
+    "title": "Execute the corrected duplicate-safe registry flow",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -d packaged/out (Get-ChildItem packaged/src/main/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.RegistryDemo\n$LASTEXITCODE",
+    "te": "ఇప్పుడు source changes exact run తో verify చేద్దాం. PowerShell guide Get-ChildItem packaged/src/main/java -Recurse -Filter *.java collects Java source files; .FullName list passes paths to javac. Linux command uses shell wildcard per package; JDK compiler module actual available. -d packaged/out compiles all domain/service/error/CLI source into package folders; fixtures excluded. No output plus exit 0 indicates compile succeeded.\n\nActual RegistryDemo run exit 0. Register SUR-902=true, Register SUR-901=true, Duplicate SUR-902=false, Stored count=10. Previous fixture stored 99 and threw AssertionError; now first accepted object retained and second unique record present. BUG-013-A verified FIXED here — no future leakage into earlier steps. Missing SUR-999=true means null result, not a fabricated record. Snapshot size=2 Registry size=3 confirms separate snapshot membership. Output ID order SUR-902, SUR-901, SUR-903, values 10,20,30. This is observed actual response, not expected placeholder.\n\nBut successful demo alone doesn't prove complete contract. It doesn't cover blank/null lookup, null registration, caller list modification, separate instances. So next tests cover these exact distinct requirements. No benchmark for lookup performance or concurrency implied.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.RegistryDemo\nRegister SUR-902=true\nRegister SUR-901=true\nDuplicate SUR-902=false\nStored count=10\nMissing SUR-999=true\nSnapshot size=2 Registry size=3\nSUR-902 count=10\nSUR-901 count=20\nSUR-903 count=30\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.RegistryDemo\nRegister SUR-902=true\nRegister SUR-901=true\nDuplicate SUR-902=false\nStored count=10\nMissing SUR-999=true\nSnapshot size=2 Registry size=3\nSUR-902 count=10\nSUR-901 count=20\nSUR-903 count=30\nExit code: 0",
+    "verified": true,
+    "step": 187,
+    "day": 13,
+    "screen": "PowerShell / 02-run-registry.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.RegistryDemo",
+        "output": "Register SUR-902=true\nRegister SUR-901=true\nDuplicate SUR-902=false\nStored count=10\nMissing SUR-999=true\nSnapshot size=2 Registry size=3\nSUR-902 count=10\nSUR-901 count=20\nSUR-903 count=30",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D013-A11": {
+    "time": "14:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java",
+    "title": "Define registry assertions and valid-survey fixture helper",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic class SurveyRegistryTest {\n    private static int passed;\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static AcceptedSurvey survey(String id, int count) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, 100L, 0, 0));\n    }\n",
+    "te": "Day 12 లో test helper pattern established; same style use చేస్తున్నాం. `private static int passed;` class-level count initialized zero by Java. check(condition,label) false అయితే AssertionError throws; true అయితే passed++ followed by PASS label. Unlike Java assert keyword, this check active regardless of -ea. Previous tests unchanged; new separate class.\n\n```java\nprivate static AcceptedSurvey survey(String id, int count) {\n    return AcceptedSurvey.from(new SurveyRecord(id, count, 100L, 0, 0));\n}\n```\n\nHelper method test input creation concise చేస్తుంది; no duplicated validation or fake bypass. Parameters id/count vary; bytes, coordinates constant valid. Calls factory which returns immutable accepted object only after existing validation. Test data helper isn't production API. Main test creates one fresh registry and starts empty. Core duplicate test separate equal String via new allocation; compare original reference and count. Why both? Size alone didn't catch overwrite in negative fixture. Reference identity demonstrates original not just a different object with same fields; count demonstrates meaningful value preservation. We'll explicitly compare queried values to ensure exact contract and boundaries rather than many redundant checks.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 188,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistryTest.java",
+    "questions": []
+  },
+  "D013-A12": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java",
+    "title": "Test ID-value equality, duplicate preservation and invalid lookup inputs",
+    "body": "    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        check(registry.size() == 0 && registry.snapshot().isEmpty(), \"empty registry\");\n        AcceptedSurvey first = survey(\"SUR-902\", 10);\n        AcceptedSurvey second = survey(\"SUR-901\", 20);\n        check(registry.register(first), \"first registration\");\n        check(registry.register(second), \"second registration\");\n        check(!registry.register(survey(new String(\"SUR-902\"), 99)), \"duplicate refused by ID value\");\n        check(registry.size() == 2, \"duplicate leaves size unchanged\");\n        check(registry.find(new String(\"SUR-902\")) == first, \"original reference retained\");\n        check(registry.find(\"SUR-902\").getCount() == 10, \"original metadata retained\");\n        check(registry.find(\"SUR-999\") == null, \"missing valid ID\");\n        check(registry.find(\"sur-902\") == null, \"case-sensitive lookup\");\n        check(registry.find(\" SUR-902 \") == null, \"no silent trimming\");\n        check(new SurveyRegistry().size() == 0, \"separate registry instance\");\n\n        try {\n            registry.register(null);\n            throw new AssertionError(\"Expected missing accepted survey\");\n        } catch (IllegalArgumentException e) {\n            check(\"MISSING_ACCEPTED_SURVEY\".equals(e.getMessage()), \"null survey rejected\");\n        }\n        for (String id : new String[]{null, \"\", \" \"}) {\n            try {\n                registry.find(id);\n                throw new AssertionError(\"Expected invalid ID\");\n            } catch (IllegalArgumentException e) {\n                check(\"INVALID_ID\".equals(e.getMessage()), \"invalid lookup ID: \" + String.valueOf(id));\n            }\n        }\n",
+    "te": "Now first main segment. Empty size==0 and snapshot.isEmpty() both expected before inserts. First/second registrations return true. `!registry.register(survey(new String(\"SUR-902\"), 99))` uses unary ! to invert boolean: test true only if duplicate returns false. Next size==2 checks not added extra mapping; `registry.find(new String(\"SUR-902\")) == first` checks original object identity; getCount==10 checks original metadata. Distinct tests target earlier bug not arbitrary count.\n\nMissing \"SUR-999\" returns null. Lowercase and surrounding spaces query returns null because we deliberately didn't normalize. New SurveyRegistry size 0 confirms per-instance map, not static shared. Null registration expected IllegalArgumentException with MISSING_ACCEPTED_SURVEY. If register unexpectedly returns, immediately throw AssertionError; catch IllegalArgumentException doesn't catch assertion. Same negative-contract pattern Day 12.\n\n```java\nfor (String id : new String[]{null, \"\", \" \"}) {\n    try {\n        registry.find(id);\n        throw new AssertionError(\"Expected invalid ID\");\n    } catch (IllegalArgumentException e) {\n        check(\"INVALID_ID\".equals(e.getMessage()), \"invalid lookup ID: \" + String.valueOf(id));\n    }\n}\n```\n\nnew String[]{...} inline array three separate boundary values, not new String constructor. String.valueOf(id) handles null by printable \"null\"; empty/space output visually blank by design, actual preserved. Catch confirms exact code. Valid missing ID returns null vs malformed query throws, intentional distinction. No defect chips for expected negative validations.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 189,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistryTest.java",
+    "questions": []
+  },
+  "D013-A13": {
+    "time": "15:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java",
+    "title": "Test list ordering, snapshot isolation and mutation rejection",
+    "body": "        List<AcceptedSurvey> before = registry.snapshot();\n        check(before.get(0) == first && before.get(1) == second, \"insertion order not sorted\");\n        AcceptedSurvey third = survey(\"SUR-903\", 30);\n        check(registry.register(third), \"registration after rejected inputs\");\n        check(before.size() == 2 && registry.size() == 3, \"snapshot independent of later additions\");\n        check(registry.snapshot().get(2) == third, \"new snapshot includes third survey\");\n        try {\n            before.add(third);\n            throw new AssertionError(\"Expected unmodifiable snapshot\");\n        } catch (UnsupportedOperationException e) {\n            check(true, \"snapshot mutation refused\");\n        }\n        check(before.size() == 2 && registry.size() == 3, \"failed mutation leaves state unchanged\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Remaining contract: List snapshot unmodifiable and independent. First snapshot position checks `before.get(0) == first && before.get(1) == second`: zero-based indexing, test exact insertion order rather than just contains. After valid third register returns true, both old and current counts compare. Then fresh snapshot.get(2) is third. This shows rejected items did not poison registry.\n\n```java\ntry {\n    before.add(third);\n    throw new AssertionError(\"Expected unmodifiable snapshot\");\n} catch (UnsupportedOperationException e) {\n    check(true, \"snapshot mutation refused\");\n}\n```\n\nList interface has add method; compiler allows call based on interface, runtime concrete immutable implementation rejects operation. UnsupportedOperationException is unchecked; expected contract outcome, not bug. check(true...) only executed in matching catch; if add succeeds AssertionError fails test, not swallowed. Finally size assertions verify registry and snapshot unaffected after failed operation. Exception type tests exact behavioral expectation without relying on exception message (can vary across implementations). List.copyOf references not deep clones; AcceptedSurvey immutable makes that safe under today's domain. Print passed count only if all checks completed. Next real compilation and run verifies all 21 checks or exposes failures.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 190,
+    "day": 13,
+    "screen": "IntelliJ IDEA / SurveyRegistryTest.java",
+    "questions": []
+  },
+  "D013-A14": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Registry verification",
+    "path": "career/day-013/setup/03-registry-tests.ps1",
+    "title": "Compile and run all registry contract assertions",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -cp packaged/out -d packaged/out (Get-ChildItem packaged/src/test/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\n$LASTEXITCODE",
+    "te": "Main code already compiled, now test files compile against packaged/out using -cp packaged/out. -d packaged/out output directory same classpath root for executing tests. Linux reference command includes all packaged service tests; Windows script guided only. Compile output silent exit 0. java -cp packaged/out com.atsj.survey.service.SurveyRegistryTest invokes main. Actual output shows 21 checks passed, exit 0, every PASS label visible.\n\nObserve duplicate refused by ID value, duplicate size unchanged, original reference and metadata retained. Normal absent valid ID, case-sensitive comparison, no trimming, separate instance checks all passed. Three invalid lookup cases output null/empty/space — empty line tail is actual value not missing evidence. Snapshot tests show insertion not sorted, old list independent of later additions, new list includes new record. UnsupportedOperationException caught deliberately and post-mutation state unchanged.\n\nThis confirms our local single-threaded contract, not learner mastery or persistence. Registry doesn't mutate AcceptedSurvey, doesn't alter RoutePolicy or external checked facade. Need regressions to assert those earlier packages and flat lessons still build/run; this is compatibility, not duplicate lesson content.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 191,
+    "day": 13,
+    "screen": "PowerShell / 03-registry-tests.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyRegistryTest",
+        "output": "PASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D013-A15": {
+    "time": "15:55",
+    "app": "PowerShell",
+    "domain": "Registry verification",
+    "path": "career/day-013/setup/04-regression.ps1",
+    "title": "Re-run packaged and historical core Java regression suites",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\n$LASTEXITCODE\njavac -d out (Get-ChildItem src -Filter *.java).FullName\n$LASTEXITCODE\nforeach ($test in @(\"AcceptedSurveyTest\", \"BatchSubmissionTest\", \"FullSurveyBatchTest\", \"RoutePolicyTest\", \"SubmissionTest\", \"SurveyBatchTest\", \"SurveyValidationTest\", \"TypedSubmissionTest\")) {\n    java -cp out $test\n    $LASTEXITCODE\n}",
+    "te": "Day 13 added new service and demo only; no original source class changed. అయినప్పటికీ older systems compile with today additions, so run both packaged suites. RoutingServiceTest 11 checks, ExternalIntakeServiceTest 19 checks; actual outputs confirm route/threshold and checked codes/cause chains preserved.\n\nNext historical flat sources compile independently using -d out src/*.java. We deliberately don't mix package classpath roots. PowerShell guide foreach ($test in @(…)) iterates class-name strings and executes java -cp out $test; $LASTEXITCODE previous command return. Linux reference used separate commands so exact stdout and exit available for each. All eight historical programs run: AcceptedSurveyTest 12, BatchSubmissionTest 12, FullSurveyBatchTest 10, RoutePolicyTest 12, SubmissionTest 10, SurveyBatchTest 9, SurveyValidationTest 12, TypedSubmissionTest 17; all exit 0. Total 94 historical + 30 packaged = 124 previous checks; 21 new = 145 passing assertions. One intentional overwrite fixture exit 1 stays separate, not a failing release test. Real build tooling pending, reference compiler module execution today only.\n\nActual complete command-by-command output is visible in the terminal panel, including both packaged suites and eight historical test programs.",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 192,
+    "day": 13,
+    "screen": "PowerShell / 04-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest",
+        "output": "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest",
+        "output": "PASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D013-A16": {
+    "time": "16:25",
+    "app": "Workspace",
+    "domain": "Registry verification",
+    "path": "career/day-013/02-practice.md",
+    "title": "Practice collection selection and state traces independently",
+    "body": "# Independent practice\n1. Register three accepted records in nonalphabetical ID order. Predict and then confirm the snapshot order.\n2. Create a new accepted record with the same ID text but a different image count, using new String for the ID. Confirm register returns false, original count and size are unchanged.\n3. Retrieve a missing exact ID, then try null and blank lookup inputs separately. Explain the difference.\n4. Take a snapshot, register another record and compare both sizes. Attempt snapshot.add and handle the expected UnsupportedOperationException; verify registry state.\n5. In an isolated draft replace putIfAbsent with put and reproduce the overwrite; restore the original implementation and rerun the assertions. Explain why this is not an explicit update.",
+    "te": "ఇప్పుడు replay చూసినంత మాత్రానికి experience tick చేయకండి. మీ own temporary scenario build చేయాలి. First register IDs in reverse alphabetical order, predict each true/false, list membership sequence. Then new String with same text and changed count, predict false and original value retained, run and compare. Explain why put would overwrite even if size unchanged. Debugger లేకుండా map state table draw చేయండి: each operation key → value and prior return.\n\nLookup missing valid ID vs null/blank: first gives null, next cases exception. Why no null dereference in short-circuit? Snapshot before/after new record check, then try add expecting UnsupportedOperationException; if you want mutable local working list you could make a separate copy with ArrayList in future, don't modify registry by returning its map. Tie this to encapsulation prior days.\n\nIsolated fixture change putIfAbsent to put, reproduce actual incorrect state; restore original and rerun tests. Never edit saved previous source/replay blocks. These are independent exercises; outputs must be your actual run. Not auto-mastered. If confused, revisit specific code block and terminal evidence rather than memorizing definitions.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 193,
+    "day": 13,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D013-A17": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Registry design",
+    "path": "career/day-013/03-handover.md",
+    "title": "Record registry acceptance evidence and next engineering assignment",
+    "body": "# Day 013 handover\nSingle-threaded per-instance in-memory registry for immutable AcceptedSurvey values, keyed by exact String ID.\nDuplicate registration refuses replacement, lookup returns null for missing valid ID, null/blank input is rejected.\nRegistration order is retained; returned List snapshots are unmodifiable and independent of later inserts.\nNo external intake contract change; previous APIs and reference behavior remain intact.\nM07 collections component has additional evidence; interfaces, value equality and file input remain outstanding.\nM08 full registry milestone stays planned pending explicit update behavior and phase prerequisites.\nNext: explicit update semantics, ID and value equality contracts; no silent replacement.\nLearner assessment pending.",
+    "te": "ఈరోజు end-to-end chain గుర్తు పెట్టుకోండి. Raw SurveyRecord validated into immutable AcceptedSurvey previous days. Today persistent storage కాదు, object registry in memory. Map keyed by String ID gives direct lookup. Negative draft ordinary put overwrote count 10 to 99; state contract violation captured actual exit 1. Then private LinkedHashMap, putIfAbsent for insert-only, exact get, size and immutable List snapshot. Corrected demo exit 0 confirms duplicate false and stored count 10, insertion sequence and snapshot size difference.\n\n```text\nRegistry size=3 / earlier snapshot size=2\nNew registry tests: 21 passed\nPrevious reference checks: 124 passed\nTotal: 145 passed\n```\n\nM07 core-domain collections evidence added, milestone still in progress (interfaces, equality and file input remain). Full M08 registry includes explicit update and phase prerequisites; still planned. No actual production DB or queue, single-threaded memory only. Next explicit update by ID and equals/hashCode/value semantics: register should never quietly change an existing record; update must declare behavior when missing and preserve order. Learner assessment still pending. Check My Experience only after independently demonstrating tasks and explaining the output. Handover evidence exact commands retained in VERIFICATION.md.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 194,
+    "day": 13,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

@@ -1339,6 +1339,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Mixed intake processed all three inputs: 1 accepted, 2 rejected. 19 new and 105 existing assertions passed. Two negative fixtures retained; formal build tooling and remaining core-domain work pending.",
       "to": "Engineering team",
       "relatedAction": "Record exception recovery evidence and the next dependency"
+    },
+    {
+      "id": "COM-108",
+      "day": 13,
+      "step": 178,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-013",
+      "body": "Implement an in-memory registry for accepted survey metadata. Existing raw-input validation remains in the current factory and intake facade; do not add persistence or dispatch.",
+      "to": "Engineering team",
+      "relatedAction": "Define the in-memory survey registry contract"
+    },
+    {
+      "id": "COM-109",
+      "day": 13,
+      "step": 178,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-013 business acceptance",
+      "body": "Register by exact, case-sensitive ID, refuse duplicate IDs without replacing earlier metadata, and preserve first-registration order for reporting.",
+      "to": "Engineering team",
+      "relatedAction": "Define the in-memory survey registry contract"
+    },
+    {
+      "id": "COM-110",
+      "day": 13,
+      "step": 181,
+      "time": "10:10",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Duplicate reproduction review",
+      "body": "The draft returned previous count 10 but stored 99. Keep the map private and use insert-only registration. The map reference being final does not make entries immutable.",
+      "to": "Engineering team",
+      "relatedAction": "Introduce typed, instance-owned LinkedHashMap storage"
+    },
+    {
+      "id": "COM-111",
+      "day": 13,
+      "step": 183,
+      "time": "11:10",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Lookup contract clarification",
+      "body": "Return null for a missing valid ID; reject null or whitespace-only query arguments with INVALID_ID. No automatic case conversion or trimming.",
+      "to": "Engineering team",
+      "relatedAction": "Add exact ID lookup and size without exposing storage"
+    },
+    {
+      "id": "COM-112",
+      "day": 13,
+      "step": 188,
+      "time": "14:15",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Snapshot acceptance coverage",
+      "body": "Test nonalphabetical insertion order, a snapshot captured before a later insert, a rejected list mutation, and separate registry instances. Verify original reference and count on duplicate.",
+      "to": "Engineering team",
+      "relatedAction": "Define registry assertions and valid-survey fixture helper"
+    },
+    {
+      "id": "COM-113",
+      "day": 13,
+      "step": 191,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Registry test evidence",
+      "body": "21 registry checks passed. Duplicate rejection, missing and invalid lookups, order, independent snapshot and mutation refusal all verified.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and run all registry contract assertions"
+    },
+    {
+      "id": "COM-114",
+      "day": 13,
+      "step": 194,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 013 handover — ATSJ-013",
+      "body": "RegistryDemo preserved count 10 after rejecting duplicate 99; snapshot size 2 while registry size 3. 21 new and 124 previous assertions passed. Explicit update, equality and storage remain future work.",
+      "to": "Engineering team",
+      "relatedAction": "Record registry acceptance evidence and next engineering assignment"
     }
   ],
   "defects": [
@@ -1461,6 +1545,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 168,
       "verifiedAt": 171,
       "proof": "IntakeDemo compiled with targeted catch and ran with exit 0"
+    },
+    {
+      "id": "BUG-013-A",
+      "title": "Map.put silently overwrites an existing survey",
+      "day": 13,
+      "opened": 180,
+      "verifiedAt": 187,
+      "proof": "OverwriteRegistryDraft changed 10 to 99 (exit 1); RegistryDemo duplicate=false, stored count=10 and correct insertion order (exit 0)"
     }
   ]
 };

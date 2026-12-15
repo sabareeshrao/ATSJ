@@ -39,3 +39,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 012
 
 18 observed Linux responses, two intentional failure reproductions, corrected mixed intake and 124 passing assertions (19 new, 105 prior). [Actual outputs](../career/day-012/VERIFICATION.md).
+
+## Day 013
+
+17 observed Linux responses, intentional duplicate-overwrite reproduction, corrected ordered registry and 145 passing assertions (21 new, 124 prior). [Actual outputs](../career/day-013/VERIFICATION.md).

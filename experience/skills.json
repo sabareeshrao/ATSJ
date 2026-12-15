@@ -202,6 +202,11 @@
           "day": 11,
           "step": 157,
           "path": "career/day-011/VERIFICATION.md"
+        },
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
         }
       ]
     },
@@ -428,6 +433,13 @@
           "step": 118,
           "proof": "Apply immutable state design to enum-valued fields."
         }
+      ],
+      "evidence": [
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
+        }
       ]
     },
     {
@@ -442,6 +454,11 @@
           "day": 11,
           "step": 145,
           "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java"
+        },
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
         }
       ]
     },
@@ -645,7 +662,14 @@
       "category": "Debugging & QA",
       "name": "Verify semantic defects even when commands exit successfully",
       "step": 132,
-      "proof": "Compare exact expected and observed routing outputs before and after a correction."
+      "proof": "Compare exact expected and observed routing outputs before and after a correction.",
+      "evidence": [
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0060",
@@ -695,6 +719,11 @@
           "day": 12,
           "step": 174,
           "path": "career/day-012/VERIFICATION.md"
+        },
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
         }
       ]
     },
@@ -763,6 +792,66 @@
           "day": 12,
           "step": 171,
           "path": "career/day-012/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0069",
+      "day": 13,
+      "category": "Core Java",
+      "name": "Choose a typed collection for stable-key lookup and order",
+      "step": 181,
+      "proof": "Explain List, Set, Map, generics, interface/concrete types, diamond syntax and LinkedHashMap insertion order.",
+      "evidence": [
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0070",
+      "day": 13,
+      "category": "Development",
+      "name": "Implement insert-only registry protection with putIfAbsent",
+      "step": 182,
+      "proof": "Reproduce overwrite and confirm duplicate returns false, original reference and count retained.",
+      "evidence": [
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0071",
+      "day": 13,
+      "category": "Development",
+      "name": "Design exact-key lookup and distinguish missing from invalid input",
+      "step": 183,
+      "proof": "Find a distinct String reference of the same value; verify missing, null, blank, case-sensitive and no-trim behavior.",
+      "evidence": [
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0072",
+      "day": 13,
+      "category": "Development",
+      "name": "Expose an independent unmodifiable ordered List snapshot",
+      "step": 184,
+      "proof": "Confirm registration order, old snapshot membership, failed mutation, and unaffected map state.",
+      "evidence": [
+        {
+          "day": 13,
+          "step": 191,
+          "path": "career/day-013/VERIFICATION.md"
         }
       ]
     }
@@ -935,6 +1024,20 @@
         "Outlook"
       ],
       "task": "Predict precedence, reproduce missing checked handler, verify a mixed scenario and trace the exception chain."
+    },
+    {
+      "day": 13,
+      "achievement": "Typed LinkedHashMap registry with insert-only registration, exact-key lookup and ordered unmodifiable List snapshots.",
+      "next": "Explicit updates, ID and value equality contracts",
+      "reference": "21 new and 124 previous assertions; one overwrite defect reproduced and corrected",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Register nonalphabetical IDs, reproduce overwrite in isolated fixture, confirm duplicate refusal, missing/invalid lookup and snapshot independence."
     }
   ],
   "technologies": [

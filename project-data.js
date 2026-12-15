@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-012",
+  "revision": "atsj-career-013",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -35,7 +35,12 @@ window.DEEPRESEARCH_DATA={
     "Exception contracts": "#88b8a9",
     "Exception diagnostics": "#e0ab8b",
     "Recovery workflow": "#9bb9df",
-    "Recovery verification": "#b5a4dd"
+    "Recovery verification": "#b5a4dd",
+    "Registry design": "#88b8a9",
+    "Registry diagnostics": "#e0ab8b",
+    "Registry implementation": "#9bb9df",
+    "Registry workflow": "#b9cea1",
+    "Registry verification": "#b5a4dd"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -72,7 +77,12 @@ window.DEEPRESEARCH_DATA={
     "Exception contracts": "Checked exceptions and typed recoverable intake failure contracts",
     "Exception diagnostics": "Observed runtime and compile-time diagnostics",
     "Recovery workflow": "Per-record recovery and finally-based accounting",
-    "Recovery verification": "Repeatable checks for rejection, success and compatibility"
+    "Recovery verification": "Repeatable checks for rejection, success and compatibility",
+    "Registry design": "Collection selection, stable keys and registry behavior",
+    "Registry diagnostics": "Observed duplicate overwrite and corrected execution",
+    "Registry implementation": "Typed Map registration, lookup and immutable List snapshots",
+    "Registry workflow": "Caller-visible insertion, duplicate, lookup and snapshot behavior",
+    "Registry verification": "Executable collection contract and compatibility checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -3075,6 +3085,259 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D012-A17"
         }
       ]
+    },
+    "career/day-013/01-contract.md": {
+      "primary": "Registry design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define the in-memory survey registry contract",
+          "domain": "Registry design",
+          "kind": "declaration",
+          "comment": "Define the in-memory survey registry contract",
+          "anchor": "Day 013 · 09:00",
+          "status": "Development action",
+          "lessonId": "D013-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/OverwriteRegistryDraft.java": {
+      "primary": "Registry diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Reproduce a silent-overwrite design using Map.put",
+          "domain": "Registry diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce a silent-overwrite design using Map.put",
+          "anchor": "Day 013 · 09:25",
+          "status": "Development action",
+          "lessonId": "D013-A02"
+        }
+      ]
+    },
+    "career/day-013/setup/01-reproduce-overwrite.ps1": {
+      "primary": "Registry diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile and expose the duplicate replacement defect",
+          "domain": "Registry diagnostics",
+          "kind": "declaration",
+          "comment": "Compile and expose the duplicate replacement defect",
+          "anchor": "Day 013 · 09:45",
+          "status": "Reference execution verified",
+          "lessonId": "D013-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java": {
+      "primary": "Registry implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Introduce typed, instance-owned LinkedHashMap storage",
+          "domain": "Registry implementation",
+          "kind": "declaration",
+          "comment": "Introduce typed, instance-owned LinkedHashMap storage",
+          "anchor": "Day 013 · 10:10",
+          "status": "Development action",
+          "lessonId": "D013-A04"
+        },
+        {
+          "start": 10,
+          "end": 14,
+          "name": "Implement duplicate-safe registration with putIfAbsent",
+          "domain": "Registry implementation",
+          "kind": "declaration",
+          "comment": "Implement duplicate-safe registration with putIfAbsent",
+          "anchor": "Day 013 · 10:40",
+          "status": "Development action",
+          "lessonId": "D013-A05"
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "name": "Add exact ID lookup and size without exposing storage",
+          "domain": "Registry implementation",
+          "kind": "declaration",
+          "comment": "Add exact ID lookup and size without exposing storage",
+          "anchor": "Day 013 · 11:10",
+          "status": "Development action",
+          "lessonId": "D013-A06"
+        },
+        {
+          "start": 24,
+          "end": 28,
+          "name": "Return an independent unmodifiable ordered List snapshot",
+          "domain": "Registry implementation",
+          "kind": "declaration",
+          "comment": "Return an independent unmodifiable ordered List snapshot",
+          "anchor": "Day 013 · 11:40",
+          "status": "Development action",
+          "lessonId": "D013-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java": {
+      "primary": "Registry workflow",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Exercise unique and duplicate registration by ID",
+          "domain": "Registry workflow",
+          "kind": "declaration",
+          "comment": "Exercise unique and duplicate registration by ID",
+          "anchor": "Day 013 · 13:00",
+          "status": "Development action",
+          "lessonId": "D013-A08"
+        },
+        {
+          "start": 19,
+          "end": 30,
+          "name": "Compare a missing lookup and an earlier snapshot to new registry state",
+          "domain": "Registry workflow",
+          "kind": "declaration",
+          "comment": "Compare a missing lookup and an earlier snapshot to new registry state",
+          "anchor": "Day 013 · 13:25",
+          "status": "Development action",
+          "lessonId": "D013-A09"
+        }
+      ]
+    },
+    "career/day-013/setup/02-run-registry.ps1": {
+      "primary": "Registry diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Execute the corrected duplicate-safe registry flow",
+          "domain": "Registry diagnostics",
+          "kind": "declaration",
+          "comment": "Execute the corrected duplicate-safe registry flow",
+          "anchor": "Day 013 · 13:50",
+          "status": "Reference execution verified",
+          "lessonId": "D013-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java": {
+      "primary": "Registry verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Define registry assertions and valid-survey fixture helper",
+          "domain": "Registry verification",
+          "kind": "declaration",
+          "comment": "Define registry assertions and valid-survey fixture helper",
+          "anchor": "Day 013 · 14:15",
+          "status": "Development action",
+          "lessonId": "D013-A11"
+        },
+        {
+          "start": 20,
+          "end": 50,
+          "name": "Test ID-value equality, duplicate preservation and invalid lookup inputs",
+          "domain": "Registry verification",
+          "kind": "declaration",
+          "comment": "Test ID-value equality, duplicate preservation and invalid lookup inputs",
+          "anchor": "Day 013 · 14:40",
+          "status": "Development action",
+          "lessonId": "D013-A12"
+        },
+        {
+          "start": 51,
+          "end": 66,
+          "name": "Test list ordering, snapshot isolation and mutation rejection",
+          "domain": "Registry verification",
+          "kind": "declaration",
+          "comment": "Test list ordering, snapshot isolation and mutation rejection",
+          "anchor": "Day 013 · 15:05",
+          "status": "Development action",
+          "lessonId": "D013-A13"
+        }
+      ]
+    },
+    "career/day-013/setup/03-registry-tests.ps1": {
+      "primary": "Registry verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile and run all registry contract assertions",
+          "domain": "Registry verification",
+          "kind": "declaration",
+          "comment": "Compile and run all registry contract assertions",
+          "anchor": "Day 013 · 15:30",
+          "status": "Reference execution verified",
+          "lessonId": "D013-A14"
+        }
+      ]
+    },
+    "career/day-013/setup/04-regression.ps1": {
+      "primary": "Registry verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Re-run packaged and historical core Java regression suites",
+          "domain": "Registry verification",
+          "kind": "declaration",
+          "comment": "Re-run packaged and historical core Java regression suites",
+          "anchor": "Day 013 · 15:55",
+          "status": "Reference execution verified",
+          "lessonId": "D013-A15"
+        }
+      ]
+    },
+    "career/day-013/02-practice.md": {
+      "primary": "Registry verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice collection selection and state traces independently",
+          "domain": "Registry verification",
+          "kind": "declaration",
+          "comment": "Practice collection selection and state traces independently",
+          "anchor": "Day 013 · 16:25",
+          "status": "Development action",
+          "lessonId": "D013-A16"
+        }
+      ]
+    },
+    "career/day-013/03-handover.md": {
+      "primary": "Registry design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Record registry acceptance evidence and next engineering assignment",
+          "domain": "Registry design",
+          "kind": "declaration",
+          "comment": "Record registry acceptance evidence and next engineering assignment",
+          "anchor": "Day 013 · 17:00",
+          "status": "Development action",
+          "lessonId": "D013-A17"
+        }
+      ]
     }
   },
   "sections": [
@@ -3171,6 +3434,16 @@ window.DEEPRESEARCH_DATA={
         "Exception diagnostics",
         "Recovery workflow",
         "Recovery verification"
+      ]
+    ],
+    [
+      "Day 013",
+      [
+        "Registry design",
+        "Registry diagnostics",
+        "Registry implementation",
+        "Registry workflow",
+        "Registry verification"
       ]
     ]
   ],
@@ -3410,6 +3683,28 @@ window.DEEPRESEARCH_DATA={
         "career/day-012/setup/05-legacy-regression.ps1#L1-L20",
         "career/day-012/02-practice.md#L1-L6",
         "career/day-012/03-handover.md#L1-L8"
+      ]
+    },
+    {
+      "name": "Day 013 · Collection-based survey registry foundations",
+      "ids": [
+        "career/day-013/01-contract.md#L1-L7",
+        "career/project/packaged/fixtures/OverwriteRegistryDraft.java#L1-L22",
+        "career/day-013/setup/01-reproduce-overwrite.ps1#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L1-L9",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L10-L14",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L15-L23",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L24-L28",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L1-L18",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L19-L30",
+        "career/day-013/setup/02-run-registry.ps1#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L1-L19",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L20-L50",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L51-L66",
+        "career/day-013/setup/03-registry-tests.ps1#L1-L5",
+        "career/day-013/setup/04-regression.ps1#L1-L11",
+        "career/day-013/02-practice.md#L1-L6",
+        "career/day-013/03-handover.md#L1-L9"
       ]
     }
   ],
@@ -4645,6 +4940,125 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-012/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-013/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/03-handover.md#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/fixtures/OverwriteRegistryDraft.java#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/day-013/setup/01-reproduce-overwrite.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/OverwriteRegistryDraft.java#L1-L22"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/setup/01-reproduce-overwrite.ps1#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L10-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L15-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L10-L14"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L24-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L15-L23"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L24-L28"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L19-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L1-L18"
+    },
+    {
+      "to": "career/day-013/setup/02-run-registry.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L19-L30"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/setup/02-run-registry.ps1#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L20-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L51-L66",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L20-L50"
+    },
+    {
+      "to": "career/day-013/setup/03-registry-tests.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L51-L66"
+    },
+    {
+      "to": "career/day-013/setup/04-regression.ps1#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/setup/03-registry-tests.ps1#L1-L5"
+    },
+    {
+      "to": "career/day-013/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "to": "career/day-013/03-handover.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -4824,7 +5238,24 @@ window.DEEPRESEARCH_DATA={
     "career/day-012/setup/04-regressions.ps1#L1-L7",
     "career/day-012/setup/05-legacy-regression.ps1#L1-L20",
     "career/day-012/02-practice.md#L1-L6",
-    "career/day-012/03-handover.md#L1-L8"
+    "career/day-012/03-handover.md#L1-L8",
+    "career/day-013/01-contract.md#L1-L7",
+    "career/project/packaged/fixtures/OverwriteRegistryDraft.java#L1-L22",
+    "career/day-013/setup/01-reproduce-overwrite.ps1#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L1-L9",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L10-L14",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L15-L23",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L24-L28",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L1-L18",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L19-L30",
+    "career/day-013/setup/02-run-registry.ps1#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L1-L19",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L20-L50",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L51-L66",
+    "career/day-013/setup/03-registry-tests.ps1#L1-L5",
+    "career/day-013/setup/04-regression.ps1#L1-L11",
+    "career/day-013/02-practice.md#L1-L6",
+    "career/day-013/03-handover.md#L1-L9"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -5059,9 +5490,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 174,
-    "blocks": 177,
-    "steps": 177,
+    "files": 185,
+    "blocks": 194,
+    "steps": 194,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -5949,6 +6380,91 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 012 · Record exception recovery evidence and the next dependency",
       "startStep": 177,
       "id": "career/day-012/03-handover.md#L1-L8"
+    },
+    {
+      "title": "Day 013 · Define the in-memory survey registry contract",
+      "startStep": 178,
+      "id": "career/day-013/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 013 · Reproduce a silent-overwrite design using Map.put",
+      "startStep": 179,
+      "id": "career/project/packaged/fixtures/OverwriteRegistryDraft.java#L1-L22"
+    },
+    {
+      "title": "Day 013 · Compile and expose the duplicate replacement defect",
+      "startStep": 180,
+      "id": "career/day-013/setup/01-reproduce-overwrite.ps1#L1-L5"
+    },
+    {
+      "title": "Day 013 · Introduce typed, instance-owned LinkedHashMap storage",
+      "startStep": 181,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L1-L9"
+    },
+    {
+      "title": "Day 013 · Implement duplicate-safe registration with putIfAbsent",
+      "startStep": 182,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L10-L14"
+    },
+    {
+      "title": "Day 013 · Add exact ID lookup and size without exposing storage",
+      "startStep": 183,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L15-L23"
+    },
+    {
+      "title": "Day 013 · Return an independent unmodifiable ordered List snapshot",
+      "startStep": 184,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L24-L28"
+    },
+    {
+      "title": "Day 013 · Exercise unique and duplicate registration by ID",
+      "startStep": 185,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L1-L18"
+    },
+    {
+      "title": "Day 013 · Compare a missing lookup and an earlier snapshot to new registry state",
+      "startStep": 186,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RegistryDemo.java#L19-L30"
+    },
+    {
+      "title": "Day 013 · Execute the corrected duplicate-safe registry flow",
+      "startStep": 187,
+      "id": "career/day-013/setup/02-run-registry.ps1#L1-L5"
+    },
+    {
+      "title": "Day 013 · Define registry assertions and valid-survey fixture helper",
+      "startStep": 188,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L1-L19"
+    },
+    {
+      "title": "Day 013 · Test ID-value equality, duplicate preservation and invalid lookup inputs",
+      "startStep": 189,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L20-L50"
+    },
+    {
+      "title": "Day 013 · Test list ordering, snapshot isolation and mutation rejection",
+      "startStep": 190,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRegistryTest.java#L51-L66"
+    },
+    {
+      "title": "Day 013 · Compile and run all registry contract assertions",
+      "startStep": 191,
+      "id": "career/day-013/setup/03-registry-tests.ps1#L1-L5"
+    },
+    {
+      "title": "Day 013 · Re-run packaged and historical core Java regression suites",
+      "startStep": 192,
+      "id": "career/day-013/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "title": "Day 013 · Practice collection selection and state traces independently",
+      "startStep": 193,
+      "id": "career/day-013/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 013 · Record registry acceptance evidence and next engineering assignment",
+      "startStep": 194,
+      "id": "career/day-013/03-handover.md#L1-L9"
     }
   ]
 };

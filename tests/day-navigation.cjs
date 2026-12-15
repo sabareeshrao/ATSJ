@@ -89,7 +89,7 @@ run('communications.js');
 const messages = context.window.ATSJ_COMMUNICATIONS.messages;
 const db = context.window.ATSJ_COMMUNICATIONS.defects;
 const demoByStep = new Map(Object.values(context.window.ATSJ_DEMO).map(d=>[d.step,d]));
-for(let n=latest.start;n<=latest.end;n++){
+for(let n=1;n<=replay.length;n++){
   context.window.CODE_IDE.setStep(n);
   const d=demoByStep.get(n), expectedCount=messages.filter(m=>m.step===n).length;
   assert.equal(get('dayClock').textContent,'Day '+String(d.day).padStart(3,'0')+' · '+d.time);
@@ -100,7 +100,7 @@ for(let n=latest.start;n<=latest.end;n++){
   assert.equal(get('replayBugStatus').children.length,expected.length);
   for(let i=0;i<expected.length;i++)assert.equal(get('replayBugStatus').children[i].dataset.fixed,String(Number.isInteger(expected[i].verifiedAt)&&n>=expected[i].verifiedAt));
 }
-for (const defect of db.filter(b=>b.day===latest.day&&Number.isInteger(b.verifiedAt)&&b.verifiedAt>b.opened)) {
+for (const defect of db.filter(b=>Number.isInteger(b.verifiedAt)&&b.verifiedAt>b.opened)) {
  for(const [step,fixed] of [[defect.verifiedAt,true],[defect.opened,false]]) {
   context.window.CODE_IDE.setStep(step);
   const chip=get('replayBugStatus').children.find(c=>c.children.some(id=>id.textContent===defect.id));
@@ -108,4 +108,4 @@ for (const defect of db.filter(b=>b.day===latest.day&&Number.isInteger(b.verifie
   assert.equal(get('commsPane').hidden,!messages.some(m=>m.step===step));
  }
 }
-console.log('PASS: exact per-action clock, exact-step communication arrivals, empty quiet panel, independent bug chips and reverse navigation.');
+console.log('PASS: all published steps: exact per-action clock, exact-step communication arrivals, empty quiet panel, independent bug chips and reverse navigation.');
