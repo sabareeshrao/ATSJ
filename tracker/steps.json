@@ -1438,5 +1438,158 @@
     "day": 11,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the recoverable external intake contract",
+    "step": 161,
+    "path": "career/day-012/01-contract.md",
+    "day": 12,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a two-row intake that has no recovery",
+    "step": 162,
+    "path": "career/project/packaged/fixtures/UncaughtIntakeDraft.java",
+    "day": 12,
+    "time": "09:25",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Capture the uncaught runtime failure and stack trace",
+    "step": 163,
+    "path": "career/day-012/setup/01-reproduce.ps1",
+    "day": 12,
+    "time": "09:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Introduce a checked exception carrying a stable rejection code",
+    "step": 164,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java",
+    "day": 12,
+    "time": "10:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Translate only the existing source-parser rejection",
+    "step": 165,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java",
+    "day": 12,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate the raw record and delegate success to existing services",
+    "step": 166,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java",
+    "day": 12,
+    "time": "11:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create an isolated caller that ignores the declared checked exception",
+    "step": 167,
+    "path": "career/project/packaged/fixtures/UncheckedCallerDraft.java",
+    "day": 12,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile the boundary and reproduce the unhandled checked-exception diagnostic",
+    "step": 168,
+    "path": "career/day-012/setup/02-checked-diagnostic.ps1",
+    "day": 12,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Prepare a mixed intake scenario with per-row counters",
+    "step": 169,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+    "day": 12,
+    "time": "13:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Recover per row with try, catch and finally",
+    "step": 170,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+    "day": 12,
+    "time": "13:50",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and execute the corrected mixed intake flow",
+    "step": 171,
+    "path": "career/day-012/setup/03-run-intake.ps1",
+    "day": 12,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build reusable assertion and rejection test helpers",
+    "step": 172,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java",
+    "day": 12,
+    "time": "14:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Cover success, rejection codes, causes and precedence",
+    "step": 173,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java",
+    "day": 12,
+    "time": "15:05",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run new exception tests and Day 11 packaged regression",
+    "step": 174,
+    "path": "career/day-012/setup/04-regressions.ps1",
+    "day": 12,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Re-run the eight historical flat-source test programs",
+    "step": 175,
+    "path": "career/day-012/setup/05-legacy-regression.ps1",
+    "day": 12,
+    "time": "15:55",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice exception propagation, recovery and counters independently",
+    "step": 176,
+    "path": "career/day-012/02-practice.md",
+    "day": 12,
+    "time": "16:25",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record exception recovery evidence and the next dependency",
+    "step": 177,
+    "path": "career/day-012/03-handover.md",
+    "day": 12,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

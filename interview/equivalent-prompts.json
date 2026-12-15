@@ -64,5 +64,13 @@
       2072
     ],
     "reason": "Both prompts compare enum type safety with unrestricted constants; retain original wording."
+  },
+  {
+    "canonical": 263,
+    "ids": [
+      263,
+      268
+    ],
+    "reason": "Equivalent try/catch/finally roles; both original IDs and wording retained."
   }
 ]

@@ -406,6 +406,13 @@
           "step": 110,
           "proof": "Verify exact exception codes for strict batch input contracts."
         }
+      ],
+      "evidence": [
+        {
+          "day": 12,
+          "step": 174,
+          "path": "career/day-012/VERIFICATION.md"
+        }
       ]
     },
     {
@@ -484,6 +491,13 @@
           "day": 9,
           "step": 125,
           "proof": "Run 17 new assertions and four previous suites."
+        }
+      ],
+      "evidence": [
+        {
+          "day": 12,
+          "step": 174,
+          "path": "career/day-012/VERIFICATION.md"
         }
       ]
     },
@@ -653,6 +667,11 @@
           "day": 11,
           "step": 157,
           "path": "career/day-011/VERIFICATION.md"
+        },
+        {
+          "day": 12,
+          "step": 174,
+          "path": "career/day-012/VERIFICATION.md"
         }
       ]
     },
@@ -670,7 +689,14 @@
       "category": "Development",
       "name": "Separate domain, service and CLI responsibilities",
       "step": 147,
-      "proof": "Trace the packaged dependency direction and preserve legacy source history."
+      "proof": "Trace the packaged dependency direction and preserve legacy source history.",
+      "evidence": [
+        {
+          "day": 12,
+          "step": 174,
+          "path": "career/day-012/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0064",
@@ -679,6 +705,66 @@
       "name": "Enforce package-private implementation boundaries",
       "step": 153,
       "proof": "Reproduce a cross-package access diagnostic; compile and use the public routing facade."
+    },
+    {
+      "id": "SK-0065",
+      "day": 12,
+      "category": "Core Java",
+      "name": "Trace exception propagation and read stack traces",
+      "step": 163,
+      "proof": "Follow constructor-to-caller frames; distinguish compile success from uncaught runtime failure.",
+      "evidence": [
+        {
+          "day": 12,
+          "step": 163,
+          "path": "career/day-012/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0066",
+      "day": 12,
+      "category": "Core Java",
+      "name": "Declare and implement a custom checked exception",
+      "step": 164,
+      "proof": "Explain extends Exception, super, throw versus throws, checked versus unchecked and catch-or-declare.",
+      "evidence": [
+        {
+          "day": 12,
+          "step": 168,
+          "path": "career/day-012/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0067",
+      "day": 12,
+      "category": "Development",
+      "name": "Translate a bounded input failure and preserve its cause",
+      "step": 165,
+      "proof": "Verify stable error codes, original parser chain, and no invented cause for status rejection.",
+      "evidence": [
+        {
+          "day": 12,
+          "step": 174,
+          "path": "career/day-012/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0068",
+      "day": 12,
+      "category": "Development",
+      "name": "Recover per record using try/catch/finally",
+      "step": 170,
+      "proof": "Demonstrate mixed batch continuation, targeted catch and attempt accounting without masking unexpected bugs.",
+      "evidence": [
+        {
+          "day": 12,
+          "step": 171,
+          "path": "career/day-012/VERIFICATION.md"
+        }
+      ]
     }
   ],
   "reviews": [
@@ -835,6 +921,20 @@
         "Outlook"
       ],
       "task": "Create temporary named types, predict and reproduce import/visibility diagnostics, correct client and run the routing tests."
+    },
+    {
+      "day": 12,
+      "achievement": "Checked survey input error contract, preserved causes and per-row recovery. 19 new and 105 historical/packaged checks passed.",
+      "next": "Collection-based survey registry foundations",
+      "reference": "Two negative fixtures reproduced and corrected, mixed intake 1 accepted/2 rejected; 124 assertions in reference run",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict precedence, reproduce missing checked handler, verify a mixed scenario and trace the exception chain."
     }
   ],
   "technologies": [

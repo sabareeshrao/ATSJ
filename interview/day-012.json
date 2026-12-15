@@ -1,0 +1,92 @@
+[
+  {
+    "id": 260,
+    "code": "Q0260",
+    "question": "Do you know about uncaught exceptions?",
+    "answer": "An uncaught exception propagates until a compatible handler is found. If it escapes the main thread, the JVM default handler prints diagnostic information; our fixture terminated with exit 1 and never attempted its second row.",
+    "day": 12,
+    "step": 163,
+    "action": "D012-A03",
+    "status": "introduced",
+    "evidence": "career/day-012/setup/01-reproduce.ps1"
+  },
+  {
+    "id": 270,
+    "code": "Q0270",
+    "question": "How does Exception Propagation work in Java?",
+    "answer": "An exception causes abrupt completion rather than a normal return. Java unwinds the call stack, searching enclosing try/catch handlers for a compatible type; finally blocks run during normal unwinding. The Day 12 trace connects AcceptedSurvey construction through preparation services to the uncaught CLI caller.",
+    "day": 12,
+    "step": 163,
+    "action": "D012-A03",
+    "status": "introduced",
+    "evidence": "career/day-012/setup/01-reproduce.ps1"
+  },
+  {
+    "id": 249,
+    "code": "Q0249",
+    "question": "What are the steps to create a custom exception?",
+    "answer": "Create a named class extending Exception for a checked exception or RuntimeException for an unchecked one. Add constructors calling the superclass with a message and optional cause, and expose structured fields. Throw the new type; checked callers must catch or declare it.",
+    "day": 12,
+    "step": 164,
+    "action": "D012-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java"
+  },
+  {
+    "id": 269,
+    "code": "Q0269",
+    "question": "In what scenarios would you create a custom checked Exception versus a custom unchecked Exception?",
+    "answer": "Use a custom checked exception when the caller is expected to handle or explicitly propagate a recoverable condition, as ExternalIntakeService does for survey input. Use an unchecked exception for a programming contract violation or when mandatory handling offers no useful recovery. Preserve the cause and avoid broad conversions.",
+    "day": 12,
+    "step": 164,
+    "action": "D012-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java"
+  },
+  {
+    "id": 272,
+    "code": "Q0272",
+    "question": "What is Exception Chaining, and why is it important in our projects?",
+    "answer": "Exception chaining preserves the underlying failure while adding boundary-specific context, using constructors such as super(message, cause). getCause() exposes the prior exception. Our known parser rejection becomes SurveyInputException; UNKNOWN_SOURCE retains the parser wrapper and original enum failure.",
+    "day": 12,
+    "step": 165,
+    "action": "D012-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java"
+  },
+  {
+    "id": 256,
+    "code": "Q0256",
+    "question": "Can you discuss exception handling and what are checked and unchecked exceptions?",
+    "answer": "Checked exceptions are Throwable subclasses other than RuntimeException, Error and their subclasses; Java requires handling or declaration. Unchecked exceptions are RuntimeException and Error families, with no mandatory catch/throws declaration. All thrown exceptions occur at runtime; compile-time checking is the difference. SurveyInputException is checked; IllegalArgumentException is unchecked.",
+    "day": 12,
+    "step": 168,
+    "action": "D012-A08",
+    "status": "introduced",
+    "evidence": "career/day-012/setup/02-checked-diagnostic.ps1"
+  },
+  {
+    "id": 263,
+    "code": "Q0263",
+    "question": "Can you explain the role of try, catch and finally blocks?",
+    "answer": "try encloses code that may fail; a compatible catch handles a thrown exception; finally executes after normal or abrupt completion during ordinary JVM unwinding. In the per-row loop, try returns a route, catch records known rejection, and finally counts attempted rows without masking unexpected defects.",
+    "day": 12,
+    "step": 170,
+    "action": "D012-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+    "answerGroup": "Q0263"
+  },
+  {
+    "id": 268,
+    "code": "Q0268",
+    "question": "How does a try-catch block work in Java, and what is the purpose of the finally block?",
+    "answer": "try encloses code that may fail; a compatible catch handles a thrown exception; finally executes after normal or abrupt completion during ordinary JVM unwinding. In the per-row loop, try returns a route, catch records known rejection, and finally counts attempted rows without masking unexpected defects.",
+    "day": 12,
+    "step": 170,
+    "action": "D012-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+    "answerGroup": "Q0263"
+  }
+]

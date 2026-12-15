@@ -5177,6 +5177,546 @@ window.ATSJ_DEMO={
     "day": 11,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D012-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Exception contracts",
+    "path": "career/day-012/01-contract.md",
+    "title": "Define the recoverable external intake contract",
+    "body": "# ATSJ-012 — Recoverable survey intake failures\nKeep Day 011 packages and all existing public methods unchanged.\nAt the new external intake boundary, invalid source or survey metadata must produce a stable error code.\nAn invalid item must not stop unrelated items; no route is returned for rejected input.\nRetain the original parser exception as a cause; handle only known input failures.\nDo not mask unexpected runtime defects or errors; no broker or network operations today.",
+    "te": "నిన్న domain, service, CLI వేరు చేశాం. RoutingService.plan కి valid TypedSubmission ఇస్తే నిర్ణయం వస్తుంది. కానీ బయట నుంచి source text, raw survey వస్తున్నప్పుడు invalid input రావడం సహజం. ఇప్పటివరకు AcceptedSurvey invalid count అయితే IllegalArgumentException throw చేస్తుంది. Caller దాన్ని handle చేయకపోతే ఒక record వల్ల మొత్తం program ఆగొచ్చు. ఈ రోజు business requirement అదే మార్చడం: ఒక rejected survey వల్ల మిగిలిన valid surveys processing ఆగకూడదు.\n\nఇక్కడ రెండు failures వేరు. User input తప్పు (count zero, unknown source) అయితే ఆ item reject చేసి తదుపరి item తీసుకోవచ్చు. Programmer bug (unexpected null, broken invariant) అయితే దాన్ని కూడా INVALID_COUNT అని చెప్పడం ప్రమాదం; అసలు bug దాక్కుంటుంది. కాబట్టి కొత్త public external boundary లో తెలిసిన validation failures మాత్రమే structured code తో ప్రకటిస్తాం; పాత methods signature మార్చం.\n\n```text\nexternal source + raw SurveyRecord\n  -> source parsing -> metadata validation\n  -> typed submission -> RoutingService -> RouteDecision\n  -> known invalid input: SurveyInputException\n```\n\nException అంటే JVM లో throw అయ్యే object; సాధారణ return value కాదు. RouteDecision రాలేదంటే job queue అయిందని pretend చేయం. Failure reason machine-readable గా ఉండాలి; diagnosis కోసం original parser cause అవసరం. First reproduce existing failure, then implement and test correction. Today's output local route decisions మాత్రమే, actual queue/network లేదు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 161,
+    "day": 12,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D012-A02": {
+    "time": "09:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Exception diagnostics",
+    "path": "career/project/packaged/fixtures/UncaughtIntakeDraft.java",
+    "title": "Create a two-row intake that has no recovery",
+    "body": "package com.atsj.survey.cli;\n\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.RoutingService;\nimport com.atsj.survey.service.TypedSubmissionService;\n\npublic class UncaughtIntakeDraft {\n    public static void main(String[] args) {\n        SurveyRecord[] rows = {\n                new SurveyRecord(\"SUR-801\", 0, 400L, 0, 0),\n                new SurveyRecord(\"SUR-802\", 100, 400L, 0, 0)\n        };\n        for (SurveyRecord row : rows) {\n            System.out.println(\"Attempt \" + row.id);\n            var submission = TypedSubmissionService.prepareExternal(\"IMPORT\", row)[0];\n            var decision = RoutingService.plan(submission);\n            System.out.println(decision.getSurveyId() + \" | \" + decision.getQueue());\n        }\n    }\n}",
+    "te": "ఈ contract పెట్టాం కానీ actual problem ఇంకా చూపించాలి. Existing packaged services నుంచే చిన్న isolated fixture తీసుకున్నాం. Main source root ని intentionally break చేయడం కాదు. fixtures directory normal source root బయట ఉంచడం వల్ల negative reproduction వేరుగా run చేయగలం.\n\n```java\nSurveyRecord[] rows = {\n    new SurveyRecord(\"SUR-801\", 0, 400L, 0, 0),\n    new SurveyRecord(\"SUR-802\", 100, 400L, 0, 0)\n};\n```\n\nమొదటి row count 0 invalid, రెండోది 100 valid. రెండింటికీ IMPORT source. Enhanced for loop లో `SurveyRecord row : rows` అంటే ప్రతి array element reference ను row variable లో పెట్టి loop body execute చేయమని. Attempt print తర్వాత `prepareExternal(\"IMPORT\", row)[0]` calls existing varargs method. ఒక్క row ఇవ్వడం వల్ల one-element array తయారవుతుంది; [0] return లో మొదటి element. `var` local variable type ని compiler initializer నుంచే infer చేస్తుంది (Java 10+); ఇది dynamic type కాదు. ఇక్కడ submission static type TypedSubmission, decision RouteDecision.\n\nఇక్కడ try/catch లేదు. మొదటి row validation failure లో method normal return చేయదని predict చేయాలి; [0] access లేదా route call జరగవు. రెండో row print కనిపించకపోతే fault isolation requirement fail అని concrete గా చెప్పగలం. Next terminal run ఈ prediction ని verify చేస్తుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 162,
+    "day": 12,
+    "screen": "IntelliJ IDEA / UncaughtIntakeDraft.java",
+    "questions": []
+  },
+  "D012-A03": {
+    "time": "09:45",
+    "app": "PowerShell",
+    "domain": "Exception diagnostics",
+    "path": "career/day-012/setup/01-reproduce.ps1",
+    "title": "Capture the uncaught runtime failure and stack trace",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/UncaughtIntakeDraft.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.UncaughtIntakeDraft\n$LASTEXITCODE",
+    "te": "ముందు fixture compile చేసి runtime behavior చూద్దాం. Windows PowerShell guide లో `javac -sourcepath packaged/src/main/java -d packaged/out ...` ఉంది. `-sourcepath` compiler referenced source classes ఎక్కడ search చేయాలో చెబుతుంది; అవసరమైన dependent .java files కూడా compile చేస్తుంది. `-d` class output root. Linux reference లో standalone javac binary లేదు కాబట్టి JDK compiler module ని `java -m jdk.compiler/com.sun.tools.javac.Main` ద్వారా invoke చేశాం. `-cp` runtime కి compiled class root; main class fully qualified name.\n\nActual compile exit 0 అయినా runtime exit 1! Exception in thread main తో మొదటి row మాత్రమే attempted. `IllegalArgumentException: INVALID_COUNT` లో class name error type, colon తర్వాత message. Stack trace top లో AcceptedSurvey.<init> line 12 (constructor); దాని కింద from, prepare, batch method, typed method, main — error వచ్చిన చోటు నుంచి caller chain వెనక్కి trace అవుతోంది. Stack unwinding అంటే matching catch లేకపోతే current method abruptly completes, caller కి exception propagate అవుతుంది. Main నుంచి escape అయితే JVM uncaught exception handler trace print చేస్తుంది; ఈ command exit 1.\n\nరెండో valid SUR-802 attempt output లో లేదు. అది మన intake bug; INVALID_COUNT rejection మాత్రం expected. BUG-012-A red. Count rule మార్చితే మొదటి record invalid అయినా route అవుతుంది; అది fix కాదు. Catch సరైన boundary లో పెట్టి known invalid items మాత్రమే recover చేయాలి. తర్వాత custom checked exception రూపొందిద్దాం.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/UncaughtIntakeDraft.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.UncaughtIntakeDraft\nAttempt SUR-801\nException in thread \"main\" java.lang.IllegalArgumentException: INVALID_COUNT\n\tat com.atsj.survey.domain.AcceptedSurvey.<init>(AcceptedSurvey.java:12)\n\tat com.atsj.survey.domain.AcceptedSurvey.from(AcceptedSurvey.java:20)\n\tat com.atsj.survey.service.SubmissionService.prepare(SubmissionService.java:12)\n\tat com.atsj.survey.service.BatchSubmissionService.prepareAllFrom(BatchSubmissionService.java:15)\n\tat com.atsj.survey.service.TypedSubmissionService.prepareAllFrom(TypedSubmissionService.java:14)\n\tat com.atsj.survey.service.TypedSubmissionService.prepareExternal(TypedSubmissionService.java:22)\n\tat com.atsj.survey.cli.UncaughtIntakeDraft.main(UncaughtIntakeDraft.java:15)\nExit code: 1\n```",
+    "qs": [
+      [
+        260,
+        "An uncaught exception propagates until a compatible handler is found. If it escapes the main thread, the JVM default handler prints diagnostic information; our fixture terminated with exit 1 and never attempted its second row."
+      ],
+      [
+        270,
+        "An exception causes abrupt completion rather than a normal return. Java unwinds the call stack, searching enclosing try/catch handlers for a compatible type; finally blocks run during normal unwinding. The Day 12 trace connects AcceptedSurvey construction through preparation services to the uncaught CLI caller."
+      ]
+    ],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/UncaughtIntakeDraft.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.UncaughtIntakeDraft\nAttempt SUR-801\nException in thread \"main\" java.lang.IllegalArgumentException: INVALID_COUNT\n\tat com.atsj.survey.domain.AcceptedSurvey.<init>(AcceptedSurvey.java:12)\n\tat com.atsj.survey.domain.AcceptedSurvey.from(AcceptedSurvey.java:20)\n\tat com.atsj.survey.service.SubmissionService.prepare(SubmissionService.java:12)\n\tat com.atsj.survey.service.BatchSubmissionService.prepareAllFrom(BatchSubmissionService.java:15)\n\tat com.atsj.survey.service.TypedSubmissionService.prepareAllFrom(TypedSubmissionService.java:14)\n\tat com.atsj.survey.service.TypedSubmissionService.prepareExternal(TypedSubmissionService.java:22)\n\tat com.atsj.survey.cli.UncaughtIntakeDraft.main(UncaughtIntakeDraft.java:15)\nExit code: 1",
+    "verified": true,
+    "step": 163,
+    "day": 12,
+    "screen": "PowerShell / 01-reproduce.ps1",
+    "questions": [
+      {
+        "id": 260,
+        "code": "Q0260",
+        "question": "Do you know about uncaught exceptions?",
+        "answer": "An uncaught exception propagates until a compatible handler is found. If it escapes the main thread, the JVM default handler prints diagnostic information; our fixture terminated with exit 1 and never attempted its second row.",
+        "day": 12,
+        "step": 163,
+        "action": "D012-A03",
+        "status": "introduced",
+        "evidence": "career/day-012/setup/01-reproduce.ps1"
+      },
+      {
+        "id": 270,
+        "code": "Q0270",
+        "question": "How does Exception Propagation work in Java?",
+        "answer": "An exception causes abrupt completion rather than a normal return. Java unwinds the call stack, searching enclosing try/catch handlers for a compatible type; finally blocks run during normal unwinding. The Day 12 trace connects AcceptedSurvey construction through preparation services to the uncaught CLI caller.",
+        "day": 12,
+        "step": 163,
+        "action": "D012-A03",
+        "status": "introduced",
+        "evidence": "career/day-012/setup/01-reproduce.ps1"
+      }
+    ],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/fixtures/UncaughtIntakeDraft.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.UncaughtIntakeDraft",
+        "output": "Attempt SUR-801\nException in thread \"main\" java.lang.IllegalArgumentException: INVALID_COUNT\n\tat com.atsj.survey.domain.AcceptedSurvey.<init>(AcceptedSurvey.java:12)\n\tat com.atsj.survey.domain.AcceptedSurvey.from(AcceptedSurvey.java:20)\n\tat com.atsj.survey.service.SubmissionService.prepare(SubmissionService.java:12)\n\tat com.atsj.survey.service.BatchSubmissionService.prepareAllFrom(BatchSubmissionService.java:15)\n\tat com.atsj.survey.service.TypedSubmissionService.prepareAllFrom(TypedSubmissionService.java:14)\n\tat com.atsj.survey.service.TypedSubmissionService.prepareExternal(TypedSubmissionService.java:22)\n\tat com.atsj.survey.cli.UncaughtIntakeDraft.main(UncaughtIntakeDraft.java:15)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D012-A04": {
+    "time": "10:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Exception contracts",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java",
+    "title": "Introduce a checked exception carrying a stable rejection code",
+    "body": "package com.atsj.survey.error;\n\npublic final class SurveyInputException extends Exception {\n    private final String code;\n\n    public SurveyInputException(String code) {\n        super(code);\n        this.code = code;\n    }\n\n    public SurveyInputException(String code, Throwable cause) {\n        super(code, cause);\n        this.code = code;\n    }\n\n    public String getCode() {\n        return code;\n    }\n}",
+    "te": "మన service contract ని Java type system లో express చేద్దాం. Package `com.atsj.survey.error` కొత్తది, source folder hierarchy తో match అవుతుంది. ఇప్పుడు inheritance syntax పరిచయం.\n\n```java\npublic final class SurveyInputException extends Exception {\n    private final String code;\n```\n\n`extends Exception` అంటే ఈ class Exception superclass నుంచి behavior inherit చేస్తుంది. Java exception hierarchy లో Throwable base, Exception recoverable conditions కోసం, RuntimeException Exception subclass; RuntimeException మరియు Error subclasses unchecked. Direct Exception subclass అయిన మన class checked — callers catch చేయాలి లేదా throws తో declare చేయాలి. Class final అంటే subclass సృష్టించలేం; field final అంటే constructor తర్వాత code reference మార్చలేం.\n\n```java\npublic SurveyInputException(String code) {\n    super(code);\n    this.code = code;\n}\npublic SurveyInputException(String code, Throwable cause) {\n    super(code, cause);\n    this.code = code;\n}\n```\n\nConstructor మొదటి statement `super(...)` parent constructor ని call చేస్తుంది. Throwable cause అంటే actual earlier failure object; super(code, cause) message మరియు cause chain parent లో store చేస్తుంది. One-argument path validation status కోసం, two-argument path underlying parser failure కోసం. Getter stable code ని return చేస్తుంది. Caller message text parse చేయాల్సిన అవసరం లేదు. Future structured response లో code field use చెయ్యగలం, కానీ ఈ రోజు HTTP లేదు. Checked type design choice: external failures recover చేయాలని caller కి compiler-level signal; programming misuse కోసం existing unchecked contracts అలాగే.",
+    "qs": [
+      [
+        249,
+        "Create a named class extending Exception for a checked exception or RuntimeException for an unchecked one. Add constructors calling the superclass with a message and optional cause, and expose structured fields. Throw the new type; checked callers must catch or declare it."
+      ],
+      [
+        269,
+        "Use a custom checked exception when the caller is expected to handle or explicitly propagate a recoverable condition, as ExternalIntakeService does for survey input. Use an unchecked exception for a programming contract violation or when mandatory handling offers no useful recovery. Preserve the cause and avoid broad conversions."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 164,
+    "day": 12,
+    "screen": "IntelliJ IDEA / SurveyInputException.java",
+    "questions": [
+      {
+        "id": 249,
+        "code": "Q0249",
+        "question": "What are the steps to create a custom exception?",
+        "answer": "Create a named class extending Exception for a checked exception or RuntimeException for an unchecked one. Add constructors calling the superclass with a message and optional cause, and expose structured fields. Throw the new type; checked callers must catch or declare it.",
+        "day": 12,
+        "step": 164,
+        "action": "D012-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java"
+      },
+      {
+        "id": 269,
+        "code": "Q0269",
+        "question": "In what scenarios would you create a custom checked Exception versus a custom unchecked Exception?",
+        "answer": "Use a custom checked exception when the caller is expected to handle or explicitly propagate a recoverable condition, as ExternalIntakeService does for survey input. Use an unchecked exception for a programming contract violation or when mandatory handling offers no useful recovery. Preserve the cause and avoid broad conversions.",
+        "day": 12,
+        "step": 164,
+        "action": "D012-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java"
+      }
+    ]
+  },
+  "D012-A05": {
+    "time": "10:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Exception contracts",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java",
+    "title": "Translate only the existing source-parser rejection",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.FullSurveyBatch;\nimport com.atsj.survey.domain.RouteDecision;\nimport com.atsj.survey.domain.SourceCategory;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.domain.TypedSubmission;\nimport com.atsj.survey.error.SurveyInputException;\n\npublic final class ExternalIntakeService {\n    public static RouteDecision plan(String sourceText, SurveyRecord raw)\n            throws SurveyInputException {\n        SourceCategory source;\n        try {\n            source = SourceCategory.fromExternal(sourceText);\n        } catch (IllegalArgumentException cause) {\n            throw new SurveyInputException(cause.getMessage(), cause);\n        }",
+    "te": "Custom exception ఉంది; ఇప్పుడు public service boundary దాన్ని ఉపయోగించాలి. Day 009 SourceCategory.fromExternal strict parser గుర్తుందా? Null/blank కి INVALID_SOURCE, unknown token కి UNKNOWN_SOURCE. Internal parser మార్చకుండా error contract adapt చేస్తున్నాం.\n\n```java\npublic static RouteDecision plan(String sourceText, SurveyRecord raw)\n        throws SurveyInputException {\n    SourceCategory source;\n    try {\n        source = SourceCategory.fromExternal(sourceText);\n    } catch (IllegalArgumentException cause) {\n        throw new SurveyInputException(cause.getMessage(), cause);\n    }\n```\n\nReturn type RouteDecision normal success path; `throws SurveyInputException` method signature లో checked failure propagate కావచ్చని ప్రకటిస్తుంది. `throw` statement actual exception instance ని JVM కి ఇస్తుంది; throws declaration మాత్రమే, అది failure సృష్టించదు. `SourceCategory source;` declaration assign చేయలేదు; try block success అయితే assign అవుతుంది. Parser throws చేస్తే catch parameter cause ఆ exception object reference. Catches type-compatible IllegalArgumentException మాత్రమే. Catch లో new fresh wrapper create చేస్తుంది; `cause.getMessage()` existing stable parser code, second argument original cause.\n\nUnknown OTHER input లో enum valueOf IllegalArgumentException → SourceCategory wrapper UNKNOWN_SOURCE → SurveyInputException. Chain ద్వారా root enum exception దొరుకుతుంది. Broad catch మొత్తం route method మీద పెడితే unexpected IllegalArgumentException ని business rejection అని classify చేసే ప్రమాదం; అందుకే catch scope ఒక్క audited parser call. Catch abruptly completes with throw; success path source definitely assigned. Next raw record validation and routing.",
+    "qs": [
+      [
+        272,
+        "Exception chaining preserves the underlying failure while adding boundary-specific context, using constructors such as super(message, cause). getCause() exposes the prior exception. Our known parser rejection becomes SurveyInputException; UNKNOWN_SOURCE retains the parser wrapper and original enum failure."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 165,
+    "day": 12,
+    "screen": "IntelliJ IDEA / ExternalIntakeService.java",
+    "questions": [
+      {
+        "id": 272,
+        "code": "Q0272",
+        "question": "What is Exception Chaining, and why is it important in our projects?",
+        "answer": "Exception chaining preserves the underlying failure while adding boundary-specific context, using constructors such as super(message, cause). getCause() exposes the prior exception. Our known parser rejection becomes SurveyInputException; UNKNOWN_SOURCE retains the parser wrapper and original enum failure.",
+        "day": 12,
+        "step": 165,
+        "action": "D012-A05",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java"
+      }
+    ]
+  },
+  "D012-A06": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Exception contracts",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java",
+    "title": "Validate the raw record and delegate success to existing services",
+    "body": "\n        String status = FullSurveyBatch.status(raw);\n        if (!\"VALID\".equals(status)) {\n            throw new SurveyInputException(status);\n        }\n\n        TypedSubmission submission = TypedSubmissionService.prepareAllFrom(source, raw)[0];\n        return RoutingService.plan(submission);\n    }\n}",
+    "te": "Source parse successfully పూర్తి అయ్యాక only then record metadata validate చేస్తాం. అదే Day 009 external preparation order; both inputs invalid అయినా source error first. Contract deterministic గా ఉండటం callers/tests కి useful.\n\n```java\nString status = FullSurveyBatch.status(raw);\nif (!\"VALID\".equals(status)) {\n    throw new SurveyInputException(status);\n}\nTypedSubmission submission = TypedSubmissionService.prepareAllFrom(source, raw)[0];\nreturn RoutingService.plan(submission);\n```\n\nStatus method null, blank ID, count, bytes, coordinates అన్నీ ఇప్పటికే handle చేస్తుంది. String literal receiver `\"VALID\".equals(status)` value comparison; `!` boolean result reverse. status VALID కాకపోతే structured exception with that code; cause లేదు ఎందుకంటే underlying failure object create కాలేదు. అది expected validation rejection. Broad catch లేదు: valid record పై preparation లో unexpected RuntimeException వస్తే hide చేయము.\n\nSuccess trace: IMPORT + count 100 → validation VALID → typed array one element → routing facade BULK and HIGH. [0] safe because one validated raw passed, existing method contract one result per supplied record. Rule logic duplicate చేయలేదు; AcceptedSurvey factory own invariant ని మళ్లీ enforce చేస్తుంది. public static method; caller instance create చేయనవసరం లేదు. Source complete but not compiled; verified evidence next.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 166,
+    "day": 12,
+    "screen": "IntelliJ IDEA / ExternalIntakeService.java",
+    "questions": []
+  },
+  "D012-A07": {
+    "time": "11:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Exception diagnostics",
+    "path": "career/project/packaged/fixtures/UncheckedCallerDraft.java",
+    "title": "Create an isolated caller that ignores the declared checked exception",
+    "body": "package com.atsj.survey.cli;\n\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.ExternalIntakeService;\n\npublic class UncheckedCallerDraft {\n    public static void main(String[] args) {\n        ExternalIntakeService.plan(\"IMPORT\", new SurveyRecord(\"SUR-803\", 100, 400L, 0, 0));\n    }\n}",
+    "te": "New API కి contract compiler నిజంగా enforce చేస్తుందా? Deliberately tiny negative fixture రాస్తున్నాం. Valid survey argument ఇచ్చినా compiler checked exception analysis చేస్తుంది; runtime values predict చేసి exception ఎప్పుడూ రాదని conclude చేయదు.\n\n```java\npublic static void main(String[] args) {\n    ExternalIntakeService.plan(\"IMPORT\",\n        new SurveyRecord(\"SUR-803\", 100, 400L, 0, 0));\n}\n```\n\nMethod result ఉపయోగించకపోవడం legal: method-call expression statement గా semicolon తో end చేయొచ్చు. కానీ plan declaration లో throws SurveyInputException ఉంది. Main signature throws లేదు; surrounding try/catch లేదు. Unhandled checked exception diagnostic expected. This is compile-time test, unlike previous exit 1 runtime failure. Fixture normal compilation root బయటే. Deleting after fix అవసరం లేదు — reproducible evidence. Next compiler exact wording చూడాలి; code change మాత్రమే verified fix కాదు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 167,
+    "day": 12,
+    "screen": "IntelliJ IDEA / UncheckedCallerDraft.java",
+    "questions": []
+  },
+  "D012-A08": {
+    "time": "13:00",
+    "app": "PowerShell",
+    "domain": "Exception diagnostics",
+    "path": "career/day-012/setup/02-checked-diagnostic.ps1",
+    "title": "Compile the boundary and reproduce the unhandled checked-exception diagnostic",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -sourcepath packaged/src/main/java -d packaged/out packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java\n$LASTEXITCODE\njavac -cp packaged/out -d packaged/out packaged/fixtures/UncheckedCallerDraft.java\n$LASTEXITCODE",
+    "te": "New service source + imported error class ని compiler కి ఇస్తాం. `-sourcepath packaged/src/main/java` source dependencies resolve చేస్తుంది. First command exit 0; service signature and implementation checked exception type compile అవుతోంది. తర్వాత compiled classes classpath లో పెట్టి negative fixture compile చేశాం.\n\nActual compiler message: `unreported exception SurveyInputException; must be caught or declared to be thrown`. Caret plan call వద్ద ఉంది. One error, exit 1. JVM runtime exception కాదు — executable class build కాలేదు. BUG-012-B red. Java checked exceptions కి catch-or-declare rule compile time లో enforce అవుతుంది. రెండు options: local `catch (SurveyInputException e)` recovery, లేదా `main(...) throws SurveyInputException` propagation. Second option compile అవుతుంది కానీ invalid row వస్తే main terminate అవుతుంది; per-row goal కి suitable కాదు.\n\nUnchecked IllegalArgumentException కి compiler catch demand చేయదు; A03 లో compile 0, runtime 1 చూశాం. Checked exception కూడా runtime లోనే throw అవుతుంది; difference compiler obligation. Error subclasses unchecked, usually serious failures. Blanket catch Exception లేదా Throwable తో compilation fix చేయొచ్చు అనిపించినా expected input failure ని unexpected bug నుంచి differentiate చేయదు. Next exact type catch around each individual input.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/UncheckedCallerDraft.java\npackaged/fixtures/UncheckedCallerDraft.java:8: error: unreported exception SurveyInputException; must be caught or declared to be thrown\n        ExternalIntakeService.plan(\"IMPORT\", new SurveyRecord(\"SUR-803\", 100, 400L, 0, 0));\n                                  ^\n1 error\nExit code: 1\n```",
+    "qs": [
+      [
+        256,
+        "Checked exceptions are Throwable subclasses other than RuntimeException, Error and their subclasses; Java requires handling or declaration. Unchecked exceptions are RuntimeException and Error families, with no mandatory catch/throws declaration. All thrown exceptions occur at runtime; compile-time checking is the difference. SurveyInputException is checked; IllegalArgumentException is unchecked."
+      ]
+    ],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/UncheckedCallerDraft.java\npackaged/fixtures/UncheckedCallerDraft.java:8: error: unreported exception SurveyInputException; must be caught or declared to be thrown\n        ExternalIntakeService.plan(\"IMPORT\", new SurveyRecord(\"SUR-803\", 100, 400L, 0, 0));\n                                  ^\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 168,
+    "day": 12,
+    "screen": "PowerShell / 02-checked-diagnostic.ps1",
+    "questions": [
+      {
+        "id": 256,
+        "code": "Q0256",
+        "question": "Can you discuss exception handling and what are checked and unchecked exceptions?",
+        "answer": "Checked exceptions are Throwable subclasses other than RuntimeException, Error and their subclasses; Java requires handling or declaration. Unchecked exceptions are RuntimeException and Error families, with no mandatory catch/throws declaration. All thrown exceptions occur at runtime; compile-time checking is the difference. SurveyInputException is checked; IllegalArgumentException is unchecked.",
+        "day": 12,
+        "step": 168,
+        "action": "D012-A08",
+        "status": "introduced",
+        "evidence": "career/day-012/setup/02-checked-diagnostic.ps1"
+      }
+    ],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -sourcepath packaged/src/main/java -d packaged/out packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/UncheckedCallerDraft.java",
+        "output": "packaged/fixtures/UncheckedCallerDraft.java:8: error: unreported exception SurveyInputException; must be caught or declared to be thrown\n        ExternalIntakeService.plan(\"IMPORT\", new SurveyRecord(\"SUR-803\", 100, 400L, 0, 0));\n                                  ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D012-A09": {
+    "time": "13:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Recovery workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+    "title": "Prepare a mixed intake scenario with per-row counters",
+    "body": "package com.atsj.survey.cli;\n\nimport com.atsj.survey.domain.RouteDecision;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ExternalIntakeService;\n\npublic class IntakeDemo {\n    public static void main(String[] args) {\n        SurveyRecord[] rows = {\n                new SurveyRecord(\"SUR-801\", 0, 400L, 0, 0),\n                new SurveyRecord(\"SUR-802\", 100, 400L, 0, 0),\n                new SurveyRecord(\"SUR-803\", 1, 100L, 0, 0)\n        };\n        String[] sources = {\"IMPORT\", \"IMPORT\", \"UNKNOWN\"};\n        int accepted = 0, rejected = 0, attempted = 0;\n",
+    "te": "Compiler constraint అర్థమైంది. Actual corrected CLI build చేద్దాం. First design sample inputs and counters. Two arrays: SurveyRecord[] rows contains survey metadata; String[] sources contains external labels. Same index identifies each row's source. Controlled fixture మాత్రమే; production data mapping later use a single request object so parallel arrays cannot drift.\n\n```java\nString[] sources = {\"IMPORT\", \"IMPORT\", \"UNKNOWN\"};\nint accepted = 0, rejected = 0, attempted = 0;\n```\n\nThree rows deliberately: first count zero (invalid metadata), second 100 (valid route), third valid metadata but unknown source. Count and source validation separate. Int declarations one line with commas; three distinct local variables initialization happens once before loop. accepted successful route decisions; rejected known input failures; attempted number of times we enter processing try. A rejection counts as attempted but not accepted. Predict attempted 3, accepted 1, rejected 2 — prediction only; run తర్వాత actual result.\n\nRouteDecision, SurveyInputException, ExternalIntakeService imports public boundaries from earlier actions, no RoutePolicy direct import. We have not yet written try/catch loop, so incomplete source in replay. Next isolate exception handling around each iteration, not around entire loop.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 169,
+    "day": 12,
+    "screen": "IntelliJ IDEA / IntakeDemo.java",
+    "questions": []
+  },
+  "D012-A10": {
+    "time": "13:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Recovery workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+    "title": "Recover per row with try, catch and finally",
+    "body": "        for (int i = 0; i < rows.length; i++) {\n            try {\n                RouteDecision result = ExternalIntakeService.plan(sources[i], rows[i]);\n                System.out.println(\"ACCEPT \" + result.getSurveyId() + \" | \"\n                        + result.getQueue() + \" | \" + result.getPriority());\n                accepted++;\n            } catch (SurveyInputException e) {\n                System.out.println(\"REJECT row \" + i + \" | \" + e.getCode());\n                rejected++;\n            } finally {\n                attempted++;\n            }\n        }\n        System.out.println(\"Attempted=\" + attempted + \" Accepted=\" + accepted + \" Rejected=\" + rejected);\n    }\n}",
+    "te": "ఇదే recovery workflow లో కీలకమైన భాగం. Try/catch loop బయట ఉంటే first exception వచ్చాక whole loop terminate అయి catch కి jump అవుతుంది. Requirement కోసం try ప్రతి iteration లో ఉండాలి.\n\n```java\nfor (int i = 0; i < rows.length; i++) {\n    try {\n        RouteDecision result = ExternalIntakeService.plan(sources[i], rows[i]);\n        // display success and increment accepted\n    } catch (SurveyInputException e) {\n        // display e.getCode() and increment rejected\n    } finally {\n        attempted++;\n    }\n}\n```\n\nFor loop i starts 0; condition array length కన్నా చిన్నది; each completed iteration తర్వాత i++ జరుగుతుంది. try లో failure-prone operation. Success అయితే returned RouteDecision getters print చేసి accepted++ (value one increase). Failure throws అయితే remaining try lines skip; matching `catch (SurveyInputException e)` లో e thrown object reference; getCode stable rejection reason, rejected++ only. No accepted route for rejected item.\n\nfinally block normal try completion లేదా handled exception తర్వాత రెండింటిలో execute అవుతుంది, propagation జరుగుతున్నప్పుడూ normal JVM unwinding లో run అవుతుంది. Here attempted++ once per try entry. It is not a catch and does not suppress an uncaught runtime defect. Hard process termination/JVM crash లో finally guarantee లేదు; finally నుంచి return/throw original result/error obscure చేస్తుంది కాబట్టి avoid. Real resource cleanup later try-with-resources; ఇక్కడ resource open చేయడం లేదు.\n\nTrace prediction: i=0 catch -> rejected 1, attempted 1; i=1 success -> accepted 1, attempted 2; i=2 catch -> rejected 2, attempted 3. Ending summary prints counters. Both bug chips red until actual compile and run.",
+    "qs": [
+      [
+        263,
+        "try encloses code that may fail; a compatible catch handles a thrown exception; finally executes after normal or abrupt completion during ordinary JVM unwinding. In the per-row loop, try returns a route, catch records known rejection, and finally counts attempted rows without masking unexpected defects."
+      ],
+      [
+        268,
+        "try encloses code that may fail; a compatible catch handles a thrown exception; finally executes after normal or abrupt completion during ordinary JVM unwinding. In the per-row loop, try returns a route, catch records known rejection, and finally counts attempted rows without masking unexpected defects."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 170,
+    "day": 12,
+    "screen": "IntelliJ IDEA / IntakeDemo.java",
+    "questions": [
+      {
+        "id": 263,
+        "code": "Q0263",
+        "question": "Can you explain the role of try, catch and finally blocks?",
+        "answer": "try encloses code that may fail; a compatible catch handles a thrown exception; finally executes after normal or abrupt completion during ordinary JVM unwinding. In the per-row loop, try returns a route, catch records known rejection, and finally counts attempted rows without masking unexpected defects.",
+        "day": 12,
+        "step": 170,
+        "action": "D012-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+        "answerGroup": "Q0263"
+      },
+      {
+        "id": 268,
+        "code": "Q0268",
+        "question": "How does a try-catch block work in Java, and what is the purpose of the finally block?",
+        "answer": "try encloses code that may fail; a compatible catch handles a thrown exception; finally executes after normal or abrupt completion during ordinary JVM unwinding. In the per-row loop, try returns a route, catch records known rejection, and finally counts attempted rows without masking unexpected defects.",
+        "day": 12,
+        "step": 170,
+        "action": "D012-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java",
+        "answerGroup": "Q0263"
+      }
+    ]
+  },
+  "D012-A11": {
+    "time": "14:20",
+    "app": "PowerShell",
+    "domain": "Exception diagnostics",
+    "path": "career/day-012/setup/03-run-intake.ps1",
+    "title": "Compile and execute the corrected mixed intake flow",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -d packaged/out (Get-ChildItem packaged/src/main/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.IntakeDemo\n$LASTEXITCODE",
+    "te": "Source correction complete. Actual command domain, service, error, CLI packages into common packaged/out root. Shell wildcard `*.java` matches each .java file in directory before invocation; does not include fixtures. PowerShell guide Get-ChildItem -Recurse -Filter *.java .FullName gets equivalent recursive source paths; Windows guide not executed. `$LASTEXITCODE` previous external command exit status. Linux captured compiler no stdout/stderr and exit 0.\n\nLaunch IntakeDemo with fully qualified binary name. Observe actual output: row 0 rejected INVALID_COUNT, second SUR-802 accepted BULK HIGH, row 2 rejected UNKNOWN_SOURCE, final Attempted=3 Accepted=1 Rejected=2, exit 0. Original fixture had no SUR-802 output and exit 1; now row-level error isolation visibly preserves valid route. Checked caller also compiled because catch matches exactly. BUG-012-A/B turn green at this verified step. Negative fixture source retained.\n\nExit 0 doesn't mean all inputs valid; CLI handled known input failures as defined. Summary accepted + rejected = attempted in this controlled case. Future unexpected unchecked failure may abort and not print summary; intentional, not silent masking. No queue contacted. Need tests for more than three demo cases, including cause chain and package regression.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.IntakeDemo\nREJECT row 0 | INVALID_COUNT\nACCEPT SUR-802 | BULK | HIGH\nREJECT row 2 | UNKNOWN_SOURCE\nAttempted=3 Accepted=1 Rejected=2\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.IntakeDemo\nREJECT row 0 | INVALID_COUNT\nACCEPT SUR-802 | BULK | HIGH\nREJECT row 2 | UNKNOWN_SOURCE\nAttempted=3 Accepted=1 Rejected=2\nExit code: 0",
+    "verified": true,
+    "step": 171,
+    "day": 12,
+    "screen": "PowerShell / 03-run-intake.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.IntakeDemo",
+        "output": "REJECT row 0 | INVALID_COUNT\nACCEPT SUR-802 | BULK | HIGH\nREJECT row 2 | UNKNOWN_SOURCE\nAttempted=3 Accepted=1 Rejected=2",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D012-A12": {
+    "time": "14:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Recovery verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java",
+    "title": "Build reusable assertion and rejection test helpers",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.RouteDecision;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.error.SurveyInputException;\n\npublic class ExternalIntakeServiceTest {\n    private static int passed;\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static SurveyInputException rejection(String source, SurveyRecord raw,\n                                                  String code) {\n        try {\n            ExternalIntakeService.plan(source, raw);\n            throw new AssertionError(\"Expected \" + code);\n        } catch (SurveyInputException e) {\n            check(code.equals(e.getCode()), code);\n            return e;\n        }\n    }\n",
+    "te": "Demo output visually correct, కానీ machine-checkable tests అవసరం. Earlier RoutingServiceTest helpers మాదిరే standalone main based tests వాడుతున్నాం. No JUnit dependency introduced. `private static int passed` starts 0 automatically (static int default). check(boolean condition, String label) false అయితే AssertionError throw; successful check increments count and prints label. Explicit AssertionError means checks active even without JVM -ea flag.\n\nNew helper `private static SurveyInputException rejection(String source, SurveyRecord raw, String code)` expected failure verify చేసి caught object return చేస్తుంది.\n\n```java\ntry {\n    ExternalIntakeService.plan(source, raw);\n    throw new AssertionError(\"Expected \" + code);\n} catch (SurveyInputException e) {\n    check(code.equals(e.getCode()), code);\n    return e;\n}\n```\n\nWhy throw AssertionError after call? Method incorrectly accepts invalid input అయితే test fail కావాలి. Expected checked type thrown అయితే control directly catch కి వెళ్తుంది. Code.equals precise reason verify చేస్తుంది, not just any exception. AssertionError Error subclass, SurveyInputException catch చేయదు; unexpected unchecked exceptions కూడా fail test. Return caught object allows next test inspect cause. Normal success return లేకపోవడం okay because either throws AssertionError or returns in matching catch; incompatible exceptions propagate. No false-positive catch-all. Next main uses helper for concrete scenarios.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 172,
+    "day": 12,
+    "screen": "IntelliJ IDEA / ExternalIntakeServiceTest.java",
+    "questions": []
+  },
+  "D012-A13": {
+    "time": "15:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Recovery verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java",
+    "title": "Cover success, rejection codes, causes and precedence",
+    "body": "    public static void main(String[] args) throws SurveyInputException {\n        SurveyRecord valid = new SurveyRecord(\"SUR-810\", 100, 400L, 0, 0);\n        RouteDecision route = ExternalIntakeService.plan(\"IMPORT\", valid);\n        check(\"SUR-810\".equals(route.getSurveyId()), \"survey identity\");\n        check(\"BULK\".equals(route.getQueue()), \"import route\");\n        check(\"HIGH\".equals(route.getPriority()), \"inclusive threshold\");\n        check(\"REVIEW\".equals(ExternalIntakeService.plan(\"MANUAL\", valid).getQueue()),\n                \"manual route\");\n        check(\"PARTNER_CHECK\".equals(ExternalIntakeService.plan(\"PARTNER\", valid).getQueue()),\n                \"partner route\");\n        SurveyInputException sourceError = rejection(\"OTHER\", valid, \"UNKNOWN_SOURCE\");\n        check(sourceError.getCause() instanceof IllegalArgumentException, \"parser cause retained\");\n        check(sourceError.getCause().getCause() instanceof IllegalArgumentException,\n                \"original enum cause retained\");\n        rejection(null, valid, \"INVALID_SOURCE\");\n        rejection(\" \", valid, \"INVALID_SOURCE\");\n        rejection(\"IMPORT\", null, \"MISSING_RECORD\");\n        rejection(\"IMPORT\", new SurveyRecord(\"\", 1, 1L, 0, 0), \"INVALID_ID\");\n        SurveyInputException countError = rejection(\"IMPORT\",\n                new SurveyRecord(\"SUR-811\", 0, 1L, 0, 0), \"INVALID_COUNT\");\n        check(countError.getCause() == null, \"no invented cause for status rejection\");\n        rejection(\"IMPORT\", new SurveyRecord(\"SUR-811\", 1, -1L, 0, 0), \"INVALID_BYTES\");\n        rejection(\"IMPORT\", new SurveyRecord(\"SUR-811\", 1, 1L, Double.NaN, 0), \"INVALID_LATITUDE\");\n        rejection(\"IMPORT\", new SurveyRecord(\"SUR-811\", 1, 1L, 0, 181), \"INVALID_LONGITUDE\");\n        rejection(\"OTHER\", null, \"UNKNOWN_SOURCE\");\n        check(\"BULK\".equals(ExternalIntakeService.plan(\"IMPORT\", valid).getQueue()),\n                \"valid request after rejection\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Test helper ready; choose cases based on contract, not artificial quota. First valid IMPORT count 100: three assertions identity, route BULK, inclusive priority HIGH. MANUAL and PARTNER routes verify Day 011 behavior. Test main declares `throws SurveyInputException` because success fixtures should never throw; unexpected checked error escapes, JVM test command fails. Contrast CLI where recovery required.\n\n```java\nSurveyInputException sourceError = rejection(\"OTHER\", valid, \"UNKNOWN_SOURCE\");\ncheck(sourceError.getCause() instanceof IllegalArgumentException, \"parser cause retained\");\n```\n\n`instanceof` true only if object non-null and assignable to named type; chain second getCause original enum error. Count status error cause should be null: no fabricated underlying exception. Assertions distinguish paths.\n\nOther tests: null/blank source → INVALID_SOURCE; null raw → MISSING_RECORD; blank ID → INVALID_ID; zero count, negative bytes, NaN latitude, longitude 181 → exact respective codes. Both source and raw invalid → UNKNOWN_SOURCE first (source precedence). Last check another valid request after rejection, proving no persistent poisoned state. Getter strings equals not == reference identity. Test sources complete, no pass claim until running. Next compile tests in separate source root against main classes.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 173,
+    "day": 12,
+    "screen": "IntelliJ IDEA / ExternalIntakeServiceTest.java",
+    "questions": []
+  },
+  "D012-A14": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Recovery verification",
+    "path": "career/day-012/setup/04-regressions.ps1",
+    "title": "Run new exception tests and Day 11 packaged regression",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -cp packaged/out -d packaged/out (Get-ChildItem packaged/src/test/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\n$LASTEXITCODE",
+    "te": "Test command uses already compiled main classes via `-cp packaged/out` for type resolution; tests compiled into same output using `-d packaged/out` but source roots stay different. Wildcard selects test sources in service test directory. No stdout/stderr, exit 0. Launch each full test class name separately, inspect command exit and count.\n\nExternalIntakeServiceTest actual 19 checks passed. Source chain two checks confirm both wrapper and root cause retained. INVALID_COUNT no invented cause. Unknown source with null raw gives first error UNKNOWN_SOURCE, valid request after rejection succeeds. Existing RoutingServiceTest also 11 checks passed: route thresholds, identity and boundary rules unchanged. That's 30 packaged checks from two executable test programs. Test output every assertion label visible; one failing check throw చేసి exit non-zero అవుతుంది.\n\nFormal dependency-managed build or production deployment claim చేయము. Re-run historical flat source suites as well to ensure additive changes preserve previous teaching and contract behavior. Prior tests output separate from new packaged evidence.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 174,
+    "day": 12,
+    "screen": "PowerShell / 04-regressions.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest",
+        "output": "PASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest",
+        "output": "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D012-A15": {
+    "time": "15:55",
+    "app": "PowerShell",
+    "domain": "Recovery verification",
+    "path": "career/day-012/setup/05-legacy-regression.ps1",
+    "title": "Re-run the eight historical flat-source test programs",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Actual Linux compiler module commands and results in VERIFICATION.md.\njavac -d out (Get-ChildItem src -Filter *.java).FullName\n$LASTEXITCODE\njava -cp out AcceptedSurveyTest\n$LASTEXITCODE\njava -cp out BatchSubmissionTest\n$LASTEXITCODE\njava -cp out FullSurveyBatchTest\n$LASTEXITCODE\njava -cp out RoutePolicyTest\n$LASTEXITCODE\njava -cp out SubmissionTest\n$LASTEXITCODE\njava -cp out SurveyBatchTest\n$LASTEXITCODE\njava -cp out SurveyValidationTest\n$LASTEXITCODE\njava -cp out TypedSubmissionTest\n$LASTEXITCODE",
+    "te": "Day 011 introduced package boundary without replacing old files. Day 012 also additive. Ensure historical code still builds/run, use separate classpath out (not packaged/out); default package class names plain e.g. SurveyValidationTest. `src/*.java` all historical runnable source files passed to compiler, no isolated fixtures. Windows guide .FullName path list, reference Linux compiler module. Silent compilation exit 0.\n\nAll eight actual outputs visible: AcceptedSurveyTest 12, BatchSubmissionTest 12, FullSurveyBatchTest 10, RoutePolicyTest 12, SubmissionTest 10, SurveyBatchTest 9, SurveyValidationTest 12, TypedSubmissionTest 17. Sum 94 checks, exit 0 for each. With 11 prior packaged + 19 new checks, reference run has 124 successful assertions.\n\nRegression and new coverage difference: 105 prior checks rerun, 19 new, not 124 newly learned skills. Two expected negative commands intentionally exit 1; support diagnostics, not failed release suite. Earlier source and replay link IDs unchanged. Next independent practice uses temporary files, not destructive edits.\n\nActual complete command-by-command output is visible in the terminal panel, including all eight test programs.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 175,
+    "day": 12,
+    "screen": "PowerShell / 05-legacy-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D012-A16": {
+    "time": "16:25",
+    "app": "Workspace",
+    "domain": "Recovery verification",
+    "path": "career/day-012/02-practice.md",
+    "title": "Practice exception propagation, recovery and counters independently",
+    "body": "# Independent exercises\nPredict the first rejection when both source and record are invalid; run that input and explain precedence.\nIn a temporary caller, remove the catch and reproduce the checked-exception compiler error; then declare or catch the exception.\nReplace the first invalid row with a valid one; predict attempted, accepted and rejected counts before running.\nTrace the two levels of cause for an unknown enum token; compare with a status-based INVALID_COUNT rejection.\nExplain why catching Exception around the entire loop could conceal a programming error.",
+    "te": "ఇప్పుడు మీరు independently try చేయాలి. First predict invalid source + invalid record result without running. Source parser ముందుంది కాబట్టి UNKNOWN_SOURCE first అని reason చెప్పాలి. Temporary caller లో catch remove చేసి exact compile diagnostic compare; catch back add and verify. Main కి throws declaration add చేయడం alternative compile fix, but no local recovery అని explain చేయండి. Permanent negative fixtures edit చేయకండి.\n\nControlled IntakeDemo copy లో row 0 count 0 ని 1 చేస్తే predicted attempted=3, accepted=2, rejected=1. Actual output మీ environment లో run చేసి compare చేసుకోండి; replay evidence original input కి మాత్రమే. finally ఎందుకు every attempted row count చేస్తుందో trace. Unknown source chain getCause twice vs status rejection with null cause. Unexpected exceptions catch చేయడం వల్ల bugs hide అవుతాయనే example ని reason చేయండి.\n\nPractice output మీరు produce చేయాలి; replay auto-check చేయదు. Java console result and compiler message save చేసుకోండి, own explanation ఇవ్వగలిగితే My Experience checklist adjust చేసుకోండి. No learner mastery automatically assigned. Next handover current evidence, gaps and next objective.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 176,
+    "day": 12,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D012-A17": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Exception contracts",
+    "path": "career/day-012/03-handover.md",
+    "title": "Record exception recovery evidence and the next dependency",
+    "body": "# Day 012 handover\nNew external intake facade with checked SurveyInputException, stable codes and retained parser causes.\nThe CLI recovers per item and counts attempts in finally; existing domain and route policy are untouched.\nReference tests and exact execution evidence accompany this day; no external processing has occurred.\nM07 exceptions component in progress; collections, interfaces, equality and input remain outstanding.\nM06 package organization remains in progress pending build tooling.\nNext: collection-based survey registry foundations, with stable identifiers and duplicate policy.\nLearner assessment pending.",
+    "te": "ఈరోజు changes chain connect చేద్దాం. Day 011 named packages public facade ఇచ్చింది. Day 012 old single-row preparation exception handling లేక CLI ఆపింది — actual trace proof. Checked SurveyInputException ద్వారా recoverable input code declared; parser exception narrow catch లో cause preserve; metadata failure stable status, no invented cause. CLI per-item try/catch/finally valid row continue చేసింది. Compiler diagnostic and runtime abort both corrected via executed command, not just edits.\n\n```text\nREJECT row 0 | INVALID_COUNT\nACCEPT SUR-802 | BULK | HIGH\nREJECT row 2 | UNKNOWN_SOURCE\nAttempted=3 Accepted=1 Rejected=2\n```\n\n19 new assertions + 11 packaged + 94 historical passed. Local decision not a submitted queue job. M07 core domain behavior in progress (exception contract evidence) but collections, interfaces, equality, file input remain. M06 formal build tooling pending. Roadmap milestones don't become verified just because day completes. Day 013 next collection-based registry for stable survey identifiers and duplicate handling; current structure supports incremental work. Question introduction and self-assessed skill mastery different. Independent practice first; then day review.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 177,
+    "day": 12,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.
@@ -5195,7 +5735,7 @@ toolSelect.onchange=()=>{if(toolSelect.value)ide.setStep(Number(toolSelect.value
 toggle.onclick=()=>{enabled=!enabled;toggle.setAttribute("aria-pressed",String(enabled));key="";render()};
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function render(){
- const s=ide.state,e=ide.replay[s.step-1],b=s.selected||e?.block,d=ds[b?.lessonId]||paths.get(s.activePath)||paths.get(e?.path),now=paths.get(e?.path);
+ const s=ide.state,e=ide.replay[s.step-1],b=s.selected||e?.block,d=ds[b?.lessonId]||paths.get(s.activePath)||paths.get(e?.path),now=ds[e?.block?.lessonId]||paths.get(e?.path);
  if(now)jump.setDay(now.day);const k=s.step+"|"+(b?.lessonId||"")+"|"+s.activePath+"|"+enabled;if(k===key)return;key=k;
  right.dataset.theme=enabled?(d?.app==="PowerShell"?"powershell":d?.app==="Workspace"?"workspace":"intellij"):"intellij";right.dataset.software=d?.app||"IntelliJ IDEA";$("dayClock").textContent=now?"Day "+String(now.day).padStart(3,"0")+" · "+now.time:"Day 001 · 09:00";
  const show=!!(enabled&&d&&b&&b.number<=s.step&&d.app!=="IntelliJ IDEA");host.hidden=!show;editor.style.visibility=show?"hidden":"";

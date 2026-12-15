@@ -16,12 +16,13 @@ class Element {
   setAttribute(k,v) { this.attrs[k] = v; }
   removeAttribute(k) { delete this.attrs[k]; }
   addEventListener(k,listener) { this.listeners[k] = listener; }
+  querySelectorAll(q) { if (q === "nav button") return ["All new","Teams","Outlook","Meetings"].map(channel=>{const b=new Element(); b.dataset.channel=channel; return b;}); return []; }
   querySelector(q) { if (!this[q]) this[q] = new Element(); return this[q]; }
 }
 const get = id => { if (!elements.has(id)) elements.set(id,new Element()); return elements.get(id); };
 const document = {getElementById:get,querySelector:get,createElement:()=>new Element(),createTextNode:s=>s,activeElement:null};
 const context = vm.createContext({
-  window:{}, document,
+  window:{addEventListener(){}}, document,
   Option:class {constructor(text,value){this.text=text;this.value=String(value);}},
   MutationObserver:class {constructor(fn){this.fn=fn;} observe(){observers.push(this.fn);}}
 });
@@ -80,3 +81,31 @@ for(const d of days)assert.deepEqual(catalog.filter(s=>s.day===d.day).map(s=>s.s
 assert.match(read('tracker/tracker.js'),/fetch\(p,\{cache:"no-store"\}\)/);
 assert.match(read('experience/experience.js'),/fetch\("\.\.\/training-days\.json",\{cache:"no-store"\}\)/);
 console.log('PASS: '+days.length+' day options, '+replay.length+' replay steps, typed entry and dropdown jump to '+latest.start+', day-end review points to '+latest.day+', unpublished validation, future-day derivation, tracker catalog and fresh-data requests.');
+
+// Verify per-action clock and both independent renderers, including multi-block source files.
+run('communications-data.js');
+run('bug-status.js');
+run('communications.js');
+const messages = context.window.ATSJ_COMMUNICATIONS.messages;
+const db = context.window.ATSJ_COMMUNICATIONS.defects;
+const demoByStep = new Map(Object.values(context.window.ATSJ_DEMO).map(d=>[d.step,d]));
+for(let n=latest.start;n<=latest.end;n++){
+  context.window.CODE_IDE.setStep(n);
+  const d=demoByStep.get(n), expectedCount=messages.filter(m=>m.step===n).length;
+  assert.equal(get('dayClock').textContent,'Day '+String(d.day).padStart(3,'0')+' · '+d.time);
+  assert.equal(get('commsPane').hidden,expectedCount===0);
+  assert.equal(get('commsCount').textContent,expectedCount?'('+expectedCount+')':'');
+  if(!expectedCount)assert.equal(get('commsBody').children.length,0);
+  const expected=db.filter(b=>b.day===d.day&&b.opened<=n);
+  assert.equal(get('replayBugStatus').children.length,expected.length);
+  for(let i=0;i<expected.length;i++)assert.equal(get('replayBugStatus').children[i].dataset.fixed,String(Number.isInteger(expected[i].verifiedAt)&&n>=expected[i].verifiedAt));
+}
+for (const defect of db.filter(b=>b.day===latest.day&&Number.isInteger(b.verifiedAt)&&b.verifiedAt>b.opened)) {
+ for(const [step,fixed] of [[defect.verifiedAt,true],[defect.opened,false]]) {
+  context.window.CODE_IDE.setStep(step);
+  const chip=get('replayBugStatus').children.find(c=>c.children.some(id=>id.textContent===defect.id));
+  assert.equal(chip.dataset.fixed,String(fixed));
+  assert.equal(get('commsPane').hidden,!messages.some(m=>m.step===step));
+ }
+}
+console.log('PASS: exact per-action clock, exact-step communication arrivals, empty quiet panel, independent bug chips and reverse navigation.');

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 105 introduced, 2203 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 113 introduced, 2195 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -176,3 +176,18 @@ Day 009 shared answer: Q0242/Q2072.
 | Q0085 | What are the best practices for naming Java Packages? | 143 | Introduced; practice pending |
 | Q2236 | How do you specify a classpath when compiling and running Java code from the command line? | 155 | Introduced; practice pending |
 | Q0093 | What happens if two packages have the same class name? | 159 | Introduced; practice pending |
+
+## Day 012
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0260 | Do you know about uncaught exceptions? | 163 | Introduced; practice pending |
+| Q0270 | How does Exception Propagation work in Java? | 163 | Introduced; practice pending |
+| Q0249 | What are the steps to create a custom exception? | 164 | Introduced; practice pending |
+| Q0269 | In what scenarios would you create a custom checked Exception versus a custom unchecked Exception? | 164 | Introduced; practice pending |
+| Q0272 | What is Exception Chaining, and why is it important in our projects? | 165 | Introduced; practice pending |
+| Q0256 | Can you discuss exception handling and what are checked and unchecked exceptions? | 168 | Introduced; practice pending |
+| Q0263 | Can you explain the role of try, catch and finally blocks? | 170 | Introduced; practice pending |
+| Q0268 | How does a try-catch block work in Java, and what is the purpose of the finally block? | 170 | Introduced; practice pending |
+
+Day 012 shared answer: Q0263/Q0268.

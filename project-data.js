@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-011",
+  "revision": "atsj-career-012",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -31,7 +31,11 @@ window.DEEPRESEARCH_DATA={
     "Package organization": "#b7d99e",
     "Domain boundary": "#a9c6ed",
     "Service boundary": "#8ccfc1",
-    "Package diagnostics": "#f0c6a0"
+    "Package diagnostics": "#f0c6a0",
+    "Exception contracts": "#88b8a9",
+    "Exception diagnostics": "#e0ab8b",
+    "Recovery workflow": "#9bb9df",
+    "Recovery verification": "#b5a4dd"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -64,7 +68,11 @@ window.DEEPRESEARCH_DATA={
     "Package organization": "Named packages, namespaces and source/test roots",
     "Domain boundary": "Domain data and validated contracts",
     "Service boundary": "Public service facade and internal policy",
-    "Package diagnostics": "Import and access diagnostics, qualified launch"
+    "Package diagnostics": "Import and access diagnostics, qualified launch",
+    "Exception contracts": "Checked exceptions and typed recoverable intake failure contracts",
+    "Exception diagnostics": "Observed runtime and compile-time diagnostics",
+    "Recovery workflow": "Per-record recovery and finally-based accounting",
+    "Recovery verification": "Repeatable checks for rejection, success and compatibility"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -2796,6 +2804,277 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D011-A19"
         }
       ]
+    },
+    "career/day-012/01-contract.md": {
+      "primary": "Exception contracts",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define the recoverable external intake contract",
+          "domain": "Exception contracts",
+          "kind": "declaration",
+          "comment": "Define the recoverable external intake contract",
+          "anchor": "Day 012 · 09:00",
+          "status": "Development action",
+          "lessonId": "D012-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/UncaughtIntakeDraft.java": {
+      "primary": "Exception diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Create a two-row intake that has no recovery",
+          "domain": "Exception diagnostics",
+          "kind": "declaration",
+          "comment": "Create a two-row intake that has no recovery",
+          "anchor": "Day 012 · 09:25",
+          "status": "Development action",
+          "lessonId": "D012-A02"
+        }
+      ]
+    },
+    "career/day-012/setup/01-reproduce.ps1": {
+      "primary": "Exception diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Capture the uncaught runtime failure and stack trace",
+          "domain": "Exception diagnostics",
+          "kind": "declaration",
+          "comment": "Capture the uncaught runtime failure and stack trace",
+          "anchor": "Day 012 · 09:45",
+          "status": "Reference execution verified",
+          "lessonId": "D012-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java": {
+      "primary": "Exception contracts",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Introduce a checked exception carrying a stable rejection code",
+          "domain": "Exception contracts",
+          "kind": "declaration",
+          "comment": "Introduce a checked exception carrying a stable rejection code",
+          "anchor": "Day 012 · 10:05",
+          "status": "Development action",
+          "lessonId": "D012-A04"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java": {
+      "primary": "Exception contracts",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Translate only the existing source-parser rejection",
+          "domain": "Exception contracts",
+          "kind": "declaration",
+          "comment": "Translate only the existing source-parser rejection",
+          "anchor": "Day 012 · 10:40",
+          "status": "Development action",
+          "lessonId": "D012-A05"
+        },
+        {
+          "start": 19,
+          "end": 28,
+          "name": "Validate the raw record and delegate success to existing services",
+          "domain": "Exception contracts",
+          "kind": "declaration",
+          "comment": "Validate the raw record and delegate success to existing services",
+          "anchor": "Day 012 · 11:10",
+          "status": "Development action",
+          "lessonId": "D012-A06"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/UncheckedCallerDraft.java": {
+      "primary": "Exception diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Create an isolated caller that ignores the declared checked exception",
+          "domain": "Exception diagnostics",
+          "kind": "declaration",
+          "comment": "Create an isolated caller that ignores the declared checked exception",
+          "anchor": "Day 012 · 11:40",
+          "status": "Development action",
+          "lessonId": "D012-A07"
+        }
+      ]
+    },
+    "career/day-012/setup/02-checked-diagnostic.ps1": {
+      "primary": "Exception diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile the boundary and reproduce the unhandled checked-exception diagnostic",
+          "domain": "Exception diagnostics",
+          "kind": "declaration",
+          "comment": "Compile the boundary and reproduce the unhandled checked-exception diagnostic",
+          "anchor": "Day 012 · 13:00",
+          "status": "Reference execution verified",
+          "lessonId": "D012-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java": {
+      "primary": "Recovery workflow",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Prepare a mixed intake scenario with per-row counters",
+          "domain": "Recovery workflow",
+          "kind": "declaration",
+          "comment": "Prepare a mixed intake scenario with per-row counters",
+          "anchor": "Day 012 · 13:25",
+          "status": "Development action",
+          "lessonId": "D012-A09"
+        },
+        {
+          "start": 18,
+          "end": 33,
+          "name": "Recover per row with try, catch and finally",
+          "domain": "Recovery workflow",
+          "kind": "declaration",
+          "comment": "Recover per row with try, catch and finally",
+          "anchor": "Day 012 · 13:50",
+          "status": "Development action",
+          "lessonId": "D012-A10"
+        }
+      ]
+    },
+    "career/day-012/setup/03-run-intake.ps1": {
+      "primary": "Exception diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile and execute the corrected mixed intake flow",
+          "domain": "Exception diagnostics",
+          "kind": "declaration",
+          "comment": "Compile and execute the corrected mixed intake flow",
+          "anchor": "Day 012 · 14:20",
+          "status": "Reference execution verified",
+          "lessonId": "D012-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java": {
+      "primary": "Recovery verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Build reusable assertion and rejection test helpers",
+          "domain": "Recovery verification",
+          "kind": "declaration",
+          "comment": "Build reusable assertion and rejection test helpers",
+          "anchor": "Day 012 · 14:45",
+          "status": "Development action",
+          "lessonId": "D012-A12"
+        },
+        {
+          "start": 27,
+          "end": 56,
+          "name": "Cover success, rejection codes, causes and precedence",
+          "domain": "Recovery verification",
+          "kind": "declaration",
+          "comment": "Cover success, rejection codes, causes and precedence",
+          "anchor": "Day 012 · 15:05",
+          "status": "Development action",
+          "lessonId": "D012-A13"
+        }
+      ]
+    },
+    "career/day-012/setup/04-regressions.ps1": {
+      "primary": "Recovery verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Run new exception tests and Day 11 packaged regression",
+          "domain": "Recovery verification",
+          "kind": "declaration",
+          "comment": "Run new exception tests and Day 11 packaged regression",
+          "anchor": "Day 012 · 15:30",
+          "status": "Reference execution verified",
+          "lessonId": "D012-A14"
+        }
+      ]
+    },
+    "career/day-012/setup/05-legacy-regression.ps1": {
+      "primary": "Recovery verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Re-run the eight historical flat-source test programs",
+          "domain": "Recovery verification",
+          "kind": "declaration",
+          "comment": "Re-run the eight historical flat-source test programs",
+          "anchor": "Day 012 · 15:55",
+          "status": "Reference execution verified",
+          "lessonId": "D012-A15"
+        }
+      ]
+    },
+    "career/day-012/02-practice.md": {
+      "primary": "Recovery verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice exception propagation, recovery and counters independently",
+          "domain": "Recovery verification",
+          "kind": "declaration",
+          "comment": "Practice exception propagation, recovery and counters independently",
+          "anchor": "Day 012 · 16:25",
+          "status": "Development action",
+          "lessonId": "D012-A16"
+        }
+      ]
+    },
+    "career/day-012/03-handover.md": {
+      "primary": "Exception contracts",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Record exception recovery evidence and the next dependency",
+          "domain": "Exception contracts",
+          "kind": "declaration",
+          "comment": "Record exception recovery evidence and the next dependency",
+          "anchor": "Day 012 · 17:00",
+          "status": "Development action",
+          "lessonId": "D012-A17"
+        }
+      ]
     }
   },
   "sections": [
@@ -2883,6 +3162,15 @@ window.DEEPRESEARCH_DATA={
         "Domain boundary",
         "Service boundary",
         "Package diagnostics"
+      ]
+    ],
+    [
+      "Day 012",
+      [
+        "Exception contracts",
+        "Exception diagnostics",
+        "Recovery workflow",
+        "Recovery verification"
       ]
     ]
   ],
@@ -3100,6 +3388,28 @@ window.DEEPRESEARCH_DATA={
         "career/day-011/setup/05-legacy-regression.ps1#L1-L20",
         "career/day-011/02-practice.md#L1-L6",
         "career/day-011/03-handover.md#L1-L7"
+      ]
+    },
+    {
+      "name": "Day 012 · Structured exception handling and error contracts",
+      "ids": [
+        "career/day-012/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/UncaughtIntakeDraft.java#L1-L20",
+        "career/day-012/setup/01-reproduce.ps1#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java#L1-L19",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L1-L18",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L19-L28",
+        "career/project/packaged/fixtures/UncheckedCallerDraft.java#L1-L10",
+        "career/day-012/setup/02-checked-diagnostic.ps1#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L1-L17",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L18-L33",
+        "career/day-012/setup/03-run-intake.ps1#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L1-L26",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L27-L56",
+        "career/day-012/setup/04-regressions.ps1#L1-L7",
+        "career/day-012/setup/05-legacy-regression.ps1#L1-L20",
+        "career/day-012/02-practice.md#L1-L6",
+        "career/day-012/03-handover.md#L1-L8"
       ]
     }
   ],
@@ -4216,6 +4526,125 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "to": "career/day-012/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-011/03-handover.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/fixtures/UncaughtIntakeDraft.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-012/setup/01-reproduce.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/UncaughtIntakeDraft.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/setup/01-reproduce.ps1#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L19-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L1-L18"
+    },
+    {
+      "to": "career/project/packaged/fixtures/UncheckedCallerDraft.java#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L19-L28"
+    },
+    {
+      "to": "career/day-012/setup/02-checked-diagnostic.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/UncheckedCallerDraft.java#L1-L10"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/setup/02-checked-diagnostic.ps1#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L18-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L1-L17"
+    },
+    {
+      "to": "career/day-012/setup/03-run-intake.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L18-L33"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/setup/03-run-intake.ps1#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L27-L56",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L1-L26"
+    },
+    {
+      "to": "career/day-012/setup/04-regressions.ps1#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L27-L56"
+    },
+    {
+      "to": "career/day-012/setup/05-legacy-regression.ps1#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/setup/04-regressions.ps1#L1-L7"
+    },
+    {
+      "to": "career/day-012/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/setup/05-legacy-regression.ps1#L1-L20"
+    },
+    {
+      "to": "career/day-012/03-handover.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-012/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -4378,7 +4807,24 @@ window.DEEPRESEARCH_DATA={
     "career/day-011/setup/04-packaged-tests.ps1#L1-L6",
     "career/day-011/setup/05-legacy-regression.ps1#L1-L20",
     "career/day-011/02-practice.md#L1-L6",
-    "career/day-011/03-handover.md#L1-L7"
+    "career/day-011/03-handover.md#L1-L7",
+    "career/day-012/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/UncaughtIntakeDraft.java#L1-L20",
+    "career/day-012/setup/01-reproduce.ps1#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java#L1-L19",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L1-L18",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L19-L28",
+    "career/project/packaged/fixtures/UncheckedCallerDraft.java#L1-L10",
+    "career/day-012/setup/02-checked-diagnostic.ps1#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L1-L17",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L18-L33",
+    "career/day-012/setup/03-run-intake.ps1#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L1-L26",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L27-L56",
+    "career/day-012/setup/04-regressions.ps1#L1-L7",
+    "career/day-012/setup/05-legacy-regression.ps1#L1-L20",
+    "career/day-012/02-practice.md#L1-L6",
+    "career/day-012/03-handover.md#L1-L8"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -4613,9 +5059,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 160,
-    "blocks": 160,
-    "steps": 160,
+    "files": 174,
+    "blocks": 177,
+    "steps": 177,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -5418,6 +5864,91 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 011 · Record package-boundary delivery and the next engineering dependency",
       "startStep": 160,
       "id": "career/day-011/03-handover.md#L1-L7"
+    },
+    {
+      "title": "Day 012 · Define the recoverable external intake contract",
+      "startStep": 161,
+      "id": "career/day-012/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 012 · Create a two-row intake that has no recovery",
+      "startStep": 162,
+      "id": "career/project/packaged/fixtures/UncaughtIntakeDraft.java#L1-L20"
+    },
+    {
+      "title": "Day 012 · Capture the uncaught runtime failure and stack trace",
+      "startStep": 163,
+      "id": "career/day-012/setup/01-reproduce.ps1#L1-L5"
+    },
+    {
+      "title": "Day 012 · Introduce a checked exception carrying a stable rejection code",
+      "startStep": 164,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java#L1-L19"
+    },
+    {
+      "title": "Day 012 · Translate only the existing source-parser rejection",
+      "startStep": 165,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L1-L18"
+    },
+    {
+      "title": "Day 012 · Validate the raw record and delegate success to existing services",
+      "startStep": 166,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ExternalIntakeService.java#L19-L28"
+    },
+    {
+      "title": "Day 012 · Create an isolated caller that ignores the declared checked exception",
+      "startStep": 167,
+      "id": "career/project/packaged/fixtures/UncheckedCallerDraft.java#L1-L10"
+    },
+    {
+      "title": "Day 012 · Compile the boundary and reproduce the unhandled checked-exception diagnostic",
+      "startStep": 168,
+      "id": "career/day-012/setup/02-checked-diagnostic.ps1#L1-L5"
+    },
+    {
+      "title": "Day 012 · Prepare a mixed intake scenario with per-row counters",
+      "startStep": 169,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L1-L17"
+    },
+    {
+      "title": "Day 012 · Recover per row with try, catch and finally",
+      "startStep": 170,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/IntakeDemo.java#L18-L33"
+    },
+    {
+      "title": "Day 012 · Compile and execute the corrected mixed intake flow",
+      "startStep": 171,
+      "id": "career/day-012/setup/03-run-intake.ps1#L1-L5"
+    },
+    {
+      "title": "Day 012 · Build reusable assertion and rejection test helpers",
+      "startStep": 172,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L1-L26"
+    },
+    {
+      "title": "Day 012 · Cover success, rejection codes, causes and precedence",
+      "startStep": 173,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ExternalIntakeServiceTest.java#L27-L56"
+    },
+    {
+      "title": "Day 012 · Run new exception tests and Day 11 packaged regression",
+      "startStep": 174,
+      "id": "career/day-012/setup/04-regressions.ps1#L1-L7"
+    },
+    {
+      "title": "Day 012 · Re-run the eight historical flat-source test programs",
+      "startStep": 175,
+      "id": "career/day-012/setup/05-legacy-regression.ps1#L1-L20"
+    },
+    {
+      "title": "Day 012 · Practice exception propagation, recovery and counters independently",
+      "startStep": 176,
+      "id": "career/day-012/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 012 · Record exception recovery evidence and the next dependency",
+      "startStep": 177,
+      "id": "career/day-012/03-handover.md#L1-L8"
     }
   ]
 };

@@ -1243,6 +1243,102 @@
       "body": "Packaged domain, services and CLI delivered. Eleven new plus 94 historical checks passed; two negative fixtures retained and corrected client verified. Build tooling remains outstanding; learner practice pending.",
       "to": "Engineering team",
       "relatedAction": "Record package-boundary delivery and the next engineering dependency"
+    },
+    {
+      "id": "COM-100",
+      "day": 12,
+      "step": 161,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-012",
+      "body": "Keep the earlier packaged APIs intact. Add a recoverable external intake boundary; an invalid row must never block a separate valid row.",
+      "to": "Engineering team",
+      "relatedAction": "Define the recoverable external intake contract"
+    },
+    {
+      "id": "COM-101",
+      "day": 12,
+      "step": 161,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-012 acceptance contract",
+      "body": "Use stable source and metadata rejection codes. Report a route only for valid input; retain the original parser cause for diagnosis.",
+      "to": "Engineering team",
+      "relatedAction": "Define the recoverable external intake contract"
+    },
+    {
+      "id": "COM-102",
+      "day": 12,
+      "step": 164,
+      "time": "10:05",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Checked boundary review",
+      "body": "Use a checked exception for recoverable caller input at the new facade. Keep existing unchecked contracts and do not catch all runtime failures.",
+      "to": "Engineering team",
+      "relatedAction": "Introduce a checked exception carrying a stable rejection code"
+    },
+    {
+      "id": "COM-103",
+      "day": 12,
+      "step": 165,
+      "time": "10:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Source parser contract",
+      "body": "Source errors take precedence when both source and raw metadata are invalid. Preserve the original parser exception as a cause.",
+      "to": "Engineering team",
+      "relatedAction": "Translate only the existing source-parser rejection"
+    },
+    {
+      "id": "COM-104",
+      "day": 12,
+      "step": 167,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Negative fixture requested",
+      "body": "Isolate a caller that omits both catch and throws; confirm the compiler diagnostic before writing the recovery flow.",
+      "to": "Engineering team",
+      "relatedAction": "Create an isolated caller that ignores the declared checked exception"
+    },
+    {
+      "id": "COM-105",
+      "day": 12,
+      "step": 170,
+      "time": "13:50",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Recovery scope",
+      "body": "Catch the precise input exception inside each loop iteration, not around the whole loop. Count attempts in finally and avoid misleading success on unexpected runtime defects.",
+      "to": "Engineering team",
+      "relatedAction": "Recover per row with try, catch and finally"
+    },
+    {
+      "id": "COM-106",
+      "day": 12,
+      "step": 174,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Packaged test evidence",
+      "body": "19 external intake checks and 11 Day 011 checks passed. Cause chain, stable codes, source precedence, recovery and routing are verified.",
+      "to": "Engineering team",
+      "relatedAction": "Run new exception tests and Day 11 packaged regression"
+    },
+    {
+      "id": "COM-107",
+      "day": 12,
+      "step": 177,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 012 handover — ATSJ-012",
+      "body": "Mixed intake processed all three inputs: 1 accepted, 2 rejected. 19 new and 105 existing assertions passed. Two negative fixtures retained; formal build tooling and remaining core-domain work pending.",
+      "to": "Engineering team",
+      "relatedAction": "Record exception recovery evidence and the next dependency"
     }
   ],
   "defects": [
@@ -1349,6 +1445,22 @@
       "opened": 153,
       "verifiedAt": 155,
       "proof": "PackageDemo compiled and ran via the public RoutingService facade; internal policy remains package-private"
+    },
+    {
+      "id": "BUG-012-A",
+      "title": "Uncaught input failure aborts remaining rows",
+      "day": 12,
+      "opened": 163,
+      "verifiedAt": 171,
+      "proof": "IntakeDemo processed rows 0–2, including SUR-802; Attempted=3 Accepted=1 Rejected=2; exit 0"
+    },
+    {
+      "id": "BUG-012-B",
+      "title": "Caller ignores declared checked SurveyInputException",
+      "day": 12,
+      "opened": 168,
+      "verifiedAt": 171,
+      "proof": "IntakeDemo compiled with targeted catch and ran with exit 0"
     }
   ]
 }

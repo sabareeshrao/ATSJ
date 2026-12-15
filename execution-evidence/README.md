@@ -35,3 +35,7 @@ Nine observed commands, one semantic failure and one compiler failure, verified 
 ## Day 011
 
 Compiler module available (standalone javac executable absent); Linux OpenJDK 21.0.13.1. Two isolated compiler errors and verified public-client correction. Eleven new integration assertions plus 94 historical checks across all eight earlier test programs. [Actual outputs](../career/day-011/VERIFICATION.md).
+
+## Day 012
+
+18 observed Linux responses, two intentional failure reproductions, corrected mixed intake and 124 passing assertions (19 new, 105 prior). [Actual outputs](../career/day-012/VERIFICATION.md).

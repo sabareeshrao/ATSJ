@@ -5,3 +5,7 @@ This is the next evolution of the flat Day 001–010 project, not a second unrel
 Domain owns validated metadata and value objects; service coordinates preparation and routing; cli invokes public APIs. RoutePolicy is package-private, behind RoutingService. RouteDecision is a local result, not evidence of an enqueued job.
 
 Compile from career/project with a JDK; the actual reference compiler and outputs are in ../../day-011/VERIFICATION.md. Use a separate output tree (packaged/out) from the default-package lessons. Negative fixtures are deliberately excluded from normal compilation.
+
+## Day 012 extension
+
+Add error/SurveyInputException, ExternalIntakeService and IntakeDemo without altering Day 011 source. Recover per item only at CLI, preserve known parser cause, and return stable input error codes. Negative fixtures excluded from main compilation. See [actual reference evidence](../../day-012/VERIFICATION.md).
