@@ -36,6 +36,7 @@ These rules apply to every new working day, revision, audit and contributor. Rea
 - Never mark a skill mastered automatically. Preserve browser-local assessments and the storage key atsj.personal-experience.v1.
 - Keep the Tracker concise, with direct clickable steps and separate searchable interview questions. Keep My Experience beside Tracker and the day-end review shortcut.
 - All three pages must support typed day-number navigation (Enter or Go) as well as the dropdown. Validate against actually published days; support future days without hardcoding a maximum.
+- The main working-day menu must derive its registry from the published replay phases and demo events; never maintain a separate hardcoded `ATSJ_DAYS` array. Validate against `training-days.json` with `node tests/day-navigation.cjs` before release. Tracker and My Experience must request fresh day data.
 
 ## 5. Replay and data integrity
 

@@ -21,6 +21,7 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] Skill IDs remain stable; evidence links resolve; learner ratings are not auto-assigned.
 - [ ] Code and test outputs are actually verified, or clearly labelled unverified.
 - [ ] Tracker, My Experience, day selector, typed day entry and interview-node display are intact.
+- [ ] Run `node tests/day-navigation.cjs`; it must match all published days and actual replay ranges, verify latest-day dropdown and typed entry, day-end review links, and automatically support the next day. This check is also a Pages workflow gate.
 - [ ] All data copies, archives, daily notes, progress totals and navigation links agree.
 - [ ] Existing legacy bookmark migrations remain valid.
 - [ ] Browser and mobile layouts tested where available; disclose anything not tested.
