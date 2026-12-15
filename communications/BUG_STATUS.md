@@ -24,3 +24,5 @@ Status reflects the current replay step, not the final state. Red is open/unveri
 | BUG-014-A | Inherited reference equality treats identical metadata as different values | [197](https://sabareeshrao.github.io/ATSJ/#step=197&rv=5) | [202](https://sabareeshrao.github.io/ATSJ/#step=202&rv=5) | EqualityDemo same metadata=false / distinct values=2 / exit 1; corrected true / 1 / exit 0 |
 
 | BUG-015-A | Concrete registry not declared to implement its new interface | [217](https://sabareeshrao.github.io/ATSJ/#step=217&rv=5) | [219](https://sabareeshrao.github.io/ATSJ/#step=219&rv=5) | Compiler incompatible types, exit 1; corrected compile and RegistryInterfaceDemo exit 0, totals 0/30/32 |
+
+| BUG-016-A | Default split discards the present empty final TSV field | [232](https://sabareeshrao.github.io/ATSJ/#step=232&rv=5) | [240](https://sabareeshrao.github.io/ATSJ/#step=240&rv=5) | Initial probe INVALID_COLUMN_COUNT / exit 1; corrected INVALID_NUMERIC_FIELD and numeric cause true / exit 0 |

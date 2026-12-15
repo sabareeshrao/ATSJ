@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-015",
+  "revision": "atsj-career-016",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -52,7 +52,14 @@ window.DEEPRESEARCH_DATA={
     "Interface workflow": "#b9cea1",
     "Interface diagnostics": "#e0ab8b",
     "Interface implementation": "#9bb9df",
-    "Interface verification": "#b5a4dd"
+    "Interface verification": "#b5a4dd",
+    "Manifest design": "#88b8a9",
+    "Manifest parser": "#b7d99e",
+    "Manifest results": "#9bb9df",
+    "Manifest I/O": "#8ccfc1",
+    "Manifest workflow": "#b9cea1",
+    "Manifest diagnostics": "#e0ab8b",
+    "Manifest verification": "#b5a4dd"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -106,7 +113,14 @@ window.DEEPRESEARCH_DATA={
     "Interface workflow": "A caller uses the same concrete object through interfaces",
     "Interface diagnostics": "Actual type-assignment failure and corrected execution",
     "Interface implementation": "Explicit implementation without changing registry behavior",
-    "Interface verification": "Substitution and regression test evidence"
+    "Interface verification": "Substitution and regression test evidence",
+    "Manifest design": "Strict local TSV and failure contracts",
+    "Manifest parser": "Delimiters, numeric parsing and domain validation",
+    "Manifest results": "Immutable line diagnostics and counts",
+    "Manifest I/O": "Owned reader, checked I/O and insert-only processing",
+    "Manifest workflow": "CLI input and file-level response",
+    "Manifest diagnostics": "Actual parsing failure and corrected file executions",
+    "Manifest verification": "Boundary, resource ownership and regression checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -3846,6 +3860,327 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D015-A16"
         }
       ]
+    },
+    "career/day-016/01-contract.md": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define a restricted local UTF-8 manifest contract and failure boundaries",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Define a restricted local UTF-8 manifest contract and failure boundaries",
+          "anchor": "Day 016 · 09:00",
+          "status": "Development action",
+          "lessonId": "D016-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/manifest/mixed.tsv": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Prepare a mixed TSV fixture with real accepted and rejected physical rows",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Prepare a mixed TSV fixture with real accepted and rejected physical rows",
+          "anchor": "Day 016 · 09:20",
+          "status": "Development action",
+          "lessonId": "D016-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java": {
+      "primary": "Manifest parser",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Convert a row into typed raw metadata and preserve numeric parsing errors",
+          "domain": "Manifest parser",
+          "kind": "declaration",
+          "comment": "Convert a row into typed raw metadata and preserve numeric parsing errors",
+          "anchor": "Day 016 · 09:45",
+          "status": "Development action",
+          "lessonId": "D016-A03"
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "name": "Reuse domain validation before creating an immutable accepted survey",
+          "domain": "Manifest parser",
+          "kind": "declaration",
+          "comment": "Reuse domain validation before creating an immutable accepted survey",
+          "anchor": "Day 016 · 10:05",
+          "status": "Development action",
+          "lessonId": "D016-A04"
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "name": "Preserve trailing empty columns with an explicit negative split limit",
+          "domain": "Manifest parser",
+          "kind": "declaration",
+          "comment": "Preserve trailing empty columns with an explicit negative split limit",
+          "anchor": "Day 016 · 11:05",
+          "status": "Development action",
+          "lessonId": "D016-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java": {
+      "primary": "Manifest diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Build a focused probe for a present but empty last column",
+          "domain": "Manifest diagnostics",
+          "kind": "declaration",
+          "comment": "Build a focused probe for a present but empty last column",
+          "anchor": "Day 016 · 10:25",
+          "status": "Development action",
+          "lessonId": "D016-A05"
+        }
+      ]
+    },
+    "career/day-016/setup/01-reproduce-parser.ps1": {
+      "primary": "Manifest diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Run the initial parser probe and capture its actual semantic failure",
+          "domain": "Manifest diagnostics",
+          "kind": "declaration",
+          "comment": "Run the initial parser probe and capture its actual semantic failure",
+          "anchor": "Day 016 · 10:45",
+          "status": "Development action",
+          "lessonId": "D016-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java": {
+      "primary": "Manifest results",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Model an immutable physical-line outcome with a stable result code",
+          "domain": "Manifest results",
+          "kind": "declaration",
+          "comment": "Model an immutable physical-line outcome with a stable result code",
+          "anchor": "Day 016 · 11:25",
+          "status": "Development action",
+          "lessonId": "D016-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java": {
+      "primary": "Manifest results",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Return an immutable ordered outcome list and derived batch counts",
+          "domain": "Manifest results",
+          "kind": "declaration",
+          "comment": "Return an immutable ordered outcome list and derived batch counts",
+          "anchor": "Day 016 · 11:45",
+          "status": "Development action",
+          "lessonId": "D016-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java": {
+      "primary": "Manifest I/O",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Inject the store and open an owned UTF-8 BufferedReader safely",
+          "domain": "Manifest I/O",
+          "kind": "declaration",
+          "comment": "Inject the store and open an owned UTF-8 BufferedReader safely",
+          "anchor": "Day 016 · 13:00",
+          "status": "Development action",
+          "lessonId": "D016-A10"
+        },
+        {
+          "start": 29,
+          "end": 40,
+          "name": "Validate the exact header and iterate physical lines until EOF",
+          "domain": "Manifest I/O",
+          "kind": "declaration",
+          "comment": "Validate the exact header and iterate physical lines until EOF",
+          "anchor": "Day 016 · 13:30",
+          "status": "Development action",
+          "lessonId": "D016-A11"
+        },
+        {
+          "start": 42,
+          "end": 51,
+          "name": "Register valid rows once and convert checked row failures to diagnostics",
+          "domain": "Manifest I/O",
+          "kind": "declaration",
+          "comment": "Register valid rows once and convert checked row failures to diagnostics",
+          "anchor": "Day 016 · 14:00",
+          "status": "Development action",
+          "lessonId": "D016-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java": {
+      "primary": "Manifest workflow",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 43,
+          "name": "Wire the local path argument, row output and file-level exit handling",
+          "domain": "Manifest workflow",
+          "kind": "declaration",
+          "comment": "Wire the local path argument, row output and file-level exit handling",
+          "anchor": "Day 016 · 14:25",
+          "status": "Development action",
+          "lessonId": "D016-A13"
+        }
+      ]
+    },
+    "career/day-016/setup/02-run-manifest.ps1": {
+      "primary": "Manifest diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Execute corrected parser, mixed manifest, empty manifest and file failures",
+          "domain": "Manifest diagnostics",
+          "kind": "declaration",
+          "comment": "Execute corrected parser, mixed manifest, empty manifest and file failures",
+          "anchor": "Day 016 · 14:50",
+          "status": "Development action",
+          "lessonId": "D016-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java": {
+      "primary": "Manifest verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 62,
+          "name": "Define parser boundary assertions and a controlled failing-reader test fixture",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Define parser boundary assertions and a controlled failing-reader test fixture",
+          "anchor": "Day 016 · 15:10",
+          "status": "Development action",
+          "lessonId": "D016-A15"
+        },
+        {
+          "start": 64,
+          "end": 88,
+          "name": "Verify actual file outcomes, Unicode ID, order, immutability and repeat import",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Verify actual file outcomes, Unicode ID, order, immutability and repeat import",
+          "anchor": "Day 016 · 15:30",
+          "status": "Development action",
+          "lessonId": "D016-A16"
+        },
+        {
+          "start": 89,
+          "end": 147,
+          "name": "Test file-level failures, temporary malformed bytes, and borrowed-reader ownership",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Test file-level failures, temporary malformed bytes, and borrowed-reader ownership",
+          "anchor": "Day 016 · 15:50",
+          "status": "Development action",
+          "lessonId": "D016-A17"
+        }
+      ]
+    },
+    "career/day-016/setup/03-manifest-tests.ps1": {
+      "primary": "Manifest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile and execute the 33 manifest parsing and resource assertions",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Compile and execute the 33 manifest parsing and resource assertions",
+          "anchor": "Day 016 · 16:10",
+          "status": "Development action",
+          "lessonId": "D016-A18"
+        }
+      ]
+    },
+    "career/day-016/setup/04-regression.ps1": {
+      "primary": "Manifest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Re-run the complete previous packaged and historical Java regression suite",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Re-run the complete previous packaged and historical Java regression suite",
+          "anchor": "Day 016 · 16:30",
+          "status": "Development action",
+          "lessonId": "D016-A19"
+        }
+      ]
+    },
+    "career/day-016/02-practice.md": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice manifest import, diagnostics and recovery independently",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Practice manifest import, diagnostics and recovery independently",
+          "anchor": "Day 016 · 16:45",
+          "status": "Development action",
+          "lessonId": "D016-A20"
+        }
+      ]
+    },
+    "career/day-016/03-handover.md": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Record file-intake acceptance evidence and prepare the next build workflow",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Record file-intake acceptance evidence and prepare the next build workflow",
+          "anchor": "Day 016 · 17:00",
+          "status": "Development action",
+          "lessonId": "D016-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -3974,6 +4309,18 @@ window.DEEPRESEARCH_DATA={
         "Interface diagnostics",
         "Interface implementation",
         "Interface verification"
+      ]
+    ],
+    [
+      "Day 016",
+      [
+        "Manifest design",
+        "Manifest parser",
+        "Manifest results",
+        "Manifest I/O",
+        "Manifest workflow",
+        "Manifest diagnostics",
+        "Manifest verification"
       ]
     ]
   ],
@@ -4277,6 +4624,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-015/setup/04-regression.ps1#L1-L11",
         "career/day-015/02-practice.md#L1-L6",
         "career/day-015/03-handover.md#L1-L9"
+      ]
+    },
+    {
+      "name": "Day 016 · Safe local manifest file input",
+      "ids": [
+        "career/day-016/01-contract.md#L1-L7",
+        "career/project/packaged/fixtures/manifest/mixed.tsv#L1-L12",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L1-L20",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L22-L26",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java#L1-L19",
+        "career/day-016/setup/01-reproduce-parser.ps1#L1-L6",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L10-L11",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java#L1-L15",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java#L1-L22",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L1-L27",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L29-L40",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L42-L51",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java#L1-L43",
+        "career/day-016/setup/02-run-manifest.ps1#L1-L13",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L1-L62",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L64-L88",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L89-L147",
+        "career/day-016/setup/03-manifest-tests.ps1#L1-L5",
+        "career/day-016/setup/04-regression.ps1#L1-L11",
+        "career/day-016/02-practice.md#L1-L6",
+        "career/day-016/03-handover.md#L1-L9"
       ]
     }
   ],
@@ -5855,6 +6228,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-015/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-016/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-015/03-handover.md#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/fixtures/manifest/mixed.tsv#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/manifest/mixed.tsv#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L22-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L22-L26"
+    },
+    {
+      "to": "career/day-016/setup/01-reproduce-parser.ps1#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L10-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/setup/01-reproduce-parser.ps1#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L10-L11"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java#L1-L15"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java#L1-L22"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L29-L40",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L42-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L29-L40"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java#L1-L43",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L42-L51"
+    },
+    {
+      "to": "career/day-016/setup/02-run-manifest.ps1#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java#L1-L43"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L1-L62",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/setup/02-run-manifest.ps1#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L64-L88",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L1-L62"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L89-L147",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L64-L88"
+    },
+    {
+      "to": "career/day-016/setup/03-manifest-tests.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L89-L147"
+    },
+    {
+      "to": "career/day-016/setup/04-regression.ps1#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/setup/03-manifest-tests.ps1#L1-L5"
+    },
+    {
+      "to": "career/day-016/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "to": "career/day-016/03-handover.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-016/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -6083,7 +6603,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-015/setup/03-interface-tests.ps1#L1-L5",
     "career/day-015/setup/04-regression.ps1#L1-L11",
     "career/day-015/02-practice.md#L1-L6",
-    "career/day-015/03-handover.md#L1-L9"
+    "career/day-015/03-handover.md#L1-L9",
+    "career/day-016/01-contract.md#L1-L7",
+    "career/project/packaged/fixtures/manifest/mixed.tsv#L1-L12",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L1-L20",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L22-L26",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java#L1-L19",
+    "career/day-016/setup/01-reproduce-parser.ps1#L1-L6",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L10-L11",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java#L1-L15",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java#L1-L22",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L1-L27",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L29-L40",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L42-L51",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java#L1-L43",
+    "career/day-016/setup/02-run-manifest.ps1#L1-L13",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L1-L62",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L64-L88",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L89-L147",
+    "career/day-016/setup/03-manifest-tests.ps1#L1-L5",
+    "career/day-016/setup/04-regression.ps1#L1-L11",
+    "career/day-016/02-practice.md#L1-L6",
+    "career/day-016/03-handover.md#L1-L9"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -6318,9 +6859,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 207,
-    "blocks": 226,
-    "steps": 226,
+    "files": 222,
+    "blocks": 247,
+    "steps": 247,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -7453,6 +7994,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 015 · Record interface adoption evidence and the next file-input assignment",
       "startStep": 226,
       "id": "career/day-015/03-handover.md#L1-L9"
+    },
+    {
+      "title": "Day 016 · Define a restricted local UTF-8 manifest contract and failure boundaries",
+      "startStep": 227,
+      "id": "career/day-016/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 016 · Prepare a mixed TSV fixture with real accepted and rejected physical rows",
+      "startStep": 228,
+      "id": "career/project/packaged/fixtures/manifest/mixed.tsv#L1-L12"
+    },
+    {
+      "title": "Day 016 · Convert a row into typed raw metadata and preserve numeric parsing errors",
+      "startStep": 229,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L1-L20"
+    },
+    {
+      "title": "Day 016 · Reuse domain validation before creating an immutable accepted survey",
+      "startStep": 230,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L22-L26"
+    },
+    {
+      "title": "Day 016 · Build a focused probe for a present but empty last column",
+      "startStep": 231,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java#L1-L19"
+    },
+    {
+      "title": "Day 016 · Run the initial parser probe and capture its actual semantic failure",
+      "startStep": 232,
+      "id": "career/day-016/setup/01-reproduce-parser.ps1#L1-L6"
+    },
+    {
+      "title": "Day 016 · Preserve trailing empty columns with an explicit negative split limit",
+      "startStep": 233,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java#L10-L11"
+    },
+    {
+      "title": "Day 016 · Model an immutable physical-line outcome with a stable result code",
+      "startStep": 234,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java#L1-L15"
+    },
+    {
+      "title": "Day 016 · Return an immutable ordered outcome list and derived batch counts",
+      "startStep": 235,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java#L1-L22"
+    },
+    {
+      "title": "Day 016 · Inject the store and open an owned UTF-8 BufferedReader safely",
+      "startStep": 236,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L1-L27"
+    },
+    {
+      "title": "Day 016 · Validate the exact header and iterate physical lines until EOF",
+      "startStep": 237,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L29-L40"
+    },
+    {
+      "title": "Day 016 · Register valid rows once and convert checked row failures to diagnostics",
+      "startStep": 238,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java#L42-L51"
+    },
+    {
+      "title": "Day 016 · Wire the local path argument, row output and file-level exit handling",
+      "startStep": 239,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java#L1-L43"
+    },
+    {
+      "title": "Day 016 · Execute corrected parser, mixed manifest, empty manifest and file failures",
+      "startStep": 240,
+      "id": "career/day-016/setup/02-run-manifest.ps1#L1-L13"
+    },
+    {
+      "title": "Day 016 · Define parser boundary assertions and a controlled failing-reader test fixture",
+      "startStep": 241,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L1-L62"
+    },
+    {
+      "title": "Day 016 · Verify actual file outcomes, Unicode ID, order, immutability and repeat import",
+      "startStep": 242,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L64-L88"
+    },
+    {
+      "title": "Day 016 · Test file-level failures, temporary malformed bytes, and borrowed-reader ownership",
+      "startStep": 243,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java#L89-L147"
+    },
+    {
+      "title": "Day 016 · Compile and execute the 33 manifest parsing and resource assertions",
+      "startStep": 244,
+      "id": "career/day-016/setup/03-manifest-tests.ps1#L1-L5"
+    },
+    {
+      "title": "Day 016 · Re-run the complete previous packaged and historical Java regression suite",
+      "startStep": 245,
+      "id": "career/day-016/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "title": "Day 016 · Practice manifest import, diagnostics and recovery independently",
+      "startStep": 246,
+      "id": "career/day-016/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 016 · Record file-intake acceptance evidence and prepare the next build workflow",
+      "startStep": 247,
+      "id": "career/day-016/03-handover.md#L1-L9"
     }
   ]
 };

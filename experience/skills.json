@@ -139,7 +139,14 @@
       "category": "Core Java",
       "name": "Convert numeric text and detect invalid parsing",
       "step": 25,
-      "proof": "Use parseInt and explain NumberFormatException."
+      "proof": "Use parseInt and explain NumberFormatException.",
+      "evidence": [
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0015",
@@ -153,6 +160,11 @@
           "day": 15,
           "step": 223,
           "path": "career/day-015/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -221,6 +233,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -480,6 +497,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -803,6 +825,11 @@
           "day": 12,
           "step": 174,
           "path": "career/day-012/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -818,6 +845,11 @@
           "day": 12,
           "step": 171,
           "path": "career/day-012/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -858,6 +890,11 @@
           "day": 15,
           "step": 223,
           "path": "career/day-015/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -908,6 +945,11 @@
           "day": 15,
           "step": 223,
           "path": "career/day-015/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     },
@@ -988,6 +1030,56 @@
           "day": 15,
           "step": 223,
           "path": "career/day-015/VERIFICATION.md"
+        },
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0078",
+      "day": 16,
+      "category": "Core Java",
+      "name": "Parse restricted delimited text without losing empty fields",
+      "step": 229,
+      "proof": "Distinguish structural, numeric and domain failures; preserve ID and trailing columns, check overflow and existing factory invariants.",
+      "evidence": [
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0079",
+      "day": 16,
+      "category": "Development",
+      "name": "Read UTF-8 local files with explicit resource ownership",
+      "step": 236,
+      "proof": "Explain Path, Files, BufferedReader, charset, readLine EOF and try-with-resources; verify file-level errors and borrowed reader lifecycle.",
+      "evidence": [
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0080",
+      "day": 16,
+      "category": "Development",
+      "name": "Build insert-only file ingestion with physical-line diagnostics",
+      "step": 238,
+      "proof": "Process mixed rows, count immutable outcomes, retain input order and duplicate protection; demonstrate explicit non-atomic late I/O behavior.",
+      "evidence": [
+        {
+          "day": 16,
+          "step": 244,
+          "path": "career/day-016/VERIFICATION.md"
         }
       ]
     }
@@ -1202,6 +1294,20 @@
         "Outlook"
       ],
       "task": "Use both interface types, register and correct a survey, run the report against a test-only snapshot source and verify long boundary and null dependency."
+    },
+    {
+      "day": 16,
+      "achievement": "Restricted UTF-8 TSV inlet with typed parsing, resource ownership, line-level outcome diagnostics and insert-only registration.",
+      "next": "Repeatable project build and test workflow",
+      "reference": "33 new and 197 previous assertions passed; trailing-field diagnostic failure reproduced and corrected",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Build an independent manifest, predict per-line codes and totals, verify repeat import, file-level failures and resource ownership."
     }
   ],
   "technologies": [

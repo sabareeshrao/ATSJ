@@ -2032,5 +2032,194 @@
     "day": 15,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define a restricted local UTF-8 manifest contract and failure boundaries",
+    "step": 227,
+    "path": "career/day-016/01-contract.md",
+    "day": 16,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Prepare a mixed TSV fixture with real accepted and rejected physical rows",
+    "step": 228,
+    "path": "career/project/packaged/fixtures/manifest/mixed.tsv",
+    "day": 16,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Convert a row into typed raw metadata and preserve numeric parsing errors",
+    "step": 229,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java",
+    "day": 16,
+    "time": "09:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Reuse domain validation before creating an immutable accepted survey",
+    "step": 230,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java",
+    "day": 16,
+    "time": "10:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a focused probe for a present but empty last column",
+    "step": 231,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java",
+    "day": 16,
+    "time": "10:25",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run the initial parser probe and capture its actual semantic failure",
+    "step": 232,
+    "path": "career/day-016/setup/01-reproduce-parser.ps1",
+    "day": 16,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Preserve trailing empty columns with an explicit negative split limit",
+    "step": 233,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java",
+    "day": 16,
+    "time": "11:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Model an immutable physical-line outcome with a stable result code",
+    "step": 234,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java",
+    "day": 16,
+    "time": "11:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Return an immutable ordered outcome list and derived batch counts",
+    "step": 235,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java",
+    "day": 16,
+    "time": "11:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Inject the store and open an owned UTF-8 BufferedReader safely",
+    "step": 236,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "day": 16,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate the exact header and iterate physical lines until EOF",
+    "step": 237,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "day": 16,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register valid rows once and convert checked row failures to diagnostics",
+    "step": 238,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "day": 16,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Wire the local path argument, row output and file-level exit handling",
+    "step": 239,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java",
+    "day": 16,
+    "time": "14:25",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute corrected parser, mixed manifest, empty manifest and file failures",
+    "step": 240,
+    "path": "career/day-016/setup/02-run-manifest.ps1",
+    "day": 16,
+    "time": "14:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define parser boundary assertions and a controlled failing-reader test fixture",
+    "step": 241,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java",
+    "day": 16,
+    "time": "15:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify actual file outcomes, Unicode ID, order, immutability and repeat import",
+    "step": 242,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java",
+    "day": 16,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test file-level failures, temporary malformed bytes, and borrowed-reader ownership",
+    "step": 243,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java",
+    "day": 16,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and execute the 33 manifest parsing and resource assertions",
+    "step": 244,
+    "path": "career/day-016/setup/03-manifest-tests.ps1",
+    "day": 16,
+    "time": "16:10",
+    "kind": "action"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Re-run the complete previous packaged and historical Java regression suite",
+    "step": 245,
+    "path": "career/day-016/setup/04-regression.ps1",
+    "day": 16,
+    "time": "16:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice manifest import, diagnostics and recovery independently",
+    "step": 246,
+    "path": "career/day-016/02-practice.md",
+    "day": 16,
+    "time": "16:45",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record file-intake acceptance evidence and prepare the next build workflow",
+    "step": 247,
+    "path": "career/day-016/03-handover.md",
+    "day": 16,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

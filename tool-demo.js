@@ -7409,6 +7409,643 @@ window.ATSJ_DEMO={
     "day": 15,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D016-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Manifest design",
+    "path": "career/day-016/01-contract.md",
+    "title": "Define a restricted local UTF-8 manifest contract and failure boundaries",
+    "body": "# Day 016 — Local manifest input contract\nAccept a trusted local UTF-8 tab-separated (TSV) file with exactly the header id, count, bytes, latitude, longitude (tab-delimited).\nOne physical line per record; no quoted or multiline fields, no header trimming or BOM. Five fields exactly; blank line is a rejected row.\nPreserve ID text verbatim; strip surrounding whitespace from numeric fields and use Java numeric parsing, then existing domain validation.\nRead with BufferedReader; owned file reader closes on success or failure. Borrowed reader stays open for its caller.\nValid rows use insert-only SurveyStore.register; duplicate IDs never overwrite. Return immutable line-number/code outcomes and counts.\nMissing or unreadable files, decoding errors, and missing/wrong headers are file-level failures; late I/O failure preserves prior writes. No transaction or untrusted upload support.",
+    "te": "Day 15 లో SurveyStore interface మీద registry operations expose చేశాం, report కి read-only snapshot ఇచ్చాం. ఇప్పుడు manually Java code లో SurveyRecord objects create చేయకుండా external local text file నుంచి survey metadata తీసుకురావాలి. కొత్త input format precisely define చేయకపోతే parser behavior arbitrary అవుతుంది. ఈరోజు restricted TSV (tab-separated values), UTF-8 encoding, exact header with five fields: id, count, bytes, latitude, longitude. CSV quoted fields లేదా multiline records scope కాదు. File చిన్నది, local trusted input; arbitrary untrusted upload pipeline కాదు.\n\nRow level vs file level distinguish చేయాలి. Count parse fail, invalid latitude, wrong field count, duplicate ID — row-level rejection. Next physical line process అవ్వాలి, earlier accepted data safe. Missing file, wrong/missing header, malformed UTF-8 and read failure — file-level exception; cannot confidently continue. Header line 1 validated before any writes. Physical line number diagnostics include header, blank lines counted and rejected. ID exact text preserve, numeric surrounding whitespace strip. Existing factory validates accepted domain values; no alternate validation.\n\nImporter gets SurveyStore dependency, register only, update never called. Result immutable list of physical line/code, counts derive. Reader resource owner closes automatically; borrowed reader caller closes. Late I/O failure after some successful writes won't rollback — explicitly non-atomic, not production batch transaction. Next representative mixed manifest create చేసి actual behavior verify చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 227,
+    "day": 16,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D016-A02": {
+    "time": "09:20",
+    "app": "Workspace",
+    "domain": "Manifest design",
+    "path": "career/project/packaged/fixtures/manifest/mixed.tsv",
+    "title": "Prepare a mixed TSV fixture with real accepted and rejected physical rows",
+    "body": "id\tcount\tbytes\tlatitude\tlongitude\nSUR-1602\t10\t100\t0\t0\nSUR-1601\t20\t200\t17.3\t78.4\nSUR-1602\t99\t990\t0\t0\nSUR-BAD\toops\t10\t0\t0\nSUR-TRAIL\t1\t10\t0\t\nSUR-SHAPE\t1\t10\nSUR-NEG\t0\t10\t0\t0\nSUR-NAN\t1\t10\tNaN\t0\n\nSUR-1603\t3\t30\t90\t-180\nSUR-తెలుగు\t4\t40\t-90\t180",
+    "te": "ఈ file source data, Java program కాదు. First line లో field names tabs తో separated. Editor visually spaces లా కనిపించినా delimiter real tab character. Row 2 SUR-1602 count 10, bytes 100, latitude/longitude 0. Row 3 SUR-1601 count 20. Input order deliberately nonalphabetical — map insertion order retain కావాలి. Row 4 same ID SUR-1602 count 99: valid metadata అయినా duplicate register refuse, original 10 retain. Row 5 count oops numeric text invalid. Row 6 last longitude empty — final tab ఉన్నందువల్ల five fields, last value empty; INVALID_NUMERIC_FIELD, not missing column. Row 7 three fields only, shape error.\n\nRow 8 count 0 invalid domain. Row 9 NaN valid Java double parse అయినా domain rejects nonfinite lat. Row 10 blank line is counted with INVALID_COLUMN_COUNT. Row 11 latitude +90 longitude -180 inclusive boundary; row 12 UTF-8 Telugu ID and opposite boundaries. Four valid rows counts 10+20+3+4=37. Eleven attempted, seven rejected (prediction now; actual execution later). Header-only and wrong-header fixtures also committed; missing path deliberately absent. Format strict header no BOM, quotes/multiline unsupported. This fixture reveals different error layers and proves later valid rows still accepted. Next parser.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 228,
+    "day": 16,
+    "screen": "Workspace / mixed.tsv",
+    "questions": []
+  },
+  "D016-A03": {
+    "time": "09:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest parser",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java",
+    "title": "Convert a row into typed raw metadata and preserve numeric parsing errors",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.FullSurveyBatch;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.error.SurveyInputException;\n\nfinal class ManifestRowParser {\n    static AcceptedSurvey parse(String row) throws SurveyInputException {\n        String[] fields = row.split(\"\\t\");\n        if (fields.length != 5) throw new SurveyInputException(\"INVALID_COLUMN_COUNT\");\n\n        SurveyRecord raw;\n        try {\n            raw = new SurveyRecord(fields[0], Integer.parseInt(fields[1].strip()),\n                    Long.parseLong(fields[2].strip()), Double.parseDouble(fields[3].strip()),\n                    Double.parseDouble(fields[4].strip()));\n        } catch (NumberFormatException cause) {\n            throw new SurveyInputException(\"INVALID_NUMERIC_FIELD\", cause);\n        }",
+    "te": "ఇప్పుడు package-private final class ManifestRowParser; CLI direct access అవసరం లేదు, service package uses. static parse(String row) accepts exactly one physical line; checked SurveyInputException declared (previous Day 12 stable code type). Initial implementation `row.split(\"\\t\")` Java string escape backslash-t actual tab; split accepts regex delimiter and returns String[] fields. First check fields.length != 5 before indexing so malformed row never leaks ArrayIndexOutOfBoundsException. ఈ initial one-argument split trailing empty fields behavior ఇంకా test చేయాలి.\n\n```java\nraw = new SurveyRecord(fields[0], Integer.parseInt(fields[1].strip()),\n        Long.parseLong(fields[2].strip()), Double.parseDouble(fields[3].strip()),\n        Double.parseDouble(fields[4].strip()));\n```\n\nArray indexes 0..4 correspond id/count/bytes/lat/lon. ID unchanged; .strip() removes surrounding whitespace only for numeric text. int 32-bit signed for count, long 64-bit bytes, double for coordinates. Java parse methods throw NumberFormatException on invalid text or integer range overflow. We catch only specific exception, wrap into existing checked SurveyInputException(\"INVALID_NUMERIC_FIELD\", cause) preserving original cause for debugging. Don't catch all RuntimeException; programming bugs must propagate. This initial code conversion succeeded for nominal row, but blank last column probe will inspect split behavior. Next validate parsed raw record rather than trusting successful conversion.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 229,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestRowParser.java",
+    "questions": []
+  },
+  "D016-A04": {
+    "time": "10:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest parser",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java",
+    "title": "Reuse domain validation before creating an immutable accepted survey",
+    "body": "        String status = FullSurveyBatch.status(raw);\n        if (!\"VALID\".equals(status)) throw new SurveyInputException(status);\n        return AcceptedSurvey.from(raw);\n    }\n}",
+    "te": "Parser numeric conversion only establishes types; doesn't establish business validity. Example `Integer.parseInt(\"0\")` succeeds and returns 0; count required positive. Double.parseDouble(\"NaN\") succeeds, but validator rejects non-finite latitude. Negative bytes syntax valid long, domain still invalid. Therefore use existing domain function `FullSurveyBatch.status(raw)` to determine stable code, not new ad hoc validation. \n\n```java\nString status = FullSurveyBatch.status(raw);\nif (!\"VALID\".equals(status)) throw new SurveyInputException(status);\nreturn AcceptedSurvey.from(raw);\n```\n\nString.equals content comparison, ! inverts. If invalid, checked exception code forwarded as is: INVALID_ID, INVALID_COUNT, INVALID_BYTES, INVALID_LATITUDE etc. No invented cause for a business-status rejection (unlike numeric exception chaining). Factory again guards immutable constructor; parser returns accepted value only, raw data not stored. Day 13 registry register requires AcceptedSurvey, so this forms type-safe boundary. Null row is not received from reader (readLine null means EOF, loop handles).\n\nKeep source/routing separate: this file contains accepted survey metadata only; no source category and no route queue dispatch. Existing ExternalIntakeService remains untouched. Next build focused test for trailing-empty column problem before creating importer.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 230,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestRowParser.java",
+    "questions": []
+  },
+  "D016-A05": {
+    "time": "10:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest diagnostics",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java",
+    "title": "Build a focused probe for a present but empty last column",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.error.SurveyInputException;\n\npublic final class ManifestParserProbe {\n    public static void main(String[] args) throws SurveyInputException {\n        String trailingEmpty = \"SUR-TRAIL\\t1\\t10\\t0\\t\";\n        try {\n            ManifestRowParser.parse(trailingEmpty);\n            throw new AssertionError(\"Blank longitude must be rejected\");\n        } catch (SurveyInputException e) {\n            System.out.println(\"Trailing empty longitude code: \" + e.getCode());\n            if (!\"INVALID_NUMERIC_FIELD\".equals(e.getCode())) {\n                throw new AssertionError(\"Expected preserved fifth field; got \" + e.getCode(), e);\n            }\n            System.out.println(\"Numeric cause preserved: \" + (e.getCause() instanceof NumberFormatException));\n        }\n    }\n}",
+    "te": "ఒక subtle ambiguity check చేద్దాం. `\"SUR-TRAIL\\t1\\t10\\t0\\t\"` literal లో final tab present. Field count five logically, longitude empty string. Wrong column count code వస్తే user file లో delimiter missing అని mistakenly fix చేయడానికి వెళ్తారు; actual issue blank longitude. Probe creates exact string without filesystem, calls parser, success unexpected => AssertionError. \n\n```java\ncatch (SurveyInputException e) {\n    System.out.println(\"Trailing empty longitude code: \" + e.getCode());\n    if (!\"INVALID_NUMERIC_FIELD\".equals(e.getCode())) {\n        throw new AssertionError(\"Expected preserved fifth field; got \" + e.getCode(), e);\n    }\n    ...\n}\n```\n\nExpected correct numeric error and cause NumberFormatException. instanceof verifies actual cause runtime type. First branch parse success throw AssertionError, catch SurveyInputException doesn't swallow it. Wrong code throws AssertionError with original checked exception as cause; launcher nonzero. This is a meaningful failing test of classification, not merely invalid input expected error. Initial parser uses split one-arg, so prediction may differ; run actual compile & probe before deciding fix. We keep the same probe after correction as regression.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 231,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestParserProbe.java",
+    "questions": []
+  },
+  "D016-A06": {
+    "time": "10:45",
+    "app": "PowerShell",
+    "domain": "Manifest diagnostics",
+    "path": "career/day-016/setup/01-reproduce-parser.ps1",
+    "title": "Run the initial parser probe and capture its actual semantic failure",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Historical failure: before adding -1 to split.\njavac -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.ManifestParserProbe\n$LASTEXITCODE",
+    "te": "Actual historical command compiles parser and probe with prior packaged classes on classpath. Linux standalone javac not installed; JDK compiler module equivalent run. -cp packaged/out finds AcceptedSurvey, FullSurveyBatch and checked exception; -d packaged/out output root. PowerShell guide not executed. Compile no stdout/stderr exit 0, syntax fine. Runtime probe exit 1.\n\nObserved: Trailing empty longitude code: INVALID_COLUMN_COUNT, then AssertionError Expected preserved fifth field; got INVALID_COLUMN_COUNT. Stack trace ManifestParserProbe.java:14, caused by SurveyInputException at parser line 11. There is no NumberFormatException because field count check failed before numeric parser. Read stack trace from first assertion to cause, not generic “file invalid.” \n\nWhy? Java String.split(regex) effectively limit 0: trailing empty strings discarded. Input with final tab becomes four array elements. Contract says fifth field exists but empty. BUG-016-A red here because actual outcome differs from specified diagnostics. User correct repair should fill longitude, not add extra delimiter. We must preserve all textual columns; next code change add explicit negative limit. Don't mark green from edit only, run same probe at integration checkpoint.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ManifestParserProbe\nTrailing empty longitude code: INVALID_COLUMN_COUNT\nException in thread \"main\" java.lang.AssertionError: Expected preserved fifth field; got INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:14)\nCaused by: com.atsj.survey.error.SurveyInputException: INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestRowParser.parse(ManifestRowParser.java:11)\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:9)\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ManifestParserProbe\nTrailing empty longitude code: INVALID_COLUMN_COUNT\nException in thread \"main\" java.lang.AssertionError: Expected preserved fifth field; got INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:14)\nCaused by: com.atsj.survey.error.SurveyInputException: INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestRowParser.parse(ManifestRowParser.java:11)\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:9)\nExit code: 1",
+    "verified": true,
+    "step": 232,
+    "day": 16,
+    "screen": "PowerShell / 01-reproduce-parser.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ManifestParserProbe",
+        "output": "Trailing empty longitude code: INVALID_COLUMN_COUNT\nException in thread \"main\" java.lang.AssertionError: Expected preserved fifth field; got INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:14)\nCaused by: com.atsj.survey.error.SurveyInputException: INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestRowParser.parse(ManifestRowParser.java:11)\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:9)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D016-A07": {
+    "time": "11:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest parser",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java",
+    "title": "Preserve trailing empty columns with an explicit negative split limit",
+    "body": "        String[] fields = row.split(\"\\t\", -1);\n        if (fields.length != 5) throw new SurveyInputException(\"INVALID_COLUMN_COUNT\");",
+    "te": "Root cause isolated. Change only split call, not field count check or domain rules.\n\n```java\nString[] fields = row.split(\"\\t\", -1);\n```\n\nTwo-argument split takes regex delimiter and limit. Negative limit means as many matches as possible and all trailing empty strings retained. Example input A<TAB>1<TAB>10<TAB>0<TAB> gives [A,1,10,0,\"\"] length 5. If missing delimiter genuinely (A<TAB>1<TAB>10), length 3. Empty row becomes a single empty field, not five. Too many separated fields length >5 rejected. This correctly separates structural error from empty numeric token.\n\nFor trailing empty longitude, fields[4].strip() still \"\" then Double.parseDouble throws NumberFormatException. Checked wrapper code INVALID_NUMERIC_FIELD with cause. No new special case specific to last field, all trailing empty columns preserved. Existing ID exact text semantics retained. Don't silently fill missing values like 0 coordinate; that would invent geographic data. Correction source visible now, actual corrected run later step 240; bug stays open until proof. Next create line-level outcome so importer can continue and expose these codes.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 233,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestRowParser.java",
+    "questions": []
+  },
+  "D016-A08": {
+    "time": "11:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest results",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestRowOutcome.java",
+    "title": "Model an immutable physical-line outcome with a stable result code",
+    "body": "package com.atsj.survey.service;\n\npublic final class ManifestRowOutcome {\n    private final long lineNumber;\n    private final String code;\n\n    ManifestRowOutcome(long lineNumber, String code) {\n        this.lineNumber = lineNumber;\n        this.code = code;\n    }\n\n    public long getLineNumber() { return lineNumber; }\n    public String getCode() { return code; }\n    public boolean isAccepted() { return \"ACCEPTED\".equals(code); }\n}",
+    "te": "ఇప్పటివరకు parser error exception. But batch importer ఒక row invalid అయినప్పుడు whole file stop చేయకుండా result collect చేయాలి. Outcome is one object per physical data line. `private final long lineNumber; private final String code;` immutable fields after constructor. long line counter avoids int wrap for physical line index; code stable String from validation, duplicate or accepted. Constructor package-private: only service package constructs outcomes; CLI receives read-only getters. Public final class type can be returned across packages, subclass cannot modify behavior.\n\n```java\npublic boolean isAccepted() { return \"ACCEPTED\".equals(code); }\n```\n\nCode is business outcome not exception itself. Accepted true only for successful store insert. A valid duplicate row not accepted because registry refused; code DUPLICATE_ID. Numeric/validation codes not silently turned into generic false. getLineNumber refers original file line (header line 1, first data line 2), not zero-based array index. This makes user locate exact problem without echoing untrusted raw text. Code list contains rejected outcomes and accepted ones; no raw record string retained by report. Since fields final String immutable, returning object references in snapshot safe. Next aggregate immutable result.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 234,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestRowOutcome.java",
+    "questions": []
+  },
+  "D016-A09": {
+    "time": "11:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest results",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImportResult.java",
+    "title": "Return an immutable ordered outcome list and derived batch counts",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.List;\n\npublic final class ManifestImportResult {\n    private final List<ManifestRowOutcome> outcomes;\n\n    ManifestImportResult(List<ManifestRowOutcome> outcomes) {\n        this.outcomes = List.copyOf(outcomes);\n    }\n\n    public List<ManifestRowOutcome> getOutcomes() { return outcomes; }\n    public int getAttempted() { return outcomes.size(); }\n    public int getAccepted() {\n        int count = 0;\n        for (ManifestRowOutcome outcome : outcomes) {\n            if (outcome.isAccepted()) count++;\n        }\n        return count;\n    }\n    public int getRejected() { return getAttempted() - getAccepted(); }\n}",
+    "te": "`ManifestImportResult` represents completed file pass. Constructor takes list of outcomes and copies with List.copyOf; caller cannot add/remove entries via returned list and subsequent list changes don't mutate result. Remember Day 13 snapshot same concept, here immutable diagnostic list, not registry values. This makes a reliable report independent of future imports. List order matches physical file processing order.\n\n```java\npublic int getAttempted() { return outcomes.size(); }\npublic int getAccepted() {\n    int count = 0;\n    for (ManifestRowOutcome outcome : outcomes) {\n        if (outcome.isAccepted()) count++;\n    }\n    return count;\n}\npublic int getRejected() { return getAttempted() - getAccepted(); }\n```\n\nCounts derive from single source of truth instead of independent counters that might drift during exception handling. getAttempted number data lines processed successfully to EOF; header excluded. getAccepted count accepted code; rejected subtraction because each row exactly one outcome. 11 rows, 4 accepted => 7 rejected. Header-only list size 0 gives all zeros. Result not returned on file-level IOException; previous accepted writes may exist in registry, not transactional. Complexity scans outcomes per getAccepted; local small manifests intended. For giant files one may choose streaming diagnostics and counters later. Next resource ownership.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 235,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImportResult.java",
+    "questions": []
+  },
+  "D016-A10": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest I/O",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "title": "Inject the store and open an owned UTF-8 BufferedReader safely",
+    "body": "package com.atsj.survey.service;\n\nimport java.io.BufferedReader;\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\n\npublic final class ManifestImporter {\n    static final String HEADER = \"id\\tcount\\tbytes\\tlatitude\\tlongitude\";\n    private final SurveyStore store;\n\n    public ManifestImporter(SurveyStore store) {\n        if (store == null) throw new IllegalArgumentException(\"MISSING_SURVEY_STORE\");\n        this.store = store;\n    }\n\n    public ManifestImportResult importFile(Path path) throws IOException, SurveyInputException {\n        if (path == null) throw new IllegalArgumentException(\"MISSING_MANIFEST_PATH\");\n        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {\n            return importRows(reader);\n        }\n    }",
+    "te": "Importer is service using SurveyStore, not hardcoded SurveyRegistry. Constructor null guard MISSING_SURVEY_STORE, same dependency injection as report but full write capability required. Static final header string exact tab-separated contract. importFile accepts java.nio.file.Path; Path represents filesystem location, not content. Files is utility class with static methods, StandardCharsets.UTF_8 explicit charset to decode bytes into chars. java.io.BufferedReader reads character data with buffer to reduce low-level read calls and support readLine; byte stream deals raw bytes instead. UTF-8 enables Telugu ID without platform-default guessing.\n\n```java\npublic ManifestImportResult importFile(Path path) throws IOException, SurveyInputException {\n    if (path == null) throw new IllegalArgumentException(\"MISSING_MANIFEST_PATH\");\n    try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {\n        return importRows(reader);\n    }\n}\n```\n\ntry-with-resources: declaration inside parentheses creates AutoCloseable resource. JVM-generated finally-like cleanup calls close when block exits, including return or exception. We own reader opened here; importRows borrows it, doesn't close. If opening fails, no allocated reader to close. IOException checked for missing/read/decode failures; SurveyInputException checked header failure. Null path programmer misuse unchecked. Explicit decoding error propagates rather than replace unknown bytes silently. No external network or arbitrary upload support. Next line-by-line iteration.",
+    "qs": [
+      [
+        2099,
+        "InputStream is a byte-oriented input abstraction (raw bytes); Reader is a character-oriented abstraction, appropriate for decoded text. OutputStream and Writer are the corresponding output abstractions. A charset converts between bytes and characters; Files.newBufferedReader(path, StandardCharsets.UTF_8) decodes this manifest explicitly and returns a BufferedReader. Raw imagery files instead require byte-oriented handling."
+      ],
+      [
+        2100,
+        "InputStream is a byte-oriented input abstraction (raw bytes); Reader is a character-oriented abstraction, appropriate for decoded text. OutputStream and Writer are the corresponding output abstractions. A charset converts between bytes and characters; Files.newBufferedReader(path, StandardCharsets.UTF_8) decodes this manifest explicitly and returns a BufferedReader. Raw imagery files instead require byte-oriented handling."
+      ],
+      [
+        2103,
+        "BufferedReader buffers decoded characters and provides readLine(), reducing small underlying reads. BufferedWriter buffers character output to reduce small writes; flush/close sends buffered output. This read-only importer uses BufferedReader to process one physical UTF-8 line at a time; it does not write the manifest."
+      ],
+      [
+        2107,
+        "Try-with-resources declares resources implementing AutoCloseable in the try parentheses. Java closes successfully initialized resources automatically when the block exits, including return or exception. The importer owns the BufferedReader opened by Files.newBufferedReader, so it uses try-with-resources; its internal importRows method borrows the reader and leaves closure to the caller."
+      ],
+      [
+        2108,
+        "AutoCloseable is the interface defining close(), allowing a resource to be managed by try-with-resources. A class such as BufferedReader implements the resource contract via Closeable, which extends AutoCloseable. Resource ownership still matters: the creator closes its owned reader; a borrowed reader must not be closed by the borrower unless its contract says so."
+      ],
+      [
+        2118,
+        "A charset defines the mapping between encoded bytes and characters. Explicit UTF-8 avoids depending on a machine’s default encoding; non-ASCII identifiers can be read consistently. The verified manifest includes a Telugu identifier; malformed UTF-8 propagates as a file-level IOException rather than being silently accepted."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 236,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImporter.java",
+    "questions": [
+      {
+        "id": 2099,
+        "code": "Q2099",
+        "question": "What is the difference between byte streams and character streams in Java?",
+        "answer": "InputStream is a byte-oriented input abstraction (raw bytes); Reader is a character-oriented abstraction, appropriate for decoded text. OutputStream and Writer are the corresponding output abstractions. A charset converts between bytes and characters; Files.newBufferedReader(path, StandardCharsets.UTF_8) decodes this manifest explicitly and returns a BufferedReader. Raw imagery files instead require byte-oriented handling.",
+        "day": 16,
+        "step": 236,
+        "action": "D016-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+        "answerGroup": 2099
+      },
+      {
+        "id": 2100,
+        "code": "Q2100",
+        "question": "What is the difference between InputStream and Reader?",
+        "answer": "InputStream is a byte-oriented input abstraction (raw bytes); Reader is a character-oriented abstraction, appropriate for decoded text. OutputStream and Writer are the corresponding output abstractions. A charset converts between bytes and characters; Files.newBufferedReader(path, StandardCharsets.UTF_8) decodes this manifest explicitly and returns a BufferedReader. Raw imagery files instead require byte-oriented handling.",
+        "day": 16,
+        "step": 236,
+        "action": "D016-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+        "answerGroup": 2099
+      },
+      {
+        "id": 2103,
+        "code": "Q2103",
+        "question": "What is the purpose of BufferedReader and BufferedWriter?",
+        "answer": "BufferedReader buffers decoded characters and provides readLine(), reducing small underlying reads. BufferedWriter buffers character output to reduce small writes; flush/close sends buffered output. This read-only importer uses BufferedReader to process one physical UTF-8 line at a time; it does not write the manifest.",
+        "day": 16,
+        "step": 236,
+        "action": "D016-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+      },
+      {
+        "id": 2107,
+        "code": "Q2107",
+        "question": "What is try-with-resources, and which objects can be used with it?",
+        "answer": "Try-with-resources declares resources implementing AutoCloseable in the try parentheses. Java closes successfully initialized resources automatically when the block exits, including return or exception. The importer owns the BufferedReader opened by Files.newBufferedReader, so it uses try-with-resources; its internal importRows method borrows the reader and leaves closure to the caller.",
+        "day": 16,
+        "step": 236,
+        "action": "D016-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+      },
+      {
+        "id": 2108,
+        "code": "Q2108",
+        "question": "What is AutoCloseable, and how does it support resource management?",
+        "answer": "AutoCloseable is the interface defining close(), allowing a resource to be managed by try-with-resources. A class such as BufferedReader implements the resource contract via Closeable, which extends AutoCloseable. Resource ownership still matters: the creator closes its owned reader; a borrowed reader must not be closed by the borrower unless its contract says so.",
+        "day": 16,
+        "step": 236,
+        "action": "D016-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+      },
+      {
+        "id": 2118,
+        "code": "Q2118",
+        "question": "What is a Charset, and why does character encoding matter in file I/O?",
+        "answer": "A charset defines the mapping between encoded bytes and characters. Explicit UTF-8 avoids depending on a machine’s default encoding; non-ASCII identifiers can be read consistently. The verified manifest includes a Telugu identifier; malformed UTF-8 propagates as a file-level IOException rather than being silently accepted.",
+        "day": 16,
+        "step": 236,
+        "action": "D016-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+      }
+    ]
+  },
+  "D016-A11": {
+    "time": "13:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest I/O",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "title": "Validate the exact header and iterate physical lines until EOF",
+    "body": "    // Borrowed reader: the caller owns closing it. Successful writes are not rolled back.\n    ManifestImportResult importRows(BufferedReader reader) throws IOException, SurveyInputException {\n        if (!HEADER.equals(reader.readLine())) throw new SurveyInputException(\"INVALID_MANIFEST_HEADER\");\n        List<ManifestRowOutcome> outcomes = new ArrayList<>();\n        long lineNumber = 1;\n        String row;\n        while ((row = reader.readLine()) != null) {\n            lineNumber++;\n            outcomes.add(importRow(lineNumber, row));\n        }\n        return new ManifestImportResult(outcomes);\n    }",
+    "te": "importRows package-private helper accepts borrowed reader. It can also be used from same-package test with controlled failing reader. First `HEADER.equals(reader.readLine())` uses constant as receiver, safe when readLine returns null (empty file) => false, throw INVALID_MANIFEST_HEADER. Header exact compare no trimming, no UTF-8 BOM handling. Validate before register to ensure wrong schema never writes. I/O while reading header propagates independently.\n\n```java\nlong lineNumber = 1;\nString row;\nwhile ((row = reader.readLine()) != null) {\n    lineNumber++;\n    outcomes.add(importRow(lineNumber, row));\n}\nreturn new ManifestImportResult(outcomes);\n```\n\nreadLine returns String without line terminators; empty line \"\" distinct from null EOF. Assignment expression (row = reader.readLine()) returns assigned value, parentheses ensure comparison != null. Loop starts header line1, increments to2 before first data. Each iteration produces one outcome even malformed row. ArrayList preserves processing order, List interface variable. Line-by-line avoids loading all input text upfront, though outcomes and accepted registry contents still retained in memory. readLine can throw IOException; do not catch as row validation because no reliable next record. Earlier register writes remain. Borrower method never closes reader; owner try-with-resources handles it. Next define importRow.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 237,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImporter.java",
+    "questions": []
+  },
+  "D016-A12": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest I/O",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "title": "Register valid rows once and convert checked row failures to diagnostics",
+    "body": "    private ManifestRowOutcome importRow(long lineNumber, String row) {\n        try {\n            AcceptedSurvey survey = ManifestRowParser.parse(row);\n            String code = store.register(survey) ? \"ACCEPTED\" : \"DUPLICATE_ID\";\n            return new ManifestRowOutcome(lineNumber, code);\n        } catch (SurveyInputException e) {\n            return new ManifestRowOutcome(lineNumber, e.getCode());\n        }\n    }\n}",
+    "te": "Now each row call uses `ManifestRowParser.parse(row)`. If successful returns immutable AcceptedSurvey. Register typed store only after parser and validator passed. `String code = store.register(survey) ? \"ACCEPTED\" : \"DUPLICATE_ID\";` ternary operator: condition boolean, true branch accepted, false duplicate, choose one. Day 13 putIfAbsent semantics already tested; importer never calls update. A duplicated ID with invalid metadata rejects parse/validation first, not duplicate, because can't produce valid accepted survey. Valid duplicate metadata refusal preserves initial value.\n\n```java\n} catch (SurveyInputException e) {\n    return new ManifestRowOutcome(lineNumber, e.getCode());\n}\n```\n\nCatch scoped within one physical row; earlier code checked error, returns result rather than rethrow so while loop continues. Not broad catch all RuntimeException; unanticipated programmer defects propagate. Header validation happens outside this catch, so file-level SurveyInputException propagates. IOException comes only from read calls, also outside row function. Line numbers stable even blank lines. Outcome constructor same shape for success or rejection. Registry stores no raw invalid metadata; report can later operate on accepted snapshot. Next wire CLI with explicit argument and distinct exit status.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 238,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImporter.java",
+    "questions": []
+  },
+  "D016-A13": {
+    "time": "14:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestImportDemo.java",
+    "title": "Wire the local path argument, row output and file-level exit handling",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.InvalidPathException;\nimport java.nio.file.Path;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.ManifestImportResult;\nimport com.atsj.survey.service.ManifestRowOutcome;\nimport com.atsj.survey.service.SurveyInventoryReport;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.service.SurveyStore;\n\npublic final class ManifestImportDemo {\n    public static void main(String[] args) {\n        if (args.length != 1) {\n            System.err.println(\"Usage: ManifestImportDemo <local-manifest.tsv>\");\n            System.exit(2);\n            return;\n        }\n        SurveyStore store = new SurveyRegistry();\n        try {\n            ManifestImportResult result = new ManifestImporter(store).importFile(Path.of(args[0]));\n            for (ManifestRowOutcome outcome : result.getOutcomes()) {\n                System.out.println(\"Line \" + outcome.getLineNumber() + \": \" + outcome.getCode());\n            }\n            System.out.println(\"Attempted=\" + result.getAttempted() + \" Accepted=\"\n                    + result.getAccepted() + \" Rejected=\" + result.getRejected());\n            System.out.println(\"Registry size=\" + store.size() + \" Total images=\"\n                    + new SurveyInventoryReport(store).totalImages());\n        } catch (IOException e) {\n            System.err.println(\"FILE_IO_ERROR: \" + e.getClass().getSimpleName()\n                    + \" Registry size=\" + store.size());\n            System.exit(2);\n        } catch (SurveyInputException e) {\n            System.err.println(\"FILE_HEADER_ERROR: \" + e.getCode() + \" Registry size=\" + store.size());\n            System.exit(2);\n        } catch (InvalidPathException e) {\n            System.err.println(\"FILE_PATH_ERROR: InvalidPathException Registry size=\" + store.size());\n            System.exit(2);\n        }\n    }\n}",
+    "te": "CLI main(String[] args) receives strings after class name in launcher command. Require exactly one local manifest path, otherwise stderr Usage and System.exit(2); return after exit keeps control-flow explicit. Path.of(args[0]) converts local path string, relative path resolved at process working directory (career/project). One new concrete SurveyRegistry assigned to SurveyStore interface, injected importer. Each invocation separate local store — repeated CLI processes do not share persistence; test repeat same importer later. \n\nSuccessful complete pass iterate result.getOutcomes(), print \"Line \" + lineNumber + code for every data row. Then attempted/accepted/rejected and actual registry size & inventory report total. Note count surveys vs total images distinct (Day 15). Row rejections are expected input outcomes; complete processed manifest exit 0, not hidden errors. File-level IOException catch prints FILE_IO_ERROR + concrete exception simple name and store size, exit 2. SurveyInputException escaping importFile means header invalid, FILE_HEADER_ERROR. InvalidPathException from Path.of guarded separately. System.err differentiates errors from normal stdout; Linux evidence captures both. Unanticipated defects not swallowed, no fake successful summary if partial read. The size on I/O failure shows previously successful writes if any; no rollback. Next run actual commands, including wrong header and missing file.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 239,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImportDemo.java",
+    "questions": []
+  },
+  "D016-A14": {
+    "time": "14:50",
+    "app": "PowerShell",
+    "domain": "Manifest diagnostics",
+    "path": "career/day-016/setup/02-run-manifest.ps1",
+    "title": "Execute corrected parser, mixed manifest, empty manifest and file failures",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -d packaged/out (Get-ChildItem packaged/src/main/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njavac -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.ManifestParserProbe\n$LASTEXITCODE\nforeach ($file in @(\"mixed\", \"header-only\", \"wrong-header\", \"missing\")) {\n    java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo \"packaged/fixtures/manifest/$file.tsv\"\n    $LASTEXITCODE\n}\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo\n$LASTEXITCODE",
+    "te": "Full main compile with JDK compiler module, no stdout/stderr exit 0. Then compile focused probe against updated classes. Actual corrected probe: Trailing empty longitude code INVALID_NUMERIC_FIELD; Numeric cause preserved true; exit 0. BUG-016-A verified fixed at this step, not at earlier source change.\n\nCLI argument packaged/fixtures/manifest/mixed.tsv resolved from career/project. Output line 2 & 3 accepted; line4 duplicate; line5 invalid numeric oops, line6 invalid numeric missing longitude; line7 wrong column count, line8 invalid count, line9 invalid latitude; line10 blank row wrong shape; line11 and 12 accepted. Attempted=11 Accepted=4 Rejected=7, registry size4 total images37. Actual exit0 confirms pass reached EOF and all outcomes produced. Bad rows not considered application bugs. Header-only file no data, counts zero exit0. Wrong header file exists but schema fails before writes, FILE_HEADER_ERROR ... size0 exit2. Missing file triggers NoSuchFileException FILE_IO_ERROR size0 exit2. No argument prints usage and exit2. \n\nObserve distinction missing vs empty file; expected file failure does not mean parser defect. Each CLI process fresh store. Test repeat same store and error halfway through next. Every command and response captured actual Linux; Windows guidance not executed.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ManifestParserProbe\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/header-only.tsv\nAttempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/wrong-header.tsv\nFILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0\nExit code: 2\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/missing.tsv\nFILE_IO_ERROR: NoSuchFileException Registry size=0\nExit code: 2\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo\nUsage: ManifestImportDemo <local-manifest.tsv>\nExit code: 2\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ManifestParserProbe\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/header-only.tsv\nAttempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/wrong-header.tsv\nFILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0\nExit code: 2\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/missing.tsv\nFILE_IO_ERROR: NoSuchFileException Registry size=0\nExit code: 2\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.ManifestImportDemo\nUsage: ManifestImportDemo <local-manifest.tsv>\nExit code: 2",
+    "verified": true,
+    "step": 240,
+    "day": 16,
+    "screen": "PowerShell / 02-run-manifest.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ManifestParserProbe",
+        "output": "Trailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/header-only.tsv",
+        "output": "Attempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/wrong-header.tsv",
+        "output": "FILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0",
+        "exit": 2,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/missing.tsv",
+        "output": "FILE_IO_ERROR: NoSuchFileException Registry size=0",
+        "exit": 2,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo",
+        "output": "Usage: ManifestImportDemo <local-manifest.tsv>",
+        "exit": 2,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D016-A15": {
+    "time": "15:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java",
+    "title": "Define parser boundary assertions and a controlled failing-reader test fixture",
+    "body": "package com.atsj.survey.service;\n\nimport java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.StringReader;\nimport java.nio.file.Files;\nimport java.nio.file.NoSuchFileException;\nimport java.nio.file.Path;\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\n\npublic final class ManifestImportTest {\n    private static int passed;\n    private static final Path FIXTURES = Path.of(\"packaged/fixtures/manifest\");\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        System.out.println(\"PASS \" + label);\n        passed++;\n    }\n\n    private static void reject(String row, String code, boolean numericCause) throws SurveyInputException {\n        try {\n            ManifestRowParser.parse(row);\n            throw new AssertionError(\"Expected \" + code);\n        } catch (SurveyInputException e) {\n            check(code.equals(e.getCode()) && (!numericCause || e.getCause() instanceof NumberFormatException),\n                    \"parser rejects \" + code);\n        }\n    }\n\n    // Test-only reader: supplies two lines, then fails; owner can observe close().\n    private static final class FailingReader extends BufferedReader {\n        private int reads;\n        private boolean closed;\n        FailingReader() { super(new StringReader(\"\")); }\n        @Override public String readLine() throws IOException {\n            reads++;\n            if (reads == 1) return ManifestImporter.HEADER;\n            if (reads == 2) return \"SUR-LATE\\t1\\t0\\t0\\t0\";\n            throw new IOException(\"simulated read failure\");\n        }\n        @Override public void close() throws IOException {\n            super.close();\n            closed = true;\n        }\n    }\n\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        AcceptedSurvey parsed = ManifestRowParser.parse(\"SUR-EXACT \\t 2 \\t100\\t0\\t0\");\n        check(\"SUR-EXACT \".equals(parsed.getId()) && parsed.getCount() == 2, \"ID preserved; numeric whitespace stripped\");\n        reject(\"SUR-TRAIL\\t1\\t10\\t0\\t\", \"INVALID_NUMERIC_FIELD\", true);\n        reject(\"SUR-X\\t1\\t10\", \"INVALID_COLUMN_COUNT\", false);\n        reject(\"SUR-X\\t1\\t10\\t0\\t0\\textra\", \"INVALID_COLUMN_COUNT\", false);\n        reject(\"SUR-X\\t2147483648\\t0\\t0\\t0\", \"INVALID_NUMERIC_FIELD\", true);\n        reject(\"SUR-X\\t1\\t9223372036854775808\\t0\\t0\", \"INVALID_NUMERIC_FIELD\", true);\n        reject(\"\\t1\\t0\\t0\\t0\", \"INVALID_ID\", false);\n        reject(\"SUR-X\\t0\\t0\\t0\\t0\", \"INVALID_COUNT\", false);\n        reject(\"SUR-X\\t1\\t-1\\t0\\t0\", \"INVALID_BYTES\", false);\n        reject(\"SUR-X\\t1\\t0\\tNaN\\t0\", \"INVALID_LATITUDE\", false);\n        reject(\"SUR-X\\t1\\t0\\t0\\t181\", \"INVALID_LONGITUDE\", false);",
+    "te": "Test class helper check same explicit AssertionError pattern. FIXTURES Path.of relative directory; .resolve later builds child path, not string concatenation of OS separators. reject(row,code,numericCause) invokes parser, expected error should be thrown. Catch SurveyInputException checks stable code and, for numeric cases, cause instanceof NumberFormatException. If parse returns success, throws AssertionError; cannot be caught by SurveyInputException catch. Test-only nested FailingReader extends BufferedReader; super(new StringReader(\"\")) supplies a reader over in-memory string to parent, no file descriptor. Override readLine counts calls, returns valid header, then one valid row, then throws IOException. Override close calls super.close(), records closed boolean. This lets test verify ownership/error path deterministically; not claim actual disk failure occurred.\n\nMain parser cases: exact trailing-space ID preserved, numeric strip count 2. Empty last field numeric error vs too few/many columns shape error. Int count overflow >2147483647 and long bytes overflow >9223372036854775807 NumberFormatException preserved. Blank ID, zero count, negative bytes, NaN latitude, longitude 181 rejected by existing domain. Independent boundary tests protect parse-vs-validation separation. Next actual file mixed outcome tests, no duplicate skill inflation.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 241,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImportTest.java",
+    "questions": []
+  },
+  "D016-A16": {
+    "time": "15:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java",
+    "title": "Verify actual file outcomes, Unicode ID, order, immutability and repeat import",
+    "body": "        SurveyStore store = new SurveyRegistry();\n        ManifestImporter importer = new ManifestImporter(store);\n        ManifestImportResult mixed = importer.importFile(FIXTURES.resolve(\"mixed.tsv\"));\n        check(mixed.getAttempted() == 11 && mixed.getAccepted() == 4 && mixed.getRejected() == 7, \"mixed summary counts\");\n        List<ManifestRowOutcome> outcomes = mixed.getOutcomes();\n        check(outcomes.get(0).getLineNumber() == 2 && outcomes.get(10).getLineNumber() == 12, \"physical line numbers include header\");\n        check(\"DUPLICATE_ID\".equals(outcomes.get(2).getCode()), \"duplicate row rejected\");\n        check(\"INVALID_NUMERIC_FIELD\".equals(outcomes.get(4).getCode()), \"trailing field correctly classified\");\n        check(\"INVALID_COLUMN_COUNT\".equals(outcomes.get(8).getCode()), \"blank physical row rejected\");\n        check(store.size() == 4 && store.find(\"SUR-1602\").getCount() == 10, \"duplicate never overwrites accepted value\");\n        check(\"SUR-1602\".equals(store.snapshot().get(0).getId()) &&\n                \"SUR-1601\".equals(store.snapshot().get(1).getId()) &&\n                \"SUR-1603\".equals(store.snapshot().get(2).getId()), \"accepted records retain input order\");\n        check(store.find(\"SUR-తెలుగు\").getCount() == 4, \"UTF-8 ID decoded\");\n        check(new SurveyInventoryReport(store).totalImages() == 37L, \"inventory includes accepted records only\");\n        try {\n            outcomes.clear();\n            throw new AssertionError(\"Expected immutable diagnostic list\");\n        } catch (UnsupportedOperationException expected) {\n            check(mixed.getAttempted() == 11, \"immutable outcome list\");\n        }\n        ManifestImportResult again = importer.importFile(FIXTURES.resolve(\"mixed.tsv\"));\n        check(again.getAccepted() == 0 && again.getRejected() == 11 && store.size() == 4, \"repeat import is insert-only\");\n        ManifestImportResult empty = importer.importFile(FIXTURES.resolve(\"header-only.tsv\"));\n        check(empty.getAttempted() == 0 && empty.getAccepted() == 0 && empty.getRejected() == 0, \"header-only manifest\");",
+    "te": "Create real SurveyStore and importer. importFile(FIXTURES.resolve(\"mixed.tsv\")) reads committed fixture. Assert attempted11 accepted4 rejected7; list outcome indexes zero-based, physical line numbers start2 and end12. Duplicate result at index2 line4; trailing numeric at index4 line6; blank index8 line10. Registry size4, first ID original count10 not replaced by99; ordering first 1602,1601,1603. Unicode ID exact Telugu store lookup count4 verifies UTF-8 decoding (not just ASCII). Report total37 accepted counts only.\n\n```java\ntry {\n    outcomes.clear();\n    throw new AssertionError(\"Expected immutable diagnostic list\");\n} catch (UnsupportedOperationException expected) {\n    ...\n}\n```\n\nList.copyOf unmodifiable, clear must throw; getAttempted remains11. Execute same importer same path again, not new CLI process: all previously valid rows now duplicate; accepted0 rejected11, size4. Shows inserts protected against repeat import. Existing invalid rows remain invalid. Header-only correct header returns zero counts and no writes; not same as empty file without header. No global learner mastery claim. Next failure test actual missing file, invalid encoding, and partial read with borrowed reader to clarify cleanup boundaries.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 242,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImportTest.java",
+    "questions": []
+  },
+  "D016-A17": {
+    "time": "15:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Manifest verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java",
+    "title": "Test file-level failures, temporary malformed bytes, and borrowed-reader ownership",
+    "body": "        try {\n            importer.importFile(FIXTURES.resolve(\"wrong-header.tsv\"));\n            throw new AssertionError(\"Expected invalid header\");\n        } catch (SurveyInputException e) {\n            check(\"INVALID_MANIFEST_HEADER\".equals(e.getCode()) && store.size() == 4, \"bad header fails before writes\");\n        }\n        try (BufferedReader reader = new BufferedReader(new StringReader(\"\"))) {\n            try {\n                importer.importRows(reader);\n                throw new AssertionError(\"Expected missing header\");\n            } catch (SurveyInputException e) {\n                check(\"INVALID_MANIFEST_HEADER\".equals(e.getCode()), \"empty file must have header\");\n            }\n        }\n        try {\n            importer.importFile(FIXTURES.resolve(\"missing.tsv\"));\n            throw new AssertionError(\"Expected missing file\");\n        } catch (NoSuchFileException e) {\n            check(store.size() == 4, \"missing file propagates IOException without writes\");\n        }\n        Path malformed = Files.createTempFile(\"atsj-manifest-\", \".tsv\");\n        try {\n            Files.write(malformed, new byte[]{(byte) 0xC3, (byte) 0x28});\n            try {\n                importer.importFile(malformed);\n                throw new AssertionError(\"Expected decoding failure\");\n            } catch (IOException e) {\n                check(store.size() == 4, \"invalid UTF-8 propagates file-level IOException\");\n            }\n        } finally {\n            Files.deleteIfExists(malformed);\n        }\n        try {\n            importer.importFile(null);\n            throw new AssertionError(\"Expected null path rejection\");\n        } catch (IllegalArgumentException e) {\n            check(\"MISSING_MANIFEST_PATH\".equals(e.getMessage()), \"null path rejected\");\n        }\n        try {\n            new ManifestImporter(null);\n            throw new AssertionError(\"Expected null store rejection\");\n        } catch (IllegalArgumentException e) {\n            check(\"MISSING_SURVEY_STORE\".equals(e.getMessage()), \"null dependency rejected\");\n        }\n        FailingReader failing = new FailingReader();\n        try (FailingReader owner = failing) {\n            try {\n                importer.importRows(owner);\n                throw new AssertionError(\"Expected read failure\");\n            } catch (IOException e) {\n                check(\"simulated read failure\".equals(e.getMessage()), \"late read failure propagates\");\n                check(store.find(\"SUR-LATE\") != null && store.size() == 5, \"successful earlier write remains after I/O failure\");\n                check(!owner.closed, \"borrowed reader not closed by importer\");\n            }\n        }\n        check(failing.closed, \"try-with-resources owner closes reader after failure\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Wrong-header import throws checked SurveyInputException before any writes; store remains size4. Empty content via BufferedReader(new StringReader(\"\")) returns null first read, same missing header. Owner try-with-resources closes it. Missing path catches NoSuchFileException (IOException subtype), not row code. File I/O checked because callers may recover/report missing or unreadable file; programmer null dependency/path IllegalArgumentException.\n\nActual malformed UTF-8 test: Files.createTempFile creates temporary path; Files.write(malformed, new byte[]{(byte) 0xC3, (byte) 0x28}) writes invalid two-byte sequence, hex literals with cast to signed byte. importFile decoding raises IOException, registry unchanged. finally Files.deleteIfExists cleans temp artifact on success/failure. We do not modify project user file. Null path/store exact error messages asserted.\n\nFailingReader from earlier returns header and one valid SUR-LATE row, next read throws simulated IOException (\"simulated read failure\"). Catch checks propagated message; earlier write present size5 proves non-atomic import, not hidden rollback. `try (FailingReader owner = failing)` owner declares same reader; importRows borrows, does not close even on read failure. inside catch !owner.closed; after try failing.closed true. This tests resource ownership via simulated I/O; actual Files.newBufferedReader owned by importFile uses identical language cleanup guarantee. Next execute 33 assertions.",
+    "qs": [
+      [
+        277,
+        "Use checked exceptions for file conditions callers can reasonably handle, such as missing files, failed reads and malformed headers (IOException or SurveyInputException here). Catch row-local checked parse/domain failures separately so valid later rows can continue. Use unchecked IllegalArgumentException for programmer misuse such as null path or store, and do not hide unexpected runtime defects. State whether previously successful writes survive a late file failure."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 243,
+    "day": 16,
+    "screen": "IntelliJ IDEA / ManifestImportTest.java",
+    "questions": [
+      {
+        "id": 277,
+        "code": "Q0277",
+        "question": "While designing a File Handling module, how would you decide which Exceptions should be Checked and which should be Unchecked?",
+        "answer": "Use checked exceptions for file conditions callers can reasonably handle, such as missing files, failed reads and malformed headers (IOException or SurveyInputException here). Catch row-local checked parse/domain failures separately so valid later rows can continue. Use unchecked IllegalArgumentException for programmer misuse such as null path or store, and do not hide unexpected runtime defects. State whether previously successful writes survive a late file failure.",
+        "day": 16,
+        "step": 243,
+        "action": "D016-A17",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java"
+      }
+    ]
+  },
+  "D016-A18": {
+    "time": "16:10",
+    "app": "PowerShell",
+    "domain": "Manifest verification",
+    "path": "career/day-016/setup/03-manifest-tests.ps1",
+    "title": "Compile and execute the 33 manifest parsing and resource assertions",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -cp packaged/out -d packaged/out (Get-ChildItem packaged/src/test/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.ManifestImportTest\n$LASTEXITCODE",
+    "te": "Test build uses -cp packaged/out compiled production classes plus -d packaged/out package directory. JDK compiler module run against service tests; actual silent compile exit0. java -cp ... ManifestImportTest invokes main with no CLI file args; fixture paths predefined relative working dir. Explicit assertion helper prints PASS labels. Actual 33 checks passed, exit0. Read first 11 parser assertions: structural and numeric errors separated; range and nonfinite domain errors preserved. Next real file mixed summary, physical line numbers, duplicate protection, UTF-8, accepted image total, immutable diagnostic list and reimport. Then header/empty/missing/malformed paths and null guards. Final four check late simulated failure, prior write, borrowed reader not closed, owner closed.\n\nImportant acceptance: missing file and wrong header no writes; late read failure prior valid inserts retained. This is explicit local contract; future production transactional workflow would need different mechanism. File input complete for scoped TSV, not general CSV, authentication, resource limits or transaction support. All previous Java source untouched. Next regression checks earlier interfaces, equality, registry, routing and error handling still valid. Actual outputs below, not generic expected list.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ManifestImportTest\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ManifestImportTest\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 244,
+    "day": 16,
+    "screen": "PowerShell / 03-manifest-tests.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ManifestImportTest",
+        "output": "PASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D016-A19": {
+    "time": "16:30",
+    "app": "PowerShell",
+    "domain": "Manifest verification",
+    "path": "career/day-016/setup/04-regression.ps1",
+    "title": "Re-run the complete previous packaged and historical Java regression suite",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\nforeach ($test in @(\"SurveyInterfaceTest\", \"SurveyUpdateEqualityTest\", \"SurveyRegistryTest\", \"RoutingServiceTest\", \"ExternalIntakeServiceTest\")) {\n    java -cp packaged/out \"com.atsj.survey.service.$test\"\n    $LASTEXITCODE\n}\njavac -d out (Get-ChildItem src -Filter *.java).FullName\n$LASTEXITCODE\nforeach ($test in @(\"AcceptedSurveyTest\", \"BatchSubmissionTest\", \"FullSurveyBatchTest\", \"RoutePolicyTest\", \"SubmissionTest\", \"SurveyBatchTest\", \"SurveyValidationTest\", \"TypedSubmissionTest\")) {\n    java -cp out $test\n    $LASTEXITCODE\n}",
+    "te": "Today's feature adds new classes only; still relies on prior domain, registry and report behavior so regressions matter. Run SurveyInterfaceTest 20, SurveyUpdateEqualityTest 32, SurveyRegistryTest 21, RoutingServiceTest 11, ExternalIntakeServiceTest 19. All execute against current packaged class output; total 103. Compile historical un-packaged src separately -d out, run eight test mains with -cp out; 94 assertions. Prior total 197, today's 33 = 230 passing assertions. Actual stdout/exit status below per command. PowerShell foreach guide uses class name array and iteration, not actual Windows execution. \n\nEarlier interface typed report reads fresh snapshot, long total, exact equality/hash contract, duplicate protection and per-item exception handling all preserved. New parser not changing prior raw factory. Distinguish regression counts from learner completion; reference evidence only. Historical source/lesson IDs not rewritten. Now M07 defined acceptance includes tested collections, exceptions, interfaces, equality, file input and representative boundaries; all now evidenced, so milestone can be verified for defined scope. M06 tooling still open, M08/M09 advanced prerequisites not auto-completed. Next independent exercise.\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n```\n\n```text\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 245,
+    "day": 16,
+    "screen": "PowerShell / 04-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest",
+        "output": "PASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest",
+        "output": "PASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyRegistryTest",
+        "output": "PASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest",
+        "output": "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest",
+        "output": "PASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D016-A20": {
+    "time": "16:45",
+    "app": "Workspace",
+    "domain": "Manifest design",
+    "path": "career/day-016/02-practice.md",
+    "title": "Practice manifest import, diagnostics and recovery independently",
+    "body": "# Independent practice — import a local manifest\nMake a UTF-8 TSV with the exact five-column header, two valid rows, a duplicate, a missing last field, a count overflow, and an out-of-bounds latitude.\nPredict physical line numbers, per-row error codes, accepted/rejected counts and the inventory total before running the CLI.\nRun the same file twice through one importer instance in a small Java test; confirm no overwrites. Compare a header-only file with an absent file.\nUse a test-only reader that throws after one valid row. Predict exception propagation, previous successful writes and whether the borrower or owner closes the reader.\nRecord actual commands, output and exit statuses. Do not assess mastery solely from replay completion.",
+    "te": "Create your own UTF-8 TSV with exact header and real tab delimiters, different IDs and values. Two valid rows, duplicate ID, trailing empty longitude, oversized count, out-of-range latitude. Before executing, calculate each physical line number/code, accepted/rejected counts, image total. If predictions wrong, examine whether split structural, parse typed numeric or domain validation stages failed. Try same manifest with same importer twice inside test; new CLI invocation resets memory so cannot prove repeat semantics across process. \n\nCreate header-only file and absent file path. First completed pass zero, second checked I/O failure. Try wrong header and verify registry untouched. For borrowed reader design your own test-only implementation that emits header, valid row, then IOException; confirm accepted earlier write and non-atomic behavior, owner responsible close. Don't simulate disk failure as real operational event; controlled test evidence. Use Unicode ID to prove charset, and numeric whitespace around count to confirm strip not applied to ID.\n\nRecord actual commands, output, exit codes. Explain try-with-resources declaration, checked vs unchecked, readLine EOF vs blank, split limit -1, duplicate register without update. Checklist self-assess only after independent execution. Next day build/test tooling; no actual external file uploads.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 246,
+    "day": 16,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D016-A21": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Manifest design",
+    "path": "career/day-016/03-handover.md",
+    "title": "Record file-intake acceptance evidence and prepare the next build workflow",
+    "body": "# Day 016 handover\nTrusted UTF-8 TSV manifest input, exact header and physical line diagnostics implemented.\nParser preserves trailing empty columns, converts numeric tokens, preserves exact ID and reuses the validated AcceptedSurvey factory.\nImporter owns its file reader, borrows caller readers, registers only accepted unique IDs and returns immutable row outcomes.\nMixed fixture: 11 attempted, 4 accepted, 7 rejected, store size 4, total images 37. Missing/wrong header exits 2; header-only exits 0.\nTrailing field bug reproduced and corrected; 33 new checks and 197 prior assertions passed (230 total).\nM07 acceptance criteria now verified: collections, exceptions, interfaces, equality and file input with edge-case tests. M06 tooling remains open; advanced phase milestones stay planned.\nLimitations: restricted TSV, trusted local files, per-row writes not atomic on late I/O failure, diagnostic outcomes retained in memory.\nNext: repeatable project build and test workflow, source/test organization and tooling. Learner assessment pending.",
+    "te": "Today path from text to accepted inventory is now complete: UTF-8 BufferedReader reads physical lines; exact header first; split with -1 retains trailing empties; numeric conversion wrapped checked code preserving cause; existing FullSurveyBatch.status and AcceptedSurvey.from maintain domain invariants. SurveyStore.register insert-only, immutable per-row outcome result, report total. Mixed observed 11 attempted 4 accepted 7 rejected, size4 images37. Header-only zero, missing file and wrong header exit2. Actual pre-change probe wrong code exit1 corrected to numeric cause true; BUG-016-A closed step240. 33 new checks plus 197 prior =230 passing. \n\nM07 conditions satisfied under defined scope; evidence includes Days 12-16. Not percentage of whole platform or learner mastery. M06 formal build tooling remains; next repeatable build and test workflow, separate source/test structure and reproducible commands. No change to advanced phase statuses. Known design limitations: strict header no BOM, restricted TSV no quoting/multiline, trusted local input, per-row writes remain after late read failure and outcomes in memory. Real Windows/IDE replay is guided; reference Linux verification actual. Learner assessment pending, use practice and checklist independently. Review written VERIFICATION.md for actual captured commands.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 247,
+    "day": 16,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

@@ -1,0 +1,81 @@
+[
+  {
+    "id": 2099,
+    "code": "Q2099",
+    "question": "What is the difference between byte streams and character streams in Java?",
+    "answer": "InputStream is a byte-oriented input abstraction (raw bytes); Reader is a character-oriented abstraction, appropriate for decoded text. OutputStream and Writer are the corresponding output abstractions. A charset converts between bytes and characters; Files.newBufferedReader(path, StandardCharsets.UTF_8) decodes this manifest explicitly and returns a BufferedReader. Raw imagery files instead require byte-oriented handling.",
+    "day": 16,
+    "step": 236,
+    "action": "D016-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "answerGroup": 2099
+  },
+  {
+    "id": 2100,
+    "code": "Q2100",
+    "question": "What is the difference between InputStream and Reader?",
+    "answer": "InputStream is a byte-oriented input abstraction (raw bytes); Reader is a character-oriented abstraction, appropriate for decoded text. OutputStream and Writer are the corresponding output abstractions. A charset converts between bytes and characters; Files.newBufferedReader(path, StandardCharsets.UTF_8) decodes this manifest explicitly and returns a BufferedReader. Raw imagery files instead require byte-oriented handling.",
+    "day": 16,
+    "step": 236,
+    "action": "D016-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java",
+    "answerGroup": 2099
+  },
+  {
+    "id": 2103,
+    "code": "Q2103",
+    "question": "What is the purpose of BufferedReader and BufferedWriter?",
+    "answer": "BufferedReader buffers decoded characters and provides readLine(), reducing small underlying reads. BufferedWriter buffers character output to reduce small writes; flush/close sends buffered output. This read-only importer uses BufferedReader to process one physical UTF-8 line at a time; it does not write the manifest.",
+    "day": 16,
+    "step": 236,
+    "action": "D016-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+  },
+  {
+    "id": 2107,
+    "code": "Q2107",
+    "question": "What is try-with-resources, and which objects can be used with it?",
+    "answer": "Try-with-resources declares resources implementing AutoCloseable in the try parentheses. Java closes successfully initialized resources automatically when the block exits, including return or exception. The importer owns the BufferedReader opened by Files.newBufferedReader, so it uses try-with-resources; its internal importRows method borrows the reader and leaves closure to the caller.",
+    "day": 16,
+    "step": 236,
+    "action": "D016-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+  },
+  {
+    "id": 2108,
+    "code": "Q2108",
+    "question": "What is AutoCloseable, and how does it support resource management?",
+    "answer": "AutoCloseable is the interface defining close(), allowing a resource to be managed by try-with-resources. A class such as BufferedReader implements the resource contract via Closeable, which extends AutoCloseable. Resource ownership still matters: the creator closes its owned reader; a borrowed reader must not be closed by the borrower unless its contract says so.",
+    "day": 16,
+    "step": 236,
+    "action": "D016-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+  },
+  {
+    "id": 2118,
+    "code": "Q2118",
+    "question": "What is a Charset, and why does character encoding matter in file I/O?",
+    "answer": "A charset defines the mapping between encoded bytes and characters. Explicit UTF-8 avoids depending on a machine’s default encoding; non-ASCII identifiers can be read consistently. The verified manifest includes a Telugu identifier; malformed UTF-8 propagates as a file-level IOException rather than being silently accepted.",
+    "day": 16,
+    "step": 236,
+    "action": "D016-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestImporter.java"
+  },
+  {
+    "id": 277,
+    "code": "Q0277",
+    "question": "While designing a File Handling module, how would you decide which Exceptions should be Checked and which should be Unchecked?",
+    "answer": "Use checked exceptions for file conditions callers can reasonably handle, such as missing files, failed reads and malformed headers (IOException or SurveyInputException here). Catch row-local checked parse/domain failures separately so valid later rows can continue. Use unchecked IllegalArgumentException for programmer misuse such as null path or store, and do not hide unexpected runtime defects. State whether previously successful writes survive a late file failure.",
+    "day": 16,
+    "step": 243,
+    "action": "D016-A17",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestImportTest.java"
+  }
+]

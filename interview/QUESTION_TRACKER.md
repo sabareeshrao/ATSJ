@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 144 introduced, 2164 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 151 introduced, 2157 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -241,3 +241,17 @@ Shared answers: Q0195/Q0207, Q0196/Q0198/Q0201, Q0205/Q0206, Q0204/Q0212.
 | Q0149 | Can you provide a real-life example where polymorphism is beneficial? | 222 | Introduced; practice pending |
 
 Shared answers: Q0161/Q0178 and Q0148/Q0150.
+
+## Day 016
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2099 | What is the difference between byte streams and character streams in Java? | 236 | Introduced; practice pending |
+| Q2100 | What is the difference between InputStream and Reader? | 236 | Introduced; practice pending |
+| Q2103 | What is the purpose of BufferedReader and BufferedWriter? | 236 | Introduced; practice pending |
+| Q2107 | What is try-with-resources, and which objects can be used with it? | 236 | Introduced; practice pending |
+| Q2108 | What is AutoCloseable, and how does it support resource management? | 236 | Introduced; practice pending |
+| Q2118 | What is a Charset, and why does character encoding matter in file I/O? | 236 | Introduced; practice pending |
+| Q0277 | While designing a File Handling module, how would you decide which Exceptions should be Checked and which should be Unchecked? | 243 | Introduced; practice pending |
+
+Shared answer: Q2099/Q2100.

@@ -110,7 +110,7 @@
           "id": "M07",
           "title": "Complete core domain behavior",
           "criteria": "Cover collections, exceptions, interfaces, equality, file input and representative edge cases with repeatable automated tests.",
-          "status": "in-progress",
+          "status": "verified",
           "evidence": [
             {
               "day": 12,
@@ -131,6 +131,11 @@
               "day": 15,
               "step": 223,
               "path": "career/day-015/VERIFICATION.md"
+            },
+            {
+              "day": 16,
+              "step": 244,
+              "path": "career/day-016/VERIFICATION.md"
             }
           ]
         }

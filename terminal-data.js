@@ -3200,5 +3200,429 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D016-A06": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/service/ManifestRowParser.java packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.ManifestParserProbe"
+    ],
+    [
+      "output",
+      "Trailing empty longitude code: INVALID_COLUMN_COUNT\nException in thread \"main\" java.lang.AssertionError: Expected preserved fifth field; got INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:14)\nCaused by: com.atsj.survey.error.SurveyInputException: INVALID_COLUMN_COUNT\n\tat com.atsj.survey.service.ManifestRowParser.parse(ManifestRowParser.java:11)\n\tat com.atsj.survey.service.ManifestParserProbe.main(ManifestParserProbe.java:9)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D016-A14": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/ManifestParserProbe.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.ManifestParserProbe"
+    ],
+    [
+      "output",
+      "Trailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/header-only.tsv"
+    ],
+    [
+      "output",
+      "Attempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/wrong-header.tsv"
+    ],
+    [
+      "output",
+      "FILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/missing.tsv"
+    ],
+    [
+      "output",
+      "FILE_IO_ERROR: NoSuchFileException Registry size=0"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.cli.ManifestImportDemo"
+    ],
+    [
+      "output",
+      "Usage: ManifestImportDemo <local-manifest.tsv>"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ]
+  ],
+  "D016-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.ManifestImportTest"
+    ],
+    [
+      "output",
+      "PASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D016-A19": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.SurveyInterfaceTest"
+    ],
+    [
+      "output",
+      "PASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest"
+    ],
+    [
+      "output",
+      "PASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.SurveyRegistryTest"
+    ],
+    [
+      "output",
+      "PASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest"
+    ],
+    [
+      "output",
+      "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest"
+    ],
+    [
+      "output",
+      "PASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out AcceptedSurveyTest"
+    ],
+    [
+      "output",
+      "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out BatchSubmissionTest"
+    ],
+    [
+      "output",
+      "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out FullSurveyBatchTest"
+    ],
+    [
+      "output",
+      "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out RoutePolicyTest"
+    ],
+    [
+      "output",
+      "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out SubmissionTest"
+    ],
+    [
+      "output",
+      "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out SurveyBatchTest"
+    ],
+    [
+      "output",
+      "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out SurveyValidationTest"
+    ],
+    [
+      "output",
+      "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)"
+    ],
+    [
+      "command",
+      "java -cp out TypedSubmissionTest"
+    ],
+    [
+      "output",
+      "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

@@ -121,5 +121,13 @@
       150
     ],
     "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
+  },
+  {
+    "canonical": 2099,
+    "ids": [
+      2099,
+      2100
+    ],
+    "reason": "Equivalent byte-versus-character stream prompts; original IDs and wording preserved."
   }
 ]

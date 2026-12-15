@@ -1591,6 +1591,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "The corrected interface client and report ran successfully. All 20 new checks and 177 previous assertions passed. The next task is safe local manifest file input and per-row diagnostics.",
       "to": "Engineering team",
       "relatedAction": "Record interface adoption evidence and the next file-input assignment"
+    },
+    {
+      "id": "COM-129",
+      "day": 16,
+      "step": 227,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-016",
+      "body": "Accept a trusted local manifest using the existing SurveyStore and accepted-domain validation. Do not add dispatch or persistence.",
+      "to": "Engineering team",
+      "relatedAction": "Define a restricted local UTF-8 manifest contract and failure boundaries"
+    },
+    {
+      "id": "COM-130",
+      "day": 16,
+      "step": 227,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Local manifest format and row acceptance",
+      "body": "Use exact five-column UTF-8 TSV, preserve ID text, report physical line numbers and reject malformed rows without preventing later valid rows.",
+      "to": "Engineering team",
+      "relatedAction": "Define a restricted local UTF-8 manifest contract and failure boundaries"
+    },
+    {
+      "id": "COM-131",
+      "day": 16,
+      "step": 232,
+      "time": "10:45",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Trailing-column classification defect",
+      "body": "The probe returned INVALID_COLUMN_COUNT for a present but empty fifth field. Preserve the trailing field so the diagnostic identifies invalid numeric data.",
+      "to": "Engineering team",
+      "relatedAction": "Run the initial parser probe and capture its actual semantic failure"
+    },
+    {
+      "id": "COM-132",
+      "day": 16,
+      "step": 236,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Resource and error ownership",
+      "body": "Open the file in try-with-resources; borrowed readers remain caller-owned. Propagate file-level failures. If a read fails after successful inserts, do not pretend the operation rolled back.",
+      "to": "Engineering team",
+      "relatedAction": "Inject the store and open an owned UTF-8 BufferedReader safely"
+    },
+    {
+      "id": "COM-133",
+      "day": 16,
+      "step": 241,
+      "time": "15:10",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "File acceptance test boundaries",
+      "body": "Verify repeated imports, Unicode, missing and wrong headers, malformed UTF-8, numeric limits and deterministic late I/O failure. Retain the original registry semantics.",
+      "to": "Engineering team",
+      "relatedAction": "Define parser boundary assertions and a controlled failing-reader test fixture"
+    },
+    {
+      "id": "COM-134",
+      "day": 16,
+      "step": 244,
+      "time": "16:10",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Manifest acceptance proved",
+      "body": "The mixed file processed 11 rows, accepted four, rejected seven, and reported 37 images. All 33 new assertions passed; re-run previous tests.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and execute the 33 manifest parsing and resource assertions"
+    },
+    {
+      "id": "COM-135",
+      "day": 16,
+      "step": 247,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 016 handover — ATSJ-016",
+      "body": "The parser defect is verified fixed. All 33 new and 197 prior assertions passed. Restricted local TSV and non-atomic late-failure behavior are documented. Next: repeatable build/test tooling.",
+      "to": "Engineering team",
+      "relatedAction": "Record file-intake acceptance evidence and prepare the next build workflow"
     }
   ],
   "defects": [
@@ -1737,6 +1821,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 217,
       "verifiedAt": 219,
       "proof": "Pre-adaptation compiler: SurveyRegistry cannot be converted to SurveyStore, exit 1; corrected full compile exit 0 and RegistryInterfaceDemo reports 0/30/32 with size 2, exit 0."
+    },
+    {
+      "id": "BUG-016-A",
+      "title": "Default split discards the present empty final TSV field",
+      "day": 16,
+      "opened": 232,
+      "verifiedAt": 240,
+      "proof": "ManifestParserProbe before correction: INVALID_COLUMN_COUNT, AssertionError, exit 1; corrected probe: INVALID_NUMERIC_FIELD, Numeric cause preserved true, exit 0."
     }
   ]
 };

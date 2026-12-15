@@ -163,5 +163,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 16,
+    "title": "Safe local manifest file input",
+    "start": 227,
+    "end": 247,
+    "actions": 21,
+    "questions": 7,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]
