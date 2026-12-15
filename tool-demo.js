@@ -8502,6 +8502,554 @@ window.ATSJ_DEMO={
     "day": 17,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D018-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Artifact design",
+    "path": "career/day-018/01-contract.md",
+    "title": "Define an executable Java artifact and external input boundary",
+    "body": "# Java application packaging and artifact launch\n- Package the current ATSJ manifest CLI without changing the existing application Java files.\n- A JAR is a ZIP-based archive of compiled classes and optional resources; runnable JAR metadata names the entry point.\n- Production classes only, never test or historical classes, Java source, or local TSV fixtures. Survey data remains external.\n- Demonstrate a plain archive, the missing-entry-point failure, then a runnable archive with a Main-Class.\n- Add a package target that depends on successful clean regression tests and writes build/dist/atsj-manifest.jar.\n- Verify the archive contents, manifest, external file path behavior, exit statuses and test gating.\n- Local JDK 21 + GNU Make / POSIX shell; no dependencies, Spring Boot packaging, signing, deployment or learner mastery claim.",
+    "te": "Day 17 లో మన source code clean గా compile చేసి tests ఒక command తో execute చేశాం. ఇప్పుడు classes build/packaged/main లో separate directory tree గా ఉన్నాయి. Team member కి అన్ని .class folders individual గా పంపడం కన్నా ఒక archive లో assemble చేస్తే launch చేయడం సులభం. ఈరోజు Java application packaging నేర్చుకుందాం. JAR అంటే Java ARchive, ZIP format మీద built అయిన archive. .java source human readable, .class compiler output JVM bytecode, .jar ఆ bytecode files and optional resources ని ఒక file లో group చేస్తుంది. JAR create అవ్వటం వల్ల main class automatic గా select అవుతుందని అనుకోకూడదు.\n\nCurrent application ManifestImportDemo local command-line program: argument గా external UTF-8 TSV path తీసుకుంటుంది. Archive లో production classes మాత్రమే; test classes, historical default-package classes, source files, input fixtures ఉండకూడదు. Archive metadata META-INF/MANIFEST.MF మరియు survey data manifest రెండు వేరు concepts. Artifact metadata JVM కి entry point చెబుతుంది; TSV survey records program కి data ఇస్తుంది. User data JAR లో bundle చేయం.\n\nBuild flow: clean → compile → test → package → launch. Failed test ఉంటే artifact create కాకూడదు, stale previous artifact కూడా build cleanup లో పోవాలి. No dependency manager, external libraries, installer, signature, deployment scope. Source code unchanged; current behavior preserve. Next actual jar tool available ఉందో check చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 267,
+    "day": 18,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D018-A02": {
+    "time": "09:20",
+    "app": "Bash",
+    "domain": "Artifact environment",
+    "path": "career/day-018/setup/01-environment.sh",
+    "title": "Locate the archive tool and verify its actual version",
+    "body": "# Run individually; reference Linux shell from career/project.\ncommand -v jar\njava -m jdk.jartool/sun.tools.jar.Main --version\ncommand -v unzip",
+    "te": "మనం JAR తయారు చేయడానికి ఏ executable ఉపయోగించాలో తెలుసుకోవాలి. `command -v jar` PATH లో jar launcher ఉందో చూస్తుంది. Reference shell actual stdout ఏమీ లేదు, exit 127 — standalone wrapper లేదు. Day 17 javac situation లాగానే tool module check చేయొచ్చు.\n\n```bash\njava -m jdk.jartool/sun.tools.jar.Main --version\n```\njava -m named module నుంచి main class invoke చేస్తుంది. Slash ముందు jdk.jartool module, తర్వాత sun.tools.jar.Main implementation entry class. --version argument tool కి version report చెప్పుతుంది. Output jar 21.0.13.1, exit 0. Full JDK 21 normally jar launcher provide చేస్తుంది; ఈ environment లో module direct invocation verified. ఇది application jar launch కాదు; JDK archive tool itself run అవుతోంది.\n\n`command -v unzip` actual /usr/bin/unzip exit0. unzip diagnostic utility ZIP entry inspect చేయడానికి later ఉపయోగిస్తాం, application runtime dependency కాదు. GNU Make and compiler module Day17 already validated, clean preflight 230 assertions + parser probe pass. Windows native launcher path separately confirm చేయాలి; Linux outputs మాత్రమే actual. Next production classes నుంచి plain JAR create చేద్దాం.\n\n```text\ncommand -v jar\n(No stdout/stderr)\nExit code: 127\n```\n\n```text\njava -m jdk.jartool/sun.tools.jar.Main --version\njar 21.0.13.1\nExit code: 0\n```\n\n```text\ncommand -v unzip\n/usr/bin/unzip\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\ncommand -v jar\n(No stdout/stderr)\nExit code: 127\n\n[Verified reference]\njava -m jdk.jartool/sun.tools.jar.Main --version\njar 21.0.13.1\nExit code: 0\n\n[Verified reference]\ncommand -v unzip\n/usr/bin/unzip\nExit code: 0",
+    "verified": true,
+    "step": 268,
+    "day": 18,
+    "screen": "Bash / 01-environment.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "command -v jar",
+        "output": "",
+        "exit": 127,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.jartool/sun.tools.jar.Main --version",
+        "output": "jar 21.0.13.1",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "command -v unzip",
+        "output": "/usr/bin/unzip",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A03": {
+    "time": "09:40",
+    "app": "Bash",
+    "domain": "Archive assembly",
+    "path": "career/day-018/setup/02-create-plain.sh",
+    "title": "Assemble the clean production class tree into a plain JAR",
+    "body": "# Day 17 clean test build already completed, production root is populated.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file build/dist/atsj-manifest.jar -C build/packaged/main .\ntest -s build/dist/atsj-manifest.jar",
+    "te": "Day17 preflight build already populated build/packaged/main. `mkdir -p build/dist` generated distribution folder prepare చేస్తుంది; no output exit0, parent build already exists. jar create command:\n```bash\njava -m jdk.jartool/sun.tools.jar.Main --create --file build/dist/atsj-manifest.jar -C build/packaged/main .\n```\n--create new archive; --file immediately after gives artifact path, file extension .jar conventional. `-C build/packaged/main .` important: -C changes archive tool's input directory for following file argument, dot means contents of that directory. Archive entries start com/atsj/survey/... rather than build/packaged/main/com/... . JVM class lookup expects package-relative path, so don't archive the whole build directory. JAR stores bytecode and directories; not source compile step. Default jar tool inserts META-INF/MANIFEST.MF even when no main class specified; no --main-class yet. Let's inspect outcome before assuming executable.\n\nActual command no stdout/stderr exit0. `test -s build/dist/atsj-manifest.jar` checks file exists with nonzero size; silent exit0 independently verifies archive generated, but not launchability or contents. Output under ignored build/ so no generated binaries committed. Next list actual entries.\n\n```text\nmkdir -p build/dist\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.jartool/sun.tools.jar.Main --create --file build/dist/atsj-manifest.jar -C build/packaged/main .\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\ntest -s build/dist/atsj-manifest.jar\n(No stdout/stderr)\nExit code: 0\n```",
+    "qs": [
+      [
+        2226,
+        "The JDK jar tool creates, lists, updates and extracts Java ARchive files, a ZIP-based format containing compiled classes and optional resources. For example, jar --create --file build/dist/atsj-manifest.jar -C build/packaged/main . packages the production class tree with package-relative entry names. It does not compile source or automatically make every archive executable."
+      ]
+    ],
+    "result": "[Verified reference]\nmkdir -p build/dist\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.jartool/sun.tools.jar.Main --create --file build/dist/atsj-manifest.jar -C build/packaged/main .\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\ntest -s build/dist/atsj-manifest.jar\n(No stdout/stderr)\nExit code: 0",
+    "verified": true,
+    "step": 269,
+    "day": 18,
+    "screen": "Bash / 02-create-plain.sh",
+    "questions": [
+      {
+        "id": 2226,
+        "code": "Q2226",
+        "question": "What does the jar tool do?",
+        "answer": "The JDK jar tool creates, lists, updates and extracts Java ARchive files, a ZIP-based format containing compiled classes and optional resources. For example, jar --create --file build/dist/atsj-manifest.jar -C build/packaged/main . packages the production class tree with package-relative entry names. It does not compile source or automatically make every archive executable.",
+        "day": 18,
+        "step": 269,
+        "action": "D018-A03",
+        "status": "introduced",
+        "evidence": "career/day-018/setup/02-create-plain.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "mkdir -p build/dist",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.jartool/sun.tools.jar.Main --create --file build/dist/atsj-manifest.jar -C build/packaged/main .",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "test -s build/dist/atsj-manifest.jar",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A04": {
+    "time": "10:00",
+    "app": "Bash",
+    "domain": "Archive inspection",
+    "path": "career/day-018/setup/03-list-plain.sh",
+    "title": "Inspect package-relative archive entries rather than trusting the filename",
+    "body": "java -m jdk.jartool/sun.tools.jar.Main --list --file build/dist/atsj-manifest.jar",
+    "te": "`--list --file build/dist/atsj-manifest.jar` reads table of contents without extracting. Actual output first META-INF/, META-INF/MANIFEST.MF, then com/, com/atsj/, com/atsj/survey/ and cli/domain/error/service subtrees. `com/atsj/survey/cli/ManifestImportDemo.class` matches fully qualified Java name com.atsj.survey.cli.ManifestImportDemo — dots become slash, .class appended. Package directories separate classes with same simple names. \nDomain AcceptedSurvey.class, SurveyRecord.class; services ManifestImporter, SurveyRegistry, report, routing and error SurveyInputException all included in production class set. `RoutePolicy$1.class` compiler-generated class for enum switch implementation, not manually written extra source. 31 Java production source files yield 32 class files; source count vs generated class count different. Don't manually select only main class or omit helper classes; runtime may throw NoClassDefFoundError if dependent compiled classes missing.\n\nList shows metadata manifest exists, but not what its contents say. No test/Historical classes or TSV fixture should appear, later exact set verification catches accidental extra payload. List command exit0 means archive readable, not proof JVM could launch automatically. Next run with explicit main class.\n\n```text\njava -m jdk.jartool/sun.tools.jar.Main --list --file build/dist/atsj-manifest.jar\nMETA-INF/\nMETA-INF/MANIFEST.MF\ncom/\ncom/atsj/\ncom/atsj/survey/\ncom/atsj/survey/cli/\ncom/atsj/survey/cli/EqualityDemo.class\ncom/atsj/survey/cli/IntakeDemo.class\ncom/atsj/survey/cli/ManifestImportDemo.class\ncom/atsj/survey/cli/PackageDemo.class\ncom/atsj/survey/cli/RegistryDemo.class\ncom/atsj/survey/cli/RegistryInterfaceDemo.class\ncom/atsj/survey/cli/UpdateDemo.class\ncom/atsj/survey/domain/\ncom/atsj/survey/domain/AcceptedSurvey.class\ncom/atsj/survey/domain/BatchResult.class\ncom/atsj/survey/domain/FullSurveyBatch.class\ncom/atsj/survey/domain/RouteDecision.class\ncom/atsj/survey/domain/SourceCategory.class\ncom/atsj/survey/domain/SurveyRecord.class\ncom/atsj/survey/domain/SurveySubmission.class\ncom/atsj/survey/domain/SurveyValidator.class\ncom/atsj/survey/domain/TypedSubmission.class\ncom/atsj/survey/error/\ncom/atsj/survey/error/SurveyInputException.class\ncom/atsj/survey/service/\ncom/atsj/survey/service/BatchSubmissionService.class\ncom/atsj/survey/service/ExternalIntakeService.class\ncom/atsj/survey/service/ManifestImportResult.class\ncom/atsj/survey/service/ManifestImporter.class\ncom/atsj/survey/service/ManifestRowOutcome.class\ncom/atsj/survey/service/ManifestRowParser.class\ncom/atsj/survey/service/RoutePolicy$1.class\ncom/atsj/survey/service/RoutePolicy.class\ncom/atsj/survey/service/RoutingService.class\ncom/atsj/survey/service/SubmissionService.class\ncom/atsj/survey/service/SurveyInventoryReport.class\ncom/atsj/survey/service/SurveyRegistry.class\ncom/atsj/survey/service/SurveySnapshotSource.class\ncom/atsj/survey/service/SurveyStore.class\ncom/atsj/survey/service/TypedSubmissionService.class\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.jartool/sun.tools.jar.Main --list --file build/dist/atsj-manifest.jar\nMETA-INF/\nMETA-INF/MANIFEST.MF\ncom/\ncom/atsj/\ncom/atsj/survey/\ncom/atsj/survey/cli/\ncom/atsj/survey/cli/EqualityDemo.class\ncom/atsj/survey/cli/IntakeDemo.class\ncom/atsj/survey/cli/ManifestImportDemo.class\ncom/atsj/survey/cli/PackageDemo.class\ncom/atsj/survey/cli/RegistryDemo.class\ncom/atsj/survey/cli/RegistryInterfaceDemo.class\ncom/atsj/survey/cli/UpdateDemo.class\ncom/atsj/survey/domain/\ncom/atsj/survey/domain/AcceptedSurvey.class\ncom/atsj/survey/domain/BatchResult.class\ncom/atsj/survey/domain/FullSurveyBatch.class\ncom/atsj/survey/domain/RouteDecision.class\ncom/atsj/survey/domain/SourceCategory.class\ncom/atsj/survey/domain/SurveyRecord.class\ncom/atsj/survey/domain/SurveySubmission.class\ncom/atsj/survey/domain/SurveyValidator.class\ncom/atsj/survey/domain/TypedSubmission.class\ncom/atsj/survey/error/\ncom/atsj/survey/error/SurveyInputException.class\ncom/atsj/survey/service/\ncom/atsj/survey/service/BatchSubmissionService.class\ncom/atsj/survey/service/ExternalIntakeService.class\ncom/atsj/survey/service/ManifestImportResult.class\ncom/atsj/survey/service/ManifestImporter.class\ncom/atsj/survey/service/ManifestRowOutcome.class\ncom/atsj/survey/service/ManifestRowParser.class\ncom/atsj/survey/service/RoutePolicy$1.class\ncom/atsj/survey/service/RoutePolicy.class\ncom/atsj/survey/service/RoutingService.class\ncom/atsj/survey/service/SubmissionService.class\ncom/atsj/survey/service/SurveyInventoryReport.class\ncom/atsj/survey/service/SurveyRegistry.class\ncom/atsj/survey/service/SurveySnapshotSource.class\ncom/atsj/survey/service/SurveyStore.class\ncom/atsj/survey/service/TypedSubmissionService.class\nExit code: 0",
+    "verified": true,
+    "step": 270,
+    "day": 18,
+    "screen": "Bash / 03-list-plain.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.jartool/sun.tools.jar.Main --list --file build/dist/atsj-manifest.jar",
+        "output": "META-INF/\nMETA-INF/MANIFEST.MF\ncom/\ncom/atsj/\ncom/atsj/survey/\ncom/atsj/survey/cli/\ncom/atsj/survey/cli/EqualityDemo.class\ncom/atsj/survey/cli/IntakeDemo.class\ncom/atsj/survey/cli/ManifestImportDemo.class\ncom/atsj/survey/cli/PackageDemo.class\ncom/atsj/survey/cli/RegistryDemo.class\ncom/atsj/survey/cli/RegistryInterfaceDemo.class\ncom/atsj/survey/cli/UpdateDemo.class\ncom/atsj/survey/domain/\ncom/atsj/survey/domain/AcceptedSurvey.class\ncom/atsj/survey/domain/BatchResult.class\ncom/atsj/survey/domain/FullSurveyBatch.class\ncom/atsj/survey/domain/RouteDecision.class\ncom/atsj/survey/domain/SourceCategory.class\ncom/atsj/survey/domain/SurveyRecord.class\ncom/atsj/survey/domain/SurveySubmission.class\ncom/atsj/survey/domain/SurveyValidator.class\ncom/atsj/survey/domain/TypedSubmission.class\ncom/atsj/survey/error/\ncom/atsj/survey/error/SurveyInputException.class\ncom/atsj/survey/service/\ncom/atsj/survey/service/BatchSubmissionService.class\ncom/atsj/survey/service/ExternalIntakeService.class\ncom/atsj/survey/service/ManifestImportResult.class\ncom/atsj/survey/service/ManifestImporter.class\ncom/atsj/survey/service/ManifestRowOutcome.class\ncom/atsj/survey/service/ManifestRowParser.class\ncom/atsj/survey/service/RoutePolicy$1.class\ncom/atsj/survey/service/RoutePolicy.class\ncom/atsj/survey/service/RoutingService.class\ncom/atsj/survey/service/SubmissionService.class\ncom/atsj/survey/service/SurveyInventoryReport.class\ncom/atsj/survey/service/SurveyRegistry.class\ncom/atsj/survey/service/SurveySnapshotSource.class\ncom/atsj/survey/service/SurveyStore.class\ncom/atsj/survey/service/TypedSubmissionService.class",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A05": {
+    "time": "10:20",
+    "app": "Bash",
+    "domain": "Artifact launch",
+    "path": "career/day-018/setup/04-classpath-launch.sh",
+    "title": "Run the plain archive with an explicit classpath and main class",
+    "body": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv",
+    "te": "ఇంతవరకు JVM launch కోసం -cp directory ఇచ్చాం. Classpath entry directory మాత్రమే కాదు, JAR కూడా కావచ్చు.\n```bash\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv\n```\n-cp option archive search location. తర్వాత fully qualified main class explicitly ఇచ్చాం. JVM archive లో com/atsj/survey/cli/ManifestImportDemo.class locate చేసి static main(String[] args) invokes. Last path argument program కి args[0]; Java launcher option కాదు. No test or historical classpath root. Main calls ManifestImporter which imports external file, reads domain/services from this archive. \nActual 11 attempted, 4 accepted, 7 rejected, registry size4, images37; all physical line codes printed, exit0. Running a main inside a JAR works, even without Main-Class attribute because main supplied explicitly. ఇది proof archive contains required classes for this flow. Runtime didn't read source or test outputs. But user wants convenient `java -jar` without full package name. Next try it using same archive, understand difference.\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 271,
+    "day": 18,
+    "screen": "Bash / 04-classpath-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A06": {
+    "time": "10:40",
+    "app": "Bash",
+    "domain": "Artifact diagnostics",
+    "path": "career/day-018/setup/05-missing-main.sh",
+    "title": "Reproduce the plain archive missing-entry-point defect",
+    "body": "# Initial plain archive has no Main-Class. Expected failure is observed.\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+    "te": "`java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv` mode differs from -cp. -jar gives archive and expects Main-Class manifest attribute to identify entry class. We didn't pass class name. Actual stderr: `no main manifest attribute, in build/dist/atsj-manifest.jar`, exit1. No line codes or application usage produced; failure launcher stage, before app main runs. File itself exists and -cp launch succeeded just before, so not missing archive, typo or invalid TSV. \nBUG-018-A red at this action. Expected runnable deliverable, initial archive not executable via -jar. Don't change Java main method — it already exists and works. Don't confuse “JAR can contain main” with “launcher knows which main to invoke”; many demo main classes coexist. Need inspect metadata and select designated ManifestImportDemo. If run using -jar, ordinary -cp user setting doesn't serve as main selector; archive entrypoint drives startup. Later dependency management may use manifest Class-Path or other packaging models, not this JDK-only app. Next inspect META-INF manifest actual bytes.\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nno main manifest attribute, in build/dist/atsj-manifest.jar\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nno main manifest attribute, in build/dist/atsj-manifest.jar\nExit code: 1",
+    "verified": true,
+    "step": 272,
+    "day": 18,
+    "screen": "Bash / 05-missing-main.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "no main manifest attribute, in build/dist/atsj-manifest.jar",
+        "exit": 1,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A07": {
+    "time": "11:00",
+    "app": "Bash",
+    "domain": "Archive inspection",
+    "path": "career/day-018/setup/06-inspect-plain-manifest.sh",
+    "title": "Read the archive manifest and identify the missing Main-Class attribute",
+    "body": "# unzip -p reads one entry to stdout without extracting files to the project.\nunzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF",
+    "te": "ఇప్పుడే archive list లో META-INF/MANIFEST.MF చూశాం. `unzip -p archive entry`: -p sends only requested entry bytes to stdout, not extracted files into project. Exact case-sensitive entry path META-INF/MANIFEST.MF. Actual:\n```text\nManifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\n```\nManifest-Version format version, Created-By tool informational value. Main-Class line absent; therefore metadata root cause confirmed. Header name colon space value, lines terminated with CRLF in standard jar output, blank line ends main section. We can let jar tool generate correct manifest instead of manual editing or missing terminal newline. Note survey manifest mixed.tsv is external input, this metadata file is internal JAR; name “manifest” same but purposes unrelated.\n\nA package may contain multiple main methods; desired launcher entry `com.atsj.survey.cli.ManifestImportDemo` no .class suffix, package-qualified dots. Use --main-class in package target. Fix must prove actual java -jar result, not green after adding declaration. Next integrate with Day17 build graph.\n\n```text\nunzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF\nManifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\nExit code: 0\n```",
+    "qs": [
+      [
+        2237,
+        "META-INF/MANIFEST.MF is an internal text metadata entry in a JAR with attributes such as Manifest-Version, Created-By, and optionally Main-Class or Class-Path. The initial ATSJ JAR had a generated manifest but no Main-Class; its classpath launch worked while java -jar failed. This metadata manifest is distinct from an external application data file such as mixed.tsv."
+      ]
+    ],
+    "result": "[Verified reference]\nunzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF\nManifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\nExit code: 0",
+    "verified": true,
+    "step": 273,
+    "day": 18,
+    "screen": "Bash / 06-inspect-plain-manifest.sh",
+    "questions": [
+      {
+        "id": 2237,
+        "code": "Q2237",
+        "question": "What is a manifest file inside a JAR?",
+        "answer": "META-INF/MANIFEST.MF is an internal text metadata entry in a JAR with attributes such as Manifest-Version, Created-By, and optionally Main-Class or Class-Path. The initial ATSJ JAR had a generated manifest but no Main-Class; its classpath launch worked while java -jar failed. This metadata manifest is distinct from an external application data file such as mixed.tsv.",
+        "day": 18,
+        "step": 273,
+        "action": "D018-A07",
+        "status": "introduced",
+        "evidence": "career/day-018/setup/06-inspect-plain-manifest.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "unzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF",
+        "output": "Manifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A08": {
+    "time": "11:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Archive assembly",
+    "path": "career/project/Makefile",
+    "title": "Add a test-gated executable package target to the existing Makefile",
+    "body": "# Day 018 — executable, production-only JAR after successful regression tests.\nJAR ?= jar\nARTIFACT := build/dist/atsj-manifest.jar\nAPP_MAIN := com.atsj.survey.cli.ManifestImportDemo\n\n.PHONY: package\npackage: test\n\tmkdir -p build/dist\n\t$(JAR) --create --file \"$(ARTIFACT)\" --main-class \"$(APP_MAIN)\" -C build/packaged/main .\n\t@test -s \"$(ARTIFACT)\"\n\t@echo \"Packaged $(ARTIFACT)\"",
+    "te": "Manual JAR creation lesson root cause తెలుసుకున్నాం; ఇప్పుడు reproducible workflow create చేద్దాం. Existing Makefile previous lines change చేయకుండా Day18 section append. `JAR ?= jar` full JDK default, command line override for module direct invocation. ARTIFACT := build/dist/atsj-manifest.jar immediate variable, APP_MAIN := fully-qualified class. `.PHONY: package` action target always execute when selected. Important `package: test` prerequisite: Day17 test target depends clean compile, test failure → package recipe not reached. Existing .DEFAULT_GOAL test unchanged; plain make still tests, make package explicit.\n\nRecipe tabs, mkdir -p build/dist (clean removed earlier build). \n```makefile\n$(JAR) --create --file \"$(ARTIFACT)\" --main-class \"$(APP_MAIN)\" -C build/packaged/main .\n```\nMake substitutes variables, quotes keep paths and main one shell argument. --main-class causes JAR tool to add Main-Class attribute in default manifest. -C input root and dot include all production class files only. No test classes/fixtures, generated archive not tracked. `@test -s \"$(ARTIFACT)\"` ensures file nonempty before echo success; @ suppresses command echo, not failure. If jar tool fails Make stops. Recipe output archive is local; not signed or byte-identical reproducibility because timestamps may vary. Next controlled negative test verifies gate refuses artifact.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 274,
+    "day": 18,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D018-A09": {
+    "time": "13:00",
+    "app": "Bash",
+    "domain": "Build gating",
+    "path": "career/day-018/setup/07-failed-package-gate.sh",
+    "title": "Prove a failed regression prevents generation of a packaged artifact",
+    "body": "# Run these individually (first intentionally returns nonzero).\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' PACKAGED_TESTS='com.atsj.survey.service.MissingTest com.atsj.survey.service.ManifestParserProbe'\ntest ! -e build/dist/atsj-manifest.jar",
+    "te": "Day17 runner bug fixed; ఇప్పుడు ఆ correction downstream packaging కి ఎంత important అనేది verify చేద్దాం. Command line JAVAC and JAR override accept module commands. PACKAGED_TESTS override explicitly MissingTest then known parser probe. This is existing negative fixture, not new domain bug. Default clean step deletes prior plain build/dist jar; then production 31, test7, historical45 compile. JVM cannot load intentionally nonexistent test class, prints ClassNotFoundException. `set -e` runner aborts; Make error 1 recipe, overall make exit2. No later successful probe; no Packaged message.\n \nThen `test ! -e build/dist/atsj-manifest.jar`: -e path exists, ! logical negation. Actual silent exit0 confirms artifact does NOT exist, not merely missing log message. Previous plain archive removed by clean, new package recipe never reached because prerequisite failed. Negative test temporarily overrides inventory only for this one command, no code mutation. In CI future this gate is useful, but today local workflow. User can trust artifact only after normal configured tests pass; gate alone doesn't prove all possible cases. Next default list restored simply by omitting override; actual make package.\n\n```text\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' PACKAGED_TESTS='com.atsj.survey.service.MissingTest com.atsj.survey.service.ManifestParserProbe'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.MissingTest ===\nError: Could not find or load main class com.atsj.survey.service.MissingTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.service.MissingTest\nmake: *** [Makefile:34: test-packaged] Error 1\nExit code: 2\n```\n\n```text\ntest ! -e build/dist/atsj-manifest.jar\n(No stdout/stderr)\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' PACKAGED_TESTS='com.atsj.survey.service.MissingTest com.atsj.survey.service.ManifestParserProbe'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.MissingTest ===\nError: Could not find or load main class com.atsj.survey.service.MissingTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.service.MissingTest\nmake: *** [Makefile:34: test-packaged] Error 1\nExit code: 2\n\n[Verified reference]\ntest ! -e build/dist/atsj-manifest.jar\n(No stdout/stderr)\nExit code: 0",
+    "verified": true,
+    "step": 275,
+    "day": 18,
+    "screen": "Bash / 07-failed-package-gate.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' PACKAGED_TESTS='com.atsj.survey.service.MissingTest com.atsj.survey.service.ManifestParserProbe'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.MissingTest ===\nError: Could not find or load main class com.atsj.survey.service.MissingTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.service.MissingTest\nmake: *** [Makefile:34: test-packaged] Error 1",
+        "exit": 2,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "test ! -e build/dist/atsj-manifest.jar",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A10": {
+    "time": "13:30",
+    "app": "Bash",
+    "domain": "Build gating",
+    "path": "career/day-018/setup/08-package.sh",
+    "title": "Execute the full clean regression and executable JAR package build",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "Positive command `make package JAVAC='java -m ...' JAR='java -m ...'` actual complete paths shown in terminal. PACKAGED_TESTS normal explicit list restored; no override. Make test prerequisite triggers clean/compile once, 31 packaged production source files, 7 test sources, 45 historical sources. Six packaged assertion mains report 136, eight historical 94, total 230 previous assertions; separate ManifestParserProbe preserves trailing empty field diagnostic. No new Java business assertions today. \nAfter aggregate \"All configured test entry points completed successfully.\" Make creates build/dist and invokes actual jar tool with --main-class, class tree input. Output \"Packaged build/dist/atsj-manifest.jar\", exit0. Nonempty guard passed. This is the first actual integrated test-gated artifact. All checks prior passed and new build artifact produced. No ignored older output reused. We still don't mark BUG-018-A fixed until the exact failing java -jar command succeeds. Next launch from same working dir with same fixture to compare.\n\n```text\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0\n```",
+    "qs": [
+      [
+        968,
+        "A practical answer based on the reference project: I can demonstrate compiling the packaged Java application, running its regression suite, and creating a production-only executable JAR with jar --create --file ... --main-class ... -C build/packaged/main .; the Make package target depends on the successful tests. I can inspect its manifest and contents, launch it with java -jar and explain why input files remain external. Use this as evidence only after independently reproducing the workflow, not as a claim of prior employment."
+      ]
+    ],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 276,
+    "day": 18,
+    "screen": "Bash / 08-package.sh",
+    "questions": [
+      {
+        "id": 968,
+        "code": "Q0968",
+        "question": "Have you created a JAR file before?",
+        "answer": "A practical answer based on the reference project: I can demonstrate compiling the packaged Java application, running its regression suite, and creating a production-only executable JAR with jar --create --file ... --main-class ... -C build/packaged/main .; the Make package target depends on the successful tests. I can inspect its manifest and contents, launch it with java -jar and explain why input files remain external. Use this as evidence only after independently reproducing the workflow, not as a claim of prior employment.",
+        "day": 18,
+        "step": 276,
+        "action": "D018-A10",
+        "status": "introduced",
+        "evidence": "career/day-018/setup/08-package.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A11": {
+    "time": "14:00",
+    "app": "Bash",
+    "domain": "Artifact launch",
+    "path": "career/day-018/setup/09-launch.sh",
+    "title": "Launch the executable JAR and verify the original failure is fixed",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+    "te": "Earlier `java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv` failed with missing main attribute. Now EXACT same command and data, corrected executable metadata. JVM reads manifest, selects com.atsj.survey.cli.ManifestImportDemo, starts main and passes one path argument. No explicit classpath needed, all required production compiled classes in archive. \nActual outputs lines2,3,11,12 accepted, line4 DUPLICATE_ID, lines5,6 INVALID_NUMERIC_FIELD, lines7,10 INVALID_COLUMN_COUNT, line8 INVALID_COUNT, line9 INVALID_LATITUDE. Attempted=11 Accepted=4 Rejected=7. Registry size=4 Total images=37. Exit0. Row rejections expected by contract; file processed to EOF. Difference vs step272 (missing main) proves BUG-018-A fixed at step277, not code edit. \nThis is a local executable JAR, no embedded server, no launcher installer, runtime JDK/JRE21 required. It doesn't package data file. We ran from career/project relative path valid. Next inspect new manifest to confirm attribute exactly and check archive class set.\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 277,
+    "day": 18,
+    "screen": "Bash / 09-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A12": {
+    "time": "14:20",
+    "app": "Bash",
+    "domain": "Archive inspection",
+    "path": "career/day-018/setup/10-inspect-runnable-manifest.sh",
+    "title": "Inspect the generated runnable manifest metadata",
+    "body": "unzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF",
+    "te": "Same unzip -p entry read now shows version and Created-By plus:\n```text\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\n```\nThis line generated by --main-class, not Java source annotation. Class name qualified, no .java or .class. When -jar mode, JVM locates bytecode in archive package path by this attribute. It doesn't choose first entry or alphabetically. Other demos still in production archive but not designated default main, can be invoked separately with -cp and class name if needed. Actual unzip exit0 plus observed line verifies metadata, and previous runtime success verifies launcher used it. \nManifest could contain other attrs such as Class-Path (external dependencies) but current no third-party jars, don't invent metadata. Main section blank line correctly generated by tool. Archive metadata doesn't include TSV content; next independent archive verification compares exact class entries against clean production output, rather than relying on one successful invocation.\n\n```text\nunzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF\nManifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExit code: 0\n```",
+    "qs": [
+      [
+        2238,
+        "Main-Class identifies the fully qualified class whose public static void main(String[] args) the Java launcher invokes when running java -jar. It is a class name, not a .class path. The ATSJ jar --main-class com.atsj.survey.cli.ManifestImportDemo generated this exact attribute. Without it the plain archive produced no main manifest attribute and exit 1; after correction the exact java -jar launch succeeded."
+      ]
+    ],
+    "result": "[Verified reference]\nunzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF\nManifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExit code: 0",
+    "verified": true,
+    "step": 278,
+    "day": 18,
+    "screen": "Bash / 10-inspect-runnable-manifest.sh",
+    "questions": [
+      {
+        "id": 2238,
+        "code": "Q2238",
+        "question": "What does the Main-Class manifest attribute do in an executable JAR?",
+        "answer": "Main-Class identifies the fully qualified class whose public static void main(String[] args) the Java launcher invokes when running java -jar. It is a class name, not a .class path. The ATSJ jar --main-class com.atsj.survey.cli.ManifestImportDemo generated this exact attribute. Without it the plain archive produced no main manifest attribute and exit 1; after correction the exact java -jar launch succeeded.",
+        "day": 18,
+        "step": 278,
+        "action": "D018-A12",
+        "status": "introduced",
+        "evidence": "career/day-018/setup/10-inspect-runnable-manifest.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "unzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF",
+        "output": "Manifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\nMain-Class: com.atsj.survey.cli.ManifestImportDemo",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A13": {
+    "time": "14:40",
+    "app": "Bash",
+    "domain": "Archive verification",
+    "path": "career/day-018/setup/11-verify-archive.sh",
+    "title": "Compare exact production class entries and reject extra archive payload",
+    "body": "# Diagnostic assertions for the produced archive; run from career/project.\nset -eu\nartifact=build/dist/atsj-manifest.jar\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' 0\ntest -s \"$artifact\"; echo 'Artifact exists and is nonempty'\njava -m jdk.jartool/sun.tools.jar.Main --list --file \"$artifact\" > \"$tmp/entries\"\ngrep -Fx 'com/atsj/survey/cli/ManifestImportDemo.class' \"$tmp/entries\"\nunzip -p \"$artifact\" META-INF/MANIFEST.MF > \"$tmp/manifest\"\ntr -d '\\r' < \"$tmp/manifest\" > \"$tmp/manifest.txt\"\ngrep -Fx 'Main-Class: com.atsj.survey.cli.ManifestImportDemo' \"$tmp/manifest.txt\"\nfind build/packaged/main -type f -name '*.class' | sed 's#^build/packaged/main/##' | LC_ALL=C sort > \"$tmp/expected-classes\"\ngrep '\\.class$' \"$tmp/entries\" | LC_ALL=C sort > \"$tmp/actual-classes\"\ncmp \"$tmp/expected-classes\" \"$tmp/actual-classes\"; printf 'Exact production class set: '; wc -l < \"$tmp/actual-classes\"\n# Only package/class entries, META-INF/ and its manifest are permitted.\nawk '$0 !~ /\\/$/ && $0 != \"META-INF/MANIFEST.MF\" && $0 !~ /\\.class$/ {print; bad=1} END {exit bad}' \"$tmp/entries\"\necho 'No extra non-class payload (no Java source or TSV fixture)'",
+    "te": "Verification script చదువుదాం. `set -eu`: -e simple command failure aborts, -u undefined variable error. artifact variable relative path. `tmp=$(mktemp -d)` command substitution creates unique temp directory, captures path. `trap 'rm -rf \"$tmp\"' 0` exit handler cleanup even failure, only unique generated directory, not project. test -s ensures jar exists/nonempty; echo only executed if test passed. jar --list redirects stdout to \"$tmp/entries\" using >. grep -Fx: -F treats pattern as fixed text, not regex; -x matches entire line. Exact entry com/.../ManifestImportDemo.class therefore required. unzip -p to manifest file, tr -d '\r' removes CR for text matching, not altering archive. grep -Fx also verifies exact Main-Class line.\n\n`find build/packaged/main -type f -name '*.class'` finds production bytecode filenames recursively; quote pattern to prevent shell expansion. sed strips source root prefix; LC_ALL=C sort deterministic comparison. grep class suffix from archive list then sort. cmp byte compares two lists, silent exit0 means same set of entries; wc -l counts entries 32. Includes compiler-generated nested class. This exact set excludes test and historical class files. awk checks every non-directory file entry allowed: .class or META-INF/MANIFEST.MF, otherwise print and exit nonzero. No Java source or TSV extra. \nActual five verification lines: nonempty, entry present, correct manifest, exact 32 classes, no extra payload. Exit0. Shell utility dependencies diagnostic only; runtime Java archive doesn't require them. Next working directory experiment.\n\n```text\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 32\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 32\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 279,
+    "day": 18,
+    "screen": "Bash / 11-verify-archive.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 32\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A14": {
+    "time": "15:05",
+    "app": "Bash",
+    "domain": "Artifact launch",
+    "path": "career/day-018/setup/12-relative-from-elsewhere.sh",
+    "title": "Demonstrate why a relative input path fails outside the project directory",
+    "body": "# The archive path is absolute; the data path is intentionally relative to a new empty cwd.\nset -eu\nartifact=\"$(pwd)/build/dist/atsj-manifest.jar\"\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' 0\ncd \"$tmp\"\njava -jar \"$artifact\" packaged/fixtures/manifest/mixed.tsv",
+    "te": "ఇప్పుడు executable artifact successfully runs, but moving cwd can change external resource resolution. Store absolute artifact path `artifact=\"$(pwd)/build/dist/atsj-manifest.jar\"`; pwd current working directory output, command substitution captures; quotes protect spaces. mktemp -d new empty dir, trap cleanup at exit. `cd \"$tmp\"` changes shell current directory; then java -jar with absolute JAR path still finds archive. Last input argument remains relative packaged/fixtures/manifest/mixed.tsv.\n \nJava Path.of(args[0]) in Day16 app resolves relative paths against process cwd when file is opened, NOT JAR's containing folder, source root or classpath. Archive launch succeeded, main tries to open nonexistent file under temp dir. Actual FILE_IO_ERROR: NoSuchFileException Registry size=0, exit2. This expected input path failure does not reopen missing Main-Class bug; error from application's checked I/O catch, not launcher. No registry writes because file missing. \nProblem isn't “jar broken in shell”; path contract. Don't blindly copy TSV into archive or change application cwd. Capture absolute external fixture path before cd, next same independent cwd test.\n\n```text\nsh ../day-018/setup/12-relative-from-elsewhere.sh\nFILE_IO_ERROR: NoSuchFileException Registry size=0\nExit code: 2\n```",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-018/setup/12-relative-from-elsewhere.sh\nFILE_IO_ERROR: NoSuchFileException Registry size=0\nExit code: 2",
+    "verified": true,
+    "step": 280,
+    "day": 18,
+    "screen": "Bash / 12-relative-from-elsewhere.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-018/setup/12-relative-from-elsewhere.sh",
+        "output": "FILE_IO_ERROR: NoSuchFileException Registry size=0",
+        "exit": 2,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A15": {
+    "time": "15:25",
+    "app": "Bash",
+    "domain": "Artifact launch",
+    "path": "career/day-018/setup/13-absolute-from-elsewhere.sh",
+    "title": "Run from an unrelated directory using absolute artifact and external data paths",
+    "body": "# Both external paths are captured before changing to a new empty cwd.\nset -eu\nartifact=\"$(pwd)/build/dist/atsj-manifest.jar\"\nfixture=\"$(pwd)/packaged/fixtures/manifest/mixed.tsv\"\ntmp=$(mktemp -d)\ntrap 'rm -rf \"$tmp\"' 0\ncd \"$tmp\"\njava -jar \"$artifact\" \"$fixture\"",
+    "te": "Script same unique empty directory but store fixture path `fixture=\"$(pwd)/packaged/fixtures/manifest/mixed.tsv\"` before cd. Both absolute paths independent of new cwd. `java -jar \"$artifact\" \"$fixture\"` quoted variables; shell sends each as one argument even if path has spaces. Program receives actual path pointing to external existing file; no assumptions about repository working directory. JAR still same generated artifact, not rebuilt for this launch.\n \nActual output identical 11 attempted/4 accepted/7 rejected/registry4/37 images, exit0. proves archive usable from another working directory if data path correctly provided. File data external; archive resource vs filesystem path distinction: classloader may load embedded resources via classpath streams, but Path.of local file input doesn't magically search classpath. Here intentional external input, no need getResourceAsStream or embedded fixtures. Future packaging can include read-only defaults deliberately; don't hide customer data in binary. \nPractical debugging when IDE works but terminal launch fails: compare JDK, main entry, archive entries, classpath, working dir and args; distinguish launch error vs app-specific FILE_IO_ERROR. Next CLI boundary cases verify packaged behavior preserved.\n\n```text\nsh ../day-018/setup/13-absolute-from-elsewhere.sh\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```",
+    "qs": [
+      [
+        1870,
+        "Compare actual Java versions and launch commands; inspect the JAR entries and META-INF/MANIFEST.MF for the fully qualified Main-Class, then check missing dependencies or wrong package paths. Verify application arguments and working directory: an IDE may run from the project directory but java -jar elsewhere resolves relative filesystem input differently. The ATSJ plain archive failed before main because Main-Class was absent; the corrected archive ran, and a separate cwd test showed application NoSuchFileException for a relative path and success with an absolute external path. Read exact stdout/stderr and exit status to distinguish launcher versus application failure."
+      ]
+    ],
+    "result": "[Verified reference]\nsh ../day-018/setup/13-absolute-from-elsewhere.sh\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 281,
+    "day": 18,
+    "screen": "Bash / 13-absolute-from-elsewhere.sh",
+    "questions": [
+      {
+        "id": 1870,
+        "code": "Q1870",
+        "question": "Your Application works in the IDE but fails when executed using java -jar on the same machine. What would you investigate?",
+        "answer": "Compare actual Java versions and launch commands; inspect the JAR entries and META-INF/MANIFEST.MF for the fully qualified Main-Class, then check missing dependencies or wrong package paths. Verify application arguments and working directory: an IDE may run from the project directory but java -jar elsewhere resolves relative filesystem input differently. The ATSJ plain archive failed before main because Main-Class was absent; the corrected archive ran, and a separate cwd test showed application NoSuchFileException for a relative path and success with an absolute external path. Read exact stdout/stderr and exit status to distinguish launcher versus application failure.",
+        "day": 18,
+        "step": 281,
+        "action": "D018-A15",
+        "status": "introduced",
+        "evidence": "career/day-018/setup/13-absolute-from-elsewhere.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "sh ../day-018/setup/13-absolute-from-elsewhere.sh",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A16": {
+    "time": "15:50",
+    "app": "Bash",
+    "domain": "Archive verification",
+    "path": "career/day-018/setup/14-launch-boundaries.sh",
+    "title": "Verify packaged CLI argument, header and empty-data boundaries",
+    "body": "# Run each command independently; negative cases deliberately exit 2.\njava -jar build/dist/atsj-manifest.jar\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/wrong-header.tsv\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/header-only.tsv",
+    "te": "Run each Java command individually because some intentional nonzero. First no TSV arg: application args.length!=1 prints Usage: ManifestImportDemo <local-manifest.tsv>, System.exit(2). Actual exact output and exit2. This proves main invoked and original check still present. Second wrong-header fixture exists but header mismatches: FILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0, exit2. No writes because initial validation. Third header-only fixture valid header with zero data rows: Attempted=0 Accepted=0 Rejected=0, Registry size=0 Total images=0, exit0. \nApplication failure contract same after packaging. Expected validation/file errors not separate code defects. This archive contains exactly same compiled production classes, tests ran before package, behavior consistent across explicit -cp, -jar and cwd change. A JVM launcher exit1 for absent Main-Class differs from application exit2 for input error. Automation should distinguish status and evidence message, not assume all nonzero identical.\n \nNo extra persistent state, each CLI launch new registry; no cumulative accepted images across commands. We verified actual archive boundaries and prior 230 assertions, no fabricated new assertion total. Next independent assignment.\n\n```text\njava -jar build/dist/atsj-manifest.jar\nUsage: ManifestImportDemo <local-manifest.tsv>\nExit code: 2\n```\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/wrong-header.tsv\nFILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0\nExit code: 2\n```\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/header-only.tsv\nAttempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar\nUsage: ManifestImportDemo <local-manifest.tsv>\nExit code: 2\n\n[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/wrong-header.tsv\nFILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0\nExit code: 2\n\n[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/header-only.tsv\nAttempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0\nExit code: 0",
+    "verified": true,
+    "step": 282,
+    "day": 18,
+    "screen": "Bash / 14-launch-boundaries.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar",
+        "output": "Usage: ManifestImportDemo <local-manifest.tsv>",
+        "exit": 2,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/wrong-header.tsv",
+        "output": "FILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0",
+        "exit": 2,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/header-only.tsv",
+        "output": "Attempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D018-A17": {
+    "time": "16:20",
+    "app": "Workspace",
+    "domain": "Artifact design",
+    "path": "career/day-018/02-practice.md",
+    "title": "Practice building, inspecting and launching a JAR independently",
+    "body": "# Independent packaging practice\n- Build and test from a separate clean checkout; inspect the generated JAR and manifest. Explain the difference between Java source, .class bytecode and a JAR archive.\n- Create a plain archive in a disposable output path. Prove java -cp with explicit main works; java -jar cannot find Main-Class. Recreate the archive with the entry point, then run it.\n- Make a custom external TSV with valid, malformed and duplicate rows. Run from a different directory using absolute paths; predict line diagnostics and totals. Do not embed user survey data in the JAR.\n- Verify test gating using the intentional missing test override; observe nonzero exit and absent artifact. Restore the normal test list and package. Compare actual production class entries; confirm no tests/source/data.\n- Record real command output and statuses. Keep the generated artifact local; do not commit build/. Learner assessment remains independent.",
+    "te": "ఇప్పుడు మీరు mentor commands మాత్రమే replay చేయకుండా separate checkout లో independently try చేయాలి. Full JDK21 + GNU Make environment versions record చేయండి. Build generated jar and inspect archive. Explain source → class bytecode → JAR difference. Plain archive disposable path with no Main-Class create, explicit -cp launch and -jar failure predict; recreate with --main-class and confirm same launch success. Don't commit broken artifact.\n \nMake your own external TSV with correct header, 2 valid IDs, invalid numeric and duplicate. Predict physical lines, accepted/rejected and image total, then run java -jar from unrelated cwd with absolute paths. Compare relative path failure vs explicit existing file. Inspect internal META-INF/MANIFEST.MF and explain why TSV data not inside. Verify no test source/data payload and exact class set, recognize compiler-generated class. Run intentional MissingTest override in disposable build; check artifact absent; restore normal list. Record actual outputs/exit rather than expected statement.\n \nLearner checklist only mark after independent run and explain why -jar different from -cp; don't infer skill from reference. Next journey stronger type-safe reusable utilities; not rushing to Spring Boot before foundations.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 283,
+    "day": 18,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D018-A18": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Artifact design",
+    "path": "career/day-018/03-handover.md",
+    "title": "Record packaging acceptance evidence and prepare stronger generic type contracts",
+    "body": "# Day 018 handover\n- Existing manifest CLI now has a repeatable executable JAR build: make package depends on the full clean regression target and archives production classes only.\n- Plain JAR could run with -cp and explicit main but java -jar failed with missing Main-Class. Corrected archive names com.atsj.survey.cli.ManifestImportDemo and launches successfully.\n- 32 production class entries (including compiler-generated nested class), exact production class set; no test classes, Java source or TSV data. Input file stays external, resolved against process working directory.\n- A failed test prevented artifact generation. Normal clean package: all 230 prior assertions and parser probe passed; mixed import 11 attempted, 4 accepted, 7 rejected, 37 images. CLI error statuses preserved.\n- Local artifact generated under ignored build/dist; no external dependencies, signature, reproducibility-bytes claim, installer or deploy. Native Windows/IDE and browser visual verification pending.\n- Next: introduce generic reusable typed utilities and stronger compile-time contracts without duplicating registry behavior. M06/M07 remain verified, advanced milestones remain planned.",
+    "te": "Day18 end-to-end summary: Day17 clean compile and test now prerequisite of package. JDK jartool module available though standalone jar launcher absent reference. Plain archive created from production root; explicit classpath launch passed but -jar missing Main-Class exit1. Inspected default manifest, added --main-class in Makefile, negative test prevented package, normal 230 assertions+probe passed, corrected java -jar exit0 and mixed import 11/4/7 images37. BUG-018-A verified closed. JAR 32 exact production class files, correct metadata, no test/source/TSV, verified five archive checks. External path independent of archive location; temp cwd relative path failed expected exit2, absolute input succeeded. Other CLI boundary statuses preserved.\n \nM06/M07 defined milestones already verified, packaging deepens practical project engineering but doesn't make M11 dependency-managed automation or distribution/deployment milestone complete. Day18 only local artifact, build/ ignored, not signed, not byte-for-byte reproducible. Windows/IDE replay not live. No learner accomplishment auto-assigned. Next Day19 generic type parameters and reusable typed utilities, avoiding duplicating already covered typed collections; focus compile-time type contracts with actual behavior. Maintain historical Java code, same guide style, real outputs.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 284,
+    "day": 18,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

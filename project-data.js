@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-017",
+  "revision": "atsj-career-018",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -64,7 +64,15 @@ window.DEEPRESEARCH_DATA={
     "Build environment": "#98c8de",
     "Build diagnostics": "#e0ab8b",
     "Test orchestration": "#b5a4dd",
-    "Build verification": "#b7d99e"
+    "Build verification": "#b7d99e",
+    "Artifact design": "#80b8ac",
+    "Artifact environment": "#98c8de",
+    "Archive assembly": "#a6d3b4",
+    "Archive inspection": "#a5b9df",
+    "Artifact launch": "#b5a4dd",
+    "Artifact diagnostics": "#e0ab8b",
+    "Build gating": "#8ccfc1",
+    "Archive verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -130,7 +138,15 @@ window.DEEPRESEARCH_DATA={
     "Build environment": "Actual JDK and Make versions",
     "Build diagnostics": "Compiler and shell exit-status defect reproduction and correction",
     "Test orchestration": "Explicit test entry points and fail-fast recipe dependencies",
-    "Build verification": "Actual build, test, demo and cleanup outputs"
+    "Build verification": "Actual build, test, demo and cleanup outputs",
+    "Artifact design": "Executable class archive and external input contract",
+    "Artifact environment": "Actual JDK archive tool and diagnostics",
+    "Archive assembly": "Package-relative production class assembly and Make integration",
+    "Archive inspection": "Internal archive entries and manifest attributes",
+    "Artifact launch": "Classpath versus executable archive and cwd boundaries",
+    "Artifact diagnostics": "Actual missing entry point failure",
+    "Build gating": "Regression-gated artifact creation",
+    "Archive verification": "Exact class set, metadata, executable boundary results"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4306,6 +4322,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 017 · 13:40",
           "status": "Development action",
           "lessonId": "D017-A12"
+        },
+        {
+          "start": 51,
+          "end": 61,
+          "name": "Add a test-gated executable package target to the existing Makefile",
+          "domain": "Archive assembly",
+          "kind": "declaration",
+          "comment": "Add a test-gated executable package target to the existing Makefile",
+          "anchor": "Day 018 · 11:25",
+          "status": "Development action",
+          "lessonId": "D018-A08"
         }
       ]
     },
@@ -4478,6 +4505,295 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D017-A19"
         }
       ]
+    },
+    "career/day-018/01-contract.md": {
+      "primary": "Artifact design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Define an executable Java artifact and external input boundary",
+          "domain": "Artifact design",
+          "kind": "declaration",
+          "comment": "Define an executable Java artifact and external input boundary",
+          "anchor": "Day 018 · 09:00",
+          "status": "Development action",
+          "lessonId": "D018-A01"
+        }
+      ]
+    },
+    "career/day-018/setup/01-environment.sh": {
+      "primary": "Artifact environment",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Locate the archive tool and verify its actual version",
+          "domain": "Artifact environment",
+          "kind": "declaration",
+          "comment": "Locate the archive tool and verify its actual version",
+          "anchor": "Day 018 · 09:20",
+          "status": "Development action",
+          "lessonId": "D018-A02"
+        }
+      ]
+    },
+    "career/day-018/setup/02-create-plain.sh": {
+      "primary": "Archive assembly",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Assemble the clean production class tree into a plain JAR",
+          "domain": "Archive assembly",
+          "kind": "declaration",
+          "comment": "Assemble the clean production class tree into a plain JAR",
+          "anchor": "Day 018 · 09:40",
+          "status": "Development action",
+          "lessonId": "D018-A03"
+        }
+      ]
+    },
+    "career/day-018/setup/03-list-plain.sh": {
+      "primary": "Archive inspection",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Inspect package-relative archive entries rather than trusting the filename",
+          "domain": "Archive inspection",
+          "kind": "declaration",
+          "comment": "Inspect package-relative archive entries rather than trusting the filename",
+          "anchor": "Day 018 · 10:00",
+          "status": "Development action",
+          "lessonId": "D018-A04"
+        }
+      ]
+    },
+    "career/day-018/setup/04-classpath-launch.sh": {
+      "primary": "Artifact launch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run the plain archive with an explicit classpath and main class",
+          "domain": "Artifact launch",
+          "kind": "declaration",
+          "comment": "Run the plain archive with an explicit classpath and main class",
+          "anchor": "Day 018 · 10:20",
+          "status": "Development action",
+          "lessonId": "D018-A05"
+        }
+      ]
+    },
+    "career/day-018/setup/05-missing-main.sh": {
+      "primary": "Artifact diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce the plain archive missing-entry-point defect",
+          "domain": "Artifact diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the plain archive missing-entry-point defect",
+          "anchor": "Day 018 · 10:40",
+          "status": "Development action",
+          "lessonId": "D018-A06"
+        }
+      ]
+    },
+    "career/day-018/setup/06-inspect-plain-manifest.sh": {
+      "primary": "Archive inspection",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Read the archive manifest and identify the missing Main-Class attribute",
+          "domain": "Archive inspection",
+          "kind": "declaration",
+          "comment": "Read the archive manifest and identify the missing Main-Class attribute",
+          "anchor": "Day 018 · 11:00",
+          "status": "Development action",
+          "lessonId": "D018-A07"
+        }
+      ]
+    },
+    "career/day-018/setup/07-failed-package-gate.sh": {
+      "primary": "Build gating",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Prove a failed regression prevents generation of a packaged artifact",
+          "domain": "Build gating",
+          "kind": "declaration",
+          "comment": "Prove a failed regression prevents generation of a packaged artifact",
+          "anchor": "Day 018 · 13:00",
+          "status": "Development action",
+          "lessonId": "D018-A09"
+        }
+      ]
+    },
+    "career/day-018/setup/08-package.sh": {
+      "primary": "Build gating",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Execute the full clean regression and executable JAR package build",
+          "domain": "Build gating",
+          "kind": "declaration",
+          "comment": "Execute the full clean regression and executable JAR package build",
+          "anchor": "Day 018 · 13:30",
+          "status": "Development action",
+          "lessonId": "D018-A10"
+        }
+      ]
+    },
+    "career/day-018/setup/09-launch.sh": {
+      "primary": "Artifact launch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Launch the executable JAR and verify the original failure is fixed",
+          "domain": "Artifact launch",
+          "kind": "declaration",
+          "comment": "Launch the executable JAR and verify the original failure is fixed",
+          "anchor": "Day 018 · 14:00",
+          "status": "Development action",
+          "lessonId": "D018-A11"
+        }
+      ]
+    },
+    "career/day-018/setup/10-inspect-runnable-manifest.sh": {
+      "primary": "Archive inspection",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Inspect the generated runnable manifest metadata",
+          "domain": "Archive inspection",
+          "kind": "declaration",
+          "comment": "Inspect the generated runnable manifest metadata",
+          "anchor": "Day 018 · 14:20",
+          "status": "Development action",
+          "lessonId": "D018-A12"
+        }
+      ]
+    },
+    "career/day-018/setup/11-verify-archive.sh": {
+      "primary": "Archive verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Compare exact production class entries and reject extra archive payload",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Compare exact production class entries and reject extra archive payload",
+          "anchor": "Day 018 · 14:40",
+          "status": "Development action",
+          "lessonId": "D018-A13"
+        }
+      ]
+    },
+    "career/day-018/setup/12-relative-from-elsewhere.sh": {
+      "primary": "Artifact launch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Demonstrate why a relative input path fails outside the project directory",
+          "domain": "Artifact launch",
+          "kind": "declaration",
+          "comment": "Demonstrate why a relative input path fails outside the project directory",
+          "anchor": "Day 018 · 15:05",
+          "status": "Development action",
+          "lessonId": "D018-A14"
+        }
+      ]
+    },
+    "career/day-018/setup/13-absolute-from-elsewhere.sh": {
+      "primary": "Artifact launch",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Run from an unrelated directory using absolute artifact and external data paths",
+          "domain": "Artifact launch",
+          "kind": "declaration",
+          "comment": "Run from an unrelated directory using absolute artifact and external data paths",
+          "anchor": "Day 018 · 15:25",
+          "status": "Development action",
+          "lessonId": "D018-A15"
+        }
+      ]
+    },
+    "career/day-018/setup/14-launch-boundaries.sh": {
+      "primary": "Archive verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify packaged CLI argument, header and empty-data boundaries",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Verify packaged CLI argument, header and empty-data boundaries",
+          "anchor": "Day 018 · 15:50",
+          "status": "Development action",
+          "lessonId": "D018-A16"
+        }
+      ]
+    },
+    "career/day-018/02-practice.md": {
+      "primary": "Artifact design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice building, inspecting and launching a JAR independently",
+          "domain": "Artifact design",
+          "kind": "declaration",
+          "comment": "Practice building, inspecting and launching a JAR independently",
+          "anchor": "Day 018 · 16:20",
+          "status": "Development action",
+          "lessonId": "D018-A17"
+        }
+      ]
+    },
+    "career/day-018/03-handover.md": {
+      "primary": "Artifact design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Record packaging acceptance evidence and prepare stronger generic type contracts",
+          "domain": "Artifact design",
+          "kind": "declaration",
+          "comment": "Record packaging acceptance evidence and prepare stronger generic type contracts",
+          "anchor": "Day 018 · 17:00",
+          "status": "Development action",
+          "lessonId": "D018-A18"
+        }
+      ]
     }
   },
   "sections": [
@@ -4628,6 +4944,19 @@ window.DEEPRESEARCH_DATA={
         "Build diagnostics",
         "Test orchestration",
         "Build verification"
+      ]
+    ],
+    [
+      "Day 018",
+      [
+        "Artifact design",
+        "Artifact environment",
+        "Archive assembly",
+        "Archive inspection",
+        "Artifact launch",
+        "Artifact diagnostics",
+        "Build gating",
+        "Archive verification"
       ]
     ]
   ],
@@ -4981,6 +5310,29 @@ window.DEEPRESEARCH_DATA={
         "career/day-017/setup/07-full-build.sh#L1-L2",
         "career/day-017/02-practice.md#L1-L5",
         "career/day-017/03-handover.md#L1-L8"
+      ]
+    },
+    {
+      "name": "Day 018 · Java application packaging and artifact launch",
+      "ids": [
+        "career/day-018/01-contract.md#L1-L8",
+        "career/day-018/setup/01-environment.sh#L1-L4",
+        "career/day-018/setup/02-create-plain.sh#L1-L4",
+        "career/day-018/setup/03-list-plain.sh#L1-L1",
+        "career/day-018/setup/04-classpath-launch.sh#L1-L1",
+        "career/day-018/setup/05-missing-main.sh#L1-L2",
+        "career/day-018/setup/06-inspect-plain-manifest.sh#L1-L2",
+        "career/project/Makefile#L51-L61",
+        "career/day-018/setup/07-failed-package-gate.sh#L1-L3",
+        "career/day-018/setup/08-package.sh#L1-L1",
+        "career/day-018/setup/09-launch.sh#L1-L1",
+        "career/day-018/setup/10-inspect-runnable-manifest.sh#L1-L1",
+        "career/day-018/setup/11-verify-archive.sh#L1-L17",
+        "career/day-018/setup/12-relative-from-elsewhere.sh#L1-L7",
+        "career/day-018/setup/13-absolute-from-elsewhere.sh#L1-L8",
+        "career/day-018/setup/14-launch-boundaries.sh#L1-L4",
+        "career/day-018/02-practice.md#L1-L6",
+        "career/day-018/03-handover.md#L1-L7"
       ]
     }
   ],
@@ -6839,6 +7191,132 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-017/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-018/01-contract.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-017/03-handover.md#L1-L8"
+    },
+    {
+      "to": "career/day-018/setup/01-environment.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/01-contract.md#L1-L8"
+    },
+    {
+      "to": "career/day-018/setup/02-create-plain.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/01-environment.sh#L1-L4"
+    },
+    {
+      "to": "career/day-018/setup/03-list-plain.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/02-create-plain.sh#L1-L4"
+    },
+    {
+      "to": "career/day-018/setup/04-classpath-launch.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/03-list-plain.sh#L1-L1"
+    },
+    {
+      "to": "career/day-018/setup/05-missing-main.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/04-classpath-launch.sh#L1-L1"
+    },
+    {
+      "to": "career/day-018/setup/06-inspect-plain-manifest.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/05-missing-main.sh#L1-L2"
+    },
+    {
+      "to": "career/project/Makefile#L51-L61",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/06-inspect-plain-manifest.sh#L1-L2"
+    },
+    {
+      "to": "career/day-018/setup/07-failed-package-gate.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L51-L61"
+    },
+    {
+      "to": "career/day-018/setup/08-package.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/07-failed-package-gate.sh#L1-L3"
+    },
+    {
+      "to": "career/day-018/setup/09-launch.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/08-package.sh#L1-L1"
+    },
+    {
+      "to": "career/day-018/setup/10-inspect-runnable-manifest.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/09-launch.sh#L1-L1"
+    },
+    {
+      "to": "career/day-018/setup/11-verify-archive.sh#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/10-inspect-runnable-manifest.sh#L1-L1"
+    },
+    {
+      "to": "career/day-018/setup/12-relative-from-elsewhere.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/11-verify-archive.sh#L1-L17"
+    },
+    {
+      "to": "career/day-018/setup/13-absolute-from-elsewhere.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/12-relative-from-elsewhere.sh#L1-L7"
+    },
+    {
+      "to": "career/day-018/setup/14-launch-boundaries.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/13-absolute-from-elsewhere.sh#L1-L8"
+    },
+    {
+      "to": "career/day-018/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/setup/14-launch-boundaries.sh#L1-L4"
+    },
+    {
+      "to": "career/day-018/03-handover.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -7107,7 +7585,25 @@ window.DEEPRESEARCH_DATA={
     "career/day-017/setup/06-clean-rebuild.sh#L1-L14",
     "career/day-017/setup/07-full-build.sh#L1-L2",
     "career/day-017/02-practice.md#L1-L5",
-    "career/day-017/03-handover.md#L1-L8"
+    "career/day-017/03-handover.md#L1-L8",
+    "career/day-018/01-contract.md#L1-L8",
+    "career/day-018/setup/01-environment.sh#L1-L4",
+    "career/day-018/setup/02-create-plain.sh#L1-L4",
+    "career/day-018/setup/03-list-plain.sh#L1-L1",
+    "career/day-018/setup/04-classpath-launch.sh#L1-L1",
+    "career/day-018/setup/05-missing-main.sh#L1-L2",
+    "career/day-018/setup/06-inspect-plain-manifest.sh#L1-L2",
+    "career/project/Makefile#L51-L61",
+    "career/day-018/setup/07-failed-package-gate.sh#L1-L3",
+    "career/day-018/setup/08-package.sh#L1-L1",
+    "career/day-018/setup/09-launch.sh#L1-L1",
+    "career/day-018/setup/10-inspect-runnable-manifest.sh#L1-L1",
+    "career/day-018/setup/11-verify-archive.sh#L1-L17",
+    "career/day-018/setup/12-relative-from-elsewhere.sh#L1-L7",
+    "career/day-018/setup/13-absolute-from-elsewhere.sh#L1-L8",
+    "career/day-018/setup/14-launch-boundaries.sh#L1-L4",
+    "career/day-018/02-practice.md#L1-L6",
+    "career/day-018/03-handover.md#L1-L7"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -7342,9 +7838,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 235,
-    "blocks": 266,
-    "steps": 266,
+    "files": 252,
+    "blocks": 284,
+    "steps": 284,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -8677,6 +9173,96 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 017 · Record build tooling acceptance and prepare application packaging",
       "startStep": 266,
       "id": "career/day-017/03-handover.md#L1-L8"
+    },
+    {
+      "title": "Day 018 · Define an executable Java artifact and external input boundary",
+      "startStep": 267,
+      "id": "career/day-018/01-contract.md#L1-L8"
+    },
+    {
+      "title": "Day 018 · Locate the archive tool and verify its actual version",
+      "startStep": 268,
+      "id": "career/day-018/setup/01-environment.sh#L1-L4"
+    },
+    {
+      "title": "Day 018 · Assemble the clean production class tree into a plain JAR",
+      "startStep": 269,
+      "id": "career/day-018/setup/02-create-plain.sh#L1-L4"
+    },
+    {
+      "title": "Day 018 · Inspect package-relative archive entries rather than trusting the filename",
+      "startStep": 270,
+      "id": "career/day-018/setup/03-list-plain.sh#L1-L1"
+    },
+    {
+      "title": "Day 018 · Run the plain archive with an explicit classpath and main class",
+      "startStep": 271,
+      "id": "career/day-018/setup/04-classpath-launch.sh#L1-L1"
+    },
+    {
+      "title": "Day 018 · Reproduce the plain archive missing-entry-point defect",
+      "startStep": 272,
+      "id": "career/day-018/setup/05-missing-main.sh#L1-L2"
+    },
+    {
+      "title": "Day 018 · Read the archive manifest and identify the missing Main-Class attribute",
+      "startStep": 273,
+      "id": "career/day-018/setup/06-inspect-plain-manifest.sh#L1-L2"
+    },
+    {
+      "title": "Day 018 · Add a test-gated executable package target to the existing Makefile",
+      "startStep": 274,
+      "id": "career/project/Makefile#L51-L61"
+    },
+    {
+      "title": "Day 018 · Prove a failed regression prevents generation of a packaged artifact",
+      "startStep": 275,
+      "id": "career/day-018/setup/07-failed-package-gate.sh#L1-L3"
+    },
+    {
+      "title": "Day 018 · Execute the full clean regression and executable JAR package build",
+      "startStep": 276,
+      "id": "career/day-018/setup/08-package.sh#L1-L1"
+    },
+    {
+      "title": "Day 018 · Launch the executable JAR and verify the original failure is fixed",
+      "startStep": 277,
+      "id": "career/day-018/setup/09-launch.sh#L1-L1"
+    },
+    {
+      "title": "Day 018 · Inspect the generated runnable manifest metadata",
+      "startStep": 278,
+      "id": "career/day-018/setup/10-inspect-runnable-manifest.sh#L1-L1"
+    },
+    {
+      "title": "Day 018 · Compare exact production class entries and reject extra archive payload",
+      "startStep": 279,
+      "id": "career/day-018/setup/11-verify-archive.sh#L1-L17"
+    },
+    {
+      "title": "Day 018 · Demonstrate why a relative input path fails outside the project directory",
+      "startStep": 280,
+      "id": "career/day-018/setup/12-relative-from-elsewhere.sh#L1-L7"
+    },
+    {
+      "title": "Day 018 · Run from an unrelated directory using absolute artifact and external data paths",
+      "startStep": 281,
+      "id": "career/day-018/setup/13-absolute-from-elsewhere.sh#L1-L8"
+    },
+    {
+      "title": "Day 018 · Verify packaged CLI argument, header and empty-data boundaries",
+      "startStep": 282,
+      "id": "career/day-018/setup/14-launch-boundaries.sh#L1-L4"
+    },
+    {
+      "title": "Day 018 · Practice building, inspecting and launching a JAR independently",
+      "startStep": 283,
+      "id": "career/day-018/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 018 · Record packaging acceptance evidence and prepare stronger generic type contracts",
+      "startStep": 284,
+      "id": "career/day-018/03-handover.md#L1-L7"
     }
   ]
 };

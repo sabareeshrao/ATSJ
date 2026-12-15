@@ -185,5 +185,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 18,
+    "title": "Java application packaging and artifact launch",
+    "start": 267,
+    "end": 284,
+    "actions": 18,
+    "questions": 5,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

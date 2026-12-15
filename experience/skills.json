@@ -13,6 +13,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 277,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -57,6 +62,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 277,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -77,6 +87,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 277,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -260,6 +275,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 276,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -738,6 +758,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 277,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -1099,6 +1124,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 281,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -1119,6 +1149,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 277,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -1134,6 +1169,11 @@
           "day": 17,
           "step": 264,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 276,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -1149,6 +1189,11 @@
           "day": 17,
           "step": 258,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 275,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     },
@@ -1164,6 +1209,56 @@
           "day": 17,
           "step": 263,
           "path": "career/day-017/VERIFICATION.md"
+        },
+        {
+          "day": 18,
+          "step": 276,
+          "path": "career/day-018/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0084",
+      "day": 18,
+      "category": "Development",
+      "name": "Create and launch an executable Java archive",
+      "step": 269,
+      "proof": "Explain JAR class entry paths, explicit classpath launch, internal manifest and Main-Class; reproduce and correct java -jar launch failure.",
+      "evidence": [
+        {
+          "day": 18,
+          "step": 277,
+          "path": "career/day-018/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0085",
+      "day": 18,
+      "category": "Development",
+      "name": "Verify exact artifact contents and production-only boundary",
+      "step": 279,
+      "proof": "Compare production class set with archive entries, verify launch metadata and reject unexpected payload; distinguish generated nested classes and source count.",
+      "evidence": [
+        {
+          "day": 18,
+          "step": 279,
+          "path": "career/day-018/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0086",
+      "day": 18,
+      "category": "Development",
+      "name": "Diagnose packaged application working-directory and external input paths",
+      "step": 280,
+      "proof": "Demonstrate failure from a new cwd using relative input and success with absolute external data; distinguish launcher vs app exit status.",
+      "evidence": [
+        {
+          "day": 18,
+          "step": 281,
+          "path": "career/day-018/VERIFICATION.md"
         }
       ]
     }
@@ -1407,6 +1502,22 @@
         "Outlook"
       ],
       "task": "Independently clean-build, reproduce and correct a masked test failure, add an explicit test entry and verify artifact isolation."
+    },
+    {
+      "day": 18,
+      "achievement": "Test-gated executable production-only JAR, exact class set and verified external path launch.",
+      "next": "Generic type parameters and reusable typed utilities",
+      "reference": "230 prior assertions and parser probe; 32 production class entries, five archive checks, launch fault corrected and external cwd behavior verified",
+      "tech": [
+        "Java",
+        "JAR",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently package and inspect the archive, prove missing Main-Class and correction, inspect exact class entries, run from a different cwd and verify test gating."
     }
   ],
   "technologies": [

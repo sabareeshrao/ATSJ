@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 153 introduced, 2155 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 158 introduced, 2150 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -262,3 +262,13 @@ Shared answer: Q2099/Q2100.
 |---|---|---:|---|
 | Q2224 | What does the javac command do? | 251 | Introduced; practice pending |
 | Q0896 | Why are unit test cases important? | 264 | Introduced; practice pending |
+
+## Day 018
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2226 | What does the jar tool do? | 269 | Introduced; practice pending |
+| Q2237 | What is a manifest file inside a JAR? | 273 | Introduced; practice pending |
+| Q0968 | Have you created a JAR file before? | 276 | Introduced; practice pending |
+| Q2238 | What does the Main-Class manifest attribute do in an executable JAR? | 278 | Introduced; practice pending |
+| Q1870 | Your Application works in the IDE but fails when executed using java -jar on the same machine. What would you investigate? | 281 | Introduced; practice pending |

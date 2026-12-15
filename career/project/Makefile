@@ -47,3 +47,15 @@ test: test-packaged test-historical
 
 demo: compile
 	$(JAVA) -cp build/packaged/main com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv
+
+# Day 018 — executable, production-only JAR after successful regression tests.
+JAR ?= jar
+ARTIFACT := build/dist/atsj-manifest.jar
+APP_MAIN := com.atsj.survey.cli.ManifestImportDemo
+
+.PHONY: package
+package: test
+	mkdir -p build/dist
+	$(JAR) --create --file "$(ARTIFACT)" --main-class "$(APP_MAIN)" -C build/packaged/main .
+	@test -s "$(ARTIFACT)"
+	@echo "Packaged $(ARTIFACT)"

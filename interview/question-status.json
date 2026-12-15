@@ -7737,10 +7737,10 @@
   },
   {
     "id": 968,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 18,
+    "step": 276,
+    "evidence": "career/day-018/setup/08-package.sh",
     "learner_verified": false
   },
   {
@@ -14953,10 +14953,10 @@
   },
   {
     "id": 1870,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 18,
+    "step": 281,
+    "evidence": "career/day-018/setup/13-absolute-from-elsewhere.sh",
     "learner_verified": false
   },
   {
@@ -17801,10 +17801,10 @@
   },
   {
     "id": 2226,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 18,
+    "step": 269,
+    "evidence": "career/day-018/setup/02-create-plain.sh",
     "learner_verified": false
   },
   {
@@ -17889,18 +17889,18 @@
   },
   {
     "id": 2237,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 18,
+    "step": 273,
+    "evidence": "career/day-018/setup/06-inspect-plain-manifest.sh",
     "learner_verified": false
   },
   {
     "id": 2238,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 18,
+    "step": 278,
+    "evidence": "career/day-018/setup/10-inspect-runnable-manifest.sh",
     "learner_verified": false
   },
   {

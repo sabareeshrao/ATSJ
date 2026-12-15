@@ -2392,5 +2392,167 @@
     "day": 17,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define an executable Java artifact and external input boundary",
+    "step": 267,
+    "path": "career/day-018/01-contract.md",
+    "day": 18,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Locate the archive tool and verify its actual version",
+    "step": 268,
+    "path": "career/day-018/setup/01-environment.sh",
+    "day": 18,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Assemble the clean production class tree into a plain JAR",
+    "step": 269,
+    "path": "career/day-018/setup/02-create-plain.sh",
+    "day": 18,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect package-relative archive entries rather than trusting the filename",
+    "step": 270,
+    "path": "career/day-018/setup/03-list-plain.sh",
+    "day": 18,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the plain archive with an explicit classpath and main class",
+    "step": 271,
+    "path": "career/day-018/setup/04-classpath-launch.sh",
+    "day": 18,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce the plain archive missing-entry-point defect",
+    "step": 272,
+    "path": "career/day-018/setup/05-missing-main.sh",
+    "day": 18,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Read the archive manifest and identify the missing Main-Class attribute",
+    "step": 273,
+    "path": "career/day-018/setup/06-inspect-plain-manifest.sh",
+    "day": 18,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add a test-gated executable package target to the existing Makefile",
+    "step": 274,
+    "path": "career/project/Makefile",
+    "day": 18,
+    "time": "11:25",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Prove a failed regression prevents generation of a packaged artifact",
+    "step": 275,
+    "path": "career/day-018/setup/07-failed-package-gate.sh",
+    "day": 18,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the full clean regression and executable JAR package build",
+    "step": 276,
+    "path": "career/day-018/setup/08-package.sh",
+    "day": 18,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Launch the executable JAR and verify the original failure is fixed",
+    "step": 277,
+    "path": "career/day-018/setup/09-launch.sh",
+    "day": 18,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect the generated runnable manifest metadata",
+    "step": 278,
+    "path": "career/day-018/setup/10-inspect-runnable-manifest.sh",
+    "day": 18,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Compare exact production class entries and reject extra archive payload",
+    "step": 279,
+    "path": "career/day-018/setup/11-verify-archive.sh",
+    "day": 18,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Demonstrate why a relative input path fails outside the project directory",
+    "step": 280,
+    "path": "career/day-018/setup/12-relative-from-elsewhere.sh",
+    "day": 18,
+    "time": "15:05",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run from an unrelated directory using absolute artifact and external data paths",
+    "step": 281,
+    "path": "career/day-018/setup/13-absolute-from-elsewhere.sh",
+    "day": 18,
+    "time": "15:25",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged CLI argument, header and empty-data boundaries",
+    "step": 282,
+    "path": "career/day-018/setup/14-launch-boundaries.sh",
+    "day": 18,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice building, inspecting and launching a JAR independently",
+    "step": 283,
+    "path": "career/day-018/02-practice.md",
+    "day": 18,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record packaging acceptance evidence and prepare stronger generic type contracts",
+    "step": 284,
+    "path": "career/day-018/03-handover.md",
+    "day": 18,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 2226,
+    "code": "Q2226",
+    "question": "What does the jar tool do?",
+    "answer": "The JDK jar tool creates, lists, updates and extracts Java ARchive files, a ZIP-based format containing compiled classes and optional resources. For example, jar --create --file build/dist/atsj-manifest.jar -C build/packaged/main . packages the production class tree with package-relative entry names. It does not compile source or automatically make every archive executable.",
+    "day": 18,
+    "step": 269,
+    "action": "D018-A03",
+    "status": "introduced",
+    "evidence": "career/day-018/setup/02-create-plain.sh"
+  },
+  {
+    "id": 2237,
+    "code": "Q2237",
+    "question": "What is a manifest file inside a JAR?",
+    "answer": "META-INF/MANIFEST.MF is an internal text metadata entry in a JAR with attributes such as Manifest-Version, Created-By, and optionally Main-Class or Class-Path. The initial ATSJ JAR had a generated manifest but no Main-Class; its classpath launch worked while java -jar failed. This metadata manifest is distinct from an external application data file such as mixed.tsv.",
+    "day": 18,
+    "step": 273,
+    "action": "D018-A07",
+    "status": "introduced",
+    "evidence": "career/day-018/setup/06-inspect-plain-manifest.sh"
+  },
+  {
+    "id": 2238,
+    "code": "Q2238",
+    "question": "What does the Main-Class manifest attribute do in an executable JAR?",
+    "answer": "Main-Class identifies the fully qualified class whose public static void main(String[] args) the Java launcher invokes when running java -jar. It is a class name, not a .class path. The ATSJ jar --main-class com.atsj.survey.cli.ManifestImportDemo generated this exact attribute. Without it the plain archive produced no main manifest attribute and exit 1; after correction the exact java -jar launch succeeded.",
+    "day": 18,
+    "step": 278,
+    "action": "D018-A12",
+    "status": "introduced",
+    "evidence": "career/day-018/setup/10-inspect-runnable-manifest.sh"
+  },
+  {
+    "id": 968,
+    "code": "Q0968",
+    "question": "Have you created a JAR file before?",
+    "answer": "A practical answer based on the reference project: I can demonstrate compiling the packaged Java application, running its regression suite, and creating a production-only executable JAR with jar --create --file ... --main-class ... -C build/packaged/main .; the Make package target depends on the successful tests. I can inspect its manifest and contents, launch it with java -jar and explain why input files remain external. Use this as evidence only after independently reproducing the workflow, not as a claim of prior employment.",
+    "day": 18,
+    "step": 276,
+    "action": "D018-A10",
+    "status": "introduced",
+    "evidence": "career/day-018/setup/08-package.sh"
+  },
+  {
+    "id": 1870,
+    "code": "Q1870",
+    "question": "Your Application works in the IDE but fails when executed using java -jar on the same machine. What would you investigate?",
+    "answer": "Compare actual Java versions and launch commands; inspect the JAR entries and META-INF/MANIFEST.MF for the fully qualified Main-Class, then check missing dependencies or wrong package paths. Verify application arguments and working directory: an IDE may run from the project directory but java -jar elsewhere resolves relative filesystem input differently. The ATSJ plain archive failed before main because Main-Class was absent; the corrected archive ran, and a separate cwd test showed application NoSuchFileException for a relative path and success with an absolute external path. Read exact stdout/stderr and exit status to distinguish launcher versus application failure.",
+    "day": 18,
+    "step": 281,
+    "action": "D018-A15",
+    "status": "introduced",
+    "evidence": "career/day-018/setup/13-absolute-from-elsewhere.sh"
+  }
+]

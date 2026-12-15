@@ -24,3 +24,15 @@ The previous manual compilation instructions remain historical. The current repe
 - `make clean`: delete only generated `build/`, not the source, fixtures or historical output roots. The new build root is ignored by Git.
 - Compiler commands use JDK 21 source/target and explicit UTF-8. Linux reference has the JDK compiler module but no standalone javac; invoke `make test JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'` there. A full JDK 21 normally uses `javac` directly. This Makefile assumes POSIX path/recipe semantics; native Windows execution is unverified. Use a suitable POSIX environment (e.g. WSL) if available.
 - No external dependency resolution, JUnit, Maven, Gradle, packaged distribution or CI for the application yet.
+
+## Day 018 executable artifact
+
+From `career/project`, with JDK 21 and GNU Make in a POSIX environment:
+
+- `make package` runs the complete clean regression target first, then packages only `build/packaged/main` into `build/dist/atsj-manifest.jar`. The executable manifest names `com.atsj.survey.cli.ManifestImportDemo`. A failing test stops before packaging; clean removes any previous generated artifact.
+- `java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv` executes the CLI. Pass an absolute external input path when launching from a different working directory. The JAR does not embed user-supplied manifests, fixture TSVs, test classes, Java sources or the historical class root.
+- Inspect with `jar --list --file build/dist/atsj-manifest.jar`; optionally inspect META-INF/MANIFEST.MF using `unzip -p`. A JAR without Main-Class can still run using `java -cp <jar> <fully-qualified-main> <file>`, but not `java -jar`.
+- The modular Linux reference lacks standalone javac and jar launchers: `make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'`. Full JDK 21 normally supplies both launchers. GNU Make and POSIX shell are required; native Windows launch not verified.
+- Generated build/ is ignored by Git. This is a local runnable archive, not an installer, signed release, byte-for-byte reproducible artifact or deployed service. No dependency manager or Spring Boot runtime yet.
+
+[Day 018 actual build, archive and launch evidence](../../day-018/VERIFICATION.md).

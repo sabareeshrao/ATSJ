@@ -1759,6 +1759,90 @@
       "body": "Local Make workflow is documented and verified. Both runner/toolchain issues are closed. Dependency-managed build and CI remain future work. Next: package and launch a Java artifact.",
       "to": "Engineering team",
       "relatedAction": "Record build tooling acceptance and prepare application packaging"
+    },
+    {
+      "id": "COM-143",
+      "day": 18,
+      "step": 267,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-018",
+      "body": "Deliver a locally runnable production-only Java archive from the existing tested manifest importer. Do not rewrite the application.",
+      "to": "Engineering team",
+      "relatedAction": "Define an executable Java artifact and external input boundary"
+    },
+    {
+      "id": "COM-144",
+      "day": 18,
+      "step": 267,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Artifact and input data boundary",
+      "body": "Keep all survey input files external. Archive only packaged production bytecode and executable metadata; preserve CLI line outcomes and exit codes.",
+      "to": "Engineering team",
+      "relatedAction": "Define an executable Java artifact and external input boundary"
+    },
+    {
+      "id": "COM-145",
+      "day": 18,
+      "step": 272,
+      "time": "10:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Executable launch failed",
+      "body": "The plain archive runs using an explicit classpath and main class but java -jar reports no main manifest attribute. Inspect the manifest and specify the intended main class.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the plain archive missing-entry-point defect"
+    },
+    {
+      "id": "COM-146",
+      "day": 18,
+      "step": 274,
+      "time": "11:25",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Packaging must depend on regression success",
+      "body": "Append a package target depending on test, retain separate output roots, and keep generated build files out of source control. Verify the failure gate.",
+      "to": "Engineering team",
+      "relatedAction": "Add a test-gated executable package target to the existing Makefile"
+    },
+    {
+      "id": "COM-147",
+      "day": 18,
+      "step": 277,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Runnable entry point verified",
+      "body": "The corrected java -jar command processed 11 rows, accepted four, rejected seven, and reported 37 images with exit 0. Verify the exact archive contents and external input launch.",
+      "to": "Engineering team",
+      "relatedAction": "Launch the executable JAR and verify the original failure is fixed"
+    },
+    {
+      "id": "COM-148",
+      "day": 18,
+      "step": 281,
+      "time": "15:25",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Working directory boundary confirmed",
+      "body": "The same archive launched from an unrelated directory. Relative input correctly failed with NoSuchFileException; absolute external data path succeeded. Document this as expected input behavior.",
+      "to": "Engineering team",
+      "relatedAction": "Run from an unrelated directory using absolute artifact and external data paths"
+    },
+    {
+      "id": "COM-149",
+      "day": 18,
+      "step": 284,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 018 handover — ATSJ-018",
+      "body": "The test-gated runnable JAR contains exactly 32 production class files with no test, source or TSV payload. All 230 previous assertions were revalidated; no deployment claim. Next: generic type contracts and reusable typed utilities.",
+      "to": "Engineering team",
+      "relatedAction": "Record packaging acceptance evidence and prepare stronger generic type contracts"
     }
   ],
   "defects": [
@@ -1929,6 +2013,14 @@
       "opened": 256,
       "verifiedAt": 258,
       "proof": "Initial MissingTest then parser probe: ClassNotFoundException followed by successful probe / make exit 0; corrected set -e: same missing class, no later probe, make exit 2."
+    },
+    {
+      "id": "BUG-018-A",
+      "title": "Plain JAR lacks executable Main-Class metadata",
+      "day": 18,
+      "opened": 272,
+      "verifiedAt": 277,
+      "proof": "Plain JAR ran with explicit -cp but java -jar reported no main manifest attribute / exit 1; --main-class package and exact repeated java -jar command yielded 11 attempted, 4 accepted, 7 rejected, 37 images / exit 0."
     }
   ]
 }

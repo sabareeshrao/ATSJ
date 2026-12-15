@@ -3,3 +3,7 @@
 - 19 substantive steps (248–266), 2 newly introduced original questions, three distinct competencies, seven English-only exact-step communications. Legacy history and learner ratings unchanged.
 - 14 observed Linux command responses; actual compiler flag failure and false-success loop defect reproduced and verified corrected. 31 production, 7 test, 45 historical files compiled. 14 assertion test mains, 230 prior assertions passed plus parser probe, nine filesystem checks and real production-only demo. No new Java domain assertions counted. M06 criteria verified, P01 seven verified items; M11 remains planned.
 - GNU Make/POSIX shell and installed JDK 21, no external dependency management or cross-release guarantees. Native Windows/IDE and browser/mobile visual checks not performed; DOM-double navigation and communication tests, JS syntax and registry checks run locally. Learner assessment pending.
+
+## Day 018 preflight re-audit
+
+Main commit 1ebadd9b954311c297862a03853e884701999a02 and both deployment workflows verified successful. All 197 locally present tracked file hashes matched main. Navigation and communication/bug display passed at all 266 prior steps. Clean default Make build re-executed: 14 assertion-test mains, 230 checks and parser probe passed, exit 0. No unfinished Day 17 acceptance issue. Day 18 appends build packaging, preserving prior Make target lines and all application Java sources.

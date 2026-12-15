@@ -3868,5 +3868,369 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D018-A02": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "command -v jar"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 127"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -m jdk.jartool/sun.tools.jar.Main --version"
+    ],
+    [
+      "output",
+      "jar 21.0.13.1"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "command -v unzip"
+    ],
+    [
+      "output",
+      "/usr/bin/unzip"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A03": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "mkdir -p build/dist"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -m jdk.jartool/sun.tools.jar.Main --create --file build/dist/atsj-manifest.jar -C build/packaged/main ."
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "test -s build/dist/atsj-manifest.jar"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A04": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -m jdk.jartool/sun.tools.jar.Main --list --file build/dist/atsj-manifest.jar"
+    ],
+    [
+      "output",
+      "META-INF/\nMETA-INF/MANIFEST.MF\ncom/\ncom/atsj/\ncom/atsj/survey/\ncom/atsj/survey/cli/\ncom/atsj/survey/cli/EqualityDemo.class\ncom/atsj/survey/cli/IntakeDemo.class\ncom/atsj/survey/cli/ManifestImportDemo.class\ncom/atsj/survey/cli/PackageDemo.class\ncom/atsj/survey/cli/RegistryDemo.class\ncom/atsj/survey/cli/RegistryInterfaceDemo.class\ncom/atsj/survey/cli/UpdateDemo.class\ncom/atsj/survey/domain/\ncom/atsj/survey/domain/AcceptedSurvey.class\ncom/atsj/survey/domain/BatchResult.class\ncom/atsj/survey/domain/FullSurveyBatch.class\ncom/atsj/survey/domain/RouteDecision.class\ncom/atsj/survey/domain/SourceCategory.class\ncom/atsj/survey/domain/SurveyRecord.class\ncom/atsj/survey/domain/SurveySubmission.class\ncom/atsj/survey/domain/SurveyValidator.class\ncom/atsj/survey/domain/TypedSubmission.class\ncom/atsj/survey/error/\ncom/atsj/survey/error/SurveyInputException.class\ncom/atsj/survey/service/\ncom/atsj/survey/service/BatchSubmissionService.class\ncom/atsj/survey/service/ExternalIntakeService.class\ncom/atsj/survey/service/ManifestImportResult.class\ncom/atsj/survey/service/ManifestImporter.class\ncom/atsj/survey/service/ManifestRowOutcome.class\ncom/atsj/survey/service/ManifestRowParser.class\ncom/atsj/survey/service/RoutePolicy$1.class\ncom/atsj/survey/service/RoutePolicy.class\ncom/atsj/survey/service/RoutingService.class\ncom/atsj/survey/service/SubmissionService.class\ncom/atsj/survey/service/SurveyInventoryReport.class\ncom/atsj/survey/service/SurveyRegistry.class\ncom/atsj/survey/service/SurveySnapshotSource.class\ncom/atsj/survey/service/SurveyStore.class\ncom/atsj/survey/service/TypedSubmissionService.class"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A05": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestImportDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A06": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "no main manifest attribute, in build/dist/atsj-manifest.jar"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D018-A07": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "unzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF"
+    ],
+    [
+      "output",
+      "Manifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A09": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' PACKAGED_TESTS='com.atsj.survey.service.MissingTest com.atsj.survey.service.ManifestParserProbe'"
+    ],
+    [
+      "output",
+      "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.MissingTest ===\nError: Could not find or load main class com.atsj.survey.service.MissingTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.service.MissingTest\nmake: *** [Makefile:34: test-packaged] Error 1"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "test ! -e build/dist/atsj-manifest.jar"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A10": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'"
+    ],
+    [
+      "output",
+      "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 31 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A11": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A12": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "unzip -p build/dist/atsj-manifest.jar META-INF/MANIFEST.MF"
+    ],
+    [
+      "output",
+      "Manifest-Version: 1.0\nCreated-By: 21.0.13.1 (Debian)\nMain-Class: com.atsj.survey.cli.ManifestImportDemo"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A13": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "sh ../day-018/setup/11-verify-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 32\nNo extra non-class payload (no Java source or TSV fixture)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A14": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "sh ../day-018/setup/12-relative-from-elsewhere.sh"
+    ],
+    [
+      "output",
+      "FILE_IO_ERROR: NoSuchFileException Registry size=0"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ]
+  ],
+  "D018-A15": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "sh ../day-018/setup/13-absolute-from-elsewhere.sh"
+    ],
+    [
+      "output",
+      "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D018-A16": [
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -jar build/dist/atsj-manifest.jar"
+    ],
+    [
+      "output",
+      "Usage: ManifestImportDemo <local-manifest.tsv>"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/wrong-header.tsv"
+    ],
+    [
+      "output",
+      "FILE_HEADER_ERROR: INVALID_MANIFEST_HEADER Registry size=0"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules"
+    ],
+    [
+      "command",
+      "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/header-only.tsv"
+    ],
+    [
+      "output",
+      "Attempted=0 Accepted=0 Rejected=0\nRegistry size=0 Total images=0"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };
