@@ -3425,10 +3425,10 @@
   },
   {
     "id": 429,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 286,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
     "learner_verified": false
   },
   {
@@ -16585,10 +16585,10 @@
   },
   {
     "id": 2074,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 291,
+    "evidence": "career/day-019/setup/02-corrected-probe.sh",
     "learner_verified": false
   },
   {
@@ -16617,10 +16617,10 @@
   },
   {
     "id": 2078,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 290,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
     "learner_verified": false
   },
   {
@@ -16633,10 +16633,10 @@
   },
   {
     "id": 2080,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 290,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
     "learner_verified": false
   },
   {
@@ -16673,26 +16673,26 @@
   },
   {
     "id": 2085,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 287,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
     "learner_verified": false
   },
   {
     "id": 2086,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 287,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
     "learner_verified": false
   },
   {
     "id": 2087,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 19,
+    "step": 287,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
     "learner_verified": false
   },
   {

@@ -9050,6 +9050,517 @@ window.ATSJ_DEMO={
     "day": 18,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D019-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Generic design",
+    "path": "career/day-019/01-contract.md",
+    "title": "Design one type-safe review page for two distinct domain lists",
+    "body": "# Reusable type-safe review pages\n- The existing registry exposes accepted-survey snapshots; the manifest importer exposes ordered per-row outcomes.\n- Both need a small read-only review window, but their element types differ. Introduce one Page<T> without Object casts, raw collections or duplicating registry logic.\n- Zero-based offset in [0, total], strictly positive limit; offset == total gives an empty page. Protect offset+limit from overflow.\n- Preserve insertion order, total and offset; immutable shallow snapshot of selected elements. Reject null source and invalid bounds; selected null elements are rejected by List.copyOf.\n- Generic factory may consume a list of any subtype of the requested result type. Demonstrate initial invariance failure and corrected producer wildcard.\n- Review accepted survey and import diagnostics independently without altering stored data or existing JAR entry point.\n- Compile, run and test the actual source; no database pagination, concurrency guarantee, deep copy or learner mastery claim.",
+    "te": "ఇప్పటివరకు SurveyRegistry snapshot లో accepted surveys, ManifestImportResult లో row outcomes ఉన్నాయి. Day18 లో executable JAR తయారుచేశాం. ఇప్పుడు user review screen కోసం మొత్తం list బదులు చిన్న slice చూపించాలంటే రెండు data types కి వేర్వేరు pagination implementations రాయాల్సిన అవసరం లేదు. ఒకే `Page<T>` class create చేద్దాం. Generic అంటే data type ని parameter గా తీసుకునే type definition. T is type parameter, actual `Page<AcceptedSurvey>` లో AcceptedSurvey type argument; `Page<ManifestRowOutcome>` లో row outcome argument. Same logic, but compiler remembers which element type callers may read. Object list and manual casts avoid చేద్దాం.\n\nContract: existing insertion order preserve; offset zero-based, valid 0..total inclusive. Positive limit; final page may be smaller, offset==total gives empty result. Integer overflow safe. Immutable shallow snapshot: returned list cannot add/remove and later source list mutation doesn't change page; mutable elements themselves aren't deep copied. Our existing accepted values/outcomes immutable. Null source/invalid bounds rejected, selected null element rejected by List.copyOf; outside selection not scanned. No registry mutation, no database or thread-safety promise. Generic factory should accept a list whose items can be read as requested T. We'll first see why exact List<T> parameter can be too strict and fix safely. Existing application main unchanged.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 285,
+    "day": 19,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D019-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic page",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
+    "title": "Declare the generic Page class and immutable typed state",
+    "body": "package com.atsj.survey.util;\n\nimport java.util.List;\n\npublic final class Page<T> {\n    private final List<T> items;\n    private final int offset;\n    private final int total;\n\n    private Page(List<? extends T> items, int offset, int total) {\n        this.items = List.copyOf(items);\n        this.offset = offset;\n        this.total = total;\n    }",
+    "te": "Day13 List<AcceptedSurvey> already used generics supplied by Java library; today మనమే generic class design చేస్తున్నాం.\n```java\npublic final class Page<T> {\n    private final List<T> items;\n    private final int offset;\n    private final int total;\n```\nClass name తర్వాత angle brackets T declaration; T conventional name for type, not keyword. Different type arguments create distinct compile-time view of same generic class. T represents reference type; primitives can't be type arguments, Integer wrapper instead of int. final class subclass prevent; private final fields initialized once. List<T> keeps element type. offset position and total original source size, not page size. `Page<AcceptedSurvey>.getItems()` returns typed list; no cast needed.\n\nPrivate constructor means factory controls validity and metadata. `List<? extends T> items` means a list of an unknown type compatible with T; detailed producer wildcard after probe. `List.copyOf(items)` copies selected references into unmodifiable list, prevents caller mutating view via list operations. Shallow snapshot, not deep-copy each object. This differs from subList view alone (reflects underlying mutations); copy avoids retained mutable view. this.items refers field, items parameter. Next implement factory validation and safe offset arithmetic.",
+    "qs": [
+      [
+        429,
+        "Java generics let a class, interface or method declare type parameters. Page<T> is a generic class whose items are List<T>. Page<AcceptedSurvey> and Page<ManifestRowOutcome> reuse the same implementation with different compile-time element types; callers retrieve the appropriate type without explicit casts. Type arguments are reference types, so use Integer rather than int."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 286,
+    "day": 19,
+    "screen": "IntelliJ IDEA / Page.java",
+    "questions": [
+      {
+        "id": 429,
+        "code": "Q0429",
+        "question": "Do you know about generics or generic classes?",
+        "answer": "Java generics let a class, interface or method declare type parameters. Page<T> is a generic class whose items are List<T>. Page<AcceptedSurvey> and Page<ManifestRowOutcome> reuse the same implementation with different compile-time element types; callers retrieve the appropriate type without explicit casts. Type arguments are reference types, so use Integer rather than int.",
+        "day": 19,
+        "step": 286,
+        "action": "D019-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+      }
+    ]
+  },
+  "D019-A03": {
+    "time": "09:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic page",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
+    "title": "Implement the initial generic static factory and overflow-safe slice bounds",
+    "body": "    public static <T> Page<T> from(List<T> source, int offset, int limit) {\n        if (source == null) throw new IllegalArgumentException(\"MISSING_PAGE_SOURCE\");\n        int total = source.size();\n        if (offset < 0 || offset > total) throw new IllegalArgumentException(\"INVALID_PAGE_OFFSET\");\n        if (limit <= 0) throw new IllegalArgumentException(\"INVALID_PAGE_LIMIT\");\n        int end = offset + Math.min(limit, total - offset);\n        return new Page<>(source.subList(offset, end), offset, total);\n    }\n\n    public List<T> getItems() { return items; }\n    public int getOffset() { return offset; }\n    public int getTotal() { return total; }\n    public int getNextOffset() { return offset + items.size(); }\n    public boolean hasNext() { return getNextOffset() < total; }",
+    "te": "`public static <T> Page<T> from(List<T> source, int offset, int limit)` initial signature. Static method belongs class, not an instance; class-level T unavailable in static context, so declare method-level <T> before return type. Same letter scoped separately. Method type inference can infer T from source and assignment. Initial exact List<T> intentionally retained until probe tests required producer behavior.\n\nValidation order: null source first (no source.size on null), total=size. offset<0 or offset>total invalid; ==total valid empty. limit<=0 invalid. Now arithmetic: instead of `Math.min(offset + limit, total)` (offset+limit can overflow before min), compute `int end = offset + Math.min(limit, total - offset);`. Example total4, offset1, limit2147483647 => remaining3, min3, end4 safe. source.subList(offset,end) start inclusive, end exclusive; constructor copy snapshot. Diamond `new Page<>(...)` compiler infers type.\n\nGetters return List<T>, offset, total; nextOffset offset + items.size; cannot exceed total due bounds. hasNext compares nextOffset<total. Example first offset0 size2 total4 -> next2 true; last offset2 size2 -> next4 false. Empty page at total returns no next. API has no mutation. No casts. Next explicit type argument probe to test exact List<T> signature.",
+    "qs": [
+      [
+        2085,
+        "A generic method declares its own type parameter list before its return type, for example public static <T> Page<T> from(List<? extends T> source, int offset, int limit). The compiler can infer T from arguments and target context, or callers can explicitly write Page.<CharSequence>from(ids, 0, 1). The method type parameter is scoped to that method."
+      ],
+      [
+        2086,
+        "A generic class declares a type parameter on the class, such as Page<T>, which determines instance members such as List<T> items. A generic method declares its own independent type parameter before the return type, such as static <T> Page<T> from(...). Generic methods can also occur in non-generic classes and may infer type arguments independently on each call."
+      ],
+      [
+        2087,
+        "A static method cannot directly refer to the class-level T of Page<T>, because static members belong to the shared class rather than an instance parameterized with a particular type. Declare a method-level <T> before the return type, as in public static <T> Page<T> from(...). This is a separate type parameter even if it has the same name."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 287,
+    "day": 19,
+    "screen": "IntelliJ IDEA / Page.java",
+    "questions": [
+      {
+        "id": 2085,
+        "code": "Q2085",
+        "question": "What is a generic method, and how is it declared?",
+        "answer": "A generic method declares its own type parameter list before its return type, for example public static <T> Page<T> from(List<? extends T> source, int offset, int limit). The compiler can infer T from arguments and target context, or callers can explicitly write Page.<CharSequence>from(ids, 0, 1). The method type parameter is scoped to that method.",
+        "day": 19,
+        "step": 287,
+        "action": "D019-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+      },
+      {
+        "id": 2086,
+        "code": "Q2086",
+        "question": "How do generic methods differ from generic classes?",
+        "answer": "A generic class declares a type parameter on the class, such as Page<T>, which determines instance members such as List<T> items. A generic method declares its own independent type parameter before the return type, such as static <T> Page<T> from(...). Generic methods can also occur in non-generic classes and may infer type arguments independently on each call.",
+        "day": 19,
+        "step": 287,
+        "action": "D019-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+      },
+      {
+        "id": 2087,
+        "code": "Q2087",
+        "question": "Can a static method use a class-level generic type parameter?",
+        "answer": "A static method cannot directly refer to the class-level T of Page<T>, because static members belong to the shared class rather than an instance parameterized with a particular type. Declare a method-level <T> before the return type, as in public static <T> Page<T> from(...). This is a separate type parameter even if it has the same name.",
+        "day": 19,
+        "step": 287,
+        "action": "D019-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+      }
+    ]
+  },
+  "D019-A04": {
+    "time": "10:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic diagnostics",
+    "path": "career/project/packaged/fixtures/generics/PageVarianceProbe.java",
+    "title": "Write a compile-time probe for a subtype-list producer contract",
+    "body": "import java.util.List;\nimport com.atsj.survey.util.Page;\n\npublic final class PageVarianceProbe {\n    public static void main(String[] args) {\n        List<String> ids = List.of(\"SUR-1602\", \"SUR-1601\");\n        Page<CharSequence> page = Page.<CharSequence>from(ids, 0, 1);\n        CharSequence first = page.getItems().get(0);\n        System.out.println(\"First=\" + first + \" Length=\" + first.length());\n        Page<String> strings = Page.from(ids, 0, 1);\n        Page<Integer> numbers = Page.from(List.of(10, 20), 0, 1);\n        System.out.println(\"Same runtime class=\" + (strings.getClass() == numbers.getClass()));\n    }\n}",
+    "te": "మన factory reusable కావాలి. String implements CharSequence, CharSequence has length(), so if caller requests Page<CharSequence>, String elements safe to read through interface. Probe first declares `List<String> ids = List.of(\"SUR-1602\", \"SUR-1601\");` declared variable important: directly passing List.of could infer different T and hide invariance. \n```java\nPage<CharSequence> page = Page.<CharSequence>from(ids, 0, 1);\n```\nExplicit generic method type argument goes after class dot and before method name: Page.<CharSequence>from. Result expected CharSequence items. `page.getItems().get(0)` no cast, first.length() valid interface operation. List<String> isn't List<CharSequence>; if it were, someone could put StringBuilder into original String list. Generic types invariant unless wildcard. Since factory only reads source and copies, contract should allow producer list anyway. First compile against initial method to see actual diagnostic.\n\nLast two variables Page<String> and Page<Integer> example type inference, values distinct compile-time types. `getClass()` runtime class equality compare. We will execute after fixing compile to illustrate erasure. Probe separate fixtures, not packaged production or normal suite; compiler error reproduction explicit.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 288,
+    "day": 19,
+    "screen": "IntelliJ IDEA / PageVarianceProbe.java",
+    "questions": []
+  },
+  "D019-A05": {
+    "time": "10:35",
+    "app": "Bash",
+    "domain": "Generic diagnostics",
+    "path": "career/day-019/setup/01-invariance-probe.sh",
+    "title": "Reproduce the invariant generic argument compiler failure",
+    "body": "# Initial Page.from(List<T>, ...) signature, prior to the wildcard correction.\n# From career/project, run each command individually; second intentionally fails.\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nmkdir -p build/variance\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java",
+    "te": "First make compile against initial Page.from(List<T>) succeeds: 32 production source files (31 previous + Page), 7 packaged test sources, 45 historical. Probe excluded from normal wildcard roots. mkdir -p build/variance separate generated output. javac module with -cp build/packaged/main tells compiler where Page.class is, -d build/variance output for fixture class. Actual compiler diagnostic at fixture line7:\n```text\nincompatible types: List<String> cannot be converted to List<CharSequence>\n```\nCaret under ids, 1 error, exit1. No runtime launch possible. Type argument explicitly T=CharSequence, so formal parameter List<CharSequence> exact; List<String> doesn't satisfy despite String implements CharSequence. This is BUG-019-A: factory contract too narrow for safe read-only subtype lists. Not a compiler defect and not use a raw List or unchecked cast to bypass. Type safety protecting us. Need express read-only producer relationship using wildcard bound, then recompile same fixture. Do not mark fixed merely edit signature.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\nmkdir -p build/variance\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java\npackaged/fixtures/generics/PageVarianceProbe.java:7: error: incompatible types: List<String> cannot be converted to List<CharSequence>\n        Page<CharSequence> page = Page.<CharSequence>from(ids, 0, 1);\n                                                          ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\nmkdir -p build/variance\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java\npackaged/fixtures/generics/PageVarianceProbe.java:7: error: incompatible types: List<String> cannot be converted to List<CharSequence>\n        Page<CharSequence> page = Page.<CharSequence>from(ids, 0, 1);\n                                                          ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 289,
+    "day": 19,
+    "screen": "Bash / 01-invariance-probe.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "mkdir -p build/variance",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java",
+        "output": "packaged/fixtures/generics/PageVarianceProbe.java:7: error: incompatible types: List<String> cannot be converted to List<CharSequence>\n        Page<CharSequence> page = Page.<CharSequence>from(ids, 0, 1);\n                                                          ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error",
+        "exit": 1,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D019-A06": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic page",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
+    "title": "Correct the source parameter with a producer-bound wildcard",
+    "body": "    public static <T> Page<T> from(List<? extends T> source, int offset, int limit) {",
+    "te": "Only change method source parameter:\n```java\npublic static <T> Page<T> from(List<? extends T> source, int offset, int limit)\n```\nQuestion mark unknown type; extends T upper bound means some unknown type is T or subtype of T; for interface also extends syntax in generics. T=CharSequence, List<String> acceptable, List<StringBuilder> also compatible. Reading from source gives something assignable to T. Cannot safely add arbitrary T to List<? extends T> because exact captured element type unknown. Here source is producer, factory only size/subList/read, List.copyOf creates target typed snapshot. Return Page<T> exact requested type, public getter List<T>; no wildcard leaking to caller. Constructor accepts same producer list.\n\nThis isn't inheritance between Page<String> and Page<CharSequence>; both invariant. We are constructing new Page<CharSequence> from source safely, not casting Page<String>. General wildcard upper bound useful when reading, lower bound ? super T later useful for writing a T into compatible consumer. Don't overclaim source itself immutable, this method simply doesn't mutate it. Next prove actual correction and runtime class observation.",
+    "qs": [
+      [
+        2078,
+        "A wildcard ? represents an unknown type argument. List<?> means a list with an unknown element type; List<? extends T> restricts it to an unknown type compatible with T. Wildcards let a method accept related parameterized types even though List<String> is not a subtype of List<CharSequence>. The Page factory uses a producer wildcard and does not insert elements into its input."
+      ],
+      [
+        2080,
+        "? extends T is an upper-bounded wildcard: the unknown element type is T or a subtype of T. You can safely read an element as T but cannot generally add an arbitrary T, because the captured type may be narrower. Page.<CharSequence>from(List<String>, ...) initially failed with List<T>; the corrected List<? extends T> consumes strings and returns a typed Page<CharSequence> without unchecked casts."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 290,
+    "day": 19,
+    "screen": "IntelliJ IDEA / Page.java",
+    "questions": [
+      {
+        "id": 2078,
+        "code": "Q2078",
+        "question": "What is a wildcard in Java Generics?",
+        "answer": "A wildcard ? represents an unknown type argument. List<?> means a list with an unknown element type; List<? extends T> restricts it to an unknown type compatible with T. Wildcards let a method accept related parameterized types even though List<String> is not a subtype of List<CharSequence>. The Page factory uses a producer wildcard and does not insert elements into its input.",
+        "day": 19,
+        "step": 290,
+        "action": "D019-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+      },
+      {
+        "id": 2080,
+        "code": "Q2080",
+        "question": "What does ? extends T mean in Java Generics?",
+        "answer": "? extends T is an upper-bounded wildcard: the unknown element type is T or a subtype of T. You can safely read an element as T but cannot generally add an arbitrary T, because the captured type may be narrower. Page.<CharSequence>from(List<String>, ...) initially failed with List<T>; the corrected List<? extends T> consumes strings and returns a typed Page<CharSequence> without unchecked casts.",
+        "day": 19,
+        "step": 290,
+        "action": "D019-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+      }
+    ]
+  },
+  "D019-A07": {
+    "time": "11:25",
+    "app": "Bash",
+    "domain": "Generic diagnostics",
+    "path": "career/day-019/setup/02-corrected-probe.sh",
+    "title": "Recompile the same probe and observe generic type erasure",
+    "body": "# Corrected Page.from(List<? extends T>, ...) signature.\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nmkdir -p build/variance\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java\njava -cp build/packaged/main:build/variance PageVarianceProbe",
+    "te": "Corrected make compile again clean, 32 production,7 tests,45 historical. mkdir build/variance then exact same javac module command as previous failure; no stdout/stderr exit0 confirms compile now passed. Launch `java -cp build/packaged/main:build/variance PageVarianceProbe`. POSIX colon combines compiled production Page and fixture output. Actual First=SUR-1602 Length=8, Same runtime class=true, exit0. Compiler now allows subtype list and returns typed CharSequence; length() invoked safely. BUG-019-A green at this verified step.\n\nWhy runtime classes equal for Page<String> and Page<Integer>? Java generics largely use type erasure: type args enforce compile-time constraints, runtime implementation class shared, unbounded T generally erased to Object, compiler inserts necessary casts where appropriate. This observed getClass comparison verifies same runtime class, does not imply all generic metadata unavailable (declarations can retain generic signature metadata for reflection). Cannot distinguish Page<String> vs Page<Integer> using ordinary instanceof parameterized type test. Not a reason to bypass compiler with raw types. Next use utility with actual domain data types.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\nmkdir -p build/variance\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main:build/variance PageVarianceProbe\nFirst=SUR-1602 Length=8\nSame runtime class=true\nExit code: 0\n```",
+    "qs": [
+      [
+        2074,
+        "Java implements most generics through type erasure: the compiler enforces type arguments, then erases type parameters to their bounds (Object for unbounded T), inserting casts or bridge methods where necessary. A verified Page<String>/Page<Integer> getClass comparison returned true; both share the same runtime implementation class. This does not mean all generic metadata is absent: generic declaration signatures may still be retained for reflection."
+      ]
+    ],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\nmkdir -p build/variance\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/variance PageVarianceProbe\nFirst=SUR-1602 Length=8\nSame runtime class=true\nExit code: 0",
+    "verified": true,
+    "step": 291,
+    "day": 19,
+    "screen": "Bash / 02-corrected-probe.sh",
+    "questions": [
+      {
+        "id": 2074,
+        "code": "Q2074",
+        "question": "What is type erasure in Java Generics?",
+        "answer": "Java implements most generics through type erasure: the compiler enforces type arguments, then erases type parameters to their bounds (Object for unbounded T), inserting casts or bridge methods where necessary. A verified Page<String>/Page<Integer> getClass comparison returned true; both share the same runtime implementation class. This does not mean all generic metadata is absent: generic declaration signatures may still be retained for reflection.",
+        "day": 19,
+        "step": 291,
+        "action": "D019-A07",
+        "status": "introduced",
+        "evidence": "career/day-019/setup/02-corrected-probe.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "mkdir -p build/variance",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/variance PageVarianceProbe",
+        "output": "First=SUR-1602 Length=8\nSame runtime class=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D019-A08": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Typed review integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java",
+    "title": "Page actual accepted-survey snapshots without changing registry behavior",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImportResult;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.ManifestRowOutcome;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.util.Page;\n\npublic final class SurveyReviewDemo {\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 1) throw new IllegalArgumentException(\"Provide a manifest path\");\n        SurveyRegistry store = new SurveyRegistry();\n        ManifestImportResult result = new ManifestImporter(store).importFile(Path.of(args[0]));\n\n        Page<AcceptedSurvey> first = Page.from(store.snapshot(), 0, 2);\n        System.out.println(\"Accepted total=\" + first.getTotal() + \" Offset=\" + first.getOffset());\n        for (AcceptedSurvey survey : first.getItems()) System.out.println(survey.getId());\n        Page<AcceptedSurvey> next = Page.from(store.snapshot(), first.getNextOffset(), 2);\n        System.out.println(\"Next offset=\" + next.getOffset() + \" Has next=\" + next.hasNext());\n        for (AcceptedSurvey survey : next.getItems()) System.out.println(survey.getId());",
+    "te": "We need real engineering application, not only String sample. SurveyReviewDemo separate main leaves original JAR default ManifestImportDemo unchanged. Main expects one external TSV arg, Path.of(args[0]) reused; explicit throws IOException, SurveyInputException for diagnostic demonstration, not replacement of original user-friendly CLI status handling. New SurveyRegistry and ManifestImporter existing contract imports file once. \n```java\nPage<AcceptedSurvey> first = Page.from(store.snapshot(), 0, 2);\n```\nType inferred from snapshot List<AcceptedSurvey> plus assignment. Page items typed AcceptedSurvey; enhanced for reads getId() without cast. Total accepted records (4) vs page size2 distinguish. Next page from same store snapshot and first.getNextOffset()=2, limit2. No concurrent changes in this demo; if source changes between page requests, offset-based pages can shift, no transactional snapshot guarantee. Could retain same list for multi-page stable snapshot in callers. We don't implement database pagination today. Existing register and snapshot API unchanged. Next reuse same Page<T> for row diagnostics, entirely different element type.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 292,
+    "day": 19,
+    "screen": "IntelliJ IDEA / SurveyReviewDemo.java",
+    "questions": []
+  },
+  "D019-A09": {
+    "time": "13:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Typed review integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java",
+    "title": "Reuse the same generic page for ordered manifest row diagnostics",
+    "body": "        Page<ManifestRowOutcome> diagnostics = Page.from(result.getOutcomes(), 0, 3);\n        System.out.println(\"Diagnostic total=\" + diagnostics.getTotal() + \" Offset=\" + diagnostics.getOffset());\n        for (ManifestRowOutcome outcome : diagnostics.getItems()) {\n            System.out.println(\"Line \" + outcome.getLineNumber() + \": \" + outcome.getCode());\n        }\n        System.out.println(\"Diagnostic next=\" + diagnostics.getNextOffset() + \" Has next=\" + diagnostics.hasNext());\n        System.out.println(\"Registry unchanged=\" + (store.size() == first.getTotal()));\n    }\n}",
+    "te": "`Page<ManifestRowOutcome> diagnostics = Page.from(result.getOutcomes(), 0, 3);` same utility but new type argument, no second paging algorithm. result outcomes include accepted + rejected rows, original physical line numbers. First three outcomes corresponding lines2,3,4: accepted, accepted, duplicate. getItems typed ManifestRowOutcome, call getLineNumber and getCode. Compiler will not allow AcceptedSurvey-only getId on row outcome; important separation of accepted domain objects vs diagnostics. \nDiagnostic total expected 11 and next offset3 if more rows; Page hasNext based on total of that source, not registry count. Registry unchanged comparison size equals first.getTotal as example; stronger test verifies count and images. Page.from only reads source, copies view, no calls register/update. No original CLI changed. Now run and compare real output, then add boundary tests.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 293,
+    "day": 19,
+    "screen": "IntelliJ IDEA / SurveyReviewDemo.java",
+    "questions": []
+  },
+  "D019-A10": {
+    "time": "13:50",
+    "app": "Bash",
+    "domain": "Generic verification",
+    "path": "career/day-019/setup/03-review-demo.sh",
+    "title": "Execute both domain review pages against the actual mixed manifest",
+    "body": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\njava -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv",
+    "te": "Clean compile now 33 production source files (+Page, +SurveyReviewDemo), 8 test sources including PageTest, 45 historical. Actual java -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo with existing mixed TSV exit0. Accepted total4 offset0, SUR-1602, SUR-1601. Next offset2 Has next=false, SUR-1603, SUR-తెలుగు; insertion order and Unicode preserved. Notice no next after second page because 2+2==4. Diagnostic total11 offset0, line2 ACCEPTED, line3 ACCEPTED, line4 DUPLICATE_ID. Diagnostic next3 Has next=true. Registry unchanged=true.\n\nThis confirms one generic abstraction reused without casts or separate implementations, no mixing survey types and outcome types. Page metadata based on each supplied source size. Total images not number of accepted rows; existing manifest 37 images preserved later regression. User can inspect limited review windows without modifying store. This proof one fixture; edge cases need actual tests: empty, invalid offset, oversized limit, null and mutation. Next build test group.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv\nAccepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv\nAccepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true\nExit code: 0",
+    "verified": true,
+    "step": 294,
+    "day": 19,
+    "screen": "Bash / 03-review-demo.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Accepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D019-A11": {
+    "time": "14:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java",
+    "title": "Test offset, limit, metadata and integer-overflow boundaries",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.util.Page;\n\npublic final class PageTest {\n    private static int passed;\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static void reject(List<String> source, int offset, int limit, String code) {\n        try {\n            Page.from(source, offset, limit);\n            throw new AssertionError(\"Expected \" + code);\n        } catch (IllegalArgumentException e) {\n            check(code.equals(e.getMessage()), code + \" offset=\" + offset + \" limit=\" + limit);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        List<String> ids = new ArrayList<>(List.of(\"A\", \"B\", \"C\", \"D\"));\n        Page<String> first = Page.from(ids, 0, 2);\n        check(first.getItems().equals(List.of(\"A\", \"B\")), \"first page order\");\n        check(first.getOffset() == 0 && first.getTotal() == 4, \"first page metadata\");\n        check(first.hasNext() && first.getNextOffset() == 2, \"first page next offset\");\n        Page<String> last = Page.from(ids, 2, 5);\n        check(last.getItems().equals(List.of(\"C\", \"D\")), \"partial final page\");\n        check(!last.hasNext() && last.getNextOffset() == 4, \"final page boundary\");\n        Page<String> end = Page.from(ids, 4, 2);\n        check(end.getItems().isEmpty() && !end.hasNext() && end.getNextOffset() == 4, \"offset at total\");\n        Page<String> empty = Page.from(List.of(), 0, 1);\n        check(empty.getItems().isEmpty() && empty.getTotal() == 0 && !empty.hasNext(), \"empty source\");\n        Page<String> huge = Page.from(ids, 1, Integer.MAX_VALUE);\n        check(huge.getItems().equals(List.of(\"B\", \"C\", \"D\")), \"overflow-safe large limit\");\n        reject(ids, -1, 2, \"INVALID_PAGE_OFFSET\");\n        reject(ids, 5, 2, \"INVALID_PAGE_OFFSET\");\n        reject(ids, 0, 0, \"INVALID_PAGE_LIMIT\");\n        reject(ids, 0, -1, \"INVALID_PAGE_LIMIT\");\n        reject(null, 0, 1, \"MISSING_PAGE_SOURCE\");\n\n        ids.set(0, \"CHANGED\");",
+    "te": "PageTest follows existing main-based check helper, independent of -ea: false condition throws AssertionError; successful label prints PASS and increments passed. reject helper calls Page.from, requires specific IllegalArgumentException message and rejects unexpected success. This tests public contract rather than accessing private fields.\n\nMutable source new ArrayList<>(List.of(\"A\",\"B\",\"C\",\"D\")) allows later mutation test. First page offset0 limit2 returns A,B total4 next2 true. Last offset2 limit5 returns C,D actual size2 next4 false. Offset at total4 valid empty; from empty list offset0 limit1 returns total0 no next. Large limit Integer.MAX_VALUE with offset1 should safely return B,C,D, not negative end from overflow. Invalid offset -1 or5, limit 0 or -1, null source each stable error code. We are testing just newly added generic page behavior; old assertions not inflated. Runtime output will prove expected behavior, not here. Next test defensive snapshot, subtype view and actual domain integration.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 295,
+    "day": 19,
+    "screen": "IntelliJ IDEA / PageTest.java",
+    "questions": []
+  },
+  "D019-A12": {
+    "time": "14:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java",
+    "title": "Test immutable snapshots, producer variance and real domain integration",
+    "body": "        ids.add(\"E\");\n        check(first.getItems().equals(List.of(\"A\", \"B\")) && first.getTotal() == 4, \"source mutation does not alter page\");\n        try {\n            first.getItems().add(\"X\");\n            throw new AssertionError(\"Expected immutable items\");\n        } catch (UnsupportedOperationException expected) {\n            check(first.getItems().size() == 2, \"immutable page items\");\n        }\n        try {\n            Page.from(Arrays.asList(\"A\", null), 0, 2);\n            throw new AssertionError(\"Expected selected null rejection\");\n        } catch (NullPointerException expected) {\n            check(true, \"selected null element rejected\");\n        }\n        check(Page.from(Arrays.asList(\"A\", null), 0, 1).getItems().equals(List.of(\"A\")), \"null outside selected slice not scanned\");\n        Page<CharSequence> view = Page.<CharSequence>from(List.of(\"SUR-X\"), 0, 1);\n        List<Integer> values = List.of(3, 5);\n        Page<Number> numbers = Page.<Number>from(values, 0, 2);\n        check(view.getItems().get(0).length() == 5 && numbers.getItems().get(1).intValue() == 5, \"producer wildcard and typed reads\");\n\n        SurveyRegistry store = new SurveyRegistry();\n        ManifestImportResult result = new ManifestImporter(store).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        Page<AcceptedSurvey> surveys = Page.from(store.snapshot(), 0, 2);\n        Page<ManifestRowOutcome> outcomes = Page.from(result.getOutcomes(), 0, 3);\n        check(surveys.getTotal() == 4 && \"SUR-1602\".equals(surveys.getItems().get(0).getId()), \"accepted survey page\");\n        check(outcomes.getTotal() == 11 && \"DUPLICATE_ID\".equals(outcomes.getItems().get(2).getCode()), \"row outcome page\");\n        check(store.size() == 4 && new SurveyInventoryReport(store).totalImages() == 37L, \"review does not mutate registry\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Now mutate source ids.set(0,\"CHANGED\"), ids.add(\"E\") after first page created. first still A,B total4 proves snapshot; List.copyOf selected references, metadata captured. Try first.getItems().add(\"X\"), should UnsupportedOperationException and size remains2. Null test Arrays.asList(\"A\",null) allows null unlike List.of; selected slice of two rejects NPE via List.copyOf, slice one A works because null outside range not scanned. Clarifies validation scoped to selected elements. \nExplicit `Page<CharSequence>` and separately declared List<Integer> values -> Page.<Number>from; typed length()/intValue() calls prove upper-bound producer accepted. Number type supports Integer wrapper. Actual domain import: Page<AcceptedSurvey> first total4 first SUR-1602; Page<ManifestRowOutcome> first total11 duplicate at index2. Inventory report still37 and store size4. These are 21 checks combined. No deep-copy or concurrency test promise; current contract shallow and single-threaded. Next add PageTest to configured build list so package gate includes new assertions.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 296,
+    "day": 19,
+    "screen": "IntelliJ IDEA / PageTest.java",
+    "questions": []
+  },
+  "D019-A13": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register the new PageTest in the existing regression build",
+    "body": "# Day 019 — add the reusable page regression main to the configured suite.\nPACKAGED_TESTS += com.atsj.survey.service.PageTest",
+    "te": "Day17 explicit PACKAGED_TESTS list means compiling new test doesn't automatically execute it in full test. Need register new fully qualified class. Append section without moving historical Makefile line ranges:\n```makefile\nPACKAGED_TESTS += com.atsj.survey.service.PageTest\n```\n+= appends value to existing Make variable. Make reads complete file before building target recipes, so even appended after package definition, test-packaged expands final list including PageTest. Prior test order preserved; negative command-line override still overrides list for probes, normal no override. This prevents silent missing-test coverage. Existing MAIN_SOURCES wildcard package directories includes util Page and cli demo; TEST_SOURCES service path includes PageTest. Fixture probe outside both roots. Package target still depends test and archives only main output. Next run focused PageTest, then aggregate regression and package.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 297,
+    "day": 19,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D019-A14": {
+    "time": "15:20",
+    "app": "Bash",
+    "domain": "Generic verification",
+    "path": "career/day-019/setup/04-page-test.sh",
+    "title": "Execute the 21 focused generic page checks",
+    "body": "# The current clean compile already built the new test class.\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.PageTest",
+    "te": "Compile from step294 already built test class. `java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.PageTest` test launcher requires production class root and test root; JVM finds test main and Page plus existing domain types. Actual 21 PASS lines, 21 checks passed exit0. First 8 order/metadata/end/empty/overflow, next5 invalid offsets/limits/null source, next4 mutation/unmodifiable/selected-null/outside-null, then producer wildcard typed reads plus 3 real manifest integration. Runtime boundary check reinforces compile-time generic correctness: compiler prevents incompatible type assignments; validation handles bad runtime numeric offsets and null.\n \nNo new defect status because expected negative inputs validated correctly. Source unchanged registry remains4 37 images. Tests do not prove all concurrency or deeply mutable object use cases. Next full package to prove new main executed alongside old suite and previous application behavior.\n\n```text\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.PageTest\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.PageTest\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 298,
+    "day": 19,
+    "screen": "Bash / 04-page-test.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.PageTest",
+        "output": "PASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D019-A15": {
+    "time": "15:40",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-019/setup/05-package-regression.sh",
+    "title": "Clean-build the complete expanded suite and package the application",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "Full make package actual compiler and jar module overrides. Clean removes previous build/ including variance fixture class output; compile routes only normal sources, 33 production,8 test,45 historical. All previous 230 assertions + new PageTest21 = 251 total in 15 assertion-test mains; parser probe separately. Actual output includes PageTest 21 checks passed, aggregate success, jar --main-class still ManifestImportDemo, Packaged build/dist/atsj-manifest.jar. Exit0. Package only after test success, existing gate unchanged. No count inflation from duplicate targeted run. \nNew utility and demo shipped as production classes, but probe fixture and PageTest not included. Existing default JAR launch must remain compatible, also explicit new review main callable from archive. Next verify both commands and archive contents.\n\n```text\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 299,
+    "day": 19,
+    "screen": "Bash / 05-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D019-A16": {
+    "time": "16:00",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-019/setup/06-artifact-launch.sh",
+    "title": "Revalidate the original JAR entry point, new review main and exact archive payload",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "Three actual commands. Original java -jar mixed manifest prints same 11 attempted,4 accepted,7 rejected, registry4 total37 exit0. New java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo ... invokes explicit alternative main while default manifest remains old class; same accepted and diagnostic pages, registry unchanged true, exit0. This demonstrates compatibility and extension, not replacing old CLI.\n \nExisting Day18 verifier checks archive nonempty, Main-Class exact, class set matches compiled production, no extra non-class payload. Actual exact production class set34 (32 previous +2 classes from Page and SurveyReviewDemo), no test/source/TSV. Compiled probe removed by clean and excluded from archive. 5 archive checks passed exit0. New productivity workflow: add generic utility → compile-time diagnostic → fix → tests → package → prove old and new execution. No production deployment claim. Next independent practice and handover.\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv\nAccepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true\nExit code: 0\n```\n\n```text\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 34\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv\nAccepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 34\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 300,
+    "day": 19,
+    "screen": "Bash / 06-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Accepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 34\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D019-A17": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Generic design",
+    "path": "career/day-019/02-practice.md",
+    "title": "Practice generic type contracts and review windows independently",
+    "body": "# Independent generic page practice\n- Predict the page results from an ordered list for offset 0, 2, total, and Integer.MAX_VALUE limit; execute tests and explain safe end arithmetic.\n- In a disposable checkout run the initial invariant Page.from(List<T>) probe, inspect the compiler error, then restore List<? extends T>. Use a separately declared List<Integer> to test Page<Number>.\n- Build pages of accepted surveys and manifest outcomes without casting; explain why their types are distinct and why Page<String> is not Page<Object>.\n- Verify immutability and snapshot behavior, selected null rejection, invalid offsets and limits; explain shallow immutability.\n- Package and launch both the original manifest entry and the explicit survey review main. Record actual output, not predicted output. Learner mastery remains separately assessed.",
+    "te": "Separate checkout create own List<String> or accepted values and calculate page offsets. Try offset0,2,total, invalid, huge limit. Verify actual outputs and distinguish total source size vs selected list size. Modify source after page, try returned list mutation. Explain shallow snapshot: if elements themselves mutable, list copy doesn't clone each one. Use null inside/outside selected slice to explain scoped contract.\n \nIn disposable checkout restore initial invariant List<T> factory and compile provided fixture; reproduce error before correcting wildcard. Create List<Integer> variable, explicit Page.<Number>from, explain why valid read-only producer. Try intentional invalid type assignment independently (don't commit failing source). Explain class T vs static method T, inference vs explicit and runtime class observation. Run actual mixed manifest review and design another page size with predicted results. Build package and launch original and review entry. Record output/exit; don't mark mastery from reference. Next extend review ordering with Comparator and generic comparison bounds.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 301,
+    "day": 19,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D019-A18": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Generic design",
+    "path": "career/day-019/03-handover.md",
+    "title": "Record generic utility acceptance and prepare comparator-based review ordering",
+    "body": "# Day 019 handover\n- Added Page<T>, one reusable immutable shallow review slice for accepted survey snapshots and import outcomes. Bounds and overflow handled without modifying existing registry/importer source.\n- Initial invariant List<T> factory rejected List<String> for explicit Page<CharSequence>; corrected List<? extends T> consumes subtype lists without casts. Same probe compiled and ran; Page<String>/Page<Integer> shared runtime class, illustrating erasure (not absence of all generic metadata).\n- Actual mixed manifest produced four accepted surveys in order and 11 row outcomes, review pages retain types and registry state.\n- 21 new checks cover page metadata, bounds, overflow, snapshot/immutability, null policy, covariance and actual domain integration. 251 assertions total (230 prior + 21), parser probe and clean JAR package verified. Existing entry-point results unchanged; new review demo callable via explicit classpath.\n- All seven P01 acceptance milestones remain verified; new review capability extends domain evidence, no advanced milestone claimed. Local list pagination only; not transactional, database, deep copy or concurrent mutation support.\n- Next: comparator-based ordering, generic comparison bounds and safe sorted review views. Learner assessment pending.",
+    "te": "Day19 one reusable generic Page<T> class applied to accepted surveys and row diagnostics. Declared method-level type parameter, initial List<T> too restrictive for explicit subtype producer, actual incompatible types error, corrected List<? extends T>, same probe compile+run, BUG-019-A closed. Runtime class same for String/Integer demonstrated erasure, not all reflection metadata lost. Bounds safe arithmetic, immutable shallow selected list, no mutation. Mixed review survey order and physical diagnostics preserved. 21 new assertions, 251 total; parser probe; clean JAR exact 34 production classes, old entry and new demo both execute. \nM07 previously verified, evidence extended for reusable typed domain review; all seven P01 milestones remain verified, no P02 or M11 fabricated completion. Local pagination only, no stable database/concurrent snapshot guarantee, JDK21 Linux. Native Windows/IDE/browser visual checks not claimed. Next Day20 comparator-based ordering and generic comparison bounds, preserve registry insertion order rather than sorting mutable storage. Personal learning independently assess, 750-day estimate adjustable.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 302,
+    "day": 19,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

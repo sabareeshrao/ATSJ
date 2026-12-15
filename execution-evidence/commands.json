@@ -1975,5 +1975,115 @@
       "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
       "verified": true
     }
+  ],
+  "D019-A05": [
+    {
+      "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+      "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "mkdir -p build/variance",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java",
+      "output": "packaged/fixtures/generics/PageVarianceProbe.java:7: error: incompatible types: List<String> cannot be converted to List<CharSequence>\n        Page<CharSequence> page = Page.<CharSequence>from(ids, 0, 1);\n                                                          ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error",
+      "exit": 1,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    }
+  ],
+  "D019-A07": [
+    {
+      "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+      "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 32 packaged production sources\nCompiling 7 packaged test sources\nCompiling 45 historical sources",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "mkdir -p build/variance",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/variance packaged/fixtures/generics/PageVarianceProbe.java",
+      "output": "",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "java -cp build/packaged/main:build/variance PageVarianceProbe",
+      "output": "First=SUR-1602 Length=8\nSame runtime class=true",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    }
+  ],
+  "D019-A10": [
+    {
+      "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+      "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "java -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv",
+      "output": "Accepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    }
+  ],
+  "D019-A14": [
+    {
+      "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.PageTest",
+      "output": "PASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    }
+  ],
+  "D019-A15": [
+    {
+      "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+      "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 33 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    }
+  ],
+  "D019-A16": [
+    {
+      "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+      "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv",
+      "output": "Accepted total=4 Offset=0\nSUR-1602\nSUR-1601\nNext offset=2 Has next=false\nSUR-1603\nSUR-తెలుగు\nDiagnostic total=11 Offset=0\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nDiagnostic next=3 Has next=true\nRegistry unchanged=true",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    },
+    {
+      "command": "sh ../day-018/setup/11-verify-archive.sh",
+      "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 34\nNo extra non-class payload (no Java source or TSV fixture)",
+      "exit": 0,
+      "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+      "verified": true
+    }
   ]
 }

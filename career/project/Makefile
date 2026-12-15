@@ -59,3 +59,6 @@ package: test
 	$(JAR) --create --file "$(ARTIFACT)" --main-class "$(APP_MAIN)" -C build/packaged/main .
 	@test -s "$(ARTIFACT)"
 	@echo "Packaged $(ARTIFACT)"
+
+# Day 019 — add the reusable page regression main to the configured suite.
+PACKAGED_TESTS += com.atsj.survey.service.PageTest

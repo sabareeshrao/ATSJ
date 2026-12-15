@@ -196,5 +196,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 19,
+    "title": "Java generics and reusable type-safe review pages",
+    "start": 285,
+    "end": 302,
+    "actions": 18,
+    "questions": 7,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

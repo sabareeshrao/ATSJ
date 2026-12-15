@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-018",
+  "revision": "atsj-career-019",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -72,7 +72,13 @@ window.DEEPRESEARCH_DATA={
     "Artifact launch": "#b5a4dd",
     "Artifact diagnostics": "#e0ab8b",
     "Build gating": "#8ccfc1",
-    "Archive verification": "#b7d99e"
+    "Archive verification": "#b7d99e",
+    "Generic design": "#80b8ac",
+    "Generic page": "#98c8de",
+    "Generic diagnostics": "#e0ab8b",
+    "Typed review integration": "#b5a4dd",
+    "Generic verification": "#b7d99e",
+    "Build integration": "#8ccfc1"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -146,7 +152,13 @@ window.DEEPRESEARCH_DATA={
     "Artifact launch": "Classpath versus executable archive and cwd boundaries",
     "Artifact diagnostics": "Actual missing entry point failure",
     "Build gating": "Regression-gated artifact creation",
-    "Archive verification": "Exact class set, metadata, executable boundary results"
+    "Archive verification": "Exact class set, metadata, executable boundary results",
+    "Generic design": "Reusable typed review contract and independent practice",
+    "Generic page": "Generic class, factory, bounds and immutable page",
+    "Generic diagnostics": "Invariant argument compile failure, correction and erasure probe",
+    "Typed review integration": "Accepted survey and row outcome review pages",
+    "Generic verification": "Actual typed review and page boundary tests",
+    "Build integration": "Regression registration and executable archive compatibility"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4333,6 +4345,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 018 · 11:25",
           "status": "Development action",
           "lessonId": "D018-A08"
+        },
+        {
+          "start": 63,
+          "end": 64,
+          "name": "Register the new PageTest in the existing regression build",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register the new PageTest in the existing regression build",
+          "anchor": "Day 019 · 15:00",
+          "status": "Development action",
+          "lessonId": "D019-A13"
         }
       ]
     },
@@ -4794,6 +4817,271 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D018-A18"
         }
       ]
+    },
+    "career/day-019/01-contract.md": {
+      "primary": "Generic design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Design one type-safe review page for two distinct domain lists",
+          "domain": "Generic design",
+          "kind": "declaration",
+          "comment": "Design one type-safe review page for two distinct domain lists",
+          "anchor": "Day 019 · 09:00",
+          "status": "Development action",
+          "lessonId": "D019-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java": {
+      "primary": "Generic page",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Declare the generic Page class and immutable typed state",
+          "domain": "Generic page",
+          "kind": "declaration",
+          "comment": "Declare the generic Page class and immutable typed state",
+          "anchor": "Day 019 · 09:20",
+          "status": "Development action",
+          "lessonId": "D019-A02"
+        },
+        {
+          "start": 16,
+          "end": 29,
+          "name": "Implement the initial generic static factory and overflow-safe slice bounds",
+          "domain": "Generic page",
+          "kind": "declaration",
+          "comment": "Implement the initial generic static factory and overflow-safe slice bounds",
+          "anchor": "Day 019 · 09:45",
+          "status": "Development action",
+          "lessonId": "D019-A03"
+        },
+        {
+          "start": 16,
+          "end": 16,
+          "name": "Correct the source parameter with a producer-bound wildcard",
+          "domain": "Generic page",
+          "kind": "declaration",
+          "comment": "Correct the source parameter with a producer-bound wildcard",
+          "anchor": "Day 019 · 11:00",
+          "status": "Development action",
+          "lessonId": "D019-A06"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/generics/PageVarianceProbe.java": {
+      "primary": "Generic diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Write a compile-time probe for a subtype-list producer contract",
+          "domain": "Generic diagnostics",
+          "kind": "declaration",
+          "comment": "Write a compile-time probe for a subtype-list producer contract",
+          "anchor": "Day 019 · 10:10",
+          "status": "Development action",
+          "lessonId": "D019-A04"
+        }
+      ]
+    },
+    "career/day-019/setup/01-invariance-probe.sh": {
+      "primary": "Generic diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Reproduce the invariant generic argument compiler failure",
+          "domain": "Generic diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the invariant generic argument compiler failure",
+          "anchor": "Day 019 · 10:35",
+          "status": "Development action",
+          "lessonId": "D019-A05"
+        }
+      ]
+    },
+    "career/day-019/setup/02-corrected-probe.sh": {
+      "primary": "Generic diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Recompile the same probe and observe generic type erasure",
+          "domain": "Generic diagnostics",
+          "kind": "declaration",
+          "comment": "Recompile the same probe and observe generic type erasure",
+          "anchor": "Day 019 · 11:25",
+          "status": "Development action",
+          "lessonId": "D019-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java": {
+      "primary": "Typed review integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Page actual accepted-survey snapshots without changing registry behavior",
+          "domain": "Typed review integration",
+          "kind": "declaration",
+          "comment": "Page actual accepted-survey snapshots without changing registry behavior",
+          "anchor": "Day 019 · 13:00",
+          "status": "Development action",
+          "lessonId": "D019-A08"
+        },
+        {
+          "start": 26,
+          "end": 34,
+          "name": "Reuse the same generic page for ordered manifest row diagnostics",
+          "domain": "Typed review integration",
+          "kind": "declaration",
+          "comment": "Reuse the same generic page for ordered manifest row diagnostics",
+          "anchor": "Day 019 · 13:25",
+          "status": "Development action",
+          "lessonId": "D019-A09"
+        }
+      ]
+    },
+    "career/day-019/setup/03-review-demo.sh": {
+      "primary": "Generic verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute both domain review pages against the actual mixed manifest",
+          "domain": "Generic verification",
+          "kind": "declaration",
+          "comment": "Execute both domain review pages against the actual mixed manifest",
+          "anchor": "Day 019 · 13:50",
+          "status": "Development action",
+          "lessonId": "D019-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java": {
+      "primary": "Generic verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 49,
+          "name": "Test offset, limit, metadata and integer-overflow boundaries",
+          "domain": "Generic verification",
+          "kind": "declaration",
+          "comment": "Test offset, limit, metadata and integer-overflow boundaries",
+          "anchor": "Day 019 · 14:10",
+          "status": "Development action",
+          "lessonId": "D019-A11"
+        },
+        {
+          "start": 50,
+          "end": 79,
+          "name": "Test immutable snapshots, producer variance and real domain integration",
+          "domain": "Generic verification",
+          "kind": "declaration",
+          "comment": "Test immutable snapshots, producer variance and real domain integration",
+          "anchor": "Day 019 · 14:35",
+          "status": "Development action",
+          "lessonId": "D019-A12"
+        }
+      ]
+    },
+    "career/day-019/setup/04-page-test.sh": {
+      "primary": "Generic verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute the 21 focused generic page checks",
+          "domain": "Generic verification",
+          "kind": "declaration",
+          "comment": "Execute the 21 focused generic page checks",
+          "anchor": "Day 019 · 15:20",
+          "status": "Development action",
+          "lessonId": "D019-A14"
+        }
+      ]
+    },
+    "career/day-019/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Clean-build the complete expanded suite and package the application",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Clean-build the complete expanded suite and package the application",
+          "anchor": "Day 019 · 15:40",
+          "status": "Development action",
+          "lessonId": "D019-A15"
+        }
+      ]
+    },
+    "career/day-019/setup/06-artifact-launch.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Revalidate the original JAR entry point, new review main and exact archive payload",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Revalidate the original JAR entry point, new review main and exact archive payload",
+          "anchor": "Day 019 · 16:00",
+          "status": "Development action",
+          "lessonId": "D019-A16"
+        }
+      ]
+    },
+    "career/day-019/02-practice.md": {
+      "primary": "Generic design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice generic type contracts and review windows independently",
+          "domain": "Generic design",
+          "kind": "declaration",
+          "comment": "Practice generic type contracts and review windows independently",
+          "anchor": "Day 019 · 16:30",
+          "status": "Development action",
+          "lessonId": "D019-A17"
+        }
+      ]
+    },
+    "career/day-019/03-handover.md": {
+      "primary": "Generic design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Record generic utility acceptance and prepare comparator-based review ordering",
+          "domain": "Generic design",
+          "kind": "declaration",
+          "comment": "Record generic utility acceptance and prepare comparator-based review ordering",
+          "anchor": "Day 019 · 17:00",
+          "status": "Development action",
+          "lessonId": "D019-A18"
+        }
+      ]
     }
   },
   "sections": [
@@ -4957,6 +5245,17 @@ window.DEEPRESEARCH_DATA={
         "Artifact diagnostics",
         "Build gating",
         "Archive verification"
+      ]
+    ],
+    [
+      "Day 019",
+      [
+        "Generic design",
+        "Generic page",
+        "Generic diagnostics",
+        "Typed review integration",
+        "Generic verification",
+        "Build integration"
       ]
     ]
   ],
@@ -5333,6 +5632,29 @@ window.DEEPRESEARCH_DATA={
         "career/day-018/setup/14-launch-boundaries.sh#L1-L4",
         "career/day-018/02-practice.md#L1-L6",
         "career/day-018/03-handover.md#L1-L7"
+      ]
+    },
+    {
+      "name": "Day 019 · Java generics and reusable type-safe review pages",
+      "ids": [
+        "career/day-019/01-contract.md#L1-L8",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L1-L14",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L29",
+        "career/project/packaged/fixtures/generics/PageVarianceProbe.java#L1-L14",
+        "career/day-019/setup/01-invariance-probe.sh#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L16",
+        "career/day-019/setup/02-corrected-probe.sh#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L1-L24",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L26-L34",
+        "career/day-019/setup/03-review-demo.sh#L1-L2",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L1-L49",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L50-L79",
+        "career/project/Makefile#L63-L64",
+        "career/day-019/setup/04-page-test.sh#L1-L2",
+        "career/day-019/setup/05-package-regression.sh#L1-L1",
+        "career/day-019/setup/06-artifact-launch.sh#L1-L3",
+        "career/day-019/02-practice.md#L1-L6",
+        "career/day-019/03-handover.md#L1-L7"
       ]
     }
   ],
@@ -7317,6 +7639,132 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-018/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-019/01-contract.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-018/03-handover.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/01-contract.md#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/fixtures/generics/PageVarianceProbe.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L29"
+    },
+    {
+      "to": "career/day-019/setup/01-invariance-probe.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/generics/PageVarianceProbe.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/setup/01-invariance-probe.sh#L1-L5"
+    },
+    {
+      "to": "career/day-019/setup/02-corrected-probe.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L16"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/setup/02-corrected-probe.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L26-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L1-L24"
+    },
+    {
+      "to": "career/day-019/setup/03-review-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L26-L34"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L1-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/setup/03-review-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L50-L79",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L1-L49"
+    },
+    {
+      "to": "career/project/Makefile#L63-L64",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L50-L79"
+    },
+    {
+      "to": "career/day-019/setup/04-page-test.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L63-L64"
+    },
+    {
+      "to": "career/day-019/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/setup/04-page-test.sh#L1-L2"
+    },
+    {
+      "to": "career/day-019/setup/06-artifact-launch.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-019/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/setup/06-artifact-launch.sh#L1-L3"
+    },
+    {
+      "to": "career/day-019/03-handover.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -7603,7 +8051,25 @@ window.DEEPRESEARCH_DATA={
     "career/day-018/setup/13-absolute-from-elsewhere.sh#L1-L8",
     "career/day-018/setup/14-launch-boundaries.sh#L1-L4",
     "career/day-018/02-practice.md#L1-L6",
-    "career/day-018/03-handover.md#L1-L7"
+    "career/day-018/03-handover.md#L1-L7",
+    "career/day-019/01-contract.md#L1-L8",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L1-L14",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L29",
+    "career/project/packaged/fixtures/generics/PageVarianceProbe.java#L1-L14",
+    "career/day-019/setup/01-invariance-probe.sh#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L16",
+    "career/day-019/setup/02-corrected-probe.sh#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L1-L24",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L26-L34",
+    "career/day-019/setup/03-review-demo.sh#L1-L2",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L1-L49",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L50-L79",
+    "career/project/Makefile#L63-L64",
+    "career/day-019/setup/04-page-test.sh#L1-L2",
+    "career/day-019/setup/05-package-regression.sh#L1-L1",
+    "career/day-019/setup/06-artifact-launch.sh#L1-L3",
+    "career/day-019/02-practice.md#L1-L6",
+    "career/day-019/03-handover.md#L1-L7"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -7838,9 +8304,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 252,
-    "blocks": 284,
-    "steps": 284,
+    "files": 265,
+    "blocks": 302,
+    "steps": 302,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -9263,6 +9729,96 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 018 · Record packaging acceptance evidence and prepare stronger generic type contracts",
       "startStep": 284,
       "id": "career/day-018/03-handover.md#L1-L7"
+    },
+    {
+      "title": "Day 019 · Design one type-safe review page for two distinct domain lists",
+      "startStep": 285,
+      "id": "career/day-019/01-contract.md#L1-L8"
+    },
+    {
+      "title": "Day 019 · Declare the generic Page class and immutable typed state",
+      "startStep": 286,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L1-L14"
+    },
+    {
+      "title": "Day 019 · Implement the initial generic static factory and overflow-safe slice bounds",
+      "startStep": 287,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L29"
+    },
+    {
+      "title": "Day 019 · Write a compile-time probe for a subtype-list producer contract",
+      "startStep": 288,
+      "id": "career/project/packaged/fixtures/generics/PageVarianceProbe.java#L1-L14"
+    },
+    {
+      "title": "Day 019 · Reproduce the invariant generic argument compiler failure",
+      "startStep": 289,
+      "id": "career/day-019/setup/01-invariance-probe.sh#L1-L5"
+    },
+    {
+      "title": "Day 019 · Correct the source parameter with a producer-bound wildcard",
+      "startStep": 290,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java#L16-L16"
+    },
+    {
+      "title": "Day 019 · Recompile the same probe and observe generic type erasure",
+      "startStep": 291,
+      "id": "career/day-019/setup/02-corrected-probe.sh#L1-L5"
+    },
+    {
+      "title": "Day 019 · Page actual accepted-survey snapshots without changing registry behavior",
+      "startStep": 292,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L1-L24"
+    },
+    {
+      "title": "Day 019 · Reuse the same generic page for ordered manifest row diagnostics",
+      "startStep": 293,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java#L26-L34"
+    },
+    {
+      "title": "Day 019 · Execute both domain review pages against the actual mixed manifest",
+      "startStep": 294,
+      "id": "career/day-019/setup/03-review-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 019 · Test offset, limit, metadata and integer-overflow boundaries",
+      "startStep": 295,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L1-L49"
+    },
+    {
+      "title": "Day 019 · Test immutable snapshots, producer variance and real domain integration",
+      "startStep": 296,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java#L50-L79"
+    },
+    {
+      "title": "Day 019 · Register the new PageTest in the existing regression build",
+      "startStep": 297,
+      "id": "career/project/Makefile#L63-L64"
+    },
+    {
+      "title": "Day 019 · Execute the 21 focused generic page checks",
+      "startStep": 298,
+      "id": "career/day-019/setup/04-page-test.sh#L1-L2"
+    },
+    {
+      "title": "Day 019 · Clean-build the complete expanded suite and package the application",
+      "startStep": 299,
+      "id": "career/day-019/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 019 · Revalidate the original JAR entry point, new review main and exact archive payload",
+      "startStep": 300,
+      "id": "career/day-019/setup/06-artifact-launch.sh#L1-L3"
+    },
+    {
+      "title": "Day 019 · Practice generic type contracts and review windows independently",
+      "startStep": 301,
+      "id": "career/day-019/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 019 · Record generic utility acceptance and prepare comparator-based review ordering",
+      "startStep": 302,
+      "id": "career/day-019/03-handover.md#L1-L7"
     }
   ]
 };

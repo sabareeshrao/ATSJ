@@ -1,0 +1,79 @@
+[
+  {
+    "id": 429,
+    "code": "Q0429",
+    "question": "Do you know about generics or generic classes?",
+    "answer": "Java generics let a class, interface or method declare type parameters. Page<T> is a generic class whose items are List<T>. Page<AcceptedSurvey> and Page<ManifestRowOutcome> reuse the same implementation with different compile-time element types; callers retrieve the appropriate type without explicit casts. Type arguments are reference types, so use Integer rather than int.",
+    "day": 19,
+    "step": 286,
+    "action": "D019-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+  },
+  {
+    "id": 2085,
+    "code": "Q2085",
+    "question": "What is a generic method, and how is it declared?",
+    "answer": "A generic method declares its own type parameter list before its return type, for example public static <T> Page<T> from(List<? extends T> source, int offset, int limit). The compiler can infer T from arguments and target context, or callers can explicitly write Page.<CharSequence>from(ids, 0, 1). The method type parameter is scoped to that method.",
+    "day": 19,
+    "step": 287,
+    "action": "D019-A03",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+  },
+  {
+    "id": 2086,
+    "code": "Q2086",
+    "question": "How do generic methods differ from generic classes?",
+    "answer": "A generic class declares a type parameter on the class, such as Page<T>, which determines instance members such as List<T> items. A generic method declares its own independent type parameter before the return type, such as static <T> Page<T> from(...). Generic methods can also occur in non-generic classes and may infer type arguments independently on each call.",
+    "day": 19,
+    "step": 287,
+    "action": "D019-A03",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+  },
+  {
+    "id": 2087,
+    "code": "Q2087",
+    "question": "Can a static method use a class-level generic type parameter?",
+    "answer": "A static method cannot directly refer to the class-level T of Page<T>, because static members belong to the shared class rather than an instance parameterized with a particular type. Declare a method-level <T> before the return type, as in public static <T> Page<T> from(...). This is a separate type parameter even if it has the same name.",
+    "day": 19,
+    "step": 287,
+    "action": "D019-A03",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+  },
+  {
+    "id": 2078,
+    "code": "Q2078",
+    "question": "What is a wildcard in Java Generics?",
+    "answer": "A wildcard ? represents an unknown type argument. List<?> means a list with an unknown element type; List<? extends T> restricts it to an unknown type compatible with T. Wildcards let a method accept related parameterized types even though List<String> is not a subtype of List<CharSequence>. The Page factory uses a producer wildcard and does not insert elements into its input.",
+    "day": 19,
+    "step": 290,
+    "action": "D019-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+  },
+  {
+    "id": 2080,
+    "code": "Q2080",
+    "question": "What does ? extends T mean in Java Generics?",
+    "answer": "? extends T is an upper-bounded wildcard: the unknown element type is T or a subtype of T. You can safely read an element as T but cannot generally add an arbitrary T, because the captured type may be narrower. Page.<CharSequence>from(List<String>, ...) initially failed with List<T>; the corrected List<? extends T> consumes strings and returns a typed Page<CharSequence> without unchecked casts.",
+    "day": 19,
+    "step": 290,
+    "action": "D019-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java"
+  },
+  {
+    "id": 2074,
+    "code": "Q2074",
+    "question": "What is type erasure in Java Generics?",
+    "answer": "Java implements most generics through type erasure: the compiler enforces type arguments, then erases type parameters to their bounds (Object for unbounded T), inserting casts or bridge methods where necessary. A verified Page<String>/Page<Integer> getClass comparison returned true; both share the same runtime implementation class. This does not mean all generic metadata is absent: generic declaration signatures may still be retained for reflection.",
+    "day": 19,
+    "step": 291,
+    "action": "D019-A07",
+    "status": "introduced",
+    "evidence": "career/day-019/setup/02-corrected-probe.sh"
+  }
+]

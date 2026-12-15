@@ -197,6 +197,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 298,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -280,6 +285,11 @@
           "day": 18,
           "step": 276,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 298,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -1009,6 +1019,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 298,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -1154,6 +1169,11 @@
           "day": 18,
           "step": 277,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 298,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -1174,6 +1194,11 @@
           "day": 18,
           "step": 276,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 299,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -1229,6 +1254,11 @@
           "day": 18,
           "step": 277,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 300,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -1244,6 +1274,11 @@
           "day": 18,
           "step": 279,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 19,
+          "step": 300,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     },
@@ -1259,6 +1294,51 @@
           "day": 18,
           "step": 281,
           "path": "career/day-018/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0087",
+      "day": 19,
+      "category": "Core Java",
+      "name": "Define a reusable parameterized class and generic static factory",
+      "step": 286,
+      "proof": "Explain class versus method type parameters, inference and explicit type arguments; produce typed pages without explicit casts; demonstrate runtime class equivalence under erasure.",
+      "evidence": [
+        {
+          "day": 19,
+          "step": 291,
+          "path": "career/day-019/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0088",
+      "day": 19,
+      "category": "Core Java",
+      "name": "Use producer-bounded wildcards without unsafe casts",
+      "step": 290,
+      "proof": "Reproduce invariant subtype-list compilation error, correct with List<? extends T>, distinguish read compatibility from generic invariance and verify typed reads.",
+      "evidence": [
+        {
+          "day": 19,
+          "step": 291,
+          "path": "career/day-019/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0089",
+      "day": 19,
+      "category": "Development",
+      "name": "Implement overflow-safe immutable typed review windows",
+      "step": 287,
+      "proof": "Validate offset and limit boundaries, protect addition overflow, preserve shallow snapshot order/metadata and apply the same typed utility to accepted surveys and diagnostic outcomes.",
+      "evidence": [
+        {
+          "day": 19,
+          "step": 298,
+          "path": "career/day-019/VERIFICATION.md"
         }
       ]
     }
@@ -1518,6 +1598,22 @@
         "Outlook"
       ],
       "task": "Independently package and inspect the archive, prove missing Main-Class and correction, inspect exact class entries, run from a different cwd and verify test gating."
+    },
+    {
+      "day": 19,
+      "achievement": "Reusable generic Page<T>, producer wildcard, immutable bounded review windows for both survey and diagnostic lists.",
+      "next": "Comparator-based ordering and generic comparison bounds",
+      "reference": "21 new assertions, 251 total; invariant compiler error corrected; exact 34 production class entries; both CLI launches",
+      "tech": [
+        "Java",
+        "Generics",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently reproduce and correct the wildcard diagnostic, verify page boundaries and immutability with your own list, and review actual manifest pages."
     }
   ],
   "technologies": [

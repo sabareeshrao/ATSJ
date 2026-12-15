@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 158 introduced, 2150 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 165 introduced, 2143 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -272,3 +272,15 @@ Shared answer: Q2099/Q2100.
 | Q0968 | Have you created a JAR file before? | 276 | Introduced; practice pending |
 | Q2238 | What does the Main-Class manifest attribute do in an executable JAR? | 278 | Introduced; practice pending |
 | Q1870 | Your Application works in the IDE but fails when executed using java -jar on the same machine. What would you investigate? | 281 | Introduced; practice pending |
+
+## Day 019
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0429 | Do you know about generics or generic classes? | 286 | Introduced; practice pending |
+| Q2085 | What is a generic method, and how is it declared? | 287 | Introduced; practice pending |
+| Q2086 | How do generic methods differ from generic classes? | 287 | Introduced; practice pending |
+| Q2087 | Can a static method use a class-level generic type parameter? | 287 | Introduced; practice pending |
+| Q2078 | What is a wildcard in Java Generics? | 290 | Introduced; practice pending |
+| Q2080 | What does ? extends T mean in Java Generics? | 290 | Introduced; practice pending |
+| Q2074 | What is type erasure in Java Generics? | 291 | Introduced; practice pending |

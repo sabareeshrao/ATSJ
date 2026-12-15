@@ -63,3 +63,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 018
 
 21 observed Linux command responses. Plain archive explicit classpath launch, missing Main-Class failure and corrected executable launch, failed test gating, 230 prior assertions, five archive checks, relative/absolute external input paths and CLI boundaries verified. [Actual outputs](../career/day-018/VERIFICATION.md).
+
+## Day 019
+
+14 observed Linux command responses. Invariant generic argument compile failure and producer wildcard correction, runtime class comparison, actual survey and diagnostic review, 21 new assertions (251 total), old and new JAR launches and 34 production classes verified. [Actual outputs](../career/day-019/VERIFICATION.md).

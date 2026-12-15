@@ -3,3 +3,7 @@
 - 18 substantive steps (267–284), 5 newly introduced original questions, 3 distinct competencies, 7 English-only exact-step communications. Stable IDs and all Java sources unchanged; only append to Makefile.
 - 21 observed Linux command responses; actual missing Main-Class launch defect reproduced and corrected, negative test gate verified, full 230 prior assertions and parser probe revalidated before package. Actual 32 production class entries, 5 archive checks, external cwd relative error / absolute success, CLI usage/header/empty responses. Mixed import 11/4/7, 37 images. M06 evidence extended, seven total verified items unchanged; M11 remains planned.
 - Local GNU Make/POSIX shell and installed JDK 21 only; generated JAR is not committed, signed, byte-reproducibility certified or deployed. Native Windows/IDE and browser/mobile visual checks not performed; DOM-double navigation and communication tests, JS syntax and registry checks run locally. Learner assessment pending.
+
+## Day 019 preflight re-audit
+
+Main commit d950fee423c73448c69c05f5f73ae6a5f46598fc and both deployment workflows verified successful. All 219 locally present tracked file hashes matched main. Navigation/communications/bug checks passed at all 284 prior steps. Clean test-gated Make package re-executed, 230 assertions and parser probe passed, exit 0; original JAR returned 11 attempted, 4 accepted, 7 rejected, registry size 4 and 37 images. No unfinished Day 18 acceptance item.

@@ -2554,5 +2554,167 @@
     "day": 18,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Design one type-safe review page for two distinct domain lists",
+    "step": 285,
+    "path": "career/day-019/01-contract.md",
+    "day": 19,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare the generic Page class and immutable typed state",
+    "step": 286,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
+    "day": 19,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement the initial generic static factory and overflow-safe slice bounds",
+    "step": 287,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
+    "day": 19,
+    "time": "09:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write a compile-time probe for a subtype-list producer contract",
+    "step": 288,
+    "path": "career/project/packaged/fixtures/generics/PageVarianceProbe.java",
+    "day": 19,
+    "time": "10:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce the invariant generic argument compiler failure",
+    "step": 289,
+    "path": "career/day-019/setup/01-invariance-probe.sh",
+    "day": 19,
+    "time": "10:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct the source parameter with a producer-bound wildcard",
+    "step": 290,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/Page.java",
+    "day": 19,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Recompile the same probe and observe generic type erasure",
+    "step": 291,
+    "path": "career/day-019/setup/02-corrected-probe.sh",
+    "day": 19,
+    "time": "11:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Page actual accepted-survey snapshots without changing registry behavior",
+    "step": 292,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java",
+    "day": 19,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Reuse the same generic page for ordered manifest row diagnostics",
+    "step": 293,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/SurveyReviewDemo.java",
+    "day": 19,
+    "time": "13:25",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute both domain review pages against the actual mixed manifest",
+    "step": 294,
+    "path": "career/day-019/setup/03-review-demo.sh",
+    "day": 19,
+    "time": "13:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test offset, limit, metadata and integer-overflow boundaries",
+    "step": 295,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java",
+    "day": 19,
+    "time": "14:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test immutable snapshots, producer variance and real domain integration",
+    "step": 296,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/PageTest.java",
+    "day": 19,
+    "time": "14:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the new PageTest in the existing regression build",
+    "step": 297,
+    "path": "career/project/Makefile",
+    "day": 19,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the 21 focused generic page checks",
+    "step": 298,
+    "path": "career/day-019/setup/04-page-test.sh",
+    "day": 19,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Clean-build the complete expanded suite and package the application",
+    "step": 299,
+    "path": "career/day-019/setup/05-package-regression.sh",
+    "day": 19,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Revalidate the original JAR entry point, new review main and exact archive payload",
+    "step": 300,
+    "path": "career/day-019/setup/06-artifact-launch.sh",
+    "day": 19,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice generic type contracts and review windows independently",
+    "step": 301,
+    "path": "career/day-019/02-practice.md",
+    "day": 19,
+    "time": "16:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record generic utility acceptance and prepare comparator-based review ordering",
+    "step": 302,
+    "path": "career/day-019/03-handover.md",
+    "day": 19,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

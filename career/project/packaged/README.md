@@ -36,3 +36,13 @@ From `career/project`, with JDK 21 and GNU Make in a POSIX environment:
 - Generated build/ is ignored by Git. This is a local runnable archive, not an installer, signed release, byte-for-byte reproducible artifact or deployed service. No dependency manager or Spring Boot runtime yet.
 
 [Day 018 actual build, archive and launch evidence](../../day-018/VERIFICATION.md).
+
+## Day 019 reusable type-safe review pages
+
+`com.atsj.survey.util.Page<T>` exposes immutable shallow page slices of a typed source list. The static factory accepts `List<? extends T>` (producer), zero-based offset in [0,total] and a positive limit. It uses bounded arithmetic and a copied selected list, rejects invalid bounds/null source and selected null elements, and maintains total/next-offset metadata. It is local list pagination, not concurrency-safe database pagination.
+
+Run the new review demonstration after clean compile from career/project:
+`java -cp build/packaged/main com.atsj.survey.cli.SurveyReviewDemo packaged/fixtures/manifest/mixed.tsv`.
+It pages the existing accepted-survey snapshot and the existing manifest diagnostic outcomes independently, without mutating the store. The original executable JAR entry point remains ManifestImportDemo; the review demo can also be invoked via `java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo ...`.
+
+The normal Make test list adds PageTest (21 checks plus 230 previous assertions). The isolated variance probe lives in fixtures/generics and is not shipped in the JAR. See [Day 019 execution evidence](../../day-019/VERIFICATION.md).
