@@ -12,10 +12,11 @@
 | 008 | Published | Variable-arity methods, fixed-arity precedence and batch API convenience | 14 | 100–113 | 4 | Not assessed |
 | 009 | Published | Enums and controlled source categories | 14 | 114–127 | 5 | Not assessed |
 | 010 | Published | Switch statements, switch expressions and enum-driven routing | 14 | 128–141 | 7 | Not assessed |
-| 011 | Planned | Package organization and domain/service responsibilities | — | — | — | Not started |
-| 012–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 011 | Published | Package organization and domain/service responsibilities | 19 | 142–160 | 5 | Not assessed |
+| 012 | Planned | Structured exception handling and error contracts | — | — | — | Not started |
+| 013–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 10. Original questions: 2308. Introduced: 100. Unmapped: 2208. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 11. Original questions: 2308. Introduced: 105. Unmapped: 2203. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -33,6 +34,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 008 | 4 | 3 | 1 | 8 |
 | 009 | 4 | 3 | 1 | 8 |
 | 010 | 6 | 2 | 1 | 9 |
+| 011 | 7 | 2 | 1 | 10 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -44,7 +46,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 141 substantive actions / 141 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 160 substantive actions / 160 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -53,3 +55,5 @@ The first 112 replay events were consolidated into 56 substantive actions. Curre
 ## Overall roadmap
 
 [Interactive product roadmap](https://sabareeshrao.github.io/ATSJ/roadmap/) · [Provisional phase ranges and milestone acceptance criteria](PRODUCT_ROADMAP.md). Published days are separate from verified product milestones and learner assessment.
+
+[Day 011](career/day-011/README.md) · [Actual execution evidence](career/day-011/VERIFICATION.md).

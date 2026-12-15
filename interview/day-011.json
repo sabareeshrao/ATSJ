@@ -1,0 +1,57 @@
+[
+  {
+    "id": 92,
+    "code": "Q0092",
+    "question": "Can you tell me the use case of packages? Why do we use them?",
+    "answer": "Packages organize related types, provide distinct namespaces and support package-level access boundaries. In ATSJ, survey domain types live separately from service orchestration and CLI. Packages alone do not enforce all architectural dependency rules.",
+    "day": 11,
+    "step": 142,
+    "action": "D011-A01",
+    "status": "introduced",
+    "evidence": "career/day-011/01-contract.md"
+  },
+  {
+    "id": 89,
+    "code": "Q0089",
+    "question": "In a complex project, how would you structure your Packages for maximum efficiency and maintainability?",
+    "answer": "Group cohesive types by responsibilities; choose stable lower-case namespaces, keep public APIs narrow and internal helpers package-private, and keep dependencies directed from clients to services to domain. Separate source and test roots while preserving package identity.",
+    "day": 11,
+    "step": 142,
+    "action": "D011-A01",
+    "status": "introduced",
+    "evidence": "career/day-011/01-contract.md"
+  },
+  {
+    "id": 85,
+    "code": "Q0085",
+    "question": "What are the best practices for naming Java Packages?",
+    "answer": "Use lower-case package segments, conventionally a reversed domain or stable organization prefix followed by project and feature/responsibility. For example, com.atsj.survey.domain. Align source directories with names under the source root; package declarations determine type identity.",
+    "day": 11,
+    "step": 143,
+    "action": "D011-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java"
+  },
+  {
+    "id": 2236,
+    "code": "Q2236",
+    "question": "How do you specify a classpath when compiling and running Java code from the command line?",
+    "answer": "Use javac -cp <root-or-jar-list> -d <output-root> <sources> when compiling and java -cp <output-root> <fully.qualified.MainClass> when running. The classpath root is above the package hierarchy; use the OS path separator for multiple entries. The verified Day 011 compiler is invoked through its JDK module.",
+    "day": 11,
+    "step": 155,
+    "action": "D011-A14",
+    "status": "introduced",
+    "evidence": "career/day-011/setup/03-run-packaged.ps1"
+  },
+  {
+    "id": 93,
+    "code": "Q0093",
+    "question": "What happens if two packages have the same class name?",
+    "answer": "Types in distinct named packages have distinct fully qualified names even when their simple names match. Importing both with the same simple name conflicts; use fully qualified names, or import one and fully qualify the other. They are distinct types.",
+    "day": 11,
+    "step": 159,
+    "action": "D011-A18",
+    "status": "introduced",
+    "evidence": "career/day-011/02-practice.md"
+  }
+]

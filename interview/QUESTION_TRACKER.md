@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 100 introduced, 2208 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 105 introduced, 2203 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -166,3 +166,13 @@ Day 006 shared answer: Q0218/Q0219.
 Day 007 shared answer: Q0142/Q0144/Q2055.
 
 Day 009 shared answer: Q0242/Q2072.
+
+## Day 011
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0092 | Can you tell me the use case of packages? Why do we use them? | 142 | Introduced; practice pending |
+| Q0089 | In a complex project, how would you structure your Packages for maximum efficiency and maintainability? | 142 | Introduced; practice pending |
+| Q0085 | What are the best practices for naming Java Packages? | 143 | Introduced; practice pending |
+| Q2236 | How do you specify a classpath when compiling and running Java code from the command line? | 155 | Introduced; practice pending |
+| Q0093 | What happens if two packages have the same class name? | 159 | Introduced; practice pending |

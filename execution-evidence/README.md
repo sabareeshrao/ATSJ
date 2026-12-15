@@ -31,3 +31,7 @@ Twelve observed Linux command responses including the incompatible enum-argument
 ## Day 010
 
 Nine observed commands, one semantic failure and one compiler failure, verified corrections and 12 new assertions. Earlier full suites not rerun. [Evidence](../career/day-010/VERIFICATION.md).
+
+## Day 011
+
+Compiler module available (standalone javac executable absent); Linux OpenJDK 21.0.13.1. Two isolated compiler errors and verified public-client correction. Eleven new integration assertions plus 94 historical checks across all eight earlier test programs. [Actual outputs](../career/day-011/VERIFICATION.md).

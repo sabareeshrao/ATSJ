@@ -39,7 +39,14 @@
       "category": "Environment",
       "name": "Compile and run a class using a classpath",
       "step": 12,
-      "proof": "Run javac and java -cp independently."
+      "proof": "Run javac and java -cp independently.",
+      "evidence": [
+        {
+          "day": 11,
+          "step": 155,
+          "path": "career/day-011/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0006",
@@ -47,7 +54,14 @@
       "category": "Debugging & QA",
       "name": "Diagnose a class-name or classpath error",
       "step": 13,
-      "proof": "Reproduce and correct a launcher failure."
+      "proof": "Reproduce and correct a launcher failure.",
+      "evidence": [
+        {
+          "day": 11,
+          "step": 152,
+          "path": "career/day-011/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0007",
@@ -182,7 +196,14 @@
       "category": "Debugging & QA",
       "name": "Write and execute regression and boundary checks",
       "step": 40,
-      "proof": "Add and run an independent non-finite coordinate test."
+      "proof": "Add and run an independent non-finite coordinate test.",
+      "evidence": [
+        {
+          "day": 11,
+          "step": 157,
+          "path": "career/day-011/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0023",
@@ -408,7 +429,14 @@
       "category": "Development",
       "name": "Enforce domain invariants through a validated factory",
       "step": 72,
-      "proof": "Demonstrate that invalid raw input cannot create an accepted object through from()."
+      "proof": "Demonstrate that invalid raw input cannot create an accepted object through from().",
+      "evidence": [
+        {
+          "day": 11,
+          "step": 145,
+          "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java"
+        }
+      ]
     },
     {
       "id": "SK-0043",
@@ -580,7 +608,14 @@
       "category": "Development",
       "name": "Introduce a typed domain API without breaking a legacy contract",
       "step": 119,
-      "proof": "Trace typed calls, adapter reuse, source null guard, output type and old free-text compatibility."
+      "proof": "Trace typed calls, adapter reuse, source null guard, output type and old free-text compatibility.",
+      "evidence": [
+        {
+          "day": 11,
+          "step": 147,
+          "path": "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java"
+        }
+      ]
     },
     {
       "id": "SK-0058",
@@ -612,7 +647,38 @@
       "category": "Development",
       "name": "Encode and test source-specific routing policy",
       "step": 138,
-      "proof": "Verify route labels, boundary priorities and parity with earlier implementation."
+      "proof": "Verify route labels, boundary priorities and parity with earlier implementation.",
+      "evidence": [
+        {
+          "day": 11,
+          "step": 157,
+          "path": "career/day-011/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0062",
+      "day": 11,
+      "category": "Development",
+      "name": "Organize named packages and select explicit imports",
+      "step": 143,
+      "proof": "Explain namespace identity, source-root layout, same-package name resolution and qualified types."
+    },
+    {
+      "id": "SK-0063",
+      "day": 11,
+      "category": "Development",
+      "name": "Separate domain, service and CLI responsibilities",
+      "step": 147,
+      "proof": "Trace the packaged dependency direction and preserve legacy source history."
+    },
+    {
+      "id": "SK-0064",
+      "day": 11,
+      "category": "Development",
+      "name": "Enforce package-private implementation boundaries",
+      "step": 153,
+      "proof": "Reproduce a cross-package access diagnostic; compile and use the public routing facade."
     }
   ],
   "reviews": [
@@ -755,6 +821,20 @@
         "Outlook"
       ],
       "task": "Reproduce fall-through and incomplete switch; correct and verify independently."
+    },
+    {
+      "day": 11,
+      "achievement": "Packaged domain, service and CLI; public routing facade with internal policy. 11 new and 94 historical checks passed.",
+      "next": "Structured exception handling and error contracts",
+      "reference": "Two compiler diagnostics and verified corrected client; 105 assertions in this reference run",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Create temporary named types, predict and reproduce import/visibility diagnostics, correct client and run the routing tests."
     }
   ],
   "technologies": [

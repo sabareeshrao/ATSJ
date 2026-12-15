@@ -1123,6 +1123,126 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Both routing defects are verified fixed. Twelve new assertions passed. The route policy returns labels only; independent practice is pending.",
       "to": "Engineering team",
       "relatedAction": "Record verified route policy delivery"
+    },
+    {
+      "id": "COM-090",
+      "day": 11,
+      "step": 142,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up",
+      "body": "Preserve the historical default-package project. Introduce a packaged domain, service and CLI slice with a public routing boundary; no broker integration.",
+      "to": "Engineering team",
+      "relatedAction": "Define package boundaries and preserve the previous implementation"
+    },
+    {
+      "id": "COM-091",
+      "day": 11,
+      "step": 142,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-011 acceptance criteria",
+      "body": "Keep all route labels and thresholds unchanged. Route decisions must carry survey identity, queue and priority. Reject invalid input before routing.",
+      "to": "Engineering team",
+      "relatedAction": "Define package boundaries and preserve the previous implementation"
+    },
+    {
+      "id": "COM-092",
+      "day": 11,
+      "step": 147,
+      "time": "11:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Dependency review",
+      "body": "Domain types must not import the service or CLI packages. Preparation services should depend on the validated domain; use explicit imports across package boundaries.",
+      "to": "Engineering team",
+      "relatedAction": "Move preparation orchestration behind explicit domain imports"
+    },
+    {
+      "id": "COM-093",
+      "day": 11,
+      "step": 148,
+      "time": "11:25",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Public API review",
+      "body": "Keep the packaged RoutePolicy package-private. Give callers a public RoutingService that accepts a typed submission and returns a route decision.",
+      "to": "Engineering team",
+      "relatedAction": "Restrict routing rules to the service package"
+    },
+    {
+      "id": "COM-094",
+      "day": 11,
+      "step": 152,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "BUG-011-A — Missing import reproduced",
+      "body": "The isolated CLI fixture fails with cannot find symbol for SourceCategory. Keep the fixture and verify the corrected client resolves the type.",
+      "to": "Engineering team",
+      "relatedAction": "Compile the packaged dependencies and reproduce the missing import"
+    },
+    {
+      "id": "COM-095",
+      "day": 11,
+      "step": 153,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "BUG-011-B — Internal policy access rejected",
+      "body": "The compiler rejects the direct RoutePolicy import and access outside the service package. The correction must use the facade, not widen the helper visibility.",
+      "to": "Engineering team",
+      "relatedAction": "Prove that imports cannot bypass package-private access"
+    },
+    {
+      "id": "COM-096",
+      "day": 11,
+      "step": 155,
+      "time": "14:45",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Both negative fixtures have verified correction paths",
+      "body": "PackageDemo compiled and printed SUR-701 | BULK | HIGH and MANUAL. The missing import and attempted internal access are corrected through the new client.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and run the client using its fully qualified main class"
+    },
+    {
+      "id": "COM-097",
+      "day": 11,
+      "step": 157,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Packaged integration results",
+      "body": "All eleven integration checks passed, including three routes, threshold boundaries, survey identity, same-package access and invalid inputs.",
+      "to": "Engineering team",
+      "relatedAction": "Run all eleven packaged integration checks"
+    },
+    {
+      "id": "COM-098",
+      "day": 11,
+      "step": 158,
+      "time": "15:55",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Historical regression complete",
+      "body": "All eight original test programs ran successfully, 94 checks total. New and old output roots remain separate.",
+      "to": "Engineering team",
+      "relatedAction": "Re-run all eight historical test programs without changing their sources"
+    },
+    {
+      "id": "COM-099",
+      "day": 11,
+      "step": 160,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 011 status — ATSJ-011",
+      "body": "Packaged domain, services and CLI delivered. Eleven new plus 94 historical checks passed; two negative fixtures retained and corrected client verified. Build tooling remains outstanding; learner practice pending.",
+      "to": "Engineering team",
+      "relatedAction": "Record package-boundary delivery and the next engineering dependency"
     }
   ],
   "defects": [
@@ -1213,6 +1333,22 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 134,
       "verifiedAt": 137,
       "proof": "RouteDemo compiled and printed every route"
+    },
+    {
+      "id": "BUG-011-A",
+      "title": "Missing cross-package SourceCategory import",
+      "day": 11,
+      "opened": 152,
+      "verifiedAt": 155,
+      "proof": "PackageDemo compiled and printed SUR-701 | BULK | HIGH and MANUAL after explicit imports"
+    },
+    {
+      "id": "BUG-011-B",
+      "title": "CLI attempted package-private RoutePolicy access",
+      "day": 11,
+      "opened": 153,
+      "verifiedAt": 155,
+      "proof": "PackageDemo compiled and ran via the public RoutingService facade; internal policy remains package-private"
     }
   ]
 };

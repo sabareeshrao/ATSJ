@@ -21,11 +21,11 @@ Independent Java software project and graduate-to-engineer learning journey.
 - [Interactive tracker](https://sabareeshrao.github.io/ATSJ/tracker/)
 - [Earlier application preview](https://sabareeshrao.github.io/ATSJ/preview/)
 
-Progress: 10 published days / provisional 750-day curriculum; 141 actions, 141 replay steps; 100 of 2,308 original interview questions introduced; learner mastery not assessed.
+Progress: 11 published days / provisional 750-day curriculum; 160 actions, 160 replay steps; 105 of 2,308 original interview questions introduced; learner mastery not assessed.
 
-The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–010 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
+The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–011 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
 
-The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all ten days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
+The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all eleven days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
 
 My Experience is accessible beside Tracker and at each day-end. Personal skill levels are stored in this browser, separately from curriculum coverage. Download a JSON backup for portability.
 
@@ -43,3 +43,5 @@ Beginner-first mentor walkthroughs: [instruction audit](MENTOR_INSTRUCTION_AUDIT
 
 - [Day 010](career/day-010/README.md)
 - [Bug lifecycle status](communications/BUG_STATUS.md)
+
+- [Day 011](career/day-011/README.md)

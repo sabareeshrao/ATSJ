@@ -4668,6 +4668,515 @@ window.ATSJ_DEMO={
     "day": 10,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D011-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Package organization",
+    "path": "career/day-011/01-contract.md",
+    "title": "Define package boundaries and preserve the previous implementation",
+    "body": "# ATSJ-011 — Package organization\nPreserve the flat source tree for Days 001–010.\nIntroduce a parallel evolution at career/project/packaged.\nDomain owns survey data, validation and typed submissions.\nService owns preparation and routing orchestration; CLI calls public service APIs.\nKeep RoutePolicy internal to the service package.\nPreserve all previous route and validation behavior.\nUse separate main and test roots; build tooling is a later milestone dependency.",
+    "te": "నిన్న enum ఆధారంగా survey కి ఏ route, ఏ priority ఇవ్వాలో నిర్ణయించాం. కానీ ఇప్పటివరకు అన్ని Java classes ఒకే unnamed package లో ఉన్నాయి. చిన్న project కి అది సరిపోతుంది; classes పెరిగినప్పుడు ఏది data model, ఏది validation, ఏది processing decision అని గుర్తించడం కష్టమవుతుంది. ఈరోజు కొత్త feature కోసం logic మొత్తం మళ్లీ రాయడం కాదు; ఇప్పటికే పనిచేసే code ని బాధ్యతల ఆధారంగా organize చేసి, దాని మీద కొత్త routing entry point నిర్మిద్దాం.\n\n```text\nraw SurveyRecord\n    -> validated AcceptedSurvey\n    -> TypedSubmission\n    -> RoutingService\n    -> RouteDecision\n```\n\nమూడు boundaries పెట్టుకుందాం. `domain` లో survey metadata, validation, accepted models, enum ఉంటాయి. `service` లో preparation, routing orchestration ఉంటాయి. `cli` లో main method, console output మాత్రమే. Domain కి CLI గురించి తెలియాల్సిన అవసరం లేదు. Dependency ఒక దిశలో ఉంటుంది: CLI → service → domain. ఇది packages మాత్రమే ఇచ్చే automatic architecture guarantee కాదు; imports ఎలా వాడుతున్నామో review చేయాలి.\n\nHistorical `career/project/src` untouched. కొత్త `career/project/packaged/src/main/java` tree లో evolution చేస్తాం. Tests వేరే `src/test/java` లో ఉంచుతాం. పాత day తెరిస్తే పాత source 그대로 కనిపించాలి. Build tool ఇంకా లేదు; milestone M06 మొత్తం complete అని mark చేయం. Day చివరికి real compilation, errors, regression outputs ద్వారా package boundary evidence చూస్తాం.",
+    "qs": [
+      [
+        92,
+        "Packages organize related types, provide distinct namespaces and support package-level access boundaries. In ATSJ, survey domain types live separately from service orchestration and CLI. Packages alone do not enforce all architectural dependency rules."
+      ],
+      [
+        89,
+        "Group cohesive types by responsibilities; choose stable lower-case namespaces, keep public APIs narrow and internal helpers package-private, and keep dependencies directed from clients to services to domain. Separate source and test roots while preserving package identity."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 142,
+    "day": 11,
+    "screen": "Workspace / 01-contract.md",
+    "questions": [
+      {
+        "id": 92,
+        "code": "Q0092",
+        "question": "Can you tell me the use case of packages? Why do we use them?",
+        "answer": "Packages organize related types, provide distinct namespaces and support package-level access boundaries. In ATSJ, survey domain types live separately from service orchestration and CLI. Packages alone do not enforce all architectural dependency rules.",
+        "day": 11,
+        "step": 142,
+        "action": "D011-A01",
+        "status": "introduced",
+        "evidence": "career/day-011/01-contract.md"
+      },
+      {
+        "id": 89,
+        "code": "Q0089",
+        "question": "In a complex project, how would you structure your Packages for maximum efficiency and maintainability?",
+        "answer": "Group cohesive types by responsibilities; choose stable lower-case namespaces, keep public APIs narrow and internal helpers package-private, and keep dependencies directed from clients to services to domain. Separate source and test roots while preserving package identity.",
+        "day": 11,
+        "step": 142,
+        "action": "D011-A01",
+        "status": "introduced",
+        "evidence": "career/day-011/01-contract.md"
+      }
+    ]
+  },
+  "D011-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Package organization",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java",
+    "title": "Give the existing enum a named package",
+    "body": "package com.atsj.survey.domain;\n\npublic enum SourceCategory {\n    MANUAL(\"Manual entry\"),\n    IMPORT(\"File import\"),\n    PARTNER(\"Partner feed\");\n\n    private final String label;\n\n    SourceCategory(String label) {\n        this.label = label;\n    }\n    public String getLabel() { return label; }\n\n    public static SourceCategory fromExternal(String text) {\n        if (text == null || text.isBlank()) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        try {\n            return SourceCategory.valueOf(text);\n        } catch (IllegalArgumentException e) {\n            throw new IllegalArgumentException(\"UNKNOWN_SOURCE\", e);\n        }\n    }\n}",
+    "te": "Day 009 లో నేర్చుకున్న `SourceCategory` enum ని ఇప్పుడు కొత్త package కి తీసుకెళ్తున్నాం. ముఖ్యమైన మార్పు class పైన ఉన్న మొదటి line మాత్రమే.\n\n```java\npackage com.atsj.survey.domain;\n```\n\n`package` Java keyword. తర్వాత dots తో విడిపోయే names logical namespace ని సూచిస్తాయి. చివర semicolon declaration ముగిసిందని చెబుతుంది. `com.atsj` project namespace; `survey` feature; `domain` responsibility. ఈ name ownership convention మాత్రమే, internet URL కాదు. Java package declaration comments తప్ప imports, type declarations కంటే ముందుంటుంది.\n\nమన source root `src/main/java` దృష్టిలో ఈ package path:\n\n```text\ncom/atsj/survey/domain/SourceCategory.java\n```\n\nPackage మరియు directory ఒకే concept కాదు; declaration type identity ని నిర్ణయిస్తుంది, directory convention tools కి locate చేయడం సులభం చేస్తుంది. Compiler `-d` తో package hierarchy లో .class సృష్టిస్తుంది. ఈ కొత్త enum యొక్క fully qualified name `com.atsj.survey.domain.SourceCategory`. గత unnamed-package enum కి ఇది వేరే type; వాటిని ఒక method argument లో interchangeable అనుకోకూడదు.\n\n`MANUAL`, `IMPORT`, `PARTNER`, label, strict `fromExternal` parser ఏదీ మార్చడం లేదు. Unknown text ఇప్పటికీ UNKNOWN_SOURCE. Next raw record ని ఇదే domain boundary లోకి తీసుకెళ్లి same-package references ఎలా పనిచేస్తాయో గమనిద్దాం.",
+    "qs": [
+      [
+        85,
+        "Use lower-case package segments, conventionally a reversed domain or stable organization prefix followed by project and feature/responsibility. For example, com.atsj.survey.domain. Align source directories with names under the source root; package declarations determine type identity."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 143,
+    "day": 11,
+    "screen": "IntelliJ IDEA / SourceCategory.java",
+    "questions": [
+      {
+        "id": 85,
+        "code": "Q0085",
+        "question": "What are the best practices for naming Java Packages?",
+        "answer": "Use lower-case package segments, conventionally a reversed domain or stable organization prefix followed by project and feature/responsibility. For example, com.atsj.survey.domain. Align source directories with names under the source root; package declarations determine type identity.",
+        "day": 11,
+        "step": 143,
+        "action": "D011-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java"
+      }
+    ]
+  },
+  "D011-A03": {
+    "time": "09:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Domain boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java",
+    "title": "Migrate record data and its domain validation dependencies",
+    "body": "package com.atsj.survey.domain;\n\npublic class SurveyRecord {\n    public final String id;\n    public final int count;\n    public final long bytes;\n    public final double latitude;\n    public final double longitude;\n\n    public SurveyRecord(String id, int count, long bytes, double latitude, double longitude) {\n        this.id = id;\n        this.count = count;\n        this.bytes = bytes;\n        this.latitude = latitude;\n        this.longitude = longitude;\n    }\n}",
+    "te": "ఇప్పుడు enum ఒక్కటే package లో ఉండడం సరిపోదు. `SurveyRecord` raw input, `SurveyValidator` numeric checks, `FullSurveyBatch` record status, `BatchResult` batch summary — ఇవన్నీ survey domain లో ఉండాలి. ఈ action లో నాలుగు files కి ఒకే package declaration జోడిస్తున్నాం. Editor ప్రస్తుత focus raw record; మిగిలిన మూడు companion files packaged domain folder లో ఉన్నాయి.\n\n```java\npackage com.atsj.survey.domain;\n\npublic class SurveyRecord {\n    public final String id;\n    public final int count;\n    // other metadata fields\n}\n```\n\nఇది illustration; పూర్తి file లో bytes, latitude, longitude, constructor కూడా ఉన్నాయి. Field types, constructor order, validation codes పాత lesson లాగే ఉంటాయి. `FullSurveyBatch.status(record)` లో `SurveyValidator.validate(...)` ని simple class name తో call చేస్తాం. రెండూ ఒకే package కాబట్టి explicit import రాయాల్సిన పని లేదు. Java same-package types ని resolve చేస్తుంది. `public` class other packages కి accessible; `final` field reassignment అడ్డుకుంటుంది కానీ valid data అని guarantee చేయదు.\n\nఉదాహరణ count 0 ఉన్న raw record constructor కి వెళ్తే raw data object తయారవుతుంది; validation call INVALID_COUNT ఇస్తుంది. అందుకే raw మరియు accepted state వేరు ఉంచే Day 006 contract ఇంకా అవసరం. ఈ migration లో numeric conditions ని touch చేయకపోవడం intentional; తర్వాత compilation మరియు historical suites ద్వారా behavior check చేస్తాం. Next accepted factory తన dependencies ని same package నుంచే ఎలా ఉపయోగిస్తుందో చూద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 144,
+    "day": 11,
+    "screen": "IntelliJ IDEA / SurveyRecord.java",
+    "questions": []
+  },
+  "D011-A04": {
+    "time": "10:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Domain boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "title": "Retain the validated factory within the domain package",
+    "body": "package com.atsj.survey.domain;\n\npublic final class AcceptedSurvey {\n    private final String id;\n    private final int count;\n    private final long bytes;\n    private final double latitude;\n    private final double longitude;\n\n    private AcceptedSurvey(SurveyRecord raw) {\n        String status = FullSurveyBatch.status(raw);\n        if (!status.equals(\"VALID\")) throw new IllegalArgumentException(status);\n        this.id = raw.id;\n        this.count = raw.count;\n        this.bytes = raw.bytes;\n        this.latitude = raw.latitude;\n        this.longitude = raw.longitude;\n    }\n    public static AcceptedSurvey from(SurveyRecord raw) {\n        return new AcceptedSurvey(raw);\n    }\n    public String getId() { return id; }\n    public int getCount() { return count; }\n    public long getBytes() { return bytes; }\n    public double getLatitude() { return latitude; }\n    public double getLongitude() { return longitude; }\n    public double averageBytes() { return SurveyValidator.averageBytes(count, bytes); }\n}",
+    "te": "Raw record domain లోకి వచ్చింది. ఇప్పుడు accepted state లోకి వెళ్లే boundary కూడా అక్కడే ఉండాలి. లేదంటే domain class validation కోసం service ని import చేసుకోవాల్సి వచ్చి dependency direction reverse అవుతుంది.\n\n```java\nprivate AcceptedSurvey(SurveyRecord raw) {\n    String status = FullSurveyBatch.status(raw);\n    if (!status.equals(\"VALID\")) throw new IllegalArgumentException(status);\n    // copy validated fields\n}\n```\n\nఈ code excerpt లో `FullSurveyBatch` same package class; import అవసరం లేదు. `private` constructor కాబట్టి same package లో ఉన్న ఇతర class కూడా దాన్ని direct గా call చేయలేదు; package-private కంటే private narrow. Existing public factory `AcceptedSurvey.from(raw)` మాత్రమే controlled entry. `new AcceptedSurvey(raw)` expression constructor run చేసి field assignments పూర్తి చేసిన తర్వాత reference return చేస్తుంది; exception వస్తే valid result రాదు.\n\nAcceptedSurvey లోని private final id, count, bytes, coordinates retained. Service కి direct raw fields కాకుండా `getId()`, `getCount()` వంటి public methods ఉపయోగించే అవకాశం ఉంది. Package introduce చేసినందుకు encapsulation తీసేయాల్సిన అవసరం లేదు. Java access control compiler check చేస్తుంది; developer responsibility మాత్రం ఏ method public గా expose చేయాలో నిర్ణయించడం.\n\nమనం ఇప్పుడు raw record count=100, bytes=400 అయితే VALID; factory snapshot count=100, average=4.0. count=0 అయితే constructor guard INVALID_COUNT throw చేస్తుంది. ఇది reasoning trace; actual new package tests తర్వాత వస్తాయి. Next source category తో accepted survey ని typed submission లో కలుపుదాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 145,
+    "day": 11,
+    "screen": "IntelliJ IDEA / AcceptedSurvey.java",
+    "questions": []
+  },
+  "D011-A05": {
+    "time": "10:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Domain boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java",
+    "title": "Keep typed and legacy submission values in the domain",
+    "body": "package com.atsj.survey.domain;\n\npublic final class TypedSubmission {\n    private final AcceptedSurvey survey;\n    private final SourceCategory source;\n\n    public TypedSubmission(AcceptedSurvey survey, SourceCategory source) {\n        if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        this.survey = survey;\n        this.source = source;\n    }\n    public AcceptedSurvey getSurvey() { return survey; }\n    public SourceCategory getSource() { return source; }\n}",
+    "te": "Day 007 లో String source తో `SurveySubmission`, Day 009 లో enum source తో `TypedSubmission` ఉన్నాయని గుర్తుంచుకోండి. ఇప్పుడు రెండూ same domain package కి migrate అవుతాయి. Legacy type ని delete చేయడం లేదు: batch adapter ఇంకా దాని contract మీద ఆధారపడుతోంది.\n\n```java\nprivate final AcceptedSurvey survey;\nprivate final SourceCategory source;\n```\n\nఇక్కడ fields రెండూ references. `AcceptedSurvey` validated metadata, `SourceCategory` allowed category. Constructor null survey ని MISSING_ACCEPTED_SURVEY, null source ని INVALID_SOURCE గా reject చేస్తుంది. `this.survey = survey` లో left side instance field, right side constructor parameter. Final field constructor లో initialize అయిన తర్వాత మరో reference తో replace చేయలేం. Public getters ద్వారా service చదవగలదు.\n\nSurveySubmission companion file లో source మాత్రం String. దాని constructor accepts nonblank text, పాత EMAIL ఉదాహరణ కూడా అలాగే ఉంటుంది. TypedSubmission మాత్రం enum required; కొత్త code raw external text ని `SourceCategory.fromExternal` ద్వారా convert చేస్తుంది. రెండు classes ఒక package లో ఉన్నా ఒకే type కావు. Domain level value contract preserve చేస్తున్నాం, conversion orchestration తర్వాత service లో ఉంటుంది.\n\nFor example raw SUR-701 → AcceptedSurvey → TypedSubmission(accepted, IMPORT). AcceptedSurvey validation లేకుండా typed submission తయారు చేయడానికి public constructor path లేదు, null కూడా reject అవుతుంది. Next మూడు preparation classes ని service package కి మార్చి same-domain classes ని explicit import చేయాల్సిన కొత్త syntax నేర్చుకుందాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 146,
+    "day": 11,
+    "screen": "IntelliJ IDEA / TypedSubmission.java",
+    "questions": []
+  },
+  "D011-A06": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Service boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java",
+    "title": "Move preparation orchestration behind explicit domain imports",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.SourceCategory;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.domain.SurveySubmission;\nimport com.atsj.survey.domain.TypedSubmission;\n\npublic final class TypedSubmissionService {\n    public static TypedSubmission[] prepareAll(SurveyRecord... records) {\n        return prepareAllFrom(SourceCategory.MANUAL, records);\n    }\n    public static TypedSubmission[] prepareAllFrom(SourceCategory source, SurveyRecord... records) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        SurveySubmission[] legacy = BatchSubmissionService.prepareAllFrom(source.name(), records);\n        TypedSubmission[] result = new TypedSubmission[legacy.length];\n        for (int i = 0; i < legacy.length; i++) {\n            result[i] = new TypedSubmission(legacy[i].getSurvey(), source);\n        }\n        return result;\n    }\n    public static TypedSubmission[] prepareExternal(String source, SurveyRecord... records) {\n        return prepareAllFrom(SourceCategory.fromExternal(source), records);\n    }\n}",
+    "te": "ఇప్పటివరకు same package లో direct names వాడాం. `SubmissionService`, `BatchSubmissionService`, `TypedSubmissionService` ఇప్పుడు service package కి వస్తాయి. Domain types వేరే namespace లో ఉన్నాయి కాబట్టి ఈసారి import declarations అవసరం.\n\n```java\npackage com.atsj.survey.service;\n\nimport com.atsj.survey.domain.SourceCategory;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.domain.SurveySubmission;\nimport com.atsj.survey.domain.TypedSubmission;\n```\n\n`import` అంటే ఆ fully qualified type ని ఈ source file లో short name తో refer చేయడానికి compiler కి సూచన. ఇది object create చేయదు, package code ని copy చేయదు, runtime dependency download కూడా చేయదు. Semicolon ప్రతి import ముగింపు. `java.lang` వంటి automatic imports కాకుండా మన project cross-package types explicit గా చేర్చడం readable. Wildcard import subpackages ని recursively import చేయదు.\n\nఇక్కడ main flow old logic నే ఉపయోగిస్తుంది. TypedSubmissionService కి SourceCategory.IMPORT, raw records వస్తే source.name() legacy String IMPORT అవుతుంది. `BatchSubmissionService.prepareAllFrom(...)` same service package లో ఉన్న method, అందుకే దానికి import లేదు. Returned SurveySubmission array ను loop చేసి typed objects గా convert చేస్తాం. Invalid raw record validation దగ్గరే exception; routing వరకు వెళ్లదు. Supporting SubmissionService, BatchSubmissionService files కూడా package/import-only migration.\n\nఈరోజు logic refactor తో behavior change కలపకుండా ఉంచుతున్నాం. అయితే dependency direction స్పష్టమైంది: service imports domain; domain service ని import చేయదు. Next route rules ను internal implementation గా restrict చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 147,
+    "day": 11,
+    "screen": "IntelliJ IDEA / TypedSubmissionService.java",
+    "questions": []
+  },
+  "D011-A07": {
+    "time": "11:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Service boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java",
+    "title": "Restrict routing rules to the service package",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.SourceCategory;\n\nfinal class RoutePolicy {\n    static String queue(SourceCategory source) {\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        return switch (source) {\n            case MANUAL -> \"REVIEW\";\n            case IMPORT -> \"BULK\";\n            case PARTNER -> \"PARTNER_CHECK\";\n        };\n    }\n    static String priority(SourceCategory source, int imageCount) {\n        if (imageCount <= 0) throw new IllegalArgumentException(\"INVALID_COUNT\");\n        if (source == null) throw new IllegalArgumentException(\"INVALID_SOURCE\");\n        return switch (source) {\n            case MANUAL, PARTNER -> \"NORMAL\";\n            case IMPORT -> {\n                if (imageCount >= 100) yield \"HIGH\";\n                yield \"NORMAL\";\n            }\n        };\n    }\n}",
+    "te": "Day 010 RoutePolicy లో three queue labels, IMPORT threshold, exhaustive switch expressions verify చేశాం. అదే code ఇప్పుడు service package లో ఉంటుంది. Main change accessibility.\n\n```java\npackage com.atsj.survey.service;\n\nimport com.atsj.survey.domain.SourceCategory;\n\nfinal class RoutePolicy {\n    static String queue(SourceCategory source) {\n        // existing rules\n    }\n}\n```\n\nఈ excerpt లో `public` లేదు. Top-level class ముందు access modifier లేకపోతే package-private: అదే exact package లో ఉన్న code name ని access చేయగలదు. `default class` అని keyword రాయము. `com.atsj.survey.cli` sibling package కాబట్టి access లేదు; same first three segments అంటే same package కాదు. Subpackage కి కూడా special privilege ఉండదు. `final` inheritance ని నిరోధిస్తుంది; అది access modifier కాదు.\n\nMethods కూడా static package-private. Rules MANUAL→REVIEW, IMPORT→BULK, PARTNER→PARTNER_CHECK; IMPORT count >=100 HIGH. Null source, invalid count guards retained. Old flat RoutePolicy public API unchanged. New packaged implementation deliberately internal so clients cannot independently compose inconsistent queue and priority choices.\n\nWhy not make everything public? Public methods are a contract clients can rely on; internal helper can evolve while public boundary remains stable. Package-private is compiler boundary, security sandbox కాదు. తర్వాత CLI direct import ప్రయత్నిస్తే actual compiler error చూద్దాం. ముందు public route result shape రూపొందిద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 148,
+    "day": 11,
+    "screen": "IntelliJ IDEA / RoutePolicy.java",
+    "questions": []
+  },
+  "D011-A08": {
+    "time": "11:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Domain boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java",
+    "title": "Represent a route and priority as a named result",
+    "body": "package com.atsj.survey.domain;\n\npublic final class RouteDecision {\n    private final String surveyId;\n    private final String queue;\n    private final String priority;\n\n    public RouteDecision(String surveyId, String queue, String priority) {\n        this.surveyId = surveyId;\n        this.queue = queue;\n        this.priority = priority;\n    }\n    public String getSurveyId() { return surveyId; }\n    public String getQueue() { return queue; }\n    public String getPriority() { return priority; }\n}",
+    "te": "Routing policy రెండు Strings return చేస్తుంది. Client కి queue, priority వేరువేరుగా call చేయించితే ఒక submission కోసం inconsistent arguments ఇచ్చే అవకాశం ఉంది. కొత్త value type `RouteDecision` ఒక survey identity తో రెండు decisions ని కలిపి ఉంచుతుంది.\n\n```java\nprivate final String surveyId;\nprivate final String queue;\nprivate final String priority;\n```\n\nఇవి instance fields; ప్రతి object తన values ఉంచుతుంది. `public RouteDecision(String surveyId, String queue, String priority)` constructor కి మూడు arguments order లో ఇవ్వాలి. `this.queue = queue` parameter ని current object's field కి assign చేస్తుంది. Getter `public String getQueue() { return queue; }` field value ని return చేస్తుంది, object state modify చేయదు. String immutable, fields final, setters లేవు.\n\nExample `new RouteDecision(\"SUR-701\", \"BULK\", \"HIGH\")`. Object లో surveyId SUR-701, queue BULK, priority HIGH. Output formatting CLI పని; domain object తన state ని print చేయదు. ఇది service-returned local decision DTO; public constructor అన్ని labels validate చేయడం లేదు, కాబట్టి arbitrary externally constructed RouteDecision ని actual job authorization గా treat చేయకూడదు. Actual service validated submission నుంచి values derive చేస్తుంది.\n\nEarlier BatchResult named result ఇచ్చింది; ఈరోజు concept repeat చేయడం కాదు, cross-package result contract గా apply చేస్తున్నాం. Next service method ఒకే TypedSubmission నుంచి queue and priority derive చేసి RouteDecision return చేస్తుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 149,
+    "day": 11,
+    "screen": "IntelliJ IDEA / RouteDecision.java",
+    "questions": []
+  },
+  "D011-A09": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Service boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java",
+    "title": "Expose one public routing facade over the internal policy",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.RouteDecision;\nimport com.atsj.survey.domain.SourceCategory;\nimport com.atsj.survey.domain.TypedSubmission;\n\npublic final class RoutingService {\n    public static RouteDecision plan(TypedSubmission submission) {\n        if (submission == null) throw new IllegalArgumentException(\"MISSING_SUBMISSION\");\n        AcceptedSurvey survey = submission.getSurvey();\n        SourceCategory source = submission.getSource();\n        return new RouteDecision(survey.getId(), RoutePolicy.queue(source),\n                RoutePolicy.priority(source, survey.getCount()));\n    }\n}",
+    "te": "ఇప్పుడు client కి usable public API ఇవ్వాలి. `RoutePolicy` intentionally internal. `RoutingService.plan` method typed submission తీసుకుని ఒక complete route decision ఇవ్వడం మన కొత్త integration.\n\n```java\npublic static RouteDecision plan(TypedSubmission submission) {\n    if (submission == null) throw new IllegalArgumentException(\"MISSING_SUBMISSION\");\n    AcceptedSurvey survey = submission.getSurvey();\n    SourceCategory source = submission.getSource();\n    return new RouteDecision(survey.getId(), RoutePolicy.queue(source),\n            RoutePolicy.priority(source, survey.getCount()));\n}\n```\n\nSignature చదివితే: public అంటే CLI కూడా call చేయవచ్చు; static అంటే service instance new చేయకుండా class name తో call; RouteDecision output type; TypedSubmission parameter input. Null guard ముందు ఉండడం వల్ల getSurvey() పై NullPointerException కాకుండా clear contract error వస్తుంది. `submission.getSurvey()` object నుంచి accepted snapshot reference తీస్తుంది, getSource() enum ఇస్తుంది.\n\nReturn expression లో Java arguments left-to-right evaluate చేస్తుంది: first survey ID, second queue, third priority (దానికి source and count required). IMPORT count=100 అయితే queue BULK, priority HIGH. Constructor వాటిని ఒక result గా పెడుతుంది. Caller మూడు values getters తో చదువుతుంది. ఇక్కడ internal `RoutePolicy` same service package లో ఉంది కాబట్టి import లేదు; domain types మాత్రం explicit imports. No broker calls, network, database or queue writes—labels మాత్రమే.\n\nNext CLI లో import మర్చిపోయినప్పుడు compiler ఎలా diagnostic ఇస్తుందో reproduce చేద్దాం. Source package మార్చితే old simple name usage ఎందుకు fail అవుతుందో అర్థమవుతుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 150,
+    "day": 11,
+    "screen": "IntelliJ IDEA / RoutingService.java",
+    "questions": []
+  },
+  "D011-A10": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Package diagnostics",
+    "path": "career/project/packaged/fixtures/MissingImportDraft.java",
+    "title": "Construct an isolated missing-import fixture",
+    "body": "package com.atsj.survey.cli;\n\npublic class MissingImportDraft {\n    public static void main(String[] args) {\n        System.out.println(SourceCategory.IMPORT);\n    }\n}",
+    "te": "మన domain types కి ఇప్పుడు named package ఉంది. CLI వేరే package లో ఉంది కాబట్టి simple name ని ఉపయోగించే ముందు type ఎక్కడుందో compiler కి తెలియాలి. దాన్ని నేర్చుకోవడానికి intentional broken fixture రాస్తున్నాం; normal source tree కి బయట ఉంది.\n\n```java\npackage com.atsj.survey.cli;\n\npublic class MissingImportDraft {\n    public static void main(String[] args) {\n        System.out.println(SourceCategory.IMPORT);\n    }\n}\n```\n\n`SourceCategory.IMPORT` left side type name, dot తర్వాత enum constant. Compiler current package లో SourceCategory వెతుకుతుంది; java.lang automatic imports లో లేదు; explicit domain import కూడా లేదు. Classpath లో class file ఉన్నా unqualified name ఏ package లోదో automatic గా project మొత్తం search చేయదు. ఏ source file name లో enum ఉందో తెలుసుకోవడం, Java name resolution రెండూ వేరు.\n\nExpected prediction: cannot find symbol. ఇప్పుడే observed error అని చెప్పం; next compile చేస్తాం. `fixtures` directory separate ఉంచడం వల్ల deliberate invalid program regular main build ని fail చేయదు. Corrective options: explicit import లేదా fully qualified name. But import access permission ఇవ్వదు — అది మన second diagnostic లో తెలుస్తుంది.\n\nఈ file కి BUG-011-A lifecycle actual compilation fail అయిన step వద్ద open అవుతుంది. ఇప్పటి వరకు code మాత్రమే సిద్ధం; red chip predicted failure కాదు, evidence తర్వాతే.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 151,
+    "day": 11,
+    "screen": "IntelliJ IDEA / MissingImportDraft.java",
+    "questions": []
+  },
+  "D011-A11": {
+    "time": "13:40",
+    "app": "PowerShell",
+    "domain": "Package diagnostics",
+    "path": "career/day-011/setup/01-missing-import.ps1",
+    "title": "Compile the packaged dependencies and reproduce the missing import",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Actual Linux compiler module commands and results in VERIFICATION.md.\njavac -d packaged/out packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java packaged/src/main/java/com/atsj/survey/domain/BatchResult.java packaged/src/main/java/com/atsj/survey/domain/FullSurveyBatch.java packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java packaged/src/main/java/com/atsj/survey/domain/SurveySubmission.java packaged/src/main/java/com/atsj/survey/domain/SurveyValidator.java packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java packaged/src/main/java/com/atsj/survey/service/BatchSubmissionService.java packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java packaged/src/main/java/com/atsj/survey/service/RoutingService.java packaged/src/main/java/com/atsj/survey/service/SubmissionService.java packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java\n$LASTEXITCODE\njavac -cp packaged/out -d packaged/out packaged/fixtures/MissingImportDraft.java\n$LASTEXITCODE",
+    "te": "మొదట domain/service files అన్నీ compile చేసి class output తయారు చేద్దాం; అప్పుడే error నిజంగా missing import వల్ల వచ్చిందా, dependency compile కాకపోవడం వల్ల వచ్చిందా వేరు చేయగలం.\n\nఈ Linux reference machine లో standalone javac executable లేదు, కానీ JDK compiler module ఉంది. `java -m jdk.compiler/com.sun.tools.javac.Main` అదే compiler entry point invoke చేస్తుంది. `-m` JVM module/main-class selector; `-d packaged/out` compiler output root. Bash `*.java` wildcard matching source files గా expand అవుతుంది. PowerShell panel లో explicit file arguments తో equivalent javac script ఉంది, అది guided replay మాత్రమే.\n\nమొదటి actual run exit 0, stdout/stderr లేదు. తర్వాత `-cp packaged/out` compiled dependencies locate చేయడానికి compiler classpath. Destination కూడా packaged/out. MissingImportDraft.java compile చేసే రెండో run exit 1. Diagnostic `cannot find symbol`, `symbol: variable SourceCategory`, `location: class MissingImportDraft` సూచిస్తున్నాయి compiler expression left name resolve చేయలేకపోయిందని. Caret exact expression కింద ఉంటుంది. Error wording లో variable అని ఉన్నా enum type missing import అనేది మన source inspection ద్వారా అర్థమవుతుంది.\n\nBUG-011-A ఇప్పుడు red. Correct type package తెలిసినా import అవసరం. Next another distinct compiler barrier పరీక్షిస్తాం: import ఉన్నా non-public class ని access చేయగలమా?\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/MissingImportDraft.java\npackaged/fixtures/MissingImportDraft.java:5: error: cannot find symbol\n        System.out.println(SourceCategory.IMPORT);\n                           ^\n  symbol:   variable SourceCategory\n  location: class MissingImportDraft\n1 error\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/MissingImportDraft.java\npackaged/fixtures/MissingImportDraft.java:5: error: cannot find symbol\n        System.out.println(SourceCategory.IMPORT);\n                           ^\n  symbol:   variable SourceCategory\n  location: class MissingImportDraft\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 152,
+    "day": 11,
+    "screen": "PowerShell / 01-missing-import.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/MissingImportDraft.java",
+        "output": "packaged/fixtures/MissingImportDraft.java:5: error: cannot find symbol\n        System.out.println(SourceCategory.IMPORT);\n                           ^\n  symbol:   variable SourceCategory\n  location: class MissingImportDraft\n1 error",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D011-A12": {
+    "time": "14:00",
+    "app": "PowerShell",
+    "domain": "Package diagnostics",
+    "path": "career/day-011/setup/02-internal-policy.ps1",
+    "title": "Prove that imports cannot bypass package-private access",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Actual Linux compiler module commands and results in VERIFICATION.md.\njavac -cp packaged/out -d packaged/out packaged/fixtures/InternalPolicyDraft.java\n$LASTEXITCODE",
+    "te": "Missing import fix చేయడం చాలాసార్లు సరిపోతుంది. కానీ access modifier error కి import alone solution కాదు. ఈ separate fixture లో correct fully qualified import ఇచ్చాం.\n\n```java\npackage com.atsj.survey.cli;\n\nimport com.atsj.survey.service.RoutePolicy;\nimport com.atsj.survey.domain.SourceCategory;\n```\n\n`RoutePolicy.queue(SourceCategory.IMPORT)` ని main లో direct call చేస్తున్నాం. Class exists, package name correct, classpath output available. Yet `RoutePolicy` declaration public కాదు. Compiler exact diagnostic: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package. ఒక error import line వద్ద, ఇంకొకటి call expression వద్ద వస్తుంది. రెండూ ఒకే underlying visibility restriction. Exit 1 అంటే fixture intentionally compile కాలేదు. ఇది Java package boundary enforcement కి actual evidence.\n\nBUG-011-B negative fixture open. Fix అంటే RoutePolicy కి blindly public జోడించడం కాదు; design requirement internal policy protect చేయడమే. Correct client should use public `RoutingService.plan` and public domain types. Day 006 private field diagnostic వేరే member visibility case; ఇప్పుడు class and package-level rule. Access rules logical namespace ఆధారంగా పని చేస్తాయి, disk parent folder ఆధారంగా కాదు.\n\nNext CLI ని two failures కి correct form లో రాస్తాం. Broken fixture అలాగే retain చేస్తాం so future developer can reproduce the diagnostics; no erroneous classes in normal main source.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/InternalPolicyDraft.java\npackaged/fixtures/InternalPolicyDraft.java:4: error: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package\nimport com.atsj.survey.service.RoutePolicy;\n                              ^\npackaged/fixtures/InternalPolicyDraft.java:8: error: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package\n        System.out.println(RoutePolicy.queue(SourceCategory.IMPORT));\n                           ^\n2 errors\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/InternalPolicyDraft.java\npackaged/fixtures/InternalPolicyDraft.java:4: error: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package\nimport com.atsj.survey.service.RoutePolicy;\n                              ^\npackaged/fixtures/InternalPolicyDraft.java:8: error: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package\n        System.out.println(RoutePolicy.queue(SourceCategory.IMPORT));\n                           ^\n2 errors\nExit code: 1",
+    "verified": true,
+    "step": 153,
+    "day": 11,
+    "screen": "PowerShell / 02-internal-policy.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/fixtures/InternalPolicyDraft.java",
+        "output": "packaged/fixtures/InternalPolicyDraft.java:4: error: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package\nimport com.atsj.survey.service.RoutePolicy;\n                              ^\npackaged/fixtures/InternalPolicyDraft.java:8: error: RoutePolicy is not public in com.atsj.survey.service; cannot be accessed from outside package\n        System.out.println(RoutePolicy.queue(SourceCategory.IMPORT));\n                           ^\n2 errors",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D011-A13": {
+    "time": "14:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Service boundary",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java",
+    "title": "Correct the client with imports and the public service facade",
+    "body": "package com.atsj.survey.cli;\n\nimport com.atsj.survey.domain.RouteDecision;\nimport com.atsj.survey.domain.SourceCategory;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.domain.TypedSubmission;\nimport com.atsj.survey.service.RoutingService;\nimport com.atsj.survey.service.TypedSubmissionService;\n\npublic class PackageDemo {\n    public static void main(String[] args) {\n        SurveyRecord raw = new SurveyRecord(\"SUR-701\", 100, 400L, 0, 0);\n        TypedSubmission submission = TypedSubmissionService.prepareAllFrom(SourceCategory.IMPORT, raw)[0];\n        RouteDecision decision = RoutingService.plan(submission);\n        System.out.println(decision.getSurveyId() + \" | \" + decision.getQueue() + \" | \" + decision.getPriority());\n        System.out.println(com.atsj.survey.domain.SourceCategory.MANUAL);\n    }\n}",
+    "te": "రెండు negative fixtures లోని సమస్యలకు ఒక usable client build చేద్దాం. `PackageDemo` cli package లో public class. Domain నుంచి SurveyRecord, SourceCategory, TypedSubmission, RouteDecision imports; service నుంచి TypedSubmissionService, RoutingService imports. RoutePolicy import లేదు.\n\n```java\nSurveyRecord raw = new SurveyRecord(\"SUR-701\", 100, 400L, 0, 0);\nTypedSubmission submission = TypedSubmissionService.prepareAllFrom(SourceCategory.IMPORT, raw)[0];\nRouteDecision decision = RoutingService.plan(submission);\n```\n\nFirst line raw metadata object: count 100, bytes 400L (long literal), coords 0,0 valid. Second line varargs call ఒక్క raw record తో array తయారు చేస్తుంది; method validated typed array return చేస్తుంది. `[0]` మొదటి element access — ఈ example లో ఒక valid record ఇచ్చాం కాబట్టి size one. Arbitrary batch లో empty array అయితే index access guard అవసరం. Third line public facade accepted submission నుంచి decision derive చేస్తుంది. No direct internal policy reference.\n\nConsole formatting లో `+` Strings concatenate చేస్తుంది. Getters route/priority values తీస్తాయి; output identityతో పాటు readable. చివర `com.atsj.survey.domain.SourceCategory.MANUAL` fully qualified name demonstration. Import లేకున్నా exact accessible type name రాయొచ్చు. Two packages same simple name ఉన్నప్పుడు both names fully qualify చేయవచ్చు; import conflict avoid అవుతుంది.\n\nఈ action source correction. రెండు chips ఇంకా red: compile and actual run next. Source code చూడగానే fix verified అని assume చేయము.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 154,
+    "day": 11,
+    "screen": "IntelliJ IDEA / PackageDemo.java",
+    "questions": []
+  },
+  "D011-A14": {
+    "time": "14:45",
+    "app": "PowerShell",
+    "domain": "Package diagnostics",
+    "path": "career/day-011/setup/03-run-packaged.ps1",
+    "title": "Compile and run the client using its fully qualified main class",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Actual Linux compiler module commands and results in VERIFICATION.md.\njavac -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.PackageDemo\n$LASTEXITCODE",
+    "te": "Corrected source ని compiler కి ఇవ్వాలి. `-cp packaged/out` domain/service compiled classes కి root; `-d packaged/out` PackageDemo.class output location. Compiler path లో .java extension రాస్తాం; JVM launch command లో type యొక్క binary name రాస్తాం, .java/.class కాదు.\n\n```text\njava -cp packaged/out com.atsj.survey.cli.PackageDemo\n```\n\n`java` runtime; `-cp` next argument classpath root. JVM binary name dots ని classpath relative directory hierarchy కు map చేసి `com/atsj/survey/cli/PackageDemo.class` locate చేస్తుంది. Classpath ని packaged/out/com/atsj/survey/cli కి మార్చితే root తప్పుతుంది. Plain PackageDemo unnamed package class ని వెతుకుతుంది. Earlier class-name diagnostic కి ఇది named-package application.\n\nActual compilation exit 0 silent. Runtime prints SUR-701 | BULK | HIGH and MANUAL; exit 0. Trace: raw count 100 passes validator, typed source IMPORT, private policy returns BULK and inclusive threshold HIGH, facade returns both in RouteDecision, CLI getters print. Second line fully qualified enum constant resolve అవుతుంది. Missing-import and forbidden direct access fixtures కి corrected path actual compile/run verified అయింది. BUG-011-A, BUG-011-B chips green అవుతాయి; fixture source మాత్రం original negative evidence గా ఉంటుంది.\n\nSuccessful run ఒక scenario మాత్రమే prove చేస్తుంది. All categories, lower threshold, null and invalid count ఇంకా new package automated tests లో verify చేద్దాం.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.PackageDemo\nSUR-701 | BULK | HIGH\nMANUAL\nExit code: 0\n```",
+    "qs": [
+      [
+        2236,
+        "Use javac -cp <root-or-jar-list> -d <output-root> <sources> when compiling and java -cp <output-root> <fully.qualified.MainClass> when running. The classpath root is above the package hierarchy; use the OS path separator for multiple entries. The verified Day 011 compiler is invoked through its JDK module."
+      ]
+    ],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.PackageDemo\nSUR-701 | BULK | HIGH\nMANUAL\nExit code: 0",
+    "verified": true,
+    "step": 155,
+    "day": 11,
+    "screen": "PowerShell / 03-run-packaged.ps1",
+    "questions": [
+      {
+        "id": 2236,
+        "code": "Q2236",
+        "question": "How do you specify a classpath when compiling and running Java code from the command line?",
+        "answer": "Use javac -cp <root-or-jar-list> -d <output-root> <sources> when compiling and java -cp <output-root> <fully.qualified.MainClass> when running. The classpath root is above the package hierarchy; use the OS path separator for multiple entries. The verified Day 011 compiler is invoked through its JDK module.",
+        "day": 11,
+        "step": 155,
+        "action": "D011-A14",
+        "status": "introduced",
+        "evidence": "career/day-011/setup/03-run-packaged.ps1"
+      }
+    ],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.PackageDemo",
+        "output": "SUR-701 | BULK | HIGH\nMANUAL",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D011-A15": {
+    "time": "15:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Service boundary",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java",
+    "title": "Build package-aware routing integration and boundary tests",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.RouteDecision;\nimport com.atsj.survey.domain.SourceCategory;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.domain.TypedSubmission;\n\npublic class RoutingServiceTest {\n    private static int passed;\n    private static void check(String label, boolean ok) {\n        if (!ok) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n    private static RouteDecision plan(SourceCategory source, int count) {\n        SurveyRecord raw = new SurveyRecord(\"SUR-702\", count, 400L, 0, 0);\n        TypedSubmission submission = TypedSubmissionService.prepareAllFrom(source, raw)[0];\n        return RoutingService.plan(submission);\n    }\n    public static void main(String[] args) {\n        check(\"manual review\", plan(SourceCategory.MANUAL, 100).getQueue().equals(\"REVIEW\"));\n        check(\"import bulk\", plan(SourceCategory.IMPORT, 100).getQueue().equals(\"BULK\"));\n        check(\"partner check\", plan(SourceCategory.PARTNER, 100).getQueue().equals(\"PARTNER_CHECK\"));\n        check(\"import 99 normal\", plan(SourceCategory.IMPORT, 99).getPriority().equals(\"NORMAL\"));\n        check(\"import 100 high\", plan(SourceCategory.IMPORT, 100).getPriority().equals(\"HIGH\"));\n        check(\"partner normal\", plan(SourceCategory.PARTNER, 100).getPriority().equals(\"NORMAL\"));\n        check(\"manual normal\", plan(SourceCategory.MANUAL, 100).getPriority().equals(\"NORMAL\"));\n        check(\"survey identity\", plan(SourceCategory.IMPORT, 100).getSurveyId().equals(\"SUR-702\"));\n        check(\"internal policy accessible in service package\", RoutePolicy.queue(SourceCategory.IMPORT).equals(\"BULK\"));\n        boolean missing = false;\n        try { RoutingService.plan(null); }\n        catch (IllegalArgumentException e) { missing = \"MISSING_SUBMISSION\".equals(e.getMessage()); }\n        check(\"missing submission\", missing);\n        boolean invalid = false;\n        try { plan(SourceCategory.IMPORT, 0); }\n        catch (IllegalArgumentException e) { invalid = \"INVALID_COUNT\".equals(e.getMessage()); }\n        check(\"invalid record rejected before routing\", invalid);\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Demo ఒక్క IMPORT count100 మాత్రమే verify చేసింది. Regression suite లో routes, priorities, identity, null and invalid input అన్నీ cover చేయాలి. ఈ test production source కాదు; `src/test/java` కింద ఉంటుంది. కానీ package declaration కూడా `com.atsj.survey.service`. Source/test roots separate అయినా exact same package కాబట్టి internal RoutePolicy కి access ఉంది. Classpath mode లో root directory difference access ని మార్చదు.\n\n```java\nprivate static void check(String label, boolean ok) {\n    if (!ok) throw new AssertionError(label);\n    passed++;\n    System.out.println(\"PASS \" + label);\n}\n```\n\n`passed` static counter initial default 0. Condition false అయితే AssertionError throw అవుతుంది, counter increment కాదు. `passed++` success count పెంచుతుంది. Helper `plan(source,count)` raw record create చేసి real TypedSubmissionService then RoutingService call చేస్తుంది. Mock output కాదు.\n\n11 comparisons: all three queue labels, IMPORT 99 NORMAL and 100 HIGH, MANUAL/PARTNER 100 NORMAL, survey identity, same-package policy access, null submission rejection and count=0 rejection. Null case catch block error message exact equals check; unexpected exception suite fail అవుతుంది. `invalid` initially false, expected error caught అయితే true. Guard that invalid raw input stops before route planning.\n\nTest source reads class's getQueue()/getPriority() values, actual labels strings expected contract. Existing Day 010 parity test remains in flat history. Next test class compile + FQCN run ద్వారా new packaged integration evidence collect చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 156,
+    "day": 11,
+    "screen": "IntelliJ IDEA / RoutingServiceTest.java",
+    "questions": []
+  },
+  "D011-A16": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Service boundary",
+    "path": "career/day-011/setup/04-packaged-tests.ps1",
+    "title": "Run all eleven packaged integration checks",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Actual Linux compiler module commands and results in VERIFICATION.md.\njavac -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\n$LASTEXITCODE",
+    "te": "New test same package అయినా main output classes already compiled ఉన్నాయి. Compiler `-cp packaged/out` ద్వారా వాటిని link చేసి test source compile చేస్తుంది. Test path main tree కాదు: packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java. JVM launch పేరు `com.atsj.survey.service.RoutingServiceTest`. Package visibility compile-time గా check అయ్యింది, execution assert behaviors check చేస్తుంది.\n\nActual test output లో ప్రతి PASS ఒక్క checked condition. Eleven passed summary counter actual successful calls నుంచి వస్తుంది, hardcoded count కాదు. IMPORT 99 normal, 100 high అంటే inclusive >=100 condition migrate అయిన తర్వాత కూడా intact. MANUAL and PARTNER 100 normal అంటే threshold అన్ని sources కి apply కాలేదు. Three queue labels match original requirements. Survey id unchanged. Same-package test direct RoutePolicy access compile అయి run కావడం, earlier cross-package fixture compile failure తో కలిపి boundary ని prove చేస్తుంది.\n\nMissing submission error MISSING_SUBMISSION; invalid raw count కి INVALID_COUNT. Second one preparation phase లో reject అయింది, service planner invalid submission process చేయలేదు. Exit 0 and eleven checks passed. Actual compiler module run Linux; guided IDE/PowerShell view వేరు.\n\nఇది new package slice కి verified evidence. కానీ పాత default-package project unintentionally break కాలేదా? All eight existing test programs ని separately old out root లో rerun చేద్దాం; one test result ని మొత్తం compatibility కి substitute చేయకూడదు.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 157,
+    "day": 11,
+    "screen": "PowerShell / 04-packaged-tests.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest",
+        "output": "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D011-A17": {
+    "time": "15:55",
+    "app": "PowerShell",
+    "domain": "Package organization",
+    "path": "career/day-011/setup/05-legacy-regression.ps1",
+    "title": "Re-run all eight historical test programs without changing their sources",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Actual Linux compiler module commands and results in VERIFICATION.md.\njavac -d out src/AcceptedImportDemo.java src/AcceptedSurvey.java src/AcceptedSurveyDemo.java src/AcceptedSurveyImport.java src/AcceptedSurveyTest.java src/BatchResult.java src/BatchSubmissionDemo.java src/BatchSubmissionService.java src/BatchSubmissionTest.java src/ExplicitNullDemo.java src/FullSurveyBatch.java src/FullSurveyBatchTest.java src/FullSurveyDemo.java src/LoopAuditDemo.java src/LoopChecks.java src/OverloadResolution.java src/RecordArrayDemo.java src/RecordBatchDraft.java src/ReferenceDemo.java src/ReturnTypeDemo.java src/RouteDemo.java src/RoutePolicy.java src/RoutePolicyTest.java src/RouteStatement.java src/SourceCategory.java src/SourceCategoryDemo.java src/SubmissionDemo.java src/SubmissionService.java src/SubmissionTest.java src/SurveyBatch.java src/SurveyBatchTest.java src/SurveyDetails.java src/SurveyDiagnostic.java src/SurveyRecord.java src/SurveySubmission.java src/SurveyTypeChecks.java src/SurveyValidationDraft.java src/SurveyValidationTest.java src/SurveyValidator.java src/TypedSubmission.java src/TypedSubmissionDemo.java src/TypedSubmissionService.java src/TypedSubmissionTest.java src/VarargsDemo.java src/VarargsOrderDemo.java\n$LASTEXITCODE\njava -cp out AcceptedSurveyTest\n$LASTEXITCODE\njava -cp out BatchSubmissionTest\n$LASTEXITCODE\njava -cp out FullSurveyBatchTest\n$LASTEXITCODE\njava -cp out RoutePolicyTest\n$LASTEXITCODE\njava -cp out SubmissionTest\n$LASTEXITCODE\njava -cp out SurveyBatchTest\n$LASTEXITCODE\njava -cp out SurveyValidationTest\n$LASTEXITCODE\njava -cp out TypedSubmissionTest\n$LASTEXITCODE",
+    "te": "Backward compatibility అంటే past code unchanged అని మాత్రమే చెప్పడం కాదు; actual older behavior కూడా execute చేసి check చేయాలి. New package classes `packaged/out`, historical flat classes `out` — separate output roots. Compile command `-d out src/*.java` old source files only. Bash wildcard old main/test Java files ని expand చేస్తుంది, fixtures excluded. Compiler exit 0 silent.\n\nప్రతి old test JVM invocation కి separate process, `java -cp out ClassName`. Old types unnamed package లో ఉన్నందున class simple name సరిపోతుంది. ఈరోజు captured outputs:\n```text\nAcceptedSurveyTest      12\nBatchSubmissionTest     12\nFullSurveyBatchTest     10\nRoutePolicyTest         12\nSubmissionTest          10\nSurveyBatchTest          9\nSurveyValidationTest    12\nTypedSubmissionTest     17\nTotal                   94\n```\n\nఈ counts actual PASS summaries నుంచి తీసుకున్నాం. Each command output, error-free exit code Terminal and execution evidence లో ఉన్నాయి. Accepted invariants, invalid coordinates, full batch counts, enum parser, legacy string contract, switch parity, varargs అన్నీ tested historical ground మీదే ఉన్నాయి. 94 historical + 11 new = 105 passing assertions today. 94 ని కొత్త concepts అని count చేయం; prior behavior reverified.\n\nNew package version లో every legacy API method independently retested అని claim చేయం —11 integrated checks మాత్రమే new tree లో. Formal Maven/Gradle build లేదు; manual compilation. Next independent mini-practice ద్వారా namespace, import, visibility concepts yourself demonstrate చేయాలి.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\nAll eight individual commands, complete output and exit codes are in the Terminal and reference evidence.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 158,
+    "day": 11,
+    "screen": "PowerShell / 05-legacy-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; javac executable unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D011-A18": {
+    "time": "16:25",
+    "app": "Workspace",
+    "domain": "Package organization",
+    "path": "career/day-011/02-practice.md",
+    "title": "Practice namespace collisions, imports and access boundaries independently",
+    "body": "# Independent practice\nCreate two temporary classes with the same simple name in different named packages; refer to each by its fully qualified name.\nRemove an import from a temporary CLI copy and reproduce the compiler error; restore it.\nTry calling the internal RoutePolicy from a different package, then use RoutingService.plan instead.\nPredict route and priority for IMPORT 99 and 100, MANUAL 100, and PARTNER 100.\nCompare actual output with the contract; do not edit the historical flat files or mark skills mastered until independently demonstrated.",
+    "te": "ఇప్పటివరకు మన code లో ఒక SourceCategory పేరు రెండు versions లో చూసాం: unnamed package historical type మరియు named package type. Independent exercise కోసం two temporary named packages లో same simple class name create చేయండి; source history ని edit చేయవద్దు.\n\n```java\ncom.atsj.survey.domain.SourceCategory a;\ncom.example.demo.SourceCategory b;\n```\n\nSecond type hypothetical practice type; ముందుగా create చేయాలి. Fully qualified names different కాబట్టి compiler distinguishes types. రెండింటినీ same simple name తో single-type import చేస్తే conflict; ఒకదాన్ని import చేసి ఇంకోదాన్ని fully qualify చేయండి. Variable declaration object allocate చేయదు; actual value assign చేసి use చేయాలి.\n\nఇప్పుడు temporary CLI copy లో SourceCategory import remove చేసి compile diagnostic capture చేయండి. తర్వాత restore. మరో experiment లో internal RoutePolicy direct import చేసి access error observe చేయండి; correct facade usage కి switch చేయండి. Rule ని bypass చేయడానికి helper public చేయొద్దు. Command arguments classpath root, source path, FQCN launch name explain చేయగలగాలి.\n\nRoute prediction exercise: IMPORT 99 NORMAL; IMPORT 100 HIGH; MANUAL 100 NORMAL; PARTNER 100 NORMAL. First predict, then test changed input. Expected labels contract, your output independent evidence తర్వాతే. My Experience checkbox actual own result చూసి mark చేయండి. ఇవి కొత్త learner tasks; ఈ release లో మీ machine run లేదా mastery verify చేయలేదు. Next day exceptions structure and error contracts కి ready అవుతాం.",
+    "qs": [
+      [
+        93,
+        "Types in distinct named packages have distinct fully qualified names even when their simple names match. Importing both with the same simple name conflicts; use fully qualified names, or import one and fully qualify the other. They are distinct types."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 159,
+    "day": 11,
+    "screen": "Workspace / 02-practice.md",
+    "questions": [
+      {
+        "id": 93,
+        "code": "Q0093",
+        "question": "What happens if two packages have the same class name?",
+        "answer": "Types in distinct named packages have distinct fully qualified names even when their simple names match. Importing both with the same simple name conflicts; use fully qualified names, or import one and fully qualify the other. They are distinct types.",
+        "day": 11,
+        "step": 159,
+        "action": "D011-A18",
+        "status": "introduced",
+        "evidence": "career/day-011/02-practice.md"
+      }
+    ]
+  },
+  "D011-A19": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Package organization",
+    "path": "career/day-011/03-handover.md",
+    "title": "Record package-boundary delivery and the next engineering dependency",
+    "body": "# Day 011 handover\nPackaged domain, service and CLI slice; source/test roots separated.\nPublic routing facade verified with eleven checks; package import and visibility diagnostics retained as negative fixtures.\nThe flat Day 001–010 sources remain intact and all existing test suites are rerun.\nM06 remains in progress: formal build tooling is still outstanding.\nNext: structured exception handling and error contracts across the new package boundary.\nLearner assessment pending.",
+    "te": "ఈరోజు outcome ఒక కొత్త folder tree మాత్రమే కాదు. Survey metadata validation మరియు typed submissions domain లో ఉన్నాయి; preparation, routing rules and orchestration service లో ఉన్నాయి; PackageDemo cli లో ఉంది. RoutePolicy visibility result actual compiler errors ద్వారా establish చేశాం. CLI public facade ఉపయోగించడంతో రెండు negative fixture corrections compile/run verify అయ్యాయి.\n\n```text\nDomain -> validated survey and category\nService -> prepares submission and plans route\nCLI -> invokes public service and displays result\n```\n\nDependency direction CLI → service → domain. Domain CLI ని import చేయదు. New service returns RouteDecision, actual queue create చేయదు. New 11 assertions passed; historical 8 suites 94 checks rerun succeeded. Separate source/test roots and output roots preserve old lessons and prove organization. Negative fixtures intentionally retain compiler errors; chips fixed when corrected client ran, not because fixture deleted.\n\nRoadmap M06 in progress, package/visibility part delivered; formal build tooling still pending. Day 012 లో error handling structure, exception propagation and contracts across service boundary explore చేద్దాం — ఇక్కడ INVALID_COUNT, MISSING_SUBMISSION, UNKNOWN_SOURCE codes ఉన్నాయిగా, వాటిని caller ఎలా handle చేయాలో systematically నేర్చుకోవాలి. No current production deployment. Mentor replay completion personal skill mastery కాదు; independent practice చేసి checklist update చేయండి.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 160,
+    "day": 11,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 window.ATSJ_DAYS=[

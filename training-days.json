@@ -108,5 +108,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 9
+  },
+  {
+    "day": 11,
+    "title": "Package organization and domain/service responsibilities",
+    "start": 142,
+    "end": 160,
+    "actions": 19,
+    "questions": 5,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 10
   }
 ]

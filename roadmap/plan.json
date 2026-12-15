@@ -97,8 +97,14 @@
           "id": "M06",
           "title": "Organize maintainable Java project",
           "criteria": "Introduce packages, visibility boundaries, build tooling and documented source/test organization.",
-          "status": "planned",
-          "evidence": []
+          "status": "in-progress",
+          "evidence": [
+            {
+              "day": 11,
+              "step": 157,
+              "path": "career/day-011/VERIFICATION.md"
+            }
+          ]
         },
         {
           "id": "M07",

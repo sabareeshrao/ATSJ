@@ -1,0 +1,6 @@
+# Windows PowerShell guided replay (not executed); from career/project.
+# Actual Linux compiler module commands and results in VERIFICATION.md.
+javac -d packaged/out packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java packaged/src/main/java/com/atsj/survey/domain/BatchResult.java packaged/src/main/java/com/atsj/survey/domain/FullSurveyBatch.java packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java packaged/src/main/java/com/atsj/survey/domain/SurveySubmission.java packaged/src/main/java/com/atsj/survey/domain/SurveyValidator.java packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java packaged/src/main/java/com/atsj/survey/service/BatchSubmissionService.java packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java packaged/src/main/java/com/atsj/survey/service/RoutingService.java packaged/src/main/java/com/atsj/survey/service/SubmissionService.java packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java
+$LASTEXITCODE
+javac -cp packaged/out -d packaged/out packaged/fixtures/MissingImportDraft.java
+$LASTEXITCODE

@@ -1126,5 +1126,157 @@
     "path": "career/day-010/03-handover.md",
     "day": 10,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define package boundaries and preserve the previous implementation",
+    "step": 142,
+    "path": "career/day-011/01-contract.md",
+    "day": 11,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Give the existing enum a named package",
+    "step": 143,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java",
+    "day": 11,
+    "time": "09:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Migrate record data and its domain validation dependencies",
+    "step": 144,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java",
+    "day": 11,
+    "time": "09:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Retain the validated factory within the domain package",
+    "step": 145,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "day": 11,
+    "time": "10:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Keep typed and legacy submission values in the domain",
+    "step": 146,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java",
+    "day": 11,
+    "time": "10:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Move preparation orchestration behind explicit domain imports",
+    "step": 147,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java",
+    "day": 11,
+    "time": "11:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Restrict routing rules to the service package",
+    "step": 148,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java",
+    "day": 11,
+    "time": "11:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Represent a route and priority as a named result",
+    "step": 149,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java",
+    "day": 11,
+    "time": "11:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose one public routing facade over the internal policy",
+    "step": 150,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java",
+    "day": 11,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct an isolated missing-import fixture",
+    "step": 151,
+    "path": "career/project/packaged/fixtures/MissingImportDraft.java",
+    "day": 11,
+    "time": "13:20"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile the packaged dependencies and reproduce the missing import",
+    "step": 152,
+    "path": "career/day-011/setup/01-missing-import.ps1",
+    "day": 11,
+    "time": "13:40"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Prove that imports cannot bypass package-private access",
+    "step": 153,
+    "path": "career/day-011/setup/02-internal-policy.ps1",
+    "day": 11,
+    "time": "14:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct the client with imports and the public service facade",
+    "step": 154,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java",
+    "day": 11,
+    "time": "14:20"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and run the client using its fully qualified main class",
+    "step": 155,
+    "path": "career/day-011/setup/03-run-packaged.ps1",
+    "day": 11,
+    "time": "14:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build package-aware routing integration and boundary tests",
+    "step": 156,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java",
+    "day": 11,
+    "time": "15:05"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run all eleven packaged integration checks",
+    "step": 157,
+    "path": "career/day-011/setup/04-packaged-tests.ps1",
+    "day": 11,
+    "time": "15:30"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Re-run all eight historical test programs without changing their sources",
+    "step": 158,
+    "path": "career/day-011/setup/05-legacy-regression.ps1",
+    "day": 11,
+    "time": "15:55"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice namespace collisions, imports and access boundaries independently",
+    "step": 159,
+    "path": "career/day-011/02-practice.md",
+    "day": 11,
+    "time": "16:25"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record package-boundary delivery and the next engineering dependency",
+    "step": 160,
+    "path": "career/day-011/03-handover.md",
+    "day": 11,
+    "time": "17:00"
   }
 ]

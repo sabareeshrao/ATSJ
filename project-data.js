@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-010",
+  "revision": "atsj-career-011",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -27,7 +27,11 @@ window.DEEPRESEARCH_DATA={
     "Type diagnostics": "#f0c6a0",
     "Routing policy": "#8ccfc1",
     "Traditional switch": "#b7d99e",
-    "Switch expressions": "#a9c6ed"
+    "Switch expressions": "#a9c6ed",
+    "Package organization": "#b7d99e",
+    "Domain boundary": "#a9c6ed",
+    "Service boundary": "#8ccfc1",
+    "Package diagnostics": "#f0c6a0"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -56,7 +60,11 @@ window.DEEPRESEARCH_DATA={
     "Type diagnostics": "Compiler-enforced enum parameter types",
     "Routing policy": "Source-specific route and priority decisions",
     "Traditional switch": "Colon labels, fall-through, break and verified correction",
-    "Switch expressions": "Exhaustiveness, arrow labels, grouped cases and yield"
+    "Switch expressions": "Exhaustiveness, arrow labels, grouped cases and yield",
+    "Package organization": "Named packages, namespaces and source/test roots",
+    "Domain boundary": "Domain data and validated contracts",
+    "Service boundary": "Public service facade and internal policy",
+    "Package diagnostics": "Import and access diagnostics, qualified launch"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -2465,6 +2473,329 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D010-A14"
         }
       ]
+    },
+    "career/day-011/01-contract.md": {
+      "primary": "Package organization",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Define package boundaries and preserve the previous implementation",
+          "domain": "Package organization",
+          "kind": "declaration",
+          "comment": "Define package boundaries and preserve the previous implementation",
+          "anchor": "Day 011 · 09:00",
+          "status": "Development action",
+          "lessonId": "D011-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java": {
+      "primary": "Package organization",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Give the existing enum a named package",
+          "domain": "Package organization",
+          "kind": "declaration",
+          "comment": "Give the existing enum a named package",
+          "anchor": "Day 011 · 09:20",
+          "status": "Development action",
+          "lessonId": "D011-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java": {
+      "primary": "Domain boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Migrate record data and its domain validation dependencies",
+          "domain": "Domain boundary",
+          "kind": "declaration",
+          "comment": "Migrate record data and its domain validation dependencies",
+          "anchor": "Day 011 · 09:45",
+          "status": "Development action",
+          "lessonId": "D011-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java": {
+      "primary": "Domain boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 28,
+          "name": "Retain the validated factory within the domain package",
+          "domain": "Domain boundary",
+          "kind": "declaration",
+          "comment": "Retain the validated factory within the domain package",
+          "anchor": "Day 011 · 10:10",
+          "status": "Development action",
+          "lessonId": "D011-A04"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java": {
+      "primary": "Domain boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Keep typed and legacy submission values in the domain",
+          "domain": "Domain boundary",
+          "kind": "declaration",
+          "comment": "Keep typed and legacy submission values in the domain",
+          "anchor": "Day 011 · 10:35",
+          "status": "Development action",
+          "lessonId": "D011-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java": {
+      "primary": "Service boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Move preparation orchestration behind explicit domain imports",
+          "domain": "Service boundary",
+          "kind": "declaration",
+          "comment": "Move preparation orchestration behind explicit domain imports",
+          "anchor": "Day 011 · 11:00",
+          "status": "Development action",
+          "lessonId": "D011-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java": {
+      "primary": "Service boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 25,
+          "name": "Restrict routing rules to the service package",
+          "domain": "Service boundary",
+          "kind": "declaration",
+          "comment": "Restrict routing rules to the service package",
+          "anchor": "Day 011 · 11:25",
+          "status": "Development action",
+          "lessonId": "D011-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java": {
+      "primary": "Domain boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Represent a route and priority as a named result",
+          "domain": "Domain boundary",
+          "kind": "declaration",
+          "comment": "Represent a route and priority as a named result",
+          "anchor": "Day 011 · 11:50",
+          "status": "Development action",
+          "lessonId": "D011-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java": {
+      "primary": "Service boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Expose one public routing facade over the internal policy",
+          "domain": "Service boundary",
+          "kind": "declaration",
+          "comment": "Expose one public routing facade over the internal policy",
+          "anchor": "Day 011 · 13:00",
+          "status": "Development action",
+          "lessonId": "D011-A09"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/MissingImportDraft.java": {
+      "primary": "Package diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Construct an isolated missing-import fixture",
+          "domain": "Package diagnostics",
+          "kind": "declaration",
+          "comment": "Construct an isolated missing-import fixture",
+          "anchor": "Day 011 · 13:20",
+          "status": "Development action",
+          "lessonId": "D011-A10"
+        }
+      ]
+    },
+    "career/day-011/setup/01-missing-import.ps1": {
+      "primary": "Package diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Compile the packaged dependencies and reproduce the missing import",
+          "domain": "Package diagnostics",
+          "kind": "declaration",
+          "comment": "Compile the packaged dependencies and reproduce the missing import",
+          "anchor": "Day 011 · 13:40",
+          "status": "Reference execution verified",
+          "lessonId": "D011-A11"
+        }
+      ]
+    },
+    "career/day-011/setup/02-internal-policy.ps1": {
+      "primary": "Package diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Prove that imports cannot bypass package-private access",
+          "domain": "Package diagnostics",
+          "kind": "declaration",
+          "comment": "Prove that imports cannot bypass package-private access",
+          "anchor": "Day 011 · 14:00",
+          "status": "Reference execution verified",
+          "lessonId": "D011-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java": {
+      "primary": "Service boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Correct the client with imports and the public service facade",
+          "domain": "Service boundary",
+          "kind": "declaration",
+          "comment": "Correct the client with imports and the public service facade",
+          "anchor": "Day 011 · 14:20",
+          "status": "Development action",
+          "lessonId": "D011-A13"
+        }
+      ]
+    },
+    "career/day-011/setup/03-run-packaged.ps1": {
+      "primary": "Package diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Compile and run the client using its fully qualified main class",
+          "domain": "Package diagnostics",
+          "kind": "declaration",
+          "comment": "Compile and run the client using its fully qualified main class",
+          "anchor": "Day 011 · 14:45",
+          "status": "Reference execution verified",
+          "lessonId": "D011-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java": {
+      "primary": "Service boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 40,
+          "name": "Build package-aware routing integration and boundary tests",
+          "domain": "Service boundary",
+          "kind": "declaration",
+          "comment": "Build package-aware routing integration and boundary tests",
+          "anchor": "Day 011 · 15:05",
+          "status": "Development action",
+          "lessonId": "D011-A15"
+        }
+      ]
+    },
+    "career/day-011/setup/04-packaged-tests.ps1": {
+      "primary": "Service boundary",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Run all eleven packaged integration checks",
+          "domain": "Service boundary",
+          "kind": "declaration",
+          "comment": "Run all eleven packaged integration checks",
+          "anchor": "Day 011 · 15:30",
+          "status": "Reference execution verified",
+          "lessonId": "D011-A16"
+        }
+      ]
+    },
+    "career/day-011/setup/05-legacy-regression.ps1": {
+      "primary": "Package organization",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Re-run all eight historical test programs without changing their sources",
+          "domain": "Package organization",
+          "kind": "declaration",
+          "comment": "Re-run all eight historical test programs without changing their sources",
+          "anchor": "Day 011 · 15:55",
+          "status": "Reference execution verified",
+          "lessonId": "D011-A17"
+        }
+      ]
+    },
+    "career/day-011/02-practice.md": {
+      "primary": "Package organization",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice namespace collisions, imports and access boundaries independently",
+          "domain": "Package organization",
+          "kind": "declaration",
+          "comment": "Practice namespace collisions, imports and access boundaries independently",
+          "anchor": "Day 011 · 16:25",
+          "status": "Development action",
+          "lessonId": "D011-A18"
+        }
+      ]
+    },
+    "career/day-011/03-handover.md": {
+      "primary": "Package organization",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Record package-boundary delivery and the next engineering dependency",
+          "domain": "Package organization",
+          "kind": "declaration",
+          "comment": "Record package-boundary delivery and the next engineering dependency",
+          "anchor": "Day 011 · 17:00",
+          "status": "Development action",
+          "lessonId": "D011-A19"
+        }
+      ]
     }
   },
   "sections": [
@@ -2543,6 +2874,15 @@ window.DEEPRESEARCH_DATA={
         "Routing policy",
         "Traditional switch",
         "Switch expressions"
+      ]
+    ],
+    [
+      "Day 011",
+      [
+        "Package organization",
+        "Domain boundary",
+        "Service boundary",
+        "Package diagnostics"
       ]
     ]
   ],
@@ -2736,6 +3076,30 @@ window.DEEPRESEARCH_DATA={
         "career/day-010/setup/05-run-tests.ps1#L1-L3",
         "career/day-010/02-practice.md#L1-L1",
         "career/day-010/03-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 011 · Package organization and domain/service responsibilities",
+      "ids": [
+        "career/day-011/01-contract.md#L1-L8",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java#L1-L23",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java#L1-L17",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L1-L28",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java#L1-L15",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java#L1-L24",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java#L1-L25",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java#L1-L16",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java#L1-L16",
+        "career/project/packaged/fixtures/MissingImportDraft.java#L1-L7",
+        "career/day-011/setup/01-missing-import.ps1#L1-L6",
+        "career/day-011/setup/02-internal-policy.ps1#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java#L1-L18",
+        "career/day-011/setup/03-run-packaged.ps1#L1-L6",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java#L1-L40",
+        "career/day-011/setup/04-packaged-tests.ps1#L1-L6",
+        "career/day-011/setup/05-legacy-regression.ps1#L1-L20",
+        "career/day-011/02-practice.md#L1-L6",
+        "career/day-011/03-handover.md#L1-L7"
       ]
     }
   ],
@@ -3719,6 +4083,139 @@ window.DEEPRESEARCH_DATA={
       "evidence": "The prior engineering action enables the next action.",
       "kind": "workflow",
       "confidence": "high"
+    },
+    {
+      "from": "career/day-010/03-handover.md#L1-L4",
+      "to": "career/day-011/01-contract.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/01-contract.md#L1-L8",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java#L1-L23",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java#L1-L17",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L1-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L1-L28",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java#L1-L15",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java#L1-L24",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java#L1-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java#L1-L25",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java#L1-L16",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java#L1-L16",
+      "to": "career/project/packaged/fixtures/MissingImportDraft.java#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/fixtures/MissingImportDraft.java#L1-L7",
+      "to": "career/day-011/setup/01-missing-import.ps1#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/setup/01-missing-import.ps1#L1-L6",
+      "to": "career/day-011/setup/02-internal-policy.ps1#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/setup/02-internal-policy.ps1#L1-L4",
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java#L1-L18",
+      "to": "career/day-011/setup/03-run-packaged.ps1#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/setup/03-run-packaged.ps1#L1-L6",
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java#L1-L40",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java#L1-L40",
+      "to": "career/day-011/setup/04-packaged-tests.ps1#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/setup/04-packaged-tests.ps1#L1-L6",
+      "to": "career/day-011/setup/05-legacy-regression.ps1#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/setup/05-legacy-regression.ps1#L1-L20",
+      "to": "career/day-011/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
+    },
+    {
+      "from": "career/day-011/02-practice.md#L1-L6",
+      "to": "career/day-011/03-handover.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high"
     }
   ],
   "events": [
@@ -3862,7 +4359,26 @@ window.DEEPRESEARCH_DATA={
     "career/project/src/RoutePolicyTest.java#L1-L27",
     "career/day-010/setup/05-run-tests.ps1#L1-L3",
     "career/day-010/02-practice.md#L1-L1",
-    "career/day-010/03-handover.md#L1-L4"
+    "career/day-010/03-handover.md#L1-L4",
+    "career/day-011/01-contract.md#L1-L8",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java#L1-L23",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java#L1-L17",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L1-L28",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java#L1-L15",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java#L1-L24",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java#L1-L25",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java#L1-L16",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java#L1-L16",
+    "career/project/packaged/fixtures/MissingImportDraft.java#L1-L7",
+    "career/day-011/setup/01-missing-import.ps1#L1-L6",
+    "career/day-011/setup/02-internal-policy.ps1#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java#L1-L18",
+    "career/day-011/setup/03-run-packaged.ps1#L1-L6",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java#L1-L40",
+    "career/day-011/setup/04-packaged-tests.ps1#L1-L6",
+    "career/day-011/setup/05-legacy-regression.ps1#L1-L20",
+    "career/day-011/02-practice.md#L1-L6",
+    "career/day-011/03-handover.md#L1-L7"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -4097,9 +4613,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 141,
-    "blocks": 141,
-    "steps": 141,
+    "files": 160,
+    "blocks": 160,
+    "steps": 160,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -4807,6 +5323,101 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 010 · Record verified route policy delivery",
       "startStep": 141,
       "id": "career/day-010/03-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 011 · Define package boundaries and preserve the previous implementation",
+      "startStep": 142,
+      "id": "career/day-011/01-contract.md#L1-L8"
+    },
+    {
+      "title": "Day 011 · Give the existing enum a named package",
+      "startStep": 143,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/SourceCategory.java#L1-L23"
+    },
+    {
+      "title": "Day 011 · Migrate record data and its domain validation dependencies",
+      "startStep": 144,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/SurveyRecord.java#L1-L17"
+    },
+    {
+      "title": "Day 011 · Retain the validated factory within the domain package",
+      "startStep": 145,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L1-L28"
+    },
+    {
+      "title": "Day 011 · Keep typed and legacy submission values in the domain",
+      "startStep": 146,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/TypedSubmission.java#L1-L15"
+    },
+    {
+      "title": "Day 011 · Move preparation orchestration behind explicit domain imports",
+      "startStep": 147,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/TypedSubmissionService.java#L1-L24"
+    },
+    {
+      "title": "Day 011 · Restrict routing rules to the service package",
+      "startStep": 148,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutePolicy.java#L1-L25"
+    },
+    {
+      "title": "Day 011 · Represent a route and priority as a named result",
+      "startStep": 149,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/RouteDecision.java#L1-L16"
+    },
+    {
+      "title": "Day 011 · Expose one public routing facade over the internal policy",
+      "startStep": 150,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RoutingService.java#L1-L16"
+    },
+    {
+      "title": "Day 011 · Construct an isolated missing-import fixture",
+      "startStep": 151,
+      "id": "career/project/packaged/fixtures/MissingImportDraft.java#L1-L7"
+    },
+    {
+      "title": "Day 011 · Compile the packaged dependencies and reproduce the missing import",
+      "startStep": 152,
+      "id": "career/day-011/setup/01-missing-import.ps1#L1-L6"
+    },
+    {
+      "title": "Day 011 · Prove that imports cannot bypass package-private access",
+      "startStep": 153,
+      "id": "career/day-011/setup/02-internal-policy.ps1#L1-L4"
+    },
+    {
+      "title": "Day 011 · Correct the client with imports and the public service facade",
+      "startStep": 154,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/PackageDemo.java#L1-L18"
+    },
+    {
+      "title": "Day 011 · Compile and run the client using its fully qualified main class",
+      "startStep": 155,
+      "id": "career/day-011/setup/03-run-packaged.ps1#L1-L6"
+    },
+    {
+      "title": "Day 011 · Build package-aware routing integration and boundary tests",
+      "startStep": 156,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RoutingServiceTest.java#L1-L40"
+    },
+    {
+      "title": "Day 011 · Run all eleven packaged integration checks",
+      "startStep": 157,
+      "id": "career/day-011/setup/04-packaged-tests.ps1#L1-L6"
+    },
+    {
+      "title": "Day 011 · Re-run all eight historical test programs without changing their sources",
+      "startStep": 158,
+      "id": "career/day-011/setup/05-legacy-regression.ps1#L1-L20"
+    },
+    {
+      "title": "Day 011 · Practice namespace collisions, imports and access boundaries independently",
+      "startStep": 159,
+      "id": "career/day-011/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 011 · Record package-boundary delivery and the next engineering dependency",
+      "startStep": 160,
+      "id": "career/day-011/03-handover.md#L1-L7"
     }
   ]
 };
