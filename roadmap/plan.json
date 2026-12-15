@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "targetDays": 750,
+  "product": "Aerial survey and geospatial data management platform",
+  "description": "A deployable full-stack system for registering surveys, validating metadata, managing imagery, routing and monitoring processing jobs, securing access and delivering reports.",
+  "scopeNote": "This is a provisional engineering roadmap, not a commitment to dates or a claim of production readiness. Testing, security and documentation start early and continue throughout; later phases deepen them. Published curriculum, reference implementation and independently demonstrated learner skills are different measures.",
+  "phases": [
+    {
+      "id": "P01",
+      "title": "Core Java and domain modelling",
+      "start": 1,
+      "end": 60,
+      "output": "A tested Java domain layer for survey metadata and processing decisions.",
+      "requires": [],
+      "milestones": [
+        {
+          "id": "M01",
+          "title": "Validate survey metadata and numeric boundaries",
+          "criteria": "Reject invalid counts, byte sizes, coordinates, NaN and infinity; verify error codes and valid boundaries.",
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 3,
+              "step": 40,
+              "path": "career/day-003/VERIFICATION.md"
+            }
+          ]
+        },
+        {
+          "id": "M02",
+          "title": "Process batches of survey records",
+          "criteria": "Preserve valid-record counts, rejection counts and first-invalid index; handle null, empty and invalid records.",
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 4,
+              "step": 54,
+              "path": "career/day-004/VERIFICATION.md"
+            },
+            {
+              "day": 5,
+              "step": 68,
+              "path": "career/day-005/VERIFICATION.md"
+            }
+          ]
+        },
+        {
+          "id": "M03",
+          "title": "Enforce accepted-domain invariants",
+          "criteria": "Use private immutable state, controlled construction and tested accessors; reject invalid raw records.",
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 6,
+              "step": 80,
+              "path": "career/day-006/VERIFICATION.md"
+            }
+          ]
+        },
+        {
+          "id": "M04",
+          "title": "Prepare typed submissions",
+          "criteria": "Support explicit defaults, varargs and controlled source categories; reject unknown external sources without breaking old callers.",
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 7,
+              "step": 97,
+              "path": "career/day-007/VERIFICATION.md"
+            },
+            {
+              "day": 8,
+              "step": 111,
+              "path": "career/day-008/VERIFICATION.md"
+            },
+            {
+              "day": 9,
+              "step": 125,
+              "path": "career/day-009/VERIFICATION.md"
+            }
+          ]
+        },
+        {
+          "id": "M05",
+          "title": "Route surveys by category and priority",
+          "criteria": "Verify all enum routes, fall-through correction, exhaustive switch and the inclusive image-count threshold. These are local decisions, not queue operations.",
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 10,
+              "step": 139,
+              "path": "career/day-010/VERIFICATION.md"
+            }
+          ]
+        },
+        {
+          "id": "M06",
+          "title": "Organize maintainable Java project",
+          "criteria": "Introduce packages, visibility boundaries, build tooling and documented source/test organization.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M07",
+          "title": "Complete core domain behavior",
+          "criteria": "Cover collections, exceptions, interfaces, equality, file input and representative edge cases with repeatable automated tests.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Advanced Java and software design",
+      "start": 61,
+      "end": 120,
+      "output": "Reusable services, storage contracts and maintainable processing components.",
+      "requires": [
+        "P01"
+      ],
+      "milestones": [
+        {
+          "id": "M08",
+          "title": "Build collection-based registries",
+          "criteria": "Register, find and update survey objects by stable ID; define duplicate handling and ordering.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M09",
+          "title": "Separate domain and infrastructure",
+          "criteria": "Use interfaces, dependency inversion and appropriate patterns; unit tests run against test doubles.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M10",
+          "title": "Implement file and concurrent processing foundations",
+          "criteria": "Read representative manifests safely; demonstrate bounded parallel work, error handling and resource cleanup.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M11",
+          "title": "Establish build and quality automation",
+          "criteria": "Repeatable dependency-managed build, unit tests, static checks and documented local setup.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Spring Boot and REST APIs",
+      "start": 121,
+      "end": 180,
+      "output": "Runnable HTTP backend with documented survey endpoints.",
+      "requires": [
+        "P01",
+        "P02"
+      ],
+      "milestones": [
+        {
+          "id": "M12",
+          "title": "Bootstrap Spring Boot service",
+          "criteria": "Start application from documented command; configuration and health endpoint work.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M13",
+          "title": "Expose survey lifecycle endpoints",
+          "criteria": "Create, list, retrieve and update surveys with validated request/response contracts and appropriate HTTP statuses.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M14",
+          "title": "Implement consistent API error handling",
+          "criteria": "Invalid inputs, missing resources and conflicts return stable error responses; integration tests verify them.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M15",
+          "title": "Publish API documentation and contract tests",
+          "criteria": "Document endpoint schemas and example requests; automated tests cover successful and failed flows.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Database and persistence",
+      "start": 181,
+      "end": 235,
+      "output": "Durable survey, asset and job metadata with migrations.",
+      "requires": [
+        "P03"
+      ],
+      "milestones": [
+        {
+          "id": "M16",
+          "title": "Design relational data model",
+          "criteria": "Define keys, relationships, constraints and migrations for surveys, image metadata and jobs.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M17",
+          "title": "Persist and query domain records",
+          "criteria": "Implement repository access, filtering, pagination and transactions; verify data survives restarts.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M18",
+          "title": "Test persistence failures and integrity",
+          "criteria": "Exercise rollback, duplicate constraints, concurrent updates and database integration tests.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M19",
+          "title": "Establish storage abstraction",
+          "criteria": "Separate imagery object references from relational metadata; test storage adapter behavior and failure cleanup.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "React frontend and survey workspace",
+      "start": 236,
+      "end": 295,
+      "output": "Browser UI for survey intake, search and inspection.",
+      "requires": [
+        "P03",
+        "P04"
+      ],
+      "milestones": [
+        {
+          "id": "M20",
+          "title": "Create frontend application shell",
+          "criteria": "Provide navigation, accessible layout, reusable components and local development setup.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M21",
+          "title": "Implement survey management screens",
+          "criteria": "Create, list, filter and inspect persisted surveys using actual backend endpoints.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M22",
+          "title": "Handle API states and validation",
+          "criteria": "Show loading, errors, empty results and form validation with meaningful feedback.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M23",
+          "title": "Verify end-to-end survey workflow",
+          "criteria": "Browser test covers creating and retrieving a survey; no reliance on mock-only success.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Geospatial data and image processing",
+      "start": 296,
+      "end": 365,
+      "output": "Imagery upload, spatial metadata and processing results.",
+      "requires": [
+        "P04",
+        "P05"
+      ],
+      "milestones": [
+        {
+          "id": "M24",
+          "title": "Upload and retrieve imagery",
+          "criteria": "Store actual image objects, associate them with surveys, validate file types and size, verify retrieval.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M25",
+          "title": "Extract and validate spatial metadata",
+          "criteria": "Read representative image/geospatial metadata; document coordinate reference systems and handle absent or invalid values.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M26",
+          "title": "Display survey footprints and assets",
+          "criteria": "Render locations or footprints on a map with representative datasets and verify coordinate correctness.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M27",
+          "title": "Execute a reproducible imagery processing workflow",
+          "criteria": "Run a bounded real image-processing task, store derived results and report errors; document supported formats and limits.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "Security and access control",
+      "start": 366,
+      "end": 415,
+      "output": "Authenticated, permission-aware application with protected assets.",
+      "requires": [
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "milestones": [
+        {
+          "id": "M28",
+          "title": "Implement authentication and account lifecycle",
+          "criteria": "Verify login, logout, token/session expiry and secure credential handling.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M29",
+          "title": "Enforce authorization and ownership",
+          "criteria": "Role and resource-level checks prevent unauthorized reads, modifications and downloads.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M30",
+          "title": "Protect upload and API boundaries",
+          "criteria": "Enforce size/type limits, input validation, secret management and abuse protections.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M31",
+          "title": "Verify security and audit trails",
+          "criteria": "Test unauthorized and cross-account access; capture security-relevant events without exposing secrets.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "Messaging and distributed processing",
+      "start": 416,
+      "end": 475,
+      "output": "Asynchronous processing jobs with observable lifecycle.",
+      "requires": [
+        "P06",
+        "P07"
+      ],
+      "milestones": [
+        {
+          "id": "M32",
+          "title": "Create persistent job lifecycle",
+          "criteria": "Track queued, running, succeeded and failed jobs; enforce legal transitions.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M33",
+          "title": "Connect processing workers and messaging",
+          "criteria": "Submit jobs to a broker and consume them; verify actual delivery and processing.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M34",
+          "title": "Handle failure, retry and duplicate delivery",
+          "criteria": "Bound retries, make processing idempotent and expose dead-letter/recovery behavior.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M35",
+          "title": "Surface job status and results",
+          "criteria": "API and UI display processing progress and errors; test end-to-end asynchronous workflow.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "AWS cloud infrastructure",
+      "start": 476,
+      "end": 535,
+      "output": "Reproducible cloud environment with managed services.",
+      "requires": [
+        "P04",
+        "P07",
+        "P08"
+      ],
+      "milestones": [
+        {
+          "id": "M36",
+          "title": "Provision network and IAM boundaries",
+          "criteria": "Define infrastructure as code, least-privilege roles and isolated network configuration.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M37",
+          "title": "Integrate cloud object and data storage",
+          "criteria": "Verify S3 imagery operations and managed persistence with appropriate access and backup controls.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M38",
+          "title": "Deploy backend and processing workloads",
+          "criteria": "Deploy chosen AWS compute and messaging services; capture health and job execution evidence.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M39",
+          "title": "Document cost and recovery controls",
+          "criteria": "Budget limits, resource cleanup, backup restore and infrastructure teardown verified in a controlled environment.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "Docker and Kubernetes",
+      "start": 536,
+      "end": 585,
+      "output": "Portable containerized application and controlled orchestration.",
+      "requires": [
+        "P08",
+        "P09"
+      ],
+      "milestones": [
+        {
+          "id": "M40",
+          "title": "Build reproducible container images",
+          "criteria": "Run backend and worker containers with configuration, health checks and non-root execution.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M41",
+          "title": "Compose local integrated environment",
+          "criteria": "Run application dependencies together with documented startup and cleanup.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M42",
+          "title": "Deploy Kubernetes workloads",
+          "criteria": "Verify services, deployments, configuration and secrets in an appropriate test cluster.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M43",
+          "title": "Validate scaling and rolling updates",
+          "criteria": "Test readiness, restart recovery, rollout and scaling behavior; document trade-offs versus managed AWS alternatives.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "CI/CD and release automation",
+      "start": 586,
+      "end": 635,
+      "output": "Automated build, test and controlled release workflow.",
+      "requires": [
+        "P09",
+        "P10"
+      ],
+      "milestones": [
+        {
+          "id": "M44",
+          "title": "Automate build and test pipelines",
+          "criteria": "Run unit, integration and relevant frontend tests automatically on changes.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M45",
+          "title": "Automate artifact and deployment stages",
+          "criteria": "Produce versioned artifacts; deploy to a controlled environment with approvals and recorded outputs.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M46",
+          "title": "Verify release rollback and migration safety",
+          "criteria": "Exercise failed deployment recovery and compatible database changes.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M47",
+          "title": "Enforce quality and security gates",
+          "criteria": "Required checks, dependency scans and release evidence prevent unverified promotion.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "Observability and performance",
+      "start": 636,
+      "end": 690,
+      "output": "Measurable reliability and documented operational limits.",
+      "requires": [
+        "P08",
+        "P09",
+        "P11"
+      ],
+      "milestones": [
+        {
+          "id": "M48",
+          "title": "Instrument application and jobs",
+          "criteria": "Capture structured logs, metrics and trace correlation without leaking sensitive data.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M49",
+          "title": "Create monitoring and alerts",
+          "criteria": "Dashboard shows health, errors, job latency and backlog; test an alert and recovery.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M50",
+          "title": "Measure and improve performance",
+          "criteria": "Run repeatable workload tests, identify bottlenecks and document before/after results.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M51",
+          "title": "Exercise operational recovery",
+          "criteria": "Test failure scenarios, data restore, runbooks and resource/cost limits in the reference environment.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "title": "Final product integration and deployment",
+      "start": 691,
+      "end": 750,
+      "output": "A demonstrable deployed aerial survey platform with a reproducible release and handover.",
+      "requires": [
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "milestones": [
+        {
+          "id": "M52",
+          "title": "Complete the full survey workflow",
+          "criteria": "Authorized user creates survey, uploads real imagery, starts processing, monitors results and retrieves outputs through integrated UI.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M53",
+          "title": "Deliver reporting and export",
+          "criteria": "Produce usable survey/job summaries and downloadable results with tested permissions.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M54",
+          "title": "Pass release acceptance",
+          "criteria": "Run end-to-end, security, regression, recovery and deployment checks against a release candidate; record outstanding limitations.",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M55",
+          "title": "Publish final release and handover",
+          "criteria": "Provide reproducible setup, architecture, API/user documentation, demonstration, deployment evidence and cleanup instructions.",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

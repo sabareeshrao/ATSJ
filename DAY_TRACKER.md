@@ -49,3 +49,7 @@ The first 112 replay events were consolidated into 56 substantive actions. Curre
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
 [Day 010](career/day-010/README.md) · [Bug status registry](communications/BUG_STATUS.md).
+
+## Overall roadmap
+
+[Interactive product roadmap](https://sabareeshrao.github.io/ATSJ/roadmap/) · [Provisional phase ranges and milestone acceptance criteria](PRODUCT_ROADMAP.md). Published days are separate from verified product milestones and learner assessment.

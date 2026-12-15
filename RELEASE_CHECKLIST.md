@@ -52,3 +52,9 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] Verify refresh resumes the current step from the canonical URL and after navigation from a deep link; verify legacy links, Back/Forward and stored-view fallback.
 
 - [ ] Verify defect opening and closure evidence, red before closure, green at closure, reverse navigation, no future status leaks, no stale messages, and independent main-footer layout beside Connections. Confirm the communications pane stays hidden on every message-free step, including open and newly fixed defects.
+
+## Roadmap maintenance
+
+- [ ] Check the next objective against roadmap prerequisites and milestone scope; adjust provisional future day ranges when warranted.
+- [ ] Record verified acceptance evidence and synchronize the roadmap registry and written view; do not auto-complete milestones based on day count.
+- [ ] Verify live day/step/question/skill totals and stable milestone evidence links. Preserve the distinction between curriculum, product evidence and learner assessment.

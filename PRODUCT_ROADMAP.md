@@ -1,0 +1,125 @@
+# ATSJ — Overall product roadmap
+
+[Interactive roadmap](https://sabareeshrao.github.io/ATSJ/roadmap/)
+
+**Product:** Aerial survey and geospatial data management platform. A deployable full-stack system for registering surveys, validating metadata, managing imagery, routing and monitoring processing jobs, securing access and delivering reports.
+
+This is a provisional engineering roadmap, not a commitment to dates or a claim of production readiness. Testing, security and documentation start early and continue throughout; later phases deepen them. Published curriculum, reference implementation and independently demonstrated learner skills are different measures.
+
+## Phase schedule
+
+| Phase | Provisional days | Deliverable |
+|---|---|---|
+| P01 Core Java and domain modelling | 1–60 | A tested Java domain layer for survey metadata and processing decisions. |
+| P02 Advanced Java and software design | 61–120 | Reusable services, storage contracts and maintainable processing components. |
+| P03 Spring Boot and REST APIs | 121–180 | Runnable HTTP backend with documented survey endpoints. |
+| P04 Database and persistence | 181–235 | Durable survey, asset and job metadata with migrations. |
+| P05 React frontend and survey workspace | 236–295 | Browser UI for survey intake, search and inspection. |
+| P06 Geospatial data and image processing | 296–365 | Imagery upload, spatial metadata and processing results. |
+| P07 Security and access control | 366–415 | Authenticated, permission-aware application with protected assets. |
+| P08 Messaging and distributed processing | 416–475 | Asynchronous processing jobs with observable lifecycle. |
+| P09 AWS cloud infrastructure | 476–535 | Reproducible cloud environment with managed services. |
+| P10 Docker and Kubernetes | 536–585 | Portable containerized application and controlled orchestration. |
+| P11 CI/CD and release automation | 586–635 | Automated build, test and controlled release workflow. |
+| P12 Observability and performance | 636–690 | Measurable reliability and documented operational limits. |
+| P13 Final product integration and deployment | 691–750 | A demonstrable deployed aerial survey platform with a reproducible release and handover. |
+
+## Milestone acceptance criteria
+
+### P01 — Core Java and domain modelling
+
+- [x] **M01 Validate survey metadata and numeric boundaries** — Reject invalid counts, byte sizes, coordinates, NaN and infinity; verify error codes and valid boundaries. [Day 3, step 40](https://sabareeshrao.github.io/ATSJ/#step=40&rv=5) ([evidence](career/day-003/VERIFICATION.md))
+- [x] **M02 Process batches of survey records** — Preserve valid-record counts, rejection counts and first-invalid index; handle null, empty and invalid records. [Day 4, step 54](https://sabareeshrao.github.io/ATSJ/#step=54&rv=5) ([evidence](career/day-004/VERIFICATION.md)) [Day 5, step 68](https://sabareeshrao.github.io/ATSJ/#step=68&rv=5) ([evidence](career/day-005/VERIFICATION.md))
+- [x] **M03 Enforce accepted-domain invariants** — Use private immutable state, controlled construction and tested accessors; reject invalid raw records. [Day 6, step 80](https://sabareeshrao.github.io/ATSJ/#step=80&rv=5) ([evidence](career/day-006/VERIFICATION.md))
+- [x] **M04 Prepare typed submissions** — Support explicit defaults, varargs and controlled source categories; reject unknown external sources without breaking old callers. [Day 7, step 97](https://sabareeshrao.github.io/ATSJ/#step=97&rv=5) ([evidence](career/day-007/VERIFICATION.md)) [Day 8, step 111](https://sabareeshrao.github.io/ATSJ/#step=111&rv=5) ([evidence](career/day-008/VERIFICATION.md)) [Day 9, step 125](https://sabareeshrao.github.io/ATSJ/#step=125&rv=5) ([evidence](career/day-009/VERIFICATION.md))
+- [x] **M05 Route surveys by category and priority** — Verify all enum routes, fall-through correction, exhaustive switch and the inclusive image-count threshold. These are local decisions, not queue operations. [Day 10, step 139](https://sabareeshrao.github.io/ATSJ/#step=139&rv=5) ([evidence](career/day-010/VERIFICATION.md))
+- [ ] **M06 Organize maintainable Java project** — Introduce packages, visibility boundaries, build tooling and documented source/test organization.
+- [ ] **M07 Complete core domain behavior** — Cover collections, exceptions, interfaces, equality, file input and representative edge cases with repeatable automated tests.
+
+### P02 — Advanced Java and software design
+
+- [ ] **M08 Build collection-based registries** — Register, find and update survey objects by stable ID; define duplicate handling and ordering.
+- [ ] **M09 Separate domain and infrastructure** — Use interfaces, dependency inversion and appropriate patterns; unit tests run against test doubles.
+- [ ] **M10 Implement file and concurrent processing foundations** — Read representative manifests safely; demonstrate bounded parallel work, error handling and resource cleanup.
+- [ ] **M11 Establish build and quality automation** — Repeatable dependency-managed build, unit tests, static checks and documented local setup.
+
+### P03 — Spring Boot and REST APIs
+
+- [ ] **M12 Bootstrap Spring Boot service** — Start application from documented command; configuration and health endpoint work.
+- [ ] **M13 Expose survey lifecycle endpoints** — Create, list, retrieve and update surveys with validated request/response contracts and appropriate HTTP statuses.
+- [ ] **M14 Implement consistent API error handling** — Invalid inputs, missing resources and conflicts return stable error responses; integration tests verify them.
+- [ ] **M15 Publish API documentation and contract tests** — Document endpoint schemas and example requests; automated tests cover successful and failed flows.
+
+### P04 — Database and persistence
+
+- [ ] **M16 Design relational data model** — Define keys, relationships, constraints and migrations for surveys, image metadata and jobs.
+- [ ] **M17 Persist and query domain records** — Implement repository access, filtering, pagination and transactions; verify data survives restarts.
+- [ ] **M18 Test persistence failures and integrity** — Exercise rollback, duplicate constraints, concurrent updates and database integration tests.
+- [ ] **M19 Establish storage abstraction** — Separate imagery object references from relational metadata; test storage adapter behavior and failure cleanup.
+
+### P05 — React frontend and survey workspace
+
+- [ ] **M20 Create frontend application shell** — Provide navigation, accessible layout, reusable components and local development setup.
+- [ ] **M21 Implement survey management screens** — Create, list, filter and inspect persisted surveys using actual backend endpoints.
+- [ ] **M22 Handle API states and validation** — Show loading, errors, empty results and form validation with meaningful feedback.
+- [ ] **M23 Verify end-to-end survey workflow** — Browser test covers creating and retrieving a survey; no reliance on mock-only success.
+
+### P06 — Geospatial data and image processing
+
+- [ ] **M24 Upload and retrieve imagery** — Store actual image objects, associate them with surveys, validate file types and size, verify retrieval.
+- [ ] **M25 Extract and validate spatial metadata** — Read representative image/geospatial metadata; document coordinate reference systems and handle absent or invalid values.
+- [ ] **M26 Display survey footprints and assets** — Render locations or footprints on a map with representative datasets and verify coordinate correctness.
+- [ ] **M27 Execute a reproducible imagery processing workflow** — Run a bounded real image-processing task, store derived results and report errors; document supported formats and limits.
+
+### P07 — Security and access control
+
+- [ ] **M28 Implement authentication and account lifecycle** — Verify login, logout, token/session expiry and secure credential handling.
+- [ ] **M29 Enforce authorization and ownership** — Role and resource-level checks prevent unauthorized reads, modifications and downloads.
+- [ ] **M30 Protect upload and API boundaries** — Enforce size/type limits, input validation, secret management and abuse protections.
+- [ ] **M31 Verify security and audit trails** — Test unauthorized and cross-account access; capture security-relevant events without exposing secrets.
+
+### P08 — Messaging and distributed processing
+
+- [ ] **M32 Create persistent job lifecycle** — Track queued, running, succeeded and failed jobs; enforce legal transitions.
+- [ ] **M33 Connect processing workers and messaging** — Submit jobs to a broker and consume them; verify actual delivery and processing.
+- [ ] **M34 Handle failure, retry and duplicate delivery** — Bound retries, make processing idempotent and expose dead-letter/recovery behavior.
+- [ ] **M35 Surface job status and results** — API and UI display processing progress and errors; test end-to-end asynchronous workflow.
+
+### P09 — AWS cloud infrastructure
+
+- [ ] **M36 Provision network and IAM boundaries** — Define infrastructure as code, least-privilege roles and isolated network configuration.
+- [ ] **M37 Integrate cloud object and data storage** — Verify S3 imagery operations and managed persistence with appropriate access and backup controls.
+- [ ] **M38 Deploy backend and processing workloads** — Deploy chosen AWS compute and messaging services; capture health and job execution evidence.
+- [ ] **M39 Document cost and recovery controls** — Budget limits, resource cleanup, backup restore and infrastructure teardown verified in a controlled environment.
+
+### P10 — Docker and Kubernetes
+
+- [ ] **M40 Build reproducible container images** — Run backend and worker containers with configuration, health checks and non-root execution.
+- [ ] **M41 Compose local integrated environment** — Run application dependencies together with documented startup and cleanup.
+- [ ] **M42 Deploy Kubernetes workloads** — Verify services, deployments, configuration and secrets in an appropriate test cluster.
+- [ ] **M43 Validate scaling and rolling updates** — Test readiness, restart recovery, rollout and scaling behavior; document trade-offs versus managed AWS alternatives.
+
+### P11 — CI/CD and release automation
+
+- [ ] **M44 Automate build and test pipelines** — Run unit, integration and relevant frontend tests automatically on changes.
+- [ ] **M45 Automate artifact and deployment stages** — Produce versioned artifacts; deploy to a controlled environment with approvals and recorded outputs.
+- [ ] **M46 Verify release rollback and migration safety** — Exercise failed deployment recovery and compatible database changes.
+- [ ] **M47 Enforce quality and security gates** — Required checks, dependency scans and release evidence prevent unverified promotion.
+
+### P12 — Observability and performance
+
+- [ ] **M48 Instrument application and jobs** — Capture structured logs, metrics and trace correlation without leaking sensitive data.
+- [ ] **M49 Create monitoring and alerts** — Dashboard shows health, errors, job latency and backlog; test an alert and recovery.
+- [ ] **M50 Measure and improve performance** — Run repeatable workload tests, identify bottlenecks and document before/after results.
+- [ ] **M51 Exercise operational recovery** — Test failure scenarios, data restore, runbooks and resource/cost limits in the reference environment.
+
+### P13 — Final product integration and deployment
+
+- [ ] **M52 Complete the full survey workflow** — Authorized user creates survey, uploads real imagery, starts processing, monitors results and retrieves outputs through integrated UI.
+- [ ] **M53 Deliver reporting and export** — Produce usable survey/job summaries and downloadable results with tested permissions.
+- [ ] **M54 Pass release acceptance** — Run end-to-end, security, regression, recovery and deployment checks against a release candidate; record outstanding limitations.
+- [ ] **M55 Publish final release and handover** — Provide reproducible setup, architecture, API/user documentation, demonstration, deployment evidence and cleanup instructions.
+
+## Maintenance
+
+`roadmap/plan.json` is the canonical provisional schedule and milestone registry. The interactive page calculates published day counts, step/question counts and phase progress from the live repository registries. Change milestone status only on concrete acceptance evidence, and synchronize this written view. Do not count a day as completed product functionality or mark learner mastery from reference execution. Revise future ranges when prerequisites or scope change; preserve milestone IDs and historical evidence. The 750-day estimate is not a quota.

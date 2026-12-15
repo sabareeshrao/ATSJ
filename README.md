@@ -17,6 +17,7 @@ Independent Java software project and graduate-to-engineer learning journey.
 - [Communication register](communications/README.md)
 - [Day tracker](DAY_TRACKER.md)
 - [Question tracker](interview/QUESTION_TRACKER.md)
+- [Overall product roadmap](https://sabareeshrao.github.io/ATSJ/roadmap/) · [Milestone acceptance criteria](PRODUCT_ROADMAP.md)
 - [Interactive tracker](https://sabareeshrao.github.io/ATSJ/tracker/)
 - [Earlier application preview](https://sabareeshrao.github.io/ATSJ/preview/)
 
