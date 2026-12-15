@@ -1,6 +1,6 @@
 # Bug status footer
 
-Status reflects the current replay step, not the final state. Red is open/unverified; green appears at the verified correction step. During an open defect or closure, a status-only panel may appear without repeating earlier messages. The Day 001 class-name problem is reproduced and corrected within step 13, so the end-of-step chip is green. Expected validation rejections are not bugs. Negative examples are intentionally isolated.
+Status reflects the current replay step, not the final state. Red is open/unverified; green appears at the verified correction step. Chips appear in the main simulator footer next to Connections, independently of the communications pane. No new message means the communications pane stays hidden, including at bug reproduction and closure steps. The Day 001 class-name problem is reproduced and corrected within step 13, so the end-of-step chip is green. Expected validation rejections are not bugs. Negative examples are intentionally isolated.
 
 | ID | Issue | Reproduced at | Verified at | Evidence |
 |---|---|---:|---:|---|

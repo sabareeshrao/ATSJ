@@ -51,4 +51,4 @@ Use this checklist for every new working day or curriculum revision. It is a con
 
 - [ ] Verify refresh resumes the current step from the canonical URL and after navigation from a deep link; verify legacy links, Back/Forward and stored-view fallback.
 
-- [ ] Verify defect opening and closure evidence, red before closure, green at closure, reverse navigation, no future status leaks, no stale messages, and fixed footer layout.
+- [ ] Verify defect opening and closure evidence, red before closure, green at closure, reverse navigation, no future status leaks, no stale messages, and independent main-footer layout beside Connections. Confirm the communications pane stays hidden on every message-free step, including open and newly fixed defects.
