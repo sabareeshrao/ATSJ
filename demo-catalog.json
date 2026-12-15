@@ -1550,5 +1550,133 @@
     "path": "career/day-013/03-handover.md",
     "day": 13,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define update-only behavior and distinguish registry identity from value equality",
+    "step": 195,
+    "path": "career/day-014/01-contract.md",
+    "day": 14,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a value-equality probe with independent objects and a HashSet",
+    "step": 196,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java",
+    "day": 14,
+    "time": "09:25"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Run the pre-change probe and reproduce the metadata-equality failure",
+    "step": 197,
+    "path": "career/day-014/setup/01-reproduce-equality.ps1",
+    "day": 14,
+    "time": "09:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add an existing-ID-only update method using Map.replace",
+    "step": 198,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "day": 14,
+    "time": "10:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Override equals with a complete immutable metadata comparison",
+    "step": 199,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "day": 14,
+    "time": "10:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement hashCode using the same five immutable fields",
+    "step": 200,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "day": 14,
+    "time": "11:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Trace update, duplicate refusal, missing ID and previous snapshot",
+    "step": 201,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java",
+    "day": 14,
+    "time": "11:50"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Execute corrected equality and explicit-update demos",
+    "step": 202,
+    "path": "career/day-014/setup/02-run-update-equality.ps1",
+    "day": 14,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Prepare assertion helpers and independent replacement fixtures",
+    "step": 203,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "day": 14,
+    "time": "13:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert update-only semantics, stable order, old snapshot and invalid input",
+    "step": 204,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "day": 14,
+    "time": "14:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert equality laws, every field and signed-zero policy",
+    "step": 205,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "day": 14,
+    "time": "14:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Prove hash compatibility and value-key collection behavior",
+    "step": 206,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "day": 14,
+    "time": "15:00"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Compile and execute the 32 update and equality assertions",
+    "step": 207,
+    "path": "career/day-014/setup/03-update-equality-tests.ps1",
+    "day": 14,
+    "time": "15:30"
+  },
+  {
+    "app": "PowerShell",
+    "title": "Re-run all prior packaged and historical Java regression suites",
+    "step": 208,
+    "path": "career/day-014/setup/04-regression.ps1",
+    "day": 14,
+    "time": "15:55"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice update traces and equality independently",
+    "step": 209,
+    "path": "career/day-014/02-practice.md",
+    "day": 14,
+    "time": "16:25"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record acceptance evidence and next interface assignment",
+    "step": 210,
+    "path": "career/day-014/03-handover.md",
+    "day": 14,
+    "time": "17:00"
   }
 ]

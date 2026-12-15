@@ -1423,6 +1423,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "RegistryDemo preserved count 10 after rejecting duplicate 99; snapshot size 2 while registry size 3. 21 new and 124 previous assertions passed. Explicit update, equality and storage remain future work.",
       "to": "Engineering team",
       "relatedAction": "Record registry acceptance evidence and next engineering assignment"
+    },
+    {
+      "id": "COM-115",
+      "day": 14,
+      "step": 195,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-014",
+      "body": "Keep insert-only registration intact. Add explicit existing-ID replacement and full metadata equality; no database or concurrency work today.",
+      "to": "Engineering team",
+      "relatedAction": "Define update-only behavior and distinguish registry identity from value equality"
+    },
+    {
+      "id": "COM-116",
+      "day": 14,
+      "step": 195,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "ATSJ-014 correction acceptance",
+      "body": "A correction for an existing ID updates its current metadata without changing order or size. Missing IDs must not be inserted. Earlier snapshots must retain their previous values.",
+      "to": "Engineering team",
+      "relatedAction": "Define update-only behavior and distinguish registry identity from value equality"
+    },
+    {
+      "id": "COM-117",
+      "day": 14,
+      "step": 198,
+      "time": "10:15",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Separate update from registration",
+      "body": "The equality probe reproduced an inherited identity comparison. Keep registry identity based on exact String IDs; implement update with replace rather than put. Add equals and hashCode as a coordinated pair.",
+      "to": "Engineering team",
+      "relatedAction": "Add an existing-ID-only update method using Map.replace"
+    },
+    {
+      "id": "COM-118",
+      "day": 14,
+      "step": 200,
+      "time": "11:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Metadata equality contract",
+      "body": "Use the same five immutable fields in equals and hashCode. Exact Double.compare keeps signed zeros distinct; do not normalize coordinates silently.",
+      "to": "Engineering team",
+      "relatedAction": "Implement hashCode using the same five immutable fields"
+    },
+    {
+      "id": "COM-119",
+      "day": 14,
+      "step": 203,
+      "time": "13:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Acceptance cases",
+      "body": "Add tests for missing and case-sensitive updates, old snapshot values, null inputs, equality laws, each field, HashSet duplication and HashMap lookup by an equal value key.",
+      "to": "Engineering team",
+      "relatedAction": "Prepare assertion helpers and independent replacement fixtures"
+    },
+    {
+      "id": "COM-120",
+      "day": 14,
+      "step": 207,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "New reference suite passed",
+      "body": "32 new checks passed, including signed zero, same-ID changed metadata, replacement order and hash collection behavior. Run all prior suites before handover.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and execute the 32 update and equality assertions"
+    },
+    {
+      "id": "COM-121",
+      "day": 14,
+      "step": 210,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 014 handover — ATSJ-014",
+      "body": "Both corrected demos exited 0. The new suite passed 32 checks and prior suites passed 145. Registry remains single-threaded and in memory. Next: interface contract.",
+      "to": "Engineering team",
+      "relatedAction": "Record acceptance evidence and next interface assignment"
     }
   ],
   "defects": [
@@ -1553,6 +1637,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 180,
       "verifiedAt": 187,
       "proof": "OverwriteRegistryDraft changed 10 to 99 (exit 1); RegistryDemo duplicate=false, stored count=10 and correct insertion order (exit 0)"
+    },
+    {
+      "id": "BUG-014-A",
+      "title": "Inherited reference equality treats identical survey metadata as different values",
+      "day": 14,
+      "opened": 197,
+      "verifiedAt": 202,
+      "proof": "EqualityDemo before override: Same metadata=false, Distinct values=2, exit 1; corrected: Same metadata=true, Distinct values=1, exit 0."
     }
   ]
 };

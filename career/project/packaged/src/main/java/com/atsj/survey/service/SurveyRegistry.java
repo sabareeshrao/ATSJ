@@ -25,4 +25,9 @@ public final class SurveyRegistry {
     public List<AcceptedSurvey> snapshot() {
         return List.copyOf(byId.values());
     }
+
+    public boolean update(AcceptedSurvey replacement) {
+        if (replacement == null) throw new IllegalArgumentException("MISSING_ACCEPTED_SURVEY");
+        return byId.replace(replacement.getId(), replacement) != null;
+    }
 }

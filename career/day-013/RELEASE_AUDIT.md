@@ -7,3 +7,7 @@
 - Production navigation/communication/bug-status DOM-double checks passed across all 194 published steps: 13 day options, typed and dropdown navigation to 178, day-end links, future-day derivation, fresh-data requests, exact per-action clock, exact arrivals, quiet panel clearing, independent defect chips and reverse navigation. The workflow gate now tests all published steps rather than only the newest day.
 - Verified catalogue, tracker, phase/event, source blocks, mentor, terminal, original question mappings, competency IDs, communication data and roadmap counts. Prior links and legacy mappings unchanged. JavaScript syntax checks passed.
 - Browser/mobile visual layout, actual refresh/back-forward in a browser, and real Windows/IntelliJ execution are not claimed verified by these Node/Linux checks.
+
+## Day 014 preflight re-audit
+
+The Day 13 navigation/communication gate passed across all 194 steps; RegistryDemo and all 21 registry tests were recompiled and executed successfully before Day 14 changes. No unfinished Day 13 acceptance item found. The explicitly deferred update/equality work is implemented and verified in [Day 014](../day-014/VERIFICATION.md). Day 13 stable step IDs and historical source/test behavior retained.

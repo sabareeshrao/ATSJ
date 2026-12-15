@@ -25,4 +25,21 @@ public final class AcceptedSurvey {
     public double getLatitude() { return latitude; }
     public double getLongitude() { return longitude; }
     public double averageBytes() { return SurveyValidator.averageBytes(count, bytes); }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof AcceptedSurvey)) return false;
+        AcceptedSurvey that = (AcceptedSurvey) other;
+        return id.equals(that.id)
+                && count == that.count
+                && bytes == that.bytes
+                && Double.compare(latitude, that.latitude) == 0
+                && Double.compare(longitude, that.longitude) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(id, count, bytes, latitude, longitude);
+    }
 }

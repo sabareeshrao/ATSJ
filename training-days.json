@@ -141,5 +141,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 14,
+    "title": "Explicit updates, ID and value equality contracts",
+    "start": 195,
+    "end": 210,
+    "actions": 16,
+    "questions": 12,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

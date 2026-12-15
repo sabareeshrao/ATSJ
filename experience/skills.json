@@ -822,6 +822,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 14,
+          "step": 207,
+          "path": "career/day-014/VERIFICATION.md"
         }
       ]
     },
@@ -837,6 +842,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 14,
+          "step": 207,
+          "path": "career/day-014/VERIFICATION.md"
         }
       ]
     },
@@ -852,6 +862,56 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 14,
+          "step": 207,
+          "path": "career/day-014/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0073",
+      "day": 14,
+      "category": "Development",
+      "name": "Implement existing-ID-only replacement without upsert",
+      "step": 198,
+      "proof": "Demonstrate replace on an existing key, missing refusal, null guard, unchanged size/order and old snapshot metadata.",
+      "evidence": [
+        {
+          "day": 14,
+          "step": 207,
+          "path": "career/day-014/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0074",
+      "day": 14,
+      "category": "Core Java",
+      "name": "Define and verify full immutable value equality",
+      "step": 199,
+      "proof": "Explain reference equality versus metadata equality; implement Object.equals with guards and five-field comparison, test laws and every field.",
+      "evidence": [
+        {
+          "day": 14,
+          "step": 207,
+          "path": "career/day-014/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0075",
+      "day": 14,
+      "category": "Core Java",
+      "name": "Maintain hashCode consistency and hashed value lookup",
+      "step": 200,
+      "proof": "Explain equal hash requirement versus collisions; verify HashSet duplicate suppression and HashMap equal-key retrieval.",
+      "evidence": [
+        {
+          "day": 14,
+          "step": 207,
+          "path": "career/day-014/VERIFICATION.md"
         }
       ]
     }
@@ -1038,6 +1098,20 @@
         "Outlook"
       ],
       "task": "Register nonalphabetical IDs, reproduce overwrite in isolated fixture, confirm duplicate refusal, missing/invalid lookup and snapshot independence."
+    },
+    {
+      "day": 14,
+      "achievement": "Existing-ID-only updates, immutable full-metadata equals/hashCode and tested hash collection behavior.",
+      "next": "Interface-based registry contract",
+      "reference": "32 new and 145 prior assertions passed; one equality defect reproduced and corrected",
+      "tech": [
+        "Java",
+        "IntelliJ IDEA",
+        "PowerShell",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Replace existing metadata, verify old snapshot and order, test distinct reference/equal metadata, all fields and hashed lookup."
     }
   ],
   "technologies": [

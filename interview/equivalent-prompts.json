@@ -72,5 +72,38 @@
       268
     ],
     "reason": "Equivalent try/catch/finally roles; both original IDs and wording retained."
+  },
+  {
+    "canonical": 195,
+    "ids": [
+      195,
+      207
+    ],
+    "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
+  },
+  {
+    "canonical": 196,
+    "ids": [
+      196,
+      198,
+      201
+    ],
+    "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
+  },
+  {
+    "canonical": 205,
+    "ids": [
+      205,
+      206
+    ],
+    "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
+  },
+  {
+    "canonical": 204,
+    "ids": [
+      204,
+      212
+    ],
+    "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
   }
 ]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": 208,
+    "code": "Q0208",
+    "question": "What's the difference between == and .equals() in Java?",
+    "answer": "For primitive operands, == compares primitive values; for references, it compares whether they refer to the same object (or are both null). equals is an instance method with class-defined logical equality; Object’s default implementation uses identity. Independently created AcceptedSurvey objects can be unequal by == but equal by metadata after overriding equals.",
+    "day": 14,
+    "step": 196,
+    "action": "D014-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java"
+  },
+  {
+    "id": 195,
+    "code": "Q0195",
+    "question": "How would you handle a situation where you need to compare the content equality of two custom object instances?",
+    "answer": "Override the exact public boolean equals(Object other) signature; check this == other, reject null and incompatible types, cast safely, then compare the fields in the documented equality contract. For a final immutable AcceptedSurvey, compare the ID, count, bytes and coordinates. Ensure reflexivity, symmetry, transitivity, consistency and false for null. Override hashCode consistently.",
+    "day": 14,
+    "step": 199,
+    "action": "D014-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 195
+  },
+  {
+    "id": 207,
+    "code": "Q0207",
+    "question": "How can we override the equals() method?",
+    "answer": "Override the exact public boolean equals(Object other) signature; check this == other, reject null and incompatible types, cast safely, then compare the fields in the documented equality contract. For a final immutable AcceptedSurvey, compare the ID, count, bytes and coordinates. Ensure reflexivity, symmetry, transitivity, consistency and false for null. Override hashCode consistently.",
+    "day": 14,
+    "step": 199,
+    "action": "D014-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 195
+  },
+  {
+    "id": 209,
+    "code": "Q0209",
+    "question": "Tell me a scenario where == gives a true result and .equals() gives a false result.",
+    "answer": "For a non-null reference under a correct equals contract, == true means both references denote the same object, so equals must be reflexively true. A false result indicates a broken equals implementation (such as one that always returns false). If both references are null, == is true but calling equals on null throws NullPointerException rather than returning false.",
+    "day": 14,
+    "step": 199,
+    "action": "D014-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java"
+  },
+  {
+    "id": 196,
+    "code": "Q0196",
+    "question": "Why is it important to override hashCode() when you are overriding equals()?",
+    "answer": "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 196
+  },
+  {
+    "id": 198,
+    "code": "Q0198",
+    "question": "In a HashMap, if you override equals() but not hashCode() in a class used as a key, what problems could arise?",
+    "answer": "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 196
+  },
+  {
+    "id": 201,
+    "code": "Q0201",
+    "question": "Why is it a bad idea to override equals() without overriding hashCode() in a class used in a HashMap?",
+    "answer": "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 196
+  },
+  {
+    "id": 205,
+    "code": "Q0205",
+    "question": "If two objects are equal according to equals(), can their hash codes be different?",
+    "answer": "No: if a.equals(b) is true, a.hashCode() and b.hashCode() must match. Repeated hashing must be consistent while equality-relevant state is unchanged. Unequal values may have equal hashes; collisions are permitted, not evidence of equality. equals must be reflexive, symmetric, transitive and consistent, with false for null.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 205
+  },
+  {
+    "id": 206,
+    "code": "Q0206",
+    "question": "Do you know the contract between hashCode() and equals()?",
+    "answer": "No: if a.equals(b) is true, a.hashCode() and b.hashCode() must match. Repeated hashing must be consistent while equality-relevant state is unchanged. Unequal values may have equal hashes; collisions are permitted, not evidence of equality. equals must be reflexive, symmetric, transitive and consistent, with false for null.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 205
+  },
+  {
+    "id": 204,
+    "code": "Q0204",
+    "question": "How can we override hashCode() and equals()? Can you tell me the steps?",
+    "answer": "Define the equality fields, override public boolean equals(Object other) with identity/type guards and field comparisons, then override public int hashCode() combining the same fields. For AcceptedSurvey the explicit comparisons use String.equals, primitive ==, and Double.compare; Objects.hash combines all five fields without an IDE generator. Verify distinct references with identical values, changed fields, equal hashes, null, and hashed collection behavior.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 204
+  },
+  {
+    "id": 212,
+    "code": "Q0212",
+    "question": "How would you implement equals() and hashCode() methods manually?",
+    "answer": "Define the equality fields, override public boolean equals(Object other) with identity/type guards and field comparisons, then override public int hashCode() combining the same fields. For AcceptedSurvey the explicit comparisons use String.equals, primitive ==, and Double.compare; Objects.hash combines all five fields without an IDE generator. Verify distinct references with identical values, changed fields, equal hashes, null, and hashed collection behavior.",
+    "day": 14,
+    "step": 200,
+    "action": "D014-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "answerGroup": 204
+  },
+  {
+    "id": 197,
+    "code": "Q0197",
+    "question": "Can you describe how hashCode() and equals() work together in Collections?",
+    "answer": "HashMap and HashSet use a hash of a key/element to locate candidates and equality to establish a logical match when needed. The exact invocation sequence and number of calls are implementation-dependent; hash collisions are resolved using equality. In the reference HashMap<AcceptedSurvey,String>, a different instance with equal metadata retrieves the original mapped value, while changed metadata is a different key.",
+    "day": 14,
+    "step": 206,
+    "action": "D014-A12",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java"
+  }
+]

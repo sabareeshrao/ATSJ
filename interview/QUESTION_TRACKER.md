@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 122 introduced, 2186 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 134 introduced, 2174 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -205,3 +205,22 @@ Day 012 shared answer: Q0263/Q0268.
 | Q0386 | What's the usage of Map in your project? | 183 | Introduced; practice pending |
 | Q0307 | What is the difference between a Sorted Collection and an Ordered Collection? | 184 | Introduced; practice pending |
 | Q0362 | Why is HashMap not ordered like LinkedHashMap? | 184 | Introduced; practice pending |
+
+## Day 014
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0208 | What's the difference between == and .equals() in Java? | 196 | Introduced; practice pending |
+| Q0195 | How would you handle a situation where you need to compare the content equality of two custom object instances? | 199 | Introduced; practice pending |
+| Q0207 | How can we override the equals() method? | 199 | Introduced; practice pending |
+| Q0209 | Tell me a scenario where == gives a true result and .equals() gives a false result. | 199 | Introduced; practice pending |
+| Q0196 | Why is it important to override hashCode() when you are overriding equals()? | 200 | Introduced; practice pending |
+| Q0198 | In a HashMap, if you override equals() but not hashCode() in a class used as a key, what problems could arise? | 200 | Introduced; practice pending |
+| Q0201 | Why is it a bad idea to override equals() without overriding hashCode() in a class used in a HashMap? | 200 | Introduced; practice pending |
+| Q0205 | If two objects are equal according to equals(), can their hash codes be different? | 200 | Introduced; practice pending |
+| Q0206 | Do you know the contract between hashCode() and equals()? | 200 | Introduced; practice pending |
+| Q0204 | How can we override hashCode() and equals()? Can you tell me the steps? | 200 | Introduced; practice pending |
+| Q0212 | How would you implement equals() and hashCode() methods manually? | 200 | Introduced; practice pending |
+| Q0197 | Can you describe how hashCode() and equals() work together in Collections? | 206 | Introduced; practice pending |
+
+Shared answers: Q0195/Q0207, Q0196/Q0198/Q0201, Q0205/Q0206, Q0204/Q0212.

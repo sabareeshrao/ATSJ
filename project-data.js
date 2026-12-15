@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-013",
+  "revision": "atsj-career-014",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -40,7 +40,13 @@ window.DEEPRESEARCH_DATA={
     "Registry diagnostics": "#e0ab8b",
     "Registry implementation": "#9bb9df",
     "Registry workflow": "#b9cea1",
-    "Registry verification": "#b5a4dd"
+    "Registry verification": "#b5a4dd",
+    "Update contract": "#88b8a9",
+    "Equality diagnostics": "#e0ab8b",
+    "Update implementation": "#9bb9df",
+    "Equality implementation": "#b7d99e",
+    "Update workflow": "#b9cea1",
+    "Equality verification": "#b5a4dd"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -82,7 +88,13 @@ window.DEEPRESEARCH_DATA={
     "Registry diagnostics": "Observed duplicate overwrite and corrected execution",
     "Registry implementation": "Typed Map registration, lookup and immutable List snapshots",
     "Registry workflow": "Caller-visible insertion, duplicate, lookup and snapshot behavior",
-    "Registry verification": "Executable collection contract and compatibility checks"
+    "Registry verification": "Executable collection contract and compatibility checks",
+    "Update contract": "Explicit identity, update and metadata-value contracts",
+    "Equality diagnostics": "Observed pre-change equality failure and corrected executions",
+    "Update implementation": "Existing-ID-only registry replacement",
+    "Equality implementation": "Exact value equality and consistent hashes",
+    "Update workflow": "Caller-observable replacement and retained snapshots",
+    "Equality verification": "Equality laws, update contracts and regression evidence"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -2557,6 +2569,28 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 011 · 10:10",
           "status": "Development action",
           "lessonId": "D011-A04"
+        },
+        {
+          "start": 29,
+          "end": 39,
+          "name": "Override equals with a complete immutable metadata comparison",
+          "domain": "Equality implementation",
+          "kind": "declaration",
+          "comment": "Override equals with a complete immutable metadata comparison",
+          "anchor": "Day 014 · 10:50",
+          "status": "Development action",
+          "lessonId": "D014-A05"
+        },
+        {
+          "start": 41,
+          "end": 45,
+          "name": "Implement hashCode using the same five immutable fields",
+          "domain": "Equality implementation",
+          "kind": "declaration",
+          "comment": "Implement hashCode using the same five immutable fields",
+          "anchor": "Day 014 · 11:20",
+          "status": "Development action",
+          "lessonId": "D014-A06"
         }
       ]
     },
@@ -3184,6 +3218,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 013 · 11:40",
           "status": "Development action",
           "lessonId": "D013-A07"
+        },
+        {
+          "start": 29,
+          "end": 33,
+          "name": "Add an existing-ID-only update method using Map.replace",
+          "domain": "Update implementation",
+          "kind": "declaration",
+          "comment": "Add an existing-ID-only update method using Map.replace",
+          "anchor": "Day 014 · 10:15",
+          "status": "Development action",
+          "lessonId": "D014-A04"
         }
       ]
     },
@@ -3338,6 +3383,209 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D013-A17"
         }
       ]
+    },
+    "career/day-014/01-contract.md": {
+      "primary": "Update contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define update-only behavior and distinguish registry identity from value equality",
+          "domain": "Update contract",
+          "kind": "declaration",
+          "comment": "Define update-only behavior and distinguish registry identity from value equality",
+          "anchor": "Day 014 · 09:00",
+          "status": "Development action",
+          "lessonId": "D014-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java": {
+      "primary": "Equality diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Build a value-equality probe with independent objects and a HashSet",
+          "domain": "Equality diagnostics",
+          "kind": "declaration",
+          "comment": "Build a value-equality probe with independent objects and a HashSet",
+          "anchor": "Day 014 · 09:25",
+          "status": "Development action",
+          "lessonId": "D014-A02"
+        }
+      ]
+    },
+    "career/day-014/setup/01-reproduce-equality.ps1": {
+      "primary": "Equality diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Run the pre-change probe and reproduce the metadata-equality failure",
+          "domain": "Equality diagnostics",
+          "kind": "declaration",
+          "comment": "Run the pre-change probe and reproduce the metadata-equality failure",
+          "anchor": "Day 014 · 09:45",
+          "status": "Development action",
+          "lessonId": "D014-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java": {
+      "primary": "Update workflow",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 28,
+          "name": "Trace update, duplicate refusal, missing ID and previous snapshot",
+          "domain": "Update workflow",
+          "kind": "declaration",
+          "comment": "Trace update, duplicate refusal, missing ID and previous snapshot",
+          "anchor": "Day 014 · 11:50",
+          "status": "Development action",
+          "lessonId": "D014-A07"
+        }
+      ]
+    },
+    "career/day-014/setup/02-run-update-equality.ps1": {
+      "primary": "Equality diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Execute corrected equality and explicit-update demos",
+          "domain": "Equality diagnostics",
+          "kind": "declaration",
+          "comment": "Execute corrected equality and explicit-update demos",
+          "anchor": "Day 014 · 13:00",
+          "status": "Development action",
+          "lessonId": "D014-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java": {
+      "primary": "Equality verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 31,
+          "name": "Prepare assertion helpers and independent replacement fixtures",
+          "domain": "Equality verification",
+          "kind": "declaration",
+          "comment": "Prepare assertion helpers and independent replacement fixtures",
+          "anchor": "Day 014 · 13:30",
+          "status": "Development action",
+          "lessonId": "D014-A09"
+        },
+        {
+          "start": 32,
+          "end": 48,
+          "name": "Assert update-only semantics, stable order, old snapshot and invalid input",
+          "domain": "Equality verification",
+          "kind": "declaration",
+          "comment": "Assert update-only semantics, stable order, old snapshot and invalid input",
+          "anchor": "Day 014 · 14:00",
+          "status": "Development action",
+          "lessonId": "D014-A10"
+        },
+        {
+          "start": 50,
+          "end": 65,
+          "name": "Assert equality laws, every field and signed-zero policy",
+          "domain": "Equality verification",
+          "kind": "declaration",
+          "comment": "Assert equality laws, every field and signed-zero policy",
+          "anchor": "Day 014 · 14:30",
+          "status": "Development action",
+          "lessonId": "D014-A11"
+        },
+        {
+          "start": 66,
+          "end": 79,
+          "name": "Prove hash compatibility and value-key collection behavior",
+          "domain": "Equality verification",
+          "kind": "declaration",
+          "comment": "Prove hash compatibility and value-key collection behavior",
+          "anchor": "Day 014 · 15:00",
+          "status": "Development action",
+          "lessonId": "D014-A12"
+        }
+      ]
+    },
+    "career/day-014/setup/03-update-equality-tests.ps1": {
+      "primary": "Equality verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Compile and execute the 32 update and equality assertions",
+          "domain": "Equality verification",
+          "kind": "declaration",
+          "comment": "Compile and execute the 32 update and equality assertions",
+          "anchor": "Day 014 · 15:30",
+          "status": "Development action",
+          "lessonId": "D014-A13"
+        }
+      ]
+    },
+    "career/day-014/setup/04-regression.ps1": {
+      "primary": "Equality verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Re-run all prior packaged and historical Java regression suites",
+          "domain": "Equality verification",
+          "kind": "declaration",
+          "comment": "Re-run all prior packaged and historical Java regression suites",
+          "anchor": "Day 014 · 15:55",
+          "status": "Development action",
+          "lessonId": "D014-A14"
+        }
+      ]
+    },
+    "career/day-014/02-practice.md": {
+      "primary": "Update contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Practice update traces and equality independently",
+          "domain": "Update contract",
+          "kind": "declaration",
+          "comment": "Practice update traces and equality independently",
+          "anchor": "Day 014 · 16:25",
+          "status": "Development action",
+          "lessonId": "D014-A15"
+        }
+      ]
+    },
+    "career/day-014/03-handover.md": {
+      "primary": "Update contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Record acceptance evidence and next interface assignment",
+          "domain": "Update contract",
+          "kind": "declaration",
+          "comment": "Record acceptance evidence and next interface assignment",
+          "anchor": "Day 014 · 17:00",
+          "status": "Development action",
+          "lessonId": "D014-A16"
+        }
+      ]
     }
   },
   "sections": [
@@ -3444,6 +3692,17 @@ window.DEEPRESEARCH_DATA={
         "Registry implementation",
         "Registry workflow",
         "Registry verification"
+      ]
+    ],
+    [
+      "Day 014",
+      [
+        "Update contract",
+        "Equality diagnostics",
+        "Update implementation",
+        "Equality implementation",
+        "Update workflow",
+        "Equality verification"
       ]
     ]
   ],
@@ -3705,6 +3964,27 @@ window.DEEPRESEARCH_DATA={
         "career/day-013/setup/04-regression.ps1#L1-L11",
         "career/day-013/02-practice.md#L1-L6",
         "career/day-013/03-handover.md#L1-L9"
+      ]
+    },
+    {
+      "name": "Day 014 · Explicit updates, ID and value equality contracts",
+      "ids": [
+        "career/day-014/01-contract.md#L1-L7",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java#L1-L26",
+        "career/day-014/setup/01-reproduce-equality.ps1#L1-L6",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L29-L33",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L29-L39",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L41-L45",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java#L1-L28",
+        "career/day-014/setup/02-run-update-equality.ps1#L1-L7",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L1-L31",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L32-L48",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L50-L65",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L66-L79",
+        "career/day-014/setup/03-update-equality-tests.ps1#L1-L5",
+        "career/day-014/setup/04-regression.ps1#L1-L11",
+        "career/day-014/02-practice.md#L1-L7",
+        "career/day-014/03-handover.md#L1-L8"
       ]
     }
   ],
@@ -5059,6 +5339,118 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-013/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-014/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-013/03-handover.md#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/day-014/setup/01-reproduce-equality.ps1#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java#L1-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L29-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/setup/01-reproduce-equality.ps1#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L29-L39",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L29-L33"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L41-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L29-L39"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java#L1-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L41-L45"
+    },
+    {
+      "to": "career/day-014/setup/02-run-update-equality.ps1#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java#L1-L28"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L1-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/setup/02-run-update-equality.ps1#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L32-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L1-L31"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L50-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L32-L48"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L66-L79",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L50-L65"
+    },
+    {
+      "to": "career/day-014/setup/03-update-equality-tests.ps1#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L66-L79"
+    },
+    {
+      "to": "career/day-014/setup/04-regression.ps1#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/setup/03-update-equality-tests.ps1#L1-L5"
+    },
+    {
+      "to": "career/day-014/02-practice.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "to": "career/day-014/03-handover.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-014/02-practice.md#L1-L7"
     }
   ],
   "events": [
@@ -5255,7 +5647,23 @@ window.DEEPRESEARCH_DATA={
     "career/day-013/setup/03-registry-tests.ps1#L1-L5",
     "career/day-013/setup/04-regression.ps1#L1-L11",
     "career/day-013/02-practice.md#L1-L6",
-    "career/day-013/03-handover.md#L1-L9"
+    "career/day-013/03-handover.md#L1-L9",
+    "career/day-014/01-contract.md#L1-L7",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java#L1-L26",
+    "career/day-014/setup/01-reproduce-equality.ps1#L1-L6",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L29-L33",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L29-L39",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L41-L45",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java#L1-L28",
+    "career/day-014/setup/02-run-update-equality.ps1#L1-L7",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L1-L31",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L32-L48",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L50-L65",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L66-L79",
+    "career/day-014/setup/03-update-equality-tests.ps1#L1-L5",
+    "career/day-014/setup/04-regression.ps1#L1-L11",
+    "career/day-014/02-practice.md#L1-L7",
+    "career/day-014/03-handover.md#L1-L8"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -5490,9 +5898,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 185,
-    "blocks": 194,
-    "steps": 194,
+    "files": 195,
+    "blocks": 210,
+    "steps": 210,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -6465,6 +6873,86 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 013 · Record registry acceptance evidence and next engineering assignment",
       "startStep": 194,
       "id": "career/day-013/03-handover.md#L1-L9"
+    },
+    {
+      "title": "Day 014 · Define update-only behavior and distinguish registry identity from value equality",
+      "startStep": 195,
+      "id": "career/day-014/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 014 · Build a value-equality probe with independent objects and a HashSet",
+      "startStep": 196,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java#L1-L26"
+    },
+    {
+      "title": "Day 014 · Run the pre-change probe and reproduce the metadata-equality failure",
+      "startStep": 197,
+      "id": "career/day-014/setup/01-reproduce-equality.ps1#L1-L6"
+    },
+    {
+      "title": "Day 014 · Add an existing-ID-only update method using Map.replace",
+      "startStep": 198,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java#L29-L33"
+    },
+    {
+      "title": "Day 014 · Override equals with a complete immutable metadata comparison",
+      "startStep": 199,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L29-L39"
+    },
+    {
+      "title": "Day 014 · Implement hashCode using the same five immutable fields",
+      "startStep": 200,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java#L41-L45"
+    },
+    {
+      "title": "Day 014 · Trace update, duplicate refusal, missing ID and previous snapshot",
+      "startStep": 201,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java#L1-L28"
+    },
+    {
+      "title": "Day 014 · Execute corrected equality and explicit-update demos",
+      "startStep": 202,
+      "id": "career/day-014/setup/02-run-update-equality.ps1#L1-L7"
+    },
+    {
+      "title": "Day 014 · Prepare assertion helpers and independent replacement fixtures",
+      "startStep": 203,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L1-L31"
+    },
+    {
+      "title": "Day 014 · Assert update-only semantics, stable order, old snapshot and invalid input",
+      "startStep": 204,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L32-L48"
+    },
+    {
+      "title": "Day 014 · Assert equality laws, every field and signed-zero policy",
+      "startStep": 205,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L50-L65"
+    },
+    {
+      "title": "Day 014 · Prove hash compatibility and value-key collection behavior",
+      "startStep": 206,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java#L66-L79"
+    },
+    {
+      "title": "Day 014 · Compile and execute the 32 update and equality assertions",
+      "startStep": 207,
+      "id": "career/day-014/setup/03-update-equality-tests.ps1#L1-L5"
+    },
+    {
+      "title": "Day 014 · Re-run all prior packaged and historical Java regression suites",
+      "startStep": 208,
+      "id": "career/day-014/setup/04-regression.ps1#L1-L11"
+    },
+    {
+      "title": "Day 014 · Practice update traces and equality independently",
+      "startStep": 209,
+      "id": "career/day-014/02-practice.md#L1-L7"
+    },
+    {
+      "title": "Day 014 · Record acceptance evidence and next interface assignment",
+      "startStep": 210,
+      "id": "career/day-014/03-handover.md#L1-L8"
     }
   ]
 };

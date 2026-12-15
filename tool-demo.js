@@ -6263,6 +6263,600 @@ window.ATSJ_DEMO={
     "day": 13,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D014-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Update contract",
+    "path": "career/day-014/01-contract.md",
+    "title": "Define update-only behavior and distinguish registry identity from value equality",
+    "body": "# Day 014 — Explicit update and value-equality contract\nRegistry identity: exact case-sensitive ID; register remains insert-only.\nUpdate: replace the existing accepted value for its own ID; return false if absent; reject null; never insert, rename or reorder.\nReplacement is a new immutable AcceptedSurvey; old snapshots retain their previous object values.\nValue equality: compare ID, count, bytes, latitude and longitude; same ID alone is not equal metadata.\nUse Double.compare for coordinates (signed zeros distinct); accepted validation already rejects non-finite values.\nEqual objects must have equal hash codes; unequal objects may collide. No persistence or concurrent write guarantee.",
+    "te": "నిన్న మనం registry కి `register` contract పెట్టాం. ID ఇప్పటికే ఉంటే false రావాలి, original record change కాకూడదు. ఇప్పుడు తప్పుగా submit అయిన image count ని authorized correction ద్వారా మార్చాలని అనుకుందాం. అదే register మళ్లీ వాడితే నిన్నటి protection పోతుంది. అందుకే రెండు actions కి వేర్వేరు meaning: register అంటే కొత్త ID, update అంటే ఉన్న ID కి మాత్రమే replacement. ID లేకపోతే false, null replacement అయితే explicit exception. ID ని rename చేయడం, కొత్త record insert చేయడం ఈ method పని కాదు.\n\nConcrete trace: SUR-1402 count 10, SUR-1401 count 20. Correction లో SUR-1402 count 12 వస్తే registry order [SUR-1402, SUR-1401] అలాగే ఉండాలి, size 2 ఉండాలి. గత snapshot లో count 10 కనిపించాలి; latest snapshot లో 12. ఇది ఎందుకు possible? AcceptedSurvey immutable; పాత object fields మార్చకుండా కొత్త accepted object reference ని map లో పెడతాం.\n\nఇంకో difference: ID domain identity; రెండు surveys ID ఒకటే అయినా మొత్తం metadata ఒకేలా ఉండాల్సిన అవసరం లేదు. Value equality కోసం ID, count, bytes, latitude, longitude ఐదూ compare చేస్తాం. Coordinates కి exact Double.compare; 0.0, -0.0 distinct అని explicit policy. Hash code కూడా అదే fields. ఇది persistence, optimistic locking, thread safety కాదు. ఈ contract ప్రకారం ముందుగా existing equality behavior ని test చేద్దాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 195,
+    "day": 14,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D014-A02": {
+    "time": "09:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality diagnostics",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java",
+    "title": "Build a value-equality probe with independent objects and a HashSet",
+    "body": "package com.atsj.survey.cli;\n\nimport java.util.HashSet;\nimport java.util.Set;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic class EqualityDemo {\n    public static void main(String[] args) {\n        AcceptedSurvey first = AcceptedSurvey.from(new SurveyRecord(\"SUR-1401\", 10, 100L, 0, 0));\n        AcceptedSurvey copy = AcceptedSurvey.from(new SurveyRecord(new String(\"SUR-1401\"), 10, 100L, 0, 0));\n        AcceptedSurvey changed = AcceptedSurvey.from(new SurveyRecord(\"SUR-1401\", 12, 120L, 0, 0));\n        Set<AcceptedSurvey> values = new HashSet<>();\n        values.add(first);\n        values.add(copy);\n        System.out.println(\"Same reference=\" + (first == copy));\n        System.out.println(\"Same metadata=\" + first.equals(copy));\n        System.out.println(\"Changed metadata equal=\" + first.equals(changed));\n        System.out.println(\"Distinct values=\" + values.size());\n        if (!first.equals(copy) || values.size() != 1) {\n            throw new AssertionError(\"Equal survey metadata must behave as one value\");\n        }\n        System.out.println(\"Changed value added=\" + values.add(changed));\n        System.out.println(\"Distinct values after change=\" + values.size());\n    }\n}",
+    "te": "ఇప్పుడు same ID ఉన్న రెండు independent objects తయారు చేద్దాం. `AcceptedSurvey.from(new SurveyRecord(...))` factory ద్వారా first, copy వస్తాయి. copy ID కి `new String(\"SUR-1401\")` intentionally వాడుతున్నాం: characters same, String reference వేరు. SurveyRecord కూడా వేరు, AcceptedSurvey కూడా వేరు. changed అనే third object లో ID అదే కానీ count 12, bytes 120. `first == copy` object references compare చేస్తుంది; both references ఒకే object కి point చేస్తేనే true. `first.equals(copy)` method call — class custom implementation ఇచ్చిందా లేదా అనేదానిపై result ఆధారపడుతుంది. Object నుండి inherited default equals reference identity ఆధారంగా పనిచేస్తుంది.\n\n```java\nSet<AcceptedSurvey> values = new HashSet<>();\nvalues.add(first);\nvalues.add(copy);\n```\n\nSet అంటే duplicate elements ఉండకూడదనే collection contract. HashSet hash-based implementation; insertion order promise చేయదు. Generic type వల్ల AcceptedSurvey values మాత్రమే. `add` return boolean: member కొత్తగా చేరితే true; equivalent value ఉంటే false. HashSet కి logical equivalence తెలుసుకోవడానికి class equality/hashing అవసరం. `size()` distinct membership count.\n\nచివరి if లో `!` boolean invert, `||` either condition true అయితే assertion error. Same metadata equality false లేదా size 1 కాకపోతే probe fail. ఇది deliberately newly specified acceptance check, application crash గా దాచడం లేదు. Next run చేసి నిజమైన result చూద్దాం.",
+    "qs": [
+      [
+        208,
+        "For primitive operands, == compares primitive values; for references, it compares whether they refer to the same object (or are both null). equals is an instance method with class-defined logical equality; Object’s default implementation uses identity. Independently created AcceptedSurvey objects can be unequal by == but equal by metadata after overriding equals."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 196,
+    "day": 14,
+    "screen": "IntelliJ IDEA / EqualityDemo.java",
+    "questions": [
+      {
+        "id": 208,
+        "code": "Q0208",
+        "question": "What's the difference between == and .equals() in Java?",
+        "answer": "For primitive operands, == compares primitive values; for references, it compares whether they refer to the same object (or are both null). equals is an instance method with class-defined logical equality; Object’s default implementation uses identity. Independently created AcceptedSurvey objects can be unequal by == but equal by metadata after overriding equals.",
+        "day": 14,
+        "step": 196,
+        "action": "D014-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java"
+      }
+    ]
+  },
+  "D014-A03": {
+    "time": "09:45",
+    "app": "PowerShell",
+    "domain": "Equality diagnostics",
+    "path": "career/day-014/setup/01-reproduce-equality.ps1",
+    "title": "Run the pre-change probe and reproduce the metadata-equality failure",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\n# Run before Day 014 equals/hashCode changes; current source has the correction.\njavac -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.EqualityDemo\n$LASTEXITCODE",
+    "te": "ఈ probe ని ఇంకా equals/hashCode override చేయని Day 13 baseline తో compile చేశాం. `-cp packaged/out` existing compiled domain classes lookup కోసం classpath. `-d packaged/out` compiler output directory. Standalone javac ఈ Linux environment లో లేదు; equivalent JDK compiler module వాడాం. Java launcher కి full package name కావాలి. PowerShell guide లో `$LASTEXITCODE` last native command status. Compile success అంటే logic correct అని మాత్రం కాదు.\n\nObserved output: Same reference=false సరైనదే — two independent objects. కానీ Same metadata=false మన new contract కి wrong. Changed metadata equal=false correct, yet Distinct values=2 అంటే same metadata రెండుసార్లు HashSet లో ఉంది. `AssertionError` intentional acceptance failure; stack trace EqualityDemo.java:21 దగ్గర error raise అయినట్టు చూపిస్తుంది. Exit 1 failure. BUG-014-A ఈ step లో red అవుతుంది, correction execute చేసి actual proof వచ్చే వరకూ red ఉంటుంది.\n\nఈ response లో null, raw input, wrong survey ID issue ఏదీ లేదు. Valid immutable objects కి inherited identity equality మాత్రమే ఉంది. ID lookup ఇప్పటికే String key equality తో పనిచేసేది; దాన్ని తప్పుగా మార్చకూడదు. మొదట map update contract implement చేసి, తర్వాత value equality మరియు hash consistency add చేద్దాం. Current published source corrected; ఈ pre-change result actual historical execution, Day 13 source తో అదే probe ని మళ్లీ run చేయవచ్చు.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.EqualityDemo\nSame reference=false\nSame metadata=false\nChanged metadata equal=false\nDistinct values=2\nException in thread \"main\" java.lang.AssertionError: Equal survey metadata must behave as one value\n\tat com.atsj.survey.cli.EqualityDemo.main(EqualityDemo.java:21)\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.EqualityDemo\nSame reference=false\nSame metadata=false\nChanged metadata equal=false\nDistinct values=2\nException in thread \"main\" java.lang.AssertionError: Equal survey metadata must behave as one value\n\tat com.atsj.survey.cli.EqualityDemo.main(EqualityDemo.java:21)\nExit code: 1",
+    "verified": true,
+    "step": 197,
+    "day": 14,
+    "screen": "PowerShell / 01-reproduce-equality.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/main/java/com/atsj/survey/cli/EqualityDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.EqualityDemo",
+        "output": "Same reference=false\nSame metadata=false\nChanged metadata equal=false\nDistinct values=2\nException in thread \"main\" java.lang.AssertionError: Equal survey metadata must behave as one value\n\tat com.atsj.survey.cli.EqualityDemo.main(EqualityDemo.java:21)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D014-A04": {
+    "time": "10:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Update implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRegistry.java",
+    "title": "Add an existing-ID-only update method using Map.replace",
+    "body": "    public boolean update(AcceptedSurvey replacement) {\n        if (replacement == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n        return byId.replace(replacement.getId(), replacement) != null;\n    }\n}",
+    "te": "నిన్నటి register method ని untouched గా ఉంచి కొత్త public method add చేస్తున్నాం. `public boolean update(AcceptedSurvey replacement)` లో replacement raw record కాదు; factory validated immutable object. Caller ఓ కొత్త accepted value తయారు చేసి pass చేయాలి. Method parameter లో separate ID తీసుకోలేదు; replacement.getId() నే key గా వాడటం వల్ల path ID, object ID mismatch రాదు.\n\n```java\nreturn byId.replace(replacement.getId(), replacement) != null;\n```\n\nMap.replace(key,value) existing mapping ఉంటే దానిని replace చేసి previous value return చేస్తుంది; absent అయితే null return చేసి insertion చేయదు. మన map null value store చేయదు. కాబట్టి `!= null` అంటే old value ఉన్నది, replacement జరిగింది. Existing count 10 నుంచి 12 అయితే return true. Missing SUR-1499 అయితే false, size unchanged. `put` use చేస్తే absent case లో entry insert అవుతుంది, అది update contract కి wrong. `putIfAbsent` use చేస్తే present update జరగదు. Method name ఎంపికే business rule ని express చేస్తుంది.\n\n`replacement == null` guard ముందే చేయడం వల్ల getId మీద null dereference రాదు; existing MISSING_ACCEPTED_SURVEY code maintain. Default insertion-order LinkedHashMap లో existing value replace చేస్తే first registration position మారదు. Object immutable కాబట్టి old snapshot reference కి old metadata ఉంటుంది. Same values తిరిగి ఇచ్చినా matching key exists అంటే true; changed fields necessarily అని కాదు. Single-thread scope, version check లేదు. Verification demo తర్వాత వస్తుంది.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 198,
+    "day": 14,
+    "screen": "IntelliJ IDEA / SurveyRegistry.java",
+    "questions": []
+  },
+  "D014-A05": {
+    "time": "10:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "title": "Override equals with a complete immutable metadata comparison",
+    "body": "    @Override\n    public boolean equals(Object other) {\n        if (this == other) return true;\n        if (!(other instanceof AcceptedSurvey)) return false;\n        AcceptedSurvey that = (AcceptedSurvey) other;\n        return id.equals(that.id)\n                && count == that.count\n                && bytes == that.bytes\n                && Double.compare(latitude, that.latitude) == 0\n                && Double.compare(longitude, that.longitude) == 0;\n    }",
+    "te": "ID lookup గురించి previous day లో String equality నేర్చుకున్నాం. ఇప్పుడు custom object equality define చేస్తున్నాం. Object class నుండి వచ్చే `equals(Object other)` signature ని exactly override చేయాలి. `@Override` annotation compiler కి parent method నిజంగా override అవుతుందా అని check చేయమంటుంది. `equals(AcceptedSurvey other)` అని రాస్తే overload అవుతుంది; generic collection Object signature call చేసినప్పుడు మన intended logic ఉపయోగించకపోవచ్చు.\n\n```java\nif (this == other) return true;\nif (!(other instanceof AcceptedSurvey)) return false;\nAcceptedSurvey that = (AcceptedSurvey) other;\n```\n\n`this` current receiver. Same reference అయితే reflexive true, early return. instanceof అంటే runtime type check; null కి false, String లాంటి unrelated type కి false. `!` result invert. Cast syntax (AcceptedSurvey) other compiler కి known type ఇస్తుంది; guard లేకుండా cast చేస్తే ClassCastException వచ్చే chance. AcceptedSurvey final కాబట్టి subclass equality asymmetry ఇక్కడ లేదు. Private fields same class యొక్క another instance నుండి చదవవచ్చు.\n\nReturn expression లో `id.equals(that.id)` character values; int count, long bytes కి primitive ==; && left-to-right short circuit, ఏదైనా false అయితే remaining work skip. `Double.compare(latitude, that.latitude) == 0` numerical comparison result zero అయితే equal; deliberate exact double policy signed zeros distinct. NaN/infinity factory reject చేస్తుంది. Same ID count 10 vs 12 అంటే false; all five equal అంటే true. equals ని hashCode లేకుండా మార్చి deploy చేయకూడదు. Next method అదే field policy enforce చేస్తుంది.",
+    "qs": [
+      [
+        195,
+        "Override the exact public boolean equals(Object other) signature; check this == other, reject null and incompatible types, cast safely, then compare the fields in the documented equality contract. For a final immutable AcceptedSurvey, compare the ID, count, bytes and coordinates. Ensure reflexivity, symmetry, transitivity, consistency and false for null. Override hashCode consistently."
+      ],
+      [
+        207,
+        "Override the exact public boolean equals(Object other) signature; check this == other, reject null and incompatible types, cast safely, then compare the fields in the documented equality contract. For a final immutable AcceptedSurvey, compare the ID, count, bytes and coordinates. Ensure reflexivity, symmetry, transitivity, consistency and false for null. Override hashCode consistently."
+      ],
+      [
+        209,
+        "For a non-null reference under a correct equals contract, == true means both references denote the same object, so equals must be reflexively true. A false result indicates a broken equals implementation (such as one that always returns false). If both references are null, == is true but calling equals on null throws NullPointerException rather than returning false."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 199,
+    "day": 14,
+    "screen": "IntelliJ IDEA / AcceptedSurvey.java",
+    "questions": [
+      {
+        "id": 195,
+        "code": "Q0195",
+        "question": "How would you handle a situation where you need to compare the content equality of two custom object instances?",
+        "answer": "Override the exact public boolean equals(Object other) signature; check this == other, reject null and incompatible types, cast safely, then compare the fields in the documented equality contract. For a final immutable AcceptedSurvey, compare the ID, count, bytes and coordinates. Ensure reflexivity, symmetry, transitivity, consistency and false for null. Override hashCode consistently.",
+        "day": 14,
+        "step": 199,
+        "action": "D014-A05",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 195
+      },
+      {
+        "id": 207,
+        "code": "Q0207",
+        "question": "How can we override the equals() method?",
+        "answer": "Override the exact public boolean equals(Object other) signature; check this == other, reject null and incompatible types, cast safely, then compare the fields in the documented equality contract. For a final immutable AcceptedSurvey, compare the ID, count, bytes and coordinates. Ensure reflexivity, symmetry, transitivity, consistency and false for null. Override hashCode consistently.",
+        "day": 14,
+        "step": 199,
+        "action": "D014-A05",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 195
+      },
+      {
+        "id": 209,
+        "code": "Q0209",
+        "question": "Tell me a scenario where == gives a true result and .equals() gives a false result.",
+        "answer": "For a non-null reference under a correct equals contract, == true means both references denote the same object, so equals must be reflexively true. A false result indicates a broken equals implementation (such as one that always returns false). If both references are null, == is true but calling equals on null throws NullPointerException rather than returning false.",
+        "day": 14,
+        "step": 199,
+        "action": "D014-A05",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java"
+      }
+    ]
+  },
+  "D014-A06": {
+    "time": "11:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+    "title": "Implement hashCode using the same five immutable fields",
+    "body": "    @Override\n    public int hashCode() {\n        return java.util.Objects.hash(id, count, bytes, latitude, longitude);\n    }\n}",
+    "te": "equals true వస్తే HashSet లో duplicate remove అవుతుందా? Hash-based collections మొదట hash ద్వారా candidate bucket/region locate చేస్తాయి, తర్వాత అవసరమైన equality comparison. Equal objects కి hashes వేరుగా వస్తే collection వాటిని వేర్వేరు places లో search చేయొచ్చు; equals correct ఉన్నా lookup broken అవుతుంది. అందుకే Java contract: a.equals(b) true అయితే a.hashCode() == b.hashCode() తప్పనిసరి. Reverse నిజం కాదు; int range finite కాబట్టి unequal values కూడా same hash (collision) పొందవచ్చు. Collection equality check ద్వారా distinguish చేస్తుంది.\n\n```java\n@Override\npublic int hashCode() {\n    return java.util.Objects.hash(id, count, bytes, latitude, longitude);\n}\n```\n\n`java.util.Objects` fully qualified class name, import add చేయాల్సిన అవసరం లేదు. hash static method కి receiver object create చేయం. Comma separated arguments varargs Object... (Day 8 concept) గా pass అవుతాయి; primitives boxed అవుతాయి. Utility ordered field hash combination నుండి int return చేస్తుంది. Absolute hash number unique identifier కాదు, persistent ID కాదు. Equal Double semantics తో consistent; +0.0 మరియు -0.0 distinct equality, hash collide అవ్వొచ్చు కానీ contract issue కాదు. Field values immutable కాబట్టి equal/hash inputs remain stable during object's lifetime. \n\nmain registry ఇప్పటికీ String ID key; AcceptedSurvey hash logic అక్కడ key compare కి అవసరం లేదు. Set లేదా separate Map<AcceptedSurvey,...> లో full-value uniqueness కోసం useful. Metadata change అంటే new object, old object's hash mutate కాదు. Next runtime probe will prove both contract and distinction.",
+    "qs": [
+      [
+        196,
+        "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods."
+      ],
+      [
+        198,
+        "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods."
+      ],
+      [
+        201,
+        "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods."
+      ],
+      [
+        205,
+        "No: if a.equals(b) is true, a.hashCode() and b.hashCode() must match. Repeated hashing must be consistent while equality-relevant state is unchanged. Unequal values may have equal hashes; collisions are permitted, not evidence of equality. equals must be reflexive, symmetric, transitive and consistent, with false for null."
+      ],
+      [
+        206,
+        "No: if a.equals(b) is true, a.hashCode() and b.hashCode() must match. Repeated hashing must be consistent while equality-relevant state is unchanged. Unequal values may have equal hashes; collisions are permitted, not evidence of equality. equals must be reflexive, symmetric, transitive and consistent, with false for null."
+      ],
+      [
+        204,
+        "Define the equality fields, override public boolean equals(Object other) with identity/type guards and field comparisons, then override public int hashCode() combining the same fields. For AcceptedSurvey the explicit comparisons use String.equals, primitive ==, and Double.compare; Objects.hash combines all five fields without an IDE generator. Verify distinct references with identical values, changed fields, equal hashes, null, and hashed collection behavior."
+      ],
+      [
+        212,
+        "Define the equality fields, override public boolean equals(Object other) with identity/type guards and field comparisons, then override public int hashCode() combining the same fields. For AcceptedSurvey the explicit comparisons use String.equals, primitive ==, and Double.compare; Objects.hash combines all five fields without an IDE generator. Verify distinct references with identical values, changed fields, equal hashes, null, and hashed collection behavior."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 200,
+    "day": 14,
+    "screen": "IntelliJ IDEA / AcceptedSurvey.java",
+    "questions": [
+      {
+        "id": 196,
+        "code": "Q0196",
+        "question": "Why is it important to override hashCode() when you are overriding equals()?",
+        "answer": "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 196
+      },
+      {
+        "id": 198,
+        "code": "Q0198",
+        "question": "In a HashMap, if you override equals() but not hashCode() in a class used as a key, what problems could arise?",
+        "answer": "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 196
+      },
+      {
+        "id": 201,
+        "code": "Q0201",
+        "question": "Why is it a bad idea to override equals() without overriding hashCode() in a class used in a HashMap?",
+        "answer": "Equal objects must have equal hash codes. Hash-based collections use the hash to locate candidate entries and equals to establish the match. Overriding equals without a consistent hashCode may place logically equal instances in different lookup regions, allowing duplicates in a HashSet or causing a HashMap lookup by an equal key to fail. Use the same immutable fields in both methods.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 196
+      },
+      {
+        "id": 205,
+        "code": "Q0205",
+        "question": "If two objects are equal according to equals(), can their hash codes be different?",
+        "answer": "No: if a.equals(b) is true, a.hashCode() and b.hashCode() must match. Repeated hashing must be consistent while equality-relevant state is unchanged. Unequal values may have equal hashes; collisions are permitted, not evidence of equality. equals must be reflexive, symmetric, transitive and consistent, with false for null.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 205
+      },
+      {
+        "id": 206,
+        "code": "Q0206",
+        "question": "Do you know the contract between hashCode() and equals()?",
+        "answer": "No: if a.equals(b) is true, a.hashCode() and b.hashCode() must match. Repeated hashing must be consistent while equality-relevant state is unchanged. Unequal values may have equal hashes; collisions are permitted, not evidence of equality. equals must be reflexive, symmetric, transitive and consistent, with false for null.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 205
+      },
+      {
+        "id": 204,
+        "code": "Q0204",
+        "question": "How can we override hashCode() and equals()? Can you tell me the steps?",
+        "answer": "Define the equality fields, override public boolean equals(Object other) with identity/type guards and field comparisons, then override public int hashCode() combining the same fields. For AcceptedSurvey the explicit comparisons use String.equals, primitive ==, and Double.compare; Objects.hash combines all five fields without an IDE generator. Verify distinct references with identical values, changed fields, equal hashes, null, and hashed collection behavior.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 204
+      },
+      {
+        "id": 212,
+        "code": "Q0212",
+        "question": "How would you implement equals() and hashCode() methods manually?",
+        "answer": "Define the equality fields, override public boolean equals(Object other) with identity/type guards and field comparisons, then override public int hashCode() combining the same fields. For AcceptedSurvey the explicit comparisons use String.equals, primitive ==, and Double.compare; Objects.hash combines all five fields without an IDE generator. Verify distinct references with identical values, changed fields, equal hashes, null, and hashed collection behavior.",
+        "day": 14,
+        "step": 200,
+        "action": "D014-A06",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/AcceptedSurvey.java",
+        "answerGroup": 204
+      }
+    ]
+  },
+  "D014-A07": {
+    "time": "11:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Update workflow",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/UpdateDemo.java",
+    "title": "Trace update, duplicate refusal, missing ID and previous snapshot",
+    "body": "package com.atsj.survey.cli;\n\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyRegistry;\n\npublic class UpdateDemo {\n    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        AcceptedSurvey original = AcceptedSurvey.from(new SurveyRecord(\"SUR-1402\", 10, 100L, 0, 0));\n        AcceptedSurvey second = AcceptedSurvey.from(new SurveyRecord(\"SUR-1401\", 20, 200L, 0, 0));\n        AcceptedSurvey corrected = AcceptedSurvey.from(new SurveyRecord(new String(\"SUR-1402\"), 12, 120L, 0, 0));\n        registry.register(original);\n        registry.register(second);\n        List<AcceptedSurvey> before = registry.snapshot();\n        System.out.println(\"Duplicate registration=\" + registry.register(corrected));\n        System.out.println(\"Explicit update=\" + registry.update(corrected));\n        System.out.println(\"Old snapshot count=\" + before.get(0).getCount());\n        System.out.println(\"Current count=\" + registry.find(\"SUR-1402\").getCount());\n        AcceptedSurvey missing = AcceptedSurvey.from(new SurveyRecord(\"SUR-1499\", 5, 50L, 0, 0));\n        System.out.println(\"Missing update=\" + registry.update(missing));\n        System.out.println(\"Registry size=\" + registry.size());\n        for (AcceptedSurvey value : registry.snapshot()) {\n            System.out.println(value.getId() + \" count=\" + value.getCount());\n        }\n    }\n}",
+    "te": "ఇప్పుడు separate caller demo ద్వారా map state compare చేద్దాం. ID order deliberately SUR-1402 then SUR-1401. original count 10, second count 20. corrected ID content same కానీ new String reference, count 12, bytes 120. Register calls first two objects మాత్రమే insert చేస్తాయి. `List<AcceptedSurvey> before = registry.snapshot();` immutable list copy తీసుకుంటుంది. List లో accepted objects reference share అవుతాయి; objects కూడా immutable కాబట్టి old values safe.\n\n```java\nregistry.register(corrected);\nregistry.update(corrected);\n```\n\nActual code లో println ద్వారా ప్రతి boolean capture చేస్తున్నాం. First duplicate should be false — otherwise prior protection regress అయింది. Update should true, old snapshot first get(0) count 10; current find exact ID count 12. `get(0)` zero-based list index; `find(...).getCount()` chain లో lookup result known existing ID కాబట్టి non-null. Missing update కి lookup null risk కాదు ఎందుకంటే return boolean directly inspect.\n\nMissing accepted object SUR-1499 valid data అయినా registry లో key లేదు. Validity, existence రెండూ different; update false return చేయాలి. `for (AcceptedSurvey value : registry.snapshot())` enhanced for each element registration order లో prints. Expected trace first ID same location, count updated; second untouched. Next compile actual outputs చూసే వరకు ఇవి predictions మాత్రమే.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 201,
+    "day": 14,
+    "screen": "IntelliJ IDEA / UpdateDemo.java",
+    "questions": []
+  },
+  "D014-A08": {
+    "time": "13:00",
+    "app": "PowerShell",
+    "domain": "Equality diagnostics",
+    "path": "career/day-014/setup/02-run-update-equality.ps1",
+    "title": "Execute corrected equality and explicit-update demos",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -d packaged/out (Get-ChildItem packaged/src/main/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.EqualityDemo\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.cli.UpdateDemo\n$LASTEXITCODE",
+    "te": "ఇప్పుడు full packaged main sources compile చేసి old classes replace చేస్తాం. Linux compiler command లో package wildcard *.java each folder files include చేస్తుంది; -d output root, compiled class packages అక్కడ generate అవుతాయి. PowerShell equivalent Get-ChildItem -Recurse -Filter *.java .FullName all source paths collect చేస్తుంది; actual Windows run కాదు. Silent compile plus exit 0, followed by both Java launchers exit 0 — concrete runtime proof.\n\nEqualityDemo output కి మొదటి run తో compare చేయండి. Same reference=false ఇప్పటికీ same, కానీ Same metadata=true, Distinct values=1. అంటే object identity మారలేదు; logical equality/hashing correct అయ్యాయి. Changed metadata equal=false and Changed value added=true, Distinct values after change=2. BUG-014-A ఇక్కడ verified fixed; previous step code మాత్రమే proof కాదు. \n\nUpdateDemo: Duplicate registration=false, Explicit update=true. Old snapshot count=10, Current count=12. Missing update=false, Registry size=2, order SUR-1402 then SUR-1401. ఇది insert-only contract తో update coexists అని actual observed evidence. Still two happy-path commands alone cover every boundary కాదు — null, case mismatch, reflexive/symmetric/transitive, every field, HashMap key lookup test చేయాలి. Next tests అదే exact contracts assert చేస్తాయి.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.EqualityDemo\nSame reference=false\nSame metadata=true\nChanged metadata equal=false\nDistinct values=1\nChanged value added=true\nDistinct values after change=2\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.cli.UpdateDemo\nDuplicate registration=false\nExplicit update=true\nOld snapshot count=10\nCurrent count=12\nMissing update=false\nRegistry size=2\nSUR-1402 count=12\nSUR-1401 count=20\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.EqualityDemo\nSame reference=false\nSame metadata=true\nChanged metadata equal=false\nDistinct values=1\nChanged value added=true\nDistinct values after change=2\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.cli.UpdateDemo\nDuplicate registration=false\nExplicit update=true\nOld snapshot count=10\nCurrent count=12\nMissing update=false\nRegistry size=2\nSUR-1402 count=12\nSUR-1401 count=20\nExit code: 0",
+    "verified": true,
+    "step": 202,
+    "day": 14,
+    "screen": "PowerShell / 02-run-update-equality.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d packaged/out packaged/src/main/java/com/atsj/survey/domain/*.java packaged/src/main/java/com/atsj/survey/service/*.java packaged/src/main/java/com/atsj/survey/error/*.java packaged/src/main/java/com/atsj/survey/cli/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.EqualityDemo",
+        "output": "Same reference=false\nSame metadata=true\nChanged metadata equal=false\nDistinct values=1\nChanged value added=true\nDistinct values after change=2",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.cli.UpdateDemo",
+        "output": "Duplicate registration=false\nExplicit update=true\nOld snapshot count=10\nCurrent count=12\nMissing update=false\nRegistry size=2\nSUR-1402 count=12\nSUR-1401 count=20",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D014-A09": {
+    "time": "13:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "title": "Prepare assertion helpers and independent replacement fixtures",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.HashMap;\nimport java.util.HashSet;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Set;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic class SurveyUpdateEqualityTest {\n    private static int passed;\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static AcceptedSurvey survey(String id, int count, long bytes, double lat, double lon) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, bytes, lat, lon));\n    }\n\n    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        AcceptedSurvey first = survey(\"SUR-1402\", 10, 100L, 0, 0);\n        AcceptedSurvey second = survey(\"SUR-1401\", 20, 200L, 0, 0);\n        AcceptedSurvey replacement = survey(new String(\"SUR-1402\"), 12, 120L, 0, 0);\n        registry.register(first);\n        registry.register(second);\n        List<AcceptedSurvey> before = registry.snapshot();",
+    "te": "Demo print output మనం చదివి compare చేశాం. Automated regression లో machine conditions check చేయాలి. కొత్త SurveyUpdateEqualityTest test class packaged service test root లో పెడుతున్నాం; Day 13 suite files modify చేయలేదు. `private static int passed;` class-level count Java default 0. check(boolean condition, String label) helper test failed అయితే AssertionError throw చేసి nonzero execution పొందుతుంది; success అయితే passed++ count increment, label print. ఇది JVM -ea option మీద depend అయ్యే Java assert keyword కాదు; explicit condition always evaluated.\n\n```java\nprivate static AcceptedSurvey survey(String id, int count, long bytes, double lat, double lon) {\n    return AcceptedSurvey.from(new SurveyRecord(id, count, bytes, lat, lon));\n}\n```\n\nFixture helper ఐదు parameters accept చేస్తుంది; one field change isolate చేయగలం. `100L` long literal, 0 int literal double parameter కి widening conversion. Existing factory validation bypass చేయట్లేదు. First, second, replacement create చేసి before snapshot capture చేస్తున్నాం. Separate test instance వల్ల demo state leakage లేదు. \n\nఈ setup లో count 10/20/12 deliberately different; tests లో object identity కోసం ==, values కోసం equals. Test యొక్క setup మాత్రమే pass count గా count చేయం. తర్వాత update contract and equality properties separate groups లో assert చేస్తాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 203,
+    "day": 14,
+    "screen": "IntelliJ IDEA / SurveyUpdateEqualityTest.java",
+    "questions": []
+  },
+  "D014-A10": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "title": "Assert update-only semantics, stable order, old snapshot and invalid input",
+    "body": "        check(!registry.register(replacement), \"register still refuses duplicate\");\n        check(registry.find(\"SUR-1402\") == first, \"duplicate retains original reference\");\n        check(registry.update(replacement), \"explicit existing update succeeds\");\n        check(registry.find(\"SUR-1402\") == replacement, \"replacement stored by exact ID\");\n        check(registry.size() == 2, \"update maintains size\");\n        check(registry.snapshot().get(0) == replacement && registry.snapshot().get(1) == second,\n                \"update preserves insertion order\");\n        check(before.get(0) == first && before.get(0).getCount() == 10, \"old snapshot keeps old value\");\n        check(!registry.update(survey(\"SUR-1499\", 1, 10L, 0, 0)), \"missing update refused\");\n        check(registry.find(\"SUR-1499\") == null && registry.size() == 2, \"missing update does not insert\");\n        check(!registry.update(survey(\"sur-1402\", 1, 10L, 0, 0)), \"case-sensitive update\");\n        try {\n            registry.update(null);\n            throw new AssertionError(\"Expected missing accepted survey\");\n        } catch (IllegalArgumentException e) {\n            check(\"MISSING_ACCEPTED_SURVEY\".equals(e.getMessage()), \"null replacement rejected\");\n        }",
+    "te": "మొదటి assertion `!registry.register(replacement)` boolean false expected, ! వల్ల true అవుతుంది. వెంటనే find result == first — reference exact same ఉండాలి. ఇది value equality override వల్ల changed result deceptively pass కాకుండా specifically identity verify చేస్తుంది. Next update true, find == replacement, size 2, snapshot indices 0/1 same first-registration positions. `&&` conjunction రెండూ true కావాలి; left false అయితే right evaluation skip. Size test ముందే ఉంది కాబట్టి expected second index exists.\n\nbefore.get(0) == first and count 10 పరీక్ష പഴయ snapshot values preserved అని verify. List copy shallow అయినా objects immutable — new replacement map లో మాత్రమే. Missing ID update false; `find(\"SUR-1499\") == null && size == 2` means no new entry. Lowercase sur-1402 different key; map exact string rules intact.\n\nNull replacement కి try/catch: update(null) exception throw కావాలి; throw కాకపోతే explicit AssertionError. catch only IllegalArgumentException, stable message compare via constant.equals(e.getMessage()) — actual exception type and code verify. Broad Exception catch చేసి failure swallow చేయడం లేదు. These are 11 distinct checks, no repeated print-only steps. Next full equality contract properties verify.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 204,
+    "day": 14,
+    "screen": "IntelliJ IDEA / SurveyUpdateEqualityTest.java",
+    "questions": []
+  },
+  "D014-A11": {
+    "time": "14:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "title": "Assert equality laws, every field and signed-zero policy",
+    "body": "        AcceptedSurvey copy = survey(new String(\"SUR-1402\"), 10, 100L, 0, 0);\n        AcceptedSurvey third = survey(\"SUR-1402\", 10, 100L, 0, 0);\n        check(first != copy && first.equals(copy), \"distinct references equal by value\");\n        check(first.equals(first), \"reflexive\");\n        check(first.equals(copy) && copy.equals(first), \"symmetric\");\n        check(first.equals(copy) && copy.equals(third) && first.equals(third), \"transitive\");\n        check(first.equals(copy) && first.equals(copy), \"consistent immutable comparison\");\n        check(!first.equals(null), \"not equal to null\");\n        check(!first.equals(\"SUR-1402\"), \"not equal to another type\");\n        check(!first.equals(replacement), \"same ID with changed metadata is unequal\");\n        check(!first.equals(survey(\"SUR-1403\", 10, 100L, 0, 0)), \"ID participates in equality\");\n        check(!first.equals(survey(\"SUR-1402\", 11, 100L, 0, 0)), \"count participates in equality\");\n        check(!first.equals(survey(\"SUR-1402\", 10, 101L, 0, 0)), \"bytes participate in equality\");\n        check(!first.equals(survey(\"SUR-1402\", 10, 100L, 1, 0)), \"latitude participates in equality\");\n        check(!first.equals(survey(\"SUR-1402\", 10, 100L, 0, 1)), \"longitude participates in equality\");\n        check(!first.equals(survey(\"SUR-1402\", 10, 100L, -0.0, 0)), \"signed zero is distinct\");",
+    "te": "ఇప్పుడు copy and third fresh value objects, first same metadata. first != copy confirms different references, first.equals(copy) true confirms logical equality. Reflexive అంటే object itself equal. Symmetric: a.equals(b) true అయితే b.equals(a) కూడా true. Transitive: first=copy, copy=third అయితే first=third. Consistency: fields change లేకపోతే repeated calls same result. Null కి false, unrelated String కి false; exception కాకూడదు. Override method లో guards accurate ఉన్నాయో verify.\n\n```java\ncheck(!first.equals(survey(\"SUR-1402\", 10, 101L, 0, 0)),\n        \"bytes participates in equality\");\n```\n\nఇక్కడ bytes మాత్రమే 100 నుంచి 101, rest same — false expected. Individual field tests ID, count, bytes, latitude, longitude compare lines లో ఏదైనా accidentally omit చేస్తే test fails. Same ID + changed metadata also unequal; registry identity different concept. \n\nSigned zero test: primitive double == +0.0/-0.0 equal గా చూస్తుంది, Double.compare distinct order ఇస్తుంది. Chosen exact metadata policy కి negative zero unequal. This is intentional, not physical geographic difference claim; future domain may choose coordinate canonicalization with explicit tests. No NaN test accepted because raw validation already rejects it. All these equality tests run after actual hash implementation; next collection tests verify contract consequences, not just method output.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 205,
+    "day": 14,
+    "screen": "IntelliJ IDEA / SurveyUpdateEqualityTest.java",
+    "questions": []
+  },
+  "D014-A12": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Equality verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java",
+    "title": "Prove hash compatibility and value-key collection behavior",
+    "body": "        check(first.hashCode() == copy.hashCode(), \"equal values have equal hashes\");\n        check(first.hashCode() == first.hashCode(), \"hash stable for immutable value\");\n        Set<AcceptedSurvey> set = new HashSet<>();\n        check(set.add(first) && !set.add(copy) && set.size() == 1, \"HashSet deduplicates equal values\");\n        check(set.add(replacement) && set.size() == 2, \"HashSet keeps changed metadata\");\n        Map<AcceptedSurvey, String> valueIndex = new HashMap<>();\n        valueIndex.put(first, \"original\");\n        check(\"original\".equals(valueIndex.get(copy)), \"HashMap finds equal value key\");\n        check(valueIndex.get(replacement) == null, \"different metadata is a different value key\");\n        check(registry.find(\"SUR-1402\") == replacement && registry.size() == 2,\n                \"registry identity remains ID based\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "`first.hashCode() == copy.hashCode()` equal values must produce same hash; unequal values కి different hash అని assert చేయడం contract wrong. `first.hashCode() == first.hashCode()` consistent immutable value check. HashSet typed same as demo, but test now boolean add results AND size verify. First add true, copy add false, set size 1. Replacement same ID different metadata add true, size 2 — set tracks values, not survey IDs.\n\n```java\nMap<AcceptedSurvey, String> valueIndex = new HashMap<>();\nvalueIndex.put(first, \"original\");\ncheck(\"original\".equals(valueIndex.get(copy)), \"HashMap finds equal value key\");\n```\n\nSeparate map key now AcceptedSurvey; Day 13 registry key String. Hash-based map candidate selection hash ఆధారంగా, matching key equality ఆధారంగా. copy object reference first తో same కాకపోయినా hash/equality consistent కాబట్టి original string retrieve అవుతుంది. replacement metadata different => no matching full value key, null. Hash collisions theoretically possible, equal check resolves. \n\nLast assertion deliberately production registry find(\"SUR-1402\") == replacement and size 2. New equality implementation వల్ల registry key behavior మార్చలేదు. HashSet/HashMap tests deterministic behavior assert చేస్తాయి; hash values, iteration order, exact bucket layout internal details assert చేయం. Next compile and execute whole test class, output proof తీసుకుందాం.",
+    "qs": [
+      [
+        197,
+        "HashMap and HashSet use a hash of a key/element to locate candidates and equality to establish a logical match when needed. The exact invocation sequence and number of calls are implementation-dependent; hash collisions are resolved using equality. In the reference HashMap<AcceptedSurvey,String>, a different instance with equal metadata retrieves the original mapped value, while changed metadata is a different key."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 206,
+    "day": 14,
+    "screen": "IntelliJ IDEA / SurveyUpdateEqualityTest.java",
+    "questions": [
+      {
+        "id": 197,
+        "code": "Q0197",
+        "question": "Can you describe how hashCode() and equals() work together in Collections?",
+        "answer": "HashMap and HashSet use a hash of a key/element to locate candidates and equality to establish a logical match when needed. The exact invocation sequence and number of calls are implementation-dependent; hash collisions are resolved using equality. In the reference HashMap<AcceptedSurvey,String>, a different instance with equal metadata retrieves the original mapped value, while changed metadata is a different key.",
+        "day": 14,
+        "step": 206,
+        "action": "D014-A12",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyUpdateEqualityTest.java"
+      }
+    ]
+  },
+  "D014-A13": {
+    "time": "15:30",
+    "app": "PowerShell",
+    "domain": "Equality verification",
+    "path": "career/day-014/setup/03-update-equality-tests.ps1",
+    "title": "Compile and execute the 32 update and equality assertions",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\njavac -cp packaged/out -d packaged/out (Get-ChildItem packaged/src/test/java -Recurse -Filter *.java).FullName\n$LASTEXITCODE\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\n$LASTEXITCODE",
+    "te": "Source editing పూర్తయింది; test classes main compiled outputs మీద depend అవుతాయి. `-cp packaged/out` compiler కి AcceptedSurvey, SurveyRegistry classes resolution; `-d packaged/out` test bytecode same package output layout. Linux actual command service test files all compile చేసింది, silent output and exit 0. Java -cp ... full qualified SurveyUpdateEqualityTest runs main, explicit check helper outputs each PASS.\n\n32 checks passed, exit 0. First 11 update/duplicate/ordering/snapshot/input — same string ID lookup and no insert missing. Next equality law/field boundaries; signed zero intentional exact policy. Last hash consistency and collection behaviors, registry identity unchanged. Output individual labels చూసి which acceptance case passed identify చేయండి; only \"test passed\" summary తో evidence finish కాదు. \n\nFailure వస్తే first failed label and stack trace inspect చేసి relevant stage isolate చేయాలి. New tests passing alone old API compatibility prove చేయవు. Because AcceptedSurvey equals global behavior changed, packaged routing and intake and previous registry test especially important. Next regression runs prior suites with packaged sources updated, historical un-packaged sources unchanged. Reference environment execution verified; learner independently run చేయాలి.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 207,
+    "day": 14,
+    "screen": "PowerShell / 03-update-equality-tests.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp packaged/out -d packaged/out packaged/src/test/java/com/atsj/survey/service/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyUpdateEqualityTest",
+        "output": "PASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D014-A14": {
+    "time": "15:55",
+    "app": "PowerShell",
+    "domain": "Equality verification",
+    "path": "career/day-014/setup/04-regression.ps1",
+    "title": "Re-run all prior packaged and historical Java regression suites",
+    "body": "# Windows PowerShell guided replay (not executed); from career/project.\nforeach ($test in @(\"SurveyRegistryTest\", \"RoutingServiceTest\", \"ExternalIntakeServiceTest\")) {\n    java -cp packaged/out \"com.atsj.survey.service.$test\"\n    $LASTEXITCODE\n}\njavac -d out (Get-ChildItem src -Filter *.java).FullName\n$LASTEXITCODE\nforeach ($test in @(\"AcceptedSurveyTest\", \"BatchSubmissionTest\", \"FullSurveyBatchTest\", \"RoutePolicyTest\", \"SubmissionTest\", \"SurveyBatchTest\", \"SurveyValidationTest\", \"TypedSubmissionTest\")) {\n    java -cp out $test\n    $LASTEXITCODE\n}",
+    "te": "ఈరోజు change రెండు classes లో మాత్రమే కనిపించినా, AcceptedSurvey factory/value అనేక callers లో ఉంది. అందుకే existing tests without edits run చేస్తున్నాం. Packaged SurveyRegistryTest 21, RoutingServiceTest 11, ExternalIntakeServiceTest 19 checks — duplicate protection, routes, checked input handling intact. `java -cp packaged/out ...` run already compiled test bytecode. Historical src folder un-packaged classes separate; compile with -d out then run eight original test mains using `-cp out`, fully qualified package prefix అవసరం లేదు.\n\nPowerShell foreach script లో array @(...), $test variable per name, dynamic package class name string; each command exit captured. Actual Linux equivalent uses explicit commands below. Historical 94 checks plus packaged 51 = 145 prior. Today's 32 + 145 = 177 total, all exit 0; intentional failure in pre-change probe was separately captured. \n\nImportant distinction: packaged class now has value equality, earlier historical code remains unchanged for replay history. Current tests support backward compatibility in tested boundaries, not guarantee every possible behavior. No concurrency, DB, runtime UI verification implied. We can now record handover and only independent learner practice qualifies personal assessment.\n\n```text\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n```\n\n```text\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n```\n\n```text\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n```\n\n```text\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n```\n\n```text\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp packaged/out com.atsj.survey.service.SurveyRegistryTest\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.RoutingServiceTest\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp out AcceptedSurveyTest\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out BatchSubmissionTest\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out FullSurveyBatchTest\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out RoutePolicyTest\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SubmissionTest\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyBatchTest\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out SurveyValidationTest\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\nExit code: 0\n\n[Verified reference]\njava -cp out TypedSubmissionTest\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 208,
+    "day": 14,
+    "screen": "PowerShell / 04-regression.ps1",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.SurveyRegistryTest",
+        "output": "PASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.RoutingServiceTest",
+        "output": "PASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp packaged/out com.atsj.survey.service.ExternalIntakeServiceTest",
+        "output": "PASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d out src/*.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out AcceptedSurveyTest",
+        "output": "PASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out BatchSubmissionTest",
+        "output": "PASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out FullSurveyBatchTest",
+        "output": "PASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out RoutePolicyTest",
+        "output": "PASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SubmissionTest",
+        "output": "PASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyBatchTest",
+        "output": "PASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out SurveyValidationTest",
+        "output": "PASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      },
+      {
+        "command": "java -cp out TypedSubmissionTest",
+        "output": "PASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21.0.13.1 (JDK compiler module; standalone javac unavailable)",
+        "verified": true
+      }
+    ]
+  },
+  "D014-A15": {
+    "time": "16:25",
+    "app": "Workspace",
+    "domain": "Update contract",
+    "path": "career/day-014/02-practice.md",
+    "title": "Practice update traces and equality independently",
+    "body": "# Independent practice — explicit replacement and equality\nOn a separate registry, insert SUR-77 then SUR-22; take a snapshot; replace SUR-77 with different accepted metadata.\nPredict and then verify order, size, previous and current count; try a missing ID and a duplicate register.\nMake three independent AcceptedSurvey instances with identical values; check reference equality, value equality, symmetry and transitivity.\nChange each field independently, including +0.0 versus -0.0; predict HashSet membership and HashMap lookup before running.\nExplain why the production registry still uses String IDs, even though a separate value-indexed Map can use AcceptedSurvey keys.\nWrite an independent test and compare its actual command/output with your predicted state; only then assess the relevant competencies.",
+    "te": "ఇప్పుడు output copy చేసి memorize చేయడం కంటే new IDs తో independent task చేయండి. SUR-77 then SUR-22 insertion; original count 7 అని choose చేసి replacement count 9 చేయండి. snapshot ముందు capture. Predict register duplicate false, update true, size 2 and order unchanged. Old snapshot 7 vs latest 9. Missing update false; registry size same. Actual commands run చేసి predicted trace తో compare చేయండి.\n\nThree different objects same ID and identical five fields: reference false, equals true, symmetric/transitive true, equal hash. HashSet size 1. Then one field change only; set member count 2. HashMap value index first → \"original\"; copy lookup returns original; changed object lookup null. Signed zero case predict using chosen exact compare; if unexpected output inspect Double.compare and factory inputs.\n\nPractice question: why same ID doesn't imply same value? Survey correction belongs to existing identity but metadata version differs. Registry uses String key to replace by identity, value-index uses object key to distinguish complete metadata. Try to explain without reading notes. Write your own tests with meaningful labels, execute and save actual stdout and exit code. My Experience checklist self-assessment only after independent evidence; this reference replay doesn't automatically mark mastered.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 209,
+    "day": 14,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D014-A16": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Update contract",
+    "path": "career/day-014/03-handover.md",
+    "title": "Record acceptance evidence and next interface assignment",
+    "body": "# Day 014 handover\nExplicit update is existing-ID-only; register stays insert-only. Order and size are unchanged by updates.\nAcceptedSurvey has exact five-field value equality and a consistent hashCode; stable String registry identity remains distinct.\nObserved identity-equality failure (exit 1), corrected equality and update demos (exit 0).\n32 new assertions and 145 prior checks passed (177 total).\nM07 equality and collection evidence extended; interfaces and file input remain outstanding. M06 in progress; M08 remains planned until phase prerequisites.\nNext assignment: introduce an interface contract over the registry, keeping implementation and caller responsibilities separate; retain reference behavior.\nSingle-threaded in-memory reference only. Learner assessment pending.",
+    "te": "Day 13 insert-only registry నుండి today evolution recap: register still safe, explicit update for existing ID only; replace returns previous value so success can be expressed as boolean. Old immutable value persists in old snapshot, current map value new. Identity remains String key with exact comparison. Equality probe before fix same metadata=false, Set size=2, exit 1. Implemented equals(Object) with guarded cast, all fields and Double.compare; hashCode same fields. Corrected run same metadata=true, Set size=1, changed metadata separate. BUG-014-A verified closed step 202; quiet steps లో communication panel open అవ్వకూడదు.\n\nToday's 32 new assertions, all prior 145 checks = 177 passing. M07 evidence extends collections + equality; interfaces and file input still pending. M06 build tooling remains open, formal P02 M08 acceptance not auto-completed. Current registry memory only and single-threaded, no external DB or deployment. \n\nNext interface contract: caller registry capability మీద depend అవ్వాలి, concrete implementation detail మీద కాదు. But implementation behavior (register/update/find/snapshot) preserve చేయాలి; new interface tests verify contract. Before move on, independently practice update trace and hash/equality explanation. Learner status not assessed. Actual verification file contains exact commands, error, output, and exit statuses.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 210,
+    "day": 14,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.
