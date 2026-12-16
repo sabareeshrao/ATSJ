@@ -3868,5 +3868,212 @@
     "day": 25,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define explicit absence, eligibility and fallback contracts",
+    "step": 431,
+    "path": "career/day-026/01-contract.md",
+    "day": 26,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create isolated unsafe Optional.of lookup probe",
+    "step": 432,
+    "path": "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java",
+    "day": 26,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce NullPointerException at the Optional boundary",
+    "step": 433,
+    "path": "career/day-026/setup/01-optional-fail.sh",
+    "day": 26,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build an Optional adapter over the existing nullable lookup",
+    "step": 434,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "day": 26,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create safe missing-lookup verification probe",
+    "step": 435,
+    "path": "career/project/packaged/fixtures/optional/SafeOptionalProbe.java",
+    "day": 26,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify empty lookup rather than a null crash",
+    "step": 436,
+    "path": "career/day-026/setup/02-optional-fixed.sh",
+    "day": 26,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compose eligibility and lazy preferred-or-fallback lookup",
+    "step": 437,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "day": 26,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add an explicit required-survey lookup",
+    "step": 438,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "day": 26,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a controlled eager versus lazy supplier experiment",
+    "step": 439,
+    "path": "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java",
+    "day": 26,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Measure eager and lazy fallback evaluation",
+    "step": 440,
+    "path": "career/day-026/setup/03-fallback-evaluation.sh",
+    "day": 26,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate Optional choices and mapped display values with the manifest",
+    "step": 441,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java",
+    "day": 26,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute present, fallback, rejected and empty manifest selection",
+    "step": 442,
+    "path": "career/day-026/setup/04-optional-demo.sh",
+    "day": 26,
+    "time": "13:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test nullable lookup, required lookup and unsafe Optional creation",
+    "step": 443,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "day": 26,
+    "time": "14:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify fallback lookup order and single evaluation of identical IDs",
+    "step": 444,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "day": 26,
+    "time": "14:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test invalid requests and propagation of genuine failures",
+    "step": 445,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "day": 26,
+    "time": "14:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test Optional mapping, flattening and supplier evaluation",
+    "step": 446,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "day": 26,
+    "time": "15:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert real manifest choices and register all focused checks",
+    "step": 447,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "day": 26,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the Optional regression in the existing package gate",
+    "step": 448,
+    "path": "career/project/Makefile",
+    "day": 26,
+    "time": "15:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run focused Optional lookup and selection assertions",
+    "step": 449,
+    "path": "career/day-026/setup/05-optional-tests.sh",
+    "day": 26,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the clean full regression and build the production JAR",
+    "step": 450,
+    "path": "career/day-026/setup/06-package-regression.sh",
+    "day": 26,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Launch all eight packaged entry points and inspect the archive",
+    "step": 451,
+    "path": "career/day-026/setup/07-artifact-launch.sh",
+    "day": 26,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice safe lookup, lazy fallback and composition independently",
+    "step": 452,
+    "path": "career/day-026/02-practice.md",
+    "day": 26,
+    "time": "16:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover Optional review and prepare value-oriented result records",
+    "step": 453,
+    "path": "career/day-026/03-handover.md",
+    "day": 26,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

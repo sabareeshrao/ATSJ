@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-025",
+  "revision": "atsj-career-026",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -111,7 +111,12 @@ window.DEEPRESEARCH_DATA={
     "Merge diagnostics": "#e0ab8b",
     "Map implementation": "#9ec5eb",
     "Map integration": "#bba8dc",
-    "Map verification": "#b7d99e"
+    "Map verification": "#b7d99e",
+    "Optional design": "#84c1b5",
+    "Optional diagnostics": "#e0ab8b",
+    "Optional implementation": "#9ec5eb",
+    "Optional integration": "#bba8dc",
+    "Optional verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -224,7 +229,12 @@ window.DEEPRESEARCH_DATA={
     "Merge diagnostics": "Reproduce incorrect merge and verify correction",
     "Map implementation": "Strict ID, representative and grouped-ID projection",
     "Map integration": "Manifest projection integration",
-    "Map verification": "Map projection and artifact verification"
+    "Map verification": "Map projection and artifact verification",
+    "Optional design": "Optional lookup and fallback contracts, independent application",
+    "Optional diagnostics": "Unsafe Optional boundary and eager/lazy diagnostic probes",
+    "Optional implementation": "Optional adapter, eligibility and required lookup",
+    "Optional integration": "Manifest selection and stream candidate composition",
+    "Optional verification": "Optional selection, error and artifact verification"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4488,6 +4498,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 025 · 15:40",
           "status": "Development action",
           "lessonId": "D025-A16"
+        },
+        {
+          "start": 84,
+          "end": 85,
+          "name": "Register the Optional regression in the existing package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register the Optional regression in the existing package gate",
+          "anchor": "Day 026 · 15:45",
+          "status": "Development action",
+          "lessonId": "D026-A18"
         }
       ]
     },
@@ -7066,6 +7087,344 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D025-A21"
         }
       ]
+    },
+    "career/day-026/01-contract.md": {
+      "primary": "Optional design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define explicit absence, eligibility and fallback contracts",
+          "domain": "Optional design",
+          "kind": "declaration",
+          "comment": "Define explicit absence, eligibility and fallback contracts",
+          "anchor": "Day 026 · 09:00",
+          "status": "Development action",
+          "lessonId": "D026-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java": {
+      "primary": "Optional diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Create isolated unsafe Optional.of lookup probe",
+          "domain": "Optional diagnostics",
+          "kind": "declaration",
+          "comment": "Create isolated unsafe Optional.of lookup probe",
+          "anchor": "Day 026 · 09:20",
+          "status": "Development action",
+          "lessonId": "D026-A02"
+        }
+      ]
+    },
+    "career/day-026/setup/01-optional-fail.sh": {
+      "primary": "Optional diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce NullPointerException at the Optional boundary",
+          "domain": "Optional diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce NullPointerException at the Optional boundary",
+          "anchor": "Day 026 · 09:40",
+          "status": "Development action",
+          "lessonId": "D026-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java": {
+      "primary": "Optional implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Build an Optional adapter over the existing nullable lookup",
+          "domain": "Optional implementation",
+          "kind": "declaration",
+          "comment": "Build an Optional adapter over the existing nullable lookup",
+          "anchor": "Day 026 · 10:00",
+          "status": "Development action",
+          "lessonId": "D026-A04"
+        },
+        {
+          "start": 21,
+          "end": 36,
+          "name": "Compose eligibility and lazy preferred-or-fallback lookup",
+          "domain": "Optional implementation",
+          "kind": "declaration",
+          "comment": "Compose eligibility and lazy preferred-or-fallback lookup",
+          "anchor": "Day 026 · 11:00",
+          "status": "Development action",
+          "lessonId": "D026-A07"
+        },
+        {
+          "start": 38,
+          "end": 42,
+          "name": "Add an explicit required-survey lookup",
+          "domain": "Optional implementation",
+          "kind": "declaration",
+          "comment": "Add an explicit required-survey lookup",
+          "anchor": "Day 026 · 11:20",
+          "status": "Development action",
+          "lessonId": "D026-A08"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/optional/SafeOptionalProbe.java": {
+      "primary": "Optional diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Create safe missing-lookup verification probe",
+          "domain": "Optional diagnostics",
+          "kind": "declaration",
+          "comment": "Create safe missing-lookup verification probe",
+          "anchor": "Day 026 · 10:20",
+          "status": "Development action",
+          "lessonId": "D026-A05"
+        }
+      ]
+    },
+    "career/day-026/setup/02-optional-fixed.sh": {
+      "primary": "Optional diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify empty lookup rather than a null crash",
+          "domain": "Optional diagnostics",
+          "kind": "declaration",
+          "comment": "Verify empty lookup rather than a null crash",
+          "anchor": "Day 026 · 10:40",
+          "status": "Development action",
+          "lessonId": "D026-A06"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java": {
+      "primary": "Optional diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Build a controlled eager versus lazy supplier experiment",
+          "domain": "Optional diagnostics",
+          "kind": "declaration",
+          "comment": "Build a controlled eager versus lazy supplier experiment",
+          "anchor": "Day 026 · 11:40",
+          "status": "Development action",
+          "lessonId": "D026-A09"
+        }
+      ]
+    },
+    "career/day-026/setup/03-fallback-evaluation.sh": {
+      "primary": "Optional diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Measure eager and lazy fallback evaluation",
+          "domain": "Optional diagnostics",
+          "kind": "declaration",
+          "comment": "Measure eager and lazy fallback evaluation",
+          "anchor": "Day 026 · 13:00",
+          "status": "Development action",
+          "lessonId": "D026-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java": {
+      "primary": "Optional integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Integrate Optional choices and mapped display values with the manifest",
+          "domain": "Optional integration",
+          "kind": "declaration",
+          "comment": "Integrate Optional choices and mapped display values with the manifest",
+          "anchor": "Day 026 · 13:20",
+          "status": "Development action",
+          "lessonId": "D026-A11"
+        }
+      ]
+    },
+    "career/day-026/setup/04-optional-demo.sh": {
+      "primary": "Optional verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute present, fallback, rejected and empty manifest selection",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Execute present, fallback, rejected and empty manifest selection",
+          "anchor": "Day 026 · 13:45",
+          "status": "Development action",
+          "lessonId": "D026-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java": {
+      "primary": "Optional verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 65,
+          "name": "Test nullable lookup, required lookup and unsafe Optional creation",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Test nullable lookup, required lookup and unsafe Optional creation",
+          "anchor": "Day 026 · 14:10",
+          "status": "Development action",
+          "lessonId": "D026-A13"
+        },
+        {
+          "start": 67,
+          "end": 87,
+          "name": "Verify fallback lookup order and single evaluation of identical IDs",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Verify fallback lookup order and single evaluation of identical IDs",
+          "anchor": "Day 026 · 14:30",
+          "status": "Development action",
+          "lessonId": "D026-A14"
+        },
+        {
+          "start": 89,
+          "end": 114,
+          "name": "Test invalid requests and propagation of genuine failures",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Test invalid requests and propagation of genuine failures",
+          "anchor": "Day 026 · 14:50",
+          "status": "Development action",
+          "lessonId": "D026-A15"
+        },
+        {
+          "start": 116,
+          "end": 130,
+          "name": "Test Optional mapping, flattening and supplier evaluation",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Test Optional mapping, flattening and supplier evaluation",
+          "anchor": "Day 026 · 15:10",
+          "status": "Development action",
+          "lessonId": "D026-A16"
+        },
+        {
+          "start": 132,
+          "end": 153,
+          "name": "Assert real manifest choices and register all focused checks",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Assert real manifest choices and register all focused checks",
+          "anchor": "Day 026 · 15:30",
+          "status": "Development action",
+          "lessonId": "D026-A17"
+        }
+      ]
+    },
+    "career/day-026/setup/05-optional-tests.sh": {
+      "primary": "Optional verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run focused Optional lookup and selection assertions",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Run focused Optional lookup and selection assertions",
+          "anchor": "Day 026 · 16:00",
+          "status": "Development action",
+          "lessonId": "D026-A19"
+        }
+      ]
+    },
+    "career/day-026/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run the clean full regression and build the production JAR",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run the clean full regression and build the production JAR",
+          "anchor": "Day 026 · 16:20",
+          "status": "Development action",
+          "lessonId": "D026-A20"
+        }
+      ]
+    },
+    "career/day-026/setup/07-artifact-launch.sh": {
+      "primary": "Optional verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Launch all eight packaged entry points and inspect the archive",
+          "domain": "Optional verification",
+          "kind": "declaration",
+          "comment": "Launch all eight packaged entry points and inspect the archive",
+          "anchor": "Day 026 · 16:35",
+          "status": "Development action",
+          "lessonId": "D026-A21"
+        }
+      ]
+    },
+    "career/day-026/02-practice.md": {
+      "primary": "Optional design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice safe lookup, lazy fallback and composition independently",
+          "domain": "Optional design",
+          "kind": "declaration",
+          "comment": "Practice safe lookup, lazy fallback and composition independently",
+          "anchor": "Day 026 · 16:50",
+          "status": "Development action",
+          "lessonId": "D026-A22"
+        }
+      ]
+    },
+    "career/day-026/03-handover.md": {
+      "primary": "Optional design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover Optional review and prepare value-oriented result records",
+          "domain": "Optional design",
+          "kind": "declaration",
+          "comment": "Handover Optional review and prepare value-oriented result records",
+          "anchor": "Day 026 · 17:00",
+          "status": "Development action",
+          "lessonId": "D026-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -7308,6 +7667,17 @@ window.DEEPRESEARCH_DATA={
         "Map implementation",
         "Map integration",
         "Map verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 026",
+      [
+        "Optional design",
+        "Optional diagnostics",
+        "Optional implementation",
+        "Optional integration",
+        "Optional verification",
         "Build integration"
       ]
     ]
@@ -7866,6 +8236,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-025/setup/06-artifact-launch.sh#L1-L8",
         "career/day-025/02-practice.md#L1-L6",
         "career/day-025/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 026 · Optional and safe absence handling in survey review",
+      "ids": [
+        "career/day-026/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java#L1-L13",
+        "career/day-026/setup/01-optional-fail.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L1-L19",
+        "career/project/packaged/fixtures/optional/SafeOptionalProbe.java#L1-L13",
+        "career/day-026/setup/02-optional-fixed.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L21-L36",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L38-L42",
+        "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java#L1-L20",
+        "career/day-026/setup/03-fallback-evaluation.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java#L1-L34",
+        "career/day-026/setup/04-optional-demo.sh#L1-L4",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L1-L65",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L67-L87",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L89-L114",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L116-L130",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L132-L153",
+        "career/project/Makefile#L84-L85",
+        "career/day-026/setup/05-optional-tests.sh#L1-L1",
+        "career/day-026/setup/06-package-regression.sh#L1-L1",
+        "career/day-026/setup/07-artifact-launch.sh#L1-L9",
+        "career/day-026/02-practice.md#L1-L6",
+        "career/day-026/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -10872,6 +11270,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-025/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-026/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-026/setup/01-optional-fail.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/01-optional-fail.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/fixtures/optional/SafeOptionalProbe.java#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L1-L19"
+    },
+    {
+      "to": "career/day-026/setup/02-optional-fixed.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/optional/SafeOptionalProbe.java#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L21-L36",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/02-optional-fixed.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L38-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L21-L36"
+    },
+    {
+      "to": "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L38-L42"
+    },
+    {
+      "to": "career/day-026/setup/03-fallback-evaluation.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/03-fallback-evaluation.sh#L1-L2"
+    },
+    {
+      "to": "career/day-026/setup/04-optional-demo.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L1-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/04-optional-demo.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L67-L87",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L1-L65"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L89-L114",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L67-L87"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L116-L130",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L89-L114"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L132-L153",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L116-L130"
+    },
+    {
+      "to": "career/project/Makefile#L84-L85",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L132-L153"
+    },
+    {
+      "to": "career/day-026/setup/05-optional-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L84-L85"
+    },
+    {
+      "to": "career/day-026/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/05-optional-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-026/setup/07-artifact-launch.sh#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-026/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/setup/07-artifact-launch.sh#L1-L9"
+    },
+    {
+      "to": "career/day-026/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -11304,7 +11863,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-025/setup/05-package-regression.sh#L1-L1",
     "career/day-025/setup/06-artifact-launch.sh#L1-L8",
     "career/day-025/02-practice.md#L1-L6",
-    "career/day-025/03-handover.md#L1-L5"
+    "career/day-025/03-handover.md#L1-L5",
+    "career/day-026/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java#L1-L13",
+    "career/day-026/setup/01-optional-fail.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L1-L19",
+    "career/project/packaged/fixtures/optional/SafeOptionalProbe.java#L1-L13",
+    "career/day-026/setup/02-optional-fixed.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L21-L36",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L38-L42",
+    "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java#L1-L20",
+    "career/day-026/setup/03-fallback-evaluation.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java#L1-L34",
+    "career/day-026/setup/04-optional-demo.sh#L1-L4",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L1-L65",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L67-L87",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L89-L114",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L116-L130",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L132-L153",
+    "career/project/Makefile#L84-L85",
+    "career/day-026/setup/05-optional-tests.sh#L1-L1",
+    "career/day-026/setup/06-package-regression.sh#L1-L1",
+    "career/day-026/setup/07-artifact-launch.sh#L1-L9",
+    "career/day-026/02-practice.md#L1-L6",
+    "career/day-026/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -11539,9 +12121,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 350,
-    "blocks": 430,
-    "steps": 430,
+    "files": 366,
+    "blocks": 453,
+    "steps": 453,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -13694,6 +14276,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 025 · Handover verified map projections and prepare safe absence handling",
       "startStep": 430,
       "id": "career/day-025/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 026 · Define explicit absence, eligibility and fallback contracts",
+      "startStep": 431,
+      "id": "career/day-026/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 026 · Create isolated unsafe Optional.of lookup probe",
+      "startStep": 432,
+      "id": "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java#L1-L13"
+    },
+    {
+      "title": "Day 026 · Reproduce NullPointerException at the Optional boundary",
+      "startStep": 433,
+      "id": "career/day-026/setup/01-optional-fail.sh#L1-L3"
+    },
+    {
+      "title": "Day 026 · Build an Optional adapter over the existing nullable lookup",
+      "startStep": 434,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L1-L19"
+    },
+    {
+      "title": "Day 026 · Create safe missing-lookup verification probe",
+      "startStep": 435,
+      "id": "career/project/packaged/fixtures/optional/SafeOptionalProbe.java#L1-L13"
+    },
+    {
+      "title": "Day 026 · Verify empty lookup rather than a null crash",
+      "startStep": 436,
+      "id": "career/day-026/setup/02-optional-fixed.sh#L1-L4"
+    },
+    {
+      "title": "Day 026 · Compose eligibility and lazy preferred-or-fallback lookup",
+      "startStep": 437,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L21-L36"
+    },
+    {
+      "title": "Day 026 · Add an explicit required-survey lookup",
+      "startStep": 438,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java#L38-L42"
+    },
+    {
+      "title": "Day 026 · Build a controlled eager versus lazy supplier experiment",
+      "startStep": 439,
+      "id": "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java#L1-L20"
+    },
+    {
+      "title": "Day 026 · Measure eager and lazy fallback evaluation",
+      "startStep": 440,
+      "id": "career/day-026/setup/03-fallback-evaluation.sh#L1-L2"
+    },
+    {
+      "title": "Day 026 · Integrate Optional choices and mapped display values with the manifest",
+      "startStep": 441,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java#L1-L34"
+    },
+    {
+      "title": "Day 026 · Execute present, fallback, rejected and empty manifest selection",
+      "startStep": 442,
+      "id": "career/day-026/setup/04-optional-demo.sh#L1-L4"
+    },
+    {
+      "title": "Day 026 · Test nullable lookup, required lookup and unsafe Optional creation",
+      "startStep": 443,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L1-L65"
+    },
+    {
+      "title": "Day 026 · Verify fallback lookup order and single evaluation of identical IDs",
+      "startStep": 444,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L67-L87"
+    },
+    {
+      "title": "Day 026 · Test invalid requests and propagation of genuine failures",
+      "startStep": 445,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L89-L114"
+    },
+    {
+      "title": "Day 026 · Test Optional mapping, flattening and supplier evaluation",
+      "startStep": 446,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L116-L130"
+    },
+    {
+      "title": "Day 026 · Assert real manifest choices and register all focused checks",
+      "startStep": 447,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java#L132-L153"
+    },
+    {
+      "title": "Day 026 · Register the Optional regression in the existing package gate",
+      "startStep": 448,
+      "id": "career/project/Makefile#L84-L85"
+    },
+    {
+      "title": "Day 026 · Run focused Optional lookup and selection assertions",
+      "startStep": 449,
+      "id": "career/day-026/setup/05-optional-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 026 · Run the clean full regression and build the production JAR",
+      "startStep": 450,
+      "id": "career/day-026/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 026 · Launch all eight packaged entry points and inspect the archive",
+      "startStep": 451,
+      "id": "career/day-026/setup/07-artifact-launch.sh#L1-L9"
+    },
+    {
+      "title": "Day 026 · Practice safe lookup, lazy fallback and composition independently",
+      "startStep": 452,
+      "id": "career/day-026/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 026 · Handover Optional review and prepare value-oriented result records",
+      "startStep": 453,
+      "id": "career/day-026/03-handover.md#L1-L5"
     }
   ]
 };

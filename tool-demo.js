@@ -13285,6 +13285,658 @@ window.ATSJ_DEMO={
     "day": 25,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D026-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Optional design",
+    "path": "career/day-026/01-contract.md",
+    "title": "Define explicit absence, eligibility and fallback contracts",
+    "body": "# ATSJ-026 — Safe optional review selection\nKeep SurveyStore.find unchanged: a valid absent ID returns null; invalid IDs throw. Add a read-only Optional adapter so a missing survey is empty rather than a null dereference. Invalid requests and infrastructure failures must still surface, not silently become empty.\n\nSelect an eligible preferred survey first; only if it is absent or fails the predicate, look up the eligible fallback. Validate both IDs and the predicate before any lookup. If the two IDs are identical, do not repeat the lookup or predicate. Keep the chosen survey as Optional; missing both is a normal empty result. A separate required lookup explicitly throws a named not-found error.\n\nUse map for display values, filter for eligibility, flatMap for a stream-produced candidate ID followed by lookup, or for lazy fallback, and orElseGet when computing a fallback label. Compare eager and lazy fallback with actual call counts. Verify present, absent, rejected, invalid and exception cases, exact lookup order and registry parity.",
+    "te": "Add a read-only Optional review layer without changing SurveyStore.find. Treat valid missing records as empty, retain invalid-request exceptions, and choose eligible preferred or fallback surveys in order.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 431,
+    "day": 26,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D026-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional diagnostics",
+    "path": "career/project/packaged/fixtures/optional/UnsafeOptionalProbe.java",
+    "title": "Create isolated unsafe Optional.of lookup probe",
+    "body": "import java.util.Optional;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.service.SurveyRegistry;\n\npublic final class UnsafeOptionalProbe {\n    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        AcceptedSurvey absent = registry.find(\"MISSING\");\n        System.out.println(\"Legacy lookup=\" + absent);\n        Optional<AcceptedSurvey> result = Optional.of(absent);\n        System.out.println(\"Present=\" + result.isPresent());\n    }\n}",
+    "te": "Wrap the nullable result from the existing registry with Optional.of to expose the unsafe assumption. The fixture is isolated from production.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 432,
+    "day": 26,
+    "screen": "IntelliJ IDEA / UnsafeOptionalProbe.java",
+    "questions": []
+  },
+  "D026-A03": {
+    "time": "09:40",
+    "app": "Bash",
+    "domain": "Optional diagnostics",
+    "path": "career/day-026/setup/01-optional-fail.sh",
+    "title": "Reproduce NullPointerException at the Optional boundary",
+    "body": "mkdir -p build/optional-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/optional-probe packaged/fixtures/optional/UnsafeOptionalProbe.java\njava -cp build/packaged/main:build/optional-probe UnsafeOptionalProbe",
+    "te": "The valid missing ID returns null, then Optional.of throws NullPointerException with exit code 1. The adapter must use ofNullable at this boundary.",
+    "qs": [],
+    "result": "[Verified reference]\nmkdir -p build/optional-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/optional-probe packaged/fixtures/optional/UnsafeOptionalProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/optional-probe UnsafeOptionalProbe\nLegacy lookup=null\nException in thread \"main\" java.lang.NullPointerException\n\tat java.base/java.util.Objects.requireNonNull(Objects.java:233)\n\tat java.base/java.util.Optional.of(Optional.java:113)\n\tat UnsafeOptionalProbe.main(UnsafeOptionalProbe.java:10)\nExit code: 1",
+    "verified": true,
+    "step": 433,
+    "day": 26,
+    "screen": "Bash / 01-optional-fail.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "mkdir -p build/optional-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/optional-probe packaged/fixtures/optional/UnsafeOptionalProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/optional-probe UnsafeOptionalProbe",
+        "output": "Legacy lookup=null\nException in thread \"main\" java.lang.NullPointerException\n\tat java.base/java.util.Objects.requireNonNull(Objects.java:233)\n\tat java.base/java.util.Optional.of(Optional.java:113)\n\tat UnsafeOptionalProbe.main(UnsafeOptionalProbe.java:10)",
+        "exit": 1,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "title": "Build an Optional adapter over the existing nullable lookup",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.NoSuchElementException;\nimport java.util.Optional;\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyOptionalReview {\n    private SurveyOptionalReview() {}\n\n    private static void validateLookup(SurveyStore store, String id) {\n        if (store == null) throw new IllegalArgumentException(\"MISSING_REVIEW_STORE\");\n        if (id == null || id.isBlank()) throw new IllegalArgumentException(\"INVALID_ID\");\n    }\n\n    public static Optional<AcceptedSurvey> lookup(SurveyStore store, String id) {\n        validateLookup(store, id);\n        return Optional.ofNullable(store.find(id));\n    }",
+    "te": "Validate the store and exact ID before calling find. Optional.ofNullable converts normal absence to an empty result while preserving present values and existing failures.",
+    "qs": [
+      [
+        489,
+        "Optional.of(value) requires a non-null reference and throws NullPointerException if value is null. Optional.ofNullable(value) returns Optional.empty() on null, otherwise wraps the value. Use of when absence violates an invariant and ofNullable at a legitimately nullable boundary. The broken probe wraps SurveyRegistry.find(\"MISSING\") using of and fails. The corrected adapter uses ofNullable, returning empty while the original registry still returns null. Do not swallow unrelated exceptions."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 434,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReview.java",
+    "questions": [
+      {
+        "id": 489,
+        "code": "Q0489",
+        "question": "What is the difference between Optional.of() and Optional.ofNullable()?",
+        "answer": "Optional.of(value) requires a non-null reference and throws NullPointerException if value is null. Optional.ofNullable(value) returns Optional.empty() on null, otherwise wraps the value. Use of when absence violates an invariant and ofNullable at a legitimately nullable boundary. The broken probe wraps SurveyRegistry.find(\"MISSING\") using of and fails. The corrected adapter uses ofNullable, returning empty while the original registry still returns null. Do not swallow unrelated exceptions.",
+        "day": 26,
+        "step": 434,
+        "action": "D026-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java"
+      }
+    ]
+  },
+  "D026-A05": {
+    "time": "10:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional diagnostics",
+    "path": "career/project/packaged/fixtures/optional/SafeOptionalProbe.java",
+    "title": "Create safe missing-lookup verification probe",
+    "body": "import com.atsj.survey.service.SurveyOptionalReview;\nimport com.atsj.survey.service.SurveyRegistry;\n\npublic final class SafeOptionalProbe {\n    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        var result = SurveyOptionalReview.lookup(registry, \"MISSING\");\n        System.out.println(\"Legacy lookup=\" + registry.find(\"MISSING\"));\n        System.out.println(\"Present=\" + result.isPresent());\n        System.out.println(\"Display=\" + result.map(s -> s.getId()).orElse(\"<none>\"));\n        if (!result.isEmpty()) throw new AssertionError(\"Expected empty lookup\");\n    }\n}",
+    "te": "Exercise the production adapter against an empty registry. Convert the optional ID to a display label without dereferencing a missing survey.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 435,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SafeOptionalProbe.java",
+    "questions": []
+  },
+  "D026-A06": {
+    "time": "10:40",
+    "app": "Bash",
+    "domain": "Optional diagnostics",
+    "path": "career/day-026/setup/02-optional-fixed.sh",
+    "title": "Verify empty lookup rather than a null crash",
+    "body": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nmkdir -p build/optional-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/optional-probe packaged/fixtures/optional/SafeOptionalProbe.java\njava -cp build/packaged/main:build/optional-probe SafeOptionalProbe",
+    "te": "The corrected probe reports Legacy lookup=null, Present=false and Display=<none>, exiting successfully. The legacy API remains unchanged and the defect is closed.",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 51 packaged production sources\nCompiling 15 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\nmkdir -p build/optional-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/optional-probe packaged/fixtures/optional/SafeOptionalProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/optional-probe SafeOptionalProbe\nLegacy lookup=null\nPresent=false\nDisplay=<none>\nExit code: 0",
+    "verified": true,
+    "step": 436,
+    "day": 26,
+    "screen": "Bash / 02-optional-fixed.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 51 packaged production sources\nCompiling 15 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "mkdir -p build/optional-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/optional-probe packaged/fixtures/optional/SafeOptionalProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/optional-probe SafeOptionalProbe",
+        "output": "Legacy lookup=null\nPresent=false\nDisplay=<none>",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A07": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "title": "Compose eligibility and lazy preferred-or-fallback lookup",
+    "body": "    public static Optional<AcceptedSurvey> eligible(SurveyStore store, String id,\n            Predicate<? super AcceptedSurvey> rule) {\n        if (rule == null) throw new IllegalArgumentException(\"MISSING_REVIEW_RULE\");\n        return lookup(store, id).filter(rule);\n    }\n\n    public static Optional<AcceptedSurvey> choose(SurveyStore store, String preferredId,\n            String fallbackId, Predicate<? super AcceptedSurvey> rule) {\n        validateLookup(store, preferredId);\n        validateLookup(store, fallbackId);\n        if (rule == null) throw new IllegalArgumentException(\"MISSING_REVIEW_RULE\");\n\n        Optional<AcceptedSurvey> primary = eligible(store, preferredId, rule);\n        if (preferredId.equals(fallbackId)) return primary;\n        return primary.or(() -> eligible(store, fallbackId, rule));\n    }",
+    "te": "Filter present surveys by the existing predicate and use Optional.or for a lazy fallback. Validate both IDs first and avoid repeating lookup when the IDs are identical.",
+    "qs": [
+      [
+        2178,
+        "Optional.filter(predicate) preserves a present value only if the predicate returns true; otherwise it returns empty. An empty Optional skips the predicate. It does not catch predicate exceptions. SurveyOptionalReview.eligible composes an exact-ID lookup with filter; choose uses Optional.or to lazily look up an eligible fallback when the preferred result is empty or rejected. Test evidence records the exact lookup order and skipped callbacks."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 437,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReview.java",
+    "questions": [
+      {
+        "id": 2178,
+        "code": "Q2178",
+        "question": "What does Optional.filter() do, and when can it simplify null-safe validation?",
+        "answer": "Optional.filter(predicate) preserves a present value only if the predicate returns true; otherwise it returns empty. An empty Optional skips the predicate. It does not catch predicate exceptions. SurveyOptionalReview.eligible composes an exact-ID lookup with filter; choose uses Optional.or to lazily look up an eligible fallback when the preferred result is empty or rejected. Test evidence records the exact lookup order and skipped callbacks.",
+        "day": 26,
+        "step": 437,
+        "action": "D026-A07",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java"
+      }
+    ]
+  },
+  "D026-A08": {
+    "time": "11:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "title": "Add an explicit required-survey lookup",
+    "body": "    public static AcceptedSurvey requireKnown(SurveyStore store, String id) {\n        return lookup(store, id).orElseThrow(\n                () -> new NoSuchElementException(\"SURVEY_NOT_FOUND: \" + id));\n    }\n}",
+    "te": "Use orElseThrow when the caller requires a known survey. A missing record produces a named not-found error rather than an unchecked get or a fabricated value.",
+    "qs": [
+      [
+        487,
+        "Optional.get() returns a present value but throws NoSuchElementException when empty. Calling get unconditionally simply replaces a potential null dereference with another failure. Prefer map/filter/flatMap for composition, orElse/orElseGet for deliberate defaults, orElseThrow with an explicit error when the value is required. The test reproduces empty get, and requireKnown uses orElseThrow with SURVEY_NOT_FOUND and the requested ID."
+      ],
+      [
+        488,
+        "Optional.get() returns a present value but throws NoSuchElementException when empty. Calling get unconditionally simply replaces a potential null dereference with another failure. Prefer map/filter/flatMap for composition, orElse/orElseGet for deliberate defaults, orElseThrow with an explicit error when the value is required. The test reproduces empty get, and requireKnown uses orElseThrow with SURVEY_NOT_FOUND and the requested ID."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 438,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReview.java",
+    "questions": [
+      {
+        "id": 487,
+        "code": "Q0487",
+        "question": "Why can calling Optional.get() be dangerous?",
+        "answer": "Optional.get() returns a present value but throws NoSuchElementException when empty. Calling get unconditionally simply replaces a potential null dereference with another failure. Prefer map/filter/flatMap for composition, orElse/orElseGet for deliberate defaults, orElseThrow with an explicit error when the value is required. The test reproduces empty get, and requireKnown uses orElseThrow with SURVEY_NOT_FOUND and the requested ID.",
+        "day": 26,
+        "step": 438,
+        "action": "D026-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+        "answerGroup": 487
+      },
+      {
+        "id": 488,
+        "code": "Q0488",
+        "question": "Why is Optional.get() dangerous?",
+        "answer": "Optional.get() returns a present value but throws NoSuchElementException when empty. Calling get unconditionally simply replaces a potential null dereference with another failure. Prefer map/filter/flatMap for composition, orElse/orElseGet for deliberate defaults, orElseThrow with an explicit error when the value is required. The test reproduces empty get, and requireKnown uses orElseThrow with SURVEY_NOT_FOUND and the requested ID.",
+        "day": 26,
+        "step": 438,
+        "action": "D026-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+        "answerGroup": 487
+      }
+    ]
+  },
+  "D026-A09": {
+    "time": "11:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional diagnostics",
+    "path": "career/project/packaged/fixtures/optional/FallbackEvaluationProbe.java",
+    "title": "Build a controlled eager versus lazy supplier experiment",
+    "body": "import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Optional;\nimport java.util.function.Supplier;\n\npublic final class FallbackEvaluationProbe {\n    public static void main(String[] args) {\n        List<String> calls = new ArrayList<>();\n        Supplier<String> fallback = () -> {\n            calls.add(\"computed\");\n            return \"Unavailable\";\n        };\n        Optional<String> present = Optional.of(\"SUR-1602\");\n        System.out.println(\"orElse=\" + present.orElse(fallback.get()) + \" calls=\" + calls.size());\n        calls.clear();\n        System.out.println(\"orElseGet=\" + present.orElseGet(fallback) + \" calls=\" + calls.size());\n        System.out.println(\"empty orElseGet=\" + Optional.<String>empty().orElseGet(fallback)\n                + \" calls=\" + calls.size());\n    }\n}",
+    "te": "Record supplier calls while passing the same fallback to orElse and orElseGet. The experiment isolates fallback evaluation from survey lookup logic.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 439,
+    "day": 26,
+    "screen": "IntelliJ IDEA / FallbackEvaluationProbe.java",
+    "questions": []
+  },
+  "D026-A10": {
+    "time": "13:00",
+    "app": "Bash",
+    "domain": "Optional diagnostics",
+    "path": "career/day-026/setup/03-fallback-evaluation.sh",
+    "title": "Measure eager and lazy fallback evaluation",
+    "body": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/optional-probe packaged/fixtures/optional/FallbackEvaluationProbe.java\njava -cp build/optional-probe FallbackEvaluationProbe",
+    "te": "The present value is returned in both cases, but orElse computes its argument once and orElseGet computes nothing. An empty Optional invokes its supplier once.",
+    "qs": [
+      [
+        486,
+        "orElse(other) receives an already evaluated argument, so computing other can perform work even if the Optional has a value. orElseGet(supplier) invokes its supplier only when empty. Both return the present value when present. In the executable probe, orElse on SUR-1602 reports calls=1, orElseGet on the same present value reports calls=0, and an empty orElseGet reports calls=1. Use a constant with orElse or defer work with orElseGet; Optional.or is different because its supplier returns an Optional."
+      ]
+    ],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/optional-probe packaged/fixtures/optional/FallbackEvaluationProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/optional-probe FallbackEvaluationProbe\norElse=SUR-1602 calls=1\norElseGet=SUR-1602 calls=0\nempty orElseGet=Unavailable calls=1\nExit code: 0",
+    "verified": true,
+    "step": 440,
+    "day": 26,
+    "screen": "Bash / 03-fallback-evaluation.sh",
+    "questions": [
+      {
+        "id": 486,
+        "code": "Q0486",
+        "question": "What is the difference between orElse() and orElseGet()?",
+        "answer": "orElse(other) receives an already evaluated argument, so computing other can perform work even if the Optional has a value. orElseGet(supplier) invokes its supplier only when empty. Both return the present value when present. In the executable probe, orElse on SUR-1602 reports calls=1, orElseGet on the same present value reports calls=0, and an empty orElseGet reports calls=1. Use a constant with orElse or defer work with orElseGet; Optional.or is different because its supplier returns an Optional.",
+        "day": 26,
+        "step": 440,
+        "action": "D026-A10",
+        "status": "introduced",
+        "evidence": "career/day-026/setup/03-fallback-evaluation.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/optional-probe packaged/fixtures/optional/FallbackEvaluationProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/optional-probe FallbackEvaluationProbe",
+        "output": "orElse=SUR-1602 calls=1\norElseGet=SUR-1602 calls=0\nempty orElseGet=Unavailable calls=1",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A11": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/OptionalReviewDemo.java",
+    "title": "Integrate Optional choices and mapped display values with the manifest",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport java.util.List;\nimport java.util.Optional;\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.SurveyFilters;\nimport com.atsj.survey.service.SurveyOptionalReview;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.service.SurveyStreamReview;\n\npublic final class OptionalReviewDemo {\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 4) throw new IllegalArgumentException(\"Provide manifest, preferred ID, fallback ID, minimum images\");\n        Predicate<AcceptedSurvey> rule = SurveyFilters.minImages(Integer.parseInt(args[3]));\n        SurveyRegistry registry = new SurveyRegistry();\n        new ManifestImporter(registry).importFile(Path.of(args[0]));\n        List<AcceptedSurvey> source = registry.snapshot();\n\n        Optional<AcceptedSurvey> chosen = SurveyOptionalReview.choose(registry, args[1], args[2], rule);\n        System.out.println(\"Preferred present=\" + SurveyOptionalReview.lookup(registry, args[1]).isPresent());\n        System.out.println(\"Selected ID=\" + chosen.map(AcceptedSurvey::getId).orElseGet(() -> \"<none>\"));\n        System.out.println(\"Selected images=\" + chosen.map(s -> Integer.toString(s.getCount())).orElse(\"<none>\"));\n\n        Optional<AcceptedSurvey> first = SurveyStreamReview.firstMatchingId(source, rule)\n                .flatMap(id -> SurveyOptionalReview.lookup(registry, id));\n        System.out.println(\"First eligible ID=\" + first.map(AcceptedSurvey::getId).orElse(\"<none>\"));\n        System.out.println(\"Registry unchanged=\" + source.equals(registry.snapshot()));\n    }\n}",
+    "te": "Reuse the manifest importer and survey filters. Display the chosen ID and image count through map, then flatMap a stream-produced candidate ID into a survey lookup without nesting Optionals.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 441,
+    "day": 26,
+    "screen": "IntelliJ IDEA / OptionalReviewDemo.java",
+    "questions": []
+  },
+  "D026-A12": {
+    "time": "13:45",
+    "app": "Bash",
+    "domain": "Optional verification",
+    "path": "career/day-026/setup/04-optional-demo.sh",
+    "title": "Execute present, fallback, rejected and empty manifest selection",
+    "body": "java -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 10\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 21\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/header-only.tsv SUR-1602 SUR-1601 1",
+    "te": "The real manifest selects SUR-1602 at minimum 10 and SUR-1601 at 15; minimum 21 has no match. The header-only manifest also returns none. Every run confirms an unchanged registry.",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 10\nPreferred present=true\nSelected ID=SUR-1602\nSelected images=10\nFirst eligible ID=SUR-1602\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\nPreferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 21\nPreferred present=true\nSelected ID=<none>\nSelected images=<none>\nFirst eligible ID=<none>\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/header-only.tsv SUR-1602 SUR-1601 1\nPreferred present=false\nSelected ID=<none>\nSelected images=<none>\nFirst eligible ID=<none>\nRegistry unchanged=true\nExit code: 0",
+    "verified": true,
+    "step": 442,
+    "day": 26,
+    "screen": "Bash / 04-optional-demo.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 10",
+        "output": "Preferred present=true\nSelected ID=SUR-1602\nSelected images=10\nFirst eligible ID=SUR-1602\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15",
+        "output": "Preferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 21",
+        "output": "Preferred present=true\nSelected ID=<none>\nSelected images=<none>\nFirst eligible ID=<none>\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/header-only.tsv SUR-1602 SUR-1601 1",
+        "output": "Preferred present=false\nSelected ID=<none>\nSelected images=<none>\nFirst eligible ID=<none>\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A13": {
+    "time": "14:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "title": "Test nullable lookup, required lookup and unsafe Optional creation",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.NoSuchElementException;\nimport java.util.Optional;\nimport java.util.function.Predicate;\nimport java.util.function.Supplier;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic final class SurveyOptionalReviewTest {\n    private static int passed;\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n    private static void fails(Class<? extends RuntimeException> type, Runnable task, String label) {\n        try {\n            task.run();\n            throw new AssertionError(\"Expected \" + type.getSimpleName());\n        } catch (RuntimeException e) {\n            check(type.isInstance(e), label);\n        }\n    }\n    private static AcceptedSurvey survey(String id, int count) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, count * 10L, 0, 0));\n    }\n\n    private static final class CountingStore implements SurveyStore {\n        final SurveyRegistry registry = new SurveyRegistry();\n        final List<String> reads = new ArrayList<>();\n        RuntimeException failure;\n        public boolean register(AcceptedSurvey s) { return registry.register(s); }\n        public boolean update(AcceptedSurvey s) { return registry.update(s); }\n        public AcceptedSurvey find(String id) {\n            reads.add(id);\n            if (failure != null) throw failure;\n            return registry.find(id);\n        }\n        public int size() { return registry.size(); }\n        public List<AcceptedSurvey> snapshot() { return registry.snapshot(); }\n    }\n\n    private static void lookup() {\n        CountingStore store = new CountingStore();\n        AcceptedSurvey a = survey(\"A\", 5);\n        store.register(a);\n        check(SurveyOptionalReview.lookup(store, \"A\").orElseThrow() == a, \"present survey wraps original value\");\n        check(SurveyOptionalReview.lookup(store, \"a\").isEmpty(), \"exact case-sensitive absent lookup\");\n        check(SurveyOptionalReview.lookup(store, \"missing\").isEmpty(), \"missing survey returns empty\");\n        check(store.registry.find(\"missing\") == null, \"legacy null API unchanged\");\n        check(SurveyOptionalReview.requireKnown(store, \"A\") == a, \"required existing survey\");\n        try {\n            SurveyOptionalReview.requireKnown(store, \"missing\");\n            throw new AssertionError(\"Expected named missing error\");\n        } catch (NoSuchElementException e) {\n            check(e.getMessage().equals(\"SURVEY_NOT_FOUND: missing\"), \"required lookup reports named missing error\");\n        }\n        fails(NullPointerException.class, () -> Optional.of(null), \"of rejects null\");\n        check(Optional.ofNullable(null).isEmpty(), \"ofNullable turns null into empty\");\n        fails(NoSuchElementException.class, () -> Optional.empty().get(), \"unchecked empty get fails\");\n    }",
+    "te": "Use a counting test store to observe lookups. Assert normal absence, exact ID matching, named required-result failure, and exceptions from Optional.of(null) and unchecked empty get.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 443,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReviewTest.java",
+    "questions": []
+  },
+  "D026-A14": {
+    "time": "14:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "title": "Verify fallback lookup order and single evaluation of identical IDs",
+    "body": "    private static void selection() {\n        CountingStore store = new CountingStore();\n        AcceptedSurvey a = survey(\"A\", 5), b = survey(\"B\", 12);\n        store.register(a); store.register(b);\n        List<String> visited = new ArrayList<>();\n        Predicate<AcceptedSurvey> eligible = s -> { visited.add(s.getId()); return s.getCount() >= 5; };\n        check(SurveyOptionalReview.choose(store, \"A\", \"B\", eligible).orElseThrow() == a, \"eligible preferred wins\");\n        check(store.reads.equals(List.of(\"A\")) && visited.equals(List.of(\"A\")), \"fallback lookup and predicate remain lazy\");\n        store.reads.clear(); visited.clear();\n        check(SurveyOptionalReview.choose(store, \"missing\", \"B\", eligible).orElseThrow() == b, \"missing preferred uses fallback\");\n        check(store.reads.equals(List.of(\"missing\", \"B\")) && visited.equals(List.of(\"B\")), \"empty preferred skips predicate\");\n        store.reads.clear();\n        check(SurveyOptionalReview.choose(store, \"A\", \"B\", SurveyFilters.minImages(10)).orElseThrow() == b, \"ineligible preferred uses eligible fallback\");\n        check(store.reads.equals(List.of(\"A\", \"B\")), \"fallback read after preferred rejection\");\n        check(SurveyOptionalReview.choose(store, \"A\", \"B\", SurveyFilters.minImages(20)).isEmpty(), \"both ineligible gives empty\");\n        check(SurveyOptionalReview.choose(store, \"missing\", \"other\", eligible).isEmpty(), \"both missing gives empty\");\n        store.reads.clear(); visited.clear();\n        check(SurveyOptionalReview.choose(store, \"A\", \"A\", s -> { visited.add(s.getId()); return false; }).isEmpty(), \"same ineligible ID gives empty\");\n        check(store.reads.equals(List.of(\"A\")) && visited.equals(List.of(\"A\")), \"same ID evaluated once\");\n        check(store.snapshot().equals(List.of(a, b)), \"selection does not mutate registry\");\n    }",
+    "te": "Assert preferred priority, lazy fallback lookup, skipped predicates on absence, rejected candidates, and same-ID deduplication. Preserve the registry snapshot.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 444,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReviewTest.java",
+    "questions": []
+  },
+  "D026-A15": {
+    "time": "14:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "title": "Test invalid requests and propagation of genuine failures",
+    "body": "    private static void validation() {\n        CountingStore store = new CountingStore();\n        store.register(survey(\"A\", 5));\n        fails(IllegalArgumentException.class, () -> SurveyOptionalReview.lookup(null, \"A\"), \"missing store rejected\");\n        fails(IllegalArgumentException.class, () -> SurveyOptionalReview.lookup(store, \" \"), \"blank ID rejected\");\n        fails(IllegalArgumentException.class, () -> SurveyOptionalReview.lookup(store, null), \"null ID rejected\");\n        fails(IllegalArgumentException.class, () -> SurveyOptionalReview.choose(store, \"A\", \" \", s -> true), \"invalid fallback rejected even when primary present\");\n        fails(IllegalArgumentException.class, () -> SurveyOptionalReview.eligible(store, \"A\", null), \"null filter rejected\");\n        fails(IllegalArgumentException.class, () -> SurveyOptionalReview.choose(store, \"A\", \"B\", null), \"null choice filter rejected\");\n        check(store.reads.isEmpty(), \"invalid requests do not read store\");\n        IllegalStateException failure = new IllegalStateException(\"STORE_FAILURE\");\n        store.failure = failure;\n        try {\n            SurveyOptionalReview.choose(store, \"A\", \"B\", s -> true);\n            throw new AssertionError(\"Expected store failure\");\n        } catch (IllegalStateException e) {\n            check(e == failure && store.reads.equals(List.of(\"A\")), \"store failure propagates without fallback\");\n        }\n        store.failure = null; store.reads.clear();\n        try {\n            SurveyOptionalReview.choose(store, \"A\", \"B\", s -> { throw failure; });\n            throw new AssertionError(\"Expected predicate failure\");\n        } catch (IllegalStateException e) {\n            check(e == failure && store.reads.equals(List.of(\"A\")), \"predicate failure propagates without fallback\");\n        }\n    }",
+    "te": "Reject invalid inputs before store access and prove store or predicate failures propagate unchanged. An exception must not trigger the normal absence fallback.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 445,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReviewTest.java",
+    "questions": []
+  },
+  "D026-A16": {
+    "time": "15:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "title": "Test Optional mapping, flattening and supplier evaluation",
+    "body": "    private static void composition() {\n        List<String> calls = new ArrayList<>();\n        Supplier<String> fallback = () -> { calls.add(\"computed\"); return \"default\"; };\n        Optional<String> present = Optional.of(\"A\");\n        check(present.orElse(fallback.get()).equals(\"A\") && calls.size() == 1, \"orElse evaluates argument eagerly\");\n        calls.clear();\n        check(present.orElseGet(fallback).equals(\"A\") && calls.isEmpty(), \"orElseGet skips present fallback\");\n        check(Optional.<String>empty().orElseGet(fallback).equals(\"default\") && calls.size() == 1, \"orElseGet evaluates empty fallback once\");\n        check(present.map(String::length).orElseThrow() == 1, \"map transforms present value\");\n        check(Optional.<String>empty().map(s -> { throw new AssertionError(); }).isEmpty(), \"map skips empty value\");\n        check(SurveyOptionalReview.eligible(new SurveyRegistry(), \"missing\", s -> { throw new AssertionError(); }).isEmpty(), \"filter skips empty value\");\n        check(present.map(s -> (String)null).isEmpty(), \"map null result becomes empty\");\n        check(present.flatMap(s -> Optional.of(s.length())).orElseThrow() == 1, \"flatMap composes optional result\");\n        fails(NullPointerException.class, () -> present.flatMap(s -> null), \"flatMap callback must return Optional\");\n    }",
+    "te": "Assert eager versus lazy fallback call counts, present transformations, skipped empty callbacks and flatMap composition. A flatMap callback must return a non-null Optional.",
+    "qs": [
+      [
+        485,
+        "Optional is primarily intended to express a possibly absent return value. Return Optional.empty(), not null, and avoid returning Optional.of a nullable value. Do not call get blindly; compose via map, filter and flatMap or select a deliberate fallback/exception. Map turns a null mapped value into empty; flatMap expects the callback to return a non-null Optional, avoiding nested Optional results. Optional is not a general replacement for validation, exceptions, every field or parameter. The lookup tests show invalid IDs and store or predicate exceptions propagate rather than being mislabeled as absence."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 446,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReviewTest.java",
+    "questions": [
+      {
+        "id": 485,
+        "code": "Q0485",
+        "question": "How is Optional intended to be used, and how is it commonly misused?",
+        "answer": "Optional is primarily intended to express a possibly absent return value. Return Optional.empty(), not null, and avoid returning Optional.of a nullable value. Do not call get blindly; compose via map, filter and flatMap or select a deliberate fallback/exception. Map turns a null mapped value into empty; flatMap expects the callback to return a non-null Optional, avoiding nested Optional results. Optional is not a general replacement for validation, exceptions, every field or parameter. The lookup tests show invalid IDs and store or predicate exceptions propagate rather than being mislabeled as absence.",
+        "day": 26,
+        "step": 446,
+        "action": "D026-A16",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java"
+      }
+    ]
+  },
+  "D026-A17": {
+    "time": "15:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Optional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
+    "title": "Assert real manifest choices and register all focused checks",
+    "body": "    private static void manifest() throws Exception {\n        SurveyRegistry registry = new SurveyRegistry();\n        new ManifestImporter(registry).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        List<AcceptedSurvey> source = registry.snapshot();\n        var preferred = SurveyOptionalReview.choose(registry, \"SUR-1602\", \"SUR-1601\", SurveyFilters.minImages(10));\n        check(preferred.map(AcceptedSurvey::getId).orElseThrow().equals(\"SUR-1602\"), \"manifest preferred choice\");\n        var fallback = SurveyOptionalReview.choose(registry, \"SUR-1602\", \"SUR-1601\", SurveyFilters.minImages(15));\n        check(fallback.map(AcceptedSurvey::getId).orElseThrow().equals(\"SUR-1601\"), \"manifest fallback choice\");\n        check(SurveyOptionalReview.choose(registry, \"SUR-1602\", \"SUR-1601\", SurveyFilters.minImages(21)).isEmpty(), \"manifest no eligible selection\");\n        var first = SurveyStreamReview.firstMatchingId(source, SurveyFilters.minImages(15))\n                .flatMap(id -> SurveyOptionalReview.lookup(registry, id));\n        check(first.map(AcceptedSurvey::getId).orElseThrow().equals(\"SUR-1601\"), \"stream ID flatMaps to survey\");\n        check(SurveyStreamReview.firstMatchingId(source, SurveyFilters.minImages(21))\n                .flatMap(id -> SurveyOptionalReview.lookup(registry, id)).isEmpty(), \"empty stream selection remains empty\");\n        check(registry.snapshot().equals(source) && registry.size() == 4, \"manifest registry unchanged\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        lookup(); selection(); validation(); composition(); manifest();\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Exercise preferred, fallback and no-match selection with the actual manifest. Verify stream-to-lookup flatMap and unchanged registry, then run all test sections from the main method.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 447,
+    "day": 26,
+    "screen": "IntelliJ IDEA / SurveyOptionalReviewTest.java",
+    "questions": []
+  },
+  "D026-A18": {
+    "time": "15:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register the Optional regression in the existing package gate",
+    "body": "# Day 026 — optional absence, lazy fallback, validation and compatibility.\nPACKAGED_TESTS += com.atsj.survey.service.SurveyOptionalReviewTest",
+    "te": "Append the new test main to the existing Makefile suite. The executable package remains gated on all historical and new checks.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 448,
+    "day": 26,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D026-A19": {
+    "time": "16:00",
+    "app": "Bash",
+    "domain": "Optional verification",
+    "path": "career/day-026/setup/05-optional-tests.sh",
+    "title": "Run focused Optional lookup and selection assertions",
+    "body": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyOptionalReviewTest",
+    "te": "Run all 44 focused assertions covering absence, required results, lazy reads, supplier calls, failure propagation and real manifest parity.",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyOptionalReviewTest\nPASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 449,
+    "day": 26,
+    "screen": "Bash / 05-optional-tests.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyOptionalReviewTest",
+        "output": "PASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A20": {
+    "time": "16:20",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-026/setup/06-package-regression.sh",
+    "title": "Run the clean full regression and build the production JAR",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "Recompile all production and historical sources, run every configured test, and build the JAR only after all 520 assertions and the parser probe pass.",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 51 packaged production sources\nCompiling 15 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== com.atsj.survey.service.SurveyOptionalReviewTest ===\nPASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 450,
+    "day": 26,
+    "screen": "Bash / 06-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 51 packaged production sources\nCompiling 15 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== com.atsj.survey.service.SurveyOptionalReviewTest ===\nPASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A21": {
+    "time": "16:35",
+    "app": "Bash",
+    "domain": "Optional verification",
+    "path": "career/day-026/setup/07-artifact-launch.sh",
+    "title": "Launch all eight packaged entry points and inspect the archive",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "Run the original importer and every review entry point from the production archive. Verify exact membership of 52 production classes and no test or fixture payload.",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv\nAll Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv\nSMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\nIndex keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\nPreferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 52\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 451,
+    "day": 26,
+    "screen": "Bash / 07-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Stream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "All Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "SMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Index keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15",
+        "output": "Preferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 52\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D026-A22": {
+    "time": "16:50",
+    "app": "Workspace",
+    "domain": "Optional design",
+    "path": "career/day-026/02-practice.md",
+    "title": "Practice safe lookup, lazy fallback and composition independently",
+    "body": "# Independent practice\n- Predict the selected survey for preferred A (5 images) and fallback B (12 images) using minimums 5, 10 and 13. Record which IDs are actually queried.\n- Explain why Optional.of(null) fails and why ofNullable is appropriate at the legacy find boundary. Reproduce the probes.\n- Predict fallback supplier calls for present and empty values using orElse and orElseGet. Avoid get without checking presence.\n- Explain why map differs from flatMap for the stream-produced ID lookup. Test absent results and request validation separately.\n- Run the focused regression and package checks independently. Self-assess skills from demonstrated work, not reference replay completion.",
+    "te": "Predict the selected ID and supplier calls, reproduce the unsafe and fixed probes, and explain how map differs from flatMap. Assess the result independently.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 452,
+    "day": 26,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D026-A23": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Optional design",
+    "path": "career/day-026/03-handover.md",
+    "title": "Handover Optional review and prepare value-oriented result records",
+    "body": "# Day 026 handover\n- Optional adapter preserves SurveyStore.find and registry behavior. Normal absence is empty; invalid requests and store/predicate failures remain exceptions.\n- Eligible preferred/fallback selection is lazy, exact and does not mutate registry. Explicit required lookup, mapping, flatMap and eager/lazy supplier behavior verified.\n- Next: introduce reusable immutable record-based review result types, distinguish value records from identity/state, and integrate typed selection summaries without changing the domain registry.\n- Brief English mentor notes remain in project-first mode; detailed mentor upgrade and learner assessment pending.",
+    "te": "The review layer now handles normal absence explicitly without hiding real failures. Next, introduce immutable record-based review result types while preserving registry contracts.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 453,
+    "day": 26,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

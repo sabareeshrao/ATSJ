@@ -80,3 +80,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyGroupedReviewTest
 
 # Day 025 — strict ID projection, representative merge and grouped-ID ownership.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyMapReviewTest
+
+# Day 026 — optional absence, lazy fallback, validation and compatibility.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyOptionalReviewTest

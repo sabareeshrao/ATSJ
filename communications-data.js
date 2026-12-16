@@ -2431,6 +2431,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Strict ID lookup, representative merge and grouped-ID ownership verified. Next: explicit absence handling with Optional without changing the registry API.",
       "to": "Engineering team",
       "relatedAction": "Handover verified map projections and prepare safe absence handling"
+    },
+    {
+      "id": "COM-199",
+      "day": 26,
+      "step": 431,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-026",
+      "body": "Introduce an Optional-based read-only review layer. Preserve the existing registry return contract and all prior callers.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit absence, eligibility and fallback contracts"
+    },
+    {
+      "id": "COM-200",
+      "day": 26,
+      "step": 431,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Review selection contract",
+      "body": "Choose an eligible preferred survey, otherwise an eligible fallback. Validate both IDs before lookups and avoid duplicate reads when IDs are identical. Missing results are normal; invalid requests and operational failures are not.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit absence, eligibility and fallback contracts"
+    },
+    {
+      "id": "COM-201",
+      "day": 26,
+      "step": 433,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Unsafe Optional boundary reproduced",
+      "body": "The isolated probe printed Legacy lookup=null and failed in Optional.of with NullPointerException (exit 1). Wrap nullable find results with ofNullable instead.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce NullPointerException at the Optional boundary"
+    },
+    {
+      "id": "COM-202",
+      "day": 26,
+      "step": 436,
+      "time": "10:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Safe absence correction verified",
+      "body": "The corrected probe printed Legacy lookup=null, Present=false and Display=<none> with exit 0. Preserve the legacy find API.",
+      "to": "Engineering team",
+      "relatedAction": "Verify empty lookup rather than a null crash"
+    },
+    {
+      "id": "COM-203",
+      "day": 26,
+      "step": 442,
+      "time": "13:45",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Manifest selection verification",
+      "body": "Minimum 10 selects SUR-1602, 15 selects SUR-1601, and 21 yields no selection. Header-only input also yields none; all four runs confirm unchanged registry.",
+      "to": "Engineering team",
+      "relatedAction": "Execute present, fallback, rejected and empty manifest selection"
+    },
+    {
+      "id": "COM-204",
+      "day": 26,
+      "step": 450,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Optional regression passed",
+      "body": "44 new assertions plus 476 prior assertions passed (520 total), along with the parser probe. Validate all eight archive entry points and production-only contents.",
+      "to": "Engineering team",
+      "relatedAction": "Run the clean full regression and build the production JAR"
+    },
+    {
+      "id": "COM-205",
+      "day": 26,
+      "step": 453,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 026 handover — ATSJ-026",
+      "body": "Optional lookup, lazy eligibility fallback, explicit required lookup and stream-to-lookup composition verified. Next: immutable record-based review result types.",
+      "to": "Engineering team",
+      "relatedAction": "Handover Optional review and prepare value-oriented result records"
     }
   ],
   "defects": [
@@ -2665,6 +2749,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 412,
       "verifiedAt": 416,
       "proof": "Broken probe printed SMALL representative=LOW then AssertionError: Expected HIGH: highest image count must win (exit 1). Corrected production probe printed SMALL representative=HIGH and Highest count and first tie verified=true (exit 0)."
+    },
+    {
+      "id": "BUG-026-A",
+      "title": "Optional.of crashes on normal missing registry ID",
+      "day": 26,
+      "opened": 433,
+      "verifiedAt": 436,
+      "proof": "UnsafeOptionalProbe printed Legacy lookup=null then java.lang.NullPointerException from Optional.of (exit 1). SafeOptionalProbe printed Legacy lookup=null, Present=false and Display=<none> (exit 0)."
     }
   ]
 };

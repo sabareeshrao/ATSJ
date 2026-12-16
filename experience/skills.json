@@ -1284,6 +1284,11 @@
           "day": 25,
           "step": 427,
           "path": "career/day-025/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 450,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1394,6 +1399,11 @@
           "day": 25,
           "step": 428,
           "path": "career/day-025/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 451,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1609,6 +1619,11 @@
           "day": 24,
           "step": 405,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1714,6 +1729,11 @@
           "day": 23,
           "step": 382,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1769,6 +1789,11 @@
           "day": 24,
           "step": 405,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1844,6 +1869,11 @@
           "day": 25,
           "step": 426,
           "path": "career/day-025/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1859,6 +1889,11 @@
           "day": 25,
           "step": 426,
           "path": "career/day-025/VERIFICATION.md"
+        },
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     },
@@ -1874,6 +1909,51 @@
           "day": 25,
           "step": 426,
           "path": "career/day-025/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0110",
+      "day": 26,
+      "category": "Core Java",
+      "name": "Adapt a nullable lookup into an explicit Optional result",
+      "step": 434,
+      "proof": "Use ofNullable at a valid nullable boundary, preserve invalid-input exceptions, choose deliberate required-result handling.",
+      "evidence": [
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0111",
+      "day": 26,
+      "category": "Development",
+      "name": "Compose lazy eligible preferred and fallback selection",
+      "step": 437,
+      "proof": "Validate request upfront, filter present records, use Optional.or and verify exact read and callback counts.",
+      "evidence": [
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0112",
+      "day": 26,
+      "category": "Core Java",
+      "name": "Transform and compose Optional values without unsafe extraction",
+      "step": 441,
+      "proof": "Distinguish map and flatMap, orElse and orElseGet, quantify lazy evaluation and retain absence through composition.",
+      "evidence": [
+        {
+          "day": 26,
+          "step": 449,
+          "path": "career/day-026/VERIFICATION.md"
         }
       ]
     }
@@ -2255,6 +2335,24 @@
         "Outlook"
       ],
       "task": "Predict representative ties, reproduce the failed merge, assert strict duplicate rejection and test both layers of map immutability."
+    },
+    {
+      "day": 26,
+      "achievement": "Optional lookup adapter, lazy eligible fallback, explicit required lookup and safe mapped/flatMapped display.",
+      "next": "Java records and immutable typed review results",
+      "reference": "44 new assertions, 520 total; Optional.of(null) failure reproduced and corrected; 52 production classes and eight JAR launches",
+      "tech": [
+        "Java",
+        "Optional",
+        "Predicate",
+        "Supplier",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict choice and callback counts, reproduce eager/lazy probes, test missing results and invalid requests separately."
     }
   ],
   "technologies": [

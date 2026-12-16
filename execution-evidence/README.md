@@ -91,3 +91,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 025
 
 18 observed Linux command responses. Incorrect first-wins representative reproduced and corrected. Strict index and grouped-ID manifest parity verified. 43 new checks (476 total), seven JAR launches, exact 50 production classes. [Actual outputs](../career/day-025/VERIFICATION.md).
+
+## Day 026
+
+24 observed Linux command responses. Optional.of(null) failure reproduced and corrected; present/fallback/empty selection and supplier evaluation verified. 44 new checks (520 total), eight JAR launches, exact 52 production classes. [Actual outputs](../career/day-026/VERIFICATION.md).

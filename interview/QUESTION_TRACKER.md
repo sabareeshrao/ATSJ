@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 225 introduced, 2083 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 231 introduced, 2077 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -374,3 +374,14 @@ Shared answer: Q2099/Q2100.
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q0294 | What is an EnumMap? | 414 | Introduced; practice pending |
+
+## Day 026
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0489 | What is the difference between Optional.of() and Optional.ofNullable()? | 434 | Introduced; practice pending |
+| Q2178 | What does Optional.filter() do, and when can it simplify null-safe validation? | 437 | Introduced; practice pending |
+| Q0487 | Why can calling Optional.get() be dangerous? | 438 | Introduced; practice pending |
+| Q0488 | Why is Optional.get() dangerous? | 438 | Introduced; practice pending |
+| Q0486 | What is the difference between orElse() and orElseGet()? | 440 | Introduced; practice pending |
+| Q0485 | How is Optional intended to be used, and how is it commonly misused? | 446 | Introduced; practice pending |

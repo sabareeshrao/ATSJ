@@ -430,10 +430,34 @@ window.TRANSCRIPT_MENTOR_TE={
     "D025-A18": "Rebuild from clean outputs and run every earlier test plus the new map suite. All 476 assertions pass alongside the parser probe; the production JAR is generated.",
     "D025-A19": "Run all seven CLI entry points using the built archive. Confirm exact membership of 50 production classes and absence of test or fixture payloads.",
     "D025-A20": "Predict and reproduce selection and grouping behavior independently. Explain when a merge can discard candidates and why the separate lossless projection is needed.",
-    "D025-A21": "The three read-only projections now have verified, distinct contracts. Next, model absent results with Optional while preserving the existing registry API."
+    "D025-A21": "The three read-only projections now have verified, distinct contracts. Next, model absent results with Optional while preserving the existing registry API.",
+    "D026-A01": "Add a read-only Optional review layer without changing SurveyStore.find. Treat valid missing records as empty, retain invalid-request exceptions, and choose eligible preferred or fallback surveys in order.",
+    "D026-A02": "Wrap the nullable result from the existing registry with Optional.of to expose the unsafe assumption. The fixture is isolated from production.",
+    "D026-A03": "The valid missing ID returns null, then Optional.of throws NullPointerException with exit code 1. The adapter must use ofNullable at this boundary.",
+    "D026-A04": "Validate the store and exact ID before calling find. Optional.ofNullable converts normal absence to an empty result while preserving present values and existing failures.",
+    "D026-A05": "Exercise the production adapter against an empty registry. Convert the optional ID to a display label without dereferencing a missing survey.",
+    "D026-A06": "The corrected probe reports Legacy lookup=null, Present=false and Display=<none>, exiting successfully. The legacy API remains unchanged and the defect is closed.",
+    "D026-A07": "Filter present surveys by the existing predicate and use Optional.or for a lazy fallback. Validate both IDs first and avoid repeating lookup when the IDs are identical.",
+    "D026-A08": "Use orElseThrow when the caller requires a known survey. A missing record produces a named not-found error rather than an unchecked get or a fabricated value.",
+    "D026-A09": "Record supplier calls while passing the same fallback to orElse and orElseGet. The experiment isolates fallback evaluation from survey lookup logic.",
+    "D026-A10": "The present value is returned in both cases, but orElse computes its argument once and orElseGet computes nothing. An empty Optional invokes its supplier once.",
+    "D026-A11": "Reuse the manifest importer and survey filters. Display the chosen ID and image count through map, then flatMap a stream-produced candidate ID into a survey lookup without nesting Optionals.",
+    "D026-A12": "The real manifest selects SUR-1602 at minimum 10 and SUR-1601 at 15; minimum 21 has no match. The header-only manifest also returns none. Every run confirms an unchanged registry.",
+    "D026-A13": "Use a counting test store to observe lookups. Assert normal absence, exact ID matching, named required-result failure, and exceptions from Optional.of(null) and unchecked empty get.",
+    "D026-A14": "Assert preferred priority, lazy fallback lookup, skipped predicates on absence, rejected candidates, and same-ID deduplication. Preserve the registry snapshot.",
+    "D026-A15": "Reject invalid inputs before store access and prove store or predicate failures propagate unchanged. An exception must not trigger the normal absence fallback.",
+    "D026-A16": "Assert eager versus lazy fallback call counts, present transformations, skipped empty callbacks and flatMap composition. A flatMap callback must return a non-null Optional.",
+    "D026-A17": "Exercise preferred, fallback and no-match selection with the actual manifest. Verify stream-to-lookup flatMap and unchanged registry, then run all test sections from the main method.",
+    "D026-A18": "Append the new test main to the existing Makefile suite. The executable package remains gated on all historical and new checks.",
+    "D026-A19": "Run all 44 focused assertions covering absence, required results, lazy reads, supplier calls, failure propagation and real manifest parity.",
+    "D026-A20": "Recompile all production and historical sources, run every configured test, and build the JAR only after all 520 assertions and the parser probe pass.",
+    "D026-A21": "Run the original importer and every review entry point from the production archive. Verify exact membership of 52 production classes and no test or fixture payload.",
+    "D026-A22": "Predict the selected ID and supplier calls, reproduce the unsafe and fixed probes, and explain how map differs from flatMap. Assess the result independently.",
+    "D026-A23": "The review layer now handles normal absence explicitly without hiding real failures. Next, introduce immutable record-based review result types while preserving registry contracts."
   },
   "files": {},
   "briefEnglishDays": [
-    25
+    25,
+    26
   ]
 };

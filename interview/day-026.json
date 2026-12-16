@@ -1,0 +1,70 @@
+[
+  {
+    "id": 489,
+    "code": "Q0489",
+    "question": "What is the difference between Optional.of() and Optional.ofNullable()?",
+    "answer": "Optional.of(value) requires a non-null reference and throws NullPointerException if value is null. Optional.ofNullable(value) returns Optional.empty() on null, otherwise wraps the value. Use of when absence violates an invariant and ofNullable at a legitimately nullable boundary. The broken probe wraps SurveyRegistry.find(\"MISSING\") using of and fails. The corrected adapter uses ofNullable, returning empty while the original registry still returns null. Do not swallow unrelated exceptions.",
+    "day": 26,
+    "step": 434,
+    "action": "D026-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java"
+  },
+  {
+    "id": 2178,
+    "code": "Q2178",
+    "question": "What does Optional.filter() do, and when can it simplify null-safe validation?",
+    "answer": "Optional.filter(predicate) preserves a present value only if the predicate returns true; otherwise it returns empty. An empty Optional skips the predicate. It does not catch predicate exceptions. SurveyOptionalReview.eligible composes an exact-ID lookup with filter; choose uses Optional.or to lazily look up an eligible fallback when the preferred result is empty or rejected. Test evidence records the exact lookup order and skipped callbacks.",
+    "day": 26,
+    "step": 437,
+    "action": "D026-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java"
+  },
+  {
+    "id": 487,
+    "code": "Q0487",
+    "question": "Why can calling Optional.get() be dangerous?",
+    "answer": "Optional.get() returns a present value but throws NoSuchElementException when empty. Calling get unconditionally simply replaces a potential null dereference with another failure. Prefer map/filter/flatMap for composition, orElse/orElseGet for deliberate defaults, orElseThrow with an explicit error when the value is required. The test reproduces empty get, and requireKnown uses orElseThrow with SURVEY_NOT_FOUND and the requested ID.",
+    "day": 26,
+    "step": 438,
+    "action": "D026-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "answerGroup": 487
+  },
+  {
+    "id": 488,
+    "code": "Q0488",
+    "question": "Why is Optional.get() dangerous?",
+    "answer": "Optional.get() returns a present value but throws NoSuchElementException when empty. Calling get unconditionally simply replaces a potential null dereference with another failure. Prefer map/filter/flatMap for composition, orElse/orElseGet for deliberate defaults, orElseThrow with an explicit error when the value is required. The test reproduces empty get, and requireKnown uses orElseThrow with SURVEY_NOT_FOUND and the requested ID.",
+    "day": 26,
+    "step": 438,
+    "action": "D026-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
+    "answerGroup": 487
+  },
+  {
+    "id": 486,
+    "code": "Q0486",
+    "question": "What is the difference between orElse() and orElseGet()?",
+    "answer": "orElse(other) receives an already evaluated argument, so computing other can perform work even if the Optional has a value. orElseGet(supplier) invokes its supplier only when empty. Both return the present value when present. In the executable probe, orElse on SUR-1602 reports calls=1, orElseGet on the same present value reports calls=0, and an empty orElseGet reports calls=1. Use a constant with orElse or defer work with orElseGet; Optional.or is different because its supplier returns an Optional.",
+    "day": 26,
+    "step": 440,
+    "action": "D026-A10",
+    "status": "introduced",
+    "evidence": "career/day-026/setup/03-fallback-evaluation.sh"
+  },
+  {
+    "id": 485,
+    "code": "Q0485",
+    "question": "How is Optional intended to be used, and how is it commonly misused?",
+    "answer": "Optional is primarily intended to express a possibly absent return value. Return Optional.empty(), not null, and avoid returning Optional.of a nullable value. Do not call get blindly; compose via map, filter and flatMap or select a deliberate fallback/exception. Map turns a null mapped value into empty; flatMap expects the callback to return a non-null Optional, avoiding nested Optional results. Optional is not a general replacement for validation, exceptions, every field or parameter. The lookup tests show invalid IDs and store or predicate exceptions propagate rather than being mislabeled as absence.",
+    "day": 26,
+    "step": 446,
+    "action": "D026-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java"
+  }
+]

@@ -205,5 +205,13 @@
       788
     ],
     "reason": "Equivalent sum prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 487,
+    "ids": [
+      487,
+      488
+    ],
+    "reason": "Equivalent unchecked Optional.get prompts share a complete explanation; original IDs and wording preserved."
   }
 ]

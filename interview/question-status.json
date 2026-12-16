@@ -3873,42 +3873,42 @@
   },
   {
     "id": 485,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 26,
+    "step": 446,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOptionalReviewTest.java",
     "learner_verified": false
   },
   {
     "id": 486,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 26,
+    "step": 440,
+    "evidence": "career/day-026/setup/03-fallback-evaluation.sh",
     "learner_verified": false
   },
   {
     "id": 487,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 26,
+    "step": 438,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
     "learner_verified": false
   },
   {
     "id": 488,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 26,
+    "step": 438,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
     "learner_verified": false
   },
   {
     "id": 489,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 26,
+    "step": 434,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
     "learner_verified": false
   },
   {
@@ -17417,10 +17417,10 @@
   },
   {
     "id": 2178,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 26,
+    "step": 437,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOptionalReview.java",
     "learner_verified": false
   },
   {

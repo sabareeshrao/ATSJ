@@ -275,5 +275,18 @@
     "communications": 7,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 26,
+    "title": "Optional and safe absence handling in survey review",
+    "start": 431,
+    "end": 453,
+    "actions": 23,
+    "questions": 6,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]
