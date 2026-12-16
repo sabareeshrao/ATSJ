@@ -207,6 +207,11 @@
           "day": 20,
           "step": 318,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -300,6 +305,11 @@
           "day": 20,
           "step": 318,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1039,6 +1049,11 @@
           "day": 20,
           "step": 318,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1219,6 +1234,11 @@
           "day": 20,
           "step": 319,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 340,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1304,6 +1324,11 @@
           "day": 20,
           "step": 320,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 341,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1354,6 +1379,11 @@
           "day": 20,
           "step": 318,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1374,6 +1404,11 @@
           "day": 20,
           "step": 318,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1404,6 +1439,11 @@
           "day": 20,
           "step": 311,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     },
@@ -1419,6 +1459,71 @@
           "day": 20,
           "step": 318,
           "path": "career/day-020/VERIFICATION.md"
+        },
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0093",
+      "day": 21,
+      "category": "Core Java",
+      "name": "Implement functional-interface behavior using lambda target typing",
+      "step": 324,
+      "proof": "Use Predicate SAM, inferred and explicit parameters, expression/block forms; verify anonymous equivalence and Comparable SAM behavior.",
+      "evidence": [
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0094",
+      "day": 21,
+      "category": "Core Java",
+      "name": "Capture effectively final criteria and diagnose illegal local capture",
+      "step": 328,
+      "proof": "Reproduce the compiler diagnostic and correct with stable captured local; distinguish final references from immutable state; verify factory capture.",
+      "evidence": [
+        {
+          "day": 21,
+          "step": 331,
+          "path": "career/day-021/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0095",
+      "day": 21,
+      "category": "Core Java",
+      "name": "Compose and verify short-circuit predicate rules",
+      "step": 332,
+      "proof": "Build validated inclusive image and byte predicates and exact ID prefixes; combine with and/or/negate and inspect right-side evaluation counts.",
+      "evidence": [
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0096",
+      "day": 21,
+      "category": "Development",
+      "name": "Filter immutable source snapshots before sorting and pagination",
+      "step": 325,
+      "proof": "Use compatible producer/consumer generics; preserve order, duplicates, source values, matching totals, empty pages and propagate callback failures.",
+      "evidence": [
+        {
+          "day": 21,
+          "step": 339,
+          "path": "career/day-021/VERIFICATION.md"
         }
       ]
     }
@@ -1710,6 +1815,24 @@
         "Outlook"
       ],
       "task": "Independently reproduce the large-byte error, compare natural and custom ordering, check ties, and prove that a sorted page leaves the original list unchanged."
+    },
+    {
+      "day": 21,
+      "achievement": "Lambda target typing and captured values, composable predicates, reusable immutable filtering and filter-sort-page integration.",
+      "next": "Java Stream API foundations and lazy intermediate operations",
+      "reference": "36 new assertions, 313 total; corrected capture probe; 40 exact production classes; original, ordered and filtered JAR launches",
+      "tech": [
+        "Java",
+        "Generics",
+        "Lambda expressions",
+        "Predicate",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently reproduce the capture diagnostic, compare lambda and anonymous equivalent, compose short-circuit rules, verify filtered page metadata and unchanged registry."
     }
   ],
   "technologies": [

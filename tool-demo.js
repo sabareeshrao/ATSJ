@@ -10222,6 +10222,666 @@ window.ATSJ_DEMO={
     "day": 20,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D021-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Functional design",
+    "path": "career/day-021/01-contract.md",
+    "title": "Design a composable filtering pipeline before sorting and pagination",
+    "body": "# Day 021 — Functional filtering contract\n\nExtend the in-memory survey review pipeline: take one accepted-survey snapshot, filter the whole snapshot, sort matches using Day 020's comparator, and finally apply the Day 019 page window. The page total refers to matching records, not the full registry. Original records, insertion order and image totals must remain unchanged.\n\n- Use Java's functional interface Predicate<T>; one abstract test method returns boolean, with default composition methods and static factories. Do not create a duplicate domain interface.\n- Use generic producer input and consumer predicate. Reject null source, predicate and null elements before invoking the predicate. Preserve source order and duplicates, return an unmodifiable shallow list, invoke the rule once per element in encounter order. Exceptions from the callback propagate; no concurrency or isolation guarantee for a side-effecting callback.\n- Domain rules: inclusive nonnegative image and byte minima, exact nonempty case-sensitive ID prefix; captured parameters are effectively final.\n- Demonstrate AND, OR and NOT, short-circuit execution, explicit lambda types, inferred types and block syntax. Reproduce and correct an actual non-effectively-final capture compiler error outside production sources.\n- Verify a real mixed manifest, combined filters, ranked pages, zero matches, threshold edges, predicate variance, unchanged originals and JAR compatibility. Never change the accepted-survey record or existing default CLI.",
+    "te": "ఒక review screen లో search/filter selection మార్చిన ప్రతిసారీ మనం అసలు data ని మార్చకూడదు. ఈ distinction గుర్తుంచుకుంటే తర్వాత frontend, backend కి move అయినప్పుడు కూడా filter request, data update request రెండింటినీ కలపకుండా design చేయగలుగుతాం.\n\nDay 19 లో Page<T> తీసుకొచ్చాం, Day 20 లో మొత్తం snapshot sort చేశాం. ఇప్పుడు reviewer ఒక specific condition కి match అయ్యే surveys మాత్రమే చూడాలనుకుంటే? కనీసం నాలుగు images, 100 bytes ఉన్న records కావాలి. ప్రతి requirement కి విడివిడిగా loop రాస్తే code duplicate అవుతుంది. మనకి reusable filtering mechanism కావాలి; selection rule మాత్రమే మారాలి.\n\nPipeline: registry snapshot → filter → sort → paginate. మొదట page తీసుకుని filter చేస్తే తర్వాతి page లో ఉన్న relevant records miss అవుతాయి. Page total కూడా మొత్తం registry count కాదు, matching count. Registry లో ఒక్క record కూడా remove చేయడం లేదు; view result కొత్త shallow immutable list.\n\nJava library లో Predicate<T> అనే functional interface ఉంది. ఒక T value ఇచ్చినప్పుడు boolean answer ఇస్తుంది. Day20 comparator రెండు objects compare చేసి int sign ఇచ్చింది; predicate ఒక object తీసుకుని true/false ఇస్తుంది. Compose AND, OR, NOT. Minimum inclusive; negative threshold reject; ID prefix exact case-sensitive nonempty. Null source/rule/elements reject before callbacks. Callback failure propagate; no database, thread safety or side-effect isolation guarantee. Generic utility తో మొదలుపెడదాం.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 323,
+    "day": 21,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D021-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional filtering",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
+    "title": "Declare a generic consumer Predicate and understand lambda target typing",
+    "body": "package com.atsj.survey.util;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.function.Predicate;\n\npublic final class FilteredViews {\n    private FilteredViews() {}\n\n    public static <T> List<T> matching(List<? extends T> source, Predicate<? super T> rule) {\n        if (source == null) throw new IllegalArgumentException(\"MISSING_FILTER_SOURCE\");\n        if (rule == null) throw new IllegalArgumentException(\"MISSING_FILTER_RULE\");",
+    "te": "ఈసారి method కి data తో పాటు behavior కూడా argument గా పంపుతున్నాం. Signature చూసి rule ఏ type values accept చేయగలదో compiler ముందుగానే verify చేస్తుంది. Type-safe code అంటే ఇక్కడ wrong object ని test చేసే predicate accidentally pass కాకుండా అడ్డుకోవడం.\n\nFilter method ని survey-specific గా చేయాల్సిన అవసరం లేదు. Strings, accepted surveys, numbers అన్నిటికీ one mechanism.\n```java\npublic static <T> List<T> matching(\n    List<? extends T> source, Predicate<? super T> rule)\n```\n`java.util.function.Predicate<T>` Java 8 నుంచి ఉన్న functional interface. Functional interface అంటే ఒక్క abstract method contract. Predicate యొక్క abstract method `boolean test(T t)`; default methods and, or, negate, static methods ఉండొచ్చు. Public Object method signatures abstract-method count లోకి రావు; @FunctionalInterface annotation compiler check, mandatory కాదు. Comparator కూడా functional interface, కానీ compare arguments/return type వేరు.\n\n`List<? extends T>` source మనకి values ఇస్తుంది, `Predicate<? super T>` వాటిని consume చేస్తుంది. Day20 PECS కి కొత్త application: Predicate<CharSequence> తో List<String> filter చేయగలం. `s -> s.length() >= 2` lambda కి standalone type లేదు; assignment లేదా method argument target functional interface compiler కి parameter/return type చెబుతుంది. Predicate<String> అయితే s String, comparison boolean. Explicit (String s) -> ... valid; single inferred parameter parentheses optional. Null source/rule check ముందే, stable error codes. Next actual loop.",
+    "qs": [
+      [
+        436,
+        "A functional interface has one effective abstract method contract (excluding public Object method signatures). It can be implemented by a lambda or method reference with a suitable target type. Predicate<T> defines boolean test(T); its default and/or/negate methods compose rules. @FunctionalInterface is optional and enforces the contract at compile time."
+      ],
+      [
+        440,
+        "A functional interface has one effective abstract method contract (excluding public Object method signatures). It can be implemented by a lambda or method reference with a suitable target type. Predicate<T> defines boolean test(T); its default and/or/negate methods compose rules. @FunctionalInterface is optional and enforces the contract at compile time."
+      ],
+      [
+        434,
+        "A lambda uses its target functional interface to infer parameter types and validate its result. For Predicate<String> s -> s.length() >= 2, s is inferred String and the result boolean. Writing (String s) -> s.length() >= 2 explicitly is also valid. A lambda has no standalone type without a suitable target context."
+      ],
+      [
+        441,
+        "Yes. A functional interface may have default and static concrete methods without increasing its abstract method count. Predicate has one abstract test(T) and default and/or/negate composition methods, plus static factories. It remains a lambda target."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 324,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredViews.java",
+    "questions": [
+      {
+        "id": 436,
+        "code": "Q0436",
+        "question": "Can you explain what functional interfaces are?",
+        "answer": "A functional interface has one effective abstract method contract (excluding public Object method signatures). It can be implemented by a lambda or method reference with a suitable target type. Predicate<T> defines boolean test(T); its default and/or/negate methods compose rules. @FunctionalInterface is optional and enforces the contract at compile time.",
+        "day": 21,
+        "step": 324,
+        "action": "D021-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
+        "answerGroup": 436
+      },
+      {
+        "id": 440,
+        "code": "Q0440",
+        "question": "Do you know about Functional Interfaces introduced in Java 8?",
+        "answer": "A functional interface has one effective abstract method contract (excluding public Object method signatures). It can be implemented by a lambda or method reference with a suitable target type. Predicate<T> defines boolean test(T); its default and/or/negate methods compose rules. @FunctionalInterface is optional and enforces the contract at compile time.",
+        "day": 21,
+        "step": 324,
+        "action": "D021-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
+        "answerGroup": 436
+      },
+      {
+        "id": 434,
+        "code": "Q0434",
+        "question": "What is Type Inference in Lambda Expressions?",
+        "answer": "A lambda uses its target functional interface to infer parameter types and validate its result. For Predicate<String> s -> s.length() >= 2, s is inferred String and the result boolean. Writing (String s) -> s.length() >= 2 explicitly is also valid. A lambda has no standalone type without a suitable target context.",
+        "day": 21,
+        "step": 324,
+        "action": "D021-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java"
+      },
+      {
+        "id": 441,
+        "code": "Q0441",
+        "question": "Can a Functional Interface have default or static methods?",
+        "answer": "Yes. A functional interface may have default and static concrete methods without increasing its abstract method count. Predicate has one abstract test(T) and default and/or/negate composition methods, plus static factories. It remains a lambda target.",
+        "day": 21,
+        "step": 324,
+        "action": "D021-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java"
+      }
+    ]
+  },
+  "D021-A03": {
+    "time": "09:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional filtering",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
+    "title": "Implement snapshot-based filtering with one callback per source item",
+    "body": "        List<T> snapshot = List.copyOf(source);\n        List<T> matches = new ArrayList<>();\n        for (T item : snapshot) {\n            if (rule.test(item)) matches.add(item);\n        }\n        return List.copyOf(matches);\n    }\n}",
+    "te": "Loop లో rule call అయ్యే సమయంలో ఏం జరుగుతుందో మనసులో trace చేయండి. ప్రతి source item కి ఒక boolean వస్తుంది; true అయితే result list పెరుగుతుంది, false అయితే తదుపరి item కి వెళ్తాం. అందుకే match కాకపోయిన record అసలు registry లోనే ఉంటుంది.\n\nSignature ready. ఇప్పుడు data flow line by line:\n```java\nList<T> snapshot = List.copyOf(source);\nList<T> matches = new ArrayList<>();\nfor (T item : snapshot) {\n    if (rule.test(item)) matches.add(item);\n}\nreturn List.copyOf(matches);\n```\nList.copyOf ముందుగానే source references snapshot చేస్తుంది; null element ఉంటే NullPointerException. ఇలా loop మధ్యలో partial callbacks execute అయ్యాక fail కాకుండా అన్ని nulls ముందే reject. New ArrayList<> mutable accumulator, diamond operator T infer చేస్తుంది. Enhanced for loop encounter order లో ఒక్కొక్క element తీసుకుంటుంది. Rule.test(item) supplied lambda invokes; true అయితే మాత్రమే add. False అంటే skip, original list నుంచి remove కాదు.\n\nఉదాహరణ [bb,a,aa,a], first char == 'a' అయితే bb false, a true, aa true, a true. Result [a,aa,a], duplicate preserved. Return List.copyOf(matches) caller add/remove చేయకుండా unmodifiable list. Shallow snapshot; callback can still mutate externally reachable state, no isolation promise. Callback exception swallow చేయడం లేదు. Day20 copy design కి new application: compare కాదు callback. Next real rule.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 325,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredViews.java",
+    "questions": []
+  },
+  "D021-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey predicates",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
+    "title": "Create an inclusive minimum-image predicate with a captured parameter",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyFilters {\n    private SurveyFilters() {}\n\n    public static Predicate<AcceptedSurvey> minImages(int minimum) {\n        if (minimum < 0) throw new IllegalArgumentException(\"NEGATIVE_IMAGE_MINIMUM\");\n        return survey -> survey.getCount() >= minimum;\n    }",
+    "te": "ముందు minimum value 4 అనుకుందాం. Factory call చేసే సమయంలో record ఏదీ ఇవ్వలేదు; rule మాత్రమే తయారైంది. తర్వాత 3 images ఉన్న record కి test false, 4 కి true, 10 కి true. Lambda తయారుచేయడం, దాన్ని execute చేయడం రెండు వేర్వేరు దశలు.\n\nఇప్పుడు AcceptedSurvey getCount() ని rule గా ఉపయోగిద్దాం. Factory predicate return చేస్తుంది, immediate test execute చేయదు.\n```java\npublic static Predicate<AcceptedSurvey> minImages(int minimum) {\n    if (minimum < 0) throw new IllegalArgumentException(\"NEGATIVE_IMAGE_MINIMUM\");\n    return survey -> survey.getCount() >= minimum;\n}\n```\nReturn type compiler కి survey parameter type చెబుతుంది; -> left inputs, right expression; >= inclusive boolean, count exactly minimum అయితే true. Factory call minImages(4) చేసినప్పుడు minimum validated once, lambda captures that int value. Rule.test(survey) తరువాత call చేసినప్పుడే record count evaluate అవుతుంది. Minimum reassign చేయలేదు కాబట్టి effectively final, final keyword లేకపోయినా capture possible. Zero allowed; negative invalid.\n\nAnonymous implementation equivalent:\n```java\nPredicate<AcceptedSurvey> rule = new Predicate<>() {\n    @Override public boolean test(AcceptedSurvey s) {\n        return s.getCount() >= 4;\n    }\n};\n```\nAnonymous class body and override requires more boilerplate; lambda specifies behavior concisely, lexical this vs anonymous object this. Tests compare both. No custom duplicate interface needed. Explicit (AcceptedSurvey survey) valid; inference enough. Next long and ID rules.",
+    "qs": [
+      [
+        445,
+        "Java 8 added lambda expressions to express behavior concisely as values compatible with functional interfaces. Instead of an anonymous Predicate subclass with an overridden test method, write survey -> survey.getCount() >= 4. This removes boilerplate, makes selection criteria visible, and enables composition and reuse. Prefer a named method or well-chosen block for complex behavior."
+      ],
+      [
+        450,
+        "Java 8 added lambda expressions to express behavior concisely as values compatible with functional interfaces. Instead of an anonymous Predicate subclass with an overridden test method, write survey -> survey.getCount() >= 4. This removes boilerplate, makes selection criteria visible, and enables composition and reuse. Prefer a named method or well-chosen block for complex behavior."
+      ],
+      [
+        446,
+        "A lambda provides an implementation of the target functional interface method without an anonymous class declaration or explicit override. An anonymous class can declare additional members and has its own this; a lambda uses the enclosing lexical this. Both can capture effectively final locals. The test demonstrates equivalent Predicate implementations with the same output; their identity and class semantics are not generally interchangeable."
+      ],
+      [
+        452,
+        "Use a target functional interface such as Predicate<AcceptedSurvey> rule = survey -> survey.getCount() >= 4; then rule.test(survey) returns a boolean. For multiple statements use braces and an explicit return for non-void targets. Pass the predicate into FilteredViews.matching, or compose with another rule using and/or/negate."
+      ],
+      [
+        453,
+        "A lambda expression is type-checked against a functional interface target, whose single abstract method defines the allowed parameter and return types. Predicate<AcceptedSurvey> expects one AcceptedSurvey and a boolean; survey -> survey.getCount() >= minimum satisfies that test contract."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 326,
+    "day": 21,
+    "screen": "IntelliJ IDEA / SurveyFilters.java",
+    "questions": [
+      {
+        "id": 445,
+        "code": "Q0445",
+        "question": "Why were Lambda Expressions introduced in Java 8?",
+        "answer": "Java 8 added lambda expressions to express behavior concisely as values compatible with functional interfaces. Instead of an anonymous Predicate subclass with an overridden test method, write survey -> survey.getCount() >= 4. This removes boilerplate, makes selection criteria visible, and enables composition and reuse. Prefer a named method or well-chosen block for complex behavior.",
+        "day": 21,
+        "step": 326,
+        "action": "D021-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
+        "answerGroup": 445
+      },
+      {
+        "id": 450,
+        "code": "Q0450",
+        "question": "Can you explain lambda expression and how they improve code readability compared to anonymous classes?",
+        "answer": "Java 8 added lambda expressions to express behavior concisely as values compatible with functional interfaces. Instead of an anonymous Predicate subclass with an overridden test method, write survey -> survey.getCount() >= 4. This removes boilerplate, makes selection criteria visible, and enables composition and reuse. Prefer a named method or well-chosen block for complex behavior.",
+        "day": 21,
+        "step": 326,
+        "action": "D021-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
+        "answerGroup": 445
+      },
+      {
+        "id": 446,
+        "code": "Q0446",
+        "question": "How do Lambda Expressions differ from Anonymous Classes?",
+        "answer": "A lambda provides an implementation of the target functional interface method without an anonymous class declaration or explicit override. An anonymous class can declare additional members and has its own this; a lambda uses the enclosing lexical this. Both can capture effectively final locals. The test demonstrates equivalent Predicate implementations with the same output; their identity and class semantics are not generally interchangeable.",
+        "day": 21,
+        "step": 326,
+        "action": "D021-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java"
+      },
+      {
+        "id": 452,
+        "code": "Q0452",
+        "question": "How could we write Lambda expressions in our code? How could we utilize Lambda expressions?",
+        "answer": "Use a target functional interface such as Predicate<AcceptedSurvey> rule = survey -> survey.getCount() >= 4; then rule.test(survey) returns a boolean. For multiple statements use braces and an explicit return for non-void targets. Pass the predicate into FilteredViews.matching, or compose with another rule using and/or/negate.",
+        "day": 21,
+        "step": 326,
+        "action": "D021-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java"
+      },
+      {
+        "id": 453,
+        "code": "Q0453",
+        "question": "How is Lambda expression related to Functional Interfaces?",
+        "answer": "A lambda expression is type-checked against a functional interface target, whose single abstract method defines the allowed parameter and return types. Predicate<AcceptedSurvey> expects one AcceptedSurvey and a boolean; survey -> survey.getCount() >= minimum satisfies that test contract.",
+        "day": 21,
+        "step": 326,
+        "action": "D021-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java"
+      }
+    ]
+  },
+  "D021-A05": {
+    "time": "10:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey predicates",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
+    "title": "Add long-byte thresholds and a block lambda for exact ID prefixes",
+    "body": "    public static Predicate<AcceptedSurvey> minBytes(long minimum) {\n        if (minimum < 0) throw new IllegalArgumentException(\"NEGATIVE_BYTE_MINIMUM\");\n        return survey -> survey.getBytes() >= minimum;\n    }\n\n    public static Predicate<AcceptedSurvey> idStartsWith(String prefix) {\n        if (prefix == null || prefix.isEmpty()) throw new IllegalArgumentException(\"EMPTY_ID_PREFIX\");\n        return survey -> {\n            String id = survey.getId();\n            return id.startsWith(prefix);\n        };\n    }\n}",
+    "te": "Bytes rule లో minimum కి equal అయిన record కూడా include అవుతుంది. ID rule మాత్రం numeric comparison కాదు; string మొదట్లో ఇచ్చిన prefix అచ్చంగా ఉందా అనేదే. రెండు policies ఒకే Predicate type లోకి రావడం వల్ల తర్వాత కలిపి వాడగలం.\n\nImages int అయితే bytes long. MinBytes(long minimum) validates nonnegative threshold, compares survey.getBytes() >= minimum directly. Day20 narrowing problem గుర్తుందా? ఇక్కడ long values directly compare, cast లేదు. Long.MAX_VALUE valid edge. 100L literal L suffix long.\n\n`idStartsWith(String prefix)` null లేదా empty reject: prefix == null || prefix.isEmpty() short circuit; null అయితే right side execute కాదు. No trimming/normalization; exact case-sensitive prefix.\n```java\nreturn survey -> {\n    String id = survey.getId();\n    return id.startsWith(prefix);\n};\n```\nExpression lambda కంటే block lambda లో braces body and explicit return అవసరం (boolean target). Id local inside lambda, prefix enclosing method capture effectively final. Trailing semicolon ends return statement. StartsWith checks leading string, not contains, equals or lowercase. Unicode SUR-తెల matches SUR-తెలుగు; lowercase sur- doesn't match SUR-. No record changes. Next what if captured threshold changes?",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 327,
+    "day": 21,
+    "screen": "IntelliJ IDEA / SurveyFilters.java",
+    "questions": []
+  },
+  "D021-A06": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Lambda diagnostics",
+    "path": "career/project/packaged/fixtures/functional/CaptureProbe.java",
+    "title": "Write an isolated probe that captures a reassigned local threshold",
+    "body": "import java.util.function.Predicate;\n\npublic final class CaptureProbe {\n    public static void main(String[] args) {\n        int threshold = 4;\n        Predicate<Integer> matches = count -> count >= threshold;\n        threshold = 10;\n\n        System.out.println(\"Current selection=\" + threshold);\n        System.out.println(\"Captured match for 4=\" + matches.test(4));\n        System.out.println(\"Captured match for 3=\" + matches.test(3));\n        if (!matches.test(4) || matches.test(3)) throw new AssertionError(\"Expected captured minimum 4\");\n    }\n}",
+    "te": "ఇక్కడ మనకు వచ్చిన requirement కొంచెం subtle: user ప్రస్తుతం ఎంచుకున్న threshold మారొచ్చు, కానీ అప్పటికే తయారైన rule ఏ value ని use చేస్తుందో స్పష్టంగా ఉండాలి. ఆ distinction enforce చేసే Java compiler rule ని చిన్న fixture తో చూడబోతున్నాం.\n\nFactory లో minimum reassign కాలేదు. కానీ user selection మారితే local variable update చేసి capture చేస్తే?\n```java\nint threshold = 4;\nPredicate<Integer> matches = count -> count >= threshold;\nthreshold = 10;\n```\nPredicate type argument cannot be primitive int, wrapper Integer. Comparison auto-unboxes count. Enclosing local threshold starts4, reassigned10; lambda parameter count different from captured local. Java requires captured local variables final/effectively final; this isolated initial source intentionally demonstrates compiler failure. Even reassignment after lambda expression violates effective finality; compiler considers whole local scope.\n\nPrint statements and AssertionError target intended corrected behavior: current input10 but existing predicate minimum4; 4=true,3=false. Output ఇంకా observe చేయలేదు. First compile and read actual diagnostic. Fixture outside Make source lists and production JAR.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 328,
+    "day": 21,
+    "screen": "IntelliJ IDEA / CaptureProbe.java",
+    "questions": []
+  },
+  "D021-A07": {
+    "time": "11:05",
+    "app": "Bash",
+    "domain": "Lambda diagnostics",
+    "path": "career/day-021/setup/01-capture-fail.sh",
+    "title": "Reproduce the non-effectively-final lambda compiler diagnostic",
+    "body": "# Isolated historical probe; initial source captures reassigned threshold. Last command fails.\nmkdir -p build/filter-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java",
+    "te": "Terminal లో error వచ్చిందని చూసి code మొత్తం తిరిగి రాయకండి. Caret చూపిస్తున్న local variable ని గమనించండి; అది తరువాత reassigned అవుతుండటమే కారణం. Compilation fail అయ్యింది కాబట్టి ఇంకా executable class మీద success claim చేయలేం.\n\n`mkdir -p build/filter-probe` parent directories అవసరమైతే create; stdout లేదు, exit0. Compiler:\n```bash\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java\n```\nReference Linux has JDK compiler module but no standalone javac; -m module/main selects compiler. -d generated .class root, చివరి path source. No production cp needed, only standard library. Actual line6 error: local variables referenced from a lambda expression must be final or effectively final. Caret points to threshold, 1 error, exit1. No runtime output. BUG-021-A open. This is capture rule, not invalid syntax or encoding.\n\nFix plan: changeable selection local అలాగే ఉంచి current selected value ని separate never-reassigned local కి copy చేసి capture చేద్దాం. Don't remove needed update or use mutable workaround to bypass intended snapshot. Bug stays open until actual compiler/run verification.\n\n```text\nmkdir -p build/filter-probe\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java\npackaged/fixtures/functional/CaptureProbe.java:6: error: local variables referenced from a lambda expression must be final or effectively final\n        Predicate<Integer> matches = count -> count >= threshold;\n                                                       ^\n1 error\nExit code: 1\n```",
+    "qs": [
+      [
+        447,
+        "A lambda may reference an enclosing local variable only if final or effectively final. The probe capturing threshold and then assigning threshold = 10 produced a compiler error; capture a separate never-reassigned selectedMinimum instead. A captured reference can refer to a mutable object, but the local reference cannot be reassigned. Fields follow different rules."
+      ],
+      [
+        454,
+        "A lambda may reference an enclosing local variable only if final or effectively final. The probe capturing threshold and then assigning threshold = 10 produced a compiler error; capture a separate never-reassigned selectedMinimum instead. A captured reference can refer to a mutable object, but the local reference cannot be reassigned. Fields follow different rules."
+      ]
+    ],
+    "result": "[Verified reference]\nmkdir -p build/filter-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java\npackaged/fixtures/functional/CaptureProbe.java:6: error: local variables referenced from a lambda expression must be final or effectively final\n        Predicate<Integer> matches = count -> count >= threshold;\n                                                       ^\n1 error\nExit code: 1",
+    "verified": true,
+    "step": 329,
+    "day": 21,
+    "screen": "Bash / 01-capture-fail.sh",
+    "questions": [
+      {
+        "id": 447,
+        "code": "Q0447",
+        "question": "Can Lambda Expressions access Non-Final Local Variables, and what happens if you try to modify such a Variable inside the Lambda?",
+        "answer": "A lambda may reference an enclosing local variable only if final or effectively final. The probe capturing threshold and then assigning threshold = 10 produced a compiler error; capture a separate never-reassigned selectedMinimum instead. A captured reference can refer to a mutable object, but the local reference cannot be reassigned. Fields follow different rules.",
+        "day": 21,
+        "step": 329,
+        "action": "D021-A07",
+        "status": "introduced",
+        "evidence": "career/day-021/setup/01-capture-fail.sh",
+        "answerGroup": 447
+      },
+      {
+        "id": 454,
+        "code": "Q0454",
+        "question": "Can a Lambda access or modify a Non-Final Local Variable, and what happens if it tries?",
+        "answer": "A lambda may reference an enclosing local variable only if final or effectively final. The probe capturing threshold and then assigning threshold = 10 produced a compiler error; capture a separate never-reassigned selectedMinimum instead. A captured reference can refer to a mutable object, but the local reference cannot be reassigned. Fields follow different rules.",
+        "day": 21,
+        "step": 329,
+        "action": "D021-A07",
+        "status": "introduced",
+        "evidence": "career/day-021/setup/01-capture-fail.sh",
+        "answerGroup": 447
+      }
+    ],
+    "responses": [
+      {
+        "command": "mkdir -p build/filter-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java",
+        "output": "packaged/fixtures/functional/CaptureProbe.java:6: error: local variables referenced from a lambda expression must be final or effectively final\n        Predicate<Integer> matches = count -> count >= threshold;\n                                                       ^\n1 error",
+        "exit": 1,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D021-A08": {
+    "time": "11:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Lambda diagnostics",
+    "path": "career/project/packaged/fixtures/functional/CaptureProbe.java",
+    "title": "Separate a stable captured value from mutable user selection",
+    "body": "        int threshold = 4;\n        int selectedMinimum = threshold;\n        Predicate<Integer> matches = count -> count >= selectedMinimum;\n        threshold = 10;",
+    "te": "ముందు threshold ని copy చేసినప్పుడు selectedMinimum లో 4 ఉంటుంది. Assignment తరువాత threshold 10 అయినా selectedMinimum మాత్రం 4 గానే ఉంటుంది. Lambda ఏ variable ని capture చేస్తుందో స్పష్టంగా ఉండటంతో requirement ని code లోనే express చేశాం.\n\nMinimal fix:\n```java\nint threshold = 4;\nint selectedMinimum = threshold;\nPredicate<Integer> matches = count -> count >= selectedMinimum;\nthreshold = 10;\n```\nSelectedMinimum initialized4 once; effectively final. Threshold reassign allowed because lambda no longer references it. Captured primitive local value retained, not live mutable local. Explicit final int selectedMinimum equivalent. Final reference can't rebind, but referenced mutable object may change: final != deep immutability. Later int[] reference remains effectively final while element increments for observation. Don't build production predicates relying on side effects.\n\nFactory minImages already captures parameter minimum, caller's later reassignment doesn't change captured primitive. ఇక్కడ design decision: rule uses selection at creation time, not mutable future value. Still not verified; next exact compiler command/runtime.",
+    "qs": [
+      [
+        96,
+        "final is an explicit restriction on reassignment; an effectively final local is not explicitly final but is never reassigned after initialization, so it can be captured by a lambda. Neither makes an object immutable: a final array reference can still have its elements changed. Immutability prevents changes to the object’s state, not merely rebinding a reference."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 330,
+    "day": 21,
+    "screen": "IntelliJ IDEA / CaptureProbe.java",
+    "questions": [
+      {
+        "id": 96,
+        "code": "Q0096",
+        "question": "What is the difference between final, Effectively Final and Immutable?",
+        "answer": "final is an explicit restriction on reassignment; an effectively final local is not explicitly final but is never reassigned after initialization, so it can be captured by a lambda. Neither makes an object immutable: a final array reference can still have its elements changed. Immutability prevents changes to the object’s state, not merely rebinding a reference.",
+        "day": 21,
+        "step": 330,
+        "action": "D021-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/fixtures/functional/CaptureProbe.java"
+      }
+    ]
+  },
+  "D021-A09": {
+    "time": "13:00",
+    "app": "Bash",
+    "domain": "Lambda diagnostics",
+    "path": "career/day-021/setup/02-capture-fixed.sh",
+    "title": "Recompile corrected capture and verify preserved selection behavior",
+    "body": "# After correcting CaptureProbe to capture selectedMinimum; repeat compiler command.\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java\njava -cp build/filter-probe CaptureProbe",
+    "te": "ఇప్పుడు success ని రెండు levels లో check చేస్తున్నాం. Compiler correction accept చేసిందా అన్నది exit code 0; నిజంగా rule పాత selection ని ఉపయోగిస్తుందా అన్నది runtime మూడు print lines ద్వారా తెలుస్తుంది. రెండు conditions satisfy అయ్యాకే bug close.\n\nSame compiler, same fixture, changed only capture/local. Actual compiler exit0, no stdout. Then `java -cp build/filter-probe CaptureProbe` JVM uses classpath root, class name no .java/.class suffix.\n```text\nCurrent selection=10\nCaptured match for 4=true\nCaptured match for 3=false\n```\nExit0. Threshold changed to10, predicate still against selectedMinimum4. Matches.test(4) unboxes Integer; true 4>=4. 3 false. If first false or second true AssertionError would terminate. BUG-021-A green only now (step331), same test intention. మనం assertion మార్చకుండా underlying rule correct చేశాం. Next real domain composition.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp build/filter-probe CaptureProbe\nCurrent selection=10\nCaptured match for 4=true\nCaptured match for 3=false\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/filter-probe CaptureProbe\nCurrent selection=10\nCaptured match for 4=true\nCaptured match for 3=false\nExit code: 0",
+    "verified": true,
+    "step": 331,
+    "day": 21,
+    "screen": "Bash / 02-capture-fixed.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/filter-probe packaged/fixtures/functional/CaptureProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/filter-probe CaptureProbe",
+        "output": "Current selection=10\nCaptured match for 4=true\nCaptured match for 3=false",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D021-A10": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java",
+    "title": "Compose AND, OR, NOT and Unicode prefix over a real manifest",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.SurveyFilters;\nimport com.atsj.survey.service.SurveyInventoryReport;\nimport com.atsj.survey.service.SurveyOrders;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.util.FilteredViews;\nimport com.atsj.survey.util.OrderedViews;\nimport com.atsj.survey.util.Page;\n\npublic final class FilteredReviewDemo {\n    private static List<String> ids(List<AcceptedSurvey> source) {\n        List<String> values = new ArrayList<>();\n        for (AcceptedSurvey survey : source) values.add(survey.getId());\n        return values;\n    }\n\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 1) throw new IllegalArgumentException(\"Provide a manifest path\");\n        SurveyRegistry store = new SurveyRegistry();\n        new ManifestImporter(store).importFile(Path.of(args[0]));\n        List<AcceptedSurvey> original = store.snapshot();\n\n        Predicate<AcceptedSurvey> images = SurveyFilters.minImages(4);\n        Predicate<AcceptedSurvey> bytes = SurveyFilters.minBytes(100L);\n        Predicate<AcceptedSurvey> both = images.and(bytes);\n        List<AcceptedSurvey> matches = FilteredViews.matching(original, both);\n        System.out.println(\"AND IDs=\" + ids(matches));\n        System.out.println(\"OR IDs=\" + ids(FilteredViews.matching(original, images.or(bytes))));\n        System.out.println(\"NOT IDs=\" + ids(FilteredViews.matching(original, both.negate())));\n        System.out.println(\"Prefix IDs=\" + ids(FilteredViews.matching(original, SurveyFilters.idStartsWith(\"SUR-తెల\"))));",
+    "te": "మూడు predicates separately evaluate చేసి results కలపడం కాదు; combinator మరో predicate object ని return చేస్తుంది. మన matching utility కి ఆ object ఇచ్చినప్పుడు ప్రతి survey మీద conditions evaluate అవుతాయి. Telugu row count4 కావడంతో OR లో వస్తుంది, bytes40 కాబట్టి AND లో రాదు.\n\nNew FilteredReviewDemo reads same mixed UTF-8 manifest via existing importer; helper ids loops values collects exact IDs for output. Path.of(args[0]), one path required, new empty registry, snapshot captures accepted list. No duplicate parser.\n```java\nPredicate<AcceptedSurvey> images = SurveyFilters.minImages(4);\nPredicate<AcceptedSurvey> bytes = SurveyFilters.minBytes(100L);\nPredicate<AcceptedSurvey> both = images.and(bytes);\nList<AcceptedSurvey> matches = FilteredViews.matching(original, both);\n```\nPredicate default and returns another predicate, not boolean yet. ప్రతి element left first, false skips right. Or left true skips right. Negate creates NOT of whole predicate; NOT(A AND B) not same as NOT A AND B. Actual input counts/bytes (10/100),(20/200),(3/30),(4/40). AND first two, OR first two + Telugu, NOT last two, Unicode prefix just Telugu. Predictions later validated. Both rules factory called once, test per item. Higher-order method accepts behavior instead of hardcoding if. Next connect Page/OrderedViews.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 332,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredReviewDemo.java",
+    "questions": []
+  },
+  "D021-A11": {
+    "time": "13:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java",
+    "title": "Rank only matching records, page the matching total and preserve original registry",
+    "body": "        List<AcceptedSurvey> ranked = OrderedViews.sorted(matches, SurveyOrders.BY_IMAGES_DESC);\n        Page<AcceptedSurvey> first = Page.from(ranked, 0, 1);\n        Page<AcceptedSurvey> second = Page.from(ranked, first.getNextOffset(), 1);\n        System.out.println(\"Filtered ranked first=\" + ids(first.getItems())\n                + \" Total=\" + first.getTotal() + \" Next=\" + first.getNextOffset());\n        System.out.println(\"Filtered ranked second=\" + ids(second.getItems()) + \" Has next=\" + second.hasNext());\n        List<AcceptedSurvey> noMatches = FilteredViews.matching(original, SurveyFilters.minImages(100));\n        System.out.println(\"Empty total=\" + Page.from(noMatches, 0, 1).getTotal());\n        System.out.println(\"Original IDs=\" + ids(store.snapshot()));\n        System.out.println(\"Registry unchanged=\" + original.equals(store.snapshot())\n                + \" Images=\" + new SurveyInventoryReport(store).totalImages());\n    }\n}",
+    "te": "Filter అయిన list కి ఇంకా insertion order ఉంది. ముందటి రోజు rank comparator reuse చేసి highest count ముందు తెస్తాం. Page metadata ఇప్పుడు రెండు matching rows మీద ఆధారపడుతుంది; original నాలుగు rows మీద కాదు. Reviewer కి remaining results ఎంత ఉన్నాయో correct గా తెలుస్తుంది.\n\nఇప్పుడు matches encounter order SUR-1602,SUR-1601 అని prediction. OrderedViews.sorted(matches, SurveyOrders.BY_IMAGES_DESC) gives20 first,10 next. Sorting only filtered results. Page.from(ranked,0,1) first item; second offset uses first.getNextOffset() not hardcoded. Total2 for filtered set, not registry4, next1; second hasNext=false. If minImages100 matches none, empty list valid, Page offset0 limit1 total0.\n\nPrint original IDs and original.equals(store.snapshot()) tests elements/order, inventory37 expected. Filter doesn't delete nonmatches. Single-thread captured snapshot, no transactional concurrency guarantee. Filter globally THEN sort THEN page, not filter only page slice. ఇప్పుడు actual compile/run.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 333,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredReviewDemo.java",
+    "questions": []
+  },
+  "D021-A12": {
+    "time": "14:00",
+    "app": "Bash",
+    "domain": "Functional verification",
+    "path": "career/day-021/setup/03-filtered-demo.sh",
+    "title": "Execute the actual filter-sort-page pipeline and inspect matching totals",
+    "body": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\njava -cp build/packaged/main com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+    "te": "Actual output లో ప్రతి list ని fixture తో match చేసి చూడండి. AND నుండి వచ్చిన SUR-1602 మొదటి insertion అయినా sorted page మొదటి record SUR-1601. అంటే filter result, sorted result, page result వేర్వేరు stages అని terminal నిరూపిస్తోంది.\n\nMake compile cleans generated build root, compiles production/test/historical; JAVAC override selects JDK module. Actual39 production,10 test,45 historical sources, exit0. Java -cp build/packaged/main com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv selects fully qualified main; final path input. Actual AND two, OR three, NOT two, prefix Telugu one. Filtered ranked first SUR-1601 Total=2 Next=1, second SUR-1602 Has next=false, Empty total=0. Original IDs insertion order same, Registry unchanged=true Images=37, exit0.\n\nPredicted AND/OR difference terminal లో చూశాం. Telugu row passes4 images but fails100 bytes. OR includes, AND excludes. NOT includes failures of combined predicate; Unicode preserved. Sorted first page highest match, not insertion first. Page metadata matching total. Demo integration evidence; boundary, variance, callback, null, short circuit tests next.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 39 packaged production sources\nCompiling 10 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 39 packaged production sources\nCompiling 10 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0",
+    "verified": true,
+    "step": 334,
+    "day": 21,
+    "screen": "Bash / 03-filtered-demo.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 39 packaged production sources\nCompiling 10 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D021-A13": {
+    "time": "14:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
+    "title": "Test predicate variance, stable immutable snapshots and anonymous equivalence",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.util.FilteredViews;\nimport com.atsj.survey.util.OrderedViews;\nimport com.atsj.survey.util.Page;\n\npublic final class FilteredViewsTest {\n    private static int passed;\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static void invalid(Runnable call, String code) {\n        try {\n            call.run();\n            throw new AssertionError(\"Expected \" + code);\n        } catch (IllegalArgumentException e) {\n            check(code.equals(e.getMessage()), code);\n        }\n    }\n\n    private static AcceptedSurvey survey(String id, int count, long bytes) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, bytes, 0, 0));\n    }\n\n    public static void main(String[] args) throws Exception {\n        List<String> input = new ArrayList<>(List.of(\"bb\", \"a\", \"aa\", \"a\"));\n        Predicate<CharSequence> startsA = text -> text.charAt(0) == 'a';\n        List<String> matches = FilteredViews.matching(input, startsA);\n        check(matches.equals(List.of(\"a\", \"aa\", \"a\")), \"consumer predicate, encounter order and duplicates\");\n        check(input.equals(List.of(\"bb\", \"a\", \"aa\", \"a\")), \"source unchanged\");\n        input.set(1, \"changed\");\n        check(matches.equals(List.of(\"a\", \"aa\", \"a\")), \"shallow snapshot independent of source edit\");\n        try {\n            matches.add(\"x\");\n            throw new AssertionError(\"Expected immutable result\");\n        } catch (UnsupportedOperationException e) {\n            check(true, \"immutable result\");\n        }\n        check(FilteredViews.matching(List.<String>of(), s -> true).isEmpty(), \"empty source\");\n        check(FilteredViews.matching(input, s -> false).isEmpty(), \"none match\");\n        check(FilteredViews.matching(input, s -> true).equals(input), \"all match\");\n        invalid(() -> FilteredViews.matching(null, (String s) -> true), \"MISSING_FILTER_SOURCE\");\n        invalid(() -> FilteredViews.matching(input, null), \"MISSING_FILTER_RULE\");\n        List<String> seen = new ArrayList<>();\n        try {\n            FilteredViews.matching(Arrays.asList(\"a\", null), s -> { seen.add(s); return true; });\n            throw new AssertionError(\"Expected null element rejection\");\n        } catch (NullPointerException e) {\n            check(seen.isEmpty(), \"null element rejected before callbacks\");\n        }\n        FilteredViews.matching(input, s -> { seen.add(s); return false; });\n        check(seen.equals(input), \"rule evaluated once per item in encounter order\");\n        IllegalStateException failure = new IllegalStateException(\"CALLBACK_FAILED\");\n        try {\n            FilteredViews.matching(input, s -> { throw failure; });\n            throw new AssertionError(\"Expected callback failure\");\n        } catch (IllegalStateException e) {\n            check(e == failure, \"callback failure propagates\");\n        }\n\n        Predicate<String> lambda = s -> s.length() >= 2;\n        Predicate<String> anonymous = new Predicate<>() {\n            @Override public boolean test(String s) { return s.length() >= 2; }\n        };\n        check(FilteredViews.matching(input, lambda).equals(FilteredViews.matching(input, anonymous)), \"lambda and anonymous class same result\");\n        Comparable<Integer> compareFive = other -> Integer.compare(5, other);\n        check(compareFive.compareTo(5) == 0 && compareFive.compareTo(4) > 0, \"Comparable is also a functional interface\");\n",
+    "te": "ఈ tests simple happy path మాత్రమే కాదు. Source list మార్చినా result snapshot అలాగే ఉన్నదా, null item ఉన్నప్పుడు ఒక్క callback కూడా fire కాకుండా reject అయ్యిందా, callback error caller కి చేరిందా — ఇవి generic contract ని validate చేస్తాయి.\n\nCheck helper increments passed/prints PASS, throws AssertionError false. Invalid(Runnable call,String code) runnable one void run(); () -> ... no args, statement expression result ignored; helper calls in try checks exception code. Test convenience, not new app architecture.\n\nPredicate<CharSequence> startsA accepts strings consumer super. Input [bb,a,aa,a] expected [a,aa,a]. Source unchanged, later mutation can't alter result, add throws. Empty/all/no match. Explicit (String s) -> true resolves T with null source. Arrays.asList permits null; callback would append seen, null validation before invocation ensures seen empty. Then seen list exactly once/item ordered. Deliberate IllegalStateException same object propagated, not converted false. Expected validation checks, not defects.\n\nLambda vs anonymous test(String s) same output. ఇంకో interview question premise Comparable isn't functional తప్పు: Comparable<Integer> compareFive = other -> Integer.compare(5, other); compiles and returns comparison. One abstract compareTo, annotation unnecessary. This only SAM demo, not AcceptedSurvey natural order. Next domain boundaries.",
+    "qs": [
+      [
+        442,
+        "The premise is incorrect: Comparable<T> is a functional interface because its one abstract method is compareTo(T). The annotation @FunctionalInterface is optional. The test compiles Comparable<Integer> compareFive = other -> Integer.compare(5, other), and verifies the comparison results. This demonstrates a valid SAM target, not a recommended universal domain ordering."
+      ],
+      [
+        443,
+        "The premise is incorrect: Comparable<T> is a functional interface because its one abstract method is compareTo(T). The annotation @FunctionalInterface is optional. The test compiles Comparable<Integer> compareFive = other -> Integer.compare(5, other), and verifies the comparison results. This demonstrates a valid SAM target, not a recommended universal domain ordering."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 335,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredViewsTest.java",
+    "questions": [
+      {
+        "id": 442,
+        "code": "Q0442",
+        "question": "Comparable has one abstract method. Why is Comparable not a Functional Interface?",
+        "answer": "The premise is incorrect: Comparable<T> is a functional interface because its one abstract method is compareTo(T). The annotation @FunctionalInterface is optional. The test compiles Comparable<Integer> compareFive = other -> Integer.compare(5, other), and verifies the comparison results. This demonstrates a valid SAM target, not a recommended universal domain ordering.",
+        "day": 21,
+        "step": 335,
+        "action": "D021-A13",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
+        "answerGroup": 442
+      },
+      {
+        "id": 443,
+        "code": "Q0443",
+        "question": "Why is Comparable not considered a Functional Interface even though it has one abstract method?",
+        "answer": "The premise is incorrect: Comparable<T> is a functional interface because its one abstract method is compareTo(T). The annotation @FunctionalInterface is optional. The test compiles Comparable<Integer> compareFive = other -> Integer.compare(5, other), and verifies the comparison results. This demonstrates a valid SAM target, not a recommended universal domain ordering.",
+        "day": 21,
+        "step": 335,
+        "action": "D021-A13",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
+        "answerGroup": 442
+      }
+    ]
+  },
+  "D021-A14": {
+    "time": "14:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
+    "title": "Verify inclusive thresholds, composition truth behavior and short-circuit calls",
+    "body": "        AcceptedSurvey edge = survey(\"SUR-E\", 4, 100);\n        AcceptedSurvey high = survey(\"SUR-తెలుగు\", 20, 99);\n        Predicate<AcceptedSurvey> enoughImages = SurveyFilters.minImages(4);\n        Predicate<AcceptedSurvey> enoughBytes = SurveyFilters.minBytes(100L);\n        check(!enoughImages.test(low) && enoughImages.test(edge) && enoughImages.test(high), \"inclusive image minimum\");\n        check(enoughBytes.test(low) && enoughBytes.test(edge) && !enoughBytes.test(high), \"inclusive byte minimum\");\n        check(SurveyFilters.minImages(0).test(low) && SurveyFilters.minBytes(0).test(edge), \"zero minima valid\");\n        check(SurveyFilters.minBytes(Long.MAX_VALUE).test(survey(\"MAX\", 1, Long.MAX_VALUE)), \"long boundary\");\n        invalid(() -> SurveyFilters.minImages(-1), \"NEGATIVE_IMAGE_MINIMUM\");\n        invalid(() -> SurveyFilters.minBytes(-1L), \"NEGATIVE_BYTE_MINIMUM\");\n        invalid(() -> SurveyFilters.idStartsWith(null), \"EMPTY_ID_PREFIX\");\n        invalid(() -> SurveyFilters.idStartsWith(\"\"), \"EMPTY_ID_PREFIX\");\n        check(SurveyFilters.idStartsWith(\"SUR-తెల\").test(high) && !SurveyFilters.idStartsWith(\"sur-\").test(high), \"exact UTF-8 case-sensitive prefix\");\n\n        List<AcceptedSurvey> sample = List.of(low, edge, high);\n        check(FilteredViews.matching(sample, enoughImages.and(enoughBytes)).equals(List.of(edge)), \"AND requires both rules\");\n        check(FilteredViews.matching(sample, enoughImages.or(enoughBytes)).equals(sample), \"OR admits either rule\");\n        check(FilteredViews.matching(sample, enoughImages.and(enoughBytes).negate()).equals(List.of(low, high)), \"NOT complements composite\");\n        int[] calls = {0};\n        Predicate<AcceptedSurvey> observed = s -> { calls[0]++; return true; };\n        check(!enoughImages.and(observed).test(low) && calls[0] == 0, \"AND skips right on false\");\n        check(enoughImages.or(observed).test(edge) && calls[0] == 0, \"OR skips right on true\");\n        check(enoughImages.and(observed).test(edge) && calls[0] == 1, \"AND evaluates right on true\");\n        check(enoughImages.or(observed).test(low) && calls[0] == 2, \"OR evaluates right on false\");\n        int selected = 4;\n        Predicate<AcceptedSurvey> captured = SurveyFilters.minImages(selected);\n        selected = 10;\n        check(captured.test(edge) && !captured.test(low) && selected == 10, \"factory captures original parameter value\");",
+    "te": "Composition లో left/right order ఎందుకు important? AND లో left false వచ్చిన తర్వాత right evaluate చేయాల్సిన పని లేదు. OR లో left true వచ్చినా అలాగే. Counter ద్వారా actual number of calls check చేస్తే short-circuit behavior ఊహతో కాకుండా test evidence తో తెలుస్తుంది.\n\nLow count3 bytes200; edge4/100; high20/99. Separates rules unlike proportional manifest. Images true edge/high; bytes true low/edge. AND edge, OR all, NOT of AND low/high. Zero valid, Long.MAX_VALUE no overflow, negative minima/prefix null-empty reject. Exact Unicode and case.\n\nShort circuit observable:\n```java\nint[] calls = {0};\nPredicate<AcceptedSurvey> observed = s -> {\n    calls[0]++;\n    return true;\n};\n```\nArray reference calls effectively final (never rebound). calls[0]++ mutates element, final reference doesn't make contents immutable. Test only counts invocation. AND low false skips observed; OR edge true skips; AND edge true invokes once; OR low false invokes again. Counts0,0,1,2 actual evaluation. Side effect predicate composition changes callback execution; don't rely on all invoked. Factory captures selected4; caller updates10 but rule unchanged. Next integrated pages.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 336,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredViewsTest.java",
+    "questions": []
+  },
+  "D021-A15": {
+    "time": "15:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Functional verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
+    "title": "Verify real filtered pages, zero matching total and unchanged registry",
+    "body": "        SurveyRegistry store = new SurveyRegistry();\n        new ManifestImporter(store).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        List<AcceptedSurvey> original = store.snapshot();\n        List<AcceptedSurvey> filtered = FilteredViews.matching(original, enoughImages.and(enoughBytes));\n        check(filtered.size() == 2 && \"SUR-1602\".equals(filtered.get(0).getId()), \"actual manifest preserves matching encounter order\");\n        List<AcceptedSurvey> ranked = OrderedViews.sorted(filtered, SurveyOrders.BY_IMAGES_DESC);\n        Page<AcceptedSurvey> first = Page.from(ranked, 0, 1);\n        Page<AcceptedSurvey> second = Page.from(ranked, first.getNextOffset(), 1);\n        check(\"SUR-1601\".equals(first.getItems().get(0).getId()) && first.getTotal() == 2 && first.hasNext(), \"filter then sort then paginate\");\n        check(\"SUR-1602\".equals(second.getItems().get(0).getId()) && !second.hasNext(), \"second page exhausts matching total\");\n        Page<AcceptedSurvey> empty = Page.from(FilteredViews.matching(original, SurveyFilters.minImages(100)), 0, 1);\n        check(empty.getTotal() == 0 && empty.getItems().isEmpty() && !empty.hasNext(), \"empty filtered page\");\n        check(store.snapshot().equals(original) && store.size() == 4 && new SurveyInventoryReport(store).totalImages() == 37L, \"registry unchanged\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "ఇక్కడ integrated test మూడు existing utilities ని కలిపి run చేస్తుంది. Filter ముందా లేక page ముందా అని implementation తప్పితే expected first ID, matching total లేదా next offset fail అవుతాయి. Empty result కూడా error కాకుండా valid page గా రావాలి.\n\nUnit rules తర్వాత actual importer integration. ManifestImporter into fresh store, original snapshot. Filter AND first SUR-1602, size2. Ordered list highest first; Page0 size1 SUR-1601,total2, hasNext true. Second next offset1 SUR-1602 false. All stages cooperate. \n\nEmpty minImages100 yields total0/empty items/no next. Store snapshot equality order/value, size4, inventory37. If filter mutates store end fails. 36 checks total including generic utility, SAM equivalence, variance, nulls, callback failures, boundary, capture, composition, actual output. Next register regression inventory so subsequent builds run it.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 337,
+    "day": 21,
+    "screen": "IntelliJ IDEA / FilteredViewsTest.java",
+    "questions": []
+  },
+  "D021-A16": {
+    "time": "15:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register functional filtering regression in the existing Make test gate",
+    "body": "# Day 021 — functional filter and composition regression main.\nPACKAGED_TESTS += com.atsj.survey.service.FilteredViewsTest",
+    "te": "Automated suite compile చేసే files ని చూసి new test main తానే run చేయదు. మన build script explicit list చదువుతుంది; అందుకే ఈ ఒక్క registration line genuine engineering action. ఇక తర్వాత రోజు తప్పు వచ్చి filtering break అయితే package gate catch చేయగలదు.\n\nDay17 configured test mains list. New test source compiled via wildcard కానీ compile != run. Makefile append:\n```makefile\nPACKAGED_TESTS += com.atsj.survey.service.FilteredViewsTest\n```\n+= existing variable list append; old tests untouched. Make test-packaged recipe loops names, java cp main+test, set -e stops failed entry. Make package depends on test both packaged/historical, package only after pass. CaptureProbe outside wildcard; no shipment. Default manifest entry and prior source bodies unchanged. Next focused and clean full gate.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 338,
+    "day": 21,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D021-A17": {
+    "time": "15:35",
+    "app": "Bash",
+    "domain": "Functional verification",
+    "path": "career/day-021/setup/04-filter-tests.sh",
+    "title": "Run all 36 focused functional filtering assertions",
+    "body": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.FilteredViewsTest",
+    "te": "Focused run ఎందుకు ముందు అంటే new feature failure వస్తే ఏ check దగ్గర problem ఉందో వెంటనే isolate చేయొచ్చు. PASS output labels ఒక్కొక్క requirement ని గుర్తు చేస్తాయి; చివరి count తో పాటు process exit code కూడా check చేయండి.\n\n`java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.FilteredViewsTest`. Linux colon separates classpath entries. Main utility/domain; test assertion main/anonymous class; fully qualified class selects test. Prior compile generated both. Actual PASS labels consumer predicate, immutable snapshot, no callbacks on null, once per item, propagated failure, lambda/anonymous, Comparable functional, thresholds, AND/OR/NOT, short circuit, capture, sorted pages/empty, unchanged store. 36 checks passed, exit0.\n\nఇది 36 new assertions, not repeat count. Expected negative validations pass via caught exceptions, not bug chips. Capture defect separate and fixed. Full regression next so no earlier behavior lost.\n\n```text\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.FilteredViewsTest\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.FilteredViewsTest\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 339,
+    "day": 21,
+    "screen": "Bash / 04-filter-tests.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.FilteredViewsTest",
+        "output": "PASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D021-A18": {
+    "time": "15:50",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-021/setup/05-package-regression.sh",
+    "title": "Run a clean full regression and package the expanded application",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "ఇప్పుడు clean package వల్ల పాత class files accident గా use అవ్వవు. ముందరి అన్ని regression checks తో కొత్త checks కలిపి pass కావాలి. Build failure ఉంటే JAR రూపొందకుండా dependency chain ఆగుతుంది — ఇది Day17 build discipline reuse.\n\n```bash\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\n```\nPackage target requires successful tests. Overrides JDK modules because standalone javac/jar absent. Clean removes only generated build/; compile39 production,10 test,45 historical. Every configured main executes with actual PASS/counts. FilteredViewsTest36. Prior277 + new36 =313 assertions in17 assertion mains; parser probe separate. No double-count focused run. Jar --create --file ... --main-class ... -C build/packaged/main . only production, manifest original class. Packaged build/dist/atsj-manifest.jar exit0.\n\nClean removed isolated probe classes; tests regenerated separately. Archive exists అనేది compatibility proof కాదు. Next three actual JAR entry points and class set checks.\n\n```text\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 39 packaged production sources\nCompiling 10 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 39 packaged production sources\nCompiling 10 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 340,
+    "day": 21,
+    "screen": "Bash / 05-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 39 packaged production sources\nCompiling 10 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D021-A19": {
+    "time": "16:10",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-021/setup/06-artifact-launch.sh",
+    "title": "Verify original, ordered and filtered JAR launch behavior and exact archive contents",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "Original command కి compatibility కావాలి; కొత్త functionality కోసం main class మార్చితే పాత workflow break అవుతుంది. అందుకే explicit classpath command కి new review class ఇచ్చాం. JAR లో expected class files మాత్రమే ఉన్నాయో separate archive verification చూపిస్తుంది.\n\nJava -jar selects Main-Class from manifest and runs original; actual Attempted11 Accepted4 Rejected7 Registry size4 Total images37, exit0. Second java -cp ...jar com.atsj.survey.cli.OrderedReviewDemo ... retains ranking and registry unchanged. Third classpath selects FilteredReviewDemo; actual AND/OR/NOT, page totals, empty0, unchanged37 same as source demo. All exit0.\n\nSh ../day-018/setup/11-verify-archive.sh reuses class check: list archive, manifest Main-Class, exact compiled production class set vs archive. Output40 (37 previous plus3), no extra non-class payload, exit0. Test anonymous and isolated probe not shipped. Actual executable compatibility, not production deployment. Linux reference; native Windows/IntelliJ and browser visual not verified. Next practice.\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```\n\n```text\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 40\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 40\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 341,
+    "day": 21,
+    "screen": "Bash / 06-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 40\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D021-A20": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Functional design",
+    "path": "career/day-021/02-practice.md",
+    "title": "Independently exercise lambda capture and composed filtering",
+    "body": "# Independent practice\n\n1. Create a predicate for strings using both a lambda and an anonymous class; verify identical results. Explain target type and inferred parameter types.\n2. Reproduce the isolated capture diagnostic in a disposable copy; correct it by capturing a separate effectively-final value and try a mutable input variable afterward.\n3. Predict results of AND, OR, NOT for records just below, at and above the minima; use a counter to observe short-circuit calls. Try exact Unicode and lowercase prefixes.\n4. Filter your own accepted-survey list before ordering and pagination; verify the matching total and next offset, empty results, source order and totals. Try a compatible supertype predicate; check immutable output and null rejection.\n5. Execute the focused test and full Make package; compare both older and new JAR entry point outputs, record actual evidence and your independent competency assessment.",
+    "te": "Practice లో ముందుగా input records మీరే ఎంచుకోండి, expected match list రాసుకోండి. తర్వాత threshold మార్చి same rule behavior inspect చేయండి. Mark skill completed అనేది code చూసినందుకు కాదు, independently predict చేసి execute చేసి explain చేయగలిగినప్పుడు.\n\nఇప్పుడు own examples. Strings predicate lambda and anonymous class, compare results, identify target type. Reproduce capture diagnostic in disposable copy; fix captured local, verify current selection changed but rule didn't. AND/OR/NOT own thresholds, truth predictions, counter calls. Equality include/below exclude; Unicode prefix and case.\n\nThen snapshot filter sort paginate. Check original values/order, matching total, zero matches, supertype predicate/null/immutability. Run focused/full package under your environment; save actual outputs, not expected. Self-assessment in My Experience only after independently reproducing. No auto mastery.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 342,
+    "day": 21,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D021-A21": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Functional design",
+    "path": "career/day-021/03-handover.md",
+    "title": "Handover reusable predicate filtering and prepare Stream API foundations",
+    "body": "# Day 021 handover\n- FilteredViews accepts producer input and consumer predicate, snapshots before callbacks, retains encounter order and duplicates, returns immutable shallow matches. Callback exceptions propagate, with no concurrency or side-effect isolation guarantee.\n- SurveyFilters builds validated inclusive image/byte minima and exact case-sensitive nonempty ID prefix; lambda captures effectively final parameters. Predicate.and/or/negate enables reusable composition.\n- Initial CaptureProbe failed compilation for a reassigned local; corrected probe captures selectedMinimum and prints current selection 10, captured match 4=true and 3=false.\n- Actual mixed data: AND selects two, OR three, NOT two, Unicode prefix one; filtered-ranked pages SUR-1601 then SUR-1602; total 2, empty result total 0, original store unchanged with 37 images.\n- 36 new checks, 313 total assertions and separate parser probe; full clean executable JAR and old/new entry points verified, production class set 40.\n- M07 evidence deepened; no advanced milestone or learner mastery automatically claimed. In-memory single-threaded pipeline only.\n- Next: Java Stream API foundations, lazy intermediate operations and terminal operations; build on established predicates and comparators without reimplementing prior lessons.",
+    "te": "ఈరోజు వచ్చిన కీలక మార్పు ఏమిటంటే behavior ని parameter గా పంపడం. Sorting comparator, filtering predicate రెండూ ఇప్పుడు reusable. తర్వాత Stream pipeline కి ఇవే building blocks; అదే పని మరో syntax తో ఎందుకు చేస్తామో laziness, intermediate/terminal execution ద్వారా నేర్చుకుందాం.\n\nఇవాళ reusable Predicate behavior real review pipeline లో apply చేశాం. Generic matching, effective-final capture, AND/OR/NOT short circuit, inclusive thresholds, exact prefix, immutable shallow results. Actual compiler error fixed separate captured local and same probe exit0. Filter → sort → page works; matching total2, unchanged4 and37 images. 36 new assertions,313 total plus parser probe, exact40 production classes, three JAR launches.\n\nM07 evidence deepened, seven milestone count unchanged. No database/parallel/transactional guarantee. Day22 Stream API foundations: predicates/comparators reuse in lazy pipelines, intermediate vs terminal operations without repeating lambda basics. Learner self-assessment pending.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 343,
+    "day": 21,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

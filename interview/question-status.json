@@ -761,10 +761,10 @@
   },
   {
     "id": 96,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 330,
+    "evidence": "career/project/packaged/fixtures/functional/CaptureProbe.java",
     "learner_verified": false
   },
   {
@@ -3465,10 +3465,10 @@
   },
   {
     "id": 434,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 324,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
     "learner_verified": false
   },
   {
@@ -3481,10 +3481,10 @@
   },
   {
     "id": 436,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 324,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
     "learner_verified": false
   },
   {
@@ -3513,34 +3513,34 @@
   },
   {
     "id": 440,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 324,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
     "learner_verified": false
   },
   {
     "id": 441,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 324,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java",
     "learner_verified": false
   },
   {
     "id": 442,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 335,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
     "learner_verified": false
   },
   {
     "id": 443,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 335,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java",
     "learner_verified": false
   },
   {
@@ -3553,26 +3553,26 @@
   },
   {
     "id": 445,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 326,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
     "learner_verified": false
   },
   {
     "id": 446,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 326,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
     "learner_verified": false
   },
   {
     "id": 447,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 329,
+    "evidence": "career/day-021/setup/01-capture-fail.sh",
     "learner_verified": false
   },
   {
@@ -3593,10 +3593,10 @@
   },
   {
     "id": 450,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 326,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
     "learner_verified": false
   },
   {
@@ -3609,26 +3609,26 @@
   },
   {
     "id": 452,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 326,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
     "learner_verified": false
   },
   {
     "id": 453,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 326,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java",
     "learner_verified": false
   },
   {
     "id": 454,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 21,
+    "step": 329,
+    "evidence": "career/day-021/setup/01-capture-fail.sh",
     "learner_verified": false
   },
   {

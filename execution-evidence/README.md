@@ -71,3 +71,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 020
 
 15 observed Linux command responses. Incorrect byte ranking and Long.compare correction, natural and custom sorted review pages, 26 new assertions (277 total), both JAR launches and 37 production classes verified. [Actual outputs](../career/day-020/VERIFICATION.md).
+
+## Day 021
+
+12 observed Linux command responses. Non-effectively-final lambda compiler failure and capture correction, actual filter-sort-page pipeline, 36 new assertions (313 total), three JAR launches and 40 production classes verified. [Actual outputs](../career/day-021/VERIFICATION.md).

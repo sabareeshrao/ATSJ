@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-020",
+  "revision": "atsj-career-021",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -84,7 +84,13 @@ window.DEEPRESEARCH_DATA={
     "Survey comparison": "#d9a7bc",
     "Ordering diagnostics": "#e0ab8b",
     "Ordered review integration": "#b5a4dd",
-    "Ordering verification": "#b7d99e"
+    "Ordering verification": "#b7d99e",
+    "Functional design": "#80b8ac",
+    "Functional filtering": "#98c8de",
+    "Survey predicates": "#d9a7bc",
+    "Lambda diagnostics": "#e0ab8b",
+    "Functional integration": "#b5a4dd",
+    "Functional verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -170,7 +176,13 @@ window.DEEPRESEARCH_DATA={
     "Survey comparison": "Safe numeric comparators and deterministic tie-breaks",
     "Ordering diagnostics": "Reproduce and correct narrowing arithmetic",
     "Ordered review integration": "Globally sort before paginating domain snapshots",
-    "Ordering verification": "Focused ordering, variance and regression assertions"
+    "Ordering verification": "Focused ordering, variance and regression assertions",
+    "Functional design": "Composable selection contract and independent practice",
+    "Functional filtering": "Predicate target type, generic consumer and callback matching",
+    "Survey predicates": "Inclusive domain rules and lambda factories",
+    "Lambda diagnostics": "Capture compiler diagnostic and verified local correction",
+    "Functional integration": "Compose rules then filter-sort-page real snapshots",
+    "Functional verification": "Short-circuit, capture, variance and actual regression checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4379,6 +4391,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 020 · 15:05",
           "status": "Development action",
           "lessonId": "D020-A15"
+        },
+        {
+          "start": 69,
+          "end": 70,
+          "name": "Register functional filtering regression in the existing Make test gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register functional filtering regression in the existing Make test gate",
+          "anchor": "Day 021 · 15:20",
+          "status": "Development action",
+          "lessonId": "D021-A16"
         }
       ]
     },
@@ -5398,6 +5421,310 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D020-A20"
         }
       ]
+    },
+    "career/day-021/01-contract.md": {
+      "primary": "Functional design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Design a composable filtering pipeline before sorting and pagination",
+          "domain": "Functional design",
+          "kind": "declaration",
+          "comment": "Design a composable filtering pipeline before sorting and pagination",
+          "anchor": "Day 021 · 09:00",
+          "status": "Development action",
+          "lessonId": "D021-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java": {
+      "primary": "Functional filtering",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Declare a generic consumer Predicate and understand lambda target typing",
+          "domain": "Functional filtering",
+          "kind": "declaration",
+          "comment": "Declare a generic consumer Predicate and understand lambda target typing",
+          "anchor": "Day 021 · 09:20",
+          "status": "Development action",
+          "lessonId": "D021-A02"
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "name": "Implement snapshot-based filtering with one callback per source item",
+          "domain": "Functional filtering",
+          "kind": "declaration",
+          "comment": "Implement snapshot-based filtering with one callback per source item",
+          "anchor": "Day 021 · 09:40",
+          "status": "Development action",
+          "lessonId": "D021-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java": {
+      "primary": "Survey predicates",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Create an inclusive minimum-image predicate with a captured parameter",
+          "domain": "Survey predicates",
+          "kind": "declaration",
+          "comment": "Create an inclusive minimum-image predicate with a captured parameter",
+          "anchor": "Day 021 · 10:00",
+          "status": "Development action",
+          "lessonId": "D021-A04"
+        },
+        {
+          "start": 14,
+          "end": 26,
+          "name": "Add long-byte thresholds and a block lambda for exact ID prefixes",
+          "domain": "Survey predicates",
+          "kind": "declaration",
+          "comment": "Add long-byte thresholds and a block lambda for exact ID prefixes",
+          "anchor": "Day 021 · 10:20",
+          "status": "Development action",
+          "lessonId": "D021-A05"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/functional/CaptureProbe.java": {
+      "primary": "Lambda diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Write an isolated probe that captures a reassigned local threshold",
+          "domain": "Lambda diagnostics",
+          "kind": "declaration",
+          "comment": "Write an isolated probe that captures a reassigned local threshold",
+          "anchor": "Day 021 · 10:45",
+          "status": "Development action",
+          "lessonId": "D021-A06"
+        },
+        {
+          "start": 5,
+          "end": 8,
+          "name": "Separate a stable captured value from mutable user selection",
+          "domain": "Lambda diagnostics",
+          "kind": "declaration",
+          "comment": "Separate a stable captured value from mutable user selection",
+          "anchor": "Day 021 · 11:25",
+          "status": "Development action",
+          "lessonId": "D021-A08"
+        }
+      ]
+    },
+    "career/day-021/setup/01-capture-fail.sh": {
+      "primary": "Lambda diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce the non-effectively-final lambda compiler diagnostic",
+          "domain": "Lambda diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the non-effectively-final lambda compiler diagnostic",
+          "anchor": "Day 021 · 11:05",
+          "status": "Development action",
+          "lessonId": "D021-A07"
+        }
+      ]
+    },
+    "career/day-021/setup/02-capture-fixed.sh": {
+      "primary": "Lambda diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Recompile corrected capture and verify preserved selection behavior",
+          "domain": "Lambda diagnostics",
+          "kind": "declaration",
+          "comment": "Recompile corrected capture and verify preserved selection behavior",
+          "anchor": "Day 021 · 13:00",
+          "status": "Development action",
+          "lessonId": "D021-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java": {
+      "primary": "Functional integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 39,
+          "name": "Compose AND, OR, NOT and Unicode prefix over a real manifest",
+          "domain": "Functional integration",
+          "kind": "declaration",
+          "comment": "Compose AND, OR, NOT and Unicode prefix over a real manifest",
+          "anchor": "Day 021 · 13:20",
+          "status": "Development action",
+          "lessonId": "D021-A10"
+        },
+        {
+          "start": 41,
+          "end": 53,
+          "name": "Rank only matching records, page the matching total and preserve original registry",
+          "domain": "Functional integration",
+          "kind": "declaration",
+          "comment": "Rank only matching records, page the matching total and preserve original registry",
+          "anchor": "Day 021 · 13:40",
+          "status": "Development action",
+          "lessonId": "D021-A11"
+        }
+      ]
+    },
+    "career/day-021/setup/03-filtered-demo.sh": {
+      "primary": "Functional verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute the actual filter-sort-page pipeline and inspect matching totals",
+          "domain": "Functional verification",
+          "kind": "declaration",
+          "comment": "Execute the actual filter-sort-page pipeline and inspect matching totals",
+          "anchor": "Day 021 · 14:00",
+          "status": "Development action",
+          "lessonId": "D021-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java": {
+      "primary": "Functional verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 78,
+          "name": "Test predicate variance, stable immutable snapshots and anonymous equivalence",
+          "domain": "Functional verification",
+          "kind": "declaration",
+          "comment": "Test predicate variance, stable immutable snapshots and anonymous equivalence",
+          "anchor": "Day 021 · 14:20",
+          "status": "Development action",
+          "lessonId": "D021-A13"
+        },
+        {
+          "start": 80,
+          "end": 107,
+          "name": "Verify inclusive thresholds, composition truth behavior and short-circuit calls",
+          "domain": "Functional verification",
+          "kind": "declaration",
+          "comment": "Verify inclusive thresholds, composition truth behavior and short-circuit calls",
+          "anchor": "Day 021 · 14:45",
+          "status": "Development action",
+          "lessonId": "D021-A14"
+        },
+        {
+          "start": 109,
+          "end": 124,
+          "name": "Verify real filtered pages, zero matching total and unchanged registry",
+          "domain": "Functional verification",
+          "kind": "declaration",
+          "comment": "Verify real filtered pages, zero matching total and unchanged registry",
+          "anchor": "Day 021 · 15:05",
+          "status": "Development action",
+          "lessonId": "D021-A15"
+        }
+      ]
+    },
+    "career/day-021/setup/04-filter-tests.sh": {
+      "primary": "Functional verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run all 36 focused functional filtering assertions",
+          "domain": "Functional verification",
+          "kind": "declaration",
+          "comment": "Run all 36 focused functional filtering assertions",
+          "anchor": "Day 021 · 15:35",
+          "status": "Development action",
+          "lessonId": "D021-A17"
+        }
+      ]
+    },
+    "career/day-021/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run a clean full regression and package the expanded application",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run a clean full regression and package the expanded application",
+          "anchor": "Day 021 · 15:50",
+          "status": "Development action",
+          "lessonId": "D021-A18"
+        }
+      ]
+    },
+    "career/day-021/setup/06-artifact-launch.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify original, ordered and filtered JAR launch behavior and exact archive contents",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Verify original, ordered and filtered JAR launch behavior and exact archive contents",
+          "anchor": "Day 021 · 16:10",
+          "status": "Development action",
+          "lessonId": "D021-A19"
+        }
+      ]
+    },
+    "career/day-021/02-practice.md": {
+      "primary": "Functional design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Independently exercise lambda capture and composed filtering",
+          "domain": "Functional design",
+          "kind": "declaration",
+          "comment": "Independently exercise lambda capture and composed filtering",
+          "anchor": "Day 021 · 16:30",
+          "status": "Development action",
+          "lessonId": "D021-A20"
+        }
+      ]
+    },
+    "career/day-021/03-handover.md": {
+      "primary": "Functional design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Handover reusable predicate filtering and prepare Stream API foundations",
+          "domain": "Functional design",
+          "kind": "declaration",
+          "comment": "Handover reusable predicate filtering and prepare Stream API foundations",
+          "anchor": "Day 021 · 17:00",
+          "status": "Development action",
+          "lessonId": "D021-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -5583,6 +5910,18 @@ window.DEEPRESEARCH_DATA={
         "Ordering diagnostics",
         "Ordered review integration",
         "Ordering verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 021",
+      [
+        "Functional design",
+        "Functional filtering",
+        "Survey predicates",
+        "Lambda diagnostics",
+        "Functional integration",
+        "Functional verification",
         "Build integration"
       ]
     ]
@@ -6008,6 +6347,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-020/setup/06-artifact-launch.sh#L1-L3",
         "career/day-020/02-practice.md#L1-L6",
         "career/day-020/03-handover.md#L1-L7"
+      ]
+    },
+    {
+      "name": "Day 021 · Lambda expressions and reusable predicate-based filtering",
+      "ids": [
+        "career/day-021/01-contract.md#L1-L9",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L1-L12",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L14-L21",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L1-L12",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L14-L26",
+        "career/project/packaged/fixtures/functional/CaptureProbe.java#L1-L15",
+        "career/day-021/setup/01-capture-fail.sh#L1-L3",
+        "career/project/packaged/fixtures/functional/CaptureProbe.java#L5-L8",
+        "career/day-021/setup/02-capture-fixed.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L1-L39",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L41-L53",
+        "career/day-021/setup/03-filtered-demo.sh#L1-L2",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L1-L78",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L80-L107",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L109-L124",
+        "career/project/Makefile#L69-L70",
+        "career/day-021/setup/04-filter-tests.sh#L1-L1",
+        "career/day-021/setup/05-package-regression.sh#L1-L1",
+        "career/day-021/setup/06-artifact-launch.sh#L1-L4",
+        "career/day-021/02-practice.md#L1-L7",
+        "career/day-021/03-handover.md#L1-L8"
       ]
     }
   ],
@@ -8258,6 +8623,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-020/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-021/01-contract.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/03-handover.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/01-contract.md#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L14-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L14-L21"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L14-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/fixtures/functional/CaptureProbe.java#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L14-L26"
+    },
+    {
+      "to": "career/day-021/setup/01-capture-fail.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/functional/CaptureProbe.java#L1-L15"
+    },
+    {
+      "to": "career/project/packaged/fixtures/functional/CaptureProbe.java#L5-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/setup/01-capture-fail.sh#L1-L3"
+    },
+    {
+      "to": "career/day-021/setup/02-capture-fixed.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/functional/CaptureProbe.java#L5-L8"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L1-L39",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/setup/02-capture-fixed.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L41-L53",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L1-L39"
+    },
+    {
+      "to": "career/day-021/setup/03-filtered-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L41-L53"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L1-L78",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/setup/03-filtered-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L80-L107",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L1-L78"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L109-L124",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L80-L107"
+    },
+    {
+      "to": "career/project/Makefile#L69-L70",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L109-L124"
+    },
+    {
+      "to": "career/day-021/setup/04-filter-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L69-L70"
+    },
+    {
+      "to": "career/day-021/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/setup/04-filter-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-021/setup/06-artifact-launch.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-021/02-practice.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/setup/06-artifact-launch.sh#L1-L4"
+    },
+    {
+      "to": "career/day-021/03-handover.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/02-practice.md#L1-L7"
     }
   ],
   "events": [
@@ -8582,7 +9094,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-020/setup/05-package-regression.sh#L1-L1",
     "career/day-020/setup/06-artifact-launch.sh#L1-L3",
     "career/day-020/02-practice.md#L1-L6",
-    "career/day-020/03-handover.md#L1-L7"
+    "career/day-020/03-handover.md#L1-L7",
+    "career/day-021/01-contract.md#L1-L9",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L1-L12",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L14-L21",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L1-L12",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L14-L26",
+    "career/project/packaged/fixtures/functional/CaptureProbe.java#L1-L15",
+    "career/day-021/setup/01-capture-fail.sh#L1-L3",
+    "career/project/packaged/fixtures/functional/CaptureProbe.java#L5-L8",
+    "career/day-021/setup/02-capture-fixed.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L1-L39",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L41-L53",
+    "career/day-021/setup/03-filtered-demo.sh#L1-L2",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L1-L78",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L80-L107",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L109-L124",
+    "career/project/Makefile#L69-L70",
+    "career/day-021/setup/04-filter-tests.sh#L1-L1",
+    "career/day-021/setup/05-package-regression.sh#L1-L1",
+    "career/day-021/setup/06-artifact-launch.sh#L1-L4",
+    "career/day-021/02-practice.md#L1-L7",
+    "career/day-021/03-handover.md#L1-L8"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -8817,9 +9350,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 279,
-    "blocks": 322,
-    "steps": 322,
+    "files": 293,
+    "blocks": 343,
+    "steps": 343,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -10432,6 +10965,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 020 · Record ordering acceptance and prepare functional filtering",
       "startStep": 322,
       "id": "career/day-020/03-handover.md#L1-L7"
+    },
+    {
+      "title": "Day 021 · Design a composable filtering pipeline before sorting and pagination",
+      "startStep": 323,
+      "id": "career/day-021/01-contract.md#L1-L9"
+    },
+    {
+      "title": "Day 021 · Declare a generic consumer Predicate and understand lambda target typing",
+      "startStep": 324,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L1-L12"
+    },
+    {
+      "title": "Day 021 · Implement snapshot-based filtering with one callback per source item",
+      "startStep": 325,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/FilteredViews.java#L14-L21"
+    },
+    {
+      "title": "Day 021 · Create an inclusive minimum-image predicate with a captured parameter",
+      "startStep": 326,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L1-L12"
+    },
+    {
+      "title": "Day 021 · Add long-byte thresholds and a block lambda for exact ID prefixes",
+      "startStep": 327,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyFilters.java#L14-L26"
+    },
+    {
+      "title": "Day 021 · Write an isolated probe that captures a reassigned local threshold",
+      "startStep": 328,
+      "id": "career/project/packaged/fixtures/functional/CaptureProbe.java#L1-L15"
+    },
+    {
+      "title": "Day 021 · Reproduce the non-effectively-final lambda compiler diagnostic",
+      "startStep": 329,
+      "id": "career/day-021/setup/01-capture-fail.sh#L1-L3"
+    },
+    {
+      "title": "Day 021 · Separate a stable captured value from mutable user selection",
+      "startStep": 330,
+      "id": "career/project/packaged/fixtures/functional/CaptureProbe.java#L5-L8"
+    },
+    {
+      "title": "Day 021 · Recompile corrected capture and verify preserved selection behavior",
+      "startStep": 331,
+      "id": "career/day-021/setup/02-capture-fixed.sh#L1-L3"
+    },
+    {
+      "title": "Day 021 · Compose AND, OR, NOT and Unicode prefix over a real manifest",
+      "startStep": 332,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L1-L39"
+    },
+    {
+      "title": "Day 021 · Rank only matching records, page the matching total and preserve original registry",
+      "startStep": 333,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/FilteredReviewDemo.java#L41-L53"
+    },
+    {
+      "title": "Day 021 · Execute the actual filter-sort-page pipeline and inspect matching totals",
+      "startStep": 334,
+      "id": "career/day-021/setup/03-filtered-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 021 · Test predicate variance, stable immutable snapshots and anonymous equivalence",
+      "startStep": 335,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L1-L78"
+    },
+    {
+      "title": "Day 021 · Verify inclusive thresholds, composition truth behavior and short-circuit calls",
+      "startStep": 336,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L80-L107"
+    },
+    {
+      "title": "Day 021 · Verify real filtered pages, zero matching total and unchanged registry",
+      "startStep": 337,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/FilteredViewsTest.java#L109-L124"
+    },
+    {
+      "title": "Day 021 · Register functional filtering regression in the existing Make test gate",
+      "startStep": 338,
+      "id": "career/project/Makefile#L69-L70"
+    },
+    {
+      "title": "Day 021 · Run all 36 focused functional filtering assertions",
+      "startStep": 339,
+      "id": "career/day-021/setup/04-filter-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 021 · Run a clean full regression and package the expanded application",
+      "startStep": 340,
+      "id": "career/day-021/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 021 · Verify original, ordered and filtered JAR launch behavior and exact archive contents",
+      "startStep": 341,
+      "id": "career/day-021/setup/06-artifact-launch.sh#L1-L4"
+    },
+    {
+      "title": "Day 021 · Independently exercise lambda capture and composed filtering",
+      "startStep": 342,
+      "id": "career/day-021/02-practice.md#L1-L7"
+    },
+    {
+      "title": "Day 021 · Handover reusable predicate filtering and prepare Stream API foundations",
+      "startStep": 343,
+      "id": "career/day-021/03-handover.md#L1-L8"
     }
   ]
 };

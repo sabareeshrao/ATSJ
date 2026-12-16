@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 179 introduced, 2129 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 193 introduced, 2115 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -303,3 +303,22 @@ Shared answer: Q2099/Q2100.
 | Q0423 | Give me a scenario where we should use Comparator. | 306 | Introduced; practice pending |
 | Q0415 | If a Class implements Comparable but a Custom Comparator is supplied while sorting, which ordering takes precedence? | 315 | Introduced; practice pending |
 | Q0422 | If a Class implements Comparable and you provide a Custom Comparator while sorting, which one takes precedence? | 315 | Introduced; practice pending |
+
+## Day 021
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0434 | What is Type Inference in Lambda Expressions? | 324 | Introduced; practice pending |
+| Q0436 | Can you explain what functional interfaces are? | 324 | Introduced; practice pending |
+| Q0440 | Do you know about Functional Interfaces introduced in Java 8? | 324 | Introduced; practice pending |
+| Q0441 | Can a Functional Interface have default or static methods? | 324 | Introduced; practice pending |
+| Q0445 | Why were Lambda Expressions introduced in Java 8? | 326 | Introduced; practice pending |
+| Q0446 | How do Lambda Expressions differ from Anonymous Classes? | 326 | Introduced; practice pending |
+| Q0450 | Can you explain lambda expression and how they improve code readability compared to anonymous classes? | 326 | Introduced; practice pending |
+| Q0452 | How could we write Lambda expressions in our code? How could we utilize Lambda expressions? | 326 | Introduced; practice pending |
+| Q0453 | How is Lambda expression related to Functional Interfaces? | 326 | Introduced; practice pending |
+| Q0447 | Can Lambda Expressions access Non-Final Local Variables, and what happens if you try to modify such a Variable inside the Lambda? | 329 | Introduced; practice pending |
+| Q0454 | Can a Lambda access or modify a Non-Final Local Variable, and what happens if it tries? | 329 | Introduced; practice pending |
+| Q0096 | What is the difference between final, Effectively Final and Immutable? | 330 | Introduced; practice pending |
+| Q0442 | Comparable has one abstract method. Why is Comparable not a Functional Interface? | 335 | Introduced; practice pending |
+| Q0443 | Why is Comparable not considered a Functional Interface even though it has one abstract method? | 335 | Introduced; practice pending |

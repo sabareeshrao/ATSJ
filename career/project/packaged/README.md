@@ -56,3 +56,9 @@ The normal Make test list adds PageTest (21 checks plus 230 previous assertions)
 From career/project after clean compile:
 `java -cp build/packaged/main com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv`.
 The JAR also exposes this explicit classpath main, while its default executable remains ManifestImportDemo. OrderedViewsTest adds 26 checks to the existing 251; isolated ByteOrderProbe lives outside normal build. [Day 020 evidence](../../day-020/VERIFICATION.md).
+
+## Day 021 functional filtered review views
+
+`FilteredViews.matching` accepts a producer list and a consumer `Predicate<? super T>`. It validates a shallow snapshot before callback invocation, retains matching references in encounter order (including duplicates), returns an unmodifiable copy and propagates callback failures. It does not guarantee concurrency safety or isolate side-effecting predicates. `SurveyFilters` provides validated inclusive image and byte minima and exact nonempty case-sensitive ID prefix. Use `and`, `or` and `negate` to compose, then filter before ordering and pagination. Page total is the matching count.
+
+Run from career/project after clean compile: `java -cp build/packaged/main com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv`. Also invoke this class via the production JAR classpath; default ManifestImportDemo unchanged. FilteredViewsTest adds 36 checks (313 total), and CaptureProbe resides outside the production/test build. [Day 021 execution evidence](../../day-021/VERIFICATION.md).

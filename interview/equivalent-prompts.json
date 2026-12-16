@@ -147,5 +147,37 @@
       422
     ],
     "reason": "Equivalent comparison prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 436,
+    "ids": [
+      436,
+      440
+    ],
+    "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 445,
+    "ids": [
+      445,
+      450
+    ],
+    "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 447,
+    "ids": [
+      447,
+      454
+    ],
+    "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 442,
+    "ids": [
+      442,
+      443
+    ],
+    "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
   }
 ]

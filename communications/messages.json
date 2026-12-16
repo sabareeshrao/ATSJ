@@ -2011,6 +2011,90 @@
       "body": "Natural and comparator-based sorted views, inherited generic bounds, byte ranking correction, immutable sorted copy, and pagination verified. Next: reusable lambda and predicate filtering.",
       "to": "Engineering team",
       "relatedAction": "Record ordering acceptance and prepare functional filtering"
+    },
+    {
+      "id": "COM-164",
+      "day": 21,
+      "step": 323,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-021",
+      "body": "Add reusable functional filtering before sorting and pagination without altering the survey registry. The page total must reflect matches.",
+      "to": "Engineering team",
+      "relatedAction": "Design a composable filtering pipeline before sorting and pagination"
+    },
+    {
+      "id": "COM-165",
+      "day": 21,
+      "step": 323,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Selection rules",
+      "body": "Use inclusive nonnegative image and byte minima, exact case-sensitive nonempty ID prefixes, and explicit AND/OR/NOT. An empty result is a valid page.",
+      "to": "Engineering team",
+      "relatedAction": "Design a composable filtering pipeline before sorting and pagination"
+    },
+    {
+      "id": "COM-166",
+      "day": 21,
+      "step": 329,
+      "time": "11:05",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Lambda capture compilation defect",
+      "body": "The isolated threshold probe fails at compilation because the referenced local is reassigned. Preserve the ability to change the current selection; fix the captured value.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the non-effectively-final lambda compiler diagnostic"
+    },
+    {
+      "id": "COM-167",
+      "day": 21,
+      "step": 331,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Capture correction verified",
+      "body": "The same probe compiles, and the runtime output confirms current selection 10 but captured match for 4=true and 3=false. Keep the corrected fixture outside production.",
+      "to": "Engineering team",
+      "relatedAction": "Recompile corrected capture and verify preserved selection behavior"
+    },
+    {
+      "id": "COM-168",
+      "day": 21,
+      "step": 334,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Matching totals and ranking verified",
+      "body": "AND selects two, OR three, NOT two. The filtered page sequence is SUR-1601 then SUR-1602, matching total 2; registry remains four records with 37 images.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the actual filter-sort-page pipeline and inspect matching totals"
+    },
+    {
+      "id": "COM-169",
+      "day": 21,
+      "step": 340,
+      "time": "15:50",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Regression gate passed",
+      "body": "All 36 new checks and 277 previous assertions pass, plus the parser probe. Verify the original, ordered and filtered JAR entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run a clean full regression and package the expanded application"
+    },
+    {
+      "id": "COM-170",
+      "day": 21,
+      "step": 343,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 021 handover — ATSJ-021",
+      "body": "Predicate factories, capture correction, composition short-circuit tests and filter-sort-page pipeline verified. Next: Java Stream API foundations using these existing rules.",
+      "to": "Engineering team",
+      "relatedAction": "Handover reusable predicate filtering and prepare Stream API foundations"
     }
   ],
   "defects": [
@@ -2205,6 +2289,14 @@
       "opened": 309,
       "verifiedAt": 311,
       "proof": "The 4294967296 byte difference was narrowed to int and the probe incorrectly selected A-SMALL, exit 1. Long.compare corrected the same probe to select Z-LARGE, exit 0."
+    },
+    {
+      "id": "BUG-021-A",
+      "title": "Lambda captures a reassigned local threshold",
+      "day": 21,
+      "opened": 329,
+      "verifiedAt": 331,
+      "proof": "Initial isolated source javac exit 1: local variables referenced from a lambda expression must be final or effectively final. Capture selectedMinimum instead; same compiler and runtime exit 0; Current selection=10, Captured match for 4=true, for 3=false."
     }
   ]
 }

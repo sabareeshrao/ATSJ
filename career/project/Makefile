@@ -65,3 +65,6 @@ PACKAGED_TESTS += com.atsj.survey.service.PageTest
 
 # Day 020 — sorted-view and comparator regression main.
 PACKAGED_TESTS += com.atsj.survey.service.OrderedViewsTest
+
+# Day 021 — functional filter and composition regression main.
+PACKAGED_TESTS += com.atsj.survey.service.FilteredViewsTest

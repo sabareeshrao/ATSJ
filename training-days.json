@@ -218,5 +218,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 21,
+    "title": "Lambda expressions and reusable predicate-based filtering",
+    "start": 323,
+    "end": 343,
+    "actions": 21,
+    "questions": 14,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]
