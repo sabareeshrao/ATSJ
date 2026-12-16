@@ -83,3 +83,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyMapReviewTest
 
 # Day 026 — optional absence, lazy fallback, validation and compatibility.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyOptionalReviewTest
+
+# Day 027 — record value contracts, defensive ownership and typed review projections.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyRecordReviewTest

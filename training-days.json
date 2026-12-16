@@ -288,5 +288,18 @@
     "communications": 7,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 27,
+    "title": "Java records and immutable typed review results",
+    "start": 454,
+    "end": 476,
+    "actions": 23,
+    "questions": 5,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

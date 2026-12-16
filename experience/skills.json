@@ -569,6 +569,11 @@
           "day": 13,
           "step": 191,
           "path": "career/day-013/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1114,6 +1119,11 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1129,6 +1139,11 @@
           "day": 14,
           "step": 207,
           "path": "career/day-014/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1289,6 +1304,11 @@
           "day": 26,
           "step": 450,
           "path": "career/day-026/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 473,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1404,6 +1424,11 @@
           "day": 26,
           "step": 451,
           "path": "career/day-026/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 474,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1554,6 +1579,11 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1909,6 +1939,11 @@
           "day": 25,
           "step": 426,
           "path": "career/day-025/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     },
@@ -1954,6 +1989,56 @@
           "day": 26,
           "step": 449,
           "path": "career/day-026/VERIFICATION.md"
+        },
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0113",
+      "day": 27,
+      "category": "Core Java",
+      "name": "Define validated Java language records with generated value members",
+      "step": 455,
+      "proof": "Declare components, use compact canonical validation, distinguish component value equality from domain equality and identity.",
+      "evidence": [
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0114",
+      "day": 27,
+      "category": "Core Java",
+      "name": "Protect record component ownership and preserve snapshot equality",
+      "step": 460,
+      "proof": "Defensively copy a collection component in a compact constructor; verify aliases, immutable accessors, stable hashes and immutable elements.",
+      "evidence": [
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0115",
+      "day": 27,
+      "category": "Development",
+      "name": "Project existing optional and ranked domain queries into typed record results",
+      "step": 463,
+      "proof": "Compose Optional.map and ranked stream projection with immutable value records while preserving registry and failure semantics.",
+      "evidence": [
+        {
+          "day": 27,
+          "step": 472,
+          "path": "career/day-027/VERIFICATION.md"
         }
       ]
     }
@@ -2353,6 +2438,24 @@
         "Outlook"
       ],
       "task": "Predict choice and callback counts, reproduce eager/lazy probes, test missing results and invalid requests separately."
+    },
+    {
+      "day": 27,
+      "achievement": "Validated scalar record values, compact constructor ownership and typed optional and ranked reports; existing registry contracts preserved.",
+      "next": "Sealed interfaces and explicit typed review outcomes",
+      "reference": "48 new assertions, 568 total; mutable list alias reproduced and corrected; 56 production classes and nine JAR launches",
+      "tech": [
+        "Java",
+        "Records",
+        "Optional",
+        "Streams",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict record identity, value equality and rankings. Reproduce the alias and verify an old report after an explicit registry update."
     }
   ],
   "technologies": [

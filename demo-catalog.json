@@ -3622,5 +3622,189 @@
     "path": "career/day-026/03-handover.md",
     "day": 26,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define typed value projections and ranked report ownership",
+    "step": 454,
+    "path": "career/day-027/01-contract.md",
+    "day": 27,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Model scalar review values with a validated Java record",
+    "step": 455,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java",
+    "day": 27,
+    "time": "09:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build record component and generated equality experiment",
+    "step": 456,
+    "path": "career/project/packaged/fixtures/records/RecordValueProbe.java",
+    "day": 27,
+    "time": "09:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify record accessors, equality and generated display",
+    "step": 457,
+    "path": "career/day-027/setup/01-value-probe.sh",
+    "day": 27,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct a record that accidentally retains a mutable list",
+    "step": 458,
+    "path": "career/project/packaged/fixtures/records/UnsafeRecordProbe.java",
+    "day": 27,
+    "time": "10:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce record mutation through caller-owned list",
+    "step": 459,
+    "path": "career/day-027/setup/02-alias-fail.sh",
+    "day": 27,
+    "time": "10:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create an immutable ranked report using a defensive compact constructor",
+    "step": 460,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java",
+    "day": 27,
+    "time": "11:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create the production record ownership correction probe",
+    "step": 461,
+    "path": "career/project/packaged/fixtures/records/SafeRecordProbe.java",
+    "day": 27,
+    "time": "11:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify defensive ownership closes the record alias defect",
+    "step": 462,
+    "path": "career/day-027/setup/03-alias-fixed.sh",
+    "day": 27,
+    "time": "11:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Map optional survey selection into typed record values",
+    "step": 463,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java",
+    "day": 27,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Project ranked stream results into an immutable report",
+    "step": 464,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java",
+    "day": 27,
+    "time": "13:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Connect typed selection and ranked report to manifest execution",
+    "step": 465,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java",
+    "day": 27,
+    "time": "13:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run typed selection and ranked reports against real manifests",
+    "step": 466,
+    "path": "career/day-027/setup/04-record-demo.sh",
+    "day": 27,
+    "time": "14:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert generated value behavior and compact constructor validation",
+    "step": 467,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java",
+    "day": 27,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify defensive record list ownership and order-sensitive equality",
+    "step": 468,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java",
+    "day": 27,
+    "time": "14:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify typed selection, ranking and prior snapshot stability",
+    "step": 469,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java",
+    "day": 27,
+    "time": "15:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add real-manifest parity checks and wire focused test entry point",
+    "step": 470,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java",
+    "day": 27,
+    "time": "15:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register record regressions with the existing package gate",
+    "step": 471,
+    "path": "career/project/Makefile",
+    "day": 27,
+    "time": "15:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute all focused record value and ownership assertions",
+    "step": 472,
+    "path": "career/day-027/setup/05-record-tests.sh",
+    "day": 27,
+    "time": "16:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean full regression and regenerate production archive",
+    "step": 473,
+    "path": "career/day-027/setup/06-package-regression.sh",
+    "day": 27,
+    "time": "16:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify all nine production archive entry points and class membership",
+    "step": 474,
+    "path": "career/day-027/setup/07-artifact-launch.sh",
+    "day": 27,
+    "time": "16:35"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice record value semantics and mutable alias isolation independently",
+    "step": 475,
+    "path": "career/day-027/02-practice.md",
+    "day": 27,
+    "time": "16:50"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover immutable record projections and prepare sealed outcomes",
+    "step": 476,
+    "path": "career/day-027/03-handover.md",
+    "day": 27,
+    "time": "17:00"
   }
 ]

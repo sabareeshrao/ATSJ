@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-026",
+  "revision": "atsj-career-027",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -116,7 +116,12 @@ window.DEEPRESEARCH_DATA={
     "Optional diagnostics": "#e0ab8b",
     "Optional implementation": "#9ec5eb",
     "Optional integration": "#bba8dc",
-    "Optional verification": "#b7d99e"
+    "Optional verification": "#b7d99e",
+    "Record design": "#84c1b5",
+    "Record diagnostics": "#e0ab8b",
+    "Record implementation": "#9ec5eb",
+    "Record integration": "#bba8dc",
+    "Record verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -234,7 +239,12 @@ window.DEEPRESEARCH_DATA={
     "Optional diagnostics": "Unsafe Optional boundary and eager/lazy diagnostic probes",
     "Optional implementation": "Optional adapter, eligibility and required lookup",
     "Optional integration": "Manifest selection and stream candidate composition",
-    "Optional verification": "Optional selection, error and artifact verification"
+    "Optional verification": "Optional selection, error and artifact verification",
+    "Record design": "Record projection contracts and independent practice",
+    "Record diagnostics": "Generated record value semantics and mutable list alias probes",
+    "Record implementation": "Scalar records and compact constructor ownership",
+    "Record integration": "Optional selection and ranked projection integration",
+    "Record verification": "Record value, defensive ownership, integration and artifact verification"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4509,6 +4519,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 026 · 15:45",
           "status": "Development action",
           "lessonId": "D026-A18"
+        },
+        {
+          "start": 87,
+          "end": 88,
+          "name": "Register record regressions with the existing package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register record regressions with the existing package gate",
+          "anchor": "Day 027 · 15:40",
+          "status": "Development action",
+          "lessonId": "D027-A18"
         }
       ]
     },
@@ -7425,6 +7446,356 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D026-A23"
         }
       ]
+    },
+    "career/day-027/01-contract.md": {
+      "primary": "Record design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define typed value projections and ranked report ownership",
+          "domain": "Record design",
+          "kind": "declaration",
+          "comment": "Define typed value projections and ranked report ownership",
+          "anchor": "Day 027 · 09:00",
+          "status": "Development action",
+          "lessonId": "D027-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java": {
+      "primary": "Record implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Model scalar review values with a validated Java record",
+          "domain": "Record implementation",
+          "kind": "declaration",
+          "comment": "Model scalar review values with a validated Java record",
+          "anchor": "Day 027 · 09:20",
+          "status": "Development action",
+          "lessonId": "D027-A02"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/records/RecordValueProbe.java": {
+      "primary": "Record diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Build record component and generated equality experiment",
+          "domain": "Record diagnostics",
+          "kind": "declaration",
+          "comment": "Build record component and generated equality experiment",
+          "anchor": "Day 027 · 09:40",
+          "status": "Development action",
+          "lessonId": "D027-A03"
+        }
+      ]
+    },
+    "career/day-027/setup/01-value-probe.sh": {
+      "primary": "Record diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify record accessors, equality and generated display",
+          "domain": "Record diagnostics",
+          "kind": "declaration",
+          "comment": "Verify record accessors, equality and generated display",
+          "anchor": "Day 027 · 10:00",
+          "status": "Development action",
+          "lessonId": "D027-A04"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/records/UnsafeRecordProbe.java": {
+      "primary": "Record diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Construct a record that accidentally retains a mutable list",
+          "domain": "Record diagnostics",
+          "kind": "declaration",
+          "comment": "Construct a record that accidentally retains a mutable list",
+          "anchor": "Day 027 · 10:20",
+          "status": "Development action",
+          "lessonId": "D027-A05"
+        }
+      ]
+    },
+    "career/day-027/setup/02-alias-fail.sh": {
+      "primary": "Record diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce record mutation through caller-owned list",
+          "domain": "Record diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce record mutation through caller-owned list",
+          "anchor": "Day 027 · 10:40",
+          "status": "Development action",
+          "lessonId": "D027-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java": {
+      "primary": "Record implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Create an immutable ranked report using a defensive compact constructor",
+          "domain": "Record implementation",
+          "kind": "declaration",
+          "comment": "Create an immutable ranked report using a defensive compact constructor",
+          "anchor": "Day 027 · 11:00",
+          "status": "Development action",
+          "lessonId": "D027-A07"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/records/SafeRecordProbe.java": {
+      "primary": "Record diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Create the production record ownership correction probe",
+          "domain": "Record diagnostics",
+          "kind": "declaration",
+          "comment": "Create the production record ownership correction probe",
+          "anchor": "Day 027 · 11:20",
+          "status": "Development action",
+          "lessonId": "D027-A08"
+        }
+      ]
+    },
+    "career/day-027/setup/03-alias-fixed.sh": {
+      "primary": "Record diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify defensive ownership closes the record alias defect",
+          "domain": "Record diagnostics",
+          "kind": "declaration",
+          "comment": "Verify defensive ownership closes the record alias defect",
+          "anchor": "Day 027 · 11:40",
+          "status": "Development action",
+          "lessonId": "D027-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java": {
+      "primary": "Record integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Map optional survey selection into typed record values",
+          "domain": "Record integration",
+          "kind": "declaration",
+          "comment": "Map optional survey selection into typed record values",
+          "anchor": "Day 027 · 13:00",
+          "status": "Development action",
+          "lessonId": "D027-A10"
+        },
+        {
+          "start": 18,
+          "end": 24,
+          "name": "Project ranked stream results into an immutable report",
+          "domain": "Record integration",
+          "kind": "declaration",
+          "comment": "Project ranked stream results into an immutable report",
+          "anchor": "Day 027 · 13:20",
+          "status": "Development action",
+          "lessonId": "D027-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java": {
+      "primary": "Record integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Connect typed selection and ranked report to manifest execution",
+          "domain": "Record integration",
+          "kind": "declaration",
+          "comment": "Connect typed selection and ranked report to manifest execution",
+          "anchor": "Day 027 · 13:40",
+          "status": "Development action",
+          "lessonId": "D027-A12"
+        }
+      ]
+    },
+    "career/day-027/setup/04-record-demo.sh": {
+      "primary": "Record verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Run typed selection and ranked reports against real manifests",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Run typed selection and ranked reports against real manifests",
+          "anchor": "Day 027 · 14:00",
+          "status": "Development action",
+          "lessonId": "D027-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java": {
+      "primary": "Record verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 51,
+          "name": "Assert generated value behavior and compact constructor validation",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Assert generated value behavior and compact constructor validation",
+          "anchor": "Day 027 · 14:20",
+          "status": "Development action",
+          "lessonId": "D027-A14"
+        },
+        {
+          "start": 53,
+          "end": 72,
+          "name": "Verify defensive record list ownership and order-sensitive equality",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Verify defensive record list ownership and order-sensitive equality",
+          "anchor": "Day 027 · 14:40",
+          "status": "Development action",
+          "lessonId": "D027-A15"
+        },
+        {
+          "start": 74,
+          "end": 95,
+          "name": "Verify typed selection, ranking and prior snapshot stability",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Verify typed selection, ranking and prior snapshot stability",
+          "anchor": "Day 027 · 15:00",
+          "status": "Development action",
+          "lessonId": "D027-A16"
+        },
+        {
+          "start": 97,
+          "end": 113,
+          "name": "Add real-manifest parity checks and wire focused test entry point",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Add real-manifest parity checks and wire focused test entry point",
+          "anchor": "Day 027 · 15:20",
+          "status": "Development action",
+          "lessonId": "D027-A17"
+        }
+      ]
+    },
+    "career/day-027/setup/05-record-tests.sh": {
+      "primary": "Record verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute all focused record value and ownership assertions",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Execute all focused record value and ownership assertions",
+          "anchor": "Day 027 · 16:00",
+          "status": "Development action",
+          "lessonId": "D027-A19"
+        }
+      ]
+    },
+    "career/day-027/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean full regression and regenerate production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean full regression and regenerate production archive",
+          "anchor": "Day 027 · 16:20",
+          "status": "Development action",
+          "lessonId": "D027-A20"
+        }
+      ]
+    },
+    "career/day-027/setup/07-artifact-launch.sh": {
+      "primary": "Record verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Verify all nine production archive entry points and class membership",
+          "domain": "Record verification",
+          "kind": "declaration",
+          "comment": "Verify all nine production archive entry points and class membership",
+          "anchor": "Day 027 · 16:35",
+          "status": "Development action",
+          "lessonId": "D027-A21"
+        }
+      ]
+    },
+    "career/day-027/02-practice.md": {
+      "primary": "Record design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice record value semantics and mutable alias isolation independently",
+          "domain": "Record design",
+          "kind": "declaration",
+          "comment": "Practice record value semantics and mutable alias isolation independently",
+          "anchor": "Day 027 · 16:50",
+          "status": "Development action",
+          "lessonId": "D027-A22"
+        }
+      ]
+    },
+    "career/day-027/03-handover.md": {
+      "primary": "Record design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover immutable record projections and prepare sealed outcomes",
+          "domain": "Record design",
+          "kind": "declaration",
+          "comment": "Handover immutable record projections and prepare sealed outcomes",
+          "anchor": "Day 027 · 17:00",
+          "status": "Development action",
+          "lessonId": "D027-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -7678,6 +8049,17 @@ window.DEEPRESEARCH_DATA={
         "Optional implementation",
         "Optional integration",
         "Optional verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 027",
+      [
+        "Record design",
+        "Record diagnostics",
+        "Record implementation",
+        "Record integration",
+        "Record verification",
         "Build integration"
       ]
     ]
@@ -8264,6 +8646,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-026/setup/07-artifact-launch.sh#L1-L9",
         "career/day-026/02-practice.md#L1-L6",
         "career/day-026/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 027 · Java records and immutable typed review results",
+      "ids": [
+        "career/day-027/01-contract.md#L1-L6",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java#L1-L16",
+        "career/project/packaged/fixtures/records/RecordValueProbe.java#L1-L20",
+        "career/day-027/setup/01-value-probe.sh#L1-L4",
+        "career/project/packaged/fixtures/records/UnsafeRecordProbe.java#L1-L17",
+        "career/day-027/setup/02-alias-fail.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java#L1-L20",
+        "career/project/packaged/fixtures/records/SafeRecordProbe.java#L1-L22",
+        "career/day-027/setup/03-alias-fixed.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L1-L16",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L18-L24",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java#L1-L34",
+        "career/day-027/setup/04-record-demo.sh#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L1-L51",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L53-L72",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L74-L95",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L97-L113",
+        "career/project/Makefile#L87-L88",
+        "career/day-027/setup/05-record-tests.sh#L1-L2",
+        "career/day-027/setup/06-package-regression.sh#L1-L1",
+        "career/day-027/setup/07-artifact-launch.sh#L1-L10",
+        "career/day-027/02-practice.md#L1-L5",
+        "career/day-027/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -11431,6 +11841,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-026/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-027/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-026/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/fixtures/records/RecordValueProbe.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java#L1-L16"
+    },
+    {
+      "to": "career/day-027/setup/01-value-probe.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/records/RecordValueProbe.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/fixtures/records/UnsafeRecordProbe.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/01-value-probe.sh#L1-L4"
+    },
+    {
+      "to": "career/day-027/setup/02-alias-fail.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/records/UnsafeRecordProbe.java#L1-L17"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/02-alias-fail.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/fixtures/records/SafeRecordProbe.java#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java#L1-L20"
+    },
+    {
+      "to": "career/day-027/setup/03-alias-fixed.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/records/SafeRecordProbe.java#L1-L22"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/03-alias-fixed.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L18-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L1-L16"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L18-L24"
+    },
+    {
+      "to": "career/day-027/setup/04-record-demo.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L1-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/04-record-demo.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L53-L72",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L1-L51"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L74-L95",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L53-L72"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L97-L113",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L74-L95"
+    },
+    {
+      "to": "career/project/Makefile#L87-L88",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L97-L113"
+    },
+    {
+      "to": "career/day-027/setup/05-record-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L87-L88"
+    },
+    {
+      "to": "career/day-027/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/05-record-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-027/setup/07-artifact-launch.sh#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-027/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/setup/07-artifact-launch.sh#L1-L10"
+    },
+    {
+      "to": "career/day-027/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -11886,7 +12457,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-026/setup/06-package-regression.sh#L1-L1",
     "career/day-026/setup/07-artifact-launch.sh#L1-L9",
     "career/day-026/02-practice.md#L1-L6",
-    "career/day-026/03-handover.md#L1-L5"
+    "career/day-026/03-handover.md#L1-L5",
+    "career/day-027/01-contract.md#L1-L6",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java#L1-L16",
+    "career/project/packaged/fixtures/records/RecordValueProbe.java#L1-L20",
+    "career/day-027/setup/01-value-probe.sh#L1-L4",
+    "career/project/packaged/fixtures/records/UnsafeRecordProbe.java#L1-L17",
+    "career/day-027/setup/02-alias-fail.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java#L1-L20",
+    "career/project/packaged/fixtures/records/SafeRecordProbe.java#L1-L22",
+    "career/day-027/setup/03-alias-fixed.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L1-L16",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L18-L24",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java#L1-L34",
+    "career/day-027/setup/04-record-demo.sh#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L1-L51",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L53-L72",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L74-L95",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L97-L113",
+    "career/project/Makefile#L87-L88",
+    "career/day-027/setup/05-record-tests.sh#L1-L2",
+    "career/day-027/setup/06-package-regression.sh#L1-L1",
+    "career/day-027/setup/07-artifact-launch.sh#L1-L10",
+    "career/day-027/02-practice.md#L1-L5",
+    "career/day-027/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -12121,9 +12715,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 366,
-    "blocks": 453,
-    "steps": 453,
+    "files": 384,
+    "blocks": 476,
+    "steps": 476,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -14391,6 +14985,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 026 · Handover Optional review and prepare value-oriented result records",
       "startStep": 453,
       "id": "career/day-026/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 027 · Define typed value projections and ranked report ownership",
+      "startStep": 454,
+      "id": "career/day-027/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 027 · Model scalar review values with a validated Java record",
+      "startStep": 455,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java#L1-L16"
+    },
+    {
+      "title": "Day 027 · Build record component and generated equality experiment",
+      "startStep": 456,
+      "id": "career/project/packaged/fixtures/records/RecordValueProbe.java#L1-L20"
+    },
+    {
+      "title": "Day 027 · Verify record accessors, equality and generated display",
+      "startStep": 457,
+      "id": "career/day-027/setup/01-value-probe.sh#L1-L4"
+    },
+    {
+      "title": "Day 027 · Construct a record that accidentally retains a mutable list",
+      "startStep": 458,
+      "id": "career/project/packaged/fixtures/records/UnsafeRecordProbe.java#L1-L17"
+    },
+    {
+      "title": "Day 027 · Reproduce record mutation through caller-owned list",
+      "startStep": 459,
+      "id": "career/day-027/setup/02-alias-fail.sh#L1-L2"
+    },
+    {
+      "title": "Day 027 · Create an immutable ranked report using a defensive compact constructor",
+      "startStep": 460,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java#L1-L20"
+    },
+    {
+      "title": "Day 027 · Create the production record ownership correction probe",
+      "startStep": 461,
+      "id": "career/project/packaged/fixtures/records/SafeRecordProbe.java#L1-L22"
+    },
+    {
+      "title": "Day 027 · Verify defensive ownership closes the record alias defect",
+      "startStep": 462,
+      "id": "career/day-027/setup/03-alias-fixed.sh#L1-L3"
+    },
+    {
+      "title": "Day 027 · Map optional survey selection into typed record values",
+      "startStep": 463,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L1-L16"
+    },
+    {
+      "title": "Day 027 · Project ranked stream results into an immutable report",
+      "startStep": 464,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyRecordReview.java#L18-L24"
+    },
+    {
+      "title": "Day 027 · Connect typed selection and ranked report to manifest execution",
+      "startStep": 465,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RecordReviewDemo.java#L1-L34"
+    },
+    {
+      "title": "Day 027 · Run typed selection and ranked reports against real manifests",
+      "startStep": 466,
+      "id": "career/day-027/setup/04-record-demo.sh#L1-L5"
+    },
+    {
+      "title": "Day 027 · Assert generated value behavior and compact constructor validation",
+      "startStep": 467,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L1-L51"
+    },
+    {
+      "title": "Day 027 · Verify defensive record list ownership and order-sensitive equality",
+      "startStep": 468,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L53-L72"
+    },
+    {
+      "title": "Day 027 · Verify typed selection, ranking and prior snapshot stability",
+      "startStep": 469,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L74-L95"
+    },
+    {
+      "title": "Day 027 · Add real-manifest parity checks and wire focused test entry point",
+      "startStep": 470,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyRecordReviewTest.java#L97-L113"
+    },
+    {
+      "title": "Day 027 · Register record regressions with the existing package gate",
+      "startStep": 471,
+      "id": "career/project/Makefile#L87-L88"
+    },
+    {
+      "title": "Day 027 · Execute all focused record value and ownership assertions",
+      "startStep": 472,
+      "id": "career/day-027/setup/05-record-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 027 · Run clean full regression and regenerate production archive",
+      "startStep": 473,
+      "id": "career/day-027/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 027 · Verify all nine production archive entry points and class membership",
+      "startStep": 474,
+      "id": "career/day-027/setup/07-artifact-launch.sh#L1-L10"
+    },
+    {
+      "title": "Day 027 · Practice record value semantics and mutable alias isolation independently",
+      "startStep": 475,
+      "id": "career/day-027/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 027 · Handover immutable record projections and prepare sealed outcomes",
+      "startStep": 476,
+      "id": "career/day-027/03-handover.md#L1-L5"
     }
   ]
 };

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 2261,
+    "code": "Q2261",
+    "question": "What is a record in Java?",
+    "answer": "A Java record is a restricted class for transparent data carriers, finalized in Java 16. Its header declares the state components and the compiler supplies a canonical constructor unless one is declared, public accessors named after the components, and standard value-based equals, hashCode and toString methods unless explicitly provided. SurveyReviewValue(String id, int images, long bytes) is a value projection of an accepted survey. A record is implicitly final and its component fields are final, but mutable objects referenced by components are not automatically immutable.",
+    "day": 27,
+    "step": 455,
+    "action": "D027-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java"
+  },
+  {
+    "id": 2262,
+    "code": "Q2262",
+    "question": "What members does the compiler generate for a record?",
+    "answer": "For each component Java provides a private final field and a public accessor named after the component; a canonical constructor initializes the components unless explicitly declared. It generates equals, hashCode and toString unless supplied. There are no generated setters or JavaBean get-prefixed methods. RecordValueProbe demonstrates id(), images(), bytes(), true equality and equal hash codes for equal values but distinct references, and the JDK 21 generated display.",
+    "day": 27,
+    "step": 457,
+    "action": "D027-A04",
+    "status": "introduced",
+    "evidence": "career/day-027/setup/01-value-probe.sh"
+  },
+  {
+    "id": 2263,
+    "code": "Q2263",
+    "question": "Can a record declare additional methods and constructors?",
+    "answer": "Yes. Records can declare ordinary instance or static methods, static fields, nested types, explicit accessors and constructors. A compact canonical constructor performs validation or parameter normalization before implicit component assignments; a normal canonical constructor assigns every component explicitly. Additional constructors must delegate to another constructor via this(...), ultimately reaching the canonical constructor. SurveyReviewReport uses a compact constructor to copy matches and provides size(), first() and ids().",
+    "day": 27,
+    "step": 460,
+    "action": "D027-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java"
+  },
+  {
+    "id": 2264,
+    "code": "Q2264",
+    "question": "What restrictions apply to record instance fields?",
+    "answer": "A record cannot declare additional instance fields beyond its header components; its component fields are implicitly private final. Static fields are allowed. Records are implicitly final and extend java.lang.Record, so cannot extend arbitrary classes, but can implement interfaces. The final reference does not guarantee deep immutability: the unsafe list probe mutates shared content. SurveyReviewReport uses a defensive List.copyOf and immutable scalar elements.",
+    "day": 27,
+    "step": 460,
+    "action": "D027-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java"
+  },
+  {
+    "id": 229,
+    "code": "Q0229",
+    "question": "You need to design an immutable class that contains a mutable object such as a List. How would you design it?",
+    "answer": "Make the class final, use private final state, validate and defensively copy mutable inputs, expose no mutable internal references, and ensure contents are immutable or independently copied as necessary. A record also needs this protection. UnsafeRecordProbe demonstrates a list alias changing the record. SurveyReviewReport copies its input with List.copyOf, whose result rejects mutation, and each SurveyReviewValue contains only immutable String and primitive fields. The corrected probe verifies both caller mutation and accessor rejection. An unmodifiable wrapper alone does not isolate retained mutable backing data.",
+    "day": 27,
+    "step": 462,
+    "action": "D027-A09",
+    "status": "introduced",
+    "evidence": "career/day-027/setup/03-alias-fixed.sh"
+  }
+]

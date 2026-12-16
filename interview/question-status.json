@@ -1825,10 +1825,10 @@
   },
   {
     "id": 229,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 27,
+    "step": 462,
+    "evidence": "career/day-027/setup/03-alias-fixed.sh",
     "learner_verified": false
   },
   {
@@ -18081,34 +18081,34 @@
   },
   {
     "id": 2261,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 27,
+    "step": 455,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewValue.java",
     "learner_verified": false
   },
   {
     "id": 2262,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 27,
+    "step": 457,
+    "evidence": "career/day-027/setup/01-value-probe.sh",
     "learner_verified": false
   },
   {
     "id": 2263,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 27,
+    "step": 460,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java",
     "learner_verified": false
   },
   {
     "id": 2264,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 27,
+    "step": 460,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewReport.java",
     "learner_verified": false
   },
   {

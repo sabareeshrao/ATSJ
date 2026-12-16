@@ -453,11 +453,35 @@ window.TRANSCRIPT_MENTOR_TE={
     "D026-A20": "Recompile all production and historical sources, run every configured test, and build the JAR only after all 520 assertions and the parser probe pass.",
     "D026-A21": "Run the original importer and every review entry point from the production archive. Verify exact membership of 52 production classes and no test or fixture payload.",
     "D026-A22": "Predict the selected ID and supplier calls, reproduce the unsafe and fixed probes, and explain how map differs from flatMap. Assess the result independently.",
-    "D026-A23": "The review layer now handles normal absence explicitly without hiding real failures. Next, introduce immutable record-based review result types while preserving registry contracts."
+    "D026-A23": "The review layer now handles normal absence explicitly without hiding real failures. Next, introduce immutable record-based review result types while preserving registry contracts.",
+    "D027-A01": "Keep accepted survey and registry contracts unchanged. Introduce a scalar record projection and a ranked report whose list cannot be changed by its caller.",
+    "D027-A02": "Declare id, images and bytes as record components and use a compact constructor to validate them. The factory projects existing accepted surveys; coordinates are deliberately excluded.",
+    "D027-A03": "Create equal and unequal record values, then compare component accessors, identity, generated equality, hash codes and HashSet behavior.",
+    "D027-A04": "Two equal records have different references but equal values and hashes; changing the image count changes equality. The set retains two distinct values and the generated display names all components.",
+    "D027-A05": "A record component reference is final, but a mutable list passed to the generated constructor is still shared. Use an isolated negative fixture to expose the alias.",
+    "D027-A06": "The record changes from [SUR-1602] to [SUR-1602, SUR-MUTATED] after the original list is edited. The assertion fails with exit code 1; final references alone are insufficient.",
+    "D027-A07": "Assign List.copyOf(matches) to the compact constructor parameter before implicit field assignment. The report preserves input order, rejects nulls and offers optional first value and immutable ID projection.",
+    "D027-A08": "Pass a mutable list to SurveyReviewReport, then try changing the caller list and the record accessor. Both operations must leave the record unchanged.",
+    "D027-A09": "Before and after IDs stay [SUR-1602]; accessor mutation throws UnsupportedOperationException. The corrected probe exits 0, so the defect is closed.",
+    "D027-A10": "Reuse the Day 26 choose operation and map a present accepted survey to SurveyReviewValue. An empty selection remains empty and validation failures still propagate.",
+    "D027-A11": "Reuse the existing filter and comparator pipeline, map each result to the record and construct the report. Preserve ranking order without writing to the registry.",
+    "D027-A12": "Display the chosen record independently of the first ranked record. Selection follows preferred/fallback semantics; ranking follows the requested comparator.",
+    "D027-A13": "At minimum 10 the chosen record is SUR-1602 but the top-ranked value is SUR-1601; at 15 both are SUR-1601. Minimum 21 and header-only input yield empty results; registry stays unchanged.",
+    "D027-A14": "Verify record component accessors, equality and hashing, projection scope and invalid scalar inputs. Two accepted surveys differing only in coordinates may have the same projected value.",
+    "D027-A15": "Mutate the original list and try mutating both accessors; the report stays stable. Verify empty, null and reversed-order cases as well as stable hashes.",
+    "D027-A16": "Check preferred/fallback/empty results, deterministic tie ranking, propagated failures and registry parity. After an explicit update, the old report remains unchanged while a fresh selection reflects the update.",
+    "D027-A17": "Compare actual typed selections and ranked IDs with known fixture data, including no matches. The main method runs every value, ownership and integration section.",
+    "D027-A18": "Append the new regression main to the Makefile test suite. Keep historic and existing tests active.",
+    "D027-A19": "The 48 new checks pass, covering generated value behavior, input validation, stable defensive ownership, selection, ranking and real manifest parity.",
+    "D027-A20": "The clean compile and all 568 test assertions pass, plus the parser probe. Build the production-only JAR after the complete suite.",
+    "D027-A21": "Launch each existing demo and the new record review from the archive. Check its exact 56-class production set; exclude Java source, tests and diagnostic fixtures.",
+    "D027-A22": "Predict identity, equality and selection results before running the probes. Explain why a final reference does not make a collection immutable and verify an older report after a new registry update.",
+    "D027-A23": "Typed value records and immutable ranked reports are verified without replacing existing contracts. Next, model closed alternatives using sealed interfaces and explicit outcomes."
   },
   "files": {},
   "briefEnglishDays": [
     25,
-    26
+    26,
+    27
   ]
 };

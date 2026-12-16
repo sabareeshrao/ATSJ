@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 231 introduced, 2077 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 236 introduced, 2072 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -385,3 +385,13 @@ Shared answer: Q2099/Q2100.
 | Q0488 | Why is Optional.get() dangerous? | 438 | Introduced; practice pending |
 | Q0486 | What is the difference between orElse() and orElseGet()? | 440 | Introduced; practice pending |
 | Q0485 | How is Optional intended to be used, and how is it commonly misused? | 446 | Introduced; practice pending |
+
+## Day 027
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2261 | What is a record in Java? | 455 | Introduced; practice pending |
+| Q2262 | What members does the compiler generate for a record? | 457 | Introduced; practice pending |
+| Q2263 | Can a record declare additional methods and constructors? | 460 | Introduced; practice pending |
+| Q2264 | What restrictions apply to record instance fields? | 460 | Introduced; practice pending |
+| Q0229 | You need to design an immutable class that contains a mutable object such as a List. How would you design it? | 462 | Introduced; practice pending |

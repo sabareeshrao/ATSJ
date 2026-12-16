@@ -95,3 +95,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 026
 
 24 observed Linux command responses. Optional.of(null) failure reproduced and corrected; present/fallback/empty selection and supplier evaluation verified. 44 new checks (520 total), eight JAR launches, exact 52 production classes. [Actual outputs](../career/day-026/VERIFICATION.md).
+
+## Day 027
+
+27 observed Linux command responses. Mutable record component alias reproduced and corrected; generated value semantics, typed selection and immutable ranking verified. 48 new checks (568 total), nine JAR launches, exact 56 production classes. [Actual outputs](../career/day-027/VERIFICATION.md).

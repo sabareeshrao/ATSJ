@@ -2515,6 +2515,90 @@
       "body": "Optional lookup, lazy eligibility fallback, explicit required lookup and stream-to-lookup composition verified. Next: immutable record-based review result types.",
       "to": "Engineering team",
       "relatedAction": "Handover Optional review and prepare value-oriented result records"
+    },
+    {
+      "id": "COM-206",
+      "day": 27,
+      "step": 454,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-027",
+      "body": "Introduce record-based review projections; do not replace AcceptedSurvey or change the registry API.",
+      "to": "Engineering team",
+      "relatedAction": "Define typed value projections and ranked report ownership"
+    },
+    {
+      "id": "COM-207",
+      "day": 27,
+      "step": 454,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Typed output contract",
+      "body": "Preserve the exact ID, positive images and nonnegative bytes, with an immutable ranked list. Preference-based selection and comparator ranking are separate queries.",
+      "to": "Engineering team",
+      "relatedAction": "Define typed value projections and ranked report ownership"
+    },
+    {
+      "id": "COM-208",
+      "day": 27,
+      "step": 459,
+      "time": "10:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Mutable record alias reproduced",
+      "body": "UnsafeRecordProbe changed the record IDs from [SUR-1602] to [SUR-1602, SUR-MUTATED] and failed with AssertionError (exit 1).",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce record mutation through caller-owned list"
+    },
+    {
+      "id": "COM-209",
+      "day": 27,
+      "step": 462,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Record ownership correction verified",
+      "body": "The copied report remains [SUR-1602] after caller mutation and its accessor rejects clear with UnsupportedOperationException. Exit 0 closes the defect.",
+      "to": "Engineering team",
+      "relatedAction": "Verify defensive ownership closes the record alias defect"
+    },
+    {
+      "id": "COM-210",
+      "day": 27,
+      "step": 466,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Typed manifest results",
+      "body": "Minimum 10 selects SUR-1602 but ranks SUR-1601 first; minimum 15 selects and ranks SUR-1601. No matches at 21 or header-only; registry unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Run typed selection and ranked reports against real manifests"
+    },
+    {
+      "id": "COM-211",
+      "day": 27,
+      "step": 473,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Record regression gate passed",
+      "body": "48 new checks and 520 prior checks passed (568 total), plus the parser probe. Verify all nine packaged entry points and exact production contents.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean full regression and regenerate production archive"
+    },
+    {
+      "id": "COM-212",
+      "day": 27,
+      "step": 476,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 027 handover — ATSJ-027",
+      "body": "Scalar record projections and immutable ranked reports verified; next, model explicit closed alternatives using sealed interfaces.",
+      "to": "Engineering team",
+      "relatedAction": "Handover immutable record projections and prepare sealed outcomes"
     }
   ],
   "defects": [
@@ -2757,6 +2841,14 @@
       "opened": 433,
       "verifiedAt": 436,
       "proof": "UnsafeOptionalProbe printed Legacy lookup=null then java.lang.NullPointerException from Optional.of (exit 1). SafeOptionalProbe printed Legacy lookup=null, Present=false and Display=<none> (exit 0)."
+    },
+    {
+      "id": "BUG-027-A",
+      "title": "Record retains a mutable input list alias",
+      "day": 27,
+      "opened": 459,
+      "verifiedAt": 462,
+      "proof": "UnsafeRecordProbe printed After=[SUR-1602, SUR-MUTATED] then AssertionError: Record retained mutable list alias (exit 1). SafeRecordProbe printed After=[SUR-1602] and Accessor mutation rejected=UnsupportedOperationException (exit 0)."
     }
   ]
 }
