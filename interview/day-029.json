@@ -1,0 +1,68 @@
+[
+  {
+    "id": 495,
+    "code": "Q0495",
+    "question": "What changes were introduced to the Date and Time API in Java 8?",
+    "answer": "Java 8 introduced java.time, separating timeline instants, local calendar values, offsets and region-based zones rather than mixing them in mutable legacy Date and Calendar APIs. It provides immutable temporal value types, DateTimeFormatter, Clock and calendar or elapsed-time amounts. The probe converts one Instant across the six value types and round-trips its ISO text; later work will examine Period and Duration in detail.",
+    "day": 29,
+    "step": 502,
+    "action": "D029-A03",
+    "status": "introduced",
+    "evidence": "career/day-029/setup/01-temporal-types.sh"
+  },
+  {
+    "id": 2171,
+    "code": "Q2171",
+    "question": "What is the difference between Instant, LocalDate, LocalTime, LocalDateTime, OffsetDateTime, and ZonedDateTime?",
+    "answer": "Instant represents a point on the UTC timeline. LocalDate is a calendar date, LocalTime a wall-clock time, and LocalDateTime combines them without offset or zone. OffsetDateTime includes a UTC offset but not a region rule set; ZonedDateTime incorporates a region ZoneId and the resolved offset. For 2026-11-01T06:30:00Z in Chicago, the probe prints 2026-11-01, 01:30, 2026-11-01T01:30, 2026-11-01T01:30-05:00, and 2026-11-01T01:30-05:00[America/Chicago].",
+    "day": 29,
+    "step": 502,
+    "action": "D029-A03",
+    "status": "introduced",
+    "evidence": "career/day-029/setup/01-temporal-types.sh"
+  },
+  {
+    "id": 2173,
+    "code": "Q2173",
+    "question": "How does ZoneId represent a time zone?",
+    "answer": "ZoneId identifies a region rule set such as America/Chicago or a fixed offset such as UTC. A regional zone uses rules that determine the applicable offset at a given instant; the offset can change during daylight saving. The probe converts an Instant with atZone; the overlap correction later displays the same local 01:30 at both -05:00 and -06:00 for the two distinct instants. A ZoneId is not necessarily a constant offset.",
+    "day": 29,
+    "step": 502,
+    "action": "D029-A03",
+    "status": "introduced",
+    "evidence": "career/day-029/setup/01-temporal-types.sh"
+  },
+  {
+    "id": 2174,
+    "code": "Q2174",
+    "question": "Why is storing a timestamp as LocalDateTime sometimes unsafe for distributed systems?",
+    "answer": "LocalDateTime has no UTC offset or region, so it does not uniquely identify an instant. In the Chicago fall-back overlap, 06:30Z and 07:30Z both become 01:30; the isolated assertion fails because the local keys collapse. Store an Instant or another representation preserving offset/instant identity, and convert for display with an explicit zone. An Instant is not necessarily a unique event ID or monotonic sequence.",
+    "day": 29,
+    "step": 504,
+    "action": "D029-A05",
+    "status": "introduced",
+    "evidence": "career/day-029/setup/02-local-collision.sh"
+  },
+  {
+    "id": 2175,
+    "code": "Q2175",
+    "question": "How do DateTimeFormatter objects differ from SimpleDateFormat?",
+    "answer": "DateTimeFormatter is immutable and safe for concurrent reuse, and supports the java.time types and explicit locale/zone choices. SimpleDateFormat is a mutable legacy formatter for Date values and is not safe to share across threads without synchronization. TimestampedReview uses the predefined ISO_INSTANT formatter and the test parses its UTC text back to the same Instant. Format symbols can have different meanings across the APIs, so migrations must check patterns.",
+    "day": 29,
+    "step": 505,
+    "action": "D029-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java"
+  },
+  {
+    "id": 2176,
+    "code": "Q2176",
+    "question": "Why is java.time generally safer for concurrent applications than SimpleDateFormat?",
+    "answer": "The common java.time value types and DateTimeFormatter are immutable, supporting safe reuse without sharing mutable calendar or formatter state. SimpleDateFormat can mutate internal state while formatting or parsing and must not be shared unsafely. TimestampedReview holds immutable values and formats using ISO_INSTANT; this is a design property, not evidence that the mutable registry or a custom Clock is thread-safe. Concurrent processing is not implemented today.",
+    "day": 29,
+    "step": 505,
+    "action": "D029-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java"
+  }
+]

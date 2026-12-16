@@ -2707,6 +2707,102 @@
       "body": "Closed typed outcomes, Java 21 exhaustive dispatch and compatibility verified. Next: deterministic timestamp handling with java.time and Clock.",
       "to": "Engineering team",
       "relatedAction": "Handover sealed typed outcomes and prepare deterministic timestamps"
+    },
+    {
+      "id": "COM-222",
+      "day": 29,
+      "step": 500,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-029",
+      "body": "Stamp each completed review exactly once, including normal absence. Keep the existing selection API and do not introduce persistence yet.",
+      "to": "Engineering team",
+      "relatedAction": "Define the completion timestamp and explicit zone contract"
+    },
+    {
+      "id": "COM-223",
+      "day": 29,
+      "step": 500,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Review timestamp semantics",
+      "body": "Store a UTC instant; display using an explicit zone. The completion time must not be presented as the original survey capture time or guaranteed unique ID.",
+      "to": "Engineering team",
+      "relatedAction": "Define the completion timestamp and explicit zone contract"
+    },
+    {
+      "id": "COM-224",
+      "day": 29,
+      "step": 504,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Local timestamp collision reproduced",
+      "body": "Two distinct UTC instants collapse to the same 01:30 local key in Chicago on the fall-back date. The isolated assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Capture the overlapping local timestamp assertion failure"
+    },
+    {
+      "id": "COM-225",
+      "day": 29,
+      "step": 507,
+      "time": "11:20",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Temporal identity retained",
+      "body": "The corrected probe prints 06:30Z and 07:30Z with offsets -05:00 and -06:00 respectively. UTC round-trip identity and order are verified; exit 0.",
+      "to": "Engineering team",
+      "relatedAction": "Verify distinct UTC instants survive the daylight-saving overlap"
+    },
+    {
+      "id": "COM-226",
+      "day": 29,
+      "step": 510,
+      "time": "13:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Real fixture review timestamps",
+      "body": "Preferred, fallback and no eligible results retain the fixed UTC value, round-trip successfully and leave the registry unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Run preferred fallback and absent outcomes with explicit timestamps"
+    },
+    {
+      "id": "COM-227",
+      "day": 29,
+      "step": 516,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Clock contract verified",
+      "body": "41 focused assertions passed; each successful selection reads the clock once, invalid and failed selections do not, and clock failures propagate.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused timestamp and clock assertions"
+    },
+    {
+      "id": "COM-228",
+      "day": 29,
+      "step": 517,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Full regression passed",
+      "body": "655 assertions plus the parser probe passed before packaging. Preserve all earlier JAR entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean full regression and rebuild the production archive"
+    },
+    {
+      "id": "COM-229",
+      "day": 29,
+      "step": 520,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 029 handover — ATSJ-029",
+      "body": "Deterministic completion timestamp and explicit zone conversion verified. Next: elapsed Duration, calendar Period and half-open time windows.",
+      "to": "Engineering team",
+      "relatedAction": "Handover deterministic timestamps and prepare time-window calculations"
     }
   ],
   "defects": [
@@ -2973,6 +3069,14 @@
       "opened": 485,
       "verifiedAt": 488,
       "proof": "IncompleteOutcomeSwitch.java javac exit 1: the switch expression does not cover all possible input values. Complete dispatch compiled; OutcomeDispatchProbe printed all three outcomes, Bound preferred ID=SUR-1602 and Optional present=false for NoEligible (exit 0)."
+    },
+    {
+      "id": "BUG-029-A",
+      "title": "Local timestamp collision in DST overlap",
+      "day": 29,
+      "opened": 504,
+      "verifiedAt": 507,
+      "proof": "AmbiguousLocalTimestamp exited 1: Distinct review instants collapsed to the same local timestamp. UnambiguousInstantTimestamp exited 0, retaining 06:30Z and 07:30Z with distinct -05:00/-06:00 regional offsets."
     }
   ]
 }

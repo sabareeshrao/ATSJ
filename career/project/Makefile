@@ -89,3 +89,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyRecordReviewTest
 
 # Day 028 — sealed outcome dispatch, selection parity and failure propagation.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyOutcomeReviewTest
+
+# Day 029 — injected clock, explicit zones and timestamped outcomes.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyTimestampReviewTest

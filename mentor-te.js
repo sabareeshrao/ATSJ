@@ -499,13 +499,35 @@ window.TRANSCRIPT_MENTOR_TE={
     "D028-A20": "The clean build passes all 614 assertions plus the parser probe, then creates the production-only JAR.",
     "D028-A21": "Launch the earlier demos plus the new typed outcome CLI from the JAR. Check the exact 62 production classes and exclude test or fixture payload.",
     "D028-A22": "Predict compiler failures and the real manifest outcomes, then reproduce each command. Compare normal no-selection with invalid requests and operational failures.",
-    "D028-A23": "Closed variants and exhaustive Java 21 dispatch now preserve the earlier selection contract. Next, introduce java.time and injectable Clock for deterministic review timestamps."
+    "D028-A23": "Closed variants and exhaustive Java 21 dispatch now preserve the earlier selection contract. Next, introduce java.time and injectable Clock for deterministic review timestamps.",
+    "D029-A01": "Record one Instant after a completed typed selection, including normal absence. Display in an explicit zone without treating review time as capture time or a unique event ID.",
+    "D029-A02": "Start from an Instant and derive the regional, offset and local date/time values. A fixed Clock makes the experiment repeatable without using the machine time.",
+    "D029-A03": "The fixed UTC instant displays as 01:30 at offset -05:00 in Chicago. Both ISO instant and offset conversions round-trip to the original instant.",
+    "D029-A04": "Two distinct UTC instants are converted to local date/time without retaining either offset. The assertion exposes why the local value is not a safe event timestamp.",
+    "D029-A05": "Both local keys are 2026-11-01T01:30 and the assertion fails with exit 1. Retain the Instant instead of discarding the offset.",
+    "D029-A06": "The record owns the typed outcome and non-null Instant. ISO_INSTANT formats the transport value; atZone converts only for presentation.",
+    "D029-A07": "Wrap both fixed instants, display them in Chicago and assert timeline ordering and round-trip identity. The offset distinguishes the two repeated local times.",
+    "D029-A08": "Both records display 01:30 but with -05:00 and -06:00 offsets; the UTC values remain distinct. The corrected probe passes and closes the defect.",
+    "D029-A09": "Reuse the sealed outcome adapter before reading the injected clock exactly once. Invalid input and operational exceptions propagate without producing a timestamped result.",
+    "D029-A10": "Parse an explicit instant and display zone, inject a fixed clock and print the review outcome and both time representations. Compare the earlier selection on the unchanged fixture.",
+    "D029-A11": "The real fixture returns preferred at 10, fallback at 15 and no eligible at 21; header-only also returns absence. Every run preserves the fixed UTC instant, selection parity and registry state.",
+    "D029-A12": "Verify both UTC values, repeated local time, different offsets, explicit UTC conversion and null rejection. Record equality includes the typed outcome and the Instant.",
+    "D029-A13": "Record store lookups and clock access in one event list. This provides observable evidence of the order and number of reads rather than relying on wall-clock timing.",
+    "D029-A14": "Check preferred, fallback, absent and same-ID requests, then invalid input and propagated store, rule and clock failures. Verify the registry never changes.",
+    "D029-A15": "A fixed clock in Chicago and UTC supplies the same instant, so both produce identical timestamped outcomes. Exercise all selection variants and header-only input.",
+    "D029-A16": "Append the new test entry point to Makefile without removing earlier tests. The archive remains gated on every configured test.",
+    "D029-A17": "All 41 focused assertions passed, including explicit zones, completion order, clock failures and real manifest selection parity.",
+    "D029-A18": "The clean package gate passes all 655 assertions plus the parser probe before producing the JAR.",
+    "D029-A19": "Launch every existing CLI and the timestamped review from the JAR. The archive contains exactly 65 production classes and excludes test or fixture payload.",
+    "D029-A20": "Predict the UTC and regional outputs, reproduce the collision, and compare clock read traces for each selection and failure before self-assessing.",
+    "D029-A21": "Completed review timestamps now retain an Instant and explicit zone presentation. Next, distinguish elapsed Duration from calendar Period and define half-open review windows."
   },
   "files": {},
   "briefEnglishDays": [
     25,
     26,
     27,
-    28
+    28,
+    29
   ]
 };

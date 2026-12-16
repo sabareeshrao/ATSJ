@@ -1,0 +1,4 @@
+# ATSJ-029 — Temporal review evidence
+Timestamp each completed typed review (including NoEligible) with one Instant captured after selection succeeds. Invalid requests and operational failures must propagate without reading the clock; a clock failure must not be disguised as an empty outcome. Preserve Day 28 APIs, exact-ID lookup, lazy fallback, and registry ownership.
+Use an injected Clock; production callers can supply Clock.systemUTC(), while tests use Clock.fixed or a counting clock. The timestamp is the observed completion time, not the survey capture time or a guaranteed monotonic event sequence.
+Persist/transport the instant in ISO-8601 UTC form. Convert only for display using an explicit ZoneId; local date/time alone does not identify a unique instant during daylight-saving overlaps. Use America/Chicago for the demonstration, not a hardcoded application default. No persistence or event sequencing is added today.

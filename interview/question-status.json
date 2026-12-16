@@ -3953,10 +3953,10 @@
   },
   {
     "id": 495,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 29,
+    "step": 502,
+    "evidence": "career/day-029/setup/01-temporal-types.sh",
     "learner_verified": false
   },
   {
@@ -17361,10 +17361,10 @@
   },
   {
     "id": 2171,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 29,
+    "step": 502,
+    "evidence": "career/day-029/setup/01-temporal-types.sh",
     "learner_verified": false
   },
   {
@@ -17377,34 +17377,34 @@
   },
   {
     "id": 2173,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 29,
+    "step": 502,
+    "evidence": "career/day-029/setup/01-temporal-types.sh",
     "learner_verified": false
   },
   {
     "id": 2174,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 29,
+    "step": 504,
+    "evidence": "career/day-029/setup/02-local-collision.sh",
     "learner_verified": false
   },
   {
     "id": 2175,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 29,
+    "step": 505,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java",
     "learner_verified": false
   },
   {
     "id": 2176,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 29,
+    "step": 505,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java",
     "learner_verified": false
   },
   {

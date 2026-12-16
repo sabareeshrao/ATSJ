@@ -314,5 +314,18 @@
     "communications": 9,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 29,
+    "title": "Java date/time types and Clock-based review timestamps",
+    "start": 500,
+    "end": 520,
+    "actions": 21,
+    "questions": 6,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

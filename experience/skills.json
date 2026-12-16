@@ -818,6 +818,11 @@
           "day": 18,
           "step": 277,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 29,
+          "step": 507,
+          "path": "career/day-029/VERIFICATION.md"
         }
       ]
     },
@@ -1186,6 +1191,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 29,
+          "step": 516,
+          "path": "career/day-029/VERIFICATION.md"
         }
       ]
     },
@@ -1321,6 +1331,11 @@
           "day": 28,
           "step": 496,
           "path": "career/day-028/VERIFICATION.md"
+        },
+        {
+          "day": 29,
+          "step": 517,
+          "path": "career/day-029/VERIFICATION.md"
         }
       ]
     },
@@ -1446,6 +1461,11 @@
           "day": 28,
           "step": 497,
           "path": "career/day-028/VERIFICATION.md"
+        },
+        {
+          "day": 29,
+          "step": 518,
+          "path": "career/day-029/VERIFICATION.md"
         }
       ]
     },
@@ -2041,6 +2061,11 @@
           "day": 28,
           "step": 495,
           "path": "career/day-028/VERIFICATION.md"
+        },
+        {
+          "day": 29,
+          "step": 516,
+          "path": "career/day-029/VERIFICATION.md"
         }
       ]
     },
@@ -2121,6 +2146,56 @@
           "day": 28,
           "step": 495,
           "path": "career/day-028/VERIFICATION.md"
+        },
+        {
+          "day": 29,
+          "step": 516,
+          "path": "career/day-029/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0119",
+      "day": 29,
+      "category": "Core Java",
+      "name": "Distinguish timeline, local and offset or zoned date/time values",
+      "step": 501,
+      "proof": "Convert one Instant to all six types and verify explicit regional offsets and round trips.",
+      "evidence": [
+        {
+          "day": 29,
+          "step": 502,
+          "path": "career/day-029/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0120",
+      "day": 29,
+      "category": "Core Java",
+      "name": "Preserve instant identity with explicit zone conversion and ISO formatting",
+      "step": 505,
+      "proof": "Resolve an overlapping local timestamp defect without relying on the machine zone.",
+      "evidence": [
+        {
+          "day": 29,
+          "step": 507,
+          "path": "career/day-029/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0121",
+      "day": 29,
+      "category": "Development",
+      "name": "Inject a Clock to make completion timestamps deterministic",
+      "step": 508,
+      "proof": "Capture once after selection, verify event order and propagation of invalid requests and operational failures.",
+      "evidence": [
+        {
+          "day": 29,
+          "step": 516,
+          "path": "career/day-029/VERIFICATION.md"
         }
       ]
     }
@@ -2557,6 +2632,26 @@
         "Outlook"
       ],
       "task": "Predict subtype and switch diagnostics, reproduce every outcome and verify the original selection contract independently."
+    },
+    {
+      "day": 29,
+      "achievement": "Immutable timestamped review outcomes, explicit UTC and regional conversions, injected Clock and deterministic failure contracts.",
+      "next": "Duration, Period and half-open review time windows",
+      "reference": "41 new assertions, 655 total; local timestamp collision corrected; 65 production classes and eleven JAR launches",
+      "tech": [
+        "Java",
+        "java.time",
+        "Instant",
+        "Clock",
+        "ZoneId",
+        "DateTimeFormatter",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce the overlap, predict temporal type outputs, verify fixed-clock capture order and failure behavior independently."
     }
   ],
   "technologies": [

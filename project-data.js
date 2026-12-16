@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-028",
+  "revision": "atsj-career-029",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -126,7 +126,12 @@ window.DEEPRESEARCH_DATA={
     "Outcome diagnostics": "#e0ab8b",
     "Outcome implementation": "#9ec5eb",
     "Outcome integration": "#bba8dc",
-    "Outcome verification": "#b7d99e"
+    "Outcome verification": "#b7d99e",
+    "Temporal design": "#84c1b5",
+    "Temporal diagnostics": "#e0ab8b",
+    "Temporal implementation": "#9ec5eb",
+    "Temporal integration": "#bba8dc",
+    "Temporal verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -254,7 +259,12 @@ window.DEEPRESEARCH_DATA={
     "Outcome diagnostics": "Sealed implementation and switch coverage probes",
     "Outcome implementation": "Sealed records and exhaustive pattern dispatch",
     "Outcome integration": "Typed selection and optional compatibility integration",
-    "Outcome verification": "Outcome variants, selection, dispatch and archive verification"
+    "Outcome verification": "Outcome variants, selection, dispatch and archive verification",
+    "Temporal design": "Completion timestamp and independent practice",
+    "Temporal diagnostics": "Java temporal types, local collision and instant correction",
+    "Temporal implementation": "Immutable timestamps and injected clock",
+    "Temporal integration": "Manifest timestamp and explicit zone integration",
+    "Temporal verification": "Temporal invariants, clock traces and archive checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4551,6 +4561,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 028 · 15:40",
           "status": "Development action",
           "lessonId": "D028-A18"
+        },
+        {
+          "start": 93,
+          "end": 94,
+          "name": "Register timestamp regression tests in the existing build gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register timestamp regression tests in the existing build gate",
+          "anchor": "Day 029 · 15:00",
+          "status": "Development action",
+          "lessonId": "D029-A16"
         }
       ]
     },
@@ -8173,6 +8194,328 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D028-A23"
         }
       ]
+    },
+    "career/day-029/01-contract.md": {
+      "primary": "Temporal design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Define the completion timestamp and explicit zone contract",
+          "domain": "Temporal design",
+          "kind": "declaration",
+          "comment": "Define the completion timestamp and explicit zone contract",
+          "anchor": "Day 029 · 09:00",
+          "status": "Development action",
+          "lessonId": "D029-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/time/DateTimeTypesProbe.java": {
+      "primary": "Temporal diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Compare six Java temporal value types and a fixed clock",
+          "domain": "Temporal diagnostics",
+          "kind": "declaration",
+          "comment": "Compare six Java temporal value types and a fixed clock",
+          "anchor": "Day 029 · 09:20",
+          "status": "Development action",
+          "lessonId": "D029-A02"
+        }
+      ]
+    },
+    "career/day-029/setup/01-temporal-types.sh": {
+      "primary": "Temporal diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Run the temporal type and ISO round-trip probe",
+          "domain": "Temporal diagnostics",
+          "kind": "declaration",
+          "comment": "Run the temporal type and ISO round-trip probe",
+          "anchor": "Day 029 · 09:40",
+          "status": "Development action",
+          "lessonId": "D029-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java": {
+      "primary": "Temporal diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Reproduce a local timestamp collision during daylight-saving overlap",
+          "domain": "Temporal diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce a local timestamp collision during daylight-saving overlap",
+          "anchor": "Day 029 · 10:00",
+          "status": "Development action",
+          "lessonId": "D029-A04"
+        }
+      ]
+    },
+    "career/day-029/setup/02-local-collision.sh": {
+      "primary": "Temporal diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Capture the overlapping local timestamp assertion failure",
+          "domain": "Temporal diagnostics",
+          "kind": "declaration",
+          "comment": "Capture the overlapping local timestamp assertion failure",
+          "anchor": "Day 029 · 10:20",
+          "status": "Development action",
+          "lessonId": "D029-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java": {
+      "primary": "Temporal implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Create an immutable timestamped outcome with explicit presentation zone",
+          "domain": "Temporal implementation",
+          "kind": "declaration",
+          "comment": "Create an immutable timestamped outcome with explicit presentation zone",
+          "anchor": "Day 029 · 10:40",
+          "status": "Development action",
+          "lessonId": "D029-A06"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java": {
+      "primary": "Temporal diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Construct an instant-preserving overlap correction probe",
+          "domain": "Temporal diagnostics",
+          "kind": "declaration",
+          "comment": "Construct an instant-preserving overlap correction probe",
+          "anchor": "Day 029 · 11:00",
+          "status": "Development action",
+          "lessonId": "D029-A07"
+        }
+      ]
+    },
+    "career/day-029/setup/03-instant-correction.sh": {
+      "primary": "Temporal diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify distinct UTC instants survive the daylight-saving overlap",
+          "domain": "Temporal diagnostics",
+          "kind": "declaration",
+          "comment": "Verify distinct UTC instants survive the daylight-saving overlap",
+          "anchor": "Day 029 · 11:20",
+          "status": "Development action",
+          "lessonId": "D029-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java": {
+      "primary": "Temporal implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Inject Clock and stamp the completed typed selection once",
+          "domain": "Temporal implementation",
+          "kind": "declaration",
+          "comment": "Inject Clock and stamp the completed typed selection once",
+          "anchor": "Day 029 · 11:40",
+          "status": "Development action",
+          "lessonId": "D029-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java": {
+      "primary": "Temporal integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Connect the timestamped review to the existing manifest importer",
+          "domain": "Temporal integration",
+          "kind": "declaration",
+          "comment": "Connect the timestamped review to the existing manifest importer",
+          "anchor": "Day 029 · 13:00",
+          "status": "Development action",
+          "lessonId": "D029-A10"
+        }
+      ]
+    },
+    "career/day-029/setup/04-review-demo.sh": {
+      "primary": "Temporal verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Run preferred fallback and absent outcomes with explicit timestamps",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Run preferred fallback and absent outcomes with explicit timestamps",
+          "anchor": "Day 029 · 13:20",
+          "status": "Development action",
+          "lessonId": "D029-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java": {
+      "primary": "Temporal verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 51,
+          "name": "Assert timestamp record invariants and regional overlap behavior",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Assert timestamp record invariants and regional overlap behavior",
+          "anchor": "Day 029 · 13:40",
+          "status": "Development action",
+          "lessonId": "D029-A12"
+        },
+        {
+          "start": 53,
+          "end": 81,
+          "name": "Build counting clock and store doubles for temporal event tracing",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Build counting clock and store doubles for temporal event tracing",
+          "anchor": "Day 029 · 14:00",
+          "status": "Development action",
+          "lessonId": "D029-A13"
+        },
+        {
+          "start": 83,
+          "end": 135,
+          "name": "Assert one clock capture after selection and no capture on failure",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Assert one clock capture after selection and no capture on failure",
+          "anchor": "Day 029 · 14:20",
+          "status": "Development action",
+          "lessonId": "D029-A14"
+        },
+        {
+          "start": 137,
+          "end": 161,
+          "name": "Verify manifest parity across fixed-clock zones and empty input",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Verify manifest parity across fixed-clock zones and empty input",
+          "anchor": "Day 029 · 14:40",
+          "status": "Development action",
+          "lessonId": "D029-A15"
+        }
+      ]
+    },
+    "career/day-029/setup/05-timestamp-tests.sh": {
+      "primary": "Temporal verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused timestamp and clock assertions",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Execute focused timestamp and clock assertions",
+          "anchor": "Day 029 · 15:20",
+          "status": "Development action",
+          "lessonId": "D029-A17"
+        }
+      ]
+    },
+    "career/day-029/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean full regression and rebuild the production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean full regression and rebuild the production archive",
+          "anchor": "Day 029 · 15:40",
+          "status": "Development action",
+          "lessonId": "D029-A18"
+        }
+      ]
+    },
+    "career/day-029/setup/07-artifact-launch.sh": {
+      "primary": "Temporal verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Verify eleven archive entry points and exact production membership",
+          "domain": "Temporal verification",
+          "kind": "declaration",
+          "comment": "Verify eleven archive entry points and exact production membership",
+          "anchor": "Day 029 · 16:00",
+          "status": "Development action",
+          "lessonId": "D029-A19"
+        }
+      ]
+    },
+    "career/day-029/02-practice.md": {
+      "primary": "Temporal design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice temporal identity and injected-clock behavior independently",
+          "domain": "Temporal design",
+          "kind": "declaration",
+          "comment": "Practice temporal identity and injected-clock behavior independently",
+          "anchor": "Day 029 · 16:30",
+          "status": "Development action",
+          "lessonId": "D029-A20"
+        }
+      ]
+    },
+    "career/day-029/03-handover.md": {
+      "primary": "Temporal design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Handover deterministic timestamps and prepare time-window calculations",
+          "domain": "Temporal design",
+          "kind": "declaration",
+          "comment": "Handover deterministic timestamps and prepare time-window calculations",
+          "anchor": "Day 029 · 17:00",
+          "status": "Development action",
+          "lessonId": "D029-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -8448,6 +8791,17 @@ window.DEEPRESEARCH_DATA={
         "Outcome implementation",
         "Outcome integration",
         "Outcome verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 029",
+      [
+        "Temporal design",
+        "Temporal diagnostics",
+        "Temporal implementation",
+        "Temporal integration",
+        "Temporal verification",
         "Build integration"
       ]
     ]
@@ -9090,6 +9444,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-028/setup/08-artifact-launch.sh#L1-L11",
         "career/day-028/02-practice.md#L1-L5",
         "career/day-028/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 029 · Java date/time types and Clock-based review timestamps",
+      "ids": [
+        "career/day-029/01-contract.md#L1-L4",
+        "career/project/packaged/fixtures/time/DateTimeTypesProbe.java#L1-L23",
+        "career/day-029/setup/01-temporal-types.sh#L1-L3",
+        "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java#L1-L16",
+        "career/day-029/setup/02-local-collision.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java#L1-L22",
+        "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java#L1-L21",
+        "career/day-029/setup/03-instant-correction.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java#L1-L20",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java#L1-L30",
+        "career/day-029/setup/04-review-demo.sh#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L1-L51",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L53-L81",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L83-L135",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L137-L161",
+        "career/project/Makefile#L93-L94",
+        "career/day-029/setup/05-timestamp-tests.sh#L1-L2",
+        "career/day-029/setup/06-package-regression.sh#L1-L1",
+        "career/day-029/setup/07-artifact-launch.sh#L1-L12",
+        "career/day-029/02-practice.md#L1-L5",
+        "career/day-029/03-handover.md#L1-L6"
       ]
     }
   ],
@@ -12579,6 +12959,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-028/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-029/01-contract.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/time/DateTimeTypesProbe.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/01-contract.md#L1-L4"
+    },
+    {
+      "to": "career/day-029/setup/01-temporal-types.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/time/DateTimeTypesProbe.java#L1-L23"
+    },
+    {
+      "to": "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/01-temporal-types.sh#L1-L3"
+    },
+    {
+      "to": "career/day-029/setup/02-local-collision.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java#L1-L16"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/02-local-collision.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java#L1-L22"
+    },
+    {
+      "to": "career/day-029/setup/03-instant-correction.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java#L1-L21"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/03-instant-correction.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java#L1-L20"
+    },
+    {
+      "to": "career/day-029/setup/04-review-demo.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java#L1-L30"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L1-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/04-review-demo.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L53-L81",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L1-L51"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L83-L135",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L53-L81"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L137-L161",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L83-L135"
+    },
+    {
+      "to": "career/project/Makefile#L93-L94",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L137-L161"
+    },
+    {
+      "to": "career/day-029/setup/05-timestamp-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L93-L94"
+    },
+    {
+      "to": "career/day-029/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/05-timestamp-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-029/setup/07-artifact-launch.sh#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-029/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/setup/07-artifact-launch.sh#L1-L12"
+    },
+    {
+      "to": "career/day-029/03-handover.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -13080,7 +13607,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-028/setup/07-package-regression.sh#L1-L1",
     "career/day-028/setup/08-artifact-launch.sh#L1-L11",
     "career/day-028/02-practice.md#L1-L5",
-    "career/day-028/03-handover.md#L1-L5"
+    "career/day-028/03-handover.md#L1-L5",
+    "career/day-029/01-contract.md#L1-L4",
+    "career/project/packaged/fixtures/time/DateTimeTypesProbe.java#L1-L23",
+    "career/day-029/setup/01-temporal-types.sh#L1-L3",
+    "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java#L1-L16",
+    "career/day-029/setup/02-local-collision.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java#L1-L22",
+    "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java#L1-L21",
+    "career/day-029/setup/03-instant-correction.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java#L1-L20",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java#L1-L30",
+    "career/day-029/setup/04-review-demo.sh#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L1-L51",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L53-L81",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L83-L135",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L137-L161",
+    "career/project/Makefile#L93-L94",
+    "career/day-029/setup/05-timestamp-tests.sh#L1-L2",
+    "career/day-029/setup/06-package-regression.sh#L1-L1",
+    "career/day-029/setup/07-artifact-launch.sh#L1-L12",
+    "career/day-029/02-practice.md#L1-L5",
+    "career/day-029/03-handover.md#L1-L6"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -13315,9 +13863,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 403,
-    "blocks": 499,
-    "steps": 499,
+    "files": 420,
+    "blocks": 520,
+    "steps": 520,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -15815,6 +16363,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 028 · Handover sealed typed outcomes and prepare deterministic timestamps",
       "startStep": 499,
       "id": "career/day-028/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 029 · Define the completion timestamp and explicit zone contract",
+      "startStep": 500,
+      "id": "career/day-029/01-contract.md#L1-L4"
+    },
+    {
+      "title": "Day 029 · Compare six Java temporal value types and a fixed clock",
+      "startStep": 501,
+      "id": "career/project/packaged/fixtures/time/DateTimeTypesProbe.java#L1-L23"
+    },
+    {
+      "title": "Day 029 · Run the temporal type and ISO round-trip probe",
+      "startStep": 502,
+      "id": "career/day-029/setup/01-temporal-types.sh#L1-L3"
+    },
+    {
+      "title": "Day 029 · Reproduce a local timestamp collision during daylight-saving overlap",
+      "startStep": 503,
+      "id": "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java#L1-L16"
+    },
+    {
+      "title": "Day 029 · Capture the overlapping local timestamp assertion failure",
+      "startStep": 504,
+      "id": "career/day-029/setup/02-local-collision.sh#L1-L2"
+    },
+    {
+      "title": "Day 029 · Create an immutable timestamped outcome with explicit presentation zone",
+      "startStep": 505,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java#L1-L22"
+    },
+    {
+      "title": "Day 029 · Construct an instant-preserving overlap correction probe",
+      "startStep": 506,
+      "id": "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java#L1-L21"
+    },
+    {
+      "title": "Day 029 · Verify distinct UTC instants survive the daylight-saving overlap",
+      "startStep": 507,
+      "id": "career/day-029/setup/03-instant-correction.sh#L1-L3"
+    },
+    {
+      "title": "Day 029 · Inject Clock and stamp the completed typed selection once",
+      "startStep": 508,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java#L1-L20"
+    },
+    {
+      "title": "Day 029 · Connect the timestamped review to the existing manifest importer",
+      "startStep": 509,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java#L1-L30"
+    },
+    {
+      "title": "Day 029 · Run preferred fallback and absent outcomes with explicit timestamps",
+      "startStep": 510,
+      "id": "career/day-029/setup/04-review-demo.sh#L1-L5"
+    },
+    {
+      "title": "Day 029 · Assert timestamp record invariants and regional overlap behavior",
+      "startStep": 511,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L1-L51"
+    },
+    {
+      "title": "Day 029 · Build counting clock and store doubles for temporal event tracing",
+      "startStep": 512,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L53-L81"
+    },
+    {
+      "title": "Day 029 · Assert one clock capture after selection and no capture on failure",
+      "startStep": 513,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L83-L135"
+    },
+    {
+      "title": "Day 029 · Verify manifest parity across fixed-clock zones and empty input",
+      "startStep": 514,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java#L137-L161"
+    },
+    {
+      "title": "Day 029 · Register timestamp regression tests in the existing build gate",
+      "startStep": 515,
+      "id": "career/project/Makefile#L93-L94"
+    },
+    {
+      "title": "Day 029 · Execute focused timestamp and clock assertions",
+      "startStep": 516,
+      "id": "career/day-029/setup/05-timestamp-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 029 · Run clean full regression and rebuild the production archive",
+      "startStep": 517,
+      "id": "career/day-029/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 029 · Verify eleven archive entry points and exact production membership",
+      "startStep": 518,
+      "id": "career/day-029/setup/07-artifact-launch.sh#L1-L12"
+    },
+    {
+      "title": "Day 029 · Practice temporal identity and injected-clock behavior independently",
+      "startStep": 519,
+      "id": "career/day-029/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 029 · Handover deterministic timestamps and prepare time-window calculations",
+      "startStep": 520,
+      "id": "career/day-029/03-handover.md#L1-L6"
     }
   ]
 };

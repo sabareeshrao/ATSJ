@@ -4489,5 +4489,194 @@
     "day": 28,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the completion timestamp and explicit zone contract",
+    "step": 500,
+    "path": "career/day-029/01-contract.md",
+    "day": 29,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compare six Java temporal value types and a fixed clock",
+    "step": 501,
+    "path": "career/project/packaged/fixtures/time/DateTimeTypesProbe.java",
+    "day": 29,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the temporal type and ISO round-trip probe",
+    "step": 502,
+    "path": "career/day-029/setup/01-temporal-types.sh",
+    "day": 29,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Reproduce a local timestamp collision during daylight-saving overlap",
+    "step": 503,
+    "path": "career/project/packaged/fixtures/time/AmbiguousLocalTimestamp.java",
+    "day": 29,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Capture the overlapping local timestamp assertion failure",
+    "step": 504,
+    "path": "career/day-029/setup/02-local-collision.sh",
+    "day": 29,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create an immutable timestamped outcome with explicit presentation zone",
+    "step": 505,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/TimestampedReview.java",
+    "day": 29,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct an instant-preserving overlap correction probe",
+    "step": 506,
+    "path": "career/project/packaged/fixtures/time/UnambiguousInstantTimestamp.java",
+    "day": 29,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify distinct UTC instants survive the daylight-saving overlap",
+    "step": 507,
+    "path": "career/day-029/setup/03-instant-correction.sh",
+    "day": 29,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Inject Clock and stamp the completed typed selection once",
+    "step": 508,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyTimestampReview.java",
+    "day": 29,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Connect the timestamped review to the existing manifest importer",
+    "step": 509,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimestampReviewDemo.java",
+    "day": 29,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run preferred fallback and absent outcomes with explicit timestamps",
+    "step": 510,
+    "path": "career/day-029/setup/04-review-demo.sh",
+    "day": 29,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert timestamp record invariants and regional overlap behavior",
+    "step": 511,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java",
+    "day": 29,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build counting clock and store doubles for temporal event tracing",
+    "step": 512,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java",
+    "day": 29,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert one clock capture after selection and no capture on failure",
+    "step": 513,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java",
+    "day": 29,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify manifest parity across fixed-clock zones and empty input",
+    "step": 514,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyTimestampReviewTest.java",
+    "day": 29,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register timestamp regression tests in the existing build gate",
+    "step": 515,
+    "path": "career/project/Makefile",
+    "day": 29,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused timestamp and clock assertions",
+    "step": 516,
+    "path": "career/day-029/setup/05-timestamp-tests.sh",
+    "day": 29,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean full regression and rebuild the production archive",
+    "step": 517,
+    "path": "career/day-029/setup/06-package-regression.sh",
+    "day": 29,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify eleven archive entry points and exact production membership",
+    "step": 518,
+    "path": "career/day-029/setup/07-artifact-launch.sh",
+    "day": 29,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice temporal identity and injected-clock behavior independently",
+    "step": 519,
+    "path": "career/day-029/02-practice.md",
+    "day": 29,
+    "time": "16:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover deterministic timestamps and prepare time-window calculations",
+    "step": 520,
+    "path": "career/day-029/03-handover.md",
+    "day": 29,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

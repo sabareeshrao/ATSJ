@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 243 introduced, 2065 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 249 introduced, 2059 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -407,3 +407,14 @@ Shared answer: Q2099/Q2100.
 | Q2270 | What are record patterns? | 486 | Introduced; practice pending |
 | Q2259 | What is pattern matching for instanceof? | 487 | Introduced; practice pending |
 | Q0504 | Are you aware of recent Java updates such as Records and Sealed Classes? | 488 | Introduced; practice pending |
+
+## Day 029
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0495 | What changes were introduced to the Date and Time API in Java 8? | 502 | Introduced; practice pending |
+| Q2171 | What is the difference between Instant, LocalDate, LocalTime, LocalDateTime, OffsetDateTime, and ZonedDateTime? | 502 | Introduced; practice pending |
+| Q2173 | How does ZoneId represent a time zone? | 502 | Introduced; practice pending |
+| Q2174 | Why is storing a timestamp as LocalDateTime sometimes unsafe for distributed systems? | 504 | Introduced; practice pending |
+| Q2175 | How do DateTimeFormatter objects differ from SimpleDateFormat? | 505 | Introduced; practice pending |
+| Q2176 | Why is java.time generally safer for concurrent applications than SimpleDateFormat? | 505 | Introduced; practice pending |

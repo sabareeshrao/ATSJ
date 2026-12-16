@@ -103,3 +103,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 028
 
 28 observed Linux command responses. Unauthorized sealed subtype and incomplete switch diagnostics reproduced and corrected; typed outcome dispatch and Optional parity verified. 46 new checks (614 total), ten JAR launches, exact 62 production classes. [Actual outputs](../career/day-028/VERIFICATION.md).
+
+## Day 029
+
+28 observed Linux command responses. DST local timestamp collision reproduced and corrected; deterministic clock capture and existing selection parity verified. 41 new checks (655 total), eleven JAR launches, exact 65 production classes. [Actual outputs](../career/day-029/VERIFICATION.md).
