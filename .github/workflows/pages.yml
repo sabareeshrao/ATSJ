@@ -20,12 +20,22 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate published-day navigation
         run: node tests/day-navigation.cjs
+      - name: Validate mentor syntax and readability
+        run: |
+          node tests/mentor-syntax.cjs
+          node tests/mentor-readability.cjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      # Artifact upload finalization may precede visibility in the deployment API.
+      - name: Allow artifact metadata to settle
+        run: sleep 10
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
