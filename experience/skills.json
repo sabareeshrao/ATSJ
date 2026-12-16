@@ -146,6 +146,11 @@
           "day": 15,
           "step": 223,
           "path": "career/day-015/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -217,6 +222,11 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -1259,6 +1269,11 @@
           "day": 22,
           "step": 361,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 383,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -1354,6 +1369,11 @@
           "day": 22,
           "step": 362,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 384,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -1559,6 +1579,11 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -1594,6 +1619,11 @@
           "day": 22,
           "step": 349,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -1609,6 +1639,11 @@
           "day": 22,
           "step": 349,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     },
@@ -1639,6 +1674,56 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0101",
+      "day": 23,
+      "category": "Core Java",
+      "name": "Select primitive streams and distinguish record counts from numeric totals",
+      "step": 373,
+      "proof": "Choose mapToInt, mapToLong or mapToDouble for concrete metrics; use fresh streams on one matching snapshot and verify exact counts and sums.",
+      "evidence": [
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0102",
+      "day": 23,
+      "category": "Core Java",
+      "name": "Detect primitive stream sum overflow and implement checked reductions",
+      "step": 368,
+      "proof": "Reproduce silently wrapped IntStream/LongStream sums, widen before arithmetic, explain identity and checked Math.addExact, reject an unrepresentable long total.",
+      "evidence": [
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0103",
+      "day": 23,
+      "category": "Development",
+      "name": "Calculate optional extrema and differentiated weighted numeric summaries",
+      "step": 375,
+      "proof": "Represent absent extrema/averages, distinguish zero from absence and equal-survey mean from per-image weighted ratio; verify manifest and nonuniform data.",
+      "evidence": [
+        {
+          "day": 23,
+          "step": 382,
+          "path": "career/day-023/VERIFICATION.md"
         }
       ]
     }
@@ -1966,6 +2051,24 @@
         "Outlook"
       ],
       "task": "Independently trace lazy filter/map, reproduce reuse error, verify fresh pipeline, top versus encounter first, ordered page totals and source parity."
+    },
+    {
+      "day": 23,
+      "achievement": "Primitive numeric projection, checked reductions, optional extrema/averages and weighted survey reports.",
+      "next": "Collectors and grouped stream reductions",
+      "reference": "41 new assertions, 388 total; actual overflow reproduced and rejected; 45 production classes and five JAR launches",
+      "tech": [
+        "Java",
+        "IntStream",
+        "LongStream",
+        "DoubleStream",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce overflow probe; compare checked sum, optional empty results, weighted and equal-survey means, exact filter count and loop parity."
     }
   ],
   "technologies": [

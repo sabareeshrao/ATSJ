@@ -196,5 +196,14 @@
       483
     ],
     "reason": "Equivalent stream or Optional prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 766,
+    "ids": [
+      766,
+      773,
+      788
+    ],
+    "reason": "Equivalent sum prompts share a complete explanation; original IDs and wording preserved."
   }
 ]

@@ -21,11 +21,11 @@ Independent Java software project and graduate-to-engineer learning journey.
 - [Interactive tracker](https://sabareeshrao.github.io/ATSJ/tracker/)
 - [Earlier application preview](https://sabareeshrao.github.io/ATSJ/preview/)
 
-Progress: 22 published days / provisional 750-day curriculum; 364 actions, 364 replay steps; 211 of 2,308 original interview questions introduced; learner mastery not assessed.
+Progress: 23 published days / provisional 750-day curriculum; 386 actions, 386 replay steps; 222 of 2,308 original interview questions introduced; learner mastery not assessed.
 
-The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–022 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
+The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–023 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
 
-The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all twenty-two days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
+The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all twenty-three days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
 
 My Experience is accessible beside Tracker and at each day-end. Personal skill levels are stored in this browser, separately from curriculum coverage. Download a JSON backup for portability.
 
@@ -72,3 +72,5 @@ Beginner-first mentor walkthroughs: [instruction audit](MENTOR_INSTRUCTION_AUDIT
 The floating mentor now uses a near-black high-contrast reading surface, brighter text, separate code blocks, 16px default type and generous Telugu line spacing. The existing A−/A+ controls, move/resize handles and reset remain available. Exact legacy default sizing upgrades; custom sizes and font preferences are retained. Run `node tests/mentor-readability.cjs` for palette and preference checks; the optional `tests/mentor-browser.cjs` requires a working Playwright Chromium installation.
 
 Java mentor examples now use high-contrast token colors for keywords, types, method names, string and numeric literals, constants, comments and operators. Explicit plain-text output stays neutral, and the original code, wrapping and adjustable font are preserved. Run `node tests/mentor-syntax.cjs` for token, text-preservation and contrast checks.
+
+- [Day 023](career/day-023/README.md)

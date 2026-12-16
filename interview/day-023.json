@@ -1,0 +1,126 @@
+[
+  {
+    "id": 469,
+    "code": "Q0469",
+    "question": "What's the use of the reduce() method in Streams?",
+    "answer": "reduce combines stream elements into one result with an associative operation and, in the identity overload, a neutral starting value. For a sequential LongStream of nonnegative counts, reduce(0L, Math::addExact) adds each value to the running total and rejects an unrepresentable long sum. Empty input returns the identity. The verified fixture widens int counts before addition, producing 2147483648. A reduction without an identity can return an Optional/OptionalLong to express emptiness; do not assume arbitrary signed checked arithmetic is safe under parallel regrouping.",
+    "day": 23,
+    "step": 368,
+    "action": "D023-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java"
+  },
+  {
+    "id": 765,
+    "code": "Q0765",
+    "question": "You are given a list containing employee salaries. Count how many salaries are greater than 10,000.",
+    "answer": "For a List<Integer> containing salaries, salaries.stream().filter(s -> s > 10000).count() counts qualifying salary entries and returns long, excluding exactly 10000. If salaries are stored as double or decimal values, use their appropriate numeric comparison. This is a record-count terminal, not the sum of salaries. The survey report verifies the analogous filter-then-count pattern: matching records=2, total matching images=30.",
+    "day": 23,
+    "step": 373,
+    "action": "D023-A09",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java"
+  },
+  {
+    "id": 795,
+    "code": "Q0795",
+    "question": "Given a List of Integers, find the Maximum Value using Stream API.",
+    "answer": "Use numbers.stream().mapToInt(Integer::intValue).max() to get OptionalInt from a List<Integer>. Check presence or handle an empty list explicitly (do not use zero to mean absence). For the project selected survey image counts 10 and 20, maximum is 20; the empty summary has no maximum. The primitive stream avoids wrapper results for this operation.",
+    "day": 23,
+    "step": 374,
+    "action": "D023-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java"
+  },
+  {
+    "id": 797,
+    "code": "Q0797",
+    "question": "Given Employee Salaries, calculate the Average Salary using Stream API.",
+    "answer": "For a List<Double> of salary measurements, salaries.stream().mapToDouble(Double::doubleValue).average() returns OptionalDouble; empty input has no average. For integral amounts use mapToLong or mapToInt as appropriate. A DoubleStream average is an approximate floating mean, not an exact financial decimal calculation. The verified survey example uses a DoubleStream average of per-survey ratios and distinguishes it from total bytes divided by total images.",
+    "day": 23,
+    "step": 375,
+    "action": "D023-A11",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java"
+  },
+  {
+    "id": 766,
+    "code": "Q0766",
+    "question": "You are given integers and you have to print the sum of those integers using Stream API.",
+    "answer": "For int[] numbers use Arrays.stream(numbers).asLongStream().reduce(0L, Math::addExact); for List<Integer> use numbers.stream().mapToLong(Integer::longValue).reduce(0L, Math::addExact). The identity means an empty input totals zero; widen before addition because an int sum wraps before any cast. For general signed values checked addition can reject an overflowing intermediate sum; use arbitrary precision if required. Verified list [3,1,4,2,5] gives 15. Print the returned total if requested.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java",
+    "answerGroup": 766
+  },
+  {
+    "id": 773,
+    "code": "Q0773",
+    "question": "Print the sum of all the numbers using Stream API.",
+    "answer": "For int[] numbers use Arrays.stream(numbers).asLongStream().reduce(0L, Math::addExact); for List<Integer> use numbers.stream().mapToLong(Integer::longValue).reduce(0L, Math::addExact). The identity means an empty input totals zero; widen before addition because an int sum wraps before any cast. For general signed values checked addition can reject an overflowing intermediate sum; use arbitrary precision if required. Verified list [3,1,4,2,5] gives 15. Print the returned total if requested.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java",
+    "answerGroup": 766
+  },
+  {
+    "id": 788,
+    "code": "Q0788",
+    "question": "Given a List of Integers, calculate the sum of all elements using Stream API.",
+    "answer": "For int[] numbers use Arrays.stream(numbers).asLongStream().reduce(0L, Math::addExact); for List<Integer> use numbers.stream().mapToLong(Integer::longValue).reduce(0L, Math::addExact). The identity means an empty input totals zero; widen before addition because an int sum wraps before any cast. For general signed values checked addition can reject an overflowing intermediate sum; use arbitrary precision if required. Verified list [3,1,4,2,5] gives 15. Print the returned total if requested.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java",
+    "answerGroup": 766
+  },
+  {
+    "id": 767,
+    "code": "Q0767",
+    "question": "Now you are given a List instead of an array. How would you solve it?",
+    "answer": "For List<Integer> obtain a Stream<Integer> with list.stream(), then mapToLong(Integer::longValue) to unbox and widen each integer, and reduce(0L, Math::addExact) to calculate an exact checked long total. The verified input [3,1,4,2,5] returns 15. For an int[] use Arrays.stream(array).asLongStream() instead; a List is not an array.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java"
+  },
+  {
+    "id": 774,
+    "code": "Q0774",
+    "question": "You are given a list of integers. Return the sum of all odd numbers from the list using Stream API.",
+    "answer": "Use numbers.stream().filter(n -> n % 2 != 0).mapToLong(Integer::longValue).reduce(0L, Math::addExact). Remainder not equal to zero detects positive and negative odd values. Widen before summing; the tested list [3,1,4,2,5] has odd sum 9. For signed values, checked addition rejects overflow of an intermediate result.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java"
+  },
+  {
+    "id": 775,
+    "code": "Q0775",
+    "question": "How would you modify the solution to calculate the sum of squares of all odd numbers?",
+    "answer": "After filtering odd values, project their squares: numbers.stream().filter(n -> n % 2 != 0).mapToLong(n -> (long) n * n).reduce(0L, Math::addExact). Cast one operand before multiplication so int multiplication does not overflow first; long total can still overflow, which checked reduce rejects. Verified values 3,1,5 yield 9+1+25=35.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java"
+  },
+  {
+    "id": 793,
+    "code": "Q0793",
+    "question": "Given a List of Integers, calculate the sum of only the Even Numbers using Stream API.",
+    "answer": "Use numbers.stream().filter(n -> n % 2 == 0).mapToLong(Integer::longValue).reduce(0L, Math::addExact). The predicate retains even values including zero and negative even values. Empty matches return the identity zero. The reference list [3,1,4,2,5] has even values 4 and 2, sum 6; the test uses bounded LongStream.sum for this small fixture.",
+    "day": 23,
+    "step": 380,
+    "action": "D023-A16",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java"
+  }
+]

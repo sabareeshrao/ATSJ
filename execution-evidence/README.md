@@ -79,3 +79,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 022
 
 14 observed Linux command responses. Consumed-stream runtime failure and fresh-pipeline correction, concrete lazy trace, stream review/loop parity, 34 new assertions (347 total), four JAR launches and 42 production classes verified. [Actual outputs](../career/day-022/VERIFICATION.md).
+
+## Day 023
+
+15 observed Linux command responses. Both primitive overflow failures reproduced, checked reduction fixed, matching counts and weighted reporting verified. 41 new checks (388 total), five JAR launches, exact45 production classes. [Actual outputs](../career/day-023/VERIFICATION.md).

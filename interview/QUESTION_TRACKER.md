@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 211 introduced, 2097 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 222 introduced, 2086 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -345,3 +345,19 @@ Shared answer: Q2099/Q2100.
 | Q0776 | You are given an array or ArrayList. Sort it in both ascending and descending order using Stream API. | 358 | Introduced; practice pending |
 | Q0780 | Given a List of Numbers, find the Top Three Highest Numbers using Stream API. | 358 | Introduced; practice pending |
 | Q0794 | Given an Array of Numbers, filter the Even Numbers, double them, and collect the result into a List using Stream API. | 358 | Introduced; practice pending |
+
+## Day 023
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0469 | What's the use of the reduce() method in Streams? | 368 | Introduced; practice pending |
+| Q0765 | You are given a list containing employee salaries. Count how many salaries are greater than 10,000. | 373 | Introduced; practice pending |
+| Q0795 | Given a List of Integers, find the Maximum Value using Stream API. | 374 | Introduced; practice pending |
+| Q0797 | Given Employee Salaries, calculate the Average Salary using Stream API. | 375 | Introduced; practice pending |
+| Q0766 | You are given integers and you have to print the sum of those integers using Stream API. | 380 | Introduced; practice pending |
+| Q0767 | Now you are given a List instead of an array. How would you solve it? | 380 | Introduced; practice pending |
+| Q0773 | Print the sum of all the numbers using Stream API. | 380 | Introduced; practice pending |
+| Q0774 | You are given a list of integers. Return the sum of all odd numbers from the list using Stream API. | 380 | Introduced; practice pending |
+| Q0775 | How would you modify the solution to calculate the sum of squares of all odd numbers? | 380 | Introduced; practice pending |
+| Q0788 | Given a List of Integers, calculate the sum of all elements using Stream API. | 380 | Introduced; practice pending |
+| Q0793 | Given a List of Integers, calculate the sum of only the Even Numbers using Stream API. | 380 | Introduced; practice pending |

@@ -2910,5 +2910,181 @@
     "path": "career/day-022/03-handover.md",
     "day": 22,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define record, image and byte totals with explicit empty and overflow contracts",
+    "step": 365,
+    "path": "career/day-023/01-contract.md",
+    "day": 23,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write a deliberately unsafe IntStream and LongStream sum probe",
+    "step": 366,
+    "path": "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java",
+    "day": 23,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute unsafe primitive sums and reproduce both overflow failures",
+    "step": 367,
+    "path": "career/day-023/setup/01-overflow-fail.sh",
+    "day": 23,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Widen primitive image counts before an exact long reduction",
+    "step": 368,
+    "path": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java",
+    "day": 23,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Replace byte sum with checked addition and assert rejection at the long boundary",
+    "step": 369,
+    "path": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java",
+    "day": 23,
+    "time": "10:25"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify widened image total and explicit long overflow rejection",
+    "step": 370,
+    "path": "career/day-023/setup/02-overflow-fixed.sh",
+    "day": 23,
+    "time": "10:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define an immutable typed summary with optional primitive measurements",
+    "step": 371,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java",
+    "day": 23,
+    "time": "11:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate and materialize matching surveys once before multiple measurements",
+    "step": 372,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java",
+    "day": 23,
+    "time": "11:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Count matching records and compute checked image and byte totals",
+    "step": 373,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java",
+    "day": 23,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Calculate minimum, maximum and average image counts without inventing empty values",
+    "step": 374,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java",
+    "day": 23,
+    "time": "13:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Distinguish DoubleStream mean from weighted bytes-per-image ratio",
+    "step": 375,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java",
+    "day": 23,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Format optional integer and double measurements for the console",
+    "step": 376,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java",
+    "day": 23,
+    "time": "14:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Run full, filtered and empty summaries against the manifest and compare a loop",
+    "step": 377,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java",
+    "day": 23,
+    "time": "14:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute real manifest summaries and inspect record count versus image count",
+    "step": 378,
+    "path": "career/day-023/setup/03-numeric-demo.sh",
+    "day": 23,
+    "time": "14:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test exact totals, extrema, distinct means, one predicate pass and empty results",
+    "step": 379,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java",
+    "day": 23,
+    "time": "15:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify overflow boundaries, validation, arithmetic practice and actual manifest consistency",
+    "step": 380,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java",
+    "day": 23,
+    "time": "15:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register numeric review tests in the existing build and package gate",
+    "step": 381,
+    "path": "career/project/Makefile",
+    "day": 23,
+    "time": "15:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the focused numeric review regression suite",
+    "step": 382,
+    "path": "career/day-023/setup/04-numeric-tests.sh",
+    "day": 23,
+    "time": "15:50"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean regression and rebuild the production-only executable JAR",
+    "step": 383,
+    "path": "career/day-023/setup/05-package-regression.sh",
+    "day": 23,
+    "time": "16:05"
+  },
+  {
+    "app": "Bash",
+    "title": "Launch all five JAR entry points and verify exact class membership",
+    "step": 384,
+    "path": "career/day-023/setup/06-artifact-launch.sh",
+    "day": 23,
+    "time": "16:25"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice primitive stream reductions, overflow and denominator choice independently",
+    "step": 385,
+    "path": "career/day-023/02-practice.md",
+    "day": 23,
+    "time": "16:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover verified numeric metrics and prepare grouped stream reductions",
+    "step": 386,
+    "path": "career/day-023/03-handover.md",
+    "day": 23,
+    "time": "17:00"
   }
 ]

@@ -8,3 +8,7 @@
 - Floating mentor only: near-black #101010 body, #f1f1f1 high-contrast text, larger type, increased Telugu line height, distinct code/inline styling and scroll containment. Existing editor themes, drag/resize/reset controls and persistent custom preferences preserved. Exact legacy default sizing/font migrates to new 520px × 340px maximum default and 16px font; viewport clamping applies.
 - Ran dependency-free node tests/mentor-readability.cjs: prose 16.85:1, code 16.94:1, inline 12.07:1, metadata 10.35:1 contrast; desktop/narrow viewport preference calculations, exact legacy-default migration, custom 19px preference retention and control bindings passed. These are CSS/source checks, not live visual rendering.
 - Optional browser check tests/mentor-browser.cjs included. Local launch could not start because Chromium launcher points to missing /usr/lib/chromium/chromium. Native Windows/IDE not executed. Browser rendering is not claimed in this audit.
+
+## Day 023 preflight re-audit
+
+Latest main dbbc58ae9517e9197b54ff6a93a164312be1b250 confirmed. Fifteen key local file hashes match remote main, including color renderer, index, lesson/replay registries, Makefile and rules. 364-step navigation/communications/bug checks, 562 snippet syntax checks, readability checks and clean package (347 assertions plus separate parser probe) passed. All four prior JAR launches succeeded; exact42 production classes. No outstanding Day22 acceptance item.

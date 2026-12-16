@@ -24,10 +24,11 @@
 | 020 | Published | Comparable, Comparator and safe sorted review views | 20 | 303–322 | 14 | Not assessed |
 | 021 | Published | Lambda expressions and reusable predicate-based filtering | 21 | 323–343 | 14 | Not assessed |
 | 022 | Published | Java Stream API foundations and lazy intermediate operations | 21 | 344–364 | 18 | Not assessed |
-| 023 | Planned | Primitive streams and numeric reductions | — | — | — | Not started |
-| 024–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 023 | Published | Primitive streams and numeric reductions | 22 | 365–386 | 11 | Not assessed |
+| 024 | Planned | Collectors and grouped stream reductions | — | — | — | Not started |
+| 025–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 22. Original questions: 2308. Introduced: 211. Unmapped: 2097. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 23. Original questions: 2308. Introduced: 222. Unmapped: 2086. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -57,6 +58,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 020 | 4 | 2 | 1 | 7 |
 | 021 | 4 | 2 | 1 | 7 |
 | 022 | 4 | 2 | 1 | 7 |
+| 023 | 4 | 2 | 1 | 7 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -68,7 +70,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 364 substantive actions / 364 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 386 substantive actions / 386 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -101,3 +103,5 @@ The first 112 replay events were consolidated into 56 substantive actions. Curre
 [Day 021](career/day-021/README.md) · [Actual execution evidence](career/day-021/VERIFICATION.md).
 
 [Day 022](career/day-022/README.md) · [Actual execution evidence](career/day-022/VERIFICATION.md).
+
+[Day 023](career/day-023/README.md) · [Actual execution evidence](career/day-023/VERIFICATION.md).

@@ -71,3 +71,6 @@ PACKAGED_TESTS += com.atsj.survey.service.FilteredViewsTest
 
 # Day 022 — stream review and lifecycle regression main.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyStreamReviewTest
+
+# Day 023 — primitive stream reductions and overflow-safe numeric reporting.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyNumericReviewTest

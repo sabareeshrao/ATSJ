@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-022",
+  "revision": "atsj-career-023",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -96,7 +96,12 @@ window.DEEPRESEARCH_DATA={
     "Stream diagnostics": "#e0ab8b",
     "Stream implementation": "#d9a7bc",
     "Stream integration": "#b5a4dd",
-    "Stream verification": "#b7d99e"
+    "Stream verification": "#b7d99e",
+    "Numeric design": "#84c1b5",
+    "Primitive diagnostics": "#e0ab8b",
+    "Numeric implementation": "#9ec5eb",
+    "Numeric integration": "#bba8dc",
+    "Numeric verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -194,7 +199,12 @@ window.DEEPRESEARCH_DATA={
     "Stream diagnostics": "Reproduce consumed stream and verify fresh pipeline",
     "Stream implementation": "Fresh matching and ranked streams, projection and search",
     "Stream integration": "Stream review pages and imperative parity",
-    "Stream verification": "Stream boundaries, short circuit, and actual regression checks"
+    "Stream verification": "Stream boundaries, short circuit, and actual regression checks",
+    "Numeric design": "Numeric report contract and independent application",
+    "Primitive diagnostics": "Primitive sum overflow and exact reduction diagnostics",
+    "Numeric implementation": "Immutable summary, primitive projections and weighted metrics",
+    "Numeric integration": "Presentation, manifest summary and loop parity",
+    "Numeric verification": "Numeric boundary assertions and real artifact results"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4425,6 +4435,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 022 · 15:20",
           "status": "Development action",
           "lessonId": "D022-A16"
+        },
+        {
+          "start": 75,
+          "end": 76,
+          "name": "Register numeric review tests in the existing build and package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register numeric review tests in the existing build and package gate",
+          "anchor": "Day 023 · 15:40",
+          "status": "Development action",
+          "lessonId": "D023-A17"
         }
       ]
     },
@@ -6046,6 +6067,327 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D022-A21"
         }
       ]
+    },
+    "career/day-023/01-contract.md": {
+      "primary": "Numeric design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Define record, image and byte totals with explicit empty and overflow contracts",
+          "domain": "Numeric design",
+          "kind": "declaration",
+          "comment": "Define record, image and byte totals with explicit empty and overflow contracts",
+          "anchor": "Day 023 · 09:00",
+          "status": "Development action",
+          "lessonId": "D023-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java": {
+      "primary": "Primitive diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Write a deliberately unsafe IntStream and LongStream sum probe",
+          "domain": "Primitive diagnostics",
+          "kind": "declaration",
+          "comment": "Write a deliberately unsafe IntStream and LongStream sum probe",
+          "anchor": "Day 023 · 09:20",
+          "status": "Development action",
+          "lessonId": "D023-A02"
+        }
+      ]
+    },
+    "career/day-023/setup/01-overflow-fail.sh": {
+      "primary": "Primitive diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute unsafe primitive sums and reproduce both overflow failures",
+          "domain": "Primitive diagnostics",
+          "kind": "declaration",
+          "comment": "Execute unsafe primitive sums and reproduce both overflow failures",
+          "anchor": "Day 023 · 09:40",
+          "status": "Development action",
+          "lessonId": "D023-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java": {
+      "primary": "Primitive diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Widen primitive image counts before an exact long reduction",
+          "domain": "Primitive diagnostics",
+          "kind": "declaration",
+          "comment": "Widen primitive image counts before an exact long reduction",
+          "anchor": "Day 023 · 10:00",
+          "status": "Development action",
+          "lessonId": "D023-A04"
+        },
+        {
+          "start": 8,
+          "end": 27,
+          "name": "Replace byte sum with checked addition and assert rejection at the long boundary",
+          "domain": "Primitive diagnostics",
+          "kind": "declaration",
+          "comment": "Replace byte sum with checked addition and assert rejection at the long boundary",
+          "anchor": "Day 023 · 10:25",
+          "status": "Development action",
+          "lessonId": "D023-A05"
+        }
+      ]
+    },
+    "career/day-023/setup/02-overflow-fixed.sh": {
+      "primary": "Primitive diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify widened image total and explicit long overflow rejection",
+          "domain": "Primitive diagnostics",
+          "kind": "declaration",
+          "comment": "Verify widened image total and explicit long overflow rejection",
+          "anchor": "Day 023 · 10:50",
+          "status": "Development action",
+          "lessonId": "D023-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java": {
+      "primary": "Numeric implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Define an immutable typed summary with optional primitive measurements",
+          "domain": "Numeric implementation",
+          "kind": "declaration",
+          "comment": "Define an immutable typed summary with optional primitive measurements",
+          "anchor": "Day 023 · 11:10",
+          "status": "Development action",
+          "lessonId": "D023-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java": {
+      "primary": "Numeric implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Validate and materialize matching surveys once before multiple measurements",
+          "domain": "Numeric implementation",
+          "kind": "declaration",
+          "comment": "Validate and materialize matching surveys once before multiple measurements",
+          "anchor": "Day 023 · 11:35",
+          "status": "Development action",
+          "lessonId": "D023-A08"
+        },
+        {
+          "start": 19,
+          "end": 26,
+          "name": "Count matching records and compute checked image and byte totals",
+          "domain": "Numeric implementation",
+          "kind": "declaration",
+          "comment": "Count matching records and compute checked image and byte totals",
+          "anchor": "Day 023 · 13:00",
+          "status": "Development action",
+          "lessonId": "D023-A09"
+        },
+        {
+          "start": 28,
+          "end": 30,
+          "name": "Calculate minimum, maximum and average image counts without inventing empty values",
+          "domain": "Numeric implementation",
+          "kind": "declaration",
+          "comment": "Calculate minimum, maximum and average image counts without inventing empty values",
+          "anchor": "Day 023 · 13:20",
+          "status": "Development action",
+          "lessonId": "D023-A10"
+        },
+        {
+          "start": 31,
+          "end": 36,
+          "name": "Distinguish DoubleStream mean from weighted bytes-per-image ratio",
+          "domain": "Numeric implementation",
+          "kind": "declaration",
+          "comment": "Distinguish DoubleStream mean from weighted bytes-per-image ratio",
+          "anchor": "Day 023 · 13:40",
+          "status": "Development action",
+          "lessonId": "D023-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java": {
+      "primary": "Numeric integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Format optional integer and double measurements for the console",
+          "domain": "Numeric integration",
+          "kind": "declaration",
+          "comment": "Format optional integer and double measurements for the console",
+          "anchor": "Day 023 · 14:00",
+          "status": "Development action",
+          "lessonId": "D023-A12"
+        },
+        {
+          "start": 36,
+          "end": 61,
+          "name": "Run full, filtered and empty summaries against the manifest and compare a loop",
+          "domain": "Numeric integration",
+          "kind": "declaration",
+          "comment": "Run full, filtered and empty summaries against the manifest and compare a loop",
+          "anchor": "Day 023 · 14:20",
+          "status": "Development action",
+          "lessonId": "D023-A13"
+        }
+      ]
+    },
+    "career/day-023/setup/03-numeric-demo.sh": {
+      "primary": "Numeric verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute real manifest summaries and inspect record count versus image count",
+          "domain": "Numeric verification",
+          "kind": "declaration",
+          "comment": "Execute real manifest summaries and inspect record count versus image count",
+          "anchor": "Day 023 · 14:40",
+          "status": "Development action",
+          "lessonId": "D023-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java": {
+      "primary": "Numeric verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 72,
+          "name": "Test exact totals, extrema, distinct means, one predicate pass and empty results",
+          "domain": "Numeric verification",
+          "kind": "declaration",
+          "comment": "Test exact totals, extrema, distinct means, one predicate pass and empty results",
+          "anchor": "Day 023 · 15:00",
+          "status": "Development action",
+          "lessonId": "D023-A15"
+        },
+        {
+          "start": 74,
+          "end": 122,
+          "name": "Verify overflow boundaries, validation, arithmetic practice and actual manifest consistency",
+          "domain": "Numeric verification",
+          "kind": "declaration",
+          "comment": "Verify overflow boundaries, validation, arithmetic practice and actual manifest consistency",
+          "anchor": "Day 023 · 15:20",
+          "status": "Development action",
+          "lessonId": "D023-A16"
+        }
+      ]
+    },
+    "career/day-023/setup/04-numeric-tests.sh": {
+      "primary": "Numeric verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Execute the focused numeric review regression suite",
+          "domain": "Numeric verification",
+          "kind": "declaration",
+          "comment": "Execute the focused numeric review regression suite",
+          "anchor": "Day 023 · 15:50",
+          "status": "Development action",
+          "lessonId": "D023-A18"
+        }
+      ]
+    },
+    "career/day-023/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean regression and rebuild the production-only executable JAR",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean regression and rebuild the production-only executable JAR",
+          "anchor": "Day 023 · 16:05",
+          "status": "Development action",
+          "lessonId": "D023-A19"
+        }
+      ]
+    },
+    "career/day-023/setup/06-artifact-launch.sh": {
+      "primary": "Numeric verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Launch all five JAR entry points and verify exact class membership",
+          "domain": "Numeric verification",
+          "kind": "declaration",
+          "comment": "Launch all five JAR entry points and verify exact class membership",
+          "anchor": "Day 023 · 16:25",
+          "status": "Development action",
+          "lessonId": "D023-A20"
+        }
+      ]
+    },
+    "career/day-023/02-practice.md": {
+      "primary": "Numeric design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice primitive stream reductions, overflow and denominator choice independently",
+          "domain": "Numeric design",
+          "kind": "declaration",
+          "comment": "Practice primitive stream reductions, overflow and denominator choice independently",
+          "anchor": "Day 023 · 16:40",
+          "status": "Development action",
+          "lessonId": "D023-A21"
+        }
+      ]
+    },
+    "career/day-023/03-handover.md": {
+      "primary": "Numeric design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover verified numeric metrics and prepare grouped stream reductions",
+          "domain": "Numeric design",
+          "kind": "declaration",
+          "comment": "Handover verified numeric metrics and prepare grouped stream reductions",
+          "anchor": "Day 023 · 17:00",
+          "status": "Development action",
+          "lessonId": "D023-A22"
+        }
+      ]
     }
   },
   "sections": [
@@ -6255,6 +6597,17 @@ window.DEEPRESEARCH_DATA={
         "Stream implementation",
         "Stream integration",
         "Stream verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 023",
+      [
+        "Numeric design",
+        "Primitive diagnostics",
+        "Numeric implementation",
+        "Numeric integration",
+        "Numeric verification",
         "Build integration"
       ]
     ]
@@ -6732,6 +7085,33 @@ window.DEEPRESEARCH_DATA={
         "career/day-022/setup/06-artifact-launch.sh#L1-L5",
         "career/day-022/02-practice.md#L1-L6",
         "career/day-022/03-handover.md#L1-L7"
+      ]
+    },
+    {
+      "name": "Day 023 · Primitive streams and numeric reductions",
+      "ids": [
+        "career/day-023/01-contract.md#L1-L8",
+        "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java#L1-L14",
+        "career/day-023/setup/01-overflow-fail.sh#L1-L3",
+        "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L1-L6",
+        "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L8-L27",
+        "career/day-023/setup/02-overflow-fixed.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java#L1-L38",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L1-L17",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L19-L26",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L28-L30",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L31-L36",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L1-L34",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L36-L61",
+        "career/day-023/setup/03-numeric-demo.sh#L1-L2",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L1-L72",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L74-L122",
+        "career/project/Makefile#L75-L76",
+        "career/day-023/setup/04-numeric-tests.sh#L1-L1",
+        "career/day-023/setup/05-package-regression.sh#L1-L1",
+        "career/day-023/setup/06-artifact-launch.sh#L1-L6",
+        "career/day-023/02-practice.md#L1-L5",
+        "career/day-023/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -9276,6 +9656,160 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-022/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-023/01-contract.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/03-handover.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/01-contract.md#L1-L8"
+    },
+    {
+      "to": "career/day-023/setup/01-overflow-fail.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/setup/01-overflow-fail.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L8-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L1-L6"
+    },
+    {
+      "to": "career/day-023/setup/02-overflow-fixed.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L8-L27"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/setup/02-overflow-fixed.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java#L1-L38"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L19-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L1-L17"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L28-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L19-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L31-L36",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L28-L30"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L31-L36"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L36-L61",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L1-L34"
+    },
+    {
+      "to": "career/day-023/setup/03-numeric-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L36-L61"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L1-L72",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/setup/03-numeric-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L74-L122",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L1-L72"
+    },
+    {
+      "to": "career/project/Makefile#L75-L76",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L74-L122"
+    },
+    {
+      "to": "career/day-023/setup/04-numeric-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L75-L76"
+    },
+    {
+      "to": "career/day-023/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/setup/04-numeric-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-023/setup/06-artifact-launch.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-023/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/setup/06-artifact-launch.sh#L1-L6"
+    },
+    {
+      "to": "career/day-023/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -9642,7 +10176,29 @@ window.DEEPRESEARCH_DATA={
     "career/day-022/setup/05-package-regression.sh#L1-L1",
     "career/day-022/setup/06-artifact-launch.sh#L1-L5",
     "career/day-022/02-practice.md#L1-L6",
-    "career/day-022/03-handover.md#L1-L7"
+    "career/day-022/03-handover.md#L1-L7",
+    "career/day-023/01-contract.md#L1-L8",
+    "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java#L1-L14",
+    "career/day-023/setup/01-overflow-fail.sh#L1-L3",
+    "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L1-L6",
+    "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L8-L27",
+    "career/day-023/setup/02-overflow-fixed.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java#L1-L38",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L1-L17",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L19-L26",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L28-L30",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L31-L36",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L1-L34",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L36-L61",
+    "career/day-023/setup/03-numeric-demo.sh#L1-L2",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L1-L72",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L74-L122",
+    "career/project/Makefile#L75-L76",
+    "career/day-023/setup/04-numeric-tests.sh#L1-L1",
+    "career/day-023/setup/05-package-regression.sh#L1-L1",
+    "career/day-023/setup/06-artifact-launch.sh#L1-L6",
+    "career/day-023/02-practice.md#L1-L5",
+    "career/day-023/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -9877,9 +10433,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 306,
-    "blocks": 364,
-    "steps": 364,
+    "files": 321,
+    "blocks": 386,
+    "steps": 386,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -11702,6 +12258,116 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 022 · Handover stream review and prepare primitive stream reductions",
       "startStep": 364,
       "id": "career/day-022/03-handover.md#L1-L7"
+    },
+    {
+      "title": "Day 023 · Define record, image and byte totals with explicit empty and overflow contracts",
+      "startStep": 365,
+      "id": "career/day-023/01-contract.md#L1-L8"
+    },
+    {
+      "title": "Day 023 · Write a deliberately unsafe IntStream and LongStream sum probe",
+      "startStep": 366,
+      "id": "career/project/packaged/fixtures/numeric/PrimitiveTotalsBrokenProbe.java#L1-L14"
+    },
+    {
+      "title": "Day 023 · Execute unsafe primitive sums and reproduce both overflow failures",
+      "startStep": 367,
+      "id": "career/day-023/setup/01-overflow-fail.sh#L1-L3"
+    },
+    {
+      "title": "Day 023 · Widen primitive image counts before an exact long reduction",
+      "startStep": 368,
+      "id": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L1-L6"
+    },
+    {
+      "title": "Day 023 · Replace byte sum with checked addition and assert rejection at the long boundary",
+      "startStep": 369,
+      "id": "career/project/packaged/fixtures/numeric/PrimitiveTotalsProbe.java#L8-L27"
+    },
+    {
+      "title": "Day 023 · Verify widened image total and explicit long overflow rejection",
+      "startStep": 370,
+      "id": "career/day-023/setup/02-overflow-fixed.sh#L1-L2"
+    },
+    {
+      "title": "Day 023 · Define an immutable typed summary with optional primitive measurements",
+      "startStep": 371,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericSummary.java#L1-L38"
+    },
+    {
+      "title": "Day 023 · Validate and materialize matching surveys once before multiple measurements",
+      "startStep": 372,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L1-L17"
+    },
+    {
+      "title": "Day 023 · Count matching records and compute checked image and byte totals",
+      "startStep": 373,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L19-L26"
+    },
+    {
+      "title": "Day 023 · Calculate minimum, maximum and average image counts without inventing empty values",
+      "startStep": 374,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L28-L30"
+    },
+    {
+      "title": "Day 023 · Distinguish DoubleStream mean from weighted bytes-per-image ratio",
+      "startStep": 375,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyNumericReview.java#L31-L36"
+    },
+    {
+      "title": "Day 023 · Format optional integer and double measurements for the console",
+      "startStep": 376,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L1-L34"
+    },
+    {
+      "title": "Day 023 · Run full, filtered and empty summaries against the manifest and compare a loop",
+      "startStep": 377,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/NumericReviewDemo.java#L36-L61"
+    },
+    {
+      "title": "Day 023 · Execute real manifest summaries and inspect record count versus image count",
+      "startStep": 378,
+      "id": "career/day-023/setup/03-numeric-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 023 · Test exact totals, extrema, distinct means, one predicate pass and empty results",
+      "startStep": 379,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L1-L72"
+    },
+    {
+      "title": "Day 023 · Verify overflow boundaries, validation, arithmetic practice and actual manifest consistency",
+      "startStep": 380,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyNumericReviewTest.java#L74-L122"
+    },
+    {
+      "title": "Day 023 · Register numeric review tests in the existing build and package gate",
+      "startStep": 381,
+      "id": "career/project/Makefile#L75-L76"
+    },
+    {
+      "title": "Day 023 · Execute the focused numeric review regression suite",
+      "startStep": 382,
+      "id": "career/day-023/setup/04-numeric-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 023 · Run clean regression and rebuild the production-only executable JAR",
+      "startStep": 383,
+      "id": "career/day-023/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 023 · Launch all five JAR entry points and verify exact class membership",
+      "startStep": 384,
+      "id": "career/day-023/setup/06-artifact-launch.sh#L1-L6"
+    },
+    {
+      "title": "Day 023 · Practice primitive stream reductions, overflow and denominator choice independently",
+      "startStep": 385,
+      "id": "career/day-023/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 023 · Handover verified numeric metrics and prepare grouped stream reductions",
+      "startStep": 386,
+      "id": "career/day-023/03-handover.md#L1-L5"
     }
   ]
 };

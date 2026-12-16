@@ -2179,6 +2179,90 @@
       "body": "Sequential stream lifecycle, lazy intermediate operations, terminal results, projection, short circuit and parity verified. Next: primitive streams and numeric reductions.",
       "to": "Engineering team",
       "relatedAction": "Handover stream review and prepare primitive stream reductions"
+    },
+    {
+      "id": "COM-178",
+      "day": 23,
+      "step": 365,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-023",
+      "body": "Build sequential numeric reporting on the verified survey snapshot. Retain original import and review entry points; ensure repeated metrics describe one selected set.",
+      "to": "Engineering team",
+      "relatedAction": "Define record, image and byte totals with explicit empty and overflow contracts"
+    },
+    {
+      "id": "COM-179",
+      "day": 23,
+      "step": 365,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Clarify numeric contracts and denominator",
+      "body": "Count survey records separately from total images and bytes. Empty totals are zero; extrema/averages absent. Label equal-survey mean separately from per-image weighted ratio.",
+      "to": "Engineering team",
+      "relatedAction": "Define record, image and byte totals with explicit empty and overflow contracts"
+    },
+    {
+      "id": "COM-180",
+      "day": 23,
+      "step": 367,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Silent primitive sum overflow reproduced",
+      "body": "The isolated probe printed negative results for non-negative int and long inputs, then exited 1. Widen image counts before addition and stop on unrepresentable byte totals.",
+      "to": "Engineering team",
+      "relatedAction": "Execute unsafe primitive sums and reproduce both overflow failures"
+    },
+    {
+      "id": "COM-181",
+      "day": 23,
+      "step": 370,
+      "time": "10:50",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Checked reduction verified",
+      "body": "The corrected probe prints 2147483648 images and 42 normal bytes; Long.MAX_VALUE + 1 is explicitly rejected with ArithmeticException. Exit 0. Keep both fixtures outside the archive.",
+      "to": "Engineering team",
+      "relatedAction": "Verify widened image total and explicit long overflow rejection"
+    },
+    {
+      "id": "COM-182",
+      "day": 23,
+      "step": 378,
+      "time": "14:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Manifest metrics agree with imperative loop",
+      "body": "All four accepted records contain 37 images and 370 bytes. The filter selects two records, 30 images and 300 bytes. Empty metrics render <none>; the registry is unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Execute real manifest summaries and inspect record count versus image count"
+    },
+    {
+      "id": "COM-183",
+      "day": 23,
+      "step": 383,
+      "time": "16:05",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Numeric regression gate passed",
+      "body": "41 numeric checks and 347 existing assertions pass, plus the parser probe. Verify all five archive entry points and exact class set.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean regression and rebuild the production-only executable JAR"
+    },
+    {
+      "id": "COM-184",
+      "day": 23,
+      "step": 386,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 023 handover — ATSJ-023",
+      "body": "Checked primitive reductions, optional measurements and weighted ratios verified. Next: collectors and grouped reductions based on actual domain attributes.",
+      "to": "Engineering team",
+      "relatedAction": "Handover verified numeric metrics and prepare grouped stream reductions"
     }
   ],
   "defects": [
@@ -2389,6 +2473,14 @@
       "opened": 347,
       "verifiedAt": 349,
       "proof": "Initial probe compiles, first terminal prints IMG-4; second terminal throws stream has already been operated upon or closed, exit 1. Rebuild via selection(source); same run exits 0 with All=[IMG-4, IMG-20, IMG-10]."
+    },
+    {
+      "id": "BUG-023-A",
+      "title": "Primitive sum silently wraps nonnegative totals",
+      "day": 23,
+      "opened": 367,
+      "verifiedAt": 370,
+      "proof": "Broken probe printed IntStream sum=-2147483648 and LongStream sum=-9223372036854775808 then AssertionError, exit 1. Corrected probe widens before reduction, prints 2147483648 and 42, rejects long overflow with ArithmeticException, exit 0."
     }
   ]
 }
