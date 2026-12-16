@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 236 introduced, 2072 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 243 introduced, 2065 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -395,3 +395,15 @@ Shared answer: Q2099/Q2100.
 | Q2263 | Can a record declare additional methods and constructors? | 460 | Introduced; practice pending |
 | Q2264 | What restrictions apply to record instance fields? | 460 | Introduced; practice pending |
 | Q0229 | You need to design an immutable class that contains a mutable object such as a List. How would you design it? | 462 | Introduced; practice pending |
+
+## Day 028
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2265 | What is a sealed class or sealed interface? | 478 | Introduced; practice pending |
+| Q2266 | What are permits, final, sealed, and non-sealed in a sealed hierarchy? | 482 | Introduced; practice pending |
+| Q2260 | How does pattern matching for switch reduce explicit casts? | 486 | Introduced; practice pending |
+| Q2267 | How can sealed types improve exhaustive switch handling? | 486 | Introduced; practice pending |
+| Q2270 | What are record patterns? | 486 | Introduced; practice pending |
+| Q2259 | What is pattern matching for instanceof? | 487 | Introduced; practice pending |
+| Q0504 | Are you aware of recent Java updates such as Records and Sealed Classes? | 488 | Introduced; practice pending |

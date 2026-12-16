@@ -86,3 +86,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyOptionalReviewTest
 
 # Day 027 — record value contracts, defensive ownership and typed review projections.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyRecordReviewTest
+
+# Day 028 — sealed outcome dispatch, selection parity and failure propagation.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyOutcomeReviewTest

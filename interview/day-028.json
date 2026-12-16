@@ -1,0 +1,79 @@
+[
+  {
+    "id": 2265,
+    "code": "Q2265",
+    "question": "What is a sealed class or sealed interface?",
+    "answer": "A sealed class or interface restricts which types may directly extend or implement it. The permits clause declares the allowed direct subtypes; direct subclasses or implementing classes must close, further restrict or reopen their branch. Sealed types were finalized in Java 17. SurveyReviewOutcome permits only Preferred, Fallback and NoEligible records, making the result alternatives explicit. A sealed restriction is distinct from access control and does not automatically make every subtype immutable.",
+    "day": 28,
+    "step": 478,
+    "action": "D028-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java"
+  },
+  {
+    "id": 2266,
+    "code": "Q2266",
+    "question": "What are permits, final, sealed, and non-sealed in a sealed hierarchy?",
+    "answer": "permits identifies the allowed direct subtypes of a sealed type (it may be inferred for permitted types declared in the same compilation unit). A final class cannot be subclassed; a sealed subtype restricts its own direct descendants; a non-sealed subtype reopens extension under that branch. Records are implicitly final. The unauthorized fixture fails because its class is not permitted; SealedExtensionProbe succeeds with the permitted Preferred record, final ClosedRoute and LocalRoute extending non-sealed OpenRoute.",
+    "day": 28,
+    "step": 482,
+    "action": "D028-A06",
+    "status": "introduced",
+    "evidence": "career/day-028/setup/02-permitted-branches.sh"
+  },
+  {
+    "id": 2260,
+    "code": "Q2260",
+    "question": "How does pattern matching for switch reduce explicit casts?",
+    "answer": "Pattern matching for switch (finalized in Java 21) allows cases to both test a type and bind a variable, and record patterns can extract components. This eliminates the separate chains of instanceof checks and explicit casts. SurveyOutcomeReview.describe uses cases for Preferred, Fallback and NoEligible, destructuring nested SurveyReviewValue components. Order and dominance matter; null is not silently a normal result here because requireNonNull explicitly rejects it.",
+    "day": 28,
+    "step": 486,
+    "action": "D028-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java"
+  },
+  {
+    "id": 2267,
+    "code": "Q2267",
+    "question": "How can sealed types improve exhaustive switch handling?",
+    "answer": "When a switch expression covers a sealed type, the compiler can prove exhaustiveness from its permitted hierarchy and the case coverage. Omitting NoEligible from IncompleteOutcomeSwitch produces the actual diagnostic that the switch expression does not cover all possible input values. The corrected switch lists all three variants with no default. If a permitted alternative is added, recompilation can expose missing handling; a catch-all default can obscure that issue. Null still needs its own policy.",
+    "day": 28,
+    "step": 486,
+    "action": "D028-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java"
+  },
+  {
+    "id": 2270,
+    "code": "Q2270",
+    "question": "What are record patterns?",
+    "answer": "Record patterns, finalized in Java 21, destructure a record through its components and bind variables instead of explicitly calling each accessor. Patterns can nest: case Preferred(SurveyReviewValue(var id, var images, var bytes)) extracts the three scalar components from the payload. Record patterns apply in switch and instanceof contexts, match the record type and component patterns, and do not make arbitrary objects immutable. The dispatch probe verifies all extracted values.",
+    "day": 28,
+    "step": 486,
+    "action": "D028-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java"
+  },
+  {
+    "id": 2259,
+    "code": "Q2259",
+    "question": "What is pattern matching for instanceof?",
+    "answer": "Pattern matching for instanceof tests a type and introduces a typed variable that is in scope where the match is known to hold. For example, if (result instanceof Preferred preferred) lets the branch call preferred.value() without a separate cast. A null result does not match. The probe prints Bound preferred ID=SUR-1602 only for the Preferred result. Unlike a full exhaustive switch, this single test does not cover every outcome.",
+    "day": 28,
+    "step": 487,
+    "action": "D028-A11",
+    "status": "introduced",
+    "evidence": "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java"
+  },
+  {
+    "id": 504,
+    "code": "Q0504",
+    "question": "Are you aware of recent Java updates such as Records and Sealed Classes?",
+    "answer": "Modern Java includes records (finalized in Java 16) for concise value carriers and sealed types (finalized in Java 17) to restrict direct subtypes. They complement each other: Day 27 SurveyReviewValue has generated value members and compact validation; Day 28 SurveyReviewOutcome uses sealed alternatives implemented by immutable records. Java 21 pattern matching for switch and record patterns support exhaustive handling. Records are only shallowly immutable by default, while sealing controls extension rather than mutability. The compiler probes and runtime dispatch demonstrate both features.",
+    "day": 28,
+    "step": 488,
+    "action": "D028-A12",
+    "status": "introduced",
+    "evidence": "career/day-028/setup/04-exhaustive-dispatch.sh"
+  }
+]

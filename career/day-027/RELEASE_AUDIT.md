@@ -4,3 +4,7 @@
 - 27 observed Linux command responses; mutable record input list alias reproduced and corrected. 48 new and 520 existing assertions (568 total), plus parser probe. Nine archive entry points and exact 56 production classes verified.
 - M07 deepened; milestone count unchanged. Local read-only projections, no concurrency or throughput claims. Native Windows/IDE not executed. Learner assessment pending.
 - Project-first mode: 23 short, step-specific English mentor notes; observed commands/errors/results/exit codes in terminal and evidence archive. Detailed upgrade pending.
+
+## Day 028 preflight re-audit
+
+Latest main 1f4ffe135960a2eda178522e16f6620895139a89 confirmed. All 476-step navigation, mode-aware mentor, communications, defect, syntax and readability checks passed. Clean package re-executed before authoring: 568 assertions plus parser probe, all nine JAR launches and exact 56 production classes. No outstanding Day27 acceptance item found.

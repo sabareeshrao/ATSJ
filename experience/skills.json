@@ -827,7 +827,14 @@
       "category": "Core Java",
       "name": "Write exhaustive switch expressions using arrow rules and yield",
       "step": 135,
-      "proof": "Handle every enum constant, grouped labels, block results and null guards."
+      "proof": "Handle every enum constant, grouped labels, block results and null guards.",
+      "evidence": [
+        {
+          "day": 28,
+          "step": 495,
+          "path": "career/day-028/VERIFICATION.md"
+        }
+      ]
     },
     {
       "id": "SK-0061",
@@ -1309,6 +1316,11 @@
           "day": 27,
           "step": 473,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 28,
+          "step": 496,
+          "path": "career/day-028/VERIFICATION.md"
         }
       ]
     },
@@ -1429,6 +1441,11 @@
           "day": 27,
           "step": 474,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 28,
+          "step": 497,
+          "path": "career/day-028/VERIFICATION.md"
         }
       ]
     },
@@ -1974,6 +1991,11 @@
           "day": 26,
           "step": 449,
           "path": "career/day-026/VERIFICATION.md"
+        },
+        {
+          "day": 28,
+          "step": 495,
+          "path": "career/day-028/VERIFICATION.md"
         }
       ]
     },
@@ -1994,6 +2016,11 @@
           "day": 27,
           "step": 472,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 28,
+          "step": 495,
+          "path": "career/day-028/VERIFICATION.md"
         }
       ]
     },
@@ -2009,6 +2036,11 @@
           "day": 27,
           "step": 472,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 28,
+          "step": 495,
+          "path": "career/day-028/VERIFICATION.md"
         }
       ]
     },
@@ -2039,6 +2071,56 @@
           "day": 27,
           "step": 472,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 28,
+          "step": 495,
+          "path": "career/day-028/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0116",
+      "day": 28,
+      "category": "Core Java",
+      "name": "Model closed alternatives using sealed interfaces and record variants",
+      "step": 478,
+      "proof": "Declare permitted implementations and validated payloads; verify unauthorized extension, final and non-sealed branches.",
+      "evidence": [
+        {
+          "day": 28,
+          "step": 482,
+          "path": "career/day-028/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0117",
+      "day": 28,
+      "category": "Core Java",
+      "name": "Dispatch sealed outcomes exhaustively with Java 21 type and record patterns",
+      "step": 486,
+      "proof": "Use typed binding and nested deconstruction, detect missing switch branches, and explicitly reject null results.",
+      "evidence": [
+        {
+          "day": 28,
+          "step": 488,
+          "path": "career/day-028/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0118",
+      "day": 28,
+      "category": "Development",
+      "name": "Classify a selected value into a typed outcome without changing lookup behavior",
+      "step": 483,
+      "proof": "Bridge Optional selection into preferred, fallback or no eligible variants; verify exact read counts, failure propagation and compatibility.",
+      "evidence": [
+        {
+          "day": 28,
+          "step": 495,
+          "path": "career/day-028/VERIFICATION.md"
         }
       ]
     }
@@ -2456,6 +2538,25 @@
         "Outlook"
       ],
       "task": "Predict record identity, value equality and rankings. Reproduce the alias and verify an old report after an explicit registry update."
+    },
+    {
+      "day": 28,
+      "achievement": "Sealed preferred/fallback/no-eligible review outcomes, pattern matching and exhaustive Java 21 record-pattern dispatch.",
+      "next": "Java date/time types and Clock-based review timestamps",
+      "reference": "46 new assertions, 614 total; two compiler defects reproduced and corrected; 62 production classes and ten JAR launches",
+      "tech": [
+        "Java",
+        "Sealed interfaces",
+        "Records",
+        "Pattern matching",
+        "Optional",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict subtype and switch diagnostics, reproduce every outcome and verify the original selection contract independently."
     }
   ],
   "technologies": [

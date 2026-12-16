@@ -4282,5 +4282,212 @@
     "day": 27,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define closed alternatives for preferred, fallback and no eligible survey",
+    "step": 477,
+    "path": "career/day-028/01-contract.md",
+    "day": 28,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare a sealed interface with validated immutable record variants",
+    "step": 478,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java",
+    "day": 28,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write an unauthorized direct implementation of the sealed interface",
+    "step": 479,
+    "path": "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java",
+    "day": 28,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Capture the unauthorized sealed implementation compiler error",
+    "step": 480,
+    "path": "career/day-028/setup/01-sealed-rejection.sh",
+    "day": 28,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Use permitted records and contrast final and non-sealed branches",
+    "step": 481,
+    "path": "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java",
+    "day": 28,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify permitted outcome and open-branch descendant compilation",
+    "step": 482,
+    "path": "career/day-028/setup/02-permitted-branches.sh",
+    "day": 28,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Classify the existing optional selection into a typed outcome",
+    "step": 483,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java",
+    "day": 28,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct an incomplete pattern switch over sealed outcomes",
+    "step": 484,
+    "path": "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java",
+    "day": 28,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Capture non-exhaustive pattern switch compiler diagnostic",
+    "step": 485,
+    "path": "career/day-028/setup/03-incomplete-switch.sh",
+    "day": 28,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement exhaustive record-pattern rendering and optional compatibility",
+    "step": 486,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java",
+    "day": 28,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a three-variant dispatch and instanceof binding probe",
+    "step": 487,
+    "path": "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java",
+    "day": 28,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify complete pattern dispatch and close the switch defect",
+    "step": 488,
+    "path": "career/day-028/setup/04-exhaustive-dispatch.sh",
+    "day": 28,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Connect typed outcome dispatch to the real manifest importer",
+    "step": 489,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java",
+    "day": 28,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute preferred, fallback and no-eligible manifest outcomes",
+    "step": 490,
+    "path": "career/day-028/setup/05-outcome-demo.sh",
+    "day": 28,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify variant payload invariants and exhaustive dispatch",
+    "step": 491,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java",
+    "day": 28,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert lazy typed selection, request validation and propagated failures",
+    "step": 492,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java",
+    "day": 28,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert real manifest parity and run all outcome test sections",
+    "step": 493,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java",
+    "day": 28,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register sealed outcome tests in the existing package gate",
+    "step": 494,
+    "path": "career/project/Makefile",
+    "day": 28,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute all focused sealed outcome assertions",
+    "step": 495,
+    "path": "career/day-028/setup/06-outcome-tests.sh",
+    "day": 28,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean full regression and rebuild production JAR",
+    "step": 496,
+    "path": "career/day-028/setup/07-package-regression.sh",
+    "day": 28,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify all ten archive entry points and production class membership",
+    "step": 497,
+    "path": "career/day-028/setup/08-artifact-launch.sh",
+    "day": 28,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice sealed subtype restrictions and complete outcome matching independently",
+    "step": 498,
+    "path": "career/day-028/02-practice.md",
+    "day": 28,
+    "time": "16:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover sealed typed outcomes and prepare deterministic timestamps",
+    "step": 499,
+    "path": "career/day-028/03-handover.md",
+    "day": 28,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

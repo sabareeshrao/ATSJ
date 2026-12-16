@@ -476,12 +476,36 @@ window.TRANSCRIPT_MENTOR_TE={
     "D027-A20": "The clean compile and all 568 test assertions pass, plus the parser probe. Build the production-only JAR after the complete suite.",
     "D027-A21": "Launch each existing demo and the new record review from the archive. Check its exact 56-class production set; exclude Java source, tests and diagnostic fixtures.",
     "D027-A22": "Predict identity, equality and selection results before running the probes. Explain why a final reference does not make a collection immutable and verify an older report after a new registry update.",
-    "D027-A23": "Typed value records and immutable ranked reports are verified without replacing existing contracts. Next, model closed alternatives using sealed interfaces and explicit outcomes."
+    "D027-A23": "Typed value records and immutable ranked reports are verified without replacing existing contracts. Next, model closed alternatives using sealed interfaces and explicit outcomes.",
+    "D028-A01": "A caller needs to know which selection path succeeded, not only whether a value exists. Preserve the existing selection contract and distinguish normal absence from operational failures.",
+    "D028-A02": "Restrict direct implementations to Preferred, Fallback and NoEligible using permits. The success variants carry a non-null scalar record; the empty variant preserves both valid request IDs.",
+    "D028-A03": "This isolated fixture attempts to introduce a fourth variant without listing it in permits. Unlike an ordinary interface, the sealed interface controls direct implementations.",
+    "D028-A04": "The valid interface compiles but the unauthorized class fails with exit 1 because it is not listed in the permits clause. This is an isolated negative fixture, not production code.",
+    "D028-A05": "Use a permitted record in the real outcome hierarchy and an isolated example where a final branch ends extension but a non-sealed branch allows descendants.",
+    "D028-A06": "The corrected probe compiles and exits 0, printing Preferred, ClosedRoute and LocalRoute. The permits restriction remains intact while the separate non-sealed branch permits further extension.",
+    "D028-A07": "Call the Day 27 selection once and classify its result by exact preferred ID or absence. This retains the lazy fallback behavior and propagates errors without another store read.",
+    "D028-A08": "Handle Preferred and Fallback but deliberately omit NoEligible. The negative fixture tests whether the compiler can detect the uncovered alternative.",
+    "D028-A09": "The compiler reports that the switch expression does not cover all possible input values and exits 1. Add the missing NoEligible case rather than hiding it with a default.",
+    "D028-A10": "Deconstruct nested record components in the Java 21 switch, covering every permitted variant without a default. A separate exhaustive bridge exposes the selected value to Optional-based callers.",
+    "D028-A11": "Exercise every variant, bind the preferred record using instanceof without an explicit cast, and confirm Optional presence for each outcome.",
+    "D028-A12": "The full switch compiles, prints every variant with its payload, binds the preferred ID and returns empty Optional for NoEligible. Exit 0 closes the incomplete-switch defect.",
+    "D028-A13": "Use the existing importer and minimum-image rule, then display the typed outcome. An independent comparison with the older Optional selection verifies compatibility on the static fixture.",
+    "D028-A14": "Minimum 10 returns Preferred SUR-1602; minimum 15 returns Fallback SUR-1601. Minimum 21 and header-only return NoEligible, with Optional parity and unchanged registry on all runs.",
+    "D028-A15": "Test record equality, typed binding, null rejection, component extraction and Optional bridge results. Distinct variants remain unequal even with equal payloads.",
+    "D028-A16": "Use a counting store to confirm preferred-only reads, ordered fallback and identical-ID deduplication. Invalid requests cause no reads, and genuine store and rule exceptions propagate unchanged.",
+    "D028-A17": "Check typed variants and Optional equality at three thresholds; verify header-only absence and unchanged registry. The main method runs all focused sections.",
+    "D028-A18": "Append the new test entry point without removing previous regressions. The production archive remains gated on the complete test suite.",
+    "D028-A19": "All 46 focused assertions pass, including variant validation, exhaustive dispatch, read counts, propagated failures and real manifest parity.",
+    "D028-A20": "The clean build passes all 614 assertions plus the parser probe, then creates the production-only JAR.",
+    "D028-A21": "Launch the earlier demos plus the new typed outcome CLI from the JAR. Check the exact 62 production classes and exclude test or fixture payload.",
+    "D028-A22": "Predict compiler failures and the real manifest outcomes, then reproduce each command. Compare normal no-selection with invalid requests and operational failures.",
+    "D028-A23": "Closed variants and exhaustive Java 21 dispatch now preserve the earlier selection contract. Next, introduce java.time and injectable Clock for deterministic review timestamps."
   },
   "files": {},
   "briefEnglishDays": [
     25,
     26,
-    27
+    27,
+    28
   ]
 };

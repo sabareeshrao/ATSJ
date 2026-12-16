@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-027",
+  "revision": "atsj-career-028",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -121,7 +121,12 @@ window.DEEPRESEARCH_DATA={
     "Record diagnostics": "#e0ab8b",
     "Record implementation": "#9ec5eb",
     "Record integration": "#bba8dc",
-    "Record verification": "#b7d99e"
+    "Record verification": "#b7d99e",
+    "Outcome design": "#84c1b5",
+    "Outcome diagnostics": "#e0ab8b",
+    "Outcome implementation": "#9ec5eb",
+    "Outcome integration": "#bba8dc",
+    "Outcome verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -244,7 +249,12 @@ window.DEEPRESEARCH_DATA={
     "Record diagnostics": "Generated record value semantics and mutable list alias probes",
     "Record implementation": "Scalar records and compact constructor ownership",
     "Record integration": "Optional selection and ranked projection integration",
-    "Record verification": "Record value, defensive ownership, integration and artifact verification"
+    "Record verification": "Record value, defensive ownership, integration and artifact verification",
+    "Outcome design": "Closed review alternatives and independent practice",
+    "Outcome diagnostics": "Sealed implementation and switch coverage probes",
+    "Outcome implementation": "Sealed records and exhaustive pattern dispatch",
+    "Outcome integration": "Typed selection and optional compatibility integration",
+    "Outcome verification": "Outcome variants, selection, dispatch and archive verification"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4530,6 +4540,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 027 · 15:40",
           "status": "Development action",
           "lessonId": "D027-A18"
+        },
+        {
+          "start": 90,
+          "end": 91,
+          "name": "Register sealed outcome tests in the existing package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register sealed outcome tests in the existing package gate",
+          "anchor": "Day 028 · 15:40",
+          "status": "Development action",
+          "lessonId": "D028-A18"
         }
       ]
     },
@@ -7796,6 +7817,362 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D027-A23"
         }
       ]
+    },
+    "career/day-028/01-contract.md": {
+      "primary": "Outcome design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define closed alternatives for preferred, fallback and no eligible survey",
+          "domain": "Outcome design",
+          "kind": "declaration",
+          "comment": "Define closed alternatives for preferred, fallback and no eligible survey",
+          "anchor": "Day 028 · 09:00",
+          "status": "Development action",
+          "lessonId": "D028-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java": {
+      "primary": "Outcome implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Declare a sealed interface with validated immutable record variants",
+          "domain": "Outcome implementation",
+          "kind": "declaration",
+          "comment": "Declare a sealed interface with validated immutable record variants",
+          "anchor": "Day 028 · 09:20",
+          "status": "Development action",
+          "lessonId": "D028-A02"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java": {
+      "primary": "Outcome diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Write an unauthorized direct implementation of the sealed interface",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Write an unauthorized direct implementation of the sealed interface",
+          "anchor": "Day 028 · 09:40",
+          "status": "Development action",
+          "lessonId": "D028-A03"
+        }
+      ]
+    },
+    "career/day-028/setup/01-sealed-rejection.sh": {
+      "primary": "Outcome diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Capture the unauthorized sealed implementation compiler error",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Capture the unauthorized sealed implementation compiler error",
+          "anchor": "Day 028 · 10:00",
+          "status": "Development action",
+          "lessonId": "D028-A04"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java": {
+      "primary": "Outcome diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Use permitted records and contrast final and non-sealed branches",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Use permitted records and contrast final and non-sealed branches",
+          "anchor": "Day 028 · 10:20",
+          "status": "Development action",
+          "lessonId": "D028-A05"
+        }
+      ]
+    },
+    "career/day-028/setup/02-permitted-branches.sh": {
+      "primary": "Outcome diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify permitted outcome and open-branch descendant compilation",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Verify permitted outcome and open-branch descendant compilation",
+          "anchor": "Day 028 · 10:40",
+          "status": "Development action",
+          "lessonId": "D028-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java": {
+      "primary": "Outcome implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Classify the existing optional selection into a typed outcome",
+          "domain": "Outcome implementation",
+          "kind": "declaration",
+          "comment": "Classify the existing optional selection into a typed outcome",
+          "anchor": "Day 028 · 11:00",
+          "status": "Development action",
+          "lessonId": "D028-A07"
+        },
+        {
+          "start": 23,
+          "end": 41,
+          "name": "Implement exhaustive record-pattern rendering and optional compatibility",
+          "domain": "Outcome implementation",
+          "kind": "declaration",
+          "comment": "Implement exhaustive record-pattern rendering and optional compatibility",
+          "anchor": "Day 028 · 13:00",
+          "status": "Development action",
+          "lessonId": "D028-A10"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java": {
+      "primary": "Outcome diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Construct an incomplete pattern switch over sealed outcomes",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Construct an incomplete pattern switch over sealed outcomes",
+          "anchor": "Day 028 · 11:20",
+          "status": "Development action",
+          "lessonId": "D028-A08"
+        }
+      ]
+    },
+    "career/day-028/setup/03-incomplete-switch.sh": {
+      "primary": "Outcome diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Capture non-exhaustive pattern switch compiler diagnostic",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Capture non-exhaustive pattern switch compiler diagnostic",
+          "anchor": "Day 028 · 11:40",
+          "status": "Development action",
+          "lessonId": "D028-A09"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java": {
+      "primary": "Outcome diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Create a three-variant dispatch and instanceof binding probe",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Create a three-variant dispatch and instanceof binding probe",
+          "anchor": "Day 028 · 13:20",
+          "status": "Development action",
+          "lessonId": "D028-A11"
+        }
+      ]
+    },
+    "career/day-028/setup/04-exhaustive-dispatch.sh": {
+      "primary": "Outcome diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify complete pattern dispatch and close the switch defect",
+          "domain": "Outcome diagnostics",
+          "kind": "declaration",
+          "comment": "Verify complete pattern dispatch and close the switch defect",
+          "anchor": "Day 028 · 13:40",
+          "status": "Development action",
+          "lessonId": "D028-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java": {
+      "primary": "Outcome integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Connect typed outcome dispatch to the real manifest importer",
+          "domain": "Outcome integration",
+          "kind": "declaration",
+          "comment": "Connect typed outcome dispatch to the real manifest importer",
+          "anchor": "Day 028 · 14:00",
+          "status": "Development action",
+          "lessonId": "D028-A13"
+        }
+      ]
+    },
+    "career/day-028/setup/05-outcome-demo.sh": {
+      "primary": "Outcome verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Execute preferred, fallback and no-eligible manifest outcomes",
+          "domain": "Outcome verification",
+          "kind": "declaration",
+          "comment": "Execute preferred, fallback and no-eligible manifest outcomes",
+          "anchor": "Day 028 · 14:20",
+          "status": "Development action",
+          "lessonId": "D028-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java": {
+      "primary": "Outcome verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 70,
+          "name": "Verify variant payload invariants and exhaustive dispatch",
+          "domain": "Outcome verification",
+          "kind": "declaration",
+          "comment": "Verify variant payload invariants and exhaustive dispatch",
+          "anchor": "Day 028 · 14:40",
+          "status": "Development action",
+          "lessonId": "D028-A15"
+        },
+        {
+          "start": 72,
+          "end": 125,
+          "name": "Assert lazy typed selection, request validation and propagated failures",
+          "domain": "Outcome verification",
+          "kind": "declaration",
+          "comment": "Assert lazy typed selection, request validation and propagated failures",
+          "anchor": "Day 028 · 15:00",
+          "status": "Development action",
+          "lessonId": "D028-A16"
+        },
+        {
+          "start": 127,
+          "end": 152,
+          "name": "Assert real manifest parity and run all outcome test sections",
+          "domain": "Outcome verification",
+          "kind": "declaration",
+          "comment": "Assert real manifest parity and run all outcome test sections",
+          "anchor": "Day 028 · 15:20",
+          "status": "Development action",
+          "lessonId": "D028-A17"
+        }
+      ]
+    },
+    "career/day-028/setup/06-outcome-tests.sh": {
+      "primary": "Outcome verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute all focused sealed outcome assertions",
+          "domain": "Outcome verification",
+          "kind": "declaration",
+          "comment": "Execute all focused sealed outcome assertions",
+          "anchor": "Day 028 · 16:00",
+          "status": "Development action",
+          "lessonId": "D028-A19"
+        }
+      ]
+    },
+    "career/day-028/setup/07-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean full regression and rebuild production JAR",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean full regression and rebuild production JAR",
+          "anchor": "Day 028 · 16:20",
+          "status": "Development action",
+          "lessonId": "D028-A20"
+        }
+      ]
+    },
+    "career/day-028/setup/08-artifact-launch.sh": {
+      "primary": "Outcome verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Verify all ten archive entry points and production class membership",
+          "domain": "Outcome verification",
+          "kind": "declaration",
+          "comment": "Verify all ten archive entry points and production class membership",
+          "anchor": "Day 028 · 16:35",
+          "status": "Development action",
+          "lessonId": "D028-A21"
+        }
+      ]
+    },
+    "career/day-028/02-practice.md": {
+      "primary": "Outcome design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice sealed subtype restrictions and complete outcome matching independently",
+          "domain": "Outcome design",
+          "kind": "declaration",
+          "comment": "Practice sealed subtype restrictions and complete outcome matching independently",
+          "anchor": "Day 028 · 16:50",
+          "status": "Development action",
+          "lessonId": "D028-A22"
+        }
+      ]
+    },
+    "career/day-028/03-handover.md": {
+      "primary": "Outcome design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover sealed typed outcomes and prepare deterministic timestamps",
+          "domain": "Outcome design",
+          "kind": "declaration",
+          "comment": "Handover sealed typed outcomes and prepare deterministic timestamps",
+          "anchor": "Day 028 · 17:00",
+          "status": "Development action",
+          "lessonId": "D028-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -8060,6 +8437,17 @@ window.DEEPRESEARCH_DATA={
         "Record implementation",
         "Record integration",
         "Record verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 028",
+      [
+        "Outcome design",
+        "Outcome diagnostics",
+        "Outcome implementation",
+        "Outcome integration",
+        "Outcome verification",
         "Build integration"
       ]
     ]
@@ -8674,6 +9062,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-027/setup/07-artifact-launch.sh#L1-L10",
         "career/day-027/02-practice.md#L1-L5",
         "career/day-027/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 028 · Sealed interfaces and explicit typed review outcomes",
+      "ids": [
+        "career/day-028/01-contract.md#L1-L6",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java#L1-L30",
+        "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java#L1-L5",
+        "career/day-028/setup/01-sealed-rejection.sh#L1-L3",
+        "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java#L1-L19",
+        "career/day-028/setup/02-permitted-branches.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L1-L21",
+        "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java#L1-L12",
+        "career/day-028/setup/03-incomplete-switch.sh#L1-L1",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L23-L41",
+        "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java#L1-L23",
+        "career/day-028/setup/04-exhaustive-dispatch.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java#L1-L30",
+        "career/day-028/setup/05-outcome-demo.sh#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L1-L70",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L72-L125",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L127-L152",
+        "career/project/Makefile#L90-L91",
+        "career/day-028/setup/06-outcome-tests.sh#L1-L2",
+        "career/day-028/setup/07-package-regression.sh#L1-L1",
+        "career/day-028/setup/08-artifact-launch.sh#L1-L11",
+        "career/day-028/02-practice.md#L1-L5",
+        "career/day-028/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -12002,6 +12418,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-027/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-028/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-027/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java#L1-L30"
+    },
+    {
+      "to": "career/day-028/setup/01-sealed-rejection.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/01-sealed-rejection.sh#L1-L3"
+    },
+    {
+      "to": "career/day-028/setup/02-permitted-branches.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/02-permitted-branches.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L1-L21"
+    },
+    {
+      "to": "career/day-028/setup/03-incomplete-switch.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L23-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/03-incomplete-switch.sh#L1-L1"
+    },
+    {
+      "to": "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L23-L41"
+    },
+    {
+      "to": "career/day-028/setup/04-exhaustive-dispatch.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java#L1-L23"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/04-exhaustive-dispatch.sh#L1-L3"
+    },
+    {
+      "to": "career/day-028/setup/05-outcome-demo.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java#L1-L30"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L1-L70",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/05-outcome-demo.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L72-L125",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L1-L70"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L127-L152",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L72-L125"
+    },
+    {
+      "to": "career/project/Makefile#L90-L91",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L127-L152"
+    },
+    {
+      "to": "career/day-028/setup/06-outcome-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L90-L91"
+    },
+    {
+      "to": "career/day-028/setup/07-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/06-outcome-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-028/setup/08-artifact-launch.sh#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-028/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/setup/08-artifact-launch.sh#L1-L11"
+    },
+    {
+      "to": "career/day-028/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-028/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -12480,7 +13057,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-027/setup/06-package-regression.sh#L1-L1",
     "career/day-027/setup/07-artifact-launch.sh#L1-L10",
     "career/day-027/02-practice.md#L1-L5",
-    "career/day-027/03-handover.md#L1-L5"
+    "career/day-027/03-handover.md#L1-L5",
+    "career/day-028/01-contract.md#L1-L6",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java#L1-L30",
+    "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java#L1-L5",
+    "career/day-028/setup/01-sealed-rejection.sh#L1-L3",
+    "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java#L1-L19",
+    "career/day-028/setup/02-permitted-branches.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L1-L21",
+    "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java#L1-L12",
+    "career/day-028/setup/03-incomplete-switch.sh#L1-L1",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L23-L41",
+    "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java#L1-L23",
+    "career/day-028/setup/04-exhaustive-dispatch.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java#L1-L30",
+    "career/day-028/setup/05-outcome-demo.sh#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L1-L70",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L72-L125",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L127-L152",
+    "career/project/Makefile#L90-L91",
+    "career/day-028/setup/06-outcome-tests.sh#L1-L2",
+    "career/day-028/setup/07-package-regression.sh#L1-L1",
+    "career/day-028/setup/08-artifact-launch.sh#L1-L11",
+    "career/day-028/02-practice.md#L1-L5",
+    "career/day-028/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -12715,9 +13315,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 384,
-    "blocks": 476,
-    "steps": 476,
+    "files": 403,
+    "blocks": 499,
+    "steps": 499,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -15100,6 +15700,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 027 · Handover immutable record projections and prepare sealed outcomes",
       "startStep": 476,
       "id": "career/day-027/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 028 · Define closed alternatives for preferred, fallback and no eligible survey",
+      "startStep": 477,
+      "id": "career/day-028/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 028 · Declare a sealed interface with validated immutable record variants",
+      "startStep": 478,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewOutcome.java#L1-L30"
+    },
+    {
+      "title": "Day 028 · Write an unauthorized direct implementation of the sealed interface",
+      "startStep": 479,
+      "id": "career/project/packaged/fixtures/sealed/UnauthorizedReviewOutcome.java#L1-L5"
+    },
+    {
+      "title": "Day 028 · Capture the unauthorized sealed implementation compiler error",
+      "startStep": 480,
+      "id": "career/day-028/setup/01-sealed-rejection.sh#L1-L3"
+    },
+    {
+      "title": "Day 028 · Use permitted records and contrast final and non-sealed branches",
+      "startStep": 481,
+      "id": "career/project/packaged/fixtures/sealed/SealedExtensionProbe.java#L1-L19"
+    },
+    {
+      "title": "Day 028 · Verify permitted outcome and open-branch descendant compilation",
+      "startStep": 482,
+      "id": "career/day-028/setup/02-permitted-branches.sh#L1-L2"
+    },
+    {
+      "title": "Day 028 · Classify the existing optional selection into a typed outcome",
+      "startStep": 483,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L1-L21"
+    },
+    {
+      "title": "Day 028 · Construct an incomplete pattern switch over sealed outcomes",
+      "startStep": 484,
+      "id": "career/project/packaged/fixtures/sealed/IncompleteOutcomeSwitch.java#L1-L12"
+    },
+    {
+      "title": "Day 028 · Capture non-exhaustive pattern switch compiler diagnostic",
+      "startStep": 485,
+      "id": "career/day-028/setup/03-incomplete-switch.sh#L1-L1"
+    },
+    {
+      "title": "Day 028 · Implement exhaustive record-pattern rendering and optional compatibility",
+      "startStep": 486,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOutcomeReview.java#L23-L41"
+    },
+    {
+      "title": "Day 028 · Create a three-variant dispatch and instanceof binding probe",
+      "startStep": 487,
+      "id": "career/project/packaged/fixtures/sealed/OutcomeDispatchProbe.java#L1-L23"
+    },
+    {
+      "title": "Day 028 · Verify complete pattern dispatch and close the switch defect",
+      "startStep": 488,
+      "id": "career/day-028/setup/04-exhaustive-dispatch.sh#L1-L3"
+    },
+    {
+      "title": "Day 028 · Connect typed outcome dispatch to the real manifest importer",
+      "startStep": 489,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/OutcomeReviewDemo.java#L1-L30"
+    },
+    {
+      "title": "Day 028 · Execute preferred, fallback and no-eligible manifest outcomes",
+      "startStep": 490,
+      "id": "career/day-028/setup/05-outcome-demo.sh#L1-L5"
+    },
+    {
+      "title": "Day 028 · Verify variant payload invariants and exhaustive dispatch",
+      "startStep": 491,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L1-L70"
+    },
+    {
+      "title": "Day 028 · Assert lazy typed selection, request validation and propagated failures",
+      "startStep": 492,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L72-L125"
+    },
+    {
+      "title": "Day 028 · Assert real manifest parity and run all outcome test sections",
+      "startStep": 493,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyOutcomeReviewTest.java#L127-L152"
+    },
+    {
+      "title": "Day 028 · Register sealed outcome tests in the existing package gate",
+      "startStep": 494,
+      "id": "career/project/Makefile#L90-L91"
+    },
+    {
+      "title": "Day 028 · Execute all focused sealed outcome assertions",
+      "startStep": 495,
+      "id": "career/day-028/setup/06-outcome-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 028 · Run clean full regression and rebuild production JAR",
+      "startStep": 496,
+      "id": "career/day-028/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 028 · Verify all ten archive entry points and production class membership",
+      "startStep": 497,
+      "id": "career/day-028/setup/08-artifact-launch.sh#L1-L11"
+    },
+    {
+      "title": "Day 028 · Practice sealed subtype restrictions and complete outcome matching independently",
+      "startStep": 498,
+      "id": "career/day-028/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 028 · Handover sealed typed outcomes and prepare deterministic timestamps",
+      "startStep": 499,
+      "id": "career/day-028/03-handover.md#L1-L5"
     }
   ]
 };

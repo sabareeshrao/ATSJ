@@ -2599,6 +2599,114 @@
       "body": "Scalar record projections and immutable ranked reports verified; next, model explicit closed alternatives using sealed interfaces.",
       "to": "Engineering team",
       "relatedAction": "Handover immutable record projections and prepare sealed outcomes"
+    },
+    {
+      "id": "COM-213",
+      "day": 28,
+      "step": 477,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-028",
+      "body": "Represent preferred, fallback and no eligible survey with closed typed alternatives; preserve all existing public selection APIs.",
+      "to": "Engineering team",
+      "relatedAction": "Define closed alternatives for preferred, fallback and no eligible survey"
+    },
+    {
+      "id": "COM-214",
+      "day": 28,
+      "step": 477,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Outcome semantics",
+      "body": "NoEligible includes both valid requested IDs. It means neither candidate was eligible, not an invalid request or operational failure. Do not repeat the store lookup to classify the result.",
+      "to": "Engineering team",
+      "relatedAction": "Define closed alternatives for preferred, fallback and no eligible survey"
+    },
+    {
+      "id": "COM-215",
+      "day": 28,
+      "step": 480,
+      "time": "10:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Unauthorized implementation rejected",
+      "body": "The isolated fourth implementation fails compilation because it is not in the permits clause (exit 1).",
+      "to": "Engineering team",
+      "relatedAction": "Capture the unauthorized sealed implementation compiler error"
+    },
+    {
+      "id": "COM-216",
+      "day": 28,
+      "step": 482,
+      "time": "10:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Permitted extension verified",
+      "body": "Permitted Preferred and the separate final/non-sealed examples compile and run; runtime prints Preferred, ClosedRoute and LocalRoute. The production hierarchy stays sealed.",
+      "to": "Engineering team",
+      "relatedAction": "Verify permitted outcome and open-branch descendant compilation"
+    },
+    {
+      "id": "COM-217",
+      "day": 28,
+      "step": 485,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Missing switch case identified",
+      "body": "The isolated switch omits NoEligible; the compiler reports that the switch expression does not cover all possible input values (exit 1).",
+      "to": "Engineering team",
+      "relatedAction": "Capture non-exhaustive pattern switch compiler diagnostic"
+    },
+    {
+      "id": "COM-218",
+      "day": 28,
+      "step": 488,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Exhaustive diagnostic corrected",
+      "body": "All three pattern cases compiled and executed; the probe displays distinct outcomes, binds the preferred ID and returns an empty Optional for NoEligible (exit 0).",
+      "to": "Engineering team",
+      "relatedAction": "Verify complete pattern dispatch and close the switch defect"
+    },
+    {
+      "id": "COM-219",
+      "day": 28,
+      "step": 490,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Actual manifest outcomes",
+      "body": "Minimum 10 preferred SUR-1602, minimum 15 fallback SUR-1601, minimum 21 and header-only no eligible. Every run confirms Optional parity and unchanged registry.",
+      "to": "Engineering team",
+      "relatedAction": "Execute preferred, fallback and no-eligible manifest outcomes"
+    },
+    {
+      "id": "COM-220",
+      "day": 28,
+      "step": 496,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Full outcome regression passed",
+      "body": "46 new and 568 prior assertions passed (614 total), plus the parser probe. Keep all earlier archive entry points and production-only payload.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean full regression and rebuild production JAR"
+    },
+    {
+      "id": "COM-221",
+      "day": 28,
+      "step": 499,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 028 handover — ATSJ-028",
+      "body": "Closed typed outcomes, Java 21 exhaustive dispatch and compatibility verified. Next: deterministic timestamp handling with java.time and Clock.",
+      "to": "Engineering team",
+      "relatedAction": "Handover sealed typed outcomes and prepare deterministic timestamps"
     }
   ],
   "defects": [
@@ -2849,6 +2957,22 @@
       "opened": 459,
       "verifiedAt": 462,
       "proof": "UnsafeRecordProbe printed After=[SUR-1602, SUR-MUTATED] then AssertionError: Record retained mutable list alias (exit 1). SafeRecordProbe printed After=[SUR-1602] and Accessor mutation rejected=UnsupportedOperationException (exit 0)."
+    },
+    {
+      "id": "BUG-028-A",
+      "title": "Unauthorized direct subtype of sealed outcome",
+      "day": 28,
+      "opened": 480,
+      "verifiedAt": 482,
+      "proof": "UnauthorizedReviewOutcome.java javac exit 1: class is not allowed to extend sealed class: SurveyReviewOutcome (as it is not listed in its 'permits' clause). SealedExtensionProbe compiled and printed Permitted outcome=Preferred, Final branch=ClosedRoute, Open branch descendant=LocalRoute (exit 0)."
+    },
+    {
+      "id": "BUG-028-B",
+      "title": "Pattern switch omits the NoEligible branch",
+      "day": 28,
+      "opened": 485,
+      "verifiedAt": 488,
+      "proof": "IncompleteOutcomeSwitch.java javac exit 1: the switch expression does not cover all possible input values. Complete dispatch compiled; OutcomeDispatchProbe printed all three outcomes, Bound preferred ID=SUR-1602 and Optional present=false for NoEligible (exit 0)."
     }
   ]
 }

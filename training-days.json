@@ -301,5 +301,18 @@
     "communications": 7,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 28,
+    "title": "Sealed interfaces and explicit typed review outcomes",
+    "start": 477,
+    "end": 499,
+    "actions": 23,
+    "questions": 7,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]
