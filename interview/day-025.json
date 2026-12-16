@@ -1,0 +1,13 @@
+[
+  {
+    "id": 294,
+    "code": "Q0294",
+    "question": "What is an EnumMap?",
+    "answer": "EnumMap is a specialized Map for keys belonging to one enum type. Construct it with the enum class, e.g. new EnumMap<>(SurveyImageBand.class). Its entries iterate in the declaration order of the enum constants, not insertion order. Null keys are disallowed; null values are permitted. It is not inherently immutable or thread-safe. In Day 25, the explicit supplier creates an EnumMap for the representative and grouped-ID collectors; Collections.unmodifiableMap protects the outer map, while List.copyOf protects nested lists. Tests verify enum-order keys, missing bands and immutability.",
+    "day": 25,
+    "step": 414,
+    "action": "D025-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java"
+  }
+]

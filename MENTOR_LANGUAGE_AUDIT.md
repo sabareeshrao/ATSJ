@@ -20,3 +20,5 @@ Baseline main: `7fbd7e2f829cc129eb8467a9ffbd6248cddfcc77`. The reported Day 22 (
 ## Continuity
 
 Current 24 published days, 409 steps, 224 of 2,308 original questions introduced, 106 competencies and 191 communication entries remain unchanged. Cache version 43 refreshes the edited narration. Existing replay version remains 5.
+
+**Scope update, Day 025:** The audit above remains the historical Days 001–024 baseline. New days use brief English notes by explicit user direction during project-first development. Detailed narration is deferred; the regression test checks each day’s recorded mentor mode instead of misclassifying intentional English notes as defects.

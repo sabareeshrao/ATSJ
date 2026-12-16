@@ -262,5 +262,18 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 25,
+    "title": "Map-shaped stream projections and explicit merge policies",
+    "start": 410,
+    "end": 430,
+    "actions": 21,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

@@ -1,4 +1,4 @@
-// Regression screen for English-dominant mentor prose; not a substitute for editorial review.
+// Mode-aware mentor regression screen; not a substitute for editorial review.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -12,10 +12,30 @@ const demo = ctx.window.ATSJ_DEMO;
 const days = JSON.parse(load('training-days.json'));
 assert.equal(Object.keys(blocks).length, days.reduce((total, day) => total + day.actions, 0));
 const issues = [];
-let paragraphs = 0;
+let paragraphs = 0, detailed = 0, brief = 0;
+const briefDays = days.filter(d => d.mentorMode === 'brief-en').map(d => d.day);
+assert.deepEqual(Array.from(ctx.window.TRANSCRIPT_MENTOR_TE.briefEnglishDays || []), briefDays);
+for (const day of days) {
+  if (day.day <= 24) assert(!briefDays.includes(day.day), 'Historical mentor must stay detailed');
+  else {
+    assert(['brief-en', 'detailed-te'].includes(day.mentorMode), 'Missing mentor mode: Day ' + day.day);
+    assert.equal(day.mentorUpgrade, day.mentorMode === 'brief-en' ? 'pending' : 'completed');
+  }
+}
 for (const [id, narration] of Object.entries(blocks)) {
   assert(demo[id], 'Missing demo ' + id);
   assert.equal(narration, demo[id].te, 'Unsynchronized mentor copy ' + id);
+  const day = demo[id].day;
+  if (briefDays.includes(day)) {
+    brief++;
+    assert(!/[\u0c00-\u0c7f]/u.test(narration), 'Brief English note contains Telugu prose: ' + id);
+    assert(!/\`\`\`|\n\s*\n/.test(narration), 'Brief note must not paste code/output or multiple paragraphs: ' + id);
+    const words = narration.trim().split(/\s+/).length;
+    assert(words >= 6 && words <= 75 && /[A-Za-z]/.test(narration), 'Brief note length/language: ' + id);
+    if (demo[id].verified) assert(demo[id].responses?.length && demo[id].result, 'Missing actual output: ' + id);
+    continue;
+  }
+  detailed++;
   assert(/[\u0c00-\u0c7f]/u.test(narration), 'Missing Telugu in ' + id);
   // Code and raw terminal results inside fences or inline code are intentionally not localized.
   const prose = narration.split(/(```[\s\S]*?```)/g);
@@ -35,4 +55,4 @@ for (const [id, narration] of Object.entries(blocks)) {
 assert.equal(issues.length, 0, issues.join('\n'));
 assert(blocks['D022-A11'].includes('surveys.stream().map(AcceptedSurvey::getId).toList()'));
 assert(blocks['D022-A11'].includes('మొదట'));
-console.log('PASS: ' + Object.keys(blocks).length + ' mentor actions, ' + paragraphs + ' prose paragraphs screened; no flagged English-heavy paragraphs, both narration copies synchronized. Editorial review still required.');
+console.log('PASS: ' + detailed + ' detailed mentor actions (' + paragraphs + ' prose paragraphs, no flagged English-heavy passages), ' + brief + ' brief English actions, synchronized narration copies and explicit upgrade status. Editorial review still required.');

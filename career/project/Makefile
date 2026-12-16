@@ -77,3 +77,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyNumericReviewTest
 
 # Day 024 — grouped and partitioned numeric collector regression.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyGroupedReviewTest
+
+# Day 025 — strict ID projection, representative merge and grouped-ID ownership.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyMapReviewTest

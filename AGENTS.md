@@ -22,7 +22,7 @@ These rules apply to every new working day, revision, audit and contributor. Rea
 
 ## 3. Mentor and professional communications
 
-- Mentor explanations: natural modern Telugu-English mix in Telugu script, connected to previous actions, beginner-friendly and technically accurate. Avoid translation tone and third-person instructor commentary.
+- Mentor explanations for Days 001–024: preserve the audited, detailed natural Telugu-English narration. **From Day 025 onward, project-first mode:** only a brief, step-specific English explanation (normally one or two sentences) of what is happening and why. Detailed explanations are deferred to a dedicated mentor-upgrade pass. Record each day as `mentorMode: "brief-en"`, `mentorUpgrade: "pending"` in training-days.json and add the day to mentor-te.js `briefEnglishDays`. When a day is upgraded at the user’s direction, set `mentorMode: "detailed-te"`, `mentorUpgrade: "completed"` and remove it from briefEnglishDays. Keep both narration copies synchronized.
 - Professional communications and interview answers: English only.
 - Keep the recurring engineering team and consistent responsibilities. Teams, Outlook and meetings must each contribute distinct information: requirements, clarification, feedback, defects, decisions or handover evidence.
 - Show communications only at the exact arrival step. Hide the panel on quiet steps; do not display stale messages. Group simultaneous arrivals and retain the separate repository archive. Do not send actual external messages.
@@ -59,9 +59,11 @@ The historical [redundancy audit](REDUNDANCY_AUDIT.md) records why these rules w
 - Reproduce failing commands, include real error text and show the corrected command and its concrete result. For HTTP, include status and relevant body; for SQL, actual rows; for build/test, counts and failures; for UI, actual observable state or a clearly marked representative example when live execution is unavailable.
 - Never fabricate observed output. Execute reference commands and retain captured evidence; where platform or software is unavailable, present an explicitly labeled representative response and a real equivalent reference where possible. Do not claim an illustrative Windows or IDE example was executed.
 - Do not use placeholders such as "Expected: identify versions", "command succeeds", "same output", "verify result", or "complete locally" as substitutes for response data. If results are genuinely unavailable, mark the action unverified and state the missing evidence. Do not inflate learner progress.
-- Mentor must explain what each important response proves, how to interpret errors, and the next action. Keep visible output readable, wrapped or horizontally scrollable, with command-response pairs and no clipped text. Preserve actual output and provenance in tool-demo.js responses and terminal-data.js.
+- Mentor briefly explains what each important response proves, including failures and corrections, in project-first mode; detailed interpretation is deferred. Keep all concrete command responses and exit codes in the terminal, demo responses and evidence archive. Keep visible output readable, wrapped or horizontally scrollable, with command-response pairs and no clipped text. Preserve actual output and provenance in tool-demo.js responses and terminal-data.js.
 
-## 8. Beginner-first, detailed syntax instruction and meaningful step granularity
+## 8. Beginner-first step granularity and deferred detailed syntax instruction
+
+**Project-first override from Day 025:** preserve the existing meaningful engineering granularity and executable evidence. The detailed syntax-teaching and narration requirements below apply when the deferred mentor upgrade is requested, not to the brief English notes used while building the project.
 
 - Assume no prior knowledge of newly introduced syntax, tools, commands, parameters, operators, data types or code structure. Explain each unfamiliar keyword, symbol, argument, modifier and expression in context, including its role, execution order, state changes and actual observable response.
 - Mentor must connect why this action is necessary, how to read the exact code or command, what it does, how to interpret the output, common mistakes and what the next action depends on. Use natural modern Telugu-English in Telugu script, not terse summaries. Use clear paragraphs and worked traces; no artificial word quotas.
@@ -88,6 +90,8 @@ The historical [redundancy audit](REDUNDANCY_AUDIT.md) records why these rules w
 
 ## 13. Mentor language quality gate
 
-- The mentor is not an English notes pane with occasional Telugu words. Every explanatory paragraph must use natural conversational Telugu sentence structure in Telugu script; keep Java identifiers, technical terminology, commands, exact English compiler messages and actual outputs in their original form. Introduce technical terms in context and connect the previous action, purpose, execution and observed result. Avoid telegraphic lists of English fragments.
+**Project-first override from Day 025:** the language gate remains strict for audited Days 001–024. For explicitly deferred days, require a brief English note per action, synchronized copies, no long pasted command outputs, and pending upgrade metadata. Actual output remains in the terminal. Detailed upgraded days return to the Telugu quality gate.
+
+- For detailed Telugu mentor days, every explanatory paragraph must use natural conversational Telugu sentence structure in Telugu script; keep Java identifiers, technical terminology, commands, exact English compiler messages and actual outputs in their original form. Introduce technical terms in context and connect the previous action, purpose, execution and observed result. Avoid telegraphic lists of English fragments.
 - Review both `mentor-te.js` and the matching `tool-demo.js` narration, and keep them identical. Put standalone code and diagnostic output in fenced blocks; use inline code for identifiers where appropriate. Do not translate or invent observed outputs, original interview wording or English-only professional communications.
 - Run `node tests/mentor-language.cjs` and the syntax/readability tests before every release. The language test is a conservative regression screen, not a measure of teaching quality or a Telugu word quota; manual editorial review remains mandatory. It runs automatically from the existing mentor syntax gate in Pages publishing. See [the Days 1–24 audit](MENTOR_LANGUAGE_AUDIT.md).

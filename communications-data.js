@@ -2347,6 +2347,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Grouping and partitioning verified with explicit empty semantics, immutable outputs and checked per-bucket totals. Next: map projections, unique keys and explicit merge policies.",
       "to": "Engineering team",
       "relatedAction": "Handover verified group and partition reporting; prepare explicit map merge policies"
+    },
+    {
+      "id": "COM-192",
+      "day": 25,
+      "step": 410,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-025",
+      "body": "Build three separate map projections over the accepted snapshot. Keep the registry and previous reporting contracts unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Define strict lookup, representative and lossless grouped-ID contracts"
+    },
+    {
+      "id": "COM-193",
+      "day": 25,
+      "step": 410,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Representative selection contract",
+      "body": "Choose the highest image count in each present band, retaining the first candidate on a tie. Strict IDs must reject duplicates; grouped IDs must retain all occurrences.",
+      "to": "Engineering team",
+      "relatedAction": "Define strict lookup, representative and lossless grouped-ID contracts"
+    },
+    {
+      "id": "COM-194",
+      "day": 25,
+      "step": 412,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "First-wins merge failed the representative requirement",
+      "body": "The isolated probe printed SMALL representative=LOW and raised AssertionError: Expected HIGH: highest image count must win (exit 1). Compare the candidates explicitly.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the incorrect representative selection"
+    },
+    {
+      "id": "COM-195",
+      "day": 25,
+      "step": 416,
+      "time": "11:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Representative merge correction verified",
+      "body": "The corrected production policy printed SMALL representative=HIGH and Highest count and first tie verified=true (exit 0). Keep the original failure fixture outside the artifact.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and verify highest-count merge and tie behavior"
+    },
+    {
+      "id": "COM-196",
+      "day": 25,
+      "step": 419,
+      "time": "13:30",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Manifest map views verified",
+      "body": "The real accepted snapshot produced four index entries and grouped IDs, with three representatives. The index preserves source order, both SMALL IDs remain grouped and the registry is unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Run actual manifest and reconcile all three views"
+    },
+    {
+      "id": "COM-197",
+      "day": 25,
+      "step": 427,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Map projection regression passed",
+      "body": "43 new assertions and 433 prior assertions passed (476 total), along with the separate parser probe. The package was built; check all seven archive launches.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean full regression and package the application"
+    },
+    {
+      "id": "COM-198",
+      "day": 25,
+      "step": 430,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 025 handover — ATSJ-025",
+      "body": "Strict ID lookup, representative merge and grouped-ID ownership verified. Next: explicit absence handling with Optional without changing the registry API.",
+      "to": "Engineering team",
+      "relatedAction": "Handover verified map projections and prepare safe absence handling"
     }
   ],
   "defects": [
@@ -2573,6 +2657,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 389,
       "verifiedAt": 391,
       "proof": "Broken probe printed input [A, BB, CC, DDD] then IllegalStateException: Duplicate key 2 (attempted merging values BB and CC), exit 1. Corrected groupingBy printed Grouped={1=[A], 2=[BB, CC], 3=[DDD]} and All words retained=true, exit 0."
+    },
+    {
+      "id": "BUG-025-A",
+      "title": "First-wins merge selects lower image count",
+      "day": 25,
+      "opened": 412,
+      "verifiedAt": 416,
+      "proof": "Broken probe printed SMALL representative=LOW then AssertionError: Expected HIGH: highest image count must win (exit 1). Corrected production probe printed SMALL representative=HIGH and Highest count and first tie verified=true (exit 0)."
     }
   ]
 };

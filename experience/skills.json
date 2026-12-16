@@ -1279,6 +1279,11 @@
           "day": 24,
           "step": 406,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 25,
+          "step": 427,
+          "path": "career/day-025/VERIFICATION.md"
         }
       ]
     },
@@ -1384,6 +1389,11 @@
           "day": 24,
           "step": 407,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 25,
+          "step": 428,
+          "path": "career/day-025/VERIFICATION.md"
         }
       ]
     },
@@ -1644,6 +1654,11 @@
           "day": 24,
           "step": 405,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
         }
       ]
     },
@@ -1769,6 +1784,11 @@
           "day": 24,
           "step": 391,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
         }
       ]
     },
@@ -1784,6 +1804,11 @@
           "day": 24,
           "step": 405,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
         }
       ]
     },
@@ -1799,6 +1824,56 @@
           "day": 24,
           "step": 405,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0107",
+      "day": 25,
+      "category": "Core Java",
+      "name": "Construct an ordered strict key projection with toMap",
+      "step": 413,
+      "proof": "Use key/value mappers, explicit duplicate rejection and map supplier; verify lookup and immutable ownership.",
+      "evidence": [
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0108",
+      "day": 25,
+      "category": "Development",
+      "name": "Define and verify representative merge policies",
+      "step": 414,
+      "proof": "Select highest-count candidate and explain encounter-order tie handling; distinguish selection from lossless grouping.",
+      "evidence": [
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0109",
+      "day": 25,
+      "category": "Core Java",
+      "name": "Project nested grouped IDs with independent immutability",
+      "step": 417,
+      "proof": "Compose mapping and collectingAndThen to retain occurrences and prevent mutation of both map and inner lists.",
+      "evidence": [
+        {
+          "day": 25,
+          "step": 426,
+          "path": "career/day-025/VERIFICATION.md"
         }
       ]
     }
@@ -2162,6 +2237,24 @@
         "Outlook"
       ],
       "task": "Reproduce duplicate-key failure, retain all words, compare grouped versus partitioned empty behavior, calculate per-group totals and explain overflow limits."
+    },
+    {
+      "day": 25,
+      "achievement": "Strict map lookup, explicit merge and tie policies, grouped IDs and nested immutable results.",
+      "next": "Optional and safe absence handling in survey review",
+      "reference": "43 new assertions, 476 total; merge failure reproduced and corrected; 50 production classes and seven JAR launches",
+      "tech": [
+        "Java",
+        "Collectors",
+        "EnumMap",
+        "LinkedHashMap",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict representative ties, reproduce the failed merge, assert strict duplicate rejection and test both layers of map immutability."
     }
   ],
   "technologies": [

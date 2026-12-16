@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-024",
+  "revision": "atsj-career-025",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -106,7 +106,12 @@ window.DEEPRESEARCH_DATA={
     "Collector diagnostics": "#e0ab8b",
     "Grouped implementation": "#9ec5eb",
     "Grouped integration": "#bba8dc",
-    "Grouped verification": "#b7d99e"
+    "Grouped verification": "#b7d99e",
+    "Map design": "#84c1b5",
+    "Merge diagnostics": "#e0ab8b",
+    "Map implementation": "#9ec5eb",
+    "Map integration": "#bba8dc",
+    "Map verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -214,7 +219,12 @@ window.DEEPRESEARCH_DATA={
     "Collector diagnostics": "Duplicate key diagnosis and lossless grouping correction",
     "Grouped implementation": "Classifier, collector composition and immutable report maps",
     "Grouped integration": "Manifest reporting and additive reconciliation",
-    "Grouped verification": "Collector and boundary execution evidence"
+    "Grouped verification": "Collector and boundary execution evidence",
+    "Map design": "Map projection contracts and independent application",
+    "Merge diagnostics": "Reproduce incorrect merge and verify correction",
+    "Map implementation": "Strict ID, representative and grouped-ID projection",
+    "Map integration": "Manifest projection integration",
+    "Map verification": "Map projection and artifact verification"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4467,6 +4477,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 024 · 15:55",
           "status": "Development action",
           "lessonId": "D024-A18"
+        },
+        {
+          "start": 81,
+          "end": 82,
+          "name": "Register the map review tests in the package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register the map review tests in the package gate",
+          "anchor": "Day 025 · 15:40",
+          "status": "Development action",
+          "lessonId": "D025-A16"
         }
       ]
     },
@@ -6741,6 +6762,310 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D024-A23"
         }
       ]
+    },
+    "career/day-025/01-contract.md": {
+      "primary": "Map design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define strict lookup, representative and lossless grouped-ID contracts",
+          "domain": "Map design",
+          "kind": "declaration",
+          "comment": "Define strict lookup, representative and lossless grouped-ID contracts",
+          "anchor": "Day 025 · 09:00",
+          "status": "Development action",
+          "lessonId": "D025-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java": {
+      "primary": "Merge diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Create isolated first-wins merge failure fixture",
+          "domain": "Merge diagnostics",
+          "kind": "declaration",
+          "comment": "Create isolated first-wins merge failure fixture",
+          "anchor": "Day 025 · 09:20",
+          "status": "Development action",
+          "lessonId": "D025-A02"
+        }
+      ]
+    },
+    "career/day-025/setup/01-merge-fail.sh": {
+      "primary": "Merge diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce the incorrect representative selection",
+          "domain": "Merge diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the incorrect representative selection",
+          "anchor": "Day 025 · 09:40",
+          "status": "Development action",
+          "lessonId": "D025-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java": {
+      "primary": "Map implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Validate the snapshot and implement a strict ordered ID index",
+          "domain": "Map implementation",
+          "kind": "declaration",
+          "comment": "Validate the snapshot and implement a strict ordered ID index",
+          "anchor": "Day 025 · 10:00",
+          "status": "Development action",
+          "lessonId": "D025-A04"
+        },
+        {
+          "start": 29,
+          "end": 38,
+          "name": "Implement highest-image representative merging with a stable tie rule",
+          "domain": "Map implementation",
+          "kind": "declaration",
+          "comment": "Implement highest-image representative merging with a stable tie rule",
+          "anchor": "Day 025 · 10:25",
+          "status": "Development action",
+          "lessonId": "D025-A05"
+        },
+        {
+          "start": 40,
+          "end": 48,
+          "name": "Compose downstream ID mapping with immutable nested lists",
+          "domain": "Map implementation",
+          "kind": "declaration",
+          "comment": "Compose downstream ID mapping with immutable nested lists",
+          "anchor": "Day 025 · 11:20",
+          "status": "Development action",
+          "lessonId": "D025-A08"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java": {
+      "primary": "Merge diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Write correction probe for highest count and first tie",
+          "domain": "Merge diagnostics",
+          "kind": "declaration",
+          "comment": "Write correction probe for highest count and first tie",
+          "anchor": "Day 025 · 10:45",
+          "status": "Development action",
+          "lessonId": "D025-A06"
+        }
+      ]
+    },
+    "career/day-025/setup/02-merge-fixed.sh": {
+      "primary": "Merge diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Compile and verify highest-count merge and tie behavior",
+          "domain": "Merge diagnostics",
+          "kind": "declaration",
+          "comment": "Compile and verify highest-count merge and tie behavior",
+          "anchor": "Day 025 · 11:00",
+          "status": "Development action",
+          "lessonId": "D025-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java": {
+      "primary": "Map integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 36,
+          "name": "Connect all three map projections to the manifest importer",
+          "domain": "Map integration",
+          "kind": "declaration",
+          "comment": "Connect all three map projections to the manifest importer",
+          "anchor": "Day 025 · 13:00",
+          "status": "Development action",
+          "lessonId": "D025-A09"
+        }
+      ]
+    },
+    "career/day-025/setup/03-map-demo.sh": {
+      "primary": "Map verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run actual manifest and reconcile all three views",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Run actual manifest and reconcile all three views",
+          "anchor": "Day 025 · 13:30",
+          "status": "Development action",
+          "lessonId": "D025-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java": {
+      "primary": "Map verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 53,
+          "name": "Test strict ID lookup, duplicate rejection and snapshot ownership",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Test strict ID lookup, duplicate rejection and snapshot ownership",
+          "anchor": "Day 025 · 14:00",
+          "status": "Development action",
+          "lessonId": "D025-A11"
+        },
+        {
+          "start": 55,
+          "end": 71,
+          "name": "Test representative winners, tie order and missing bands",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Test representative winners, tie order and missing bands",
+          "anchor": "Day 025 · 14:20",
+          "status": "Development action",
+          "lessonId": "D025-A12"
+        },
+        {
+          "start": 73,
+          "end": 87,
+          "name": "Test lossless grouped IDs and nested immutability",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Test lossless grouped IDs and nested immutability",
+          "anchor": "Day 025 · 14:40",
+          "status": "Development action",
+          "lessonId": "D025-A13"
+        },
+        {
+          "start": 89,
+          "end": 97,
+          "name": "Test invalid null sources and null elements",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Test invalid null sources and null elements",
+          "anchor": "Day 025 · 15:00",
+          "status": "Development action",
+          "lessonId": "D025-A14"
+        },
+        {
+          "start": 99,
+          "end": 124,
+          "name": "Assert manifest parity and connect test entry point",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Assert manifest parity and connect test entry point",
+          "anchor": "Day 025 · 15:20",
+          "status": "Development action",
+          "lessonId": "D025-A15"
+        }
+      ]
+    },
+    "career/day-025/setup/04-map-tests.sh": {
+      "primary": "Map verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run focused map projection regression checks",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Run focused map projection regression checks",
+          "anchor": "Day 025 · 16:00",
+          "status": "Development action",
+          "lessonId": "D025-A17"
+        }
+      ]
+    },
+    "career/day-025/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean full regression and package the application",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean full regression and package the application",
+          "anchor": "Day 025 · 16:20",
+          "status": "Development action",
+          "lessonId": "D025-A18"
+        }
+      ]
+    },
+    "career/day-025/setup/06-artifact-launch.sh": {
+      "primary": "Map verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Launch seven archive entry points and verify production-only packaging",
+          "domain": "Map verification",
+          "kind": "declaration",
+          "comment": "Launch seven archive entry points and verify production-only packaging",
+          "anchor": "Day 025 · 16:35",
+          "status": "Development action",
+          "lessonId": "D025-A19"
+        }
+      ]
+    },
+    "career/day-025/02-practice.md": {
+      "primary": "Map design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice duplicate policies, tie order and collection ownership",
+          "domain": "Map design",
+          "kind": "declaration",
+          "comment": "Practice duplicate policies, tie order and collection ownership",
+          "anchor": "Day 025 · 16:50",
+          "status": "Development action",
+          "lessonId": "D025-A20"
+        }
+      ]
+    },
+    "career/day-025/03-handover.md": {
+      "primary": "Map design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover verified map projections and prepare safe absence handling",
+          "domain": "Map design",
+          "kind": "declaration",
+          "comment": "Handover verified map projections and prepare safe absence handling",
+          "anchor": "Day 025 · 17:00",
+          "status": "Development action",
+          "lessonId": "D025-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -6972,6 +7297,17 @@ window.DEEPRESEARCH_DATA={
         "Grouped implementation",
         "Grouped integration",
         "Grouped verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 025",
+      [
+        "Map design",
+        "Merge diagnostics",
+        "Map implementation",
+        "Map integration",
+        "Map verification",
         "Build integration"
       ]
     ]
@@ -7504,6 +7840,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-024/setup/06-artifact-launch.sh#L1-L7",
         "career/day-024/02-practice.md#L1-L7",
         "career/day-024/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 025 · Map-shaped stream projections and explicit merge policies",
+      "ids": [
+        "career/day-025/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java#L1-L22",
+        "career/day-025/setup/01-merge-fail.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L1-L27",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L29-L38",
+        "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java#L1-L19",
+        "career/day-025/setup/02-merge-fixed.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L40-L48",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java#L1-L36",
+        "career/day-025/setup/03-map-demo.sh#L1-L1",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L1-L53",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L55-L71",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L73-L87",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L89-L97",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L99-L124",
+        "career/project/Makefile#L81-L82",
+        "career/day-025/setup/04-map-tests.sh#L1-L1",
+        "career/day-025/setup/05-package-regression.sh#L1-L1",
+        "career/day-025/setup/06-artifact-launch.sh#L1-L8",
+        "career/day-025/02-practice.md#L1-L6",
+        "career/day-025/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -10363,6 +10725,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-024/02-practice.md#L1-L7"
+    },
+    {
+      "to": "career/day-025/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-025/setup/01-merge-fail.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java#L1-L22"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/setup/01-merge-fail.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L29-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L29-L38"
+    },
+    {
+      "to": "career/day-025/setup/02-merge-fixed.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L40-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/setup/02-merge-fixed.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java#L1-L36",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L40-L48"
+    },
+    {
+      "to": "career/day-025/setup/03-map-demo.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java#L1-L36"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L1-L53",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/setup/03-map-demo.sh#L1-L1"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L55-L71",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L1-L53"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L73-L87",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L55-L71"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L89-L97",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L73-L87"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L99-L124",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L89-L97"
+    },
+    {
+      "to": "career/project/Makefile#L81-L82",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L99-L124"
+    },
+    {
+      "to": "career/day-025/setup/04-map-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L81-L82"
+    },
+    {
+      "to": "career/day-025/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/setup/04-map-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-025/setup/06-artifact-launch.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-025/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/setup/06-artifact-launch.sh#L1-L8"
+    },
+    {
+      "to": "career/day-025/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-025/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -10774,7 +11283,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-024/setup/05-package-regression.sh#L1-L1",
     "career/day-024/setup/06-artifact-launch.sh#L1-L7",
     "career/day-024/02-practice.md#L1-L7",
-    "career/day-024/03-handover.md#L1-L5"
+    "career/day-024/03-handover.md#L1-L5",
+    "career/day-025/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java#L1-L22",
+    "career/day-025/setup/01-merge-fail.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L1-L27",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L29-L38",
+    "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java#L1-L19",
+    "career/day-025/setup/02-merge-fixed.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L40-L48",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java#L1-L36",
+    "career/day-025/setup/03-map-demo.sh#L1-L1",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L1-L53",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L55-L71",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L73-L87",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L89-L97",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L99-L124",
+    "career/project/Makefile#L81-L82",
+    "career/day-025/setup/04-map-tests.sh#L1-L1",
+    "career/day-025/setup/05-package-regression.sh#L1-L1",
+    "career/day-025/setup/06-artifact-launch.sh#L1-L8",
+    "career/day-025/02-practice.md#L1-L6",
+    "career/day-025/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -11009,9 +11539,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 336,
-    "blocks": 409,
-    "steps": 409,
+    "files": 350,
+    "blocks": 430,
+    "steps": 430,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -13059,6 +13589,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 024 · Handover verified group and partition reporting; prepare explicit map merge policies",
       "startStep": 409,
       "id": "career/day-024/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 025 · Define strict lookup, representative and lossless grouped-ID contracts",
+      "startStep": 410,
+      "id": "career/day-025/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 025 · Create isolated first-wins merge failure fixture",
+      "startStep": 411,
+      "id": "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java#L1-L22"
+    },
+    {
+      "title": "Day 025 · Reproduce the incorrect representative selection",
+      "startStep": 412,
+      "id": "career/day-025/setup/01-merge-fail.sh#L1-L3"
+    },
+    {
+      "title": "Day 025 · Validate the snapshot and implement a strict ordered ID index",
+      "startStep": 413,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L1-L27"
+    },
+    {
+      "title": "Day 025 · Implement highest-image representative merging with a stable tie rule",
+      "startStep": 414,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L29-L38"
+    },
+    {
+      "title": "Day 025 · Write correction probe for highest count and first tie",
+      "startStep": 415,
+      "id": "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java#L1-L19"
+    },
+    {
+      "title": "Day 025 · Compile and verify highest-count merge and tie behavior",
+      "startStep": 416,
+      "id": "career/day-025/setup/02-merge-fixed.sh#L1-L4"
+    },
+    {
+      "title": "Day 025 · Compose downstream ID mapping with immutable nested lists",
+      "startStep": 417,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java#L40-L48"
+    },
+    {
+      "title": "Day 025 · Connect all three map projections to the manifest importer",
+      "startStep": 418,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java#L1-L36"
+    },
+    {
+      "title": "Day 025 · Run actual manifest and reconcile all three views",
+      "startStep": 419,
+      "id": "career/day-025/setup/03-map-demo.sh#L1-L1"
+    },
+    {
+      "title": "Day 025 · Test strict ID lookup, duplicate rejection and snapshot ownership",
+      "startStep": 420,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L1-L53"
+    },
+    {
+      "title": "Day 025 · Test representative winners, tie order and missing bands",
+      "startStep": 421,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L55-L71"
+    },
+    {
+      "title": "Day 025 · Test lossless grouped IDs and nested immutability",
+      "startStep": 422,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L73-L87"
+    },
+    {
+      "title": "Day 025 · Test invalid null sources and null elements",
+      "startStep": 423,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L89-L97"
+    },
+    {
+      "title": "Day 025 · Assert manifest parity and connect test entry point",
+      "startStep": 424,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java#L99-L124"
+    },
+    {
+      "title": "Day 025 · Register the map review tests in the package gate",
+      "startStep": 425,
+      "id": "career/project/Makefile#L81-L82"
+    },
+    {
+      "title": "Day 025 · Run focused map projection regression checks",
+      "startStep": 426,
+      "id": "career/day-025/setup/04-map-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 025 · Run clean full regression and package the application",
+      "startStep": 427,
+      "id": "career/day-025/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 025 · Launch seven archive entry points and verify production-only packaging",
+      "startStep": 428,
+      "id": "career/day-025/setup/06-artifact-launch.sh#L1-L8"
+    },
+    {
+      "title": "Day 025 · Practice duplicate policies, tie order and collection ownership",
+      "startStep": 429,
+      "id": "career/day-025/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 025 · Handover verified map projections and prepare safe absence handling",
+      "startStep": 430,
+      "id": "career/day-025/03-handover.md#L1-L5"
     }
   ]
 };

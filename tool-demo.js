@@ -12794,6 +12794,497 @@ window.ATSJ_DEMO={
     "day": 24,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D025-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Map design",
+    "path": "career/day-025/01-contract.md",
+    "title": "Define strict lookup, representative and lossless grouped-ID contracts",
+    "body": "# ATSJ-025 — Map-shaped review projections\nThe reviewer needs an immutable exact-ID lookup derived from the accepted snapshot and a single representative for each present image-count band. Reuse Day 24's band thresholds. The index rejects any duplicate ID (including identical values); do not silently overwrite or repair input. Preserve encounter order using LinkedHashMap. Missing keys return null through Map.get.\n\nA representative is the survey with the most images in that band; ties retain the first encountered survey. This is an explicit local display policy, not a deletion rule. The representative map intentionally omits other candidates, so also offer a lossless map of band to immutable encounter-ordered ID list (including repeated occurrences). EnumMap orders present bands by declaration. Empty input yields empty maps; no empty-band placeholders.\n\nAll three operations work on copied, validated local snapshots and expose immutable result maps. They do not modify the registry or do concurrent processing. Validate duplicate rejection, tie order, empty and null inputs, nested collection ownership, real manifest parity and archive execution.",
+    "te": "Define three different map projections over accepted survey snapshots. Strict lookup rejects duplicates, representatives intentionally choose one survey per band, and grouped IDs retain every occurrence.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 410,
+    "day": 25,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D025-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Merge diagnostics",
+    "path": "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java",
+    "title": "Create isolated first-wins merge failure fixture",
+    "body": "import java.util.EnumMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.function.Function;\nimport java.util.stream.Collectors;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyImageBand;\n\npublic final class FirstCandidateBrokenProbe {\n    public static void main(String[] args) {\n        AcceptedSurvey lower = AcceptedSurvey.from(new SurveyRecord(\"LOW\", 2, 20, 0, 0));\n        AcceptedSurvey higher = AcceptedSurvey.from(new SurveyRecord(\"HIGH\", 8, 80, 0, 0));\n        Map<SurveyImageBand, AcceptedSurvey> selected = List.of(lower, higher).stream()\n                .collect(Collectors.toMap(SurveyImageBand::classify, Function.identity(),\n                        (first, next) -> first, () -> new EnumMap<>(SurveyImageBand.class)));\n        System.out.println(\"SMALL representative=\" + selected.get(SurveyImageBand.SMALL).getId());\n        if (!selected.get(SurveyImageBand.SMALL).getId().equals(\"HIGH\")) {\n            throw new AssertionError(\"Expected HIGH: highest image count must win\");\n        }\n    }\n}",
+    "te": "Use a first-wins merge to expose the defect: preserving the first candidate does not guarantee the highest image count. Keep the faulty implementation outside production.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 411,
+    "day": 25,
+    "screen": "IntelliJ IDEA / FirstCandidateBrokenProbe.java",
+    "questions": []
+  },
+  "D025-A03": {
+    "time": "09:40",
+    "app": "Bash",
+    "domain": "Merge diagnostics",
+    "path": "career/day-025/setup/01-merge-fail.sh",
+    "title": "Reproduce the incorrect representative selection",
+    "body": "mkdir -p build/map-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/map-probe packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java\njava -cp build/packaged/main:build/map-probe FirstCandidateBrokenProbe",
+    "te": "The probe prints LOW instead of HIGH and exits with an AssertionError. The merge must compare candidates rather than unconditionally keeping the first.",
+    "qs": [],
+    "result": "[Verified reference]\nmkdir -p build/map-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/map-probe packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/map-probe FirstCandidateBrokenProbe\nSMALL representative=LOW\nException in thread \"main\" java.lang.AssertionError: Expected HIGH: highest image count must win\n\tat FirstCandidateBrokenProbe.main(FirstCandidateBrokenProbe.java:19)\nExit code: 1",
+    "verified": true,
+    "step": 412,
+    "day": 25,
+    "screen": "Bash / 01-merge-fail.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "mkdir -p build/map-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/map-probe packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/map-probe FirstCandidateBrokenProbe",
+        "output": "SMALL representative=LOW\nException in thread \"main\" java.lang.AssertionError: Expected HIGH: highest image count must win\n\tat FirstCandidateBrokenProbe.main(FirstCandidateBrokenProbe.java:19)",
+        "exit": 1,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D025-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Map implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java",
+    "title": "Validate the snapshot and implement a strict ordered ID index",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.Collections;\nimport java.util.EnumMap;\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.function.Function;\nimport java.util.stream.Collectors;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyMapReview {\n    private SurveyMapReview() {}\n\n    private static List<AcceptedSurvey> snapshot(List<AcceptedSurvey> source) {\n        if (source == null) throw new IllegalArgumentException(\"MISSING_MAP_SOURCE\");\n        return List.copyOf(source);\n    }\n\n    public static Map<String, AcceptedSurvey> byId(List<AcceptedSurvey> source) {\n        Map<String, AcceptedSurvey> index = snapshot(source).stream()\n                .collect(Collectors.toMap(AcceptedSurvey::getId, Function.identity(),\n                        (first, next) -> {\n                            throw new IllegalArgumentException(\"DUPLICATE_MAP_ID: \" + first.getId());\n                        }, LinkedHashMap::new));\n        return Collections.unmodifiableMap(index);\n    }",
+    "te": "Build an immutable LinkedHashMap keyed by exact survey ID. Function.identity retains each survey as its value, and the merge callback rejects duplicate IDs rather than overwriting existing entries.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 413,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReview.java",
+    "questions": []
+  },
+  "D025-A05": {
+    "time": "10:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Map implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java",
+    "title": "Implement highest-image representative merging with a stable tie rule",
+    "body": "    private static AcceptedSurvey mostImages(AcceptedSurvey first, AcceptedSurvey next) {\n        return next.getCount() > first.getCount() ? next : first;\n    }\n\n    public static Map<SurveyImageBand, AcceptedSurvey> representativeByBand(List<AcceptedSurvey> source) {\n        Map<SurveyImageBand, AcceptedSurvey> representatives = snapshot(source).stream()\n                .collect(Collectors.toMap(SurveyImageBand::classify, Function.identity(),\n                        SurveyMapReview::mostImages, () -> new EnumMap<>(SurveyImageBand.class)));\n        return Collections.unmodifiableMap(representatives);\n    }",
+    "te": "Choose the candidate with the most images; retain the first encountered candidate on an equal count. Use an EnumMap to retain declaration order of present bands.",
+    "qs": [
+      [
+        294,
+        "EnumMap is a specialized Map for keys belonging to one enum type. Construct it with the enum class, e.g. new EnumMap<>(SurveyImageBand.class). Its entries iterate in the declaration order of the enum constants, not insertion order. Null keys are disallowed; null values are permitted. It is not inherently immutable or thread-safe. In Day 25, the explicit supplier creates an EnumMap for the representative and grouped-ID collectors; Collections.unmodifiableMap protects the outer map, while List.copyOf protects nested lists. Tests verify enum-order keys, missing bands and immutability."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 414,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReview.java",
+    "questions": [
+      {
+        "id": 294,
+        "code": "Q0294",
+        "question": "What is an EnumMap?",
+        "answer": "EnumMap is a specialized Map for keys belonging to one enum type. Construct it with the enum class, e.g. new EnumMap<>(SurveyImageBand.class). Its entries iterate in the declaration order of the enum constants, not insertion order. Null keys are disallowed; null values are permitted. It is not inherently immutable or thread-safe. In Day 25, the explicit supplier creates an EnumMap for the representative and grouped-ID collectors; Collections.unmodifiableMap protects the outer map, while List.copyOf protects nested lists. Tests verify enum-order keys, missing bands and immutability.",
+        "day": 25,
+        "step": 414,
+        "action": "D025-A05",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java"
+      }
+    ]
+  },
+  "D025-A06": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Merge diagnostics",
+    "path": "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java",
+    "title": "Write correction probe for highest count and first tie",
+    "body": "import java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyImageBand;\nimport com.atsj.survey.service.SurveyMapReview;\n\npublic final class RepresentativeProbe {\n    public static void main(String[] args) {\n        AcceptedSurvey lower = AcceptedSurvey.from(new SurveyRecord(\"LOW\", 2, 20, 0, 0));\n        AcceptedSurvey higher = AcceptedSurvey.from(new SurveyRecord(\"HIGH\", 8, 80, 0, 0));\n        AcceptedSurvey tied = AcceptedSurvey.from(new SurveyRecord(\"TIED\", 8, 80, 0, 0));\n        var result = SurveyMapReview.representativeByBand(List.of(lower, higher, tied));\n        System.out.println(\"SMALL representative=\" + result.get(SurveyImageBand.SMALL).getId());\n        if (result.get(SurveyImageBand.SMALL) != higher) {\n            throw new AssertionError(\"Highest count and first tie must win\");\n        }\n        System.out.println(\"Highest count and first tie verified=true\");\n    }\n}",
+    "te": "Exercise the corrected production policy with LOW, HIGH and TIED. The test requires HIGH to win over the lower count while remaining the winner of the subsequent tie.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 415,
+    "day": 25,
+    "screen": "IntelliJ IDEA / RepresentativeProbe.java",
+    "questions": []
+  },
+  "D025-A07": {
+    "time": "11:00",
+    "app": "Bash",
+    "domain": "Merge diagnostics",
+    "path": "career/day-025/setup/02-merge-fixed.sh",
+    "title": "Compile and verify highest-count merge and tie behavior",
+    "body": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nmkdir -p build/map-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/map-probe packaged/fixtures/map-projections/RepresentativeProbe.java\njava -cp build/packaged/main:build/map-probe RepresentativeProbe",
+    "te": "Compile the project and run the correction probe. HIGH now wins and the tie check passes with exit code 0, closing the reproduced defect.",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 49 packaged production sources\nCompiling 14 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\nmkdir -p build/map-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/map-probe packaged/fixtures/map-projections/RepresentativeProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/map-probe RepresentativeProbe\nSMALL representative=HIGH\nHighest count and first tie verified=true\nExit code: 0",
+    "verified": true,
+    "step": 416,
+    "day": 25,
+    "screen": "Bash / 02-merge-fixed.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 49 packaged production sources\nCompiling 14 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "mkdir -p build/map-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/map-probe packaged/fixtures/map-projections/RepresentativeProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/map-probe RepresentativeProbe",
+        "output": "SMALL representative=HIGH\nHighest count and first tie verified=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D025-A08": {
+    "time": "11:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Map implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java",
+    "title": "Compose downstream ID mapping with immutable nested lists",
+    "body": "    public static Map<SurveyImageBand, List<String>> idsByBand(List<AcceptedSurvey> source) {\n        Map<SurveyImageBand, List<String>> ids = snapshot(source).stream()\n                .collect(Collectors.groupingBy(SurveyImageBand::classify,\n                        () -> new EnumMap<>(SurveyImageBand.class),\n                        Collectors.mapping(AcceptedSurvey::getId,\n                                Collectors.collectingAndThen(Collectors.toList(), List::copyOf))));\n        return Collections.unmodifiableMap(ids);\n    }\n}",
+    "te": "Use groupingBy with a mapping collector to retain every ID in its band. Copy each result list and wrap the outer EnumMap so callers cannot mutate either level.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 417,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReview.java",
+    "questions": []
+  },
+  "D025-A09": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Map integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java",
+    "title": "Connect all three map projections to the manifest importer",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport java.util.List;\nimport java.util.Map;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.SurveyImageBand;\nimport com.atsj.survey.service.SurveyMapReview;\nimport com.atsj.survey.service.SurveyRegistry;\n\npublic final class MapReviewDemo {\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 1) throw new IllegalArgumentException(\"Provide a manifest path\");\n        SurveyRegistry registry = new SurveyRegistry();\n        new ManifestImporter(registry).importFile(Path.of(args[0]));\n        List<AcceptedSurvey> source = registry.snapshot();\n\n        Map<String, AcceptedSurvey> index = SurveyMapReview.byId(source);\n        System.out.println(\"Index keys=\" + index.keySet());\n        AcceptedSurvey lookup = index.get(\"SUR-1602\");\n        System.out.println(\"SUR-1602 images=\" + (lookup == null ? \"<none>\" : lookup.getCount()));\n        System.out.println(\"Missing ID=\" + index.get(\"MISSING\"));\n\n        Map<SurveyImageBand, AcceptedSurvey> representatives = SurveyMapReview.representativeByBand(source);\n        representatives.forEach((band, survey) -> System.out.println(band + \" representative=\" + survey.getId()));\n        Map<SurveyImageBand, List<String>> ids = SurveyMapReview.idsByBand(source);\n        ids.forEach((band, values) -> System.out.println(band + \" IDs=\" + values));\n        long groupedCount = ids.values().stream().mapToLong(List::size).sum();\n        System.out.println(\"Index parity=\" + List.copyOf(index.values()).equals(source));\n        System.out.println(\"Grouped ID count=\" + groupedCount);\n        System.out.println(\"Registry unchanged=\" + source.equals(registry.snapshot()));\n    }\n}",
+    "te": "Reuse the existing manifest importer and registry snapshot. Display exact-ID lookup, ordered representatives and grouped IDs, then compare the index and grouped count with the original snapshot.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 418,
+    "day": 25,
+    "screen": "IntelliJ IDEA / MapReviewDemo.java",
+    "questions": []
+  },
+  "D025-A10": {
+    "time": "13:30",
+    "app": "Bash",
+    "domain": "Map verification",
+    "path": "career/day-025/setup/03-map-demo.sh",
+    "title": "Run actual manifest and reconcile all three views",
+    "body": "java -cp build/packaged/main com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv",
+    "te": "The manifest produces four ordered ID entries, three representatives, and four grouped IDs. the four-image survey is the SMALL representative; both SMALL IDs remain in the lossless view. The registry is unchanged.",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\nIndex keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true\nExit code: 0",
+    "verified": true,
+    "step": 419,
+    "day": 25,
+    "screen": "Bash / 03-map-demo.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Index keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D025-A11": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Map verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "title": "Test strict ID lookup, duplicate rejection and snapshot ownership",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.Map;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic final class SurveyMapReviewTest {\n    private static int passed;\n\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static AcceptedSurvey survey(String id, int count) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, count * 10L, 0, 0));\n    }\n\n    private static void fails(Class<? extends RuntimeException> type, Runnable task, String label) {\n        try {\n            task.run();\n            throw new AssertionError(\"Expected \" + type.getSimpleName());\n        } catch (RuntimeException e) {\n            check(type.isInstance(e), label);\n        }\n    }\n\n    private static void index() {\n        AcceptedSurvey b = survey(\"B\", 8), a = survey(\"A\", 2);\n        List<AcceptedSurvey> source = new ArrayList<>(List.of(b, a));\n        Map<String, AcceptedSurvey> index = SurveyMapReview.byId(source);\n        check(List.copyOf(index.keySet()).equals(List.of(\"B\", \"A\")), \"index preserves encountered keys\");\n        check(index.get(\"B\") == b, \"index retains original immutable value\");\n        check(index.get(\"b\") == null, \"identifier lookup is exact\");\n        check(index.get(\"missing\") == null, \"absent ID\");\n        check(SurveyMapReview.byId(List.of()).isEmpty(), \"empty index\");\n        fails(UnsupportedOperationException.class, () -> index.put(\"C\", a), \"index immutable\");\n        check(source.equals(List.of(b, a)), \"index leaves source unchanged\");\n        source.clear();\n        check(index.size() == 2, \"index owns its mapping snapshot\");\n        fails(IllegalArgumentException.class, () -> SurveyMapReview.byId(List.of(a, a)), \"identical duplicate rejected\");\n        try {\n            SurveyMapReview.byId(List.of(a, survey(\"A\", 7)));\n            throw new AssertionError(\"Expected duplicate rejection\");\n        } catch (IllegalArgumentException e) {\n            check(e.getMessage().equals(\"DUPLICATE_MAP_ID: A\"), \"conflicting duplicate diagnostic\");\n        }\n    }",
+    "te": "Assert encounter order, exact lookup, missing keys, rejected duplicates and immutable results. Check that clearing the original list does not alter the index.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 420,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReviewTest.java",
+    "questions": []
+  },
+  "D025-A12": {
+    "time": "14:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Map verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "title": "Test representative winners, tie order and missing bands",
+    "body": "    private static void representatives() {\n        AcceptedSurvey a = survey(\"A\", 2), b = survey(\"B\", 8), c = survey(\"C\", 8);\n        AcceptedSurvey d = survey(\"D\", 10), e = survey(\"E\", 20);\n        List<AcceptedSurvey> source = new ArrayList<>(List.of(e, a, b, c, d));\n        Map<SurveyImageBand, AcceptedSurvey> selected = SurveyMapReview.representativeByBand(source);\n        check(List.copyOf(selected.keySet()).equals(List.of(SurveyImageBand.SMALL, SurveyImageBand.MEDIUM, SurveyImageBand.LARGE)), \"representatives use enum order\");\n        check(selected.get(SurveyImageBand.SMALL) == b, \"larger count wins, first tie retained\");\n        check(SurveyMapReview.representativeByBand(List.of(c, b)).get(SurveyImageBand.SMALL) == c, \"reverse tie retains new first\");\n        check(SurveyMapReview.representativeByBand(List.of(b, a)).get(SurveyImageBand.SMALL) == b, \"smaller later candidate cannot replace winner\");\n        check(selected.get(SurveyImageBand.MEDIUM) == d && selected.get(SurveyImageBand.LARGE) == e, \"other bands unaffected\");\n        check(SurveyMapReview.representativeByBand(List.of(a)).size() == 1, \"absent bands not manufactured\");\n        check(SurveyMapReview.representativeByBand(List.of()).isEmpty(), \"empty representatives\");\n        fails(UnsupportedOperationException.class, selected::clear, \"representative map immutable\");\n        check(source.equals(List.of(e, a, b, c, d)), \"representatives leave source unchanged\");\n        source.clear();\n        check(selected.get(SurveyImageBand.SMALL) == b, \"representatives own snapshot\");\n    }",
+    "te": "Verify increasing and decreasing candidates, reversed ties, independent bands, missing keys and ownership. The representative policy is deliberately order-sensitive on ties.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 421,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReviewTest.java",
+    "questions": []
+  },
+  "D025-A13": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Map verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "title": "Test lossless grouped IDs and nested immutability",
+    "body": "    private static void groupedIds() {\n        AcceptedSurvey a = survey(\"A\", 2), b = survey(\"B\", 8), c = survey(\"C\", 10);\n        List<AcceptedSurvey> source = new ArrayList<>(List.of(c, b, a, b));\n        Map<SurveyImageBand, List<String>> grouped = SurveyMapReview.idsByBand(source);\n        check(List.copyOf(grouped.keySet()).equals(List.of(SurveyImageBand.SMALL, SurveyImageBand.MEDIUM)), \"group keys in enum order\");\n        check(grouped.get(SurveyImageBand.SMALL).equals(List.of(\"B\", \"A\", \"B\")), \"nested IDs preserve order and repetitions\");\n        check(grouped.get(SurveyImageBand.MEDIUM).equals(List.of(\"C\")), \"other band projected\");\n        check(!grouped.containsKey(SurveyImageBand.LARGE), \"absent band omitted\");\n        check(SurveyMapReview.idsByBand(List.of()).isEmpty(), \"empty grouped map\");\n        fails(UnsupportedOperationException.class, grouped::clear, \"outer group map immutable\");\n        fails(UnsupportedOperationException.class, () -> grouped.get(SurveyImageBand.SMALL).add(\"X\"), \"nested list immutable\");\n        check(source.equals(List.of(c, b, a, b)), \"grouping leaves source unchanged\");\n        source.clear();\n        check(grouped.get(SurveyImageBand.SMALL).size() == 3, \"grouped IDs own snapshot\");\n    }",
+    "te": "Assert repeated ID occurrences remain in encounter order. Verify both map and inner lists reject mutation, absent bands are omitted, and clearing the source cannot alter the result.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 422,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReviewTest.java",
+    "questions": []
+  },
+  "D025-A14": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Map verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "title": "Test invalid null sources and null elements",
+    "body": "    private static void validation() {\n        fails(IllegalArgumentException.class, () -> SurveyMapReview.byId(null), \"null index source rejected\");\n        fails(IllegalArgumentException.class, () -> SurveyMapReview.representativeByBand(null), \"null representative source rejected\");\n        fails(IllegalArgumentException.class, () -> SurveyMapReview.idsByBand(null), \"null grouped source rejected\");\n        List<AcceptedSurvey> invalid = Arrays.asList(survey(\"A\", 2), null);\n        fails(NullPointerException.class, () -> SurveyMapReview.byId(invalid), \"null index element rejected\");\n        fails(NullPointerException.class, () -> SurveyMapReview.representativeByBand(invalid), \"null representative element rejected\");\n        fails(NullPointerException.class, () -> SurveyMapReview.idsByBand(invalid), \"null group element rejected\");\n    }",
+    "te": "Verify all three projections reject null sources and null elements before collecting. Invalid input must not produce a partial map.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 423,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReviewTest.java",
+    "questions": []
+  },
+  "D025-A15": {
+    "time": "15:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Map verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "title": "Assert manifest parity and connect test entry point",
+    "body": "    private static void manifest() throws Exception {\n        SurveyRegistry registry = new SurveyRegistry();\n        new ManifestImporter(registry).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        List<AcceptedSurvey> source = registry.snapshot();\n        Map<String, AcceptedSurvey> index = SurveyMapReview.byId(source);\n        check(List.copyOf(index.values()).equals(source), \"manifest index parity\");\n        check(index.get(\"SUR-1602\").getCount() == 10, \"accepted first duplicate remains\");\n        Map<SurveyImageBand, AcceptedSurvey> selected = SurveyMapReview.representativeByBand(source);\n        check(selected.get(SurveyImageBand.SMALL).getId().equals(\"SUR-తెలుగు\"), \"manifest small representative\");\n        check(selected.get(SurveyImageBand.MEDIUM).getId().equals(\"SUR-1602\"), \"manifest medium representative\");\n        check(selected.get(SurveyImageBand.LARGE).getId().equals(\"SUR-1601\"), \"manifest large representative\");\n        Map<SurveyImageBand, List<String>> grouped = SurveyMapReview.idsByBand(source);\n        check(grouped.get(SurveyImageBand.SMALL).equals(List.of(\"SUR-1603\", \"SUR-తెలుగు\")), \"manifest small IDs retain both records\");\n        check(grouped.values().stream().mapToLong(List::size).sum() == source.size(), \"grouped ID count equals accepted count\");\n        check(registry.snapshot().equals(source) && registry.size() == 4, \"registry unchanged\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        index();\n        representatives();\n        groupedIds();\n        validation();\n        manifest();\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Test real manifest lookups, all representative bands, preservation of both SMALL IDs and unchanged registry. Invoke the five test sections from one regression entry point.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 424,
+    "day": 25,
+    "screen": "IntelliJ IDEA / SurveyMapReviewTest.java",
+    "questions": []
+  },
+  "D025-A16": {
+    "time": "15:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register the map review tests in the package gate",
+    "body": "# Day 025 — strict ID projection, representative merge and grouped-ID ownership.\nPACKAGED_TESTS += com.atsj.survey.service.SurveyMapReviewTest",
+    "te": "Append the new test main to the Makefile regression suite so packaging cannot succeed if a map projection assertion fails.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 425,
+    "day": 25,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D025-A17": {
+    "time": "16:00",
+    "app": "Bash",
+    "domain": "Map verification",
+    "path": "career/day-025/setup/04-map-tests.sh",
+    "title": "Run focused map projection regression checks",
+    "body": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyMapReviewTest",
+    "te": "Run the focused suite. All 43 checks pass, including strict duplicate rejection, merge ties, nested immutability, null handling and real manifest parity.",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyMapReviewTest\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 426,
+    "day": 25,
+    "screen": "Bash / 04-map-tests.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyMapReviewTest",
+        "output": "PASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D025-A18": {
+    "time": "16:20",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-025/setup/05-package-regression.sh",
+    "title": "Run clean full regression and package the application",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "Rebuild from clean outputs and run every earlier test plus the new map suite. All 476 assertions pass alongside the parser probe; the production JAR is generated.",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 49 packaged production sources\nCompiling 14 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 427,
+    "day": 25,
+    "screen": "Bash / 05-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 49 packaged production sources\nCompiling 14 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D025-A19": {
+    "time": "16:35",
+    "app": "Bash",
+    "domain": "Map verification",
+    "path": "career/day-025/setup/06-artifact-launch.sh",
+    "title": "Launch seven archive entry points and verify production-only packaging",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "Run all seven CLI entry points using the built archive. Confirm exact membership of 50 production classes and absence of test or fixture payloads.",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv\nAll Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv\nSMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\nIndex keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 50\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 428,
+    "day": 25,
+    "screen": "Bash / 06-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Stream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "All Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "SMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Index keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 50\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D025-A20": {
+    "time": "16:50",
+    "app": "Workspace",
+    "domain": "Map design",
+    "path": "career/day-025/02-practice.md",
+    "title": "Practice duplicate policies, tie order and collection ownership",
+    "body": "# Independent practice\n- Predict the representative for SMALL candidates [A:2, B:8, C:8] and after reversing the tie order.\n- Reproduce the first-candidate failure and run the corrected fixture. Explain why a first-wins merge is suitable only when that is the declared policy.\n- Build a strict ID projection from an input with two identical IDs; explain why rejection is safer than overwriting. Compare the grouping alternative from Day 24.\n- Predict all lists for the lossless grouped-ID projection, including a duplicate occurrence. Attempt to mutate both the outer map and an inner list, then explain the result.\n- Independently run the focused test, manifest demo, clean package and archive check. Personal checklist is self-assessed only.",
+    "te": "Predict and reproduce selection and grouping behavior independently. Explain when a merge can discard candidates and why the separate lossless projection is needed.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 429,
+    "day": 25,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D025-A21": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Map design",
+    "path": "career/day-025/03-handover.md",
+    "title": "Handover verified map projections and prepare safe absence handling",
+    "body": "# Day 025 handover\n- Strict ID index, explicit highest-image-count representative merge and lossless grouped-ID projections are separate contracts.\n- Ordered immutable outputs and nested list ownership are verified. No registry mutation, no input repair, no policy of deleting nonrepresentative records.\n- Next: use Optional to model absent review results explicitly and compose fallback/lookups without null dereferencing; do not change the existing registry API.\n- Detailed mentor teaching deferred at the user's direction; new mentor notes are short English summaries. Learner assessment pending.",
+    "te": "The three read-only projections now have verified, distinct contracts. Next, model absent results with Optional while preserving the existing registry API.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 430,
+    "day": 25,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

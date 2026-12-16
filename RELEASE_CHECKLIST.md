@@ -36,10 +36,12 @@ Use this checklist for every new working day or curriculum revision. It is a con
 
 - [ ] Every execution step has command-by-command response data, including actual output, errors, exit/status and silent-command evidence.
 - [ ] No generic expected-output placeholders or fabricated verification. Platform-specific examples are explicitly labeled and distinct from observed reference results.
-- [ ] Mentor explains the response and its impact on the next action; successful, failing and corrected cases are visible and readable.
+- [ ] Mentor briefly explains the response and its impact on the next action (detailed interpretation deferred in project-first mode); successful, failing and corrected cases are visible and readable.
 - [ ] All runtime, build, test, API, database and deployment steps include relevant concrete results; inspect terminal rendering for clipping.
 
 ## Beginner-first teaching gate
+
+For project-first days (025 onward), defer the first two detailed mentor-only checks until the separate upgrade; retain the step granularity check and all executable evidence requirements. Each new mentor action should have a brief English explanation of the step and purpose.
 
 - [ ] Every action explains its purpose, unfamiliar syntax, execution order, concrete behavior and next dependency at a beginner-accessible level.
 - [ ] Commands explain executable names, flags, parameters, paths and responses; code explains new keywords, punctuation, expressions, data flow, control flow and common mistakes.
@@ -63,5 +65,5 @@ Use this checklist for every new working day or curriculum revision. It is a con
 
 ## Mentor language and teaching-quality audit
 
-- [ ] Inspect each new mentor action's prose (outside executable code and captured outputs); Telugu-script conversational sentences should explain why, syntax, concrete data flow, response and next action. Avoid English shorthand paragraphs and disconnected fragments.
+- [ ] Preserve audited detailed Telugu-English notes for Days 001–024. From Day 025, inspect each brief English mentor note for step-specific purpose and concrete behavior; defer detailed Telugu teaching until the separate upgrade. Verify `mentorMode` and `mentorUpgrade` metadata and synchronized brief-English day list. Preserve actual outputs in the terminal/evidence.
 - [ ] `node tests/mentor-language.cjs` passes for every published action; primary and demo mentor copies agree. The existing mentor-syntax test also runs this screen. A passing ratio screen does not replace editorial judgment.

@@ -21,11 +21,11 @@ Independent Java software project and graduate-to-engineer learning journey.
 - [Interactive tracker](https://sabareeshrao.github.io/ATSJ/tracker/)
 - [Earlier application preview](https://sabareeshrao.github.io/ATSJ/preview/)
 
-Progress: 24 published days / provisional 750-day curriculum; 409 actions, 409 replay steps; 224 of 2,308 original interview questions introduced; learner mastery not assessed.
+Progress: 25 published days / provisional 750-day curriculum; 430 actions, 430 replay steps; 225 of 2,308 original interview questions introduced; learner mastery not assessed.
 
-The coordinate map, split workspace, software themes, and adjustable Telugu mentor are maintained. Days 001–024 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Later work adds features incrementally. No production access is implied.
+The coordinate map, split workspace, software themes, and adjustable mentor are maintained. Days 001–025 provide executable Java source and verified reference commands; Windows and IDE actions are guided replay. Days 001–024 retain detailed Telugu-English mentor narration. From Day 025, brief English mentor notes support project-first development; detailed narration is deferred. Later work adds features incrementally. No production access is implied.
 
-The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all twenty-four days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
+The English-only floating Communications panel includes timestamped Teams, Outlook and meeting records for all twenty-five days. The panel automatically opens only when new messages arrive at the exact current replay step. It closes and clears on steps without arrivals; old messages are never carried into the current view. Simultaneous arrivals appear together. The repository archive remains separate. No external messages are sent.
 
 My Experience is accessible beside Tracker and at each day-end. Personal skill levels are stored in this browser, separately from curriculum coverage. Download a JSON backup for portability.
 
@@ -76,3 +76,5 @@ Java mentor examples now use high-contrast token colors for keywords, types, met
 - [Day 023](career/day-023/README.md)
 
 - [Day 024](career/day-024/README.md)
+
+- [Day 025](career/day-025/README.md)

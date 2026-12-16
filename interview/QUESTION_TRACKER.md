@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 224 introduced, 2084 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 225 introduced, 2083 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -368,3 +368,9 @@ Shared answer: Q2099/Q2100.
 |---|---|---:|---|
 | Q0781 | You are given a list of Strings. Group the words by their length using Java Stream API. | 391 | Introduced; practice pending |
 | Q0473 | What is the difference between Collectors.groupingBy() and Collectors.partitioningBy()? | 396 | Introduced; practice pending |
+
+## Day 025
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0294 | What is an EnumMap? | 414 | Introduced; practice pending |

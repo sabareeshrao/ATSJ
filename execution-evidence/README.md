@@ -87,3 +87,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 024
 
 16 observed Linux command responses. Duplicate-key toMap failure reproduced and groupingBy correction verified; real grouped and partitioned manifest reports reconcile. 45 new checks (433 total), six JAR launches, exact 48 production classes. [Actual outputs](../career/day-024/VERIFICATION.md).
+
+## Day 025
+
+18 observed Linux command responses. Incorrect first-wins representative reproduced and corrected. Strict index and grouped-ID manifest parity verified. 43 new checks (476 total), seven JAR launches, exact 50 production classes. [Actual outputs](../career/day-025/VERIFICATION.md).

@@ -3679,5 +3679,194 @@
     "day": 24,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define strict lookup, representative and lossless grouped-ID contracts",
+    "step": 410,
+    "path": "career/day-025/01-contract.md",
+    "day": 25,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create isolated first-wins merge failure fixture",
+    "step": 411,
+    "path": "career/project/packaged/fixtures/map-projections/FirstCandidateBrokenProbe.java",
+    "day": 25,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce the incorrect representative selection",
+    "step": 412,
+    "path": "career/day-025/setup/01-merge-fail.sh",
+    "day": 25,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate the snapshot and implement a strict ordered ID index",
+    "step": 413,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java",
+    "day": 25,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement highest-image representative merging with a stable tie rule",
+    "step": 414,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java",
+    "day": 25,
+    "time": "10:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write correction probe for highest count and first tie",
+    "step": 415,
+    "path": "career/project/packaged/fixtures/map-projections/RepresentativeProbe.java",
+    "day": 25,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Compile and verify highest-count merge and tie behavior",
+    "step": 416,
+    "path": "career/day-025/setup/02-merge-fixed.sh",
+    "day": 25,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compose downstream ID mapping with immutable nested lists",
+    "step": 417,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyMapReview.java",
+    "day": 25,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Connect all three map projections to the manifest importer",
+    "step": 418,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/MapReviewDemo.java",
+    "day": 25,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run actual manifest and reconcile all three views",
+    "step": 419,
+    "path": "career/day-025/setup/03-map-demo.sh",
+    "day": 25,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test strict ID lookup, duplicate rejection and snapshot ownership",
+    "step": 420,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "day": 25,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test representative winners, tie order and missing bands",
+    "step": 421,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "day": 25,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test lossless grouped IDs and nested immutability",
+    "step": 422,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "day": 25,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test invalid null sources and null elements",
+    "step": 423,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "day": 25,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert manifest parity and connect test entry point",
+    "step": 424,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyMapReviewTest.java",
+    "day": 25,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the map review tests in the package gate",
+    "step": 425,
+    "path": "career/project/Makefile",
+    "day": 25,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run focused map projection regression checks",
+    "step": 426,
+    "path": "career/day-025/setup/04-map-tests.sh",
+    "day": 25,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean full regression and package the application",
+    "step": 427,
+    "path": "career/day-025/setup/05-package-regression.sh",
+    "day": 25,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Launch seven archive entry points and verify production-only packaging",
+    "step": 428,
+    "path": "career/day-025/setup/06-artifact-launch.sh",
+    "day": 25,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice duplicate policies, tie order and collection ownership",
+    "step": 429,
+    "path": "career/day-025/02-practice.md",
+    "day": 25,
+    "time": "16:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover verified map projections and prepare safe absence handling",
+    "step": 430,
+    "path": "career/day-025/03-handover.md",
+    "day": 25,
+    "time": "17:00",
+    "kind": "action"
   }
 ]
