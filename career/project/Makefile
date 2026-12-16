@@ -74,3 +74,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyStreamReviewTest
 
 # Day 023 — primitive stream reductions and overflow-safe numeric reporting.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyNumericReviewTest
+
+# Day 024 — grouped and partitioned numeric collector regression.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyGroupedReviewTest

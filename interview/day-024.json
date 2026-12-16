@@ -1,0 +1,24 @@
+[
+  {
+    "id": 781,
+    "code": "Q0781",
+    "question": "You are given a list of Strings. Group the words by their length using Java Stream API.",
+    "answer": "Use words.stream().collect(Collectors.groupingBy(String::length)) to obtain Map<Integer,List<String>>. String::length classifies every word by its String length; groupingBy gathers all values that share a key. The verified fixture uses LinkedHashMap::new and Collectors.toList() to preserve encountered key order: [A, BB, CC, DDD] gives {1=[A], 2=[BB, CC], 3=[DDD]}. The two-argument toMap without a merge function throws on duplicate key 2. Do not discard one word to bypass the error. Default groupingBy does not guarantee map iteration order.",
+    "day": 24,
+    "step": 391,
+    "action": "D024-A05",
+    "status": "introduced",
+    "evidence": "career/day-024/setup/02-collision-fixed.sh"
+  },
+  {
+    "id": 473,
+    "code": "Q0473",
+    "question": "What is the difference between Collectors.groupingBy() and Collectors.partitioningBy()?",
+    "answer": "Collectors.groupingBy(classifier, downstream) maps an arbitrary classifier result to a grouped result; only keys encountered in the input are present. Collectors.partitioningBy(predicate, downstream) maps elements to Boolean true or false and always includes both keys, even for empty input. For survey image-count bands, groupingBy yields an EnumMap of present SMALL/MEDIUM/LARGE summaries; after filtering below ten, SMALL is absent. Partitioning by count >= 10 keeps the below-threshold records in false; an empty source produces two summaries with zero totals and absent extrema/averages. Choose grouping for multiple categories, partitioning for binary classification, not filter if both sides are needed.",
+    "day": 24,
+    "step": 396,
+    "action": "D024-A10",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java"
+  }
+]

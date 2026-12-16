@@ -3777,10 +3777,10 @@
   },
   {
     "id": 473,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 24,
+    "step": 396,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java",
     "learner_verified": false
   },
   {
@@ -6241,10 +6241,10 @@
   },
   {
     "id": 781,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 24,
+    "step": 391,
+    "evidence": "career/day-024/setup/02-collision-fixed.sh",
     "learner_verified": false
   },
   {

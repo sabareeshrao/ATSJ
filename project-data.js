@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-023",
+  "revision": "atsj-career-024",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -101,7 +101,12 @@ window.DEEPRESEARCH_DATA={
     "Primitive diagnostics": "#e0ab8b",
     "Numeric implementation": "#9ec5eb",
     "Numeric integration": "#bba8dc",
-    "Numeric verification": "#b7d99e"
+    "Numeric verification": "#b7d99e",
+    "Collector design": "#84c1b5",
+    "Collector diagnostics": "#e0ab8b",
+    "Grouped implementation": "#9ec5eb",
+    "Grouped integration": "#bba8dc",
+    "Grouped verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -204,7 +209,12 @@ window.DEEPRESEARCH_DATA={
     "Primitive diagnostics": "Primitive sum overflow and exact reduction diagnostics",
     "Numeric implementation": "Immutable summary, primitive projections and weighted metrics",
     "Numeric integration": "Presentation, manifest summary and loop parity",
-    "Numeric verification": "Numeric boundary assertions and real artifact results"
+    "Numeric verification": "Numeric boundary assertions and real artifact results",
+    "Collector design": "Grouped and partitioned reporting contracts and independent application",
+    "Collector diagnostics": "Duplicate key diagnosis and lossless grouping correction",
+    "Grouped implementation": "Classifier, collector composition and immutable report maps",
+    "Grouped integration": "Manifest reporting and additive reconciliation",
+    "Grouped verification": "Collector and boundary execution evidence"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4446,6 +4456,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 023 · 15:40",
           "status": "Development action",
           "lessonId": "D023-A17"
+        },
+        {
+          "start": 78,
+          "end": 79,
+          "name": "Register the grouped collector regression in the existing package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register the grouped collector regression in the existing package gate",
+          "anchor": "Day 024 · 15:55",
+          "status": "Development action",
+          "lessonId": "D024-A18"
         }
       ]
     },
@@ -6388,6 +6409,338 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D023-A22"
         }
       ]
+    },
+    "career/day-024/01-contract.md": {
+      "primary": "Collector design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define grouped and partitioned survey reporting contracts",
+          "domain": "Collector design",
+          "kind": "declaration",
+          "comment": "Define grouped and partitioned survey reporting contracts",
+          "anchor": "Day 024 · 09:00",
+          "status": "Development action",
+          "lessonId": "D024-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java": {
+      "primary": "Collector diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Create isolated duplicate-key toMap failure fixture",
+          "domain": "Collector diagnostics",
+          "kind": "declaration",
+          "comment": "Create isolated duplicate-key toMap failure fixture",
+          "anchor": "Day 024 · 09:20",
+          "status": "Development action",
+          "lessonId": "D024-A02"
+        }
+      ]
+    },
+    "career/day-024/setup/01-collision-fail.sh": {
+      "primary": "Collector diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Run naive toMap and reproduce duplicate key exception",
+          "domain": "Collector diagnostics",
+          "kind": "declaration",
+          "comment": "Run naive toMap and reproduce duplicate key exception",
+          "anchor": "Day 024 · 09:40",
+          "status": "Development action",
+          "lessonId": "D024-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java": {
+      "primary": "Collector diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Correct word-length grouping with a list per key",
+          "domain": "Collector diagnostics",
+          "kind": "declaration",
+          "comment": "Correct word-length grouping with a list per key",
+          "anchor": "Day 024 · 10:00",
+          "status": "Development action",
+          "lessonId": "D024-A04"
+        }
+      ]
+    },
+    "career/day-024/setup/02-collision-fixed.sh": {
+      "primary": "Collector diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute corrected grouping and verify all input words survive",
+          "domain": "Collector diagnostics",
+          "kind": "declaration",
+          "comment": "Execute corrected grouping and verify all input words survive",
+          "anchor": "Day 024 · 10:20",
+          "status": "Development action",
+          "lessonId": "D024-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java": {
+      "primary": "Grouped implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Classify survey image counts with explicit enum boundaries",
+          "domain": "Grouped implementation",
+          "kind": "declaration",
+          "comment": "Classify survey image counts with explicit enum boundaries",
+          "anchor": "Day 024 · 10:45",
+          "status": "Development action",
+          "lessonId": "D024-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java": {
+      "primary": "Grouped implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Validate grouped review input and take a stable snapshot",
+          "domain": "Grouped implementation",
+          "kind": "declaration",
+          "comment": "Validate grouped review input and take a stable snapshot",
+          "anchor": "Day 024 · 11:05",
+          "status": "Development action",
+          "lessonId": "D024-A07"
+        },
+        {
+          "start": 23,
+          "end": 26,
+          "name": "Compose a downstream collector that finishes each group as a numeric summary",
+          "domain": "Grouped implementation",
+          "kind": "declaration",
+          "comment": "Compose a downstream collector that finishes each group as a numeric summary",
+          "anchor": "Day 024 · 11:30",
+          "status": "Development action",
+          "lessonId": "D024-A08"
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "name": "Group eligible surveys with an EnumMap and immutable summary values",
+          "domain": "Grouped implementation",
+          "kind": "declaration",
+          "comment": "Group eligible surveys with an EnumMap and immutable summary values",
+          "anchor": "Day 024 · 13:00",
+          "status": "Development action",
+          "lessonId": "D024-A09"
+        },
+        {
+          "start": 37,
+          "end": 46,
+          "name": "Partition the full snapshot and preserve both boolean keys in explicit order",
+          "domain": "Grouped implementation",
+          "kind": "declaration",
+          "comment": "Partition the full snapshot and preserve both boolean keys in explicit order",
+          "anchor": "Day 024 · 13:25",
+          "status": "Development action",
+          "lessonId": "D024-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java": {
+      "primary": "Grouped integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 32,
+          "name": "Format group summaries and independently reconcile additive totals",
+          "domain": "Grouped integration",
+          "kind": "declaration",
+          "comment": "Format group summaries and independently reconcile additive totals",
+          "anchor": "Day 024 · 13:50",
+          "status": "Development action",
+          "lessonId": "D024-A11"
+        },
+        {
+          "start": 34,
+          "end": 53,
+          "name": "Connect grouped and partitioned reports to the actual manifest snapshot",
+          "domain": "Grouped integration",
+          "kind": "declaration",
+          "comment": "Connect grouped and partitioned reports to the actual manifest snapshot",
+          "anchor": "Day 024 · 14:10",
+          "status": "Development action",
+          "lessonId": "D024-A12"
+        }
+      ]
+    },
+    "career/day-024/setup/03-group-demo.sh": {
+      "primary": "Grouped verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute grouped manifest and inspect group and partition parity",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Execute grouped manifest and inspect group and partition parity",
+          "anchor": "Day 024 · 14:30",
+          "status": "Development action",
+          "lessonId": "D024-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java": {
+      "primary": "Grouped verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 66,
+          "name": "Assert classifier boundaries, band ordering, weighted ratios and snapshot ownership",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Assert classifier boundaries, band ordering, weighted ratios and snapshot ownership",
+          "anchor": "Day 024 · 14:50",
+          "status": "Development action",
+          "lessonId": "D024-A14"
+        },
+        {
+          "start": 68,
+          "end": 88,
+          "name": "Assert partition keys, empty measurements and one predicate visit per record",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Assert partition keys, empty measurements and one predicate visit per record",
+          "anchor": "Day 024 · 15:10",
+          "status": "Development action",
+          "lessonId": "D024-A15"
+        },
+        {
+          "start": 90,
+          "end": 113,
+          "name": "Test collector overflow, validation, callbacks and downstream counting",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Test collector overflow, validation, callbacks and downstream counting",
+          "anchor": "Day 024 · 15:30",
+          "status": "Development action",
+          "lessonId": "D024-A16"
+        },
+        {
+          "start": 115,
+          "end": 136,
+          "name": "Verify real manifest buckets and run all test sections from the test entry point",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Verify real manifest buckets and run all test sections from the test entry point",
+          "anchor": "Day 024 · 15:45",
+          "status": "Development action",
+          "lessonId": "D024-A17"
+        }
+      ]
+    },
+    "career/day-024/setup/04-group-tests.sh": {
+      "primary": "Grouped verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Execute focused grouping and partition boundary tests",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Execute focused grouping and partition boundary tests",
+          "anchor": "Day 024 · 16:05",
+          "status": "Development action",
+          "lessonId": "D024-A19"
+        }
+      ]
+    },
+    "career/day-024/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run full clean regression and package the production JAR",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run full clean regression and package the production JAR",
+          "anchor": "Day 024 · 16:20",
+          "status": "Development action",
+          "lessonId": "D024-A20"
+        }
+      ]
+    },
+    "career/day-024/setup/06-artifact-launch.sh": {
+      "primary": "Grouped verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Launch all six JAR entry points and verify exact production class membership",
+          "domain": "Grouped verification",
+          "kind": "declaration",
+          "comment": "Launch all six JAR entry points and verify exact production class membership",
+          "anchor": "Day 024 · 16:35",
+          "status": "Development action",
+          "lessonId": "D024-A21"
+        }
+      ]
+    },
+    "career/day-024/02-practice.md": {
+      "primary": "Collector design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Practice collection shape, missing groups, duplicate keys and downstream counting",
+          "domain": "Collector design",
+          "kind": "declaration",
+          "comment": "Practice collection shape, missing groups, duplicate keys and downstream counting",
+          "anchor": "Day 024 · 16:50",
+          "status": "Development action",
+          "lessonId": "D024-A22"
+        }
+      ]
+    },
+    "career/day-024/03-handover.md": {
+      "primary": "Collector design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover verified group and partition reporting; prepare explicit map merge policies",
+          "domain": "Collector design",
+          "kind": "declaration",
+          "comment": "Handover verified group and partition reporting; prepare explicit map merge policies",
+          "anchor": "Day 024 · 17:00",
+          "status": "Development action",
+          "lessonId": "D024-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -6608,6 +6961,17 @@ window.DEEPRESEARCH_DATA={
         "Numeric implementation",
         "Numeric integration",
         "Numeric verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 024",
+      [
+        "Collector design",
+        "Collector diagnostics",
+        "Grouped implementation",
+        "Grouped integration",
+        "Grouped verification",
         "Build integration"
       ]
     ]
@@ -7112,6 +7476,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-023/setup/06-artifact-launch.sh#L1-L6",
         "career/day-023/02-practice.md#L1-L5",
         "career/day-023/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 024 · Collectors and grouped stream reductions",
+      "ids": [
+        "career/day-024/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java#L1-L12",
+        "career/day-024/setup/01-collision-fail.sh#L1-L3",
+        "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java#L1-L16",
+        "career/day-024/setup/02-collision-fixed.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java#L1-L14",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L1-L21",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L23-L26",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L28-L35",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L37-L46",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L1-L32",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L34-L53",
+        "career/day-024/setup/03-group-demo.sh#L1-L2",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L1-L66",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L68-L88",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L90-L113",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L115-L136",
+        "career/project/Makefile#L78-L79",
+        "career/day-024/setup/04-group-tests.sh#L1-L1",
+        "career/day-024/setup/05-package-regression.sh#L1-L1",
+        "career/day-024/setup/06-artifact-launch.sh#L1-L7",
+        "career/day-024/02-practice.md#L1-L7",
+        "career/day-024/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -9810,6 +10202,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-023/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-024/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-023/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-024/setup/01-collision-fail.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/setup/01-collision-fail.sh#L1-L3"
+    },
+    {
+      "to": "career/day-024/setup/02-collision-fixed.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java#L1-L16"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/setup/02-collision-fixed.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L23-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L1-L21"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L28-L35",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L23-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L37-L46",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L28-L35"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L1-L32",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L37-L46"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L34-L53",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L1-L32"
+    },
+    {
+      "to": "career/day-024/setup/03-group-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L34-L53"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L1-L66",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/setup/03-group-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L68-L88",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L1-L66"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L90-L113",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L68-L88"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L115-L136",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L90-L113"
+    },
+    {
+      "to": "career/project/Makefile#L78-L79",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L115-L136"
+    },
+    {
+      "to": "career/day-024/setup/04-group-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L78-L79"
+    },
+    {
+      "to": "career/day-024/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/setup/04-group-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-024/setup/06-artifact-launch.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-024/02-practice.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/setup/06-artifact-launch.sh#L1-L7"
+    },
+    {
+      "to": "career/day-024/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-024/02-practice.md#L1-L7"
     }
   ],
   "events": [
@@ -10198,7 +10751,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-023/setup/05-package-regression.sh#L1-L1",
     "career/day-023/setup/06-artifact-launch.sh#L1-L6",
     "career/day-023/02-practice.md#L1-L5",
-    "career/day-023/03-handover.md#L1-L5"
+    "career/day-023/03-handover.md#L1-L5",
+    "career/day-024/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java#L1-L12",
+    "career/day-024/setup/01-collision-fail.sh#L1-L3",
+    "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java#L1-L16",
+    "career/day-024/setup/02-collision-fixed.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java#L1-L14",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L1-L21",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L23-L26",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L28-L35",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L37-L46",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L1-L32",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L34-L53",
+    "career/day-024/setup/03-group-demo.sh#L1-L2",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L1-L66",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L68-L88",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L90-L113",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L115-L136",
+    "career/project/Makefile#L78-L79",
+    "career/day-024/setup/04-group-tests.sh#L1-L1",
+    "career/day-024/setup/05-package-regression.sh#L1-L1",
+    "career/day-024/setup/06-artifact-launch.sh#L1-L7",
+    "career/day-024/02-practice.md#L1-L7",
+    "career/day-024/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -10433,9 +11009,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 321,
-    "blocks": 386,
-    "steps": 386,
+    "files": 336,
+    "blocks": 409,
+    "steps": 409,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -12368,6 +12944,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 023 · Handover verified numeric metrics and prepare grouped stream reductions",
       "startStep": 386,
       "id": "career/day-023/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 024 · Define grouped and partitioned survey reporting contracts",
+      "startStep": 387,
+      "id": "career/day-024/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 024 · Create isolated duplicate-key toMap failure fixture",
+      "startStep": 388,
+      "id": "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java#L1-L12"
+    },
+    {
+      "title": "Day 024 · Run naive toMap and reproduce duplicate key exception",
+      "startStep": 389,
+      "id": "career/day-024/setup/01-collision-fail.sh#L1-L3"
+    },
+    {
+      "title": "Day 024 · Correct word-length grouping with a list per key",
+      "startStep": 390,
+      "id": "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java#L1-L16"
+    },
+    {
+      "title": "Day 024 · Execute corrected grouping and verify all input words survive",
+      "startStep": 391,
+      "id": "career/day-024/setup/02-collision-fixed.sh#L1-L2"
+    },
+    {
+      "title": "Day 024 · Classify survey image counts with explicit enum boundaries",
+      "startStep": 392,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java#L1-L14"
+    },
+    {
+      "title": "Day 024 · Validate grouped review input and take a stable snapshot",
+      "startStep": 393,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L1-L21"
+    },
+    {
+      "title": "Day 024 · Compose a downstream collector that finishes each group as a numeric summary",
+      "startStep": 394,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L23-L26"
+    },
+    {
+      "title": "Day 024 · Group eligible surveys with an EnumMap and immutable summary values",
+      "startStep": 395,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L28-L35"
+    },
+    {
+      "title": "Day 024 · Partition the full snapshot and preserve both boolean keys in explicit order",
+      "startStep": 396,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java#L37-L46"
+    },
+    {
+      "title": "Day 024 · Format group summaries and independently reconcile additive totals",
+      "startStep": 397,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L1-L32"
+    },
+    {
+      "title": "Day 024 · Connect grouped and partitioned reports to the actual manifest snapshot",
+      "startStep": 398,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java#L34-L53"
+    },
+    {
+      "title": "Day 024 · Execute grouped manifest and inspect group and partition parity",
+      "startStep": 399,
+      "id": "career/day-024/setup/03-group-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 024 · Assert classifier boundaries, band ordering, weighted ratios and snapshot ownership",
+      "startStep": 400,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L1-L66"
+    },
+    {
+      "title": "Day 024 · Assert partition keys, empty measurements and one predicate visit per record",
+      "startStep": 401,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L68-L88"
+    },
+    {
+      "title": "Day 024 · Test collector overflow, validation, callbacks and downstream counting",
+      "startStep": 402,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L90-L113"
+    },
+    {
+      "title": "Day 024 · Verify real manifest buckets and run all test sections from the test entry point",
+      "startStep": 403,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java#L115-L136"
+    },
+    {
+      "title": "Day 024 · Register the grouped collector regression in the existing package gate",
+      "startStep": 404,
+      "id": "career/project/Makefile#L78-L79"
+    },
+    {
+      "title": "Day 024 · Execute focused grouping and partition boundary tests",
+      "startStep": 405,
+      "id": "career/day-024/setup/04-group-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 024 · Run full clean regression and package the production JAR",
+      "startStep": 406,
+      "id": "career/day-024/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 024 · Launch all six JAR entry points and verify exact production class membership",
+      "startStep": 407,
+      "id": "career/day-024/setup/06-artifact-launch.sh#L1-L7"
+    },
+    {
+      "title": "Day 024 · Practice collection shape, missing groups, duplicate keys and downstream counting",
+      "startStep": 408,
+      "id": "career/day-024/02-practice.md#L1-L7"
+    },
+    {
+      "title": "Day 024 · Handover verified group and partition reporting; prepare explicit map merge policies",
+      "startStep": 409,
+      "id": "career/day-024/03-handover.md#L1-L5"
     }
   ]
 };

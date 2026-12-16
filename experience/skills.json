@@ -1274,6 +1274,11 @@
           "day": 23,
           "step": 383,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 24,
+          "step": 406,
+          "path": "career/day-024/VERIFICATION.md"
         }
       ]
     },
@@ -1374,6 +1379,11 @@
           "day": 23,
           "step": 384,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 24,
+          "step": 407,
+          "path": "career/day-024/VERIFICATION.md"
         }
       ]
     },
@@ -1584,6 +1594,11 @@
           "day": 23,
           "step": 382,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 24,
+          "step": 405,
+          "path": "career/day-024/VERIFICATION.md"
         }
       ]
     },
@@ -1624,6 +1639,11 @@
           "day": 23,
           "step": 382,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 24,
+          "step": 405,
+          "path": "career/day-024/VERIFICATION.md"
         }
       ]
     },
@@ -1709,6 +1729,11 @@
           "day": 23,
           "step": 382,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 24,
+          "step": 405,
+          "path": "career/day-024/VERIFICATION.md"
         }
       ]
     },
@@ -1724,6 +1749,56 @@
           "day": 23,
           "step": 382,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 24,
+          "step": 405,
+          "path": "career/day-024/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0104",
+      "day": 24,
+      "category": "Core Java",
+      "name": "Select grouping collectors without losing colliding keys",
+      "step": 390,
+      "proof": "Diagnose a duplicate key in toMap, classify to buckets with groupingBy, choose explicit map supplier and verify no data loss.",
+      "evidence": [
+        {
+          "day": 24,
+          "step": 391,
+          "path": "career/day-024/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0105",
+      "day": 24,
+      "category": "Core Java",
+      "name": "Compose downstream collectors with a finishing function",
+      "step": 394,
+      "proof": "Explain Collector<T,A,R>, collectingAndThen, downstream counting and list materialization; reuse checked typed numeric summaries for each group.",
+      "evidence": [
+        {
+          "day": 24,
+          "step": 405,
+          "path": "career/day-024/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0106",
+      "day": 24,
+      "category": "Development",
+      "name": "Implement immutable grouped and partitioned reports with distinct empty-key contracts",
+      "step": 396,
+      "proof": "Choose grouping for bands and partitioning for both predicate outcomes; enforce key ordering, snapshot isolation and per-bucket checked totals.",
+      "evidence": [
+        {
+          "day": 24,
+          "step": 405,
+          "path": "career/day-024/VERIFICATION.md"
         }
       ]
     }
@@ -2069,6 +2144,24 @@
         "Outlook"
       ],
       "task": "Reproduce overflow probe; compare checked sum, optional empty results, weighted and equal-survey means, exact filter count and loop parity."
+    },
+    {
+      "day": 24,
+      "achievement": "Lossless grouping, downstream collectors, immutable band summaries and boolean partitions.",
+      "next": "Map-shaped stream projections and explicit merge policies",
+      "reference": "45 new assertions, 433 total; duplicate-key failure reproduced and corrected; 48 production classes and six JAR launches",
+      "tech": [
+        "Java",
+        "Collectors",
+        "EnumMap",
+        "LinkedHashMap",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce duplicate-key failure, retain all words, compare grouped versus partitioned empty behavior, calculate per-group totals and explain overflow limits."
     }
   ],
   "technologies": [

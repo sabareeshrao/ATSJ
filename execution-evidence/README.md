@@ -83,3 +83,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 023
 
 15 observed Linux command responses. Both primitive overflow failures reproduced, checked reduction fixed, matching counts and weighted reporting verified. 41 new checks (388 total), five JAR launches, exact45 production classes. [Actual outputs](../career/day-023/VERIFICATION.md).
+
+## Day 024
+
+16 observed Linux command responses. Duplicate-key toMap failure reproduced and groupingBy correction verified; real grouped and partitioned manifest reports reconcile. 45 new checks (433 total), six JAR launches, exact 48 production classes. [Actual outputs](../career/day-024/VERIFICATION.md).

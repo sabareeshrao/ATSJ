@@ -2263,6 +2263,90 @@
       "body": "Checked primitive reductions, optional measurements and weighted ratios verified. Next: collectors and grouped reductions based on actual domain attributes.",
       "to": "Engineering team",
       "relatedAction": "Handover verified numeric metrics and prepare grouped stream reductions"
+    },
+    {
+      "id": "COM-185",
+      "day": 24,
+      "step": 387,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-024",
+      "body": "Extend the accepted-survey numeric report to image-count bands. Retain the checked numeric summary and all prior entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Define grouped and partitioned survey reporting contracts"
+    },
+    {
+      "id": "COM-186",
+      "day": 24,
+      "step": 387,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Define grouped versus partitioned report semantics",
+      "body": "For this local reporting exercise, use SMALL 1–9, MEDIUM 10–19, LARGE 20+. Grouping includes only present bands. The threshold partition must retain both true and false buckets, even for empty input.",
+      "to": "Engineering team",
+      "relatedAction": "Define grouped and partitioned survey reporting contracts"
+    },
+    {
+      "id": "COM-187",
+      "day": 24,
+      "step": 389,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Duplicate-key collector failure reproduced",
+      "body": "The isolated toMap fixture failed with IllegalStateException: Duplicate key 2 (attempted merging values BB and CC), exit 1. Both records are required; do not choose an arbitrary winner.",
+      "to": "Engineering team",
+      "relatedAction": "Run naive toMap and reproduce duplicate key exception"
+    },
+    {
+      "id": "COM-188",
+      "day": 24,
+      "step": 391,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Lossless grouping verified",
+      "body": "The corrected groupingBy probe produced {1=[A], 2=[BB, CC], 3=[DDD]}, All words retained=true, exit 0. Keep both probes outside production and use a downstream collector per group.",
+      "to": "Engineering team",
+      "relatedAction": "Execute corrected grouping and verify all input words survive"
+    },
+    {
+      "id": "COM-189",
+      "day": 24,
+      "step": 399,
+      "time": "14:30",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Actual manifest group and partition parity confirmed",
+      "body": "The grouped summaries are SMALL 2/7/70, MEDIUM 1/10/100, LARGE 1/20/200 (records/images/bytes). Partition false 2/7/70 and true 2/30/300. Both reconcile with the full numeric summary, and the registry is unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Execute grouped manifest and inspect group and partition parity"
+    },
+    {
+      "id": "COM-190",
+      "day": 24,
+      "step": 406,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Grouped collector regression passed",
+      "body": "45 new checks and 388 existing assertions passed, plus the separate parser probe. Confirm all six archive entry points and exact production class membership.",
+      "to": "Engineering team",
+      "relatedAction": "Run full clean regression and package the production JAR"
+    },
+    {
+      "id": "COM-191",
+      "day": 24,
+      "step": 409,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 024 handover — ATSJ-024",
+      "body": "Grouping and partitioning verified with explicit empty semantics, immutable outputs and checked per-bucket totals. Next: map projections, unique keys and explicit merge policies.",
+      "to": "Engineering team",
+      "relatedAction": "Handover verified group and partition reporting; prepare explicit map merge policies"
     }
   ],
   "defects": [
@@ -2481,6 +2565,14 @@
       "opened": 367,
       "verifiedAt": 370,
       "proof": "Broken probe printed IntStream sum=-2147483648 and LongStream sum=-9223372036854775808 then AssertionError, exit 1. Corrected probe widens before reduction, prints 2147483648 and 42, rejects long overflow with ArithmeticException, exit 0."
+    },
+    {
+      "id": "BUG-024-A",
+      "title": "Naive toMap fails on duplicate grouping keys",
+      "day": 24,
+      "opened": 389,
+      "verifiedAt": 391,
+      "proof": "Broken probe printed input [A, BB, CC, DDD] then IllegalStateException: Duplicate key 2 (attempted merging values BB and CC), exit 1. Corrected groupingBy printed Grouped={1=[A], 2=[BB, CC], 3=[DDD]} and All words retained=true, exit 0."
     }
   ]
 }

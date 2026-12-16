@@ -3086,5 +3086,189 @@
     "path": "career/day-023/03-handover.md",
     "day": 23,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define grouped and partitioned survey reporting contracts",
+    "step": 387,
+    "path": "career/day-024/01-contract.md",
+    "day": 24,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create isolated duplicate-key toMap failure fixture",
+    "step": 388,
+    "path": "career/project/packaged/fixtures/collectors/CollectorCollisionBrokenProbe.java",
+    "day": 24,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Run naive toMap and reproduce duplicate key exception",
+    "step": 389,
+    "path": "career/day-024/setup/01-collision-fail.sh",
+    "day": 24,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct word-length grouping with a list per key",
+    "step": 390,
+    "path": "career/project/packaged/fixtures/collectors/CollectorCollisionProbe.java",
+    "day": 24,
+    "time": "10:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute corrected grouping and verify all input words survive",
+    "step": 391,
+    "path": "career/day-024/setup/02-collision-fixed.sh",
+    "day": 24,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Classify survey image counts with explicit enum boundaries",
+    "step": 392,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyImageBand.java",
+    "day": 24,
+    "time": "10:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate grouped review input and take a stable snapshot",
+    "step": 393,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java",
+    "day": 24,
+    "time": "11:05"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compose a downstream collector that finishes each group as a numeric summary",
+    "step": 394,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java",
+    "day": 24,
+    "time": "11:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Group eligible surveys with an EnumMap and immutable summary values",
+    "step": 395,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java",
+    "day": 24,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Partition the full snapshot and preserve both boolean keys in explicit order",
+    "step": 396,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyGroupedReview.java",
+    "day": 24,
+    "time": "13:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Format group summaries and independently reconcile additive totals",
+    "step": 397,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java",
+    "day": 24,
+    "time": "13:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Connect grouped and partitioned reports to the actual manifest snapshot",
+    "step": 398,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/GroupedReviewDemo.java",
+    "day": 24,
+    "time": "14:10"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute grouped manifest and inspect group and partition parity",
+    "step": 399,
+    "path": "career/day-024/setup/03-group-demo.sh",
+    "day": 24,
+    "time": "14:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert classifier boundaries, band ordering, weighted ratios and snapshot ownership",
+    "step": 400,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java",
+    "day": 24,
+    "time": "14:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert partition keys, empty measurements and one predicate visit per record",
+    "step": 401,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java",
+    "day": 24,
+    "time": "15:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test collector overflow, validation, callbacks and downstream counting",
+    "step": 402,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java",
+    "day": 24,
+    "time": "15:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify real manifest buckets and run all test sections from the test entry point",
+    "step": 403,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyGroupedReviewTest.java",
+    "day": 24,
+    "time": "15:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the grouped collector regression in the existing package gate",
+    "step": 404,
+    "path": "career/project/Makefile",
+    "day": 24,
+    "time": "15:55"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused grouping and partition boundary tests",
+    "step": 405,
+    "path": "career/day-024/setup/04-group-tests.sh",
+    "day": 24,
+    "time": "16:05"
+  },
+  {
+    "app": "Bash",
+    "title": "Run full clean regression and package the production JAR",
+    "step": 406,
+    "path": "career/day-024/setup/05-package-regression.sh",
+    "day": 24,
+    "time": "16:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Launch all six JAR entry points and verify exact production class membership",
+    "step": 407,
+    "path": "career/day-024/setup/06-artifact-launch.sh",
+    "day": 24,
+    "time": "16:35"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice collection shape, missing groups, duplicate keys and downstream counting",
+    "step": 408,
+    "path": "career/day-024/02-practice.md",
+    "day": 24,
+    "time": "16:50"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover verified group and partition reporting; prepare explicit map merge policies",
+    "step": 409,
+    "path": "career/day-024/03-handover.md",
+    "day": 24,
+    "time": "17:00"
   }
 ]

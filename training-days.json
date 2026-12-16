@@ -251,5 +251,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 24,
+    "title": "Collectors and grouped stream reductions",
+    "start": 387,
+    "end": 409,
+    "actions": 23,
+    "questions": 2,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]
