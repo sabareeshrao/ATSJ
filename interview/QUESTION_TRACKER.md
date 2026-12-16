@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 165 introduced, 2143 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 179 introduced, 2129 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -284,3 +284,22 @@ Shared answer: Q2099/Q2100.
 | Q2078 | What is a wildcard in Java Generics? | 290 | Introduced; practice pending |
 | Q2080 | What does ? extends T mean in Java Generics? | 290 | Introduced; practice pending |
 | Q2074 | What is type erasure in Java Generics? | 291 | Introduced; practice pending |
+
+## Day 020
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0418 | Do you know about the Comparable Interface? | 304 | Introduced; practice pending |
+| Q0419 | Can a Class have multiple Natural Orderings through Comparable? | 304 | Introduced; practice pending |
+| Q2076 | What is a bounded type parameter in Java Generics? | 304 | Introduced; practice pending |
+| Q2088 | What is a recursive type bound such as <T extends Comparable<T>>? | 304 | Introduced; practice pending |
+| Q0433 | How would you design a Generic Method that can sort any type of List? | 305 | Introduced; practice pending |
+| Q2081 | What does ? super T mean in Java Generics? | 305 | Introduced; practice pending |
+| Q2082 | What is the PECS principle in Java Generics? | 305 | Introduced; practice pending |
+| Q0306 | Can you tell me the difference between Comparable and Comparator Interfaces? | 306 | Introduced; practice pending |
+| Q0414 | What are Comparator and Comparable used for? | 306 | Introduced; practice pending |
+| Q0420 | Do you know the difference between Comparable and Comparator? | 306 | Introduced; practice pending |
+| Q0421 | Can you tell me the difference between Comparable and Comparator, and which would you use to sort a list of employees by salary? | 306 | Introduced; practice pending |
+| Q0423 | Give me a scenario where we should use Comparator. | 306 | Introduced; practice pending |
+| Q0415 | If a Class implements Comparable but a Custom Comparator is supplied while sorting, which ordering takes precedence? | 315 | Introduced; practice pending |
+| Q0422 | If a Class implements Comparable and you provide a Custom Comparator while sorting, which one takes precedence? | 315 | Introduced; practice pending |

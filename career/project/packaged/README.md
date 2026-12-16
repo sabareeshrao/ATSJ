@@ -46,3 +46,13 @@ Run the new review demonstration after clean compile from career/project:
 It pages the existing accepted-survey snapshot and the existing manifest diagnostic outcomes independently, without mutating the store. The original executable JAR entry point remains ManifestImportDemo; the review demo can also be invoked via `java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.SurveyReviewDemo ...`.
 
 The normal Make test list adds PageTest (21 checks plus 230 previous assertions). The isolated variance probe lives in fixtures/generics and is not shipped in the JAR. See [Day 019 execution evidence](../../day-019/VERIFICATION.md).
+
+## Day 020 ordered review views
+
+`OrderedViews.natural` requires a naturally comparable type with `<T extends Comparable<? super T>>`. `OrderedViews.sorted` accepts a producer list and `Comparator<? super T>`, copies before sorting and returns an immutable shallow list. Null source/comparator/elements rejected; equal comparison retains elements in stable order.
+
+`SurveyOrders.BY_IMAGES_DESC` and `BY_BYTES_DESC` rank primary values descending, then exact ID ascending. AcceptedSurvey has no universal natural order. Use safe comparison methods, not narrowing subtraction. Sort the full captured snapshot before passing it to Page.from; the original registry order and values remain unchanged.
+
+From career/project after clean compile:
+`java -cp build/packaged/main com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv`.
+The JAR also exposes this explicit classpath main, while its default executable remains ManifestImportDemo. OrderedViewsTest adds 26 checks to the existing 251; isolated ByteOrderProbe lives outside normal build. [Day 020 evidence](../../day-020/VERIFICATION.md).

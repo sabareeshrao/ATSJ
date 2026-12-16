@@ -1,0 +1,162 @@
+[
+  {
+    "id": 418,
+    "code": "Q0418",
+    "question": "Do you know about the Comparable Interface?",
+    "answer": "Comparable<T> defines natural ordering through int compareTo(T other). Negative, zero and positive mean earlier, tied and later under that order. String implements Comparable<String>; OrderedViews.natural delegates to Comparator.naturalOrder(). A consistent ordering is important; compareTo returning zero need not imply equals, although consistency with equals is strongly recommended.",
+    "day": 20,
+    "step": 304,
+    "action": "D020-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 419,
+    "code": "Q0419",
+    "question": "Can a Class have multiple Natural Orderings through Comparable?",
+    "answer": "A class has one declared Comparable natural-order contract. It cannot provide multiple independent natural orderings through Comparable alone; use separate Comparator policies when different orders are needed. AcceptedSurvey deliberately has no forced natural order because image count, byte count and ID are distinct review needs.",
+    "day": 20,
+    "step": 304,
+    "action": "D020-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 2076,
+    "code": "Q2076",
+    "question": "What is a bounded type parameter in Java Generics?",
+    "answer": "A bounded type parameter restricts which types may substitute for a type variable, allowing the compiler to use the bound’s operations. OrderedViews.natural declares <T extends Comparable<? super T>> so T must have a compatible natural comparison contract; unordered objects cannot be passed to this method unless they meet the bound.",
+    "day": 20,
+    "step": 304,
+    "action": "D020-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 2088,
+    "code": "Q2088",
+    "question": "What is a recursive type bound such as <T extends Comparable<T>>?",
+    "answer": "A recursive type bound refers to its own type parameter, e.g. <T extends Comparable<T>>. The more flexible <T extends Comparable<? super T>> also permits T whose natural comparison is inherited from a supertype. The focused Rank/PriorityRank check verifies this distinction without raw types.",
+    "day": 20,
+    "step": 304,
+    "action": "D020-A02",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 2081,
+    "code": "Q2081",
+    "question": "What does ? super T mean in Java Generics?",
+    "answer": "? super T is a lower-bounded wildcard: the unknown type argument is T or a supertype. Comparator<? super T> can consume T values, e.g. a Comparator<CharSequence> sorting String objects. For a List<? super T> you can add a T but can only read as Object without further checks. This is different from ? extends T.",
+    "day": 20,
+    "step": 305,
+    "action": "D020-A03",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 2082,
+    "code": "Q2082",
+    "question": "What is the PECS principle in Java Generics?",
+    "answer": "PECS means Producer Extends, Consumer Super. List<? extends T> produces values read as T into OrderedViews, and Comparator<? super T> consumes two T values to compare them. Copying to List<T> provides a concrete typed destination without casts; the source list is not modified.",
+    "day": 20,
+    "step": 305,
+    "action": "D020-A03",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 433,
+    "code": "Q0433",
+    "question": "How would you design a Generic Method that can sort any type of List?",
+    "answer": "Provide a generic method <T extends Comparable<? super T>> List<T> natural(List<? extends T> source) for natural order and <T> List<T> sorted(List<? extends T> source, Comparator<? super T> order) for caller-defined order. Copy first, sort with the comparator, and return an immutable snapshot. Arbitrary T requires a supplied compatible order; not every class is Comparable.",
+    "day": 20,
+    "step": 305,
+    "action": "D020-A03",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+  },
+  {
+    "id": 306,
+    "code": "Q0306",
+    "question": "Can you tell me the difference between Comparable and Comparator Interfaces?",
+    "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+    "day": 20,
+    "step": 306,
+    "action": "D020-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "answerGroup": 306
+  },
+  {
+    "id": 414,
+    "code": "Q0414",
+    "question": "What are Comparator and Comparable used for?",
+    "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+    "day": 20,
+    "step": 306,
+    "action": "D020-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "answerGroup": 306
+  },
+  {
+    "id": 420,
+    "code": "Q0420",
+    "question": "Do you know the difference between Comparable and Comparator?",
+    "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+    "day": 20,
+    "step": 306,
+    "action": "D020-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "answerGroup": 306
+  },
+  {
+    "id": 421,
+    "code": "Q0421",
+    "question": "Can you tell me the difference between Comparable and Comparator, and which would you use to sort a list of employees by salary?",
+    "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+    "day": 20,
+    "step": 306,
+    "action": "D020-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "answerGroup": 306
+  },
+  {
+    "id": 423,
+    "code": "Q0423",
+    "question": "Give me a scenario where we should use Comparator.",
+    "answer": "Use Comparator when the same type must support several independent views, such as ranked survey records by image count versus bytes. The domain model remains unchanged and a comparator defines the desired primary order plus tie-break; the reusable generic sorter accepts it explicitly.",
+    "day": 20,
+    "step": 306,
+    "action": "D020-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java"
+  },
+  {
+    "id": 415,
+    "code": "Q0415",
+    "question": "If a Class implements Comparable but a Custom Comparator is supplied while sorting, which ordering takes precedence?",
+    "answer": "An explicitly supplied Comparator takes precedence: List.sort(comparator) sorts according to that comparator rather than using compareTo. Natural ordering is used when the natural-order sort API is chosen (or List.sort(null)). The focused test compares natural String order against an alternate comparator order.",
+    "day": 20,
+    "step": 315,
+    "action": "D020-A13",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java",
+    "answerGroup": 415
+  },
+  {
+    "id": 422,
+    "code": "Q0422",
+    "question": "If a Class implements Comparable and you provide a Custom Comparator while sorting, which one takes precedence?",
+    "answer": "An explicitly supplied Comparator takes precedence: List.sort(comparator) sorts according to that comparator rather than using compareTo. Natural ordering is used when the natural-order sort API is chosen (or List.sort(null)). The focused test compares natural String order against an alternate comparator order.",
+    "day": 20,
+    "step": 315,
+    "action": "D020-A13",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java",
+    "answerGroup": 415
+  }
+]

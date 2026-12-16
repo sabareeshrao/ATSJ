@@ -202,6 +202,11 @@
           "day": 19,
           "step": 298,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     },
@@ -290,6 +295,11 @@
           "day": 19,
           "step": 298,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     },
@@ -1024,6 +1034,11 @@
           "day": 19,
           "step": 298,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     },
@@ -1199,6 +1214,11 @@
           "day": 19,
           "step": 299,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 319,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     },
@@ -1279,6 +1299,11 @@
           "day": 19,
           "step": 300,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 320,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     },
@@ -1324,6 +1349,11 @@
           "day": 19,
           "step": 291,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     },
@@ -1339,6 +1369,56 @@
           "day": 19,
           "step": 298,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0090",
+      "day": 20,
+      "category": "Core Java",
+      "name": "Define natural ordering with inherited recursive comparison bounds",
+      "step": 304,
+      "proof": "Use Comparable<? super T>, explain natural-order semantics and demonstrate inherited comparison with typed values.",
+      "evidence": [
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0091",
+      "day": 20,
+      "category": "Core Java",
+      "name": "Compose safe deterministic Comparator policies",
+      "step": 306,
+      "proof": "Use descending metrics, ascending ID ties and Long.compare; reproduce and correct a narrowing-related ordering defect.",
+      "evidence": [
+        {
+          "day": 20,
+          "step": 311,
+          "path": "career/day-020/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0092",
+      "day": 20,
+      "category": "Development",
+      "name": "Implement immutable sorted review copies before pagination",
+      "step": 305,
+      "proof": "Apply producer and consumer generics, retain duplicates and source order, preserve shallow immutability and sort before creating review pages.",
+      "evidence": [
+        {
+          "day": 20,
+          "step": 318,
+          "path": "career/day-020/VERIFICATION.md"
         }
       ]
     }
@@ -1614,6 +1694,22 @@
         "Outlook"
       ],
       "task": "Independently reproduce and correct the wildcard diagnostic, verify page boundaries and immutability with your own list, and review actual manifest pages."
+    },
+    {
+      "day": 20,
+      "achievement": "Natural-order recursive generics, composed comparators, safe long comparison and sorted immutable review pages.",
+      "next": "Lambda expressions and reusable predicate-based filtering",
+      "reference": "26 new assertions, 277 total; same overflow probe corrected; 37 exact production classes; both CLI launches",
+      "tech": [
+        "Java",
+        "Generics",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently reproduce the large-byte error, compare natural and custom ordering, check ties, and prove that a sorted page leaves the original list unchanged."
     }
   ],
   "technologies": [

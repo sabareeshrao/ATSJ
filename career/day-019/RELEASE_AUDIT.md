@@ -3,3 +3,7 @@
 - 18 substantive steps (285–302), 7 newly introduced original questions, 3 distinct competencies, 7 English-only exact-step communications. Stable prior IDs and all previous Java source bodies preserved; Makefile only appended test registration.
 - 14 observed Linux command responses; actual invariant generic compile failure and wildcard correction, exact same probe successful (same runtime class true). Actual review outputs: four ordered accepted surveys, 11 diagnostics, original registry unchanged. 21 new and 230 prior assertions passed (251 total), separate parser probe. Old and new JAR launches, exact 34 production class entries and 5 archive checks verified.
 - M07 evidence extended, seven verified items unchanged. No database pagination, concurrency-safe snapshot, deep copy or advanced milestone claim. Native Windows/IDE and browser/mobile visual checks not performed; Node DOM-double navigation and communications, JS syntax and registry checks run. Learner assessment pending.
+
+## Day 020 preflight re-audit
+
+Main commit a8e923f23ccdcf23026a4b1894ef983fc9c04ad1 and both deployment workflows verified successful. All 237 locally present tracked file hashes matched main. Navigation/communications/bug checks passed at all 302 prior steps. Clean test-gated Make package re-executed, 251 assertions and parser probe passed, exit 0; original JAR returned 11 attempted, 4 accepted, 7 rejected, registry size 4 and 37 images. No unfinished Day 19 acceptance item.

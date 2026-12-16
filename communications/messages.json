@@ -1927,6 +1927,90 @@
       "body": "Reusable typed review pages, corrected producer wildcard and both JAR launches verified. Existing registry/importer sources and default main unchanged. Next: comparator-based ordering and generic comparison bounds.",
       "to": "Engineering team",
       "relatedAction": "Record generic utility acceptance and prepare comparator-based review ordering"
+    },
+    {
+      "id": "COM-157",
+      "day": 20,
+      "step": 303,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-020",
+      "body": "Add separate ranked review views without changing registry order or forcing a natural order on AcceptedSurvey. Sort the entire snapshot before applying the existing Page window.",
+      "to": "Engineering team",
+      "relatedAction": "Define natural and policy-based ordering without mutating registry state"
+    },
+    {
+      "id": "COM-158",
+      "day": 20,
+      "step": 303,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Ranking policy",
+      "body": "Rank by image count or bytes descending, breaking metric ties by exact ID ascending. Preserve all records, including equal comparison keys.",
+      "to": "Engineering team",
+      "relatedAction": "Define natural and policy-based ordering without mutating registry state"
+    },
+    {
+      "id": "COM-159",
+      "day": 20,
+      "step": 309,
+      "time": "11:05",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Large byte ranking defect reproduced",
+      "body": "The initial byte subtraction narrows a long difference to int. The isolated probe incorrectly ranks A-SMALL ahead of Z-LARGE and exits with an assertion failure.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce incorrect byte ranking with the initial comparator"
+    },
+    {
+      "id": "COM-160",
+      "day": 20,
+      "step": 311,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Large-byte correction verified",
+      "body": "The identical probe now prints First=Z-LARGE and exits zero using Long.compare. Keep the focused boundary case in the regression suite.",
+      "to": "Engineering team",
+      "relatedAction": "Re-run the exact large-byte probe and verify the ranking correction"
+    },
+    {
+      "id": "COM-161",
+      "day": 20,
+      "step": 314,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Review integration verified",
+      "body": "The actual manifest produces natural ID ordering, image and byte rankings, and two paginated review slices. The original four-record registry still has 37 images and unchanged insertion order.",
+      "to": "Engineering team",
+      "relatedAction": "Execute natural IDs, ranked pages and original order verification"
+    },
+    {
+      "id": "COM-162",
+      "day": 20,
+      "step": 319,
+      "time": "15:45",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Full regression acceptance",
+      "body": "The 26 focused ordering assertions and all previous 251 pass in the clean package build. Verify that both CLI entry points and the production-only archive still work.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the complete clean expanded regression and JAR package"
+    },
+    {
+      "id": "COM-163",
+      "day": 20,
+      "step": 322,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 020 handover — ATSJ-020",
+      "body": "Natural and comparator-based sorted views, inherited generic bounds, byte ranking correction, immutable sorted copy, and pagination verified. Next: reusable lambda and predicate filtering.",
+      "to": "Engineering team",
+      "relatedAction": "Record ordering acceptance and prepare functional filtering"
     }
   ],
   "defects": [
@@ -2113,6 +2197,14 @@
       "opened": 289,
       "verifiedAt": 291,
       "proof": "Initial Page.<CharSequence>from(List<String>) produced incompatible types and javac exit 1; corrected List<? extends T> recompiled unchanged probe exit 0 and printed First=SUR-1602 Length=8."
+    },
+    {
+      "id": "BUG-020-A",
+      "title": "Long subtraction narrowed to int gives incorrect byte ranking",
+      "day": 20,
+      "opened": 309,
+      "verifiedAt": 311,
+      "proof": "The 4294967296 byte difference was narrowed to int and the probe incorrectly selected A-SMALL, exit 1. Long.compare corrected the same probe to select Z-LARGE, exit 0."
     }
   ]
 }

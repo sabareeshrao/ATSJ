@@ -9561,6 +9561,667 @@ window.ATSJ_DEMO={
     "day": 19,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D020-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Ordering design",
+    "path": "career/day-020/01-contract.md",
+    "title": "Define natural and policy-based ordering without mutating registry state",
+    "body": "# Sorted, type-safe review views\n- Preserve registry insertion order and previously verified Page<T> contracts.\n- Support natural ordering for comparable values with a recursive comparison bound, and explicit Comparator policies for non-comparable survey objects.\n- Survey review order: images descending or bytes descending, then exact ID ascending for deterministic ties.\n- Never sort the original registry snapshot in place; create an independent immutable shallow sorted list; sort before pagination.\n- Reject null source, null comparator and null elements. Preserve duplicate elements if a comparator returns zero.\n- Reproduce and correct unsafe narrowing subtraction in the byte comparator; verify long boundary values.\n- Local memory-only views, not database or concurrency-safe ordering. No original entry-point changes.",
+    "te": "ఇక్కడ కొత్త feature ఏంటో ముందు మనం స్పష్టంగా అర్థం చేసుకుందాం. ఇప్పటికే ఉన్న data ని మార్చకుండా, reviewer కి కావాల్సిన order లో చూపించడమే మన పని. అంటే storage order ఒకటి, display order ఇంకొకటి. Day 19 pagination ని మళ్ళీ రాయకుండా దానికన్నా ముందు sorting stage ని జోడిస్తున్నాం.\n\nDay19 లో Page<T> source list order preserve చేస్తూ read-only window ఇచ్చింది. కానీ reviewer కి largest image count/bytes ఉన్న accepted surveys ముందుగా కావచ్చు. Registry LinkedHashMap insertion order మార్చకూడదు; original IDs, values, totals unchanged ఉండాలి. Sort operation data storage నుంచి separate review policy. First full snapshot sort చేసి తర్వాత Page.from, లేకపోతే only first insertion page sort అవుతుంది, global top records miss అవుతాయి.\n\nJava లో natural ordering Comparable<T> interface: object compareTo(other) ద్వారా default order defines. Strings natural lexicographic order (Unicode code units, locale-specific alphabet కాదు). Comparator<T> external policy: different orders same object type, compare(left,right). Survey has no one obvious universal natural order; count, bytes, ID all meaningful, so don't force AcceptedSurvey implements Comparable. Use two explicit comparators, primary count/bytes descending, ID ascending on ties. Sorting equal comparison does not remove duplicates, unlike sorted-set key semantics to be explored later.\n\nOne generic OrderedViews utility: natural comparable bound; explicit comparator for any T with compatible comparison policy. Copy source first, sort copy, return immutable shallow result. Reject null source/order/elements; maintain order stable for ties. Actual large byte counts test safe numeric comparison. No database sorting or concurrency guarantee. Next implement natural bound.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 303,
+    "day": 20,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D020-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic ordering",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java",
+    "title": "Declare a bounded natural-order method using Comparable",
+    "body": "package com.atsj.survey.util;\n\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic final class OrderedViews {\n    private OrderedViews() {}\n\n    public static <T extends Comparable<? super T>> List<T> natural(List<? extends T> source) {\n        return sorted(source, Comparator.naturalOrder());\n    }",
+    "te": "ముందు strings లాంటి natural order ఉన్న values తో మొదలుపెడదాం. ఈ method signature లోని angle brackets చూడగానే కష్టంగా అనిపించొచ్చు. కానీ compiler కి మనం ఇస్తున్న guarantee ఒక్కటే: ఈ T type కి రెండు values ని compare చేసే contract ఉండాలి. ఆ contract parent class నుంచి inherited అయినా పనిచేయాలి.\n\n`public final class OrderedViews` stateless utility, private constructor prevents meaningless instances. Import Comparator, List, ArrayList. \n```java\npublic static <T extends Comparable<? super T>> List<T> natural(List<? extends T> source) {\n    return sorted(source, Comparator.naturalOrder());\n}\n```\nMethod type parameter T upper bound means T must implement Comparable of T or supertype of T. Recursive bound because T appears within its own constraint. `Comparable<T>.compareTo(T other)` returns negative if this before other, zero same ordering position, positive after; not required ±1 exactly. compareTo sign contract symmetric, transitive. String implements Comparable<String>; integer similarly. If PriorityRank extends Rank implements Comparable<Rank>, PriorityRank can compare to Rank including another PriorityRank: <? super T> allows that; strict Comparable<T> would unnecessarily reject this inherited comparison.\n\nNatural comparator factory type inference uses T bound; delegates shared copy-sort method. List<? extends T> input producer same Day19 concept. AcceptedSurvey isn't comparable so natural(surveys) not valid; instead provide explicit order. Next general comparator method, explain lower bound consumer.",
+    "qs": [
+      [
+        418,
+        "Comparable<T> defines natural ordering through int compareTo(T other). Negative, zero and positive mean earlier, tied and later under that order. String implements Comparable<String>; OrderedViews.natural delegates to Comparator.naturalOrder(). A consistent ordering is important; compareTo returning zero need not imply equals, although consistency with equals is strongly recommended."
+      ],
+      [
+        419,
+        "A class has one declared Comparable natural-order contract. It cannot provide multiple independent natural orderings through Comparable alone; use separate Comparator policies when different orders are needed. AcceptedSurvey deliberately has no forced natural order because image count, byte count and ID are distinct review needs."
+      ],
+      [
+        2076,
+        "A bounded type parameter restricts which types may substitute for a type variable, allowing the compiler to use the bound’s operations. OrderedViews.natural declares <T extends Comparable<? super T>> so T must have a compatible natural comparison contract; unordered objects cannot be passed to this method unless they meet the bound."
+      ],
+      [
+        2088,
+        "A recursive type bound refers to its own type parameter, e.g. <T extends Comparable<T>>. The more flexible <T extends Comparable<? super T>> also permits T whose natural comparison is inherited from a supertype. The focused Rank/PriorityRank check verifies this distinction without raw types."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 304,
+    "day": 20,
+    "screen": "IntelliJ IDEA / OrderedViews.java",
+    "questions": [
+      {
+        "id": 418,
+        "code": "Q0418",
+        "question": "Do you know about the Comparable Interface?",
+        "answer": "Comparable<T> defines natural ordering through int compareTo(T other). Negative, zero and positive mean earlier, tied and later under that order. String implements Comparable<String>; OrderedViews.natural delegates to Comparator.naturalOrder(). A consistent ordering is important; compareTo returning zero need not imply equals, although consistency with equals is strongly recommended.",
+        "day": 20,
+        "step": 304,
+        "action": "D020-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      },
+      {
+        "id": 419,
+        "code": "Q0419",
+        "question": "Can a Class have multiple Natural Orderings through Comparable?",
+        "answer": "A class has one declared Comparable natural-order contract. It cannot provide multiple independent natural orderings through Comparable alone; use separate Comparator policies when different orders are needed. AcceptedSurvey deliberately has no forced natural order because image count, byte count and ID are distinct review needs.",
+        "day": 20,
+        "step": 304,
+        "action": "D020-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      },
+      {
+        "id": 2076,
+        "code": "Q2076",
+        "question": "What is a bounded type parameter in Java Generics?",
+        "answer": "A bounded type parameter restricts which types may substitute for a type variable, allowing the compiler to use the bound’s operations. OrderedViews.natural declares <T extends Comparable<? super T>> so T must have a compatible natural comparison contract; unordered objects cannot be passed to this method unless they meet the bound.",
+        "day": 20,
+        "step": 304,
+        "action": "D020-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      },
+      {
+        "id": 2088,
+        "code": "Q2088",
+        "question": "What is a recursive type bound such as <T extends Comparable<T>>?",
+        "answer": "A recursive type bound refers to its own type parameter, e.g. <T extends Comparable<T>>. The more flexible <T extends Comparable<? super T>> also permits T whose natural comparison is inherited from a supertype. The focused Rank/PriorityRank check verifies this distinction without raw types.",
+        "day": 20,
+        "step": 304,
+        "action": "D020-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      }
+    ]
+  },
+  "D020-A03": {
+    "time": "09:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Generic ordering",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java",
+    "title": "Implement a producer-list and consumer-comparator sorted copy",
+    "body": "    public static <T> List<T> sorted(List<? extends T> source, Comparator<? super T> order) {\n        if (source == null) throw new IllegalArgumentException(\"MISSING_REVIEW_SOURCE\");\n        if (order == null) throw new IllegalArgumentException(\"MISSING_REVIEW_COMPARATOR\");\n        List<T> copy = new ArrayList<>(List.copyOf(source));\n        copy.sort(order);\n        return List.copyOf(copy);\n    }\n}",
+    "te": "ఇప్పుడు అసలు flexibility వస్తుంది. AcceptedSurvey కి compareTo method లేకపోయినా మనం sorted list తయారుచేయగలం. ఎందుకంటే list నుంచి objects తీసుకోవడం ఒక పని, వాటిని ఏ order లో పెట్టాలో నిర్ణయించడం ఇంకొక పని. రెండింటికీ సరిపోయే generic type constraints ని విడివిడిగా పెడుతున్నాం.\n\n```java\npublic static <T> List<T> sorted(List<? extends T> source, Comparator<? super T> order)\n```\nNo Comparable requirement on T when caller supplies Comparator. Source producer supplies T values, ? extends T reads; comparator consumes two T values, ? super T accepts wider type comparator e.g. Comparator<Number> can compare Integer list. Lower bounded wildcard means actual type argument T or supertype of T; safe to pass T into compare even if comparator declared Number. You cannot assume its generic type exactly T. PECS: producer extends, consumer super. Here no raw types or casts.\n\nCheck null source/order explicit error codes. `List<T> copy = new ArrayList<>(List.copyOf(source));` first copyOf rejects null elements and snapshots refs; then mutable ArrayList needed for sort, because registry snapshot and List.copyOf are unmodifiable. `copy.sort(order)` in-place on private copy only, stable sorting: ties keep relative input order. `return List.copyOf(copy)` freezes result, no mutation of source or shared mutable list. Shallow copy doesn't clone elements; accepted values immutable. Empty/single valid, null element rejected even if sort calls comparator zero times. No sorting algorithm reimplementation; use standard List.sort. Next actual domain policy.",
+    "qs": [
+      [
+        2081,
+        "? super T is a lower-bounded wildcard: the unknown type argument is T or a supertype. Comparator<? super T> can consume T values, e.g. a Comparator<CharSequence> sorting String objects. For a List<? super T> you can add a T but can only read as Object without further checks. This is different from ? extends T."
+      ],
+      [
+        2082,
+        "PECS means Producer Extends, Consumer Super. List<? extends T> produces values read as T into OrderedViews, and Comparator<? super T> consumes two T values to compare them. Copying to List<T> provides a concrete typed destination without casts; the source list is not modified."
+      ],
+      [
+        433,
+        "Provide a generic method <T extends Comparable<? super T>> List<T> natural(List<? extends T> source) for natural order and <T> List<T> sorted(List<? extends T> source, Comparator<? super T> order) for caller-defined order. Copy first, sort with the comparator, and return an immutable snapshot. Arbitrary T requires a supplied compatible order; not every class is Comparable."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 305,
+    "day": 20,
+    "screen": "IntelliJ IDEA / OrderedViews.java",
+    "questions": [
+      {
+        "id": 2081,
+        "code": "Q2081",
+        "question": "What does ? super T mean in Java Generics?",
+        "answer": "? super T is a lower-bounded wildcard: the unknown type argument is T or a supertype. Comparator<? super T> can consume T values, e.g. a Comparator<CharSequence> sorting String objects. For a List<? super T> you can add a T but can only read as Object without further checks. This is different from ? extends T.",
+        "day": 20,
+        "step": 305,
+        "action": "D020-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      },
+      {
+        "id": 2082,
+        "code": "Q2082",
+        "question": "What is the PECS principle in Java Generics?",
+        "answer": "PECS means Producer Extends, Consumer Super. List<? extends T> produces values read as T into OrderedViews, and Comparator<? super T> consumes two T values to compare them. Copying to List<T> provides a concrete typed destination without casts; the source list is not modified.",
+        "day": 20,
+        "step": 305,
+        "action": "D020-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      },
+      {
+        "id": 433,
+        "code": "Q0433",
+        "question": "How would you design a Generic Method that can sort any type of List?",
+        "answer": "Provide a generic method <T extends Comparable<? super T>> List<T> natural(List<? extends T> source) for natural order and <T> List<T> sorted(List<? extends T> source, Comparator<? super T> order) for caller-defined order. Copy first, sort with the comparator, and return an immutable snapshot. Arbitrary T requires a supplied compatible order; not every class is Comparable.",
+        "day": 20,
+        "step": 305,
+        "action": "D020-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java"
+      }
+    ]
+  },
+  "D020-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey comparison",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "title": "Compose a descending image-count comparator with ascending ID tie-break",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.Comparator;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyOrders {\n    private SurveyOrders() {}\n\n    public static final Comparator<AcceptedSurvey> BY_IMAGES_DESC =\n            Comparator.comparingInt(AcceptedSurvey::getCount)\n                    .reversed()\n                    .thenComparing(AcceptedSurvey::getId);",
+    "te": "ఇప్పుడొక real domain example తీసుకుందాం. అత్యధిక images ఉన్న survey ముందు రావాలి. రెండు surveys కి images సమానంగా ఉంటే reviewer కి ప్రతి సారి ఒకే order కనిపించాలి. అందుకే ID ని secondary key గా పెట్టాం. Method reference ఎలా పనిచేస్తుందో ఈ chain లో ఒక్కో call ని చూద్దాం.\n\nSurveyOrders also utility, static final comparator constant. \n```java\nComparator.comparingInt(AcceptedSurvey::getCount)\n        .reversed()\n        .thenComparing(AcceptedSurvey::getId)\n```\n`Comparator<AcceptedSurvey>` compares two accepted surveys. comparingInt constructs comparator using int key extractor. `AcceptedSurvey::getCount` unbound instance method reference: equivalent to survey -> survey.getCount(), compiler target type ToIntFunction<AcceptedSurvey>; extractor reads field, comparator uses numeric comparison, no subtraction overflow. This isn't calling getCount now; comparator invokes extractor while comparing each pair. .reversed() changes primary order count descending. .thenComparing(...) fallback if first compare returns zero; ID uses String natural ascending. Placement matters: reverse primary BEFORE adding secondary; reversing whole chain would reverse tie-break too.\n\nExample 20 vs10 -> 20 first; both 5 -> ID A before C. This policy isn't natural order/equality; several alternative orderings may coexist. Doesn't modify domain class or equals/hashCode. Next implement bytes descending with initial unsafe arithmetic to reproduce boundary problem.",
+    "qs": [
+      [
+        306,
+        "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction."
+      ],
+      [
+        414,
+        "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction."
+      ],
+      [
+        420,
+        "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction."
+      ],
+      [
+        421,
+        "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction."
+      ],
+      [
+        423,
+        "Use Comparator when the same type must support several independent views, such as ranked survey records by image count versus bytes. The domain model remains unchanged and a comparator defines the desired primary order plus tie-break; the reusable generic sorter accepts it explicitly."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 306,
+    "day": 20,
+    "screen": "IntelliJ IDEA / SurveyOrders.java",
+    "questions": [
+      {
+        "id": 306,
+        "code": "Q0306",
+        "question": "Can you tell me the difference between Comparable and Comparator Interfaces?",
+        "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+        "day": 20,
+        "step": 306,
+        "action": "D020-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+        "answerGroup": 306
+      },
+      {
+        "id": 414,
+        "code": "Q0414",
+        "question": "What are Comparator and Comparable used for?",
+        "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+        "day": 20,
+        "step": 306,
+        "action": "D020-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+        "answerGroup": 306
+      },
+      {
+        "id": 420,
+        "code": "Q0420",
+        "question": "Do you know the difference between Comparable and Comparator?",
+        "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+        "day": 20,
+        "step": 306,
+        "action": "D020-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+        "answerGroup": 306
+      },
+      {
+        "id": 421,
+        "code": "Q0421",
+        "question": "Can you tell me the difference between Comparable and Comparator, and which would you use to sort a list of employees by salary?",
+        "answer": "Comparable<T> is the type’s natural-order contract (compareTo); Comparator<T> is a separate ordering policy (compare). Use a Comparator when reviewing employees by salary, or surveys by image count or bytes, without imposing that order as the class’s default. Compose a secondary ID comparison for deterministic ties; use comparingInt/comparingLong or safe compare functions instead of subtraction.",
+        "day": 20,
+        "step": 306,
+        "action": "D020-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+        "answerGroup": 306
+      },
+      {
+        "id": 423,
+        "code": "Q0423",
+        "question": "Give me a scenario where we should use Comparator.",
+        "answer": "Use Comparator when the same type must support several independent views, such as ranked survey records by image count versus bytes. The domain model remains unchanged and a comparator defines the desired primary order plus tie-break; the reusable generic sorter accepts it explicitly.",
+        "day": 20,
+        "step": 306,
+        "action": "D020-A04",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java"
+      }
+    ]
+  },
+  "D020-A05": {
+    "time": "10:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey comparison",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "title": "Implement the initial subtraction-based byte comparator before boundary testing",
+    "body": "    public static final Comparator<AcceptedSurvey> BY_BYTES_DESC = (left, right) -> {\n        int byBytes = (int) (right.getBytes() - left.getBytes());\n        return byBytes != 0 ? byBytes : left.getId().compareTo(right.getId());\n    };",
+    "te": "Images కి int సరిపోయింది. కానీ bytes కి long అవసరం. ఇక్కడ beginner గా మనం తరచూ చేసే పొరపాటు ఒకటి reproduce చేస్తున్నాం: రెండు numbers subtract చేసి comparator result గా int కి cast చేయడం. ఇది compile అవుతుంది కాబట్టి correct అని అనుకోకూడదు.\n\nByte size stored as long, valid nonnegative from Day3. Initial comparator uses lambda:\n```java\n(left, right) -> {\n    int byBytes = (int) (right.getBytes() - left.getBytes());\n    return byBytes != 0 ? byBytes : left.getId().compareTo(right.getId());\n}\n```\nTwo parameters inferred AcceptedSurvey from target Comparator<AcceptedSurvey>, -> introduces function body, braces for statements and return. Comparator compare requires int sign. right-left attempts descending (if left bigger negative). Cast (int) narrows long to 32 bits; previously studied narrowing, but this might silently discard high bits (not compile error). Ternary condition byBytes != 0 selects primary result unless zero, then String compareTo exact ID ascending.\n\nWe cannot assume bytes fit int or difference fits int. Design boundary fixture to catch the semantic defect; normal manifest values small so likely hide problem. Comparator return value sign matters, arithmetic should not produce false equality/wrong sign. Preserve initial code in replay; fix only after actual failure.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 307,
+    "day": 20,
+    "screen": "IntelliJ IDEA / SurveyOrders.java",
+    "questions": []
+  },
+  "D020-A06": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Ordering diagnostics",
+    "path": "career/project/packaged/fixtures/ordering/ByteOrderProbe.java",
+    "title": "Create a focused large-byte ordering assertion probe",
+    "body": "import java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyOrders;\nimport com.atsj.survey.util.OrderedViews;\n\npublic final class ByteOrderProbe {\n    public static void main(String[] args) {\n        AcceptedSurvey small = AcceptedSurvey.from(new SurveyRecord(\"A-SMALL\", 1, 1L, 0, 0));\n        AcceptedSurvey large = AcceptedSurvey.from(new SurveyRecord(\"Z-LARGE\", 1, 4294967297L, 0, 0));\n        System.out.println(\"Byte difference=\" + (large.getBytes() - small.getBytes()));\n        System.out.println(\"Comparison large vs small=\" + SurveyOrders.BY_BYTES_DESC.compare(large, small));\n        List<AcceptedSurvey> sorted = OrderedViews.sorted(List.of(small, large), SurveyOrders.BY_BYTES_DESC);\n        System.out.println(\"First=\" + sorted.get(0).getId());\n        if (!\"Z-LARGE\".equals(sorted.get(0).getId())) {\n            throw new AssertionError(\"Largest byte count must sort first\");\n        }\n    }\n}",
+    "te": "ఇప్పుడే code మార్చకుండా ముందు defect ని prove చేద్దాం. Small inputs తో ఇలాంటి సమస్య కనిపించకపోవచ్చు. అందుకే రెండు values మధ్య difference ని 32-bit boundary దాటించి, alphabetical IDs వల్ల తప్పు order స్పష్టంగా కనిపించే fixture ఎంచుకున్నాం.\n\nByteOrderProbe isolated fixture, not normal test source or JAR. Two valid AcceptedSurvey objects via existing factory: A-SMALL bytes1L, Z-LARGE bytes4294967297L. Difference exactly 4294967296 (2^32). L suffix long literal; values both legal (nonnegative, count1). IDs chosen so ascending tie-break would put small A before large Z if primary comparator incorrectly reports equal. \nPrint long difference, `SurveyOrders.BY_BYTES_DESC.compare(large, small)` sign, sorted first ID. Expected largest first, explicitly throw AssertionError if Z-LARGE not first. This isn't relying on java -ea; failure always stops main. Probe uses actual production comparator and OrderedViews, not separate imitation. \nFor correct order compare large against small must negative. If subtraction value -4294967296 cast int, low 32 bits zero, fallback ID comparison Z vs A positive; large incorrectly after small. This is prediction now, execute to verify.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 308,
+    "day": 20,
+    "screen": "IntelliJ IDEA / ByteOrderProbe.java",
+    "questions": []
+  },
+  "D020-A07": {
+    "time": "11:05",
+    "app": "Bash",
+    "domain": "Ordering diagnostics",
+    "path": "career/day-020/setup/01-overflow-probe.sh",
+    "title": "Reproduce incorrect byte ranking with the initial comparator",
+    "body": "# Initial byte comparator narrows the long difference to int. Last command fails.\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nmkdir -p build/order-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java\njava -cp build/packaged/main:build/order-probe ByteOrderProbe",
+    "te": "Terminal output లో మూడు విషయాలు గమనించండి: difference నిజంగా పెద్దదే, comparator మాత్రం positive result ఇచ్చింది, sorted list లో small survey first వచ్చింది. Compiler error కాదు; runtime లో business requirement తప్పింది. ఇక్కడే bug open అవుతుంది. Exit code 1 వల్ల test failure కూడా స్పష్టంగా ఉంది.\n\nMake compile initial source succeeds (35 production source files,8 test files,45 historical), so Java syntax not issue. make compile uses the existing compile target; JAVAC overrides the compiler with the JDK compiler module. mkdir -p creates the probe directory (including missing parents). Compile the isolated fixture with -cp build/packaged/main to find production classes and -d build/order-probe to select the output directory. The runtime -cp joins both roots with the Linux colon separator. javac exit0. java -cp main:probe ByteOrderProbe actual:\n```text\nByte difference=4294967296\nComparison large vs small=25\nFirst=A-SMALL\nException in thread \"main\" java.lang.AssertionError: Largest byte count must sort first\n```\nexit1. Exact stack trace below. Compare large vs small returns +25 from Z-A string comparison, NOT byte difference. Long subtraction -4294967296 narrowing discards high bits, int 0 -> erroneous primary tie. Sort follows comparator and puts smaller first. BUG-020-A red. This is real runtime correctness defect even though compile succeeds and small fixture appeared okay. Don't change expected assertion or tie-break, replace unsafe numeric comparison.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 35 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\nmkdir -p build/order-probe\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main:build/order-probe ByteOrderProbe\nByte difference=4294967296\nComparison large vs small=25\nFirst=A-SMALL\nException in thread \"main\" java.lang.AssertionError: Largest byte count must sort first\n\tat ByteOrderProbe.main(ByteOrderProbe.java:16)\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 35 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\nmkdir -p build/order-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/order-probe ByteOrderProbe\nByte difference=4294967296\nComparison large vs small=25\nFirst=A-SMALL\nException in thread \"main\" java.lang.AssertionError: Largest byte count must sort first\n\tat ByteOrderProbe.main(ByteOrderProbe.java:16)\nExit code: 1",
+    "verified": true,
+    "step": 309,
+    "day": 20,
+    "screen": "Bash / 01-overflow-probe.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 35 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "mkdir -p build/order-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/order-probe ByteOrderProbe",
+        "output": "Byte difference=4294967296\nComparison large vs small=25\nFirst=A-SMALL\nException in thread \"main\" java.lang.AssertionError: Largest byte count must sort first\n\tat ByteOrderProbe.main(ByteOrderProbe.java:16)",
+        "exit": 1,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D020-A08": {
+    "time": "11:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Survey comparison",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java",
+    "title": "Replace narrowing arithmetic with Long.compare",
+    "body": "        int byBytes = Long.compare(right.getBytes(), left.getBytes());",
+    "te": "మన problem subtraction లో ఉంది కాబట్టి మొత్తం comparator ని మార్చాల్సిన అవసరం లేదు. Long.compare method కి arguments ఏ order లో పంపాలో జాగ్రత్తగా చూడండి. Descending కావాలి కాబట్టి right value ని first argument గా ఉంచుతున్నాం. ID tie-break అలాగే ఉంటుంది.\n\nChange one expression:\n```java\nint byBytes = Long.compare(right.getBytes(), left.getBytes());\n```\nLong.compare(long x,long y) returns negative/zero/positive by numeric relation, no narrowing subtraction. Argument order reversed for descending: compare(right,left), left larger => right smaller => negative, left first. If equal bytes returns0, then ID ascending from unchanged ternary. No cast. For count policy comparingInt already safe. Do not assume all comparator results -1/1; compare sign. \nLong values up to Long.MAX_VALUE valid by validator; safe comparison across extreme nonnegative values. Sign symmetry and transitivity required; tests will verify representative cases. Reproduce unchanged probe; bug stays open until corrected actual output.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 310,
+    "day": 20,
+    "screen": "IntelliJ IDEA / SurveyOrders.java",
+    "questions": []
+  },
+  "D020-A09": {
+    "time": "13:00",
+    "app": "Bash",
+    "domain": "Ordering diagnostics",
+    "path": "career/day-020/setup/02-corrected-probe.sh",
+    "title": "Re-run the exact large-byte probe and verify the ranking correction",
+    "body": "# Same probe after replacing narrowing subtraction with Long.compare.\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nmkdir -p build/order-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java\njava -cp build/packaged/main:build/order-probe ByteOrderProbe",
+    "te": "ఇప్పుడు కొత్త example తో success చూపించడం కాదు; ఇప్పుడే fail అయిన exact same probe ని మళ్ళీ run చేస్తున్నాం. Expected result మార్చలేదు. అందుకే output లో comparator sign, first ID, exit code అన్నీ సరైందని వచ్చినప్పుడే defect ని verified fixed అని గుర్తిస్తున్నాం.\n\nClean compile corrected source success, same fixture compile exit0. Re-run exact java command, observed Byte difference=4294967296 unchanged, Comparison large vs small=-1, First=Z-LARGE, exit0. Difference long still large, correct comparator evaluates sign rather than narrowing. BUG-020-A verified closed at step311 (reproduced309). Note no assumption string tie-break invoked because byBytes nonzero now. \nKeep isolated fixture out of JAR. Regression test will include even Long.MAX_VALUE, equal bytes tie, compare zero versus equals. This defect illustrates why successful compilation doesn't guarantee comparator semantic correctness. Next integrate sorted review with real imported data and Page<T>.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 35 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\nmkdir -p build/order-probe\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main:build/order-probe ByteOrderProbe\nByte difference=4294967296\nComparison large vs small=-1\nFirst=Z-LARGE\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 35 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\nmkdir -p build/order-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/order-probe ByteOrderProbe\nByte difference=4294967296\nComparison large vs small=-1\nFirst=Z-LARGE\nExit code: 0",
+    "verified": true,
+    "step": 311,
+    "day": 20,
+    "screen": "Bash / 02-corrected-probe.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 35 packaged production sources\nCompiling 8 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "mkdir -p build/order-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/order-probe packaged/fixtures/ordering/ByteOrderProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/order-probe ByteOrderProbe",
+        "output": "Byte difference=4294967296\nComparison large vs small=-1\nFirst=Z-LARGE",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D020-A10": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Ordered review integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java",
+    "title": "Sort actual survey snapshots and paginate globally ordered results",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.service.SurveyOrders;\nimport com.atsj.survey.service.SurveyInventoryReport;\nimport com.atsj.survey.util.OrderedViews;\nimport com.atsj.survey.util.Page;\n\npublic final class OrderedReviewDemo {\n    private static List<String> ids(List<AcceptedSurvey> surveys) {\n        List<String> result = new ArrayList<>();\n        for (AcceptedSurvey survey : surveys) result.add(survey.getId());\n        return result;\n    }\n\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 1) throw new IllegalArgumentException(\"Provide a manifest path\");\n        SurveyRegistry store = new SurveyRegistry();\n        new ManifestImporter(store).importFile(Path.of(args[0]));\n        List<AcceptedSurvey> original = store.snapshot();\n\n        System.out.println(\"Natural IDs=\" + OrderedViews.natural(ids(original)));\n        List<AcceptedSurvey> byImages = OrderedViews.sorted(original, SurveyOrders.BY_IMAGES_DESC);\n        Page<AcceptedSurvey> top = Page.from(byImages, 0, 2);\n        System.out.println(\"Image-ranked top=\" + ids(top.getItems()) + \" Next=\" + top.getNextOffset());\n        System.out.println(\"Image-ranked rest=\" + ids(Page.from(byImages, top.getNextOffset(), 2).getItems()));",
+    "te": "ఇప్పటివరకు utility కి చిన్న values ఇచ్చాం. ఇప్పుడు Day 16 నుంచి మన దగ్గర ఉన్న actual manifest import తో connect చేద్దాం. First snapshot, తర్వాత ranking, చివర pagination. Page మొదట తీసుకుంటే తర్వాతి page లో ఉన్న పెద్ద survey ని మొదటి page కి తీసుకురాలేం.\n\nNew OrderedReviewDemo separate main, original ManifestImportDemo remains executable entry. Helper ids(List<AcceptedSurvey>) extracts ID strings, not a mutation: create ArrayList<String>, loop each accepted survey getId, return new list. Use OrderedViews.natural(ids(original)) for natural String ID ascending; Unicode exact Java String order, not locale. Reads existing manifest into fresh registry; original = store.snapshot() captured once, no writes afterward.\n\n```java\nList<AcceptedSurvey> byImages = OrderedViews.sorted(original, SurveyOrders.BY_IMAGES_DESC);\nPage<AcceptedSurvey> top = Page.from(byImages, 0, 2);\n```\nSort whole snapshot first, then page offset0 size2; next from same sorted list at top.getNextOffset(), consistent order across pages. If instead page original first then sort subset, highest metric records outside window might be omitted. Here known 4 accepted counts 10,20,3,4; global largest IDs SUR-1601 then SUR-1602, rest Telugu ID then SUR-1603. Prediction before actual run. Type kept AcceptedSurvey, no casts. Next bytes policy and state verification.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 312,
+    "day": 20,
+    "screen": "IntelliJ IDEA / OrderedReviewDemo.java",
+    "questions": []
+  },
+  "D020-A11": {
+    "time": "13:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Ordered review integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java",
+    "title": "Apply alternate byte ranking and compare against original registry order",
+    "body": "        List<AcceptedSurvey> byBytes = OrderedViews.sorted(original, SurveyOrders.BY_BYTES_DESC);\n        System.out.println(\"Byte-ranked IDs=\" + ids(byBytes));\n        System.out.println(\"Original order=\" + ids(store.snapshot()));\n        System.out.println(\"Registry unchanged=\" + original.equals(store.snapshot())\n                + \" Images=\" + new SurveyInventoryReport(store).totalImages());\n    }\n}",
+    "te": "ఇంకొక ranking కావాలంటే domain class ని edit చేయాలా? అవసరం లేదు. అదే original snapshot కి ఇంకొక comparator ఇచ్చి కొత్త view పొందుతాం. రెండు views కి values మారవు; order మాత్రమే మారుతుంది. చివర్లో original registry ని మళ్ళీ check చేస్తాం.\n\nSame original snapshot, sorted using BY_BYTES_DESC. Multiple orders can coexist without forcing Comparable on domain. Existing fixture bytes proportional to count, so byte order expected same as image count for this specific input; boundary tests independently distinguish metrics and tie logic. \nPrint original IDs from fresh store.snapshot, compare original.equals(store.snapshot()) checks list element equality and order, not only size. Inventory report totalImages should remain37. Since OrderedViews copied source, sorting shouldn't mutate underlying insertion order or values. Actual demo validates that. \nReturn immutable sorted list shallow, no editing stored accepted surveys. New explicit review entry can be run via classpath from JAR later, not replacing default manifest entry. Next compile and run actual fixture.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 313,
+    "day": 20,
+    "screen": "IntelliJ IDEA / OrderedReviewDemo.java",
+    "questions": []
+  },
+  "D020-A12": {
+    "time": "14:00",
+    "app": "Bash",
+    "domain": "Ordering verification",
+    "path": "career/day-020/setup/03-ordered-demo.sh",
+    "title": "Execute natural IDs, ranked pages and original order verification",
+    "body": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\njava -cp build/packaged/main com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+    "te": "ఇప్పుడు మన prediction ని actual output తో పోల్చుకుందాం. Natural IDs, image-ranked pages, byte-ranked IDs వేర్వేరు outputs. Registry unchanged=true అనేది ముఖ్యమైన acceptance evidence. కొత్త code పని చేస్తూనే మన పాత data contract intact గా ఉందని చూపిస్తుంది.\n\nClean compile 36 production source files (prior33 plus utility, policy, demo),9 test sources including new tests,45 historical. Java OrderedReviewDemo run actual: Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]. Image-ranked top=[SUR-1601, SUR-1602] Next=2; rest=[SUR-తెలుగు, SUR-1603]. Byte-ranked IDs same for fixture. Original order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు], Registry unchanged=true Images=37. Exit0.\n\nCompare actual natural vs ranked order: natural ID sorting doesn't consider counts; explicit comparator ranks 20 >10 >4 >3. Registry original start still SUR-1602, copy sorted view separate. No changes to stored data. This proves sort-before-page and actual UTF-8 IDs preserved. Next test generic ordering contracts and comparator numeric edge cases, not just happy-path demo.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 36 packaged production sources\nCompiling 9 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 36 packaged production sources\nCompiling 9 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0",
+    "verified": true,
+    "step": 314,
+    "day": 20,
+    "screen": "Bash / 03-ordered-demo.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 36 packaged production sources\nCompiling 9 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D020-A13": {
+    "time": "14:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Ordering verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java",
+    "title": "Verify natural ordering, inherited bounds and consumer comparator compatibility",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Comparator;\nimport java.util.List;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.util.OrderedViews;\nimport com.atsj.survey.util.Page;\n\npublic final class OrderedViewsTest {\n    private static int passed;\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static AcceptedSurvey survey(String id, int count, long bytes) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, bytes, 0, 0));\n    }\n\n    // The subtype inherits Comparable<Rank>, not Comparable<PriorityRank>.\n    private static class Rank implements Comparable<Rank> {\n        private final int value;\n        Rank(int value) { this.value = value; }\n        @Override public int compareTo(Rank other) { return Integer.compare(value, other.value); }\n    }\n    private static final class PriorityRank extends Rank {\n        PriorityRank(int value) { super(value); }\n    }\n\n    private static void invalid(List<String> source, Comparator<String> cmp, String code) {\n        try {\n            OrderedViews.sorted(source, cmp);\n            throw new AssertionError(\"Expected \" + code);\n        } catch (IllegalArgumentException e) {\n            check(code.equals(e.getMessage()), code);\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        List<String> input = new ArrayList<>(List.of(\"C\", \"A\", \"B\", \"A\"));\n        List<String> natural = OrderedViews.natural(input);\n        check(natural.equals(List.of(\"A\", \"A\", \"B\", \"C\")), \"natural comparable order and duplicates\");\n        check(input.equals(List.of(\"C\", \"A\", \"B\", \"A\")), \"original source not sorted\");\n        check(OrderedViews.sorted(input, Comparator.reverseOrder()).equals(List.of(\"C\", \"B\", \"A\", \"A\")), \"explicit comparator overrides natural order\");\n        check(OrderedViews.sorted(input, (a, b) -> 0).equals(input), \"equal comparison preserves stable source order\");\n        PriorityRank low = new PriorityRank(1), high = new PriorityRank(2);\n        check(OrderedViews.natural(List.of(high, low)).equals(List.of(low, high)), \"inherited supertype comparable bound\");\n        Comparator<Number> numeric = Comparator.comparingInt(Number::intValue);\n        List<Integer> values = List.of(3, 1, 2);\n        check(OrderedViews.sorted(values, numeric).equals(List.of(1, 2, 3)), \"supertype comparator consumes subtype values\");\n        check(OrderedViews.natural(List.<String>of()).isEmpty(), \"empty source\");\n        check(OrderedViews.natural(List.of(\"A\")).equals(List.of(\"A\")), \"single element\");\n        invalid(null, Comparator.naturalOrder(), \"MISSING_REVIEW_SOURCE\");\n        invalid(List.of(\"A\"), null, \"MISSING_REVIEW_COMPARATOR\");\n        try {\n            OrderedViews.sorted(Arrays.asList(\"A\", null), Comparator.naturalOrder());\n            throw new AssertionError(\"Expected null rejection\");\n        } catch (NullPointerException expected) {\n            check(true, \"null element rejected before sort\");\n        }\n        try {\n            natural.add(\"X\");\n            throw new AssertionError(\"Expected immutable list\");\n        } catch (UnsupportedOperationException expected) {\n            check(natural.size() == 4, \"sorted result immutable\");\n        }\n        input.set(0, \"CHANGED\");\n        check(natural.equals(List.of(\"A\", \"A\", \"B\", \"C\")), \"source mutation does not change sorted snapshot\");",
+    "te": "Demo పని చేసింది కాబట్టి అన్ని cases covered అని అనుకోకూడదు. ఇప్పుడు generic signature వల్ల నిజంగా వచ్చే benefits ని tests తో prove చేద్దాం. Inherited comparison, supertype comparator, empty list, duplicate entries, immutable result — వీటికి ఒక్కో concrete check ఎందుకు అవసరమో గమనించండి.\n\nOrderedViewsTest uses main-based explicit assert helper, stable labels. Test-only Rank implements Comparable<Rank>, private value, compareTo uses Integer.compare (safe). PriorityRank extends Rank, inherits comparison accepting Rank (supertype), no duplicate compareTo. Natural generic bound <T extends Comparable<? super T>> permits List<PriorityRank> (compare inherited). This is concrete reason beyond simple Comparable<T> bound. Test Comparator<Number> comparingInt(Number::intValue) accepts List<Integer>, demonstrates lower wildcard. This particular comparator fine for integers, not general arbitrary fractional Number precision.\n\nFirst checks natural strings Duplicates retained, original list not modified, explicitly reverse comparator overrides natural order. All-zero comparator stable: preserves input order, doesn't discard entries. Empty/single lists valid. Test null source/comparator error codes, Arrays.asList permits null element, actual null rejection before sort. Immutable result add throws UnsupportedOperationException; source mutation after sorting leaves result unchanged. Shallow snapshot. 13 checks in first group. Next domain comparator tests.",
+    "qs": [
+      [
+        415,
+        "An explicitly supplied Comparator takes precedence: List.sort(comparator) sorts according to that comparator rather than using compareTo. Natural ordering is used when the natural-order sort API is chosen (or List.sort(null)). The focused test compares natural String order against an alternate comparator order."
+      ],
+      [
+        422,
+        "An explicitly supplied Comparator takes precedence: List.sort(comparator) sorts according to that comparator rather than using compareTo. Natural ordering is used when the natural-order sort API is chosen (or List.sort(null)). The focused test compares natural String order against an alternate comparator order."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 315,
+    "day": 20,
+    "screen": "IntelliJ IDEA / OrderedViewsTest.java",
+    "questions": [
+      {
+        "id": 415,
+        "code": "Q0415",
+        "question": "If a Class implements Comparable but a Custom Comparator is supplied while sorting, which ordering takes precedence?",
+        "answer": "An explicitly supplied Comparator takes precedence: List.sort(comparator) sorts according to that comparator rather than using compareTo. Natural ordering is used when the natural-order sort API is chosen (or List.sort(null)). The focused test compares natural String order against an alternate comparator order.",
+        "day": 20,
+        "step": 315,
+        "action": "D020-A13",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java",
+        "answerGroup": 415
+      },
+      {
+        "id": 422,
+        "code": "Q0422",
+        "question": "If a Class implements Comparable and you provide a Custom Comparator while sorting, which one takes precedence?",
+        "answer": "An explicitly supplied Comparator takes precedence: List.sort(comparator) sorts according to that comparator rather than using compareTo. Natural ordering is used when the natural-order sort API is chosen (or List.sort(null)). The focused test compares natural String order against an alternate comparator order.",
+        "day": 20,
+        "step": 315,
+        "action": "D020-A13",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java",
+        "answerGroup": 415
+      }
+    ]
+  },
+  "D020-A14": {
+    "time": "14:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Ordering verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java",
+    "title": "Test large numeric values, deterministic ties and actual sorted pagination",
+    "body": "        AcceptedSurvey a = survey(\"A\", 5, 1L);\n        AcceptedSurvey b = survey(\"B\", 8, Long.MAX_VALUE);\n        AcceptedSurvey c = survey(\"C\", 5, 4294967297L);\n        check(OrderedViews.sorted(List.of(c, a, b), SurveyOrders.BY_IMAGES_DESC).equals(List.of(b, a, c)), \"image descending and ID tie-break\");\n        check(SurveyOrders.BY_IMAGES_DESC.compare(a, c) < 0, \"ascending ID on equal image count\");\n        check(OrderedViews.sorted(List.of(a, c, b), SurveyOrders.BY_BYTES_DESC).equals(List.of(b, c, a)), \"large byte counts descending\");\n        check(SurveyOrders.BY_BYTES_DESC.compare(b, a) < 0 && SurveyOrders.BY_BYTES_DESC.compare(a, b) > 0, \"large-byte sign symmetry\");\n        AcceptedSurvey byteTie = survey(\"Z\", 2, 1L);\n        check(SurveyOrders.BY_BYTES_DESC.compare(a, byteTie) < 0, \"ascending ID on equal bytes\");\n        AcceptedSurvey zeroTie = survey(\"A\", 9, 1L);\n        check(SurveyOrders.BY_BYTES_DESC.compare(a, zeroTie) == 0 && !a.equals(zeroTie), \"comparison equality not object equality\");\n        check(OrderedViews.sorted(List.of(zeroTie, a), SurveyOrders.BY_BYTES_DESC).equals(List.of(zeroTie, a)), \"zero comparison retains distinct entries\");\n        check(SurveyOrders.BY_BYTES_DESC.compare(b, c) < 0 && SurveyOrders.BY_BYTES_DESC.compare(c, a) < 0\n                && SurveyOrders.BY_BYTES_DESC.compare(b, a) < 0, \"representative transitivity\");\n\n        SurveyRegistry store = new SurveyRegistry();\n        new ManifestImporter(store).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        List<AcceptedSurvey> original = store.snapshot();\n        List<AcceptedSurvey> ordered = OrderedViews.sorted(original, SurveyOrders.BY_IMAGES_DESC);\n        check(\"SUR-1601\".equals(ordered.get(0).getId()) && \"SUR-1603\".equals(ordered.get(3).getId()), \"actual manifest image order\");\n        Page<AcceptedSurvey> top = Page.from(ordered, 0, 2);\n        check(top.getItems().equals(ordered.subList(0, 2)) && top.getNextOffset() == 2 && top.hasNext(), \"sort before paginate\");\n        check(store.snapshot().equals(original) && \"SUR-1602\".equals(store.snapshot().get(0).getId()), \"registry insertion order unchanged\");\n        check(store.size() == 4 && new SurveyInventoryReport(store).totalImages() == 37L, \"registry values unchanged\");\n        List<AcceptedSurvey> byBytes = OrderedViews.sorted(original, SurveyOrders.BY_BYTES_DESC);\n        check(byBytes.equals(ordered), \"actual fixture byte ranking\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "ఇప్పుడు domain-specific edge cases. ఒక record కి image count ఎక్కువ ఉండొచ్చు కానీ byte count తక్కువ ఉండొచ్చు. అందుకే రెండు ranking policies కి expected results వేర్వేరుగా create చేస్తున్నాం. Long.MAX_VALUE case వల్ల narrowing మళ్ళీ వస్తే tests పట్టుకుంటాయి.\n\nCreate A count5 bytes1, B count8 Long.MAX_VALUE, C count5 bytes4294967297. Image rank B,A,C because A and C tie on count, ID ascending. Byte order B,C,A. Compare B vs A negative, reversed positive: sign symmetry. Equal bytes a and Z tie via ID ascending. A vs zeroTie same ID & bytes but different count -> compare0 yet !equals; sorted List retains both, stable order, not sorted set dedup; don't equate compare0 with entire object equality. Representative transitivity B<C<A in comparator ordering, B<A. Tests cover actual earlier defect and extreme values, not full formal proof.\n \nImport actual mixed manifest, order snapshot, top page equals ordered subList0..2, next offset2, hasNext. Registry snapshot still original order and total37. Actual byte ranking same as image fixture, separate constructed data tests distinguish key. 26 focused checks combined. Expected validation failures normal not defects. Next register new test for full Make gate.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 316,
+    "day": 20,
+    "screen": "IntelliJ IDEA / OrderedViewsTest.java",
+    "questions": []
+  },
+  "D020-A15": {
+    "time": "15:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register OrderedViewsTest in the existing regression gate",
+    "body": "# Day 020 — sorted-view and comparator regression main.\nPACKAGED_TESTS += com.atsj.survey.service.OrderedViewsTest",
+    "te": "కొత్త test class compile అవ్వడం, automated regression లో execute అవ్వడం రెండూ ఒకటి కాదు. ఇప్పటివరకు Makefile లో configured test mains ఉన్నాయి. మన కొత్త main కూడా ఆ list కి append చేస్తే తర్వాతి రోజుల్లో ప్రతి package build ఈ sorting checks ని run చేస్తుంది.\n\nAppend Makefile line `PACKAGED_TESTS += com.atsj.survey.service.OrderedViewsTest`, existing list and target unchanged. Make complete file processed before recipe expansion; normal test-packaged now includes new fully qualified test after PageTest. Test source wildcard includes service test, production wildcard includes util/service/cli additions. Probe stays under fixtures, excluded. No reason to modify build default or manifest main. \nThis is meaningful integration, compiler may build test without running it if missing inventory. Verify focused test and then full package output includes new main, not just compiled class. Previous negative test override remains command-specific. Next run actual 26 checks.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 317,
+    "day": 20,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D020-A16": {
+    "time": "15:25",
+    "app": "Bash",
+    "domain": "Ordering verification",
+    "path": "career/day-020/setup/04-ordering-tests.sh",
+    "title": "Run the 26 focused comparison and ordering assertions",
+    "body": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.OrderedViewsTest",
+    "te": "Focused test run లో కొత్త comparison problems అన్నీ మొదట isolate చేసి check చేస్తున్నాం. ప్రతి PASS label ఏ behavior ని prove చేస్తుందో చదవండి. ఒక check fail అయితే helper AssertionError throw చేస్తుంది; అందుకే exit code కూడా చూడాలి.\n\nPrevious clean compile already created test class. java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.OrderedViewsTest. The -cp option sets the class search path; the Linux colon joins main and test class roots. The fully qualified class name selects the test main. Actual 26 PASS lines, exit0. Includes inherited supertype comparable bound, supertype comparator consumes subtype values, null and immutable result, large bytes descending/sign symmetry, ID tie, comparison0 distinct entries, representative transitivity, actual manifest rank and sort-before-paginate. All checks reference real source, not illustrative predicted outputs.\n \nNo new runtime defect beyond corrected comparator probe; tests expected invalid-input rejection. Distinction comparator sign contract vs object equality critical for future ordered collections. Full package next to prove previous 251 assertions still pass too.\n\n```text\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.OrderedViewsTest\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.OrderedViewsTest\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 318,
+    "day": 20,
+    "screen": "Bash / 04-ordering-tests.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.OrderedViewsTest",
+        "output": "PASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D020-A17": {
+    "time": "15:45",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-020/setup/05-package-regression.sh",
+    "title": "Execute the complete clean expanded regression and JAR package",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "ఇప్పుడు గత రోజుల code ని కూడా రక్షించాలి. Clean build అంటే stale class files లేకుండా source నుంచి compile చేసి tests run చేయడం. ఇవాళ 26 checks pass అవ్వడం మాత్రమే కాదు; Day 19 వరకు ఉన్న 251 కూడా pass కావాలి. అప్పుడే package stage కి వెళ్తాం.\n\nmake package runs the existing build targets. JAVAC and JAR overrides select the installed JDK compiler and archive modules; this environment has java but not standalone javac/jar. Clean removes old outputs including isolated probe; normal compile 36 production,9 test,45 historical. Prior251 + new26 =277 assertions in 16 assertion-test mains, parser probe separately. Actual OrderedViewsTest label and 26 checks passed, whole gate success, archive command --main-class still original ManifestImportDemo, Packaged build/dist/atsj-manifest.jar exit0. \nNo double count targeted repeat. Test-gated package now includes three new production class files; test nested Rank/PriorityRank classes only in test output. Need verify actual JAR contents and default/new commands.\n\n```text\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 36 packaged production sources\nCompiling 9 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 36 packaged production sources\nCompiling 9 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 319,
+    "day": 20,
+    "screen": "Bash / 05-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 36 packaged production sources\nCompiling 9 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D020-A18": {
+    "time": "16:05",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-020/setup/06-artifact-launch.sh",
+    "title": "Verify original and ordered JAR launches plus exact production archive contents",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "JAR file create అయిందని మాత్రమే సరిపోదు. పాత entry point ఒకే command తో మునుపటి behavior ఇస్తుందా, కొత్త review CLI కూడా archive నుంచి run అవుతుందా, test class లేదా fixture పొరపాటున production artifact లోకి వచ్చిందా — ఈ మూడు విషయాలు actual commands తో verify చేస్తున్నాం.\n\nFirst java -jar selects the Main-Class in the JAR manifest; the following TSV path is the program argument. The later -cp command instead selects the explicit review class. The existing mixed manifest command returns same Attempted11 Accepted4 Rejected7 Registry size4 Images37 exit0. New explicit java -cp JAR com.atsj.survey.cli.OrderedReviewDemo same natural IDs/ranked pages/unchanged registry outputs exit0. Default manifest entry intentionally unchanged. Day18 archive verification actual nonempty, original main entry/manifest, exact production class set37 (34 previous + OrderedViews, SurveyOrders, OrderedReviewDemo), no extra non-class payload, exit0. \nThis means actual application compatibility, not only new code snippets. No packaged test nested classes or probe, no TSV embedded. Local JDK21 only, no production deploy. Next independent exercise and handover.\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```\n\n```text\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 37\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 37\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 320,
+    "day": 20,
+    "screen": "Bash / 06-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 37\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D020-A19": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Ordering design",
+    "path": "career/day-020/02-practice.md",
+    "title": "Practice comparison contracts and sorting policies independently",
+    "body": "# Independent comparison practice\n- Predict natural string order and explicit reverse comparator order; explain negative, zero and positive compare results.\n- In a disposable checkout restore the narrowing subtraction byte comparator and reproduce ByteOrderProbe; restore Long.compare and re-run.\n- Create surveys with equal counts/bytes and different IDs. Verify descending primary key and ascending tie-break, and explain why comparison zero is not necessarily equals.\n- Sort a copy before using Page.from and ensure original registry insertion order and inventory total remain unchanged. Verify null handling, immutable sorted results, and safe inherited comparison bounds.\n- Run focused tests, package and execute the original and ordered review commands. Record actual results; do not mark mastery from reference.",
+    "te": "ఇక్కడ మీరే code రాసి చూడాల్సిన సమయం. Output చూసి copy చేయకుండా ముందుగా expected order ని predict చేయండి. తర్వాత own fixture తో run చేయండి. ఒకే metric ఉన్న values, పెద్ద byte difference, inherited Comparable అన్నీ variation గా try చేయండి.\n\nSeparate checkout use strings and own accepted surveys. Predict compareTo signs and explicit descending comparator order. Add equal metrics with IDs out of order; explain why reversed before thenComparing preserves ascending tie-break. Use byte difference 2^32 and Long.MAX_VALUE, reproduce old narrowing error in disposable checkout then restore Long.compare, observe exit status. Try a comparator returning0 for distinct values; verify list retains both, don't infer equals. \nBuild comparator for a supertype and sort subtype list; explain producer extends consumer super, natural recursive bound. Sort entire snapshot then Page.from; compare original insertion order, inventory total. Test null/immutable source, own boundary cases. Run full package, old and new entry. Record actual output and personal mastery only after independent reproduction.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 321,
+    "day": 20,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D020-A20": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Ordering design",
+    "path": "career/day-020/03-handover.md",
+    "title": "Record ordering acceptance and prepare functional filtering",
+    "body": "# Day 020 handover\n- Added OrderedViews natural and explicit-comparator methods, producer/consumer bounds; immutable shallow sorted copies retain original source and duplicates.\n- SurveyOrders ranks by image count or bytes descending, then ID ascending; no natural order imposed on AcceptedSurvey. Sort before Page<T>.\n- Actual narrowing long subtraction gave incorrect ordering for a difference of 4294967296 bytes; Long.compare corrected the same probe.\n- 26 newly focused assertions, 277 total, parser probe and clean executable JAR verified. New ordered command shows natural IDs, ranked pages, byte order and unchanged registry (37 images). Original entry remains ManifestImportDemo; 37 production class entries.\n- M07 evidence extends already verified core behavior; no advanced milestone claimed. Memory-only single-threaded ordering, no database/concurrent guarantees.\n- Next: lambda expressions and reusable functional filtering/predicate composition. Learner assessment pending.",
+    "te": "ఇవాళ మనం సాధించినది sorting మాత్రమే కాదు: existing data contract కి disturbance లేకుండా review policy ని extend చేయడం. తర్వాత అదే generic thinking తో lambda expressions, predicate composition ద్వారా filtering జోడించవచ్చు. కానీ reference run pass అయ్యిందని learner mastery automatically complete అని mark చేయడం లేదు.\n\nDay20 introduced Comparable natural bound and Comparator policies with <? super T>, method reference and lambda in real context. OrderedViews immutable sorted copy; image/bytes descending, ID ascending tie, safe Long.compare fix verified. Actual mixed file ranked pages natural vs metric order while original store unchanged37 images. 26 new assertions,277 total, parser probe; JAR exactly37 production classes and both CLI commands pass. \nM07 already verified, evidence deepened; all seven P01 milestones remain verified, no P02/M11 completion automatically claimed. Memory-only shallow review, no database/concurrency guarantees. Native Windows/IDE/browser visual verification pending. Next Day21 lambda expressions and reusable predicate-based filtering/composition; build on today's minimal lambda/method reference instead of repeating comparator lesson. Learner assessment pending; verify through independent practice.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 322,
+    "day": 20,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

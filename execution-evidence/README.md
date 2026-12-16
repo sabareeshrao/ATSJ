@@ -67,3 +67,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 019
 
 14 observed Linux command responses. Invariant generic argument compile failure and producer wildcard correction, runtime class comparison, actual survey and diagnostic review, 21 new assertions (251 total), old and new JAR launches and 34 production classes verified. [Actual outputs](../career/day-019/VERIFICATION.md).
+
+## Day 020
+
+15 observed Linux command responses. Incorrect byte ranking and Long.compare correction, natural and custom sorted review pages, 26 new assertions (277 total), both JAR launches and 37 production classes verified. [Actual outputs](../career/day-020/VERIFICATION.md).

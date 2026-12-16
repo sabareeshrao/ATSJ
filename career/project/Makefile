@@ -62,3 +62,6 @@ package: test
 
 # Day 019 — add the reusable page regression main to the configured suite.
 PACKAGED_TESTS += com.atsj.survey.service.PageTest
+
+# Day 020 — sorted-view and comparator regression main.
+PACKAGED_TESTS += com.atsj.survey.service.OrderedViewsTest

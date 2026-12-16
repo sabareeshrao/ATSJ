@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-019",
+  "revision": "atsj-career-020",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -78,7 +78,13 @@ window.DEEPRESEARCH_DATA={
     "Generic diagnostics": "#e0ab8b",
     "Typed review integration": "#b5a4dd",
     "Generic verification": "#b7d99e",
-    "Build integration": "#8ccfc1"
+    "Build integration": "#8ccfc1",
+    "Ordering design": "#80b8ac",
+    "Generic ordering": "#98c8de",
+    "Survey comparison": "#d9a7bc",
+    "Ordering diagnostics": "#e0ab8b",
+    "Ordered review integration": "#b5a4dd",
+    "Ordering verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -158,7 +164,13 @@ window.DEEPRESEARCH_DATA={
     "Generic diagnostics": "Invariant argument compile failure, correction and erasure probe",
     "Typed review integration": "Accepted survey and row outcome review pages",
     "Generic verification": "Actual typed review and page boundary tests",
-    "Build integration": "Regression registration and executable archive compatibility"
+    "Build integration": "Regression registration and executable archive compatibility",
+    "Ordering design": "Natural ordering and policy-based review design",
+    "Generic ordering": "Natural-order recursive bound and producer/consumer sorted copies",
+    "Survey comparison": "Safe numeric comparators and deterministic tie-breaks",
+    "Ordering diagnostics": "Reproduce and correct narrowing arithmetic",
+    "Ordered review integration": "Globally sort before paginating domain snapshots",
+    "Ordering verification": "Focused ordering, variance and regression assertions"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4356,6 +4368,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 019 · 15:00",
           "status": "Development action",
           "lessonId": "D019-A13"
+        },
+        {
+          "start": 66,
+          "end": 67,
+          "name": "Register OrderedViewsTest in the existing regression gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register OrderedViewsTest in the existing regression gate",
+          "anchor": "Day 020 · 15:05",
+          "status": "Development action",
+          "lessonId": "D020-A15"
         }
       ]
     },
@@ -5082,6 +5105,299 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D019-A18"
         }
       ]
+    },
+    "career/day-020/01-contract.md": {
+      "primary": "Ordering design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Define natural and policy-based ordering without mutating registry state",
+          "domain": "Ordering design",
+          "kind": "declaration",
+          "comment": "Define natural and policy-based ordering without mutating registry state",
+          "anchor": "Day 020 · 09:00",
+          "status": "Development action",
+          "lessonId": "D020-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java": {
+      "primary": "Generic ordering",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Declare a bounded natural-order method using Comparable",
+          "domain": "Generic ordering",
+          "kind": "declaration",
+          "comment": "Declare a bounded natural-order method using Comparable",
+          "anchor": "Day 020 · 09:20",
+          "status": "Development action",
+          "lessonId": "D020-A02"
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "name": "Implement a producer-list and consumer-comparator sorted copy",
+          "domain": "Generic ordering",
+          "kind": "declaration",
+          "comment": "Implement a producer-list and consumer-comparator sorted copy",
+          "anchor": "Day 020 · 09:40",
+          "status": "Development action",
+          "lessonId": "D020-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java": {
+      "primary": "Survey comparison",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Compose a descending image-count comparator with ascending ID tie-break",
+          "domain": "Survey comparison",
+          "kind": "declaration",
+          "comment": "Compose a descending image-count comparator with ascending ID tie-break",
+          "anchor": "Day 020 · 10:00",
+          "status": "Development action",
+          "lessonId": "D020-A04"
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "name": "Implement the initial subtraction-based byte comparator before boundary testing",
+          "domain": "Survey comparison",
+          "kind": "declaration",
+          "comment": "Implement the initial subtraction-based byte comparator before boundary testing",
+          "anchor": "Day 020 · 10:20",
+          "status": "Development action",
+          "lessonId": "D020-A05"
+        },
+        {
+          "start": 15,
+          "end": 15,
+          "name": "Replace narrowing arithmetic with Long.compare",
+          "domain": "Survey comparison",
+          "kind": "declaration",
+          "comment": "Replace narrowing arithmetic with Long.compare",
+          "anchor": "Day 020 · 11:25",
+          "status": "Development action",
+          "lessonId": "D020-A08"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/ordering/ByteOrderProbe.java": {
+      "primary": "Ordering diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Create a focused large-byte ordering assertion probe",
+          "domain": "Ordering diagnostics",
+          "kind": "declaration",
+          "comment": "Create a focused large-byte ordering assertion probe",
+          "anchor": "Day 020 · 10:45",
+          "status": "Development action",
+          "lessonId": "D020-A06"
+        }
+      ]
+    },
+    "career/day-020/setup/01-overflow-probe.sh": {
+      "primary": "Ordering diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Reproduce incorrect byte ranking with the initial comparator",
+          "domain": "Ordering diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce incorrect byte ranking with the initial comparator",
+          "anchor": "Day 020 · 11:05",
+          "status": "Development action",
+          "lessonId": "D020-A07"
+        }
+      ]
+    },
+    "career/day-020/setup/02-corrected-probe.sh": {
+      "primary": "Ordering diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Re-run the exact large-byte probe and verify the ranking correction",
+          "domain": "Ordering diagnostics",
+          "kind": "declaration",
+          "comment": "Re-run the exact large-byte probe and verify the ranking correction",
+          "anchor": "Day 020 · 13:00",
+          "status": "Development action",
+          "lessonId": "D020-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java": {
+      "primary": "Ordered review integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Sort actual survey snapshots and paginate globally ordered results",
+          "domain": "Ordered review integration",
+          "kind": "declaration",
+          "comment": "Sort actual survey snapshots and paginate globally ordered results",
+          "anchor": "Day 020 · 13:20",
+          "status": "Development action",
+          "lessonId": "D020-A10"
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "name": "Apply alternate byte ranking and compare against original registry order",
+          "domain": "Ordered review integration",
+          "kind": "declaration",
+          "comment": "Apply alternate byte ranking and compare against original registry order",
+          "anchor": "Day 020 · 13:40",
+          "status": "Development action",
+          "lessonId": "D020-A11"
+        }
+      ]
+    },
+    "career/day-020/setup/03-ordered-demo.sh": {
+      "primary": "Ordering verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute natural IDs, ranked pages and original order verification",
+          "domain": "Ordering verification",
+          "kind": "declaration",
+          "comment": "Execute natural IDs, ranked pages and original order verification",
+          "anchor": "Day 020 · 14:00",
+          "status": "Development action",
+          "lessonId": "D020-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java": {
+      "primary": "Ordering verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 73,
+          "name": "Verify natural ordering, inherited bounds and consumer comparator compatibility",
+          "domain": "Ordering verification",
+          "kind": "declaration",
+          "comment": "Verify natural ordering, inherited bounds and consumer comparator compatibility",
+          "anchor": "Day 020 · 14:20",
+          "status": "Development action",
+          "lessonId": "D020-A13"
+        },
+        {
+          "start": 75,
+          "end": 103,
+          "name": "Test large numeric values, deterministic ties and actual sorted pagination",
+          "domain": "Ordering verification",
+          "kind": "declaration",
+          "comment": "Test large numeric values, deterministic ties and actual sorted pagination",
+          "anchor": "Day 020 · 14:45",
+          "status": "Development action",
+          "lessonId": "D020-A14"
+        }
+      ]
+    },
+    "career/day-020/setup/04-ordering-tests.sh": {
+      "primary": "Ordering verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run the 26 focused comparison and ordering assertions",
+          "domain": "Ordering verification",
+          "kind": "declaration",
+          "comment": "Run the 26 focused comparison and ordering assertions",
+          "anchor": "Day 020 · 15:25",
+          "status": "Development action",
+          "lessonId": "D020-A16"
+        }
+      ]
+    },
+    "career/day-020/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Execute the complete clean expanded regression and JAR package",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Execute the complete clean expanded regression and JAR package",
+          "anchor": "Day 020 · 15:45",
+          "status": "Development action",
+          "lessonId": "D020-A17"
+        }
+      ]
+    },
+    "career/day-020/setup/06-artifact-launch.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify original and ordered JAR launches plus exact production archive contents",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Verify original and ordered JAR launches plus exact production archive contents",
+          "anchor": "Day 020 · 16:05",
+          "status": "Development action",
+          "lessonId": "D020-A18"
+        }
+      ]
+    },
+    "career/day-020/02-practice.md": {
+      "primary": "Ordering design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice comparison contracts and sorting policies independently",
+          "domain": "Ordering design",
+          "kind": "declaration",
+          "comment": "Practice comparison contracts and sorting policies independently",
+          "anchor": "Day 020 · 16:30",
+          "status": "Development action",
+          "lessonId": "D020-A19"
+        }
+      ]
+    },
+    "career/day-020/03-handover.md": {
+      "primary": "Ordering design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Record ordering acceptance and prepare functional filtering",
+          "domain": "Ordering design",
+          "kind": "declaration",
+          "comment": "Record ordering acceptance and prepare functional filtering",
+          "anchor": "Day 020 · 17:00",
+          "status": "Development action",
+          "lessonId": "D020-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -5255,6 +5571,18 @@ window.DEEPRESEARCH_DATA={
         "Generic diagnostics",
         "Typed review integration",
         "Generic verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 020",
+      [
+        "Ordering design",
+        "Generic ordering",
+        "Survey comparison",
+        "Ordering diagnostics",
+        "Ordered review integration",
+        "Ordering verification",
         "Build integration"
       ]
     ]
@@ -5655,6 +5983,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-019/setup/06-artifact-launch.sh#L1-L3",
         "career/day-019/02-practice.md#L1-L6",
         "career/day-019/03-handover.md#L1-L7"
+      ]
+    },
+    {
+      "name": "Day 020 · Comparable, Comparator and safe sorted review views",
+      "ids": [
+        "career/day-020/01-contract.md#L1-L8",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L1-L12",
+        "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L14-L21",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L1-L12",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L14-L17",
+        "career/project/packaged/fixtures/ordering/ByteOrderProbe.java#L1-L19",
+        "career/day-020/setup/01-overflow-probe.sh#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L15-L15",
+        "career/day-020/setup/02-corrected-probe.sh#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L1-L33",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L35-L41",
+        "career/day-020/setup/03-ordered-demo.sh#L1-L2",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L1-L73",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L75-L103",
+        "career/project/Makefile#L66-L67",
+        "career/day-020/setup/04-ordering-tests.sh#L1-L1",
+        "career/day-020/setup/05-package-regression.sh#L1-L1",
+        "career/day-020/setup/06-artifact-launch.sh#L1-L3",
+        "career/day-020/02-practice.md#L1-L6",
+        "career/day-020/03-handover.md#L1-L7"
       ]
     }
   ],
@@ -7765,6 +8118,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-019/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-020/01-contract.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-019/03-handover.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/01-contract.md#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L14-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L14-L21"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L14-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/fixtures/ordering/ByteOrderProbe.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L14-L17"
+    },
+    {
+      "to": "career/day-020/setup/01-overflow-probe.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/ordering/ByteOrderProbe.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L15-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/setup/01-overflow-probe.sh#L1-L5"
+    },
+    {
+      "to": "career/day-020/setup/02-corrected-probe.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L15-L15"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/setup/02-corrected-probe.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L35-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L1-L33"
+    },
+    {
+      "to": "career/day-020/setup/03-ordered-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L35-L41"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L1-L73",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/setup/03-ordered-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L75-L103",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L1-L73"
+    },
+    {
+      "to": "career/project/Makefile#L66-L67",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L75-L103"
+    },
+    {
+      "to": "career/day-020/setup/04-ordering-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L66-L67"
+    },
+    {
+      "to": "career/day-020/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/setup/04-ordering-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-020/setup/06-artifact-launch.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-020/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/setup/06-artifact-launch.sh#L1-L3"
+    },
+    {
+      "to": "career/day-020/03-handover.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-020/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -8069,7 +8562,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-019/setup/05-package-regression.sh#L1-L1",
     "career/day-019/setup/06-artifact-launch.sh#L1-L3",
     "career/day-019/02-practice.md#L1-L6",
-    "career/day-019/03-handover.md#L1-L7"
+    "career/day-019/03-handover.md#L1-L7",
+    "career/day-020/01-contract.md#L1-L8",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L1-L12",
+    "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L14-L21",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L1-L12",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L14-L17",
+    "career/project/packaged/fixtures/ordering/ByteOrderProbe.java#L1-L19",
+    "career/day-020/setup/01-overflow-probe.sh#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L15-L15",
+    "career/day-020/setup/02-corrected-probe.sh#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L1-L33",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L35-L41",
+    "career/day-020/setup/03-ordered-demo.sh#L1-L2",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L1-L73",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L75-L103",
+    "career/project/Makefile#L66-L67",
+    "career/day-020/setup/04-ordering-tests.sh#L1-L1",
+    "career/day-020/setup/05-package-regression.sh#L1-L1",
+    "career/day-020/setup/06-artifact-launch.sh#L1-L3",
+    "career/day-020/02-practice.md#L1-L6",
+    "career/day-020/03-handover.md#L1-L7"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -8304,9 +8817,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 265,
-    "blocks": 302,
-    "steps": 302,
+    "files": 279,
+    "blocks": 322,
+    "steps": 322,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -9819,6 +10332,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 019 · Record generic utility acceptance and prepare comparator-based review ordering",
       "startStep": 302,
       "id": "career/day-019/03-handover.md#L1-L7"
+    },
+    {
+      "title": "Day 020 · Define natural and policy-based ordering without mutating registry state",
+      "startStep": 303,
+      "id": "career/day-020/01-contract.md#L1-L8"
+    },
+    {
+      "title": "Day 020 · Declare a bounded natural-order method using Comparable",
+      "startStep": 304,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L1-L12"
+    },
+    {
+      "title": "Day 020 · Implement a producer-list and consumer-comparator sorted copy",
+      "startStep": 305,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/util/OrderedViews.java#L14-L21"
+    },
+    {
+      "title": "Day 020 · Compose a descending image-count comparator with ascending ID tie-break",
+      "startStep": 306,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L1-L12"
+    },
+    {
+      "title": "Day 020 · Implement the initial subtraction-based byte comparator before boundary testing",
+      "startStep": 307,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L14-L17"
+    },
+    {
+      "title": "Day 020 · Create a focused large-byte ordering assertion probe",
+      "startStep": 308,
+      "id": "career/project/packaged/fixtures/ordering/ByteOrderProbe.java#L1-L19"
+    },
+    {
+      "title": "Day 020 · Reproduce incorrect byte ranking with the initial comparator",
+      "startStep": 309,
+      "id": "career/day-020/setup/01-overflow-probe.sh#L1-L5"
+    },
+    {
+      "title": "Day 020 · Replace narrowing arithmetic with Long.compare",
+      "startStep": 310,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyOrders.java#L15-L15"
+    },
+    {
+      "title": "Day 020 · Re-run the exact large-byte probe and verify the ranking correction",
+      "startStep": 311,
+      "id": "career/day-020/setup/02-corrected-probe.sh#L1-L5"
+    },
+    {
+      "title": "Day 020 · Sort actual survey snapshots and paginate globally ordered results",
+      "startStep": 312,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L1-L33"
+    },
+    {
+      "title": "Day 020 · Apply alternate byte ranking and compare against original registry order",
+      "startStep": 313,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/OrderedReviewDemo.java#L35-L41"
+    },
+    {
+      "title": "Day 020 · Execute natural IDs, ranked pages and original order verification",
+      "startStep": 314,
+      "id": "career/day-020/setup/03-ordered-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 020 · Verify natural ordering, inherited bounds and consumer comparator compatibility",
+      "startStep": 315,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L1-L73"
+    },
+    {
+      "title": "Day 020 · Test large numeric values, deterministic ties and actual sorted pagination",
+      "startStep": 316,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/OrderedViewsTest.java#L75-L103"
+    },
+    {
+      "title": "Day 020 · Register OrderedViewsTest in the existing regression gate",
+      "startStep": 317,
+      "id": "career/project/Makefile#L66-L67"
+    },
+    {
+      "title": "Day 020 · Run the 26 focused comparison and ordering assertions",
+      "startStep": 318,
+      "id": "career/day-020/setup/04-ordering-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 020 · Execute the complete clean expanded regression and JAR package",
+      "startStep": 319,
+      "id": "career/day-020/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 020 · Verify original and ordered JAR launches plus exact production archive contents",
+      "startStep": 320,
+      "id": "career/day-020/setup/06-artifact-launch.sh#L1-L3"
+    },
+    {
+      "title": "Day 020 · Practice comparison contracts and sorting policies independently",
+      "startStep": 321,
+      "id": "career/day-020/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 020 · Record ordering acceptance and prepare functional filtering",
+      "startStep": 322,
+      "id": "career/day-020/03-handover.md#L1-L7"
     }
   ]
 };

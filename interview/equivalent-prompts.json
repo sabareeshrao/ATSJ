@@ -129,5 +129,23 @@
       2100
     ],
     "reason": "Equivalent byte-versus-character stream prompts; original IDs and wording preserved."
+  },
+  {
+    "canonical": 306,
+    "ids": [
+      306,
+      414,
+      420,
+      421
+    ],
+    "reason": "Equivalent comparison prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 415,
+    "ids": [
+      415,
+      422
+    ],
+    "reason": "Equivalent comparison prompts share a complete explanation; original IDs and wording preserved."
   }
 ]
