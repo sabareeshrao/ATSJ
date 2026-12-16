@@ -60,3 +60,8 @@ Use this checklist for every new working day or curriculum revision. It is a con
 - [ ] Check the next objective against roadmap prerequisites and milestone scope; adjust provisional future day ranges when warranted.
 - [ ] Record verified acceptance evidence and synchronize the roadmap registry and written view; do not auto-complete milestones based on day count.
 - [ ] Verify live day/step/question/skill totals and stable milestone evidence links. Preserve the distinction between curriculum, product evidence and learner assessment.
+
+## Mentor language and teaching-quality audit
+
+- [ ] Inspect each new mentor action's prose (outside executable code and captured outputs); Telugu-script conversational sentences should explain why, syntax, concrete data flow, response and next action. Avoid English shorthand paragraphs and disconnected fragments.
+- [ ] `node tests/mentor-language.cjs` passes for every published action; primary and demo mentor copies agree. The existing mentor-syntax test also runs this screen. A passing ratio screen does not replace editorial judgment.

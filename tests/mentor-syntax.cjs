@@ -67,3 +67,6 @@ for(const kind of ['keyword','type','method','string','number','constant','comme
 }
 console.log('PASS exact enum example, lazy stream, Unicode, Java tokens, shell commands, inline code, safe DOM, no highlighting of explicit output.');
 console.log('PASS original code text preserved in '+total+' snippets across '+Object.keys(narration.blocks).length+' historical actions ('+java+' Java-labelled, '+plain+' plain-output labelled).');
+
+// The Pages workflow already calls this test; include the language gate here.
+require('./mentor-language.cjs');
