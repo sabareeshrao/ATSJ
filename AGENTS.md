@@ -70,7 +70,7 @@ The historical [redundancy audit](REDUNDANCY_AUDIT.md) records why these rules w
 
 ## 9. Mentor presentation format
 
-- Render standalone commands and code snippets in separate dark, rounded, readable monospace code blocks; explanatory Telugu text remains normal paragraphs. Use inline code styling for embedded identifiers, expressions and keywords. Preserve multiline code indentation and allow wrapping/scrolling within the resizable pane. Do not present the whole narration as one unformatted text dump. New narration may use fenced code blocks and inline backticks; render safely as text, never injected HTML. Keep existing mentor font controls and scroll behavior.
+- Render standalone commands and code snippets in separate dark, rounded, readable monospace code blocks; explanatory Telugu text remains normal paragraphs. Use inline code styling for embedded identifiers, expressions and keywords. Preserve multiline code indentation and allow wrapping/scrolling within the resizable pane. Do not present the whole narration as one unformatted text dump. New narration may use fenced code blocks and inline backticks; render safely as text, never injected HTML. Keep existing mentor font controls and scroll behavior. Use high-contrast syntax colors within Java code blocks and inline code (keywords, types, methods, literals, numbers, comments and operators). Preserve explicit plain-text output and original snippet text; never interpret narration as HTML.
 
 ## 10. Refresh-safe replay links
 

@@ -596,3 +596,9 @@ No extra non-class payload (no Java source or TSV fixture)
 Exit code: 0
 ```
 
+
+## Follow-up mentor syntax and Day 22 audit
+
+The existing 21 Day 22 actions and steps 344–364 are retained. The same clean package command was rerun on OpenJDK 21.0.13.1: 347 assertions passed (including all 34 stream checks), the separate parser probe completed, all four JAR entry points returned exit 0, stream/loop parity remained true, the registry remained at 4 surveys and 37 images, and the archive contained exactly 42 production classes. A disposable copy of the stream lifecycle probe again exited 1 with `IllegalStateException: stream has already been operated upon or closed`; the corrected source exited 0 and printed `All=[IMG-4, IMG-20, IMG-10]`.
+
+Mentor rendering: `node tests/mentor-syntax.cjs` passed on 562 code snippets across all 364 actions, preserving snippet text, Unicode, whitespace and explicit plain-output blocks. The exact Day 9 enum example (step 116) and Day 22 stream example (step 345) now have token colors. Colors meet at least 10.04:1 contrast in blocks and 7.78:1 in inline code. Text is created with DOM text nodes and spans, not HTML injection. `node tests/mentor-readability.cjs` and `node tests/day-navigation.cjs` passed; the latter verifies all 22 working days, bug lifecycle chips and exact-step communications. Optional headless browser testing requires an available Chromium executable; native Windows/IDE replay is not execution evidence.

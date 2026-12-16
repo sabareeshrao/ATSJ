@@ -70,3 +70,5 @@ Beginner-first mentor walkthroughs: [instruction audit](MENTOR_INSTRUCTION_AUDIT
 
 ## Mentor readability
 The floating mentor now uses a near-black high-contrast reading surface, brighter text, separate code blocks, 16px default type and generous Telugu line spacing. The existing A−/A+ controls, move/resize handles and reset remain available. Exact legacy default sizing upgrades; custom sizes and font preferences are retained. Run `node tests/mentor-readability.cjs` for palette and preference checks; the optional `tests/mentor-browser.cjs` requires a working Playwright Chromium installation.
+
+Java mentor examples now use high-contrast token colors for keywords, types, method names, string and numeric literals, constants, comments and operators. Explicit plain-text output stays neutral, and the original code, wrapping and adjustable font are preserved. Run `node tests/mentor-syntax.cjs` for token, text-preservation and contrast checks.

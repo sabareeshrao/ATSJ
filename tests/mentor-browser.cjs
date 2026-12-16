@@ -1,6 +1,6 @@
 // Optional local headless browser check. Start a static server at repository root,
 // install Playwright and Chromium, then run:
-// ATSJ_BROWSER_URL=http://127.0.0.1:8765/ node tests/mentor-readability.cjs
+// ATSJ_BROWSER_URL=http://127.0.0.1:8765/ node tests/mentor-browser.cjs
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const base = process.env.ATSJ_BROWSER_URL || 'http://127.0.0.1:8765/';
@@ -10,7 +10,7 @@ const contrast = (a,b) => (Math.max(luminance(a),luminance(b))+.05)/(Math.min(lu
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.ATSJ_CHROMIUM || undefined,args:['--no-sandbox']});
  try {
-  const url=base+'?v=39#step=345&rv=5';
+  const url=base+'?v=40#step=345&rv=5';
   const desktop=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await desktop.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);await page.locator('#mentorBody .mentorCodeBlock').first().waitFor();
@@ -27,6 +27,12 @@ const contrast = (a,b) => (Math.max(luminance(a),luminance(b))+.05)/(Math.min(lu
    assert(s.paragraphs>0);
   };
   let s=await examine(page);validate(s);assert.equal(s.font,16);
+  const syntax=await page.locator('#mentorBody .mentorCodeBlock').first().evaluate(pre=>[...pre.querySelectorAll('span[class^="mentorToken-"]')].map(span=>({color:getComputedStyle(span).color,kind:span.className,text:span.textContent})));
+  assert(syntax.some(t=>t.kind==='mentorToken-keyword'&&t.text==='return'));
+  assert(syntax.some(t=>t.kind==='mentorToken-method'&&t.text==='stream'));
+  assert(syntax.some(t=>t.kind==='mentorToken-string'));
+  assert(syntax.every(t=>contrast(t.color,s.codeBg)>=7));
+  console.log('PASS live Java syntax colors');
   console.log('PASS desktop near-black body, text contrast '+contrast(s.fg,s.bg).toFixed(2)+':1, code contrast '+contrast(s.codeFg,s.codeBg).toFixed(2)+':1, font '+s.font+'px, Telugu line-height '+s.lineHeight+'px, readable wrapping/scrolling');
   await page.locator('#mentorLarger').click();assert.equal((await examine(page)).font,17);
   await page.locator('#mentorSmaller').click();assert.equal((await examine(page)).font,16);

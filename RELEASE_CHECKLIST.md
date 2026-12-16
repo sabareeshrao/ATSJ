@@ -48,6 +48,7 @@ Use this checklist for every new working day or curriculum revision. It is a con
 ## Mentor visual formatting
 
 - [ ] Standalone commands and code examples use separate styled code blocks; inline syntax is distinguishable from explanatory text.
+- [ ] Run `node tests/mentor-syntax.cjs` and `node tests/mentor-readability.cjs`; confirm code syntax colors remain readable, original code and plain-text output are preserved, and markup-like strings are displayed safely.
 - [ ] Multiline code indentation, mentor font adjustment, scrolling and resizable window remain intact. No clipped commands, unformatted walls of text or unsafe HTML injection.
 
 - [ ] Verify refresh resumes the current step from the canonical URL and after navigation from a deep link; verify legacy links, Back/Forward and stored-view fallback.
