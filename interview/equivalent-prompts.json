@@ -179,5 +179,22 @@
       443
     ],
     "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 463,
+    "ids": [
+      463,
+      468
+    ],
+    "reason": "Equivalent stream or Optional prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
+    "canonical": 480,
+    "ids": [
+      480,
+      482,
+      483
+    ],
+    "reason": "Equivalent stream or Optional prompts share a complete explanation; original IDs and wording preserved."
   }
 ]

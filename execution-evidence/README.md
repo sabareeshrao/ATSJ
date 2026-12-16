@@ -75,3 +75,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 021
 
 12 observed Linux command responses. Non-effectively-final lambda compiler failure and capture correction, actual filter-sort-page pipeline, 36 new assertions (313 total), three JAR launches and 40 production classes verified. [Actual outputs](../career/day-021/VERIFICATION.md).
+
+## Day 022
+
+14 observed Linux command responses. Consumed-stream runtime failure and fresh-pipeline correction, concrete lazy trace, stream review/loop parity, 34 new assertions (347 total), four JAR launches and 42 production classes verified. [Actual outputs](../career/day-022/VERIFICATION.md).

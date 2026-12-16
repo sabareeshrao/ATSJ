@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-021",
+  "revision": "atsj-career-022",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -90,7 +90,13 @@ window.DEEPRESEARCH_DATA={
     "Survey predicates": "#d9a7bc",
     "Lambda diagnostics": "#e0ab8b",
     "Functional integration": "#b5a4dd",
-    "Functional verification": "#b7d99e"
+    "Functional verification": "#b7d99e",
+    "Stream design": "#80b8ac",
+    "Stream lifecycle": "#98c8de",
+    "Stream diagnostics": "#e0ab8b",
+    "Stream implementation": "#d9a7bc",
+    "Stream integration": "#b5a4dd",
+    "Stream verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -182,7 +188,13 @@ window.DEEPRESEARCH_DATA={
     "Survey predicates": "Inclusive domain rules and lambda factories",
     "Lambda diagnostics": "Capture compiler diagnostic and verified local correction",
     "Functional integration": "Compose rules then filter-sort-page real snapshots",
-    "Functional verification": "Short-circuit, capture, variance and actual regression checks"
+    "Functional verification": "Short-circuit, capture, variance and actual regression checks",
+    "Stream design": "Stream pipeline contract and independent practice",
+    "Stream lifecycle": "Lazy source, filter and map stages and terminal consumption",
+    "Stream diagnostics": "Reproduce consumed stream and verify fresh pipeline",
+    "Stream implementation": "Fresh matching and ranked streams, projection and search",
+    "Stream integration": "Stream review pages and imperative parity",
+    "Stream verification": "Stream boundaries, short circuit, and actual regression checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4402,6 +4414,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 021 · 15:20",
           "status": "Development action",
           "lessonId": "D021-A16"
+        },
+        {
+          "start": 72,
+          "end": 73,
+          "name": "Register stream review assertions in repeatable test gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register stream review assertions in repeatable test gate",
+          "anchor": "Day 022 · 15:20",
+          "status": "Development action",
+          "lessonId": "D022-A16"
         }
       ]
     },
@@ -5725,6 +5748,304 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D021-A21"
         }
       ]
+    },
+    "career/day-022/01-contract.md": {
+      "primary": "Stream design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Define a sequential stream review without replacing prior APIs",
+          "domain": "Stream design",
+          "kind": "declaration",
+          "comment": "Define a sequential stream review without replacing prior APIs",
+          "anchor": "Day 022 · 09:00",
+          "status": "Development action",
+          "lessonId": "D022-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/streams/StreamReuseProbe.java": {
+      "primary": "Stream lifecycle",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Build lazy filter and map stages over a list source",
+          "domain": "Stream lifecycle",
+          "kind": "declaration",
+          "comment": "Build lazy filter and map stages over a list source",
+          "anchor": "Day 022 · 09:20",
+          "status": "Development action",
+          "lessonId": "D022-A02"
+        },
+        {
+          "start": 17,
+          "end": 28,
+          "name": "Create an initial pipeline with two terminal operations on one stream",
+          "domain": "Stream lifecycle",
+          "kind": "declaration",
+          "comment": "Create an initial pipeline with two terminal operations on one stream",
+          "anchor": "Day 022 · 09:40",
+          "status": "Development action",
+          "lessonId": "D022-A03"
+        },
+        {
+          "start": 23,
+          "end": 23,
+          "name": "Correct the second terminal operation by obtaining a fresh pipeline",
+          "domain": "Stream diagnostics",
+          "kind": "declaration",
+          "comment": "Correct the second terminal operation by obtaining a fresh pipeline",
+          "anchor": "Day 022 · 10:20",
+          "status": "Development action",
+          "lessonId": "D022-A05"
+        }
+      ]
+    },
+    "career/day-022/setup/01-reuse-fail.sh": {
+      "primary": "Stream diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute lazy short-circuit trace and reproduce consumed-stream failure",
+          "domain": "Stream diagnostics",
+          "kind": "declaration",
+          "comment": "Execute lazy short-circuit trace and reproduce consumed-stream failure",
+          "anchor": "Day 022 · 10:00",
+          "status": "Development action",
+          "lessonId": "D022-A04"
+        }
+      ]
+    },
+    "career/day-022/setup/02-reuse-fixed.sh": {
+      "primary": "Stream diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify fresh pipeline execution and complete lazy traversal trace",
+          "domain": "Stream diagnostics",
+          "kind": "declaration",
+          "comment": "Verify fresh pipeline execution and complete lazy traversal trace",
+          "anchor": "Day 022 · 10:45",
+          "status": "Development action",
+          "lessonId": "D022-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java": {
+      "primary": "Stream implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Create a fresh validated matching stream from an immutable survey snapshot",
+          "domain": "Stream implementation",
+          "kind": "declaration",
+          "comment": "Create a fresh validated matching stream from an immutable survey snapshot",
+          "anchor": "Day 022 · 11:05",
+          "status": "Development action",
+          "lessonId": "D022-A07"
+        },
+        {
+          "start": 21,
+          "end": 32,
+          "name": "Compose stateful sorting and materialize the complete ranked matching list",
+          "domain": "Stream implementation",
+          "kind": "declaration",
+          "comment": "Compose stateful sorting and materialize the complete ranked matching list",
+          "anchor": "Day 022 · 11:30",
+          "status": "Development action",
+          "lessonId": "D022-A08"
+        },
+        {
+          "start": 34,
+          "end": 42,
+          "name": "Project globally ranked top IDs using limit and map",
+          "domain": "Stream implementation",
+          "kind": "declaration",
+          "comment": "Project globally ranked top IDs using limit and map",
+          "anchor": "Day 022 · 13:00",
+          "status": "Development action",
+          "lessonId": "D022-A09"
+        },
+        {
+          "start": 44,
+          "end": 50,
+          "name": "Find the first encountered match using Optional and a short-circuit terminal",
+          "domain": "Stream implementation",
+          "kind": "declaration",
+          "comment": "Find the first encountered match using Optional and a short-circuit terminal",
+          "anchor": "Day 022 · 13:20",
+          "status": "Development action",
+          "lessonId": "D022-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java": {
+      "primary": "Stream integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 35,
+          "name": "Integrate stream ranking and existing page metadata with the real manifest",
+          "domain": "Stream integration",
+          "kind": "declaration",
+          "comment": "Integrate stream ranking and existing page metadata with the real manifest",
+          "anchor": "Day 022 · 13:40",
+          "status": "Development action",
+          "lessonId": "D022-A11"
+        },
+        {
+          "start": 37,
+          "end": 46,
+          "name": "Contrast highest rank with first encounter and verify imperative parity",
+          "domain": "Stream integration",
+          "kind": "declaration",
+          "comment": "Contrast highest rank with first encounter and verify imperative parity",
+          "anchor": "Day 022 · 14:00",
+          "status": "Development action",
+          "lessonId": "D022-A12"
+        }
+      ]
+    },
+    "career/day-022/setup/03-stream-demo.sh": {
+      "primary": "Stream verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute full stream review and inspect first, top and parity outputs",
+          "domain": "Stream verification",
+          "kind": "declaration",
+          "comment": "Execute full stream review and inspect first, top and parity outputs",
+          "anchor": "Day 022 · 14:20",
+          "status": "Development action",
+          "lessonId": "D022-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java": {
+      "primary": "Stream verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 68,
+          "name": "Test stable sorted results, immutable projections and limit boundaries",
+          "domain": "Stream verification",
+          "kind": "declaration",
+          "comment": "Test stable sorted results, immutable projections and limit boundaries",
+          "anchor": "Day 022 · 14:40",
+          "status": "Development action",
+          "lessonId": "D022-A14"
+        },
+        {
+          "start": 69,
+          "end": 120,
+          "name": "Verify short circuit, validation, map examples and real manifest pagination",
+          "domain": "Stream verification",
+          "kind": "declaration",
+          "comment": "Verify short circuit, validation, map examples and real manifest pagination",
+          "anchor": "Day 022 · 15:00",
+          "status": "Development action",
+          "lessonId": "D022-A15"
+        }
+      ]
+    },
+    "career/day-022/setup/04-stream-tests.sh": {
+      "primary": "Stream verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Execute all 34 new stream assertions",
+          "domain": "Stream verification",
+          "kind": "declaration",
+          "comment": "Execute all 34 new stream assertions",
+          "anchor": "Day 022 · 15:35",
+          "status": "Development action",
+          "lessonId": "D022-A17"
+        }
+      ]
+    },
+    "career/day-022/setup/05-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean stream-enhanced full regression and package",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean stream-enhanced full regression and package",
+          "anchor": "Day 022 · 15:50",
+          "status": "Development action",
+          "lessonId": "D022-A18"
+        }
+      ]
+    },
+    "career/day-022/setup/06-artifact-launch.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Verify original and three review commands from production JAR",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Verify original and three review commands from production JAR",
+          "anchor": "Day 022 · 16:10",
+          "status": "Development action",
+          "lessonId": "D022-A19"
+        }
+      ]
+    },
+    "career/day-022/02-practice.md": {
+      "primary": "Stream design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Independently exercise stream lifecycle, transformations and search",
+          "domain": "Stream design",
+          "kind": "declaration",
+          "comment": "Independently exercise stream lifecycle, transformations and search",
+          "anchor": "Day 022 · 16:30",
+          "status": "Development action",
+          "lessonId": "D022-A20"
+        }
+      ]
+    },
+    "career/day-022/03-handover.md": {
+      "primary": "Stream design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Handover stream review and prepare primitive stream reductions",
+          "domain": "Stream design",
+          "kind": "declaration",
+          "comment": "Handover stream review and prepare primitive stream reductions",
+          "anchor": "Day 022 · 17:00",
+          "status": "Development action",
+          "lessonId": "D022-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -5922,6 +6243,18 @@ window.DEEPRESEARCH_DATA={
         "Lambda diagnostics",
         "Functional integration",
         "Functional verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 022",
+      [
+        "Stream design",
+        "Stream lifecycle",
+        "Stream diagnostics",
+        "Stream implementation",
+        "Stream integration",
+        "Stream verification",
         "Build integration"
       ]
     ]
@@ -6373,6 +6706,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-021/setup/06-artifact-launch.sh#L1-L4",
         "career/day-021/02-practice.md#L1-L7",
         "career/day-021/03-handover.md#L1-L8"
+      ]
+    },
+    {
+      "name": "Day 022 · Java Stream API foundations and lazy intermediate operations",
+      "ids": [
+        "career/day-022/01-contract.md#L1-L9",
+        "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L1-L15",
+        "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L17-L28",
+        "career/day-022/setup/01-reuse-fail.sh#L1-L4",
+        "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L23-L23",
+        "career/day-022/setup/02-reuse-fixed.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L1-L19",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L21-L32",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L34-L42",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L44-L50",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L1-L35",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L37-L46",
+        "career/day-022/setup/03-stream-demo.sh#L1-L2",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L1-L68",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L69-L120",
+        "career/project/Makefile#L72-L73",
+        "career/day-022/setup/04-stream-tests.sh#L1-L1",
+        "career/day-022/setup/05-package-regression.sh#L1-L1",
+        "career/day-022/setup/06-artifact-launch.sh#L1-L5",
+        "career/day-022/02-practice.md#L1-L6",
+        "career/day-022/03-handover.md#L1-L7"
       ]
     }
   ],
@@ -8770,6 +9129,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-021/02-practice.md#L1-L7"
+    },
+    {
+      "to": "career/day-022/01-contract.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-021/03-handover.md#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/01-contract.md#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L17-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L1-L15"
+    },
+    {
+      "to": "career/day-022/setup/01-reuse-fail.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L17-L28"
+    },
+    {
+      "to": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L23-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/setup/01-reuse-fail.sh#L1-L4"
+    },
+    {
+      "to": "career/day-022/setup/02-reuse-fixed.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L23-L23"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/setup/02-reuse-fixed.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L21-L32",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L34-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L21-L32"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L44-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L34-L42"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L1-L35",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L44-L50"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L37-L46",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L1-L35"
+    },
+    {
+      "to": "career/day-022/setup/03-stream-demo.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L37-L46"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L1-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/setup/03-stream-demo.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L69-L120",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L1-L68"
+    },
+    {
+      "to": "career/project/Makefile#L72-L73",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L69-L120"
+    },
+    {
+      "to": "career/day-022/setup/04-stream-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L72-L73"
+    },
+    {
+      "to": "career/day-022/setup/05-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/setup/04-stream-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-022/setup/06-artifact-launch.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-022/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/setup/06-artifact-launch.sh#L1-L5"
+    },
+    {
+      "to": "career/day-022/03-handover.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-022/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -9115,7 +9621,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-021/setup/05-package-regression.sh#L1-L1",
     "career/day-021/setup/06-artifact-launch.sh#L1-L4",
     "career/day-021/02-practice.md#L1-L7",
-    "career/day-021/03-handover.md#L1-L8"
+    "career/day-021/03-handover.md#L1-L8",
+    "career/day-022/01-contract.md#L1-L9",
+    "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L1-L15",
+    "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L17-L28",
+    "career/day-022/setup/01-reuse-fail.sh#L1-L4",
+    "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L23-L23",
+    "career/day-022/setup/02-reuse-fixed.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L1-L19",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L21-L32",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L34-L42",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L44-L50",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L1-L35",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L37-L46",
+    "career/day-022/setup/03-stream-demo.sh#L1-L2",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L1-L68",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L69-L120",
+    "career/project/Makefile#L72-L73",
+    "career/day-022/setup/04-stream-tests.sh#L1-L1",
+    "career/day-022/setup/05-package-regression.sh#L1-L1",
+    "career/day-022/setup/06-artifact-launch.sh#L1-L5",
+    "career/day-022/02-practice.md#L1-L6",
+    "career/day-022/03-handover.md#L1-L7"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -9350,9 +9877,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 293,
-    "blocks": 343,
-    "steps": 343,
+    "files": 306,
+    "blocks": 364,
+    "steps": 364,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -11070,6 +11597,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 021 · Handover reusable predicate filtering and prepare Stream API foundations",
       "startStep": 343,
       "id": "career/day-021/03-handover.md#L1-L8"
+    },
+    {
+      "title": "Day 022 · Define a sequential stream review without replacing prior APIs",
+      "startStep": 344,
+      "id": "career/day-022/01-contract.md#L1-L9"
+    },
+    {
+      "title": "Day 022 · Build lazy filter and map stages over a list source",
+      "startStep": 345,
+      "id": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L1-L15"
+    },
+    {
+      "title": "Day 022 · Create an initial pipeline with two terminal operations on one stream",
+      "startStep": 346,
+      "id": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L17-L28"
+    },
+    {
+      "title": "Day 022 · Execute lazy short-circuit trace and reproduce consumed-stream failure",
+      "startStep": 347,
+      "id": "career/day-022/setup/01-reuse-fail.sh#L1-L4"
+    },
+    {
+      "title": "Day 022 · Correct the second terminal operation by obtaining a fresh pipeline",
+      "startStep": 348,
+      "id": "career/project/packaged/fixtures/streams/StreamReuseProbe.java#L23-L23"
+    },
+    {
+      "title": "Day 022 · Verify fresh pipeline execution and complete lazy traversal trace",
+      "startStep": 349,
+      "id": "career/day-022/setup/02-reuse-fixed.sh#L1-L3"
+    },
+    {
+      "title": "Day 022 · Create a fresh validated matching stream from an immutable survey snapshot",
+      "startStep": 350,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L1-L19"
+    },
+    {
+      "title": "Day 022 · Compose stateful sorting and materialize the complete ranked matching list",
+      "startStep": 351,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L21-L32"
+    },
+    {
+      "title": "Day 022 · Project globally ranked top IDs using limit and map",
+      "startStep": 352,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L34-L42"
+    },
+    {
+      "title": "Day 022 · Find the first encountered match using Optional and a short-circuit terminal",
+      "startStep": 353,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java#L44-L50"
+    },
+    {
+      "title": "Day 022 · Integrate stream ranking and existing page metadata with the real manifest",
+      "startStep": 354,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L1-L35"
+    },
+    {
+      "title": "Day 022 · Contrast highest rank with first encounter and verify imperative parity",
+      "startStep": 355,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java#L37-L46"
+    },
+    {
+      "title": "Day 022 · Execute full stream review and inspect first, top and parity outputs",
+      "startStep": 356,
+      "id": "career/day-022/setup/03-stream-demo.sh#L1-L2"
+    },
+    {
+      "title": "Day 022 · Test stable sorted results, immutable projections and limit boundaries",
+      "startStep": 357,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L1-L68"
+    },
+    {
+      "title": "Day 022 · Verify short circuit, validation, map examples and real manifest pagination",
+      "startStep": 358,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java#L69-L120"
+    },
+    {
+      "title": "Day 022 · Register stream review assertions in repeatable test gate",
+      "startStep": 359,
+      "id": "career/project/Makefile#L72-L73"
+    },
+    {
+      "title": "Day 022 · Execute all 34 new stream assertions",
+      "startStep": 360,
+      "id": "career/day-022/setup/04-stream-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 022 · Run clean stream-enhanced full regression and package",
+      "startStep": 361,
+      "id": "career/day-022/setup/05-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 022 · Verify original and three review commands from production JAR",
+      "startStep": 362,
+      "id": "career/day-022/setup/06-artifact-launch.sh#L1-L5"
+    },
+    {
+      "title": "Day 022 · Independently exercise stream lifecycle, transformations and search",
+      "startStep": 363,
+      "id": "career/day-022/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 022 · Handover stream review and prepare primitive stream reductions",
+      "startStep": 364,
+      "id": "career/day-022/03-handover.md#L1-L7"
     }
   ]
 };

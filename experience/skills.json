@@ -212,6 +212,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -310,6 +315,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1054,6 +1064,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1239,6 +1254,11 @@
           "day": 21,
           "step": 340,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 361,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1329,6 +1349,11 @@
           "day": 21,
           "step": 341,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 362,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1409,6 +1434,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1444,6 +1474,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1464,6 +1499,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1479,6 +1519,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1509,6 +1554,11 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     },
@@ -1524,6 +1574,71 @@
           "day": 21,
           "step": 339,
           "path": "career/day-021/VERIFICATION.md"
+        },
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0097",
+      "day": 22,
+      "category": "Core Java",
+      "name": "Construct and trace lazy sequential Stream pipelines",
+      "step": 345,
+      "proof": "Explain source, filter/map and terminal evaluation, type transformations, lazy execution and stateful sorting tradeoffs.",
+      "evidence": [
+        {
+          "day": 22,
+          "step": 349,
+          "path": "career/day-022/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0098",
+      "day": 22,
+      "category": "Core Java",
+      "name": "Diagnose consumed-stream reuse and create fresh pipelines",
+      "step": 347,
+      "proof": "Reproduce runtime IllegalStateException after terminal consumption, restore correct full result using distinct streams and verify trace.",
+      "evidence": [
+        {
+          "day": 22,
+          "step": 349,
+          "path": "career/day-022/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0099",
+      "day": 22,
+      "category": "Development",
+      "name": "Project ranked top IDs and retain correct full-list page totals",
+      "step": 352,
+      "proof": "Use sorted before limit/map, distinguish ID preview from total matches, preserve source and parity with imperative review.",
+      "evidence": [
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0100",
+      "day": 22,
+      "category": "Core Java",
+      "name": "Use short-circuit encounter-order search and handle absence",
+      "step": 353,
+      "proof": "Use findFirst with Optional and fallback, prove visited values and distinguish encounter first from highest rank.",
+      "evidence": [
+        {
+          "day": 22,
+          "step": 360,
+          "path": "career/day-022/VERIFICATION.md"
         }
       ]
     }
@@ -1833,6 +1948,24 @@
         "Outlook"
       ],
       "task": "Independently reproduce the capture diagnostic, compare lambda and anonymous equivalent, compose short-circuit rules, verify filtered page metadata and unchanged registry."
+    },
+    {
+      "day": 22,
+      "achievement": "Sequential stream pipeline and lifecycle, immutable ranked results, bounded ID projection and Optional first-match search.",
+      "next": "Primitive streams and numeric reductions",
+      "reference": "34 new assertions, 347 total; actual stream reuse failure corrected; 42 production classes and four JAR launches",
+      "tech": [
+        "Java",
+        "Streams",
+        "Predicate",
+        "Comparator",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Independently trace lazy filter/map, reproduce reuse error, verify fresh pipeline, top versus encounter first, ordered page totals and source parity."
     }
   ],
   "technologies": [

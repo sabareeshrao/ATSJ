@@ -2095,6 +2095,90 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Predicate factories, capture correction, composition short-circuit tests and filter-sort-page pipeline verified. Next: Java Stream API foundations using these existing rules.",
       "to": "Engineering team",
       "relatedAction": "Handover reusable predicate filtering and prepare Stream API foundations"
+    },
+    {
+      "id": "COM-171",
+      "day": 22,
+      "step": 344,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-022",
+      "body": "Introduce sequential stream review as an alternative to existing imperative views. Keep old APIs and validate equivalent results.",
+      "to": "Engineering team",
+      "relatedAction": "Define a sequential stream review without replacing prior APIs"
+    },
+    {
+      "id": "COM-172",
+      "day": 22,
+      "step": 344,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Separate full result, preview and first encounter",
+      "body": "Full matching list determines page metadata. Ranked ID preview sorts before limit; first matching ID follows encounter order, and absence is explicit.",
+      "to": "Engineering team",
+      "relatedAction": "Define a sequential stream review without replacing prior APIs"
+    },
+    {
+      "id": "COM-173",
+      "day": 22,
+      "step": 347,
+      "time": "10:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Consumed stream failure reproduced",
+      "body": "After findFirst the same pipeline is consumed. Calling toList on it throws IllegalStateException. Keep source and transformation rules; use a fresh stream.",
+      "to": "Engineering team",
+      "relatedAction": "Execute lazy short-circuit trace and reproduce consumed-stream failure"
+    },
+    {
+      "id": "COM-174",
+      "day": 22,
+      "step": 349,
+      "time": "10:45",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Fresh pipeline verified",
+      "body": "The same probe exits zero: first IMG-4 and full result IMG-4, IMG-20, IMG-10. Trace confirms lazy first traversal and fresh full traversal.",
+      "to": "Engineering team",
+      "relatedAction": "Verify fresh pipeline execution and complete lazy traversal trace"
+    },
+    {
+      "id": "COM-175",
+      "day": 22,
+      "step": 356,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Actual stream and imperative results agree",
+      "body": "Ranked matches SUR-1601 and SUR-1602, matching total two. First encounter SUR-1602 differs from top SUR-1601; no-match fallback valid and original registry unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Execute full stream review and inspect first, top and parity outputs"
+    },
+    {
+      "id": "COM-176",
+      "day": 22,
+      "step": 361,
+      "time": "15:50",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Regression gate passed",
+      "body": "All 34 new and 313 prior assertions pass, plus the parser probe. Confirm original and three review JAR entry points, and verify exact production archive.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean stream-enhanced full regression and package"
+    },
+    {
+      "id": "COM-177",
+      "day": 22,
+      "step": 364,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 022 handover — ATSJ-022",
+      "body": "Sequential stream lifecycle, lazy intermediate operations, terminal results, projection, short circuit and parity verified. Next: primitive streams and numeric reductions.",
+      "to": "Engineering team",
+      "relatedAction": "Handover stream review and prepare primitive stream reductions"
     }
   ],
   "defects": [
@@ -2297,6 +2381,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 329,
       "verifiedAt": 331,
       "proof": "Initial isolated source javac exit 1: local variables referenced from a lambda expression must be final or effectively final. Capture selectedMinimum instead; same compiler and runtime exit 0; Current selection=10, Captured match for 4=true, for 3=false."
+    },
+    {
+      "id": "BUG-022-A",
+      "title": "Reusing a consumed stream throws IllegalStateException",
+      "day": 22,
+      "opened": 347,
+      "verifiedAt": 349,
+      "proof": "Initial probe compiles, first terminal prints IMG-4; second terminal throws stream has already been operated upon or closed, exit 1. Rebuild via selection(source); same run exits 0 with All=[IMG-4, IMG-20, IMG-10]."
     }
   ]
 };

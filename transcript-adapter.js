@@ -5,9 +5,9 @@ const menu=$('topicIndex'),box=$('mentorBody'),panel=$('mentorPane'),handle=$('m
 const STORAGE='atsj.career.ui.v2';
 const clamp=(v,min,max)=>Math.min(Math.max(v,min),Math.max(min,max));
 const viewport=()=>({w:document.documentElement.clientWidth,h:document.documentElement.clientHeight});
-const defaults=()=>{const {w,h}=viewport();return {x:20,y:Math.max(65,h-310),w:Math.min(420,w-24),h:240,font:14,mentor:true,terminal:true,termHeight:170}};
+const defaults=()=>{const {w,h}=viewport();return {x:20,y:Math.max(65,h-410),w:Math.min(520,w-24),h:Math.min(340,h-90),font:16,mentor:true,terminal:true,termHeight:170}};
 let prefs=defaults();
-try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved&&typeof saved==='object')for(const k of Object.keys(prefs))if(typeof saved[k]===typeof prefs[k]&&(typeof saved[k]!=='number'||Number.isFinite(saved[k])))prefs[k]=saved[k]}catch{}
+try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved&&typeof saved==='object')for(const k of Object.keys(prefs))if(typeof saved[k]===typeof prefs[k]&&(typeof saved[k]!=='number'||Number.isFinite(saved[k])))prefs[k]=saved[k];if(saved&&saved.font===14&&saved.h===240&&saved.w===Math.min(420,viewport().w-24)){const upgraded=defaults();for(const key of ['w','h','font'])prefs[key]=upgraded[key]}}catch{}
 const persist=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(prefs))}catch{}};
 function layoutMentor(){const {w,h}=viewport();prefs.w=clamp(prefs.w,Math.min(290,w-12),w-12);prefs.h=clamp(prefs.h,Math.min(130,h-12),h-12);prefs.x=clamp(prefs.x,6,w-prefs.w-6);prefs.y=clamp(prefs.y,6,h-prefs.h-6);prefs.font=clamp(prefs.font,10,30);Object.assign(panel.style,{left:prefs.x+'px',top:prefs.y+'px',width:prefs.w+'px',height:prefs.h+'px'});panel.style.setProperty('--mentor-font',prefs.font+'px');$('mentorFontValue').textContent=prefs.font+'px';$('mentorSmaller').disabled=prefs.font<=10;$('mentorLarger').disabled=prefs.font>=30;}
 function layoutTerminal(){const max=Math.max(75,Math.floor(($('ideMain').clientHeight||viewport().h)*.65));prefs.termHeight=clamp(prefs.termHeight,75,max);term.style.height=prefs.termHeight+'px'}

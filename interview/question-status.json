@@ -3657,10 +3657,10 @@
   },
   {
     "id": 458,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 344,
+    "evidence": "career/day-022/01-contract.md",
     "learner_verified": false
   },
   {
@@ -3689,18 +3689,18 @@
   },
   {
     "id": 462,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 345,
+    "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
     "learner_verified": false
   },
   {
     "id": 463,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 346,
+    "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
     "learner_verified": false
   },
   {
@@ -3721,26 +3721,26 @@
   },
   {
     "id": 466,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 345,
+    "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
     "learner_verified": false
   },
   {
     "id": 467,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 351,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
     "learner_verified": false
   },
   {
     "id": 468,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 346,
+    "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
     "learner_verified": false
   },
   {
@@ -3753,18 +3753,18 @@
   },
   {
     "id": 470,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 355,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
     "learner_verified": false
   },
   {
     "id": 471,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 355,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
     "learner_verified": false
   },
   {
@@ -3817,26 +3817,26 @@
   },
   {
     "id": 478,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 349,
+    "evidence": "career/day-022/setup/02-reuse-fixed.sh",
     "learner_verified": false
   },
   {
     "id": 479,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 356,
+    "evidence": "career/day-022/setup/03-stream-demo.sh",
     "learner_verified": false
   },
   {
     "id": 480,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 353,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
     "learner_verified": false
   },
   {
@@ -3849,18 +3849,18 @@
   },
   {
     "id": 482,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 353,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
     "learner_verified": false
   },
   {
     "id": 483,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 353,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
     "learner_verified": false
   },
   {
@@ -6201,10 +6201,10 @@
   },
   {
     "id": 776,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 358,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
     "learner_verified": false
   },
   {
@@ -6233,10 +6233,10 @@
   },
   {
     "id": 780,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 358,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
     "learner_verified": false
   },
   {
@@ -6345,10 +6345,10 @@
   },
   {
     "id": 794,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 358,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
     "learner_verified": false
   },
   {
@@ -13209,18 +13209,18 @@
   },
   {
     "id": 1652,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 349,
+    "evidence": "career/day-022/setup/02-reuse-fixed.sh",
     "learner_verified": false
   },
   {
     "id": 1653,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 22,
+    "step": 355,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
     "learner_verified": false
   },
   {

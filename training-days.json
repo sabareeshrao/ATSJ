@@ -229,5 +229,16 @@
     "status": "published",
     "learner": "not assessed",
     "communications": 7
+  },
+  {
+    "day": 22,
+    "title": "Java Stream API foundations and lazy intermediate operations",
+    "start": 344,
+    "end": 364,
+    "actions": 21,
+    "questions": 18,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 7
   }
 ]

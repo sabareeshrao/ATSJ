@@ -10882,6 +10882,745 @@ window.ATSJ_DEMO={
     "day": 21,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D022-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Stream design",
+    "path": "career/day-022/01-contract.md",
+    "title": "Define a sequential stream review without replacing prior APIs",
+    "body": "# Day 022 — Stream review contract\n\nReuse the Day 021 predicates, Day 020 comparators and Day 019 page factory. Introduce sequential Java Stream pipelines as a declarative alternative to the previous explicit filter/sort loops, keeping the original APIs intact.\n\n- Explain source, lazy intermediate filter/map/sorted/limit stages, terminal toList/findFirst and one-use stream lifecycle. Reproduce IllegalStateException when reusing a consumed stream and correct by creating a fresh pipeline.\n- Validate source, rule, order and limit; reject null elements before callbacks. Use an immutable shallow snapshot, stable ordered sequential sorting and unmodifiable terminal result. No callback isolation, database or parallel guarantee.\n- Complete ranked list for page metadata; separate bounded ID preview which sorts before limiting and maps AcceptedSurvey to String. A limit of zero is valid. Sorting is stateful and may inspect all matches even with limit.\n- First matching ID uses encounter order, not ranking; Optional.empty when absent. Short-circuit with findFirst, do not use count as proof of callback execution.\n- Verify parity against existing imperative views, short-circuit traces, empty and boundary cases, matching page totals, unchanged registry/order/37 images and compatibility of all JAR entry points.",
+    "te": "ఇప్పటివరకు నేర్చుకున్న Java concepts అన్నీ ఒక్కొక్కటిగా application లో connect అవుతున్నాయి. ఈరోజు మనం కొత్త storage structure తయారుచేయడం కాదు; existing list నుంచి అవసరమైన report తయారుచేసే విధానాన్ని మరింత declarative గా మార్చబోతున్నాం. Result verify చేయడానికి పాత implementation reference గా ఉంటుంది.\n\nDay 20 లో Comparator, Day 21 లో Predicate తో filter-sort-page నిర్మించాం. ఇప్పటి implementation లో ఒక్కో item ని loop ద్వారా manually process చేశాం. Java Stream API ద్వారా అదే rule, comparator ని reuse చేస్తూ operations ని readable chain గా express చేయొచ్చు. Stream అంటే data store కాదు; source elements మీద computation pipeline. Collection list references నిల్వ చేస్తుంది, stream వాటి మీద operations define చేస్తుంది. Collection నుంచి కొత్త stream తీసుకోవచ్చు, ఒక stream మాత్రం terminal use తర్వాత reusable కాదు.\n\nమన actual requirement: పూర్తి matching ranked list Page total కోసం, చిన్న top-ID preview కోసం sorted తర్వాత limit/map, first matching ID కోసం encounter order search with Optional. Source snapshot immutable shallow; original registry unchanged. Previous loop API remove చేయడం లేదు; output parity test చేయాలి. Lazy అంటే intermediate operations immediately all data traverse చేయవు; stateful sort మాత్రం terminal సమయంలో all relevant matches చూడవచ్చు. Parallel/DB/performance claim లేదు. మొదట చిన్న trace probe లో execution timing prove చేద్దాం.",
+    "qs": [
+      [
+        458,
+        "A Java Stream is a one-use computation pipeline over a source such as a collection, not a data storage structure. Intermediate operations compose transformations, and a terminal operation triggers the traversal and produces a result or side effect. A fresh stream can be created from the same collection. The sequential survey pipeline applies existing Predicate and Comparator policies without modifying the registry."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 344,
+    "day": 22,
+    "screen": "Workspace / 01-contract.md",
+    "questions": [
+      {
+        "id": 458,
+        "code": "Q0458",
+        "question": "What are Java Streams?",
+        "answer": "A Java Stream is a one-use computation pipeline over a source such as a collection, not a data storage structure. Intermediate operations compose transformations, and a terminal operation triggers the traversal and produces a result or side effect. A fresh stream can be created from the same collection. The sequential survey pipeline applies existing Predicate and Comparator policies without modifying the registry.",
+        "day": 22,
+        "step": 344,
+        "action": "D022-A01",
+        "status": "introduced",
+        "evidence": "career/day-022/01-contract.md"
+      }
+    ]
+  },
+  "D022-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream lifecycle",
+    "path": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+    "title": "Build lazy filter and map stages over a list source",
+    "body": "import java.util.List;\nimport java.util.stream.Stream;\n\npublic final class StreamReuseProbe {\n    private static Stream<String> selection(List<Integer> source) {\n        return source.stream()\n                .filter(n -> {\n                    System.out.println(\"Filter=\" + n);\n                    return n >= 4;\n                })\n                .map(n -> {\n                    System.out.println(\"Map=\" + n);\n                    return \"IMG-\" + n;\n                });\n    }",
+    "te": "ఈ chain ని చదువుతున్నప్పుడు ప్రతి line తర్వాత data type ఏంటో గుర్తించండి. Source లో Integer values, filter తర్వాత కూడా Integer; map తర్వాత String. ఇలా type transformation compiler కి తెలిసి ఉండటం వల్ల manual casts అవసరం ఉండవు.\n\nStreamReuseProbe లో చిన్న numbers source తో callbacks ఎప్పుడు execute అవుతాయో చూద్దాం. ఇది production code కాదు, diagnostic మాత్రమే.\n```java\nreturn source.stream()\n        .filter(n -> {\n            System.out.println(\"Filter=\" + n);\n            return n >= 4;\n        })\n        .map(n -> {\n            System.out.println(\"Map=\" + n);\n            return \"IMG-\" + n;\n        });\n```\nList<Integer>.stream() sequential Stream<Integer>. Filter takes Predicate<? super Integer>, true values keep, false values drop; type Integer unchanged. Map takes Function<? super Integer,? extends R>, maps each accepted value to new output; here R=String, Stream<String>. Lambda n inferred based on source. \"IMG-\"+n converts integer string; print is intentional trace, don't rely on side effects in real streams.\n\nFilter, map intermediate operations return another stream; chained calls build stages, not materialized lists. Terminal operation లేకుండా trace print రావాల్సిన అవసరం లేదు. Input [3,4,20,10]: filter3 false,4 true, map4 IMG-4, others only if downstream requests. Next choose findFirst then intentionally attempt reuse.",
+    "qs": [
+      [
+        462,
+        "filter(Predicate<T>) retains elements satisfying a boolean rule; its element type remains T. map(Function<T,R>) transforms each traversed element to R, potentially another type. For example filter(n -> n >= 4) retains integers, then map(n -> \"IMG-\" + n) produces strings. Both are lazy intermediate operations."
+      ],
+      [
+        466,
+        "Start from the collection stream, call filter with a Predicate, map to the needed property or transformed value, and consume with a terminal such as toList. The project uses source.stream().filter(rule).map(AcceptedSurvey::getId) to project matching IDs. Reuse named rules; use a fresh pipeline for each traversal."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 345,
+    "day": 22,
+    "screen": "IntelliJ IDEA / StreamReuseProbe.java",
+    "questions": [
+      {
+        "id": 462,
+        "code": "Q0462",
+        "question": "What is the difference between filter and map functions of Stream API?",
+        "answer": "filter(Predicate<T>) retains elements satisfying a boolean rule; its element type remains T. map(Function<T,R>) transforms each traversed element to R, potentially another type. For example filter(n -> n >= 4) retains integers, then map(n -> \"IMG-\" + n) produces strings. Both are lazy intermediate operations.",
+        "day": 22,
+        "step": 345,
+        "action": "D022-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java"
+      },
+      {
+        "id": 466,
+        "code": "Q0466",
+        "question": "How would you use Streams to filter and map a collection of objects?",
+        "answer": "Start from the collection stream, call filter with a Predicate, map to the needed property or transformed value, and consume with a terminal such as toList. The project uses source.stream().filter(rule).map(AcceptedSurvey::getId) to project matching IDs. Reuse named rules; use a fresh pipeline for each traversal.",
+        "day": 22,
+        "step": 345,
+        "action": "D022-A02",
+        "status": "introduced",
+        "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java"
+      }
+    ]
+  },
+  "D022-A03": {
+    "time": "09:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream lifecycle",
+    "path": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+    "title": "Create an initial pipeline with two terminal operations on one stream",
+    "body": "    public static void main(String[] args) {\n        List<Integer> source = List.of(3, 4, 20, 10);\n        Stream<String> pipeline = selection(source);\n        System.out.println(\"Pipeline assembled\");\n        String first = pipeline.findFirst().orElse(\"<none>\");\n        System.out.println(\"First=\" + first);\n        List<String> all = pipeline.toList();\n        System.out.println(\"All=\" + all);\n        if (!first.equals(\"IMG-4\") || !all.equals(List.of(\"IMG-4\", \"IMG-20\", \"IMG-10\")))\n            throw new AssertionError(\"Unexpected pipeline output\");\n    }\n}",
+    "te": "ఒక pipeline variable ఉంది కాబట్టి దానిలో result list ఉందని అనుకోవద్దు. మొదట findFirst result కోసం pipeline consume అవుతుంది. తరువాత all results కూడా కావాలంటే ఇంకొక traversal అవసరమనే విషయం execute చేసి తెలుసుకుంటాం.\n\nఇప్పుడు assembled pipeline ఒక variable లో ఉంచుదాం. Source List.of(3,4,20,10) unmodifiable. `Stream<String> pipeline = selection(source)` invokes factory, not traversal. Print Pipeline assembled. First terminal `pipeline.findFirst().orElse(\"<none>\")` returns Optional<String>; ordered stream gives first encountered mapped result or fallback if empty. FindFirst short-circuits after enough elements: expected filter3,filter4,map4,First=IMG-4, no 20/10 yet.\n\nInitial mistake: `List<String> all = pipeline.toList();` invokes second terminal on same stream. Unlike collection, consumed stream cannot be reset; compiler type is valid so initial compilation should pass, but runtime will reject reuse. ToList introduces final materialized unmodifiable List<String> (JDK16+, here21), not an intermediate stream. Assertion states intended first and all matching results; fixture outside normal code. Actual terminal output not yet known; next execute and observe.",
+    "qs": [
+      [
+        463,
+        "Intermediate operations (filter, map, sorted, limit) return a Stream and are lazy; terminal operations (toList, findFirst, count) trigger evaluation and return a result or perform an action. Some terminals short-circuit. Streams are single-use: attempting to reuse the same stream after findFirst produces IllegalStateException in the verified probe."
+      ],
+      [
+        468,
+        "Intermediate operations (filter, map, sorted, limit) return a Stream and are lazy; terminal operations (toList, findFirst, count) trigger evaluation and return a result or perform an action. Some terminals short-circuit. Streams are single-use: attempting to reuse the same stream after findFirst produces IllegalStateException in the verified probe."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 346,
+    "day": 22,
+    "screen": "IntelliJ IDEA / StreamReuseProbe.java",
+    "questions": [
+      {
+        "id": 463,
+        "code": "Q0463",
+        "question": "Do you know about intermediate and terminal operations in Streams?",
+        "answer": "Intermediate operations (filter, map, sorted, limit) return a Stream and are lazy; terminal operations (toList, findFirst, count) trigger evaluation and return a result or perform an action. Some terminals short-circuit. Streams are single-use: attempting to reuse the same stream after findFirst produces IllegalStateException in the verified probe.",
+        "day": 22,
+        "step": 346,
+        "action": "D022-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+        "answerGroup": 463
+      },
+      {
+        "id": 468,
+        "code": "Q0468",
+        "question": "What is the difference between Intermediate and Terminal Operations in Stream API?",
+        "answer": "Intermediate operations (filter, map, sorted, limit) return a Stream and are lazy; terminal operations (toList, findFirst, count) trigger evaluation and return a result or perform an action. Some terminals short-circuit. Streams are single-use: attempting to reuse the same stream after findFirst produces IllegalStateException in the verified probe.",
+        "day": 22,
+        "step": 346,
+        "action": "D022-A03",
+        "status": "introduced",
+        "evidence": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+        "answerGroup": 463
+      }
+    ]
+  },
+  "D022-A04": {
+    "time": "10:00",
+    "app": "Bash",
+    "domain": "Stream diagnostics",
+    "path": "career/day-022/setup/01-reuse-fail.sh",
+    "title": "Execute lazy short-circuit trace and reproduce consumed-stream failure",
+    "body": "# Initial historical fixture attempts a second terminal operation on the same pipeline.\nmkdir -p build/stream-probe\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java\njava -cp build/stream-probe StreamReuseProbe",
+    "te": "Terminal output order చాలా ముఖ్యమైనది: Pipeline assembled అని ముందుగా print అయ్యింది, ఆ తరువాత filter callback logs వచ్చాయి. అంటే stages define చేసినప్పుడే all calculations పూర్తి కాలేదని ఈ trace చెబుతోంది. చివర్లో exception వస్తోంది — compile success ఒక్కటే runtime correctness కాదు.\n\nముందు mkdir -p build/stream-probe creates output directory (silent exit0). JDK compiler module command java -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe ...StreamReuseProbe.java compiles isolated source; -d class output root. No external classpath needed. Actual compile exit0, no stdout. Then java -cp build/stream-probe StreamReuseProbe selects class via classpath.\n\nActual:\n```text\nPipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nException in thread \"main\" java.lang.IllegalStateException: stream has already been operated upon or closed\n```\nExit1; stack trace ends StreamReuseProbe.java:23 toList. Assembly line before callback proves lazy execution of this pipeline. First terminal visits just3,4 then stops. Runtime failure second terminal; not syntax error. BUG-022-A open step347. Next create fresh pipeline; don't suppress IllegalStateException or change source list.\n\n```text\nmkdir -p build/stream-probe\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp build/stream-probe StreamReuseProbe\nPipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nException in thread \"main\" java.lang.IllegalStateException: stream has already been operated upon or closed\n\tat java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:246)\n\tat java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)\n\tat java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)\n\tat java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)\n\tat StreamReuseProbe.main(StreamReuseProbe.java:23)\nExit code: 1\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmkdir -p build/stream-probe\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/stream-probe StreamReuseProbe\nPipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nException in thread \"main\" java.lang.IllegalStateException: stream has already been operated upon or closed\n\tat java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:246)\n\tat java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)\n\tat java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)\n\tat java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)\n\tat StreamReuseProbe.main(StreamReuseProbe.java:23)\nExit code: 1",
+    "verified": true,
+    "step": 347,
+    "day": 22,
+    "screen": "Bash / 01-reuse-fail.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "mkdir -p build/stream-probe",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/stream-probe StreamReuseProbe",
+        "output": "Pipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nException in thread \"main\" java.lang.IllegalStateException: stream has already been operated upon or closed\n\tat java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:246)\n\tat java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)\n\tat java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)\n\tat java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)\n\tat StreamReuseProbe.main(StreamReuseProbe.java:23)",
+        "exit": 1,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D022-A05": {
+    "time": "10:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream diagnostics",
+    "path": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+    "title": "Correct the second terminal operation by obtaining a fresh pipeline",
+    "body": "        List<String> all = selection(source).toList();",
+    "te": "Source list కి మళ్ళీ stream() call చేస్తే fresh traversal create అవుతుంది. Rule code అదే ఉండటం వల్ల logic duplicate చేయాల్సిన అవసరం లేదు. Factory method ని reuse చేస్తున్నాం కానీ ఇప్పటికే consume అయిన Stream object ని reuse చేయడం లేదు.\n\nఎందుకు same source మీద మళ్ళీ computation చేయలేకపోతున్నాం? Source list still intact; stream traversal state consumed. Reuse predicate logic and list, not Stream object. One-line fix at second result:\n```java\nList<String> all = selection(source).toList();\n```\nSelection(source) calls source.stream again and installs filter/map on a new pipeline. This has different lifecycle; findFirst remains on original. Second terminal drives full traversal. Expected filter3,filter4/map4,filter20/map20,filter10/map10; all [IMG-4, IMG-20, IMG-10]. Recreating stream does not imply copying collection elements; separate traversal state. Production methods should build new pipeline per call, never store stream as reusable field. Bug not green from edit alone. Next verify exact same compiler/run.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 348,
+    "day": 22,
+    "screen": "IntelliJ IDEA / StreamReuseProbe.java",
+    "questions": []
+  },
+  "D022-A06": {
+    "time": "10:45",
+    "app": "Bash",
+    "domain": "Stream diagnostics",
+    "path": "career/day-022/setup/02-reuse-fixed.sh",
+    "title": "Verify fresh pipeline execution and complete lazy traversal trace",
+    "body": "# Correct the second terminal operation to use a fresh pipeline, then recompile.\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java\njava -cp build/stream-probe StreamReuseProbe",
+    "te": "Corrected output లో రెండోసారి Filter=3 కనిపించడం గమనించండి. ఇది old stream resume కాలేదని, కొత్త stream మొదటి element నుంచి మొదలైందని నిరూపిస్తుంది. First terminal కి అవసరమైనంత processing మాత్రమే జరిగింది; all terminal కి పూర్తి traversal జరిగింది.\n\nSame compiler command recompile exit0 silent. Same java -cp run now prints Pipeline assembled, Filter=3, Filter=4, Map=4, First=IMG-4; then new trace Filter=3, Filter=4, Map=4, Filter=20, Map=20, Filter=10, Map=10, All=[IMG-4, IMG-20, IMG-10]. Actual exit0 plus assertion pass. BUG-022-A green step349. Notice two independent traversals; first evaluates two source items, second four. Map only called for matching elements. No intermediate result collection between filter/map in this trace.\n\nదీన్ని universal callback guarantee అనుకోవద్దు: stream implementation may optimize away ops (e.g. count on sized sources may skip mapping), stateful operations can buffer; use value results/test counts only for this explicit trace. FindFirst is terminal short circuit, toList consumes all. Now apply lifecycle-safe factory to actual surveys.\n\n```text\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java\n(No stdout/stderr)\nExit code: 0\n```\n\n```text\njava -cp build/stream-probe StreamReuseProbe\nPipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nFilter=3\nFilter=4\nMap=4\nFilter=20\nMap=20\nFilter=10\nMap=10\nAll=[IMG-4, IMG-20, IMG-10]\nExit code: 0\n```",
+    "qs": [
+      [
+        478,
+        "The pipeline consists of source, intermediate stages, and terminal operation. Filter/map can process elements one at a time until downstream findFirst has a result; stateful sorting may buffer matching elements. The trace shows no callbacks before the terminal, visits 3 and 4 for findFirst, then a fresh toList pipeline traverses all four. Optimizations may elide stages when the result permits."
+      ],
+      [
+        1652,
+        "Laziness means execution is deferred until a terminal, not that traversal is cheap. A terminal count generally needs the count of matching elements when a filter changes size; sized pipelines may optimize count and skip some callbacks. findFirst on sequential ordered filter/map can stop as soon as a value matches; it cannot replace count if an exact total is required. A preceding sorted stage can still require all matches."
+      ]
+    ],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/stream-probe StreamReuseProbe\nPipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nFilter=3\nFilter=4\nMap=4\nFilter=20\nMap=20\nFilter=10\nMap=10\nAll=[IMG-4, IMG-20, IMG-10]\nExit code: 0",
+    "verified": true,
+    "step": 349,
+    "day": 22,
+    "screen": "Bash / 02-reuse-fixed.sh",
+    "questions": [
+      {
+        "id": 478,
+        "code": "Q0478",
+        "question": "How does a Stream Pipeline work internally, particularly Intermediate and Terminal Operations?",
+        "answer": "The pipeline consists of source, intermediate stages, and terminal operation. Filter/map can process elements one at a time until downstream findFirst has a result; stateful sorting may buffer matching elements. The trace shows no callbacks before the terminal, visits 3 and 4 for findFirst, then a fresh toList pipeline traverses all four. Optimizations may elide stages when the result permits.",
+        "day": 22,
+        "step": 349,
+        "action": "D022-A06",
+        "status": "introduced",
+        "evidence": "career/day-022/setup/02-reuse-fixed.sh"
+      },
+      {
+        "id": 1652,
+        "code": "Q1652",
+        "question": "You use map(), filter() and count() on a Stream expecting Lazy Evaluation, but it is slow. Why, and how can findFirst() help?",
+        "answer": "Laziness means execution is deferred until a terminal, not that traversal is cheap. A terminal count generally needs the count of matching elements when a filter changes size; sized pipelines may optimize count and skip some callbacks. findFirst on sequential ordered filter/map can stop as soon as a value matches; it cannot replace count if an exact total is required. A preceding sorted stage can still require all matches.",
+        "day": 22,
+        "step": 349,
+        "action": "D022-A06",
+        "status": "introduced",
+        "evidence": "career/day-022/setup/02-reuse-fixed.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/stream-probe packaged/fixtures/streams/StreamReuseProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/stream-probe StreamReuseProbe",
+        "output": "Pipeline assembled\nFilter=3\nFilter=4\nMap=4\nFirst=IMG-4\nFilter=3\nFilter=4\nMap=4\nFilter=20\nMap=20\nFilter=10\nMap=10\nAll=[IMG-4, IMG-20, IMG-10]",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D022-A07": {
+    "time": "11:05",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "title": "Create a fresh validated matching stream from an immutable survey snapshot",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.Optional;\nimport java.util.function.Predicate;\nimport java.util.stream.Stream;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic final class SurveyStreamReview {\n    private SurveyStreamReview() {}\n\n    private static Stream<AcceptedSurvey> matchingPipeline(\n            List<AcceptedSurvey> source, Predicate<? super AcceptedSurvey> rule) {\n        if (source == null) throw new IllegalArgumentException(\"MISSING_STREAM_SOURCE\");\n        if (rule == null) throw new IllegalArgumentException(\"MISSING_STREAM_RULE\");\n        List<AcceptedSurvey> snapshot = List.copyOf(source);\n        return snapshot.stream().filter(rule);\n    }",
+    "te": "Production method కి ఇచ్చిన list caller తరువాత మార్చవచ్చు. అందుకే మొదట snapshot తీసుకుంటున్నాం. అయితే snapshot copy eager operation; దాని తర్వాత filter stage lazy. ఈ distinction తర్వాత performance గురించి ఆలోచించేటప్పుడు ఉపయోగపడుతుంది.\n\nProbe నుంచి production code కి move అవుదాం. SurveyStreamReview stateless utility, private constructor. Private method matchingPipeline accepts List<AcceptedSurvey> and Predicate<? super AcceptedSurvey> so existing rules or wider consumer work. Null source/rule stable error codes before building; List.copyOf(source) checks all null elements before even short-circuit callbacks. This preserves Day21 contract. \n```java\nList<AcceptedSurvey> snapshot = List.copyOf(source);\nreturn snapshot.stream().filter(rule);\n```\nCopy snapshot itself is eager: it visits/validates elements as needed before lazy stream stage. Stream filter compares each accepted object with composed predicate only when terminal demands it. Don't claim entirely lazy/no allocation. Lambda rule can still have side effects/throw; propagate failure. Each method call obtains fresh stream of captured list; private factory not storing stream. Sequential encounter order from List. Next add ranked stage and terminal.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 350,
+    "day": 22,
+    "screen": "IntelliJ IDEA / SurveyStreamReview.java",
+    "questions": []
+  },
+  "D022-A08": {
+    "time": "11:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "title": "Compose stateful sorting and materialize the complete ranked matching list",
+    "body": "    private static Stream<AcceptedSurvey> rankedPipeline(\n            List<AcceptedSurvey> source, Predicate<? super AcceptedSurvey> rule,\n            Comparator<? super AcceptedSurvey> order) {\n        if (order == null) throw new IllegalArgumentException(\"MISSING_STREAM_ORDER\");\n        return matchingPipeline(source, rule).sorted(order);\n    }\n\n    public static List<AcceptedSurvey> rankedMatches(\n            List<AcceptedSurvey> source, Predicate<? super AcceptedSurvey> rule,\n            Comparator<? super AcceptedSurvey> order) {\n        return rankedPipeline(source, rule, order).toList();\n    }",
+    "te": "Sorting intermediate అయినా అది ఒక్కో record వెంటనే output ఇవ్వగల map లాంటిది కాదు. ఏది highest అని నిర్ణయించడానికి ఇంకో record తర్వాత రావచ్చు. అందుకే అన్ని matching records చూసి rank ఏర్పాటు చేయాల్సి రావచ్చు.\n\nమనం Day20 లో already safe comparator policies create చేశాం; వాటినే sorted(order) కి ఇవ్వాలి. rankedPipeline validates null order, returns matchingPipeline(source,rule).sorted(order). Sorted is intermediate stateful operation: to determine globally ranked order needs relevant matched elements buffered, unlike simple filter/map. Ordered sequential stream stable for comparator ties. No need sort original list.\n\n```java\nreturn rankedPipeline(source, rule, order).toList();\n```\nPublic rankedMatches terminal toList returns unmodifiable encounter-ordered list, duplicate references retained, no list mutation. Stream.toList is JDK16+ (our runtime21); not same contract as Collectors.toList (no mutability guarantee there). Page.from uses full matching list so total correct. Null validation before callback. Traditional previous filter/sort implementations remain parity baseline; not claiming faster without benchmark. Next bounded ID projection.",
+    "qs": [
+      [
+        467,
+        "Java 8 Stream API enables declarative, composable operations on collections rather than manually writing traversal and accumulation. Existing predicates and comparators can be passed into filter and sorted, then materialized by a terminal. Intermediate stages are lazy; stateful operations may buffer. The survey stream ranked list matches the existing imperative implementation exactly."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 351,
+    "day": 22,
+    "screen": "IntelliJ IDEA / SurveyStreamReview.java",
+    "questions": [
+      {
+        "id": 467,
+        "code": "Q0467",
+        "question": "Can you explain how Java 8 Stream API enhances collection processing?",
+        "answer": "Java 8 Stream API enables declarative, composable operations on collections rather than manually writing traversal and accumulation. Existing predicates and comparators can be passed into filter and sorted, then materialized by a terminal. Intermediate stages are lazy; stateful operations may buffer. The survey stream ranked list matches the existing imperative implementation exactly.",
+        "day": 22,
+        "step": 351,
+        "action": "D022-A08",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java"
+      }
+    ]
+  },
+  "D022-A09": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "title": "Project globally ranked top IDs using limit and map",
+    "body": "    public static List<String> topIds(\n            List<AcceptedSurvey> source, Predicate<? super AcceptedSurvey> rule,\n            Comparator<? super AcceptedSurvey> order, int limit) {\n        if (limit < 0) throw new IllegalArgumentException(\"NEGATIVE_STREAM_LIMIT\");\n        return rankedPipeline(source, rule, order)\n                .limit(limit)\n                .map(AcceptedSurvey::getId)\n                .toList();\n    }",
+    "te": "Top preview లో ఒక చిన్న common mistake ఉంది: ముందుగా limit చేసి తర్వాత sort చేయడం. అది మొదటి కొద్ది records లోనే rank ఇస్తుంది. మనకు global top కావాలి కాబట్టి sort తరువాతే limit పెట్టాలి; map ద్వారా reviewer కి అవసరమైన ID మాత్రమే తీస్తాం.\n\nReviewer కి sometimes full objects అవసరం లేదు; top few IDs మాత్రమే. Limit must nonnegative, zero valid, negative code. \n```java\nreturn rankedPipeline(source, rule, order)\n        .limit(limit)\n        .map(AcceptedSurvey::getId)\n        .toList();\n```\nrankedPipeline already filter then sorted. Limit(n) short-circuit intermediate truncates stream after at most n elements; if n>matches, returns all. Sort before limit essential: initial [10,3,20] limit1 then sort would keep10, sorted then limit1 keeps20. Sorting stage can examine all matches before first ranked result; don't claim top-N algorithm. Method reference AcceptedSurvey::getId input object, output String; map transforms type, not mutation. After limit map only selected values in ordinary traversal; result List<String> read-only. This preview count is not page total. Complete ranked list above remains for paging. Next different first-match search.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 352,
+    "day": 22,
+    "screen": "IntelliJ IDEA / SurveyStreamReview.java",
+    "questions": []
+  },
+  "D022-A10": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "title": "Find the first encountered match using Optional and a short-circuit terminal",
+    "body": "    public static Optional<String> firstMatchingId(\n            List<AcceptedSurvey> source, Predicate<? super AcceptedSurvey> rule) {\n        return matchingPipeline(source, rule)\n                .map(AcceptedSurvey::getId)\n                .findFirst();\n    }\n}",
+    "te": "First match అంటే search order ప్రకారం దొరికిన మొదటి value. Highest rank అనేది comparison policy ప్రకారం ముందు value. ఈ రెండు requirements ని విడిగా methods చేయడం వల్ల caller తప్పు అర్థం చేసుకునే అవకాశం తగ్గుతుంది.\n\nHighest ranked match, first encountered match రెండూ same కావాల్సిన అవసరం లేదు. Original registry order starts SUR-1602 (10), next SUR-1601 (20). Matching first is SUR-1602 even though highest ranked SUR-1601. For first encounter no sort needed:\n```java\nreturn matchingPipeline(source, rule)\n        .map(AcceptedSurvey::getId)\n        .findFirst();\n```\nFindFirst short-circuit terminal returns Optional<String> container: present value or empty, not null result. Caller orElse(\"<none>\") fallback; don't call get blindly on empty. No matching ID means empty; accepted IDs valid non-null. On ordered source stops after first matching mapped value, but eager List.copyOf already validated snapshot including later nulls. No performance guarantee. This method separately creates stream; can call repeatedly without reuse bug. Next integrate all three operations.",
+    "qs": [
+      [
+        480,
+        "Optional<T> represents presence or absence of a non-null value in a return type. Stream.findFirst returns Optional<String> for the first matching projected ID, or Optional.empty when no match exists. The CLI uses orElse(\"<none>\") to handle absence explicitly; avoid unchecked get on an empty Optional. It is not a general replacement for every nullable field."
+      ],
+      [
+        482,
+        "Optional<T> represents presence or absence of a non-null value in a return type. Stream.findFirst returns Optional<String> for the first matching projected ID, or Optional.empty when no match exists. The CLI uses orElse(\"<none>\") to handle absence explicitly; avoid unchecked get on an empty Optional. It is not a general replacement for every nullable field."
+      ],
+      [
+        483,
+        "Optional<T> represents presence or absence of a non-null value in a return type. Stream.findFirst returns Optional<String> for the first matching projected ID, or Optional.empty when no match exists. The CLI uses orElse(\"<none>\") to handle absence explicitly; avoid unchecked get on an empty Optional. It is not a general replacement for every nullable field."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 353,
+    "day": 22,
+    "screen": "IntelliJ IDEA / SurveyStreamReview.java",
+    "questions": [
+      {
+        "id": 480,
+        "code": "Q0480",
+        "question": "What problem does the Optional class solve in Java 8?",
+        "answer": "Optional<T> represents presence or absence of a non-null value in a return type. Stream.findFirst returns Optional<String> for the first matching projected ID, or Optional.empty when no match exists. The CLI uses orElse(\"<none>\") to handle absence explicitly; avoid unchecked get on an empty Optional. It is not a general replacement for every nullable field.",
+        "day": 22,
+        "step": 353,
+        "action": "D022-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+        "answerGroup": 480
+      },
+      {
+        "id": 482,
+        "code": "Q0482",
+        "question": "Do you know Optional in Java?",
+        "answer": "Optional<T> represents presence or absence of a non-null value in a return type. Stream.findFirst returns Optional<String> for the first matching projected ID, or Optional.empty when no match exists. The CLI uses orElse(\"<none>\") to handle absence explicitly; avoid unchecked get on an empty Optional. It is not a general replacement for every nullable field.",
+        "day": 22,
+        "step": 353,
+        "action": "D022-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+        "answerGroup": 480
+      },
+      {
+        "id": 483,
+        "code": "Q0483",
+        "question": "Why was the Optional class introduced in Java?",
+        "answer": "Optional<T> represents presence or absence of a non-null value in a return type. Stream.findFirst returns Optional<String> for the first matching projected ID, or Optional.empty when no match exists. The CLI uses orElse(\"<none>\") to handle absence explicitly; avoid unchecked get on an empty Optional. It is not a general replacement for every nullable field.",
+        "day": 22,
+        "step": 353,
+        "action": "D022-A10",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+        "answerGroup": 480
+      }
+    ]
+  },
+  "D022-A11": {
+    "time": "13:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
+    "title": "Integrate stream ranking and existing page metadata with the real manifest",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport java.util.List;\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.SurveyFilters;\nimport com.atsj.survey.service.SurveyInventoryReport;\nimport com.atsj.survey.service.SurveyOrders;\nimport com.atsj.survey.service.SurveyRegistry;\nimport com.atsj.survey.service.SurveyStreamReview;\nimport com.atsj.survey.util.FilteredViews;\nimport com.atsj.survey.util.OrderedViews;\nimport com.atsj.survey.util.Page;\n\npublic final class StreamReviewDemo {\n    private static List<String> ids(List<AcceptedSurvey> surveys) {\n        return surveys.stream().map(AcceptedSurvey::getId).toList();\n    }\n\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 1) throw new IllegalArgumentException(\"Provide a manifest path\");\n        SurveyRegistry store = new SurveyRegistry();\n        new ManifestImporter(store).importFile(Path.of(args[0]));\n        List<AcceptedSurvey> original = store.snapshot();\n        Predicate<AcceptedSurvey> rule = SurveyFilters.minImages(4).and(SurveyFilters.minBytes(100L));\n        List<AcceptedSurvey> ranked = SurveyStreamReview.rankedMatches(original, rule, SurveyOrders.BY_IMAGES_DESC);\n        Page<AcceptedSurvey> first = Page.from(ranked, 0, 1);\n        Page<AcceptedSurvey> second = Page.from(ranked, first.getNextOffset(), 1);\n        System.out.println(\"Stream ranked IDs=\" + ids(ranked));\n        System.out.println(\"Page one=\" + ids(first.getItems()) + \" Total=\" + first.getTotal() + \" Next=\" + first.getNextOffset());\n        System.out.println(\"Page two=\" + ids(second.getItems()) + \" Has next=\" + second.hasNext());",
+    "te": "ఇక్కడ పాత Page<T> contract ని మళ్ళీ implement చేయడం లేదు. Stream result complete list గా materialize అయిన తర్వాత existing Page factory కి పంపుతున్నాం. Matching count ఆధారంగా next offset రావడంతో pagination behavior పాత విధంగానే ఉంటుంది.\n\nNew StreamReviewDemo existing importer/registry unchanged, one external manifest arg. Helper ids now uses surveys.stream().map(AcceptedSurvey::getId).toList instead of explicit loop; same value projection test. Snapshot original once; rule minImages(4).and(minBytes(100L)) exact previous day. Compute rankedMatches then Page.from(ranked,0,1), next from first.getNextOffset(). Actual fixture prediction first SUR-1601 then SUR-1602 Total=2, Next1, second false. \nఇక్కడ stream toList ద్వారా full matching list తీసుకోవడం intentional: page total needs all matches. Limit preview cannot be passed as full total. Prior Page and comparator remain intact, no duplicate code. Next print top/first and check parity.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 354,
+    "day": 22,
+    "screen": "IntelliJ IDEA / StreamReviewDemo.java",
+    "questions": []
+  },
+  "D022-A12": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
+    "title": "Contrast highest rank with first encounter and verify imperative parity",
+    "body": "        System.out.println(\"Top ID=\" + SurveyStreamReview.topIds(original, rule, SurveyOrders.BY_IMAGES_DESC, 1));\n        System.out.println(\"First encountered=\" + SurveyStreamReview.firstMatchingId(original, rule).orElse(\"<none>\"));\n        System.out.println(\"Missing match=\" + SurveyStreamReview.firstMatchingId(original, SurveyFilters.minImages(100)).orElse(\"<none>\"));\n        List<AcceptedSurvey> loopRanked = OrderedViews.sorted(FilteredViews.matching(original, rule), SurveyOrders.BY_IMAGES_DESC);\n        System.out.println(\"Loop parity=\" + ranked.equals(loopRanked));\n        System.out.println(\"Original IDs=\" + ids(store.snapshot()));\n        System.out.println(\"Registry unchanged=\" + original.equals(store.snapshot())\n                + \" Images=\" + new SurveyInventoryReport(store).totalImages());\n    }\n}",
+    "te": "Review output correct అనేది list లో values మరియు order రెండూ match అయితేనే తెలుస్తుంది. అందుకే పాత imperative chain తో result equality compare చేస్తున్నాం. Source list కూడా unchanged అని separate check పెడుతున్నాం; అది లేకుండా stream parity మాత్రమే సరిపోదు.\n\nTop ID preview sorted before limit1 → SUR-1601 predicted. First encountered rule → SUR-1602. No match minImages100 → Optional.empty, orElse fallback string <none> (not actual stored ID). Recompute loopRanked with existing FilteredViews.matching then OrderedViews.sorted; compare list value/order equals ranked. This is stronger than same size. Print original IDs and inventory sum37; registry unchanged expected. \nమనం pipeline version introduce చేస్తున్నాం కాబట్టి పాత API కన్నా better అని assume చేయకూడదు. Same contract and result prove first. Cleaner declarative chain useful, traditional loop may be clearer for complex control flow or measured hotspots. No speed benchmark. Next run actual reference.",
+    "qs": [
+      [
+        470,
+        "A traditional loop explicitly controls iteration, branching, and mutations or accumulation; a Stream expresses a sequence of transformations and a terminal result. The project keeps imperative FilteredViews and OrderedViews alongside the stream implementation and verifies exact output parity. Both can be readable; use the approach that makes required control flow and constraints clear."
+      ],
+      [
+        471,
+        "Prefer a plain loop where complex multi-step control flow, early exits with distinct reasons, ordered external side effects, checked exception handling, or debugging clarity makes a stream pipeline awkward. Simple filter, sort and map operations are suitable for streams. Do not assume one style always outperforms the other."
+      ],
+      [
+        1653,
+        "Neither is universally faster. A stream adds pipeline overhead but may short-circuit or optimize some stages; a loop may be cheaper for straightforward work. Stateful sorting, boxing, source shape, allocation, callback cost, warmup and hardware matter. Measure equivalent semantics with a proper benchmark, not one run. This project verifies output parity but makes no performance claim."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 355,
+    "day": 22,
+    "screen": "IntelliJ IDEA / StreamReviewDemo.java",
+    "questions": [
+      {
+        "id": 470,
+        "code": "Q0470",
+        "question": "What's the difference between writing code with traditional loops and with Stream API?",
+        "answer": "A traditional loop explicitly controls iteration, branching, and mutations or accumulation; a Stream expresses a sequence of transformations and a terminal result. The project keeps imperative FilteredViews and OrderedViews alongside the stream implementation and verifies exact output parity. Both can be readable; use the approach that makes required control flow and constraints clear.",
+        "day": 22,
+        "step": 355,
+        "action": "D022-A12",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java"
+      },
+      {
+        "id": 471,
+        "code": "Q0471",
+        "question": "In which scenarios would you avoid Streams and prefer a plain for loop?",
+        "answer": "Prefer a plain loop where complex multi-step control flow, early exits with distinct reasons, ordered external side effects, checked exception handling, or debugging clarity makes a stream pipeline awkward. Simple filter, sort and map operations are suitable for streams. Do not assume one style always outperforms the other.",
+        "day": 22,
+        "step": 355,
+        "action": "D022-A12",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java"
+      },
+      {
+        "id": 1653,
+        "code": "Q1653",
+        "question": "Which is faster: list.stream().filter().map().collect() or a traditional for loop?",
+        "answer": "Neither is universally faster. A stream adds pipeline overhead but may short-circuit or optimize some stages; a loop may be cheaper for straightforward work. Stateful sorting, boxing, source shape, allocation, callback cost, warmup and hardware matter. Measure equivalent semantics with a proper benchmark, not one run. This project verifies output parity but makes no performance claim.",
+        "day": 22,
+        "step": 355,
+        "action": "D022-A12",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java"
+      }
+    ]
+  },
+  "D022-A13": {
+    "time": "14:20",
+    "app": "Bash",
+    "domain": "Stream verification",
+    "path": "career/day-022/setup/03-stream-demo.sh",
+    "title": "Execute full stream review and inspect first, top and parity outputs",
+    "body": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\njava -cp build/packaged/main com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv",
+    "te": "Actual manifest result లో SUR-1602 ముందుగా encounter అవుతుంది, కానీ SUR-1601 వద్ద images ఎక్కువ. Terminal లో first encounter మరియు top ID వేర్వేరుగా రావడం మన రెండు APIs యొక్క purpose ని స్పష్టంగా చూపిస్తోంది.\n\nMake compile cleans build and compiles JDK module; actual41 production,11 test,45 historical sources exit0. Java -cp build/packaged/main com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv selects FQCN, final arg external TSV. Actual ranked [SUR-1601,SUR-1602], Page one SUR-1601 Total=2 Next=1, Page two SUR-1602 Has next=false. Top ID SUR-1601, First encountered SUR-1602, Missing match=<none>, Loop parity=true, Original IDs unchanged, Registry unchanged=true Images=37, exit0.\n\nమన prediction match అయ్యింది. First vs top difference is intentional behavior, not bug. Lazy stream stage execution already proved by probe; this integration proves same actual data contract. Need separate tests on duplicates, ties, nulls, limits and callback count. Next create assertions.\n\n```text\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 41 packaged production sources\nCompiling 11 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n```\n\n```text\njava -cp build/packaged/main com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```",
+    "qs": [
+      [
+        479,
+        "The reference project uses sequential Stream API to produce a ranked review of accepted aerial surveys, project top IDs and return the first matching ID via Optional. It reuses existing Predicate and Comparator rules, checks exact loop parity and preserves original registry order and values. Describe this as reference project evidence and independently reproduce it before claiming personal experience."
+      ]
+    ],
+    "result": "[Verified reference]\nmake compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 41 packaged production sources\nCompiling 11 packaged test sources\nCompiling 45 historical sources\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0",
+    "verified": true,
+    "step": 356,
+    "day": 22,
+    "screen": "Bash / 03-stream-demo.sh",
+    "questions": [
+      {
+        "id": 479,
+        "code": "Q0479",
+        "question": "Have you worked on Stream APIs?",
+        "answer": "The reference project uses sequential Stream API to produce a ranked review of accepted aerial surveys, project top IDs and return the first matching ID via Optional. It reuses existing Predicate and Comparator rules, checks exact loop parity and preserves original registry order and values. Describe this as reference project evidence and independently reproduce it before claiming personal experience.",
+        "day": 22,
+        "step": 356,
+        "action": "D022-A13",
+        "status": "introduced",
+        "evidence": "career/day-022/setup/03-stream-demo.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "make compile JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 41 packaged production sources\nCompiling 11 packaged test sources\nCompiling 45 historical sources",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Stream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D022-A14": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
+    "title": "Test stable sorted results, immutable projections and limit boundaries",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Comparator;\nimport java.util.List;\nimport java.util.Optional;\nimport java.util.function.Predicate;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.util.FilteredViews;\nimport com.atsj.survey.util.OrderedViews;\nimport com.atsj.survey.util.Page;\n\npublic final class SurveyStreamReviewTest {\n    private static int passed;\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n\n    private static void invalid(Runnable call, String code) {\n        try {\n            call.run();\n            throw new AssertionError(\"Expected \" + code);\n        } catch (IllegalArgumentException e) {\n            check(code.equals(e.getMessage()), code);\n        }\n    }\n\n    private static AcceptedSurvey survey(String id, int count, long bytes) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, bytes, 0, 0));\n    }\n\n    public static void main(String[] args) throws Exception {\n        AcceptedSurvey low = survey(\"L\", 3, 30);\n        AcceptedSurvey a = survey(\"A\", 10, 100);\n        AcceptedSurvey b = survey(\"B\", 20, 200);\n        AcceptedSurvey c = survey(\"C\", 10, 400);\n        List<AcceptedSurvey> source = new ArrayList<>(List.of(a, low, b, c, a));\n        Predicate<AcceptedSurvey> rule = SurveyFilters.minImages(4);\n        List<AcceptedSurvey> ranked = SurveyStreamReview.rankedMatches(source, rule, SurveyOrders.BY_IMAGES_DESC);\n        check(ranked.equals(List.of(b, a, a, c)), \"global filter-sort and duplicate preservation\");\n        check(ranked.equals(OrderedViews.sorted(FilteredViews.matching(source, rule), SurveyOrders.BY_IMAGES_DESC)), \"stream and loop parity\");\n        check(source.equals(List.of(a, low, b, c, a)), \"source unchanged\");\n        try {\n            ranked.clear();\n            throw new AssertionError(\"Expected unmodifiable result\");\n        } catch (UnsupportedOperationException e) {\n            check(true, \"unmodifiable stream list\");\n        }\n        source.set(0, low);\n        check(ranked.equals(List.of(b, a, a, c)), \"result unaffected by later source replacement\");\n        source.set(0, a);\n        check(SurveyStreamReview.topIds(source, rule, SurveyOrders.BY_IMAGES_DESC, 2).equals(List.of(\"B\", \"A\")), \"sort before limit and map ID\");\n        check(SurveyStreamReview.topIds(source, rule, SurveyOrders.BY_IMAGES_DESC, 0).isEmpty(), \"zero preview limit\");\n        check(SurveyStreamReview.topIds(source, rule, SurveyOrders.BY_IMAGES_DESC, 99).equals(List.of(\"B\", \"A\", \"A\", \"C\")), \"oversized preview retains all matches\");\n        check(SurveyStreamReview.topIds(source, rule, SurveyOrders.BY_BYTES_DESC, 1).equals(List.of(\"C\")), \"alternate byte ranking\");\n        Comparator<Object> tied = (left, right) -> 0;\n        Predicate<Object> all = value -> true;\n        check(SurveyStreamReview.rankedMatches(source, all, tied).equals(source), \"consumer variance and stable equal keys\");\n        check(SurveyStreamReview.rankedMatches(List.of(), rule, SurveyOrders.BY_IMAGES_DESC).isEmpty(), \"empty ranked source\");\n        check(SurveyStreamReview.topIds(source, SurveyFilters.minImages(100), SurveyOrders.BY_IMAGES_DESC, 3).isEmpty(), \"empty preview\");\n        check(SurveyStreamReview.firstMatchingId(source, rule).equals(Optional.of(\"A\")), \"first encounter not highest ranked\");\n        check(SurveyStreamReview.firstMatchingId(source, SurveyFilters.minImages(100)).isEmpty(), \"no match Optional empty\");\n        check(SurveyStreamReview.firstMatchingId(List.of(), rule).orElse(\"<none>\").equals(\"<none>\"), \"empty source fallback\");",
+    "te": "Small test fixtures లో ties, duplicates, different metric order, empty inputs అన్నీ intentionally ఉంచాం. ఒక comparator రెండు values equal అని return చేసినా రెండూ result లో ఉండాలి. Stream.sorted ordered stream లో stable గా ఉండటం ఈ checks ద్వారా verify అవుతుంది.\n\nTest helper check boolean label; failure AssertionError, passing increment. Source [A10,L3,B20,C10,A10] with minImages4: ranked B,A,A,C (A and C count tie ID ascending). Duplicate A retained. Check stream vs imperative exact equals, source unchanged. Returned list clear throws UnsupportedOperationException; later source.set does not change ranked result. \nTopIds limit2 B,A; zero empty (don't assert needed callback traversal), oversized99 all B,A,A,C; alternate byte ranking C (400), not image B(20). Comparator<Object> all tied and Predicate<Object> accepts all demonstrate consumer variance and stable ordered sort. Empty source/empty matches valid. First matching source A, highest B different; absent Optional.empty, empty fallback. Single source immutable values; no deep copy promise. Next verify actual short circuit, validation and integration.\n\nఅలాగే result list నుంచి items remove చేయలేమని exception test ద్వారా చూపిస్తున్నాం. Source లో ఒక entry replace చేసినా అప్పటికే materialize అయిన result మారకూడదు.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 357,
+    "day": 22,
+    "screen": "IntelliJ IDEA / SurveyStreamReviewTest.java",
+    "questions": []
+  },
+  "D022-A15": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Stream verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
+    "title": "Verify short circuit, validation, map examples and real manifest pagination",
+    "body": "        List<String> visited = new ArrayList<>();\n        Optional<String> first = SurveyStreamReview.firstMatchingId(List.of(low, a, b), s -> {\n            visited.add(s.getId());\n            return rule.test(s);\n        });\n        check(first.equals(Optional.of(\"A\")) && visited.equals(List.of(\"L\", \"A\")), \"findFirst short-circuits before later element\");\n        check(SurveyStreamReview.firstMatchingId(source, rule).equals(SurveyStreamReview.firstMatchingId(source, rule)), \"independent fresh pipelines\");\n\n        invalid(() -> SurveyStreamReview.rankedMatches(null, rule, SurveyOrders.BY_IMAGES_DESC), \"MISSING_STREAM_SOURCE\");\n        invalid(() -> SurveyStreamReview.rankedMatches(source, null, SurveyOrders.BY_IMAGES_DESC), \"MISSING_STREAM_RULE\");\n        invalid(() -> SurveyStreamReview.rankedMatches(source, rule, null), \"MISSING_STREAM_ORDER\");\n        invalid(() -> SurveyStreamReview.topIds(source, rule, SurveyOrders.BY_IMAGES_DESC, -1), \"NEGATIVE_STREAM_LIMIT\");\n        visited.clear();\n        try {\n            SurveyStreamReview.firstMatchingId(Arrays.asList(a, null), s -> {\n                visited.add(s.getId());\n                return true;\n            });\n            throw new AssertionError(\"Expected null element\");\n        } catch (NullPointerException e) {\n            check(visited.isEmpty(), \"snapshot rejects null before short circuit\");\n        }\n        IllegalStateException cause = new IllegalStateException(\"CALLBACK_FAILED\");\n        try {\n            SurveyStreamReview.rankedMatches(source, s -> { throw cause; }, SurveyOrders.BY_IMAGES_DESC);\n            throw new AssertionError(\"Expected callback failure\");\n        } catch (IllegalStateException e) {\n            check(e == cause, \"callback failure propagates\");\n        }\n        List<Integer> numbers = List.of(3, 1, 4, 2, 5);\n        check(numbers.stream().filter(n -> n % 2 == 0).map(n -> n * 2).toList().equals(List.of(8, 4)), \"filter even then double\");\n        check(numbers.stream().sorted().toList().equals(List.of(1, 2, 3, 4, 5)), \"natural ascending stream sort\");\n        check(numbers.stream().sorted(Comparator.reverseOrder()).limit(3).toList().equals(List.of(5, 4, 3)), \"descending top three\");\n\n        SurveyRegistry store = new SurveyRegistry();\n        new ManifestImporter(store).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        List<AcceptedSurvey> original = store.snapshot();\n        Predicate<AcceptedSurvey> both = rule.and(SurveyFilters.minBytes(100L));\n        List<AcceptedSurvey> realRanked = SurveyStreamReview.rankedMatches(original, both, SurveyOrders.BY_IMAGES_DESC);\n        check(realRanked.equals(OrderedViews.sorted(FilteredViews.matching(original, both), SurveyOrders.BY_IMAGES_DESC)), \"actual manifest loop parity\");\n        Page<AcceptedSurvey> page = Page.from(realRanked, 0, 1);\n        check(page.getItems().get(0).getId().equals(\"SUR-1601\") && page.getTotal() == 2 && page.hasNext(), \"actual ranked page total\");\n        Page<AcceptedSurvey> rest = Page.from(realRanked, page.getNextOffset(), 1);\n        check(rest.getItems().get(0).getId().equals(\"SUR-1602\") && !rest.hasNext(), \"actual second page\");\n        check(SurveyStreamReview.topIds(original, both, SurveyOrders.BY_IMAGES_DESC, 1).equals(List.of(\"SUR-1601\")), \"actual top ID projection\");\n        check(SurveyStreamReview.firstMatchingId(original, both).equals(Optional.of(\"SUR-1602\")), \"actual first matching ID\");\n        check(SurveyStreamReview.topIds(original, SurveyFilters.idStartsWith(\"SUR-తెల\"), SurveyOrders.BY_IMAGES_DESC, 2).equals(List.of(\"SUR-తెలుగు\")), \"actual Unicode ID projection\");\n        check(Page.from(SurveyStreamReview.rankedMatches(original, SurveyFilters.minImages(100), SurveyOrders.BY_IMAGES_DESC), 0, 1).getTotal() == 0, \"actual empty ranked page\");\n        check(original.equals(store.snapshot()) && store.size() == 4 && new SurveyInventoryReport(store).totalImages() == 37L, \"registry unchanged\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Visited list test లో B record ఎప్పుడూ predicate కి రాకపోవడం గమనించండి. L fail, A pass అయిన వెంటనే findFirst result తిరిగి ఇచ్చింది. అయితే snapshot null validation మాత్రం ముందే జరిగింది; ఈ రెండు behaviors కి separate tests ఉన్నాయి.\n\nList of visited IDs tracks explicit test predicate; firstMatchingId over [L,A,B] visits L,A (L fails, A true) not B. Result Optional.of(\"A\"). Repeated independent calls same result: fresh pipe. Validate missing source/rule/order, negative limit; Arrays.asList(a,null) snapshot rejects before any callback even though a could match first. Thrown IllegalStateException exact object propagates. \nNumber practice [3,1,4,2,5]: filter even 4,2; map n*2 → [8,4], natural ascending [1,2,3,4,5], reverse sorted then limit3 [5,4,3]. Modulo %2==0 check. These tests teach filter vs map and order. \nReal manifest parity, page totals, top vs first ID, Unicode prefix output, empty page and unchanged registry4/37. 34 checks. Expected validation errors not defects. Important: no parallel guarantee or benchmark, snapshots shallow. Next register suite.",
+    "qs": [
+      [
+        794,
+        "For Integer values use numbers.stream().filter(n -> n % 2 == 0).map(n -> n * 2).toList(). The filter keeps even numbers; map doubles each retained value and toList materializes the ordered result. The test uses [3,1,4,2,5] and returns [8,4]. For a primitive int array use Arrays.stream(array) and boxed() before toList if List<Integer> is needed."
+      ],
+      [
+        776,
+        "For List<Integer> use numbers.stream().sorted().toList() for ascending and numbers.stream().sorted(Comparator.reverseOrder()).toList() for descending. Use a fresh stream for each terminal; source remains unchanged, ties retained. For object arrays use Arrays.stream(array); for int[] use Arrays.stream(array).boxed() for a reverse-order comparator. The test verifies natural and descending sorted results."
+      ],
+      [
+        780,
+        "For a list of numbers, use numbers.stream().sorted(Comparator.reverseOrder()).limit(3).toList(). Sort before limit to get the globally highest three, retain duplicates unless distinct values are explicitly requested. If fewer than three values exist, return all available values. The practice input [3,1,4,2,5] returns [5,4,3]."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 358,
+    "day": 22,
+    "screen": "IntelliJ IDEA / SurveyStreamReviewTest.java",
+    "questions": [
+      {
+        "id": 794,
+        "code": "Q0794",
+        "question": "Given an Array of Numbers, filter the Even Numbers, double them, and collect the result into a List using Stream API.",
+        "answer": "For Integer values use numbers.stream().filter(n -> n % 2 == 0).map(n -> n * 2).toList(). The filter keeps even numbers; map doubles each retained value and toList materializes the ordered result. The test uses [3,1,4,2,5] and returns [8,4]. For a primitive int array use Arrays.stream(array) and boxed() before toList if List<Integer> is needed.",
+        "day": 22,
+        "step": 358,
+        "action": "D022-A15",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java"
+      },
+      {
+        "id": 776,
+        "code": "Q0776",
+        "question": "You are given an array or ArrayList. Sort it in both ascending and descending order using Stream API.",
+        "answer": "For List<Integer> use numbers.stream().sorted().toList() for ascending and numbers.stream().sorted(Comparator.reverseOrder()).toList() for descending. Use a fresh stream for each terminal; source remains unchanged, ties retained. For object arrays use Arrays.stream(array); for int[] use Arrays.stream(array).boxed() for a reverse-order comparator. The test verifies natural and descending sorted results.",
+        "day": 22,
+        "step": 358,
+        "action": "D022-A15",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java"
+      },
+      {
+        "id": 780,
+        "code": "Q0780",
+        "question": "Given a List of Numbers, find the Top Three Highest Numbers using Stream API.",
+        "answer": "For a list of numbers, use numbers.stream().sorted(Comparator.reverseOrder()).limit(3).toList(). Sort before limit to get the globally highest three, retain duplicates unless distinct values are explicitly requested. If fewer than three values exist, return all available values. The practice input [3,1,4,2,5] returns [5,4,3].",
+        "day": 22,
+        "step": 358,
+        "action": "D022-A15",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java"
+      }
+    ]
+  },
+  "D022-A16": {
+    "time": "15:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register stream review assertions in repeatable test gate",
+    "body": "# Day 022 — stream review and lifecycle regression main.\nPACKAGED_TESTS += com.atsj.survey.service.SurveyStreamReviewTest",
+    "te": "కొత్త feature కి test registration లేకపోతే తర్వాతి package build లో test source compile అయినా assertions execute కాకపోవచ్చు. Existing configured main list కి append చేసి ప్రతి full build లో కొత్త behavior verify అయ్యేలా చేస్తున్నాం.\n\nNew Java test compile అయిందని test automatically run అవుతుంది అనుకోవద్దు. Makefile explicit main list append:\n```makefile\nPACKAGED_TESTS += com.atsj.survey.service.SurveyStreamReviewTest\n```\n+= preserves prior entries. Compile wildcard test source; test-packaged recipe loops configured classnames with main/test classpath, exits on failure. Package depends on both historical/packaged suites. Isolated StreamReuseProbe fixture excluded. Default CLI and prior Java source unchanged. Next focused check first to isolate regressions, then complete build.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 359,
+    "day": 22,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D022-A17": {
+    "time": "15:35",
+    "app": "Bash",
+    "domain": "Stream verification",
+    "path": "career/day-022/setup/04-stream-tests.sh",
+    "title": "Execute all 34 new stream assertions",
+    "body": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyStreamReviewTest",
+    "te": "ప్రతి PASS label ని requirement తో connect చేయండి. ఉదాహరణకి sort before limit check fail అయితే ranking policy placement తప్పిందని తెలుస్తుంది; Unicode projection fail అయితే exact ID handling సమస్య. Focused run వల్ల debugging scope చిన్నదవుతుంది.\n\n`java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyStreamReviewTest`. Linux colon classpath joins normal main and test output trees. Fully qualified class selects assertion main. Actual 34 PASS checks includes parity, stable duplicate preservation, source immutability, rank before limit, zero/oversized preview, alternate comparator, Optional missing, visited short circuit, fresh pipelines, null before callbacks, callback failure, even map and sorting, actual pagination and Unicode. 34 checks passed, exit0.\n \nFocused run success doesn't prove previous features still good. 34 unique new checks not count repetitions. Next full clean gate with 313 previous cases.\n\n```text\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyStreamReviewTest\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyStreamReviewTest\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 360,
+    "day": 22,
+    "screen": "Bash / 04-stream-tests.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyStreamReviewTest",
+        "output": "PASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D022-A18": {
+    "time": "15:50",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-022/setup/05-package-regression.sh",
+    "title": "Run clean stream-enhanced full regression and package",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "Clean regression లో previous days యొక్క checks కూడా కొత్త వాటితో పాటు run అవుతాయి. మన source update పాత filters లేదా comparators ని break చేయలేదని నిర్ధారణ కావాలి. ఒక test failure కూడా ఉంటే packaging target complete కాకూడదు.\n\nMake package runs dependencies test-packaged and historical after clean compile. JAVAC and JAR overrides JDK module launchers, since standalone tools absent. Actual41 production,11 test,45 historical. 313 prior +34 =347 assertions in18 assertion-test mains, separate parser probe. All configured entry points completed successfully, archive created build/dist/atsj-manifest.jar, exit0.\n \nClean removes generated build only, avoids stale probe classes. Archive command --main-class retains ManifestImportDemo, -C build/packaged/main . only production files. Full gate proof; next actual launch all relevant entry points and inspect exact class set.\n\n```text\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 41 packaged production sources\nCompiling 11 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 41 packaged production sources\nCompiling 11 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 361,
+    "day": 22,
+    "screen": "Bash / 05-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 41 packaged production sources\nCompiling 11 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D022-A19": {
+    "time": "16:10",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-022/setup/06-artifact-launch.sh",
+    "title": "Verify original and three review commands from production JAR",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "ఇప్పుడు source classes తో పని చేసిందని మాత్రమే కాదు, generated archive నుంచీ same behavior పనిచేస్తోందా చూడాలి. పాత default main untouched; కొత్త stream CLI ని classpath ద్వారా explicitly select చేస్తాం. Test fixtures archive లోకి accidentally వెళ్లకుండా exact class contents compare చేస్తున్నాం.\n\nJava -jar uses Main-Class; actual original 11 attempted,4 accepted,7 rejected, registry4/37. Java -cp JAR selects explicit FQCN OrderedReviewDemo, FilteredReviewDemo, StreamReviewDemo; all actual outputs retained and exit0. New stream output top/first distinction, loop parity true and unchanged registry. Old commands unchanged.\n \nSh ../day-018/setup/11-verify-archive.sh verifies nonempty artifact, manifest main, exact production class set42 (40+2), no extra non-class payload; exit0. No test/probe shipped. This is local executable reference, not production deployment. Native Windows/IntelliJ execution not verified. Next independent practice.\n\n```text\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```\n\n```text\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n```\n\n```text\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 42\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0\n```",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 42\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 362,
+    "day": 22,
+    "screen": "Bash / 06-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Stream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 42\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make 4.4.1 / OpenJDK 21.0.13.1 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D022-A20": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Stream design",
+    "path": "career/day-022/02-practice.md",
+    "title": "Independently exercise stream lifecycle, transformations and search",
+    "body": "# Independent practice\n1. Build a Stream from your own list, then add filter and map callbacks with temporary trace prints. Predict whether any callback runs before a terminal. Execute findFirst and toList on distinct pipelines; compare visited values.\n2. In a disposable copy reproduce the reuse error, restore a fresh pipeline, explain compilation versus runtime failure. Do not catch and suppress the misuse.\n3. Compare sorted().limit(n) against limit(n).sorted() using a smaller initial item followed by larger items. Predict top three, verify zero and oversized limits. Filter even values and double them using map.\n4. Apply the domain predicates and comparator to a fresh snapshot; compare stream/loop output and matching page total. Test no match (Optional.empty), source immutability and exact Unicode ID projection.\n5. Run focused and complete package tests; verify previous and current JAR outputs. Record independent evidence before checking skills.",
+    "te": "మీరు స్వయంగా stream reuse problem reproduce చేసి fix చేస్తే concept ఎక్కువ కాలం గుర్తుంటుంది. Result మాత్రమే కాకుండా callback trace క్రమాన్ని predict చేయండి. Source values change కాలేదని కూడా check చేయడం engineering habit.\n\nమీ own list తో ముందుగా predict చేయండి: pipeline assembly సమయంలో callback prints వస్తాయా? findFirst ఎంత వరకు traverse చేస్తుంది? Same stream reuse deliberately fail in disposable copy; fresh pipeline fix and compare output. Sorted then limit versus limit then sorted, use lower first and larger later. Filter even and double via map. \nDomain snapshot stream/loop parity, top IDs, first encountered empty fallback, matching page total and source unchanged check చేయండి. Don't use peek as required business effect or claim count proves all map callbacks; optimizations possible. Run focused/full package; record own results and assess competence after independently reproducing. No automatic skill mastery.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 363,
+    "day": 22,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D022-A21": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Stream design",
+    "path": "career/day-022/03-handover.md",
+    "title": "Handover stream review and prepare primitive stream reductions",
+    "body": "# Day 022 handover\n- Sequential Stream source, intermediate filter/map/sorted/limit and terminal toList/findFirst; one terminal consumption per pipeline, fresh stream from snapshot for another result.\n- Isolated reuse probe fails with actual IllegalStateException after findFirst; corrected fresh pipeline succeeds and traces lazy short-circuit traversal.\n- SurveyStreamReview reuses existing predicates and comparators, retains unmodifiable ordered matches for Page, top ID preview, Optional first encounter and exact Unicode output. No database, parallel or performance guarantee.\n- Actual mixed manifest stream/loop parity true, ranked IDs SUR-1601 then SUR-1602, total 2, top SUR-1601 vs first encounter SUR-1602, no match fallback, unchanged registry4 and37 images.\n- 34 new checks, 347 total assertions plus separate parser probe. Four JAR entry points and exact42 production classes verified. M07 already verified, evidence deepened.\n- Next: primitive streams and numeric reductions (mapToInt/mapToLong, count, sum, min/max and overflow-aware aggregation). Learner assessment pending.",
+    "te": "ఈ lesson లో Stream API ఎందుకు ఉపయోగపడుతుందో actual survey review ద్వారా చూశాం. తర్వాత numerical reports కి అన్ని matches count, total images, total bytes వంటి reductions అవసరం. అదే pipeline ని reuse చేస్తూ primitive stream types, aggregation boundaries నేర్చుకుందాం.\n\nఇవాళ source → intermediate stages → terminal execution, filter vs map type, stateful sort vs short-circuit limit/findFirst, one-use lifecycle. Real stream reuse runtime error corrected fresh pipeline, actual lazy trace. Stream API review preserves loop parity, top vs encounter first, unmodifiable result, Page total2, Unicode, registry4/37. 34 new/347 total assertions, separate parser probe, four JAR launches and exact42 classes. \nM07 evidence deepened, seven milestones unchanged. Next Day23 primitive streams and numeric reductions: mapToInt/mapToLong, count/sum/min/max and overflow-aware aggregation. Do not repeat predicate or comparator basics; reuse existing pipeline. Learner self-assessment pending.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 364,
+    "day": 22,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

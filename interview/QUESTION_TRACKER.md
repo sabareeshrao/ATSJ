@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 193 introduced, 2115 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 211 introduced, 2097 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -322,3 +322,26 @@ Shared answer: Q2099/Q2100.
 | Q0096 | What is the difference between final, Effectively Final and Immutable? | 330 | Introduced; practice pending |
 | Q0442 | Comparable has one abstract method. Why is Comparable not a Functional Interface? | 335 | Introduced; practice pending |
 | Q0443 | Why is Comparable not considered a Functional Interface even though it has one abstract method? | 335 | Introduced; practice pending |
+
+## Day 022
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0458 | What are Java Streams? | 344 | Introduced; practice pending |
+| Q0462 | What is the difference between filter and map functions of Stream API? | 345 | Introduced; practice pending |
+| Q0466 | How would you use Streams to filter and map a collection of objects? | 345 | Introduced; practice pending |
+| Q0463 | Do you know about intermediate and terminal operations in Streams? | 346 | Introduced; practice pending |
+| Q0468 | What is the difference between Intermediate and Terminal Operations in Stream API? | 346 | Introduced; practice pending |
+| Q0478 | How does a Stream Pipeline work internally, particularly Intermediate and Terminal Operations? | 349 | Introduced; practice pending |
+| Q1652 | You use map(), filter() and count() on a Stream expecting Lazy Evaluation, but it is slow. Why, and how can findFirst() help? | 349 | Introduced; practice pending |
+| Q0467 | Can you explain how Java 8 Stream API enhances collection processing? | 351 | Introduced; practice pending |
+| Q0480 | What problem does the Optional class solve in Java 8? | 353 | Introduced; practice pending |
+| Q0482 | Do you know Optional in Java? | 353 | Introduced; practice pending |
+| Q0483 | Why was the Optional class introduced in Java? | 353 | Introduced; practice pending |
+| Q0470 | What's the difference between writing code with traditional loops and with Stream API? | 355 | Introduced; practice pending |
+| Q0471 | In which scenarios would you avoid Streams and prefer a plain for loop? | 355 | Introduced; practice pending |
+| Q1653 | Which is faster: list.stream().filter().map().collect() or a traditional for loop? | 355 | Introduced; practice pending |
+| Q0479 | Have you worked on Stream APIs? | 356 | Introduced; practice pending |
+| Q0776 | You are given an array or ArrayList. Sort it in both ascending and descending order using Stream API. | 358 | Introduced; practice pending |
+| Q0780 | Given a List of Numbers, find the Top Three Highest Numbers using Stream API. | 358 | Introduced; practice pending |
+| Q0794 | Given an Array of Numbers, filter the Even Numbers, double them, and collect the result into a List using Stream API. | 358 | Introduced; practice pending |

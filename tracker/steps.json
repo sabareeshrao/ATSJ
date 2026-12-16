@@ -3085,5 +3085,194 @@
     "day": 21,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define a sequential stream review without replacing prior APIs",
+    "step": 344,
+    "path": "career/day-022/01-contract.md",
+    "day": 22,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build lazy filter and map stages over a list source",
+    "step": 345,
+    "path": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+    "day": 22,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create an initial pipeline with two terminal operations on one stream",
+    "step": 346,
+    "path": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+    "day": 22,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute lazy short-circuit trace and reproduce consumed-stream failure",
+    "step": 347,
+    "path": "career/day-022/setup/01-reuse-fail.sh",
+    "day": 22,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct the second terminal operation by obtaining a fresh pipeline",
+    "step": 348,
+    "path": "career/project/packaged/fixtures/streams/StreamReuseProbe.java",
+    "day": 22,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify fresh pipeline execution and complete lazy traversal trace",
+    "step": 349,
+    "path": "career/day-022/setup/02-reuse-fixed.sh",
+    "day": 22,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a fresh validated matching stream from an immutable survey snapshot",
+    "step": 350,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "day": 22,
+    "time": "11:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compose stateful sorting and materialize the complete ranked matching list",
+    "step": 351,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "day": 22,
+    "time": "11:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Project globally ranked top IDs using limit and map",
+    "step": 352,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "day": 22,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Find the first encountered match using Optional and a short-circuit terminal",
+    "step": 353,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyStreamReview.java",
+    "day": 22,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate stream ranking and existing page metadata with the real manifest",
+    "step": 354,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
+    "day": 22,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Contrast highest rank with first encounter and verify imperative parity",
+    "step": 355,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/StreamReviewDemo.java",
+    "day": 22,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute full stream review and inspect first, top and parity outputs",
+    "step": 356,
+    "path": "career/day-022/setup/03-stream-demo.sh",
+    "day": 22,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test stable sorted results, immutable projections and limit boundaries",
+    "step": 357,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
+    "day": 22,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify short circuit, validation, map examples and real manifest pagination",
+    "step": 358,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyStreamReviewTest.java",
+    "day": 22,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register stream review assertions in repeatable test gate",
+    "step": 359,
+    "path": "career/project/Makefile",
+    "day": 22,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute all 34 new stream assertions",
+    "step": 360,
+    "path": "career/day-022/setup/04-stream-tests.sh",
+    "day": 22,
+    "time": "15:35",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean stream-enhanced full regression and package",
+    "step": 361,
+    "path": "career/day-022/setup/05-package-regression.sh",
+    "day": 22,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify original and three review commands from production JAR",
+    "step": 362,
+    "path": "career/day-022/setup/06-artifact-launch.sh",
+    "day": 22,
+    "time": "16:10",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Independently exercise stream lifecycle, transformations and search",
+    "step": 363,
+    "path": "career/day-022/02-practice.md",
+    "day": 22,
+    "time": "16:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover stream review and prepare primitive stream reductions",
+    "step": 364,
+    "path": "career/day-022/03-handover.md",
+    "day": 22,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

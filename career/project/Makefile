@@ -68,3 +68,6 @@ PACKAGED_TESTS += com.atsj.survey.service.OrderedViewsTest
 
 # Day 021 — functional filter and composition regression main.
 PACKAGED_TESTS += com.atsj.survey.service.FilteredViewsTest
+
+# Day 022 — stream review and lifecycle regression main.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyStreamReviewTest
