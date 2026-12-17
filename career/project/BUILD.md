@@ -43,3 +43,7 @@ sh ../day-066/setup/config-acceptance.sh
 ```
 
 The property takes precedence; present values must be 1–4. Invalid selected config exits 2 before composition or file access. See [startup contract](../day-066/01-contract.md) and [composition ownership](../day-066/02-composition.md).
+
+## Day 67 — conditional application request and result
+
+The plain Java session exposes `execute(new ManifestIntakeRequest(path, expectedVersion))` for a trusted local Path. The CLI uses the same application result; its previous process contract remains unchanged. The trusted receipt API remains available for internal diagnosis. See [request contract](../day-067/01-contract.md), [result policy](../day-067/02-result-policy.md) and [focused test](../day-067/setup/focused-regression.sh).

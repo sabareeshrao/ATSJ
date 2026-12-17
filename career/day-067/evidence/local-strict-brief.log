@@ -1,0 +1,10 @@
+Compiling 135 packaged production sources
+Compiling 52 packaged test sources
+Compiling 45 historical sources
+All configured test entry points completed successfully.
+Packaged build/dist/atsj-manifest.jar
+Executed mains=60; assertion-reporting mains=59; checks=2005
+Strict JUnit test compilation: exit 0 (no warnings)
+[        54 tests found           ]
+[        54 tests successful      ]
+[         0 tests failed          ]

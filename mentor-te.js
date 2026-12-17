@@ -1307,7 +1307,35 @@ window.TRANSCRIPT_MENTOR_TE={
     "D066-A22": "With configuration absent, all twelve isolated JVM scenarios preserve the previous receipt and exit policy, including late rejection, stale empty and fresh local state.",
     "D066-A23": "The tested slice reinforces M09–M11. There is no live reload, measured concurrency throughput, durable state or Spring container yet.",
     "D066-A24": "Predict highest present source and exact failure status, then create fresh and intentionally shared sessions to prove state ownership with snapshots.",
-    "D066-A25": "Next introduce a transport-independent request and use case for conditional intake, preserving the receipt and composition boundaries ahead of Spring Boot."
+    "D066-A25": "Next introduce a transport-independent request and use case for conditional intake, preserving the receipt and composition boundaries ahead of Spring Boot.",
+    "D067-A01": "Use a trusted local Path and nonnegative expected version. Validate request shape before invoking the existing intake; leave file existence and content validation to the reader.",
+    "D067-A02": "Call the previous raw session method with an empty Path and assert new contract rejection; inspect the result and unchanged local state without claiming a new defect in the historical API.",
+    "D067-A03": "The Day 66 packaged method classifies the empty path as READ_FAILURE and leaves version zero. The new request-boundary assertion exits 1, motivating explicit validation.",
+    "D067-A04": "Reject null/blank Path and negative versions in the compact constructor. Preserve exact path semantics and permit Long.MAX_VALUE; do not touch the filesystem.",
+    "D067-A05": "Keep status, publication knowledge, optional counts, typed diagnostic detail and action separate. Exclude checked causes and adapter payloads; this is not a final JSON schema.",
+    "D067-A06": "Define an explicit stable application vocabulary for all nine receipt outcomes. Version, row, business, conflict and code records retain only appropriate value data.",
+    "D067-A07": "Derive publication and optional count values from the validated receipt rather than independently reconstructing them. Private construction prevents mismatched status and detail.",
+    "D067-A08": "Stale asks for a refreshed decision; uncertain writes require reconciliation. Other results need no automatic follow-up action.",
+    "D067-A09": "Map observed versions, physical lines, business reason and ID, stale tokens and stable codes. Do not retain exceptions or receipt objects.",
+    "D067-A10": "Validate request presence, delegate exactly once to the existing receipt service and project the result. Interruption propagates and unknown acknowledgement never causes retry.",
+    "D067-A11": "Create both seed and subsequent immutable requests before composing the session; preserve the original usage status and argument syntax.",
+    "D067-A12": "The operator executes both requests against one composed session, short-circuits seed failure, and uses the projected result for rendering and stable exits.",
+    "D067-A13": "Construct one use case around the existing receipt service and add a new execute API. Preserve the raw receipt method for trusted compatibility.",
+    "D067-A14": "The old formatter delegates to the same result mapping. Typed details select exact historical text fields, escaping and known/unknown values without duplicating status mapping.",
+    "D067-A15": "Reject null, empty, whitespace and negative values before execution. A maximum version and exact path are valid; no implicit normalization or store mutation.",
+    "D067-A16": "Exercise applied, stale, checked empty, duplicate, invalid row, bad header and missing file through the new execute method. No rejected prefix or invented count.",
+    "D067-A17": "Legacy empty retains unknown total/version; file, read, worker and uncertain diagnostics exclude checked cause data and preserve exact uncertainty text.",
+    "D067-A18": "The fault adapter commits then throws; projected unknown result never retries. Actual unexpected worker failure makes no submit, and caller interruption propagates.",
+    "D067-A19": "All 28 new checks and 129 prior receipt/operator/configuration checks pass under strict compilation. The new boundary rejects blank paths and propagates true unhandled failures.",
+    "D067-A20": "Add the new service regression to Make and the maintained JUnit bridge registry. Historical tests remain unchanged.",
+    "D067-A21": "52 packaged entries and eight historical Make mains agree. Full independent execution still verifies the tests are actually loaded.",
+    "D067-A22": "All 60 Make mains report 2,005 named checks and 54 JUnit cases pass without failure. Compiler module uses source/target 21 in the trimmed reference environment.",
+    "D067-A23": "The archive has exactly 268 production classes, no test or source payload, and the original JAR main still reports 11 attempts, four accepted and 37 images.",
+    "D067-A24": "Applied, empty, stale, invalid, late duplicate, failed seed and fresh session scenarios retain exact process statuses and receipts after integration.",
+    "D067-A25": "Default and valid worker overrides produce identical receipt bytes; malformed selected settings still exit 2 with no stdout.",
+    "D067-A26": "M08–M11 reinforced without an additional milestone. Trusted Path validation is not upload authorization; persistence and transport serialization are not implemented.",
+    "D067-A27": "Predict result detail and action, verify actual store state and explain why unknown effect must not be inferred or retried.",
+    "D067-A28": "Next provide a bounded private workspace and owned input lifecycle for future uploaded bytes, preserving the request and result contracts."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1352,6 +1380,7 @@ window.TRANSCRIPT_MENTOR_TE={
     63,
     64,
     65,
-    66
+    66,
+    67
   ]
 };

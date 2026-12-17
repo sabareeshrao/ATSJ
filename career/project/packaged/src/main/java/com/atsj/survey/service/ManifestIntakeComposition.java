@@ -21,17 +21,23 @@ public final class ManifestIntakeComposition {
         private final ManifestIntakeSettings settings;
         private final VersionedSurveyBatchPort port;
         private final ManifestIntakeService intake;
+        private final ManifestIntakeUseCase useCase;
 
         private Session(ManifestIntakeSettings settings, VersionedSurveyBatchPort port) {
             this.settings = Objects.requireNonNull(settings, "settings");
             this.port = Objects.requireNonNull(port, "port");
             this.intake = new ManifestIntakeService(new ParallelManifestIntake(port, settings.workers()));
+            this.useCase = new ManifestIntakeUseCase(intake);
         }
 
         public ManifestIntakeSettings settings() { return settings; }
 
         public ManifestIntakeReceipt importFileIfVersion(Path path, long expected) throws InterruptedException {
             return intake.importFileIfVersion(path, expected);
+        }
+
+        public ManifestIntakeResult execute(ManifestIntakeRequest request) throws InterruptedException {
+            return useCase.execute(request);
         }
 
         public VersionedSurveyBatchPort.VersionedSnapshot snapshot() {

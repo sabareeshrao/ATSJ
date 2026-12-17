@@ -1,0 +1,166 @@
+Focused strict compilation: exit 0
+=== com.atsj.survey.service.ManifestIntakeUseCaseTest ===
+PASS request validation: INVALID_MANIFEST_PATH
+PASS request validation: INVALID_MANIFEST_PATH
+PASS request validation: INVALID_MANIFEST_PATH
+PASS request validation: INVALID_EXPECTED_VERSION
+PASS maximum valid expected version
+PASS request preserves caller path; no implicit normalization
+PASS request rejection leaves initial store version zero
+PASS applied projection carries known counts and observed version
+PASS stale retains expected/actual and explicit refresh action
+PASS checked empty carries known total and unchanged version
+PASS stale empty not collapsed into success
+PASS business diagnostic maps original command index to physical row
+PASS business rejection publishes no prefix
+PASS invalid row retains precedence and exact physical line
+PASS file-level validation code only
+PASS missing file classified without path or exception payload
+PASS format excludes filesystem path
+PASS all known failures preserve state
+PASS legacy empty retains unknown total and version
+PASS application projection excludes original failure cause
+PASS known read failure has no automatic recovery action
+PASS worker diagnostic remains distinct
+PASS uncertain result preserves unknown counts and reconciliation action
+PASS exact legacy uncertainty text
+PASS real commit then lost acknowledgement maps once without retry
+PASS actual worker failure maps without publication
+PASS interruption propagates instead of becoming application result
+PASS null request rejected before invocation
+28 checks passed
+=== com.atsj.survey.service.ManifestIntakeReceiptTest ===
+PASS legacy header-only carries no store result or version
+PASS known zero committed inserts
+PASS legacy header-only total unknown
+PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN version=UNKNOWN
+PASS conditional header-only carries actual result and version
+PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0
+PASS conditional applied counts and version preserved
+PASS exact committed inserts and registry total
+PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1
+PASS legacy applied preserves counts without imputing version
+PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=3 version=UNKNOWN
+PASS command index maps to physical line 3, original typed rejection retained
+PASS known zero committed inserts
+PASS business rejection has no prefix and no invented total
+PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id="SUR-A" version=2
+PASS legacy business rejection has physical line but no version
+PASS stale expected and actual retained
+PASS known zero committed inserts
+PASS exact receipt: status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=1 actualVersion=2 action=REFRESH_AND_DECIDE
+PASS physical row validation wins before stale
+PASS known zero committed inserts
+PASS invalid file row publishes no prefix; total absent
+PASS exact receipt: status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code="INVALID_COUNT"
+PASS stale empty remains conflict, not empty success
+PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=3 version=2
+PASS file contract rejection preserves cause
+PASS exact receipt: status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code="INVALID_MANIFEST_HEADER"
+PASS malformed UTF-8 classified as input rather than read outage
+PASS exact receipt: status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code="INVALID_UTF8"
+PASS reader bound preserved as file rejection
+PASS file I/O outage distinct from invalid input
+PASS exact receipt: status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE
+PASS worker cause preserved without false row rejection
+PASS exact receipt: status=WORKER_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=WORKER_EXECUTION_FAILURE
+PASS invalid files and failed worker never contact writer
+PASS capability/configuration failure propagates
+PASS caller contract error propagates
+PASS conditional write exception identity retained
+PASS uncertain acknowledgement makes counts absent, not zero
+PASS real committed row survives lost acknowledgement, no retry
+PASS exact receipt: status=WRITE_UNCERTAIN publication=UNKNOWN committedInserts=UNKNOWN registryTotal=UNKNOWN action=RECONCILE_BEFORE_RETRY
+PASS legacy write uncertainty classified consistently without retry
+PASS before-commit exception also unknown to caller
+PASS caller interruption propagates, worker terminates, no publication
+PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+PASS control and separator escaping prevents extra log lines
+PASS insert-only receipt rejects impossible replacement count
+PASS out-of-bound command index rejected
+PASS empty receipt cannot invent version
+PASS equal versions cannot be stale
+PASS temporary manifest removed
+52 checks passed
+=== com.atsj.survey.cli.VersionedManifestOperatorTest ===
+PASS applied returns 0 and no stderr
+PASS exact same-session applied receipts and coherent state
+PASS stale exits 4 without publication
+PASS matched empty returns 0 without advancing token
+PASS empty conditional file still checks stale token
+PASS late duplicate rejects all rows
+PASS invalid physical row precedes stale
+PASS file rejection returns 3
+PASS read failure returns 5; seed remains local
+PASS failed seed short-circuits intake
+PASS empty seed leaves initial version zero
+PASS maximum signed long accepted as token
+PASS invalid version rejected before seed: [-1]
+PASS invalid version rejected before seed: [+1]
+PASS invalid version rejected before seed: [01]
+PASS invalid version rejected before seed: [ 1]
+PASS invalid version rejected before seed: [1.0]
+PASS invalid version rejected before seed: [9223372036854775808]
+PASS invalid version rejected before seed: []
+PASS wrong arity returns usage
+PASS invalid path rejected before seed
+PASS usage failures never publish
+PASS interruption retains flag and exits 130 without publishing
+PASS uncertain exit 6 suppresses inferred state
+PASS lost acknowledgement after real commit is never retried
+PASS worker failure maps to infrastructure exit 5
+PASS file rejection maps to validation exit 3
+27 checks passed
+=== com.atsj.survey.cli.ManifestIntakeConfigurationTest ===
+PASS absence preserves Day 65 default of two
+PASS both sources accept worker count 1
+PASS both sources accept worker count 2
+PASS both sources accept worker count 3
+PASS both sources accept worker count 4
+PASS property overrides valid environment
+PASS unselected environment does not block property
+PASS invalid property never falls back: 
+PASS invalid environment never falls back: 
+PASS invalid property never falls back:  
+PASS invalid environment never falls back:  
+PASS invalid property never falls back: 0
+PASS invalid environment never falls back: 0
+PASS invalid property never falls back: 5
+PASS invalid environment never falls back: 5
+PASS invalid property never falls back: -1
+PASS invalid environment never falls back: -1
+PASS invalid property never falls back: +2
+PASS invalid environment never falls back: +2
+PASS invalid property never falls back: 02
+PASS invalid environment never falls back: 02
+PASS invalid property never falls back: 2 
+PASS invalid environment never falls back: 2 
+PASS invalid property never falls back: 2\n
+PASS invalid environment never falls back: 2\n
+PASS invalid property never falls back: ٢
+PASS invalid environment never falls back: ٢
+PASS invalid property never falls back: 2147483648
+PASS invalid environment never falls back: 2147483648
+PASS direct construction enforces minimum
+PASS direct construction enforces maximum
+PASS record value semantics
+PASS new local session starts empty
+PASS seed uses the session-owned store
+PASS second local session is independent
+PASS same session maintains coherent version and survey state
+PASS explicit supplied port remains owned by caller
+PASS only explicitly sharing a port shares state
+PASS configured composition preserves ordered result for workers=1
+PASS configured composition preserves ordered result for workers=2
+PASS configured composition preserves ordered result for workers=3
+PASS configured composition preserves ordered result for workers=4
+PASS composition rejects missing port
+PASS configuration failure returns exact stable error without echoing supplied text
+PASS invalid configuration never invokes composition or writes
+PASS invalid configuration wins before attempted absent-file read
+PASS usage validation precedes configuration resolution
+PASS valid property reaches composition exactly once
+PASS configured CLI keeps receipt and state semantics
+PASS programming failure is not misclassified as config error
+50 checks passed

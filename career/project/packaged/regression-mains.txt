@@ -49,3 +49,4 @@ com.atsj.survey.service.ConditionalParallelManifestIntakeTest
 com.atsj.survey.service.ManifestIntakeReceiptTest
 com.atsj.survey.cli.VersionedManifestOperatorTest
 com.atsj.survey.cli.ManifestIntakeConfigurationTest
+com.atsj.survey.service.ManifestIntakeUseCaseTest

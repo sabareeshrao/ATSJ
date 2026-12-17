@@ -1,0 +1,57 @@
+[
+  {
+    "id": 484,
+    "code": "Q0484",
+    "question": "Besides Null Handling, what other advantages does the Optional class provide?",
+    "answer": "Optional explicitly communicates absence, improves API contracts and allows callers to branch or transform only when a value exists. OptionalInt and OptionalLong avoid boxing primitive values. The application projection distinguishes known zero committed inserts from unknown committed inserts, and retains optional version and registry totals only where the receipt provides them. Do not use orElse(0) when zero and unknown have different meanings.",
+    "day": 67,
+    "step": 1314,
+    "action": "D067-A07",
+    "status": "introduced",
+    "evidence": "career/day-067/VERIFICATION.md"
+  },
+  {
+    "id": 490,
+    "code": "Q0490",
+    "question": "Have you used Optional personally?",
+    "answer": "In the ATSJ reference project, the application result carries OptionalInt committedInserts and registryTotal, plus OptionalLong observed versions for applicable detail types. Tests demonstrate known zero on rejection, unknown counts after a lost acknowledgement and optional missing totals/versions for legacy empty. This is a demonstrated project scenario, not a claim of real employment.",
+    "day": 67,
+    "step": 1324,
+    "action": "D067-A17",
+    "status": "introduced",
+    "evidence": "career/day-067/VERIFICATION.md"
+  },
+  {
+    "id": 491,
+    "code": "Q0491",
+    "question": "Do you use Optional practically in your project?",
+    "answer": "In the ATSJ reference project, the application result carries OptionalInt committedInserts and registryTotal, plus OptionalLong observed versions for applicable detail types. Tests demonstrate known zero on rejection, unknown counts after a lost acknowledgement and optional missing totals/versions for legacy empty. This is a demonstrated project scenario, not a claim of real employment.",
+    "day": 67,
+    "step": 1324,
+    "action": "D067-A17",
+    "status": "introduced",
+    "evidence": "career/day-067/VERIFICATION.md"
+  },
+  {
+    "id": 492,
+    "code": "Q0492",
+    "question": "Did you guys leverage the Optional class?",
+    "answer": "In the ATSJ reference project, the application result carries OptionalInt committedInserts and registryTotal, plus OptionalLong observed versions for applicable detail types. Tests demonstrate known zero on rejection, unknown counts after a lost acknowledgement and optional missing totals/versions for legacy empty. This is a demonstrated project scenario, not a claim of real employment.",
+    "day": 67,
+    "step": 1324,
+    "action": "D067-A17",
+    "status": "introduced",
+    "evidence": "career/day-067/VERIFICATION.md"
+  },
+  {
+    "id": 493,
+    "code": "Q0493",
+    "question": "Can you tell me a particular scenario where you used Optional?",
+    "answer": "In the ATSJ reference project, the application result carries OptionalInt committedInserts and registryTotal, plus OptionalLong observed versions for applicable detail types. Tests demonstrate known zero on rejection, unknown counts after a lost acknowledgement and optional missing totals/versions for legacy empty. This is a demonstrated project scenario, not a claim of real employment.",
+    "day": 67,
+    "step": 1324,
+    "action": "D067-A17",
+    "status": "introduced",
+    "evidence": "career/day-067/VERIFICATION.md"
+  }
+]

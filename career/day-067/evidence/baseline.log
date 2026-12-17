@@ -1,0 +1,5 @@
+Baseline probe compilation: exit 0
+status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE
+version=0 total=0
+Exception in thread "main" java.lang.AssertionError: Blank path was not rejected at the application request boundary
+	at BlankRequestProbe.main(BlankRequestProbe.java:13)

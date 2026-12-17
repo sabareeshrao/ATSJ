@@ -11761,5 +11761,257 @@
     "day": 66,
     "time": "17:40",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Specify validated conditional application request",
+    "step": 1308,
+    "path": "career/day-067/01-contract.md",
+    "day": 67,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct a probe for the absent application request gate",
+    "step": 1309,
+    "path": "career/day-067/fixture/BlankRequestProbe.java",
+    "day": 67,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Observe the previous raw session against the new request contract",
+    "step": 1310,
+    "path": "career/day-067/evidence/baseline.log",
+    "day": 67,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Introduce the validated immutable request record",
+    "step": 1311,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java",
+    "day": 67,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Agree stable projected outcome semantics",
+    "step": 1312,
+    "path": "career/day-067/02-result-policy.md",
+    "day": 67,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Represent independent status enums and typed detail records",
+    "step": 1313,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java",
+    "day": 67,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Preserve known and unknown publication counts in a controlled constructor",
+    "step": 1314,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java",
+    "day": 67,
+    "time": "11:05",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Derive operator action without initiating recovery",
+    "step": 1315,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java",
+    "day": 67,
+    "time": "11:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exhaustively project all typed receipt outcomes",
+    "step": 1316,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java",
+    "day": 67,
+    "time": "11:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a single conditional intake application use case",
+    "step": 1317,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java",
+    "day": 67,
+    "time": "12:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate validated requests into CLI argument handling",
+    "step": 1318,
+    "path": "career/day-067/integration.patch",
+    "day": 67,
+    "time": "12:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Route the existing CLI through the shared use case",
+    "step": 1319,
+    "path": "career/day-067/integration.patch",
+    "day": 67,
+    "time": "12:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose application execute on the existing composed session",
+    "step": 1320,
+    "path": "career/day-067/integration.patch",
+    "day": 67,
+    "time": "13:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Unify legacy text formatting with the application projection",
+    "step": 1321,
+    "path": "career/day-067/integration.patch",
+    "day": 67,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test constructor validation and exact trusted path preservation",
+    "step": 1322,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java",
+    "day": 67,
+    "time": "13:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify real local application outcomes and snapshot consistency",
+    "step": 1323,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java",
+    "day": 67,
+    "time": "14:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify all projected receipt details and failure-cause exclusion",
+    "step": 1324,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java",
+    "day": 67,
+    "time": "14:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Inject real lost acknowledgement and worker failure; preserve interruption",
+    "step": 1325,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java",
+    "day": 67,
+    "time": "14:50",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run focused new use-case and previous receipt, CLI and configuration suites",
+    "step": 1326,
+    "path": "career/day-067/evidence/focused.log",
+    "day": 67,
+    "time": "15:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register new application regression in both build inventories",
+    "step": 1327,
+    "path": "career/day-067/regression-registration.patch",
+    "day": 67,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify the independent test registries",
+    "step": 1328,
+    "path": "career/day-067/evidence/parity.log",
+    "day": 67,
+    "time": "15:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run strict full regression and independent JUnit",
+    "step": 1329,
+    "path": "career/day-067/evidence/local-strict-brief.log",
+    "day": 67,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify exact production archive and original legacy entry point",
+    "step": 1330,
+    "path": "career/day-067/evidence/make-archive.log",
+    "day": 67,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Re-run twelve actual packaged operator scenarios",
+    "step": 1331,
+    "path": "career/day-067/evidence/operator-process.log",
+    "day": 67,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Re-run ten packaged startup and override scenarios",
+    "step": 1332,
+    "path": "career/day-067/evidence/config-process.log",
+    "day": 67,
+    "time": "16:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Accept new application boundary within explicit scope",
+    "step": 1333,
+    "path": "career/day-067/05-acceptance.md",
+    "day": 67,
+    "time": "17:05",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice typed application outcomes and adapter policy",
+    "step": 1334,
+    "path": "career/day-067/03-practice.md",
+    "day": 67,
+    "time": "17:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over the use case and plan controlled owned staging",
+    "step": 1335,
+    "path": "career/day-067/04-handover.md",
+    "day": 67,
+    "time": "17:40",
+    "kind": "action"
   }
 ]

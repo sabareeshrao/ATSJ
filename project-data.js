@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-066",
+  "revision": "atsj-career-067",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -288,7 +288,10 @@ window.DEEPRESEARCH_DATA={
     "Operator regression": "#f0b88d",
     "Startup configuration": "#a5c6eb",
     "Application composition": "#8ecfb9",
-    "Configuration regression": "#f0b88d"
+    "Configuration regression": "#f0b88d",
+    "Application request": "#a5c6eb",
+    "Application result": "#8ecfb9",
+    "Application regression": "#f0b88d"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -578,7 +581,10 @@ window.DEEPRESEARCH_DATA={
     "Operator regression": "Exact process status and same-session state",
     "Startup configuration": "Immutable validated external settings and precedence",
     "Application composition": "Application dependency construction and explicit lifecycle",
-    "Configuration regression": "Startup compatibility and real process evidence"
+    "Configuration regression": "Startup compatibility and real process evidence",
+    "Application request": "Validated conditional use case request",
+    "Application result": "Stable typed result projection",
+    "Application regression": "Boundary compatibility and real outcome evidence"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -20979,6 +20985,428 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D066-A25"
         }
       ]
+    },
+    "career/day-067/01-contract.md": {
+      "primary": "Application request",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Specify validated conditional application request",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Specify validated conditional application request",
+          "anchor": "Day 067 · 09:00",
+          "status": "Development action",
+          "lessonId": "D067-A01"
+        }
+      ]
+    },
+    "career/day-067/fixture/BlankRequestProbe.java": {
+      "primary": "Application regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Construct a probe for the absent application request gate",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Construct a probe for the absent application request gate",
+          "anchor": "Day 067 · 09:20",
+          "status": "Development action",
+          "lessonId": "D067-A02"
+        }
+      ]
+    },
+    "career/day-067/evidence/baseline.log": {
+      "primary": "Application regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Observe the previous raw session against the new request contract",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Observe the previous raw session against the new request contract",
+          "anchor": "Day 067 · 09:40",
+          "status": "Development action",
+          "lessonId": "D067-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java": {
+      "primary": "Application request",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Introduce the validated immutable request record",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Introduce the validated immutable request record",
+          "anchor": "Day 067 · 10:00",
+          "status": "Development action",
+          "lessonId": "D067-A04"
+        }
+      ]
+    },
+    "career/day-067/02-result-policy.md": {
+      "primary": "Application result",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Agree stable projected outcome semantics",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Agree stable projected outcome semantics",
+          "anchor": "Day 067 · 10:20",
+          "status": "Development action",
+          "lessonId": "D067-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java": {
+      "primary": "Application result",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 9,
+          "end": 24,
+          "name": "Represent independent status enums and typed detail records",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Represent independent status enums and typed detail records",
+          "anchor": "Day 067 · 10:45",
+          "status": "Development action",
+          "lessonId": "D067-A06"
+        },
+        {
+          "start": 26,
+          "end": 49,
+          "name": "Preserve known and unknown publication counts in a controlled constructor",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Preserve known and unknown publication counts in a controlled constructor",
+          "anchor": "Day 067 · 11:05",
+          "status": "Development action",
+          "lessonId": "D067-A07"
+        },
+        {
+          "start": 51,
+          "end": 57,
+          "name": "Derive operator action without initiating recovery",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Derive operator action without initiating recovery",
+          "anchor": "Day 067 · 11:25",
+          "status": "Development action",
+          "lessonId": "D067-A08"
+        },
+        {
+          "start": 59,
+          "end": 79,
+          "name": "Exhaustively project all typed receipt outcomes",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Exhaustively project all typed receipt outcomes",
+          "anchor": "Day 067 · 11:45",
+          "status": "Development action",
+          "lessonId": "D067-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java": {
+      "primary": "Application request",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Create a single conditional intake application use case",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Create a single conditional intake application use case",
+          "anchor": "Day 067 · 12:10",
+          "status": "Development action",
+          "lessonId": "D067-A10"
+        }
+      ]
+    },
+    "career/day-067/integration.patch": {
+      "primary": "Application request",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 5,
+          "end": 32,
+          "name": "Integrate validated requests into CLI argument handling",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Integrate validated requests into CLI argument handling",
+          "anchor": "Day 067 · 12:30",
+          "status": "Development action",
+          "lessonId": "D067-A11"
+        },
+        {
+          "start": 33,
+          "end": 90,
+          "name": "Route the existing CLI through the shared use case",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Route the existing CLI through the shared use case",
+          "anchor": "Day 067 · 12:50",
+          "status": "Development action",
+          "lessonId": "D067-A12"
+        },
+        {
+          "start": 91,
+          "end": 119,
+          "name": "Expose application execute on the existing composed session",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Expose application execute on the existing composed session",
+          "anchor": "Day 067 · 13:10",
+          "status": "Development action",
+          "lessonId": "D067-A13"
+        },
+        {
+          "start": 120,
+          "end": 186,
+          "name": "Unify legacy text formatting with the application projection",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Unify legacy text formatting with the application projection",
+          "anchor": "Day 067 · 13:30",
+          "status": "Development action",
+          "lessonId": "D067-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java": {
+      "primary": "Application regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 34,
+          "end": 45,
+          "name": "Test constructor validation and exact trusted path preservation",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Test constructor validation and exact trusted path preservation",
+          "anchor": "Day 067 · 13:50",
+          "status": "Development action",
+          "lessonId": "D067-A15"
+        },
+        {
+          "start": 47,
+          "end": 83,
+          "name": "Verify real local application outcomes and snapshot consistency",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Verify real local application outcomes and snapshot consistency",
+          "anchor": "Day 067 · 14:10",
+          "status": "Development action",
+          "lessonId": "D067-A16"
+        },
+        {
+          "start": 85,
+          "end": 106,
+          "name": "Verify all projected receipt details and failure-cause exclusion",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Verify all projected receipt details and failure-cause exclusion",
+          "anchor": "Day 067 · 14:30",
+          "status": "Development action",
+          "lessonId": "D067-A17"
+        },
+        {
+          "start": 108,
+          "end": 146,
+          "name": "Inject real lost acknowledgement and worker failure; preserve interruption",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Inject real lost acknowledgement and worker failure; preserve interruption",
+          "anchor": "Day 067 · 14:50",
+          "status": "Development action",
+          "lessonId": "D067-A18"
+        }
+      ]
+    },
+    "career/day-067/evidence/focused.log": {
+      "primary": "Application regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 166,
+          "name": "Run focused new use-case and previous receipt, CLI and configuration suites",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Run focused new use-case and previous receipt, CLI and configuration suites",
+          "anchor": "Day 067 · 15:10",
+          "status": "Development action",
+          "lessonId": "D067-A19"
+        }
+      ]
+    },
+    "career/day-067/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Register new application regression in both build inventories",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Register new application regression in both build inventories",
+          "anchor": "Day 067 · 15:30",
+          "status": "Development action",
+          "lessonId": "D067-A20"
+        }
+      ]
+    },
+    "career/day-067/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify the independent test registries",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify the independent test registries",
+          "anchor": "Day 067 · 15:45",
+          "status": "Development action",
+          "lessonId": "D067-A21"
+        }
+      ]
+    },
+    "career/day-067/evidence/local-strict-brief.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Run strict full regression and independent JUnit",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Run strict full regression and independent JUnit",
+          "anchor": "Day 067 · 16:00",
+          "status": "Development action",
+          "lessonId": "D067-A22"
+        }
+      ]
+    },
+    "career/day-067/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Verify exact production archive and original legacy entry point",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify exact production archive and original legacy entry point",
+          "anchor": "Day 067 · 16:20",
+          "status": "Development action",
+          "lessonId": "D067-A23"
+        }
+      ]
+    },
+    "career/day-067/evidence/operator-process.log": {
+      "primary": "Application regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 89,
+          "name": "Re-run twelve actual packaged operator scenarios",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Re-run twelve actual packaged operator scenarios",
+          "anchor": "Day 067 · 16:35",
+          "status": "Development action",
+          "lessonId": "D067-A24"
+        }
+      ]
+    },
+    "career/day-067/evidence/config-process.log": {
+      "primary": "Application regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 82,
+          "name": "Re-run ten packaged startup and override scenarios",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Re-run ten packaged startup and override scenarios",
+          "anchor": "Day 067 · 16:50",
+          "status": "Development action",
+          "lessonId": "D067-A25"
+        }
+      ]
+    },
+    "career/day-067/05-acceptance.md": {
+      "primary": "Application result",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Accept new application boundary within explicit scope",
+          "domain": "Application result",
+          "kind": "declaration",
+          "comment": "Accept new application boundary within explicit scope",
+          "anchor": "Day 067 · 17:05",
+          "status": "Development action",
+          "lessonId": "D067-A26"
+        }
+      ]
+    },
+    "career/day-067/03-practice.md": {
+      "primary": "Application regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Practice typed application outcomes and adapter policy",
+          "domain": "Application regression",
+          "kind": "declaration",
+          "comment": "Practice typed application outcomes and adapter policy",
+          "anchor": "Day 067 · 17:20",
+          "status": "Development action",
+          "lessonId": "D067-A27"
+        }
+      ]
+    },
+    "career/day-067/04-handover.md": {
+      "primary": "Application request",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over the use case and plan controlled owned staging",
+          "domain": "Application request",
+          "kind": "declaration",
+          "comment": "Hand over the use case and plan controlled owned staging",
+          "anchor": "Day 067 · 17:40",
+          "status": "Development action",
+          "lessonId": "D067-A28"
+        }
+      ]
     }
   },
   "sections": [
@@ -21656,6 +22084,15 @@ window.DEEPRESEARCH_DATA={
         "Startup configuration",
         "Application composition",
         "Configuration regression",
+        "Build automation"
+      ]
+    ],
+    [
+      "Day 067",
+      [
+        "Application request",
+        "Application result",
+        "Application regression",
         "Build automation"
       ]
     ]
@@ -23296,6 +23733,39 @@ window.DEEPRESEARCH_DATA={
         "career/day-066/05-acceptance.md#L1-L7",
         "career/day-066/03-practice.md#L1-L8",
         "career/day-066/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 067 · Intake application request boundary and stable batch result mapping",
+      "ids": [
+        "career/day-067/01-contract.md#L1-L5",
+        "career/day-067/fixture/BlankRequestProbe.java#L1-L18",
+        "career/day-067/evidence/baseline.log#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java#L1-L13",
+        "career/day-067/02-result-policy.md#L1-L15",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L9-L24",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L26-L49",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L51-L57",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L59-L79",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java#L1-L18",
+        "career/day-067/integration.patch#L5-L32",
+        "career/day-067/integration.patch#L33-L90",
+        "career/day-067/integration.patch#L91-L119",
+        "career/day-067/integration.patch#L120-L186",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L34-L45",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L47-L83",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L85-L106",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L108-L146",
+        "career/day-067/evidence/focused.log#L1-L166",
+        "career/day-067/regression-registration.patch#L1-L19",
+        "career/day-067/evidence/parity.log#L1-L2",
+        "career/day-067/evidence/local-strict-brief.log#L1-L10",
+        "career/day-067/evidence/make-archive.log#L1-L18",
+        "career/day-067/evidence/operator-process.log#L1-L89",
+        "career/day-067/evidence/config-process.log#L1-L82",
+        "career/day-067/05-acceptance.md#L1-L7",
+        "career/day-067/03-practice.md#L1-L8",
+        "career/day-067/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -32441,6 +32911,202 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-066/03-practice.md#L1-L8"
+    },
+    {
+      "to": "career/day-067/01-contract.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-067/fixture/BlankRequestProbe.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/01-contract.md#L1-L5"
+    },
+    {
+      "to": "career/day-067/evidence/baseline.log#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/fixture/BlankRequestProbe.java#L1-L18"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/baseline.log#L1-L5"
+    },
+    {
+      "to": "career/day-067/02-result-policy.md#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L9-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/02-result-policy.md#L1-L15"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L26-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L9-L24"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L51-L57",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L26-L49"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L59-L79",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L51-L57"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L59-L79"
+    },
+    {
+      "to": "career/day-067/integration.patch#L5-L32",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java#L1-L18"
+    },
+    {
+      "to": "career/day-067/integration.patch#L33-L90",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/integration.patch#L5-L32"
+    },
+    {
+      "to": "career/day-067/integration.patch#L91-L119",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/integration.patch#L33-L90"
+    },
+    {
+      "to": "career/day-067/integration.patch#L120-L186",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/integration.patch#L91-L119"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L34-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/integration.patch#L120-L186"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L47-L83",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L34-L45"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L85-L106",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L47-L83"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L108-L146",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L85-L106"
+    },
+    {
+      "to": "career/day-067/evidence/focused.log#L1-L166",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L108-L146"
+    },
+    {
+      "to": "career/day-067/regression-registration.patch#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/focused.log#L1-L166"
+    },
+    {
+      "to": "career/day-067/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/regression-registration.patch#L1-L19"
+    },
+    {
+      "to": "career/day-067/evidence/local-strict-brief.log#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-067/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/local-strict-brief.log#L1-L10"
+    },
+    {
+      "to": "career/day-067/evidence/operator-process.log#L1-L89",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-067/evidence/config-process.log#L1-L82",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/operator-process.log#L1-L89"
+    },
+    {
+      "to": "career/day-067/05-acceptance.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/evidence/config-process.log#L1-L82"
+    },
+    {
+      "to": "career/day-067/03-practice.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/05-acceptance.md#L1-L7"
+    },
+    {
+      "to": "career/day-067/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-067/03-practice.md#L1-L8"
     }
   ],
   "events": [
@@ -33750,7 +34416,35 @@ window.DEEPRESEARCH_DATA={
     "career/day-066/evidence/legacy-operator-process.log#L1-L89",
     "career/day-066/05-acceptance.md#L1-L7",
     "career/day-066/03-practice.md#L1-L8",
-    "career/day-066/04-handover.md#L1-L5"
+    "career/day-066/04-handover.md#L1-L5",
+    "career/day-067/01-contract.md#L1-L5",
+    "career/day-067/fixture/BlankRequestProbe.java#L1-L18",
+    "career/day-067/evidence/baseline.log#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java#L1-L13",
+    "career/day-067/02-result-policy.md#L1-L15",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L9-L24",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L26-L49",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L51-L57",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L59-L79",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java#L1-L18",
+    "career/day-067/integration.patch#L5-L32",
+    "career/day-067/integration.patch#L33-L90",
+    "career/day-067/integration.patch#L91-L119",
+    "career/day-067/integration.patch#L120-L186",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L34-L45",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L47-L83",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L85-L106",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L108-L146",
+    "career/day-067/evidence/focused.log#L1-L166",
+    "career/day-067/regression-registration.patch#L1-L19",
+    "career/day-067/evidence/parity.log#L1-L2",
+    "career/day-067/evidence/local-strict-brief.log#L1-L10",
+    "career/day-067/evidence/make-archive.log#L1-L18",
+    "career/day-067/evidence/operator-process.log#L1-L89",
+    "career/day-067/evidence/config-process.log#L1-L82",
+    "career/day-067/05-acceptance.md#L1-L7",
+    "career/day-067/03-practice.md#L1-L8",
+    "career/day-067/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -33985,9 +34679,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 1002,
-    "blocks": 1307,
-    "steps": 1307,
+    "files": 1021,
+    "blocks": 1335,
+    "steps": 1335,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -40525,6 +41219,146 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 066 · Hand over configuration and plan the application request boundary",
       "startStep": 1307,
       "id": "career/day-066/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 067 · Specify validated conditional application request",
+      "startStep": 1308,
+      "id": "career/day-067/01-contract.md#L1-L5"
+    },
+    {
+      "title": "Day 067 · Construct a probe for the absent application request gate",
+      "startStep": 1309,
+      "id": "career/day-067/fixture/BlankRequestProbe.java#L1-L18"
+    },
+    {
+      "title": "Day 067 · Observe the previous raw session against the new request contract",
+      "startStep": 1310,
+      "id": "career/day-067/evidence/baseline.log#L1-L5"
+    },
+    {
+      "title": "Day 067 · Introduce the validated immutable request record",
+      "startStep": 1311,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeRequest.java#L1-L13"
+    },
+    {
+      "title": "Day 067 · Agree stable projected outcome semantics",
+      "startStep": 1312,
+      "id": "career/day-067/02-result-policy.md#L1-L15"
+    },
+    {
+      "title": "Day 067 · Represent independent status enums and typed detail records",
+      "startStep": 1313,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L9-L24"
+    },
+    {
+      "title": "Day 067 · Preserve known and unknown publication counts in a controlled constructor",
+      "startStep": 1314,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L26-L49"
+    },
+    {
+      "title": "Day 067 · Derive operator action without initiating recovery",
+      "startStep": 1315,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L51-L57"
+    },
+    {
+      "title": "Day 067 · Exhaustively project all typed receipt outcomes",
+      "startStep": 1316,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeResult.java#L59-L79"
+    },
+    {
+      "title": "Day 067 · Create a single conditional intake application use case",
+      "startStep": 1317,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeUseCase.java#L1-L18"
+    },
+    {
+      "title": "Day 067 · Integrate validated requests into CLI argument handling",
+      "startStep": 1318,
+      "id": "career/day-067/integration.patch#L5-L32"
+    },
+    {
+      "title": "Day 067 · Route the existing CLI through the shared use case",
+      "startStep": 1319,
+      "id": "career/day-067/integration.patch#L33-L90"
+    },
+    {
+      "title": "Day 067 · Expose application execute on the existing composed session",
+      "startStep": 1320,
+      "id": "career/day-067/integration.patch#L91-L119"
+    },
+    {
+      "title": "Day 067 · Unify legacy text formatting with the application projection",
+      "startStep": 1321,
+      "id": "career/day-067/integration.patch#L120-L186"
+    },
+    {
+      "title": "Day 067 · Test constructor validation and exact trusted path preservation",
+      "startStep": 1322,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L34-L45"
+    },
+    {
+      "title": "Day 067 · Verify real local application outcomes and snapshot consistency",
+      "startStep": 1323,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L47-L83"
+    },
+    {
+      "title": "Day 067 · Verify all projected receipt details and failure-cause exclusion",
+      "startStep": 1324,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L85-L106"
+    },
+    {
+      "title": "Day 067 · Inject real lost acknowledgement and worker failure; preserve interruption",
+      "startStep": 1325,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeUseCaseTest.java#L108-L146"
+    },
+    {
+      "title": "Day 067 · Run focused new use-case and previous receipt, CLI and configuration suites",
+      "startStep": 1326,
+      "id": "career/day-067/evidence/focused.log#L1-L166"
+    },
+    {
+      "title": "Day 067 · Register new application regression in both build inventories",
+      "startStep": 1327,
+      "id": "career/day-067/regression-registration.patch#L1-L19"
+    },
+    {
+      "title": "Day 067 · Verify the independent test registries",
+      "startStep": 1328,
+      "id": "career/day-067/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 067 · Run strict full regression and independent JUnit",
+      "startStep": 1329,
+      "id": "career/day-067/evidence/local-strict-brief.log#L1-L10"
+    },
+    {
+      "title": "Day 067 · Verify exact production archive and original legacy entry point",
+      "startStep": 1330,
+      "id": "career/day-067/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 067 · Re-run twelve actual packaged operator scenarios",
+      "startStep": 1331,
+      "id": "career/day-067/evidence/operator-process.log#L1-L89"
+    },
+    {
+      "title": "Day 067 · Re-run ten packaged startup and override scenarios",
+      "startStep": 1332,
+      "id": "career/day-067/evidence/config-process.log#L1-L82"
+    },
+    {
+      "title": "Day 067 · Accept new application boundary within explicit scope",
+      "startStep": 1333,
+      "id": "career/day-067/05-acceptance.md#L1-L7"
+    },
+    {
+      "title": "Day 067 · Practice typed application outcomes and adapter policy",
+      "startStep": 1334,
+      "id": "career/day-067/03-practice.md#L1-L8"
+    },
+    {
+      "title": "Day 067 · Hand over the use case and plan controlled owned staging",
+      "startStep": 1335,
+      "id": "career/day-067/04-handover.md#L1-L5"
     }
   ]
 };

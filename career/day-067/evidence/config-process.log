@@ -1,0 +1,82 @@
+
+$ env -u ATSJ_INTAKE_WORKERS java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+phase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1
+session=LOCAL phase=SEED version=1 total=1
+phase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2
+session=LOCAL phase=INTAKE version=2 total=3
+[stderr empty]
+Exit code: 0
+session=LOCAL phase=INTAKE version=2 total=3
+
+$ env ATSJ_INTAKE_WORKERS=1 java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+phase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1
+session=LOCAL phase=SEED version=1 total=1
+phase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2
+session=LOCAL phase=INTAKE version=2 total=3
+[stderr empty]
+Exit code: 0
+session=LOCAL phase=INTAKE version=2 total=3
+Environment worker=1 output identical to default (cmp exit 0)
+
+$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=4 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+phase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1
+session=LOCAL phase=SEED version=1 total=1
+phase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2
+session=LOCAL phase=INTAKE version=2 total=3
+[stderr empty]
+Exit code: 0
+session=LOCAL phase=INTAKE version=2 total=3
+Property worker=4 output identical to default (cmp exit 0)
+
+$ env ATSJ_INTAKE_WORKERS=invalid java -Datsj.intake.workers=3 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+phase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1
+session=LOCAL phase=SEED version=1 total=1
+phase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2
+session=LOCAL phase=INTAKE version=2 total=3
+[stderr empty]
+Exit code: 0
+session=LOCAL phase=INTAKE version=2 total=3
+Explicit property overrides invalid lower-priority environment (cmp exit 0)
+
+$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+[stdout empty]
+[stderr]
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+Exit code: 2
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+
+$ env ATSJ_INTAKE_WORKERS=2 java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+[stdout empty]
+[stderr]
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+Exit code: 2
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+
+$ env ATSJ_INTAKE_WORKERS=invalid java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+[stdout empty]
+[stderr]
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+Exit code: 2
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+
+$ env ATSJ_INTAKE_WORKERS=4 java -Datsj.intake.workers= -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+[stdout empty]
+[stderr]
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+Exit code: 2
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+
+$ env ATSJ_INTAKE_WORKERS= java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+[stdout empty]
+[stderr]
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+Exit code: 2
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+
+$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=5 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+[stdout empty]
+[stderr]
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+Exit code: 2
+status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS
+All ten startup configuration process cases passed.

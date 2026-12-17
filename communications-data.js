@@ -6403,6 +6403,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Validated settings and reusable composition session verified locally. Next establish a transport-independent request/use-case boundary for conditional intake.",
       "to": "Engineering team",
       "relatedAction": "Hand over configuration and plan the application request boundary"
+    },
+    {
+      "id": "COM-530",
+      "day": 67,
+      "step": 1308,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Application use-case boundary",
+      "body": "Define an explicit trusted local request and stable application outcome independent from transport. Reuse the receipt and composition boundary without adding an HTTP endpoint.",
+      "to": "Engineering team",
+      "relatedAction": "Specify validated conditional application request"
+    },
+    {
+      "id": "COM-531",
+      "day": 67,
+      "step": 1310,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "New blank-request acceptance gap",
+      "body": "Day 66 raw direct invocation with an empty Path returns READ_FAILURE rather than rejecting request shape. No state was written; add a validated request before use-case execution.",
+      "to": "Engineering team",
+      "relatedAction": "Observe the previous raw session against the new request contract"
+    },
+    {
+      "id": "COM-532",
+      "day": 67,
+      "step": 1312,
+      "time": "10:20",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Outcome mapping policy agreed",
+      "body": "Preserve counts and version availability, physical lines and conflict tokens. Exclude checked causes from outward application result; unknown publication still requires reconciliation.",
+      "to": "Engineering team",
+      "relatedAction": "Agree stable projected outcome semantics"
+    },
+    {
+      "id": "COM-533",
+      "day": 67,
+      "step": 1317,
+      "time": "12:10",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Single conditional operation",
+      "body": "Use the existing receipt service once and project its typed outcome. Do not retry or infer unknown counts, and keep interruption outside normal result variants.",
+      "to": "Engineering team",
+      "relatedAction": "Create a single conditional intake application use case"
+    },
+    {
+      "id": "COM-534",
+      "day": 67,
+      "step": 1326,
+      "time": "15:10",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused application regression green",
+      "body": "28 new checks and 129 prior receipt/CLI/configuration checks pass, including blank path validation, actual worker failure and committed write with lost acknowledgement.",
+      "to": "Engineering team",
+      "relatedAction": "Run focused new use-case and previous receipt, CLI and configuration suites"
+    },
+    {
+      "id": "COM-535",
+      "day": 67,
+      "step": 1329,
+      "time": "16:00",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Independent quality gates pass",
+      "body": "60 Make mains, 2,005 named checks, and 54 independent JUnit cases pass. Existing bridge and historical tests remain in the inventories.",
+      "to": "Engineering team",
+      "relatedAction": "Run strict full regression and independent JUnit"
+    },
+    {
+      "id": "COM-536",
+      "day": 67,
+      "step": 1332,
+      "time": "16:50",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Packaged compatibility verified",
+      "body": "All 12 prior operator process cases and 10 startup cases pass; exact legacy receipt output and status semantics are preserved.",
+      "to": "Engineering team",
+      "relatedAction": "Re-run ten packaged startup and override scenarios"
+    },
+    {
+      "id": "COM-537",
+      "day": 67,
+      "step": 1335,
+      "time": "17:40",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 067 handover",
+      "body": "New request and stable result projection verified locally. Next establish bounded owned manifest staging for streamed inputs before HTTP adaptation.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over the use case and plan controlled owned staging"
     }
   ],
   "defects": [
@@ -7005,6 +7101,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1284,
       "verifiedAt": 1303,
       "proof": "Actual Day 65 JAR with property 0 exits 0 and imports both files while the new acceptance assertion exits 1; corrected packaged CLI exits 2 with empty stdout, invalid settings never invoke composition, 50 focused and 10 process checks pass. New requirement gap, not a retroactive Day 65 bug."
+    },
+    {
+      "id": "BUG-067-A",
+      "title": "New request acceptance requires blank path rejection before service invocation",
+      "day": 67,
+      "opened": 1310,
+      "verifiedAt": 1326,
+      "proof": "Actual Day 66 packaged raw session returned READ_FAILURE with version 0 and total 0, new baseline assertion exits 1. New request constructor rejects null/blank path and negative version; 28 focused checks pass including no invocation for invalid request. New contract gap, not retroactive defect in trusted raw API."
     }
   ]
 };

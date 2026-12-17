@@ -255,3 +255,7 @@ Focused source/fixture failure and correction, initial Make test discovery failu
 ## Day 066
 
 Day 65 packaged baseline against new invalid-configuration requirement, 50 new focused checks and 27 prior CLI checks, strict Make and JUnit, exact archive and 10 startup plus 12 prior packaged process cases. [Actual outputs](../career/day-066/VERIFICATION.md).
+
+## Day 067
+
+Day 66 raw request baseline, 28 new focused checks and 129 existing focused checks, strict Make and JUnit, exact legacy archive and 12 prior operator plus 10 startup process cases. [Actual outputs](../career/day-067/VERIFICATION.md).

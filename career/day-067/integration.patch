@@ -1,0 +1,186 @@
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java b/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java
+index d6d7b35..965a440 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java
+@@ -1,7 +1,8 @@
+ package com.atsj.survey.cli;
+ 
+ import com.atsj.survey.service.ManifestIntakeReceipt;
+-import com.atsj.survey.service.ManifestIntakeReceipt.*;
++import com.atsj.survey.service.ManifestIntakeResult;
++import com.atsj.survey.service.ManifestIntakeRequest;
+ import com.atsj.survey.service.ManifestIntakeReceiptText;
+ import com.atsj.survey.service.ManifestIntakeComposition;
+ import com.atsj.survey.service.ManifestIntakeSettings;
+@@ -24,14 +25,15 @@ public final class VersionedManifestOperator {
+         if (status != 0) System.exit(status);
+     }
+ 
+-    private record Request(Path seed, long expected, Path intake) {}
++    private record Request(ManifestIntakeRequest seed, ManifestIntakeRequest intake) {}
+ 
+     private static Request parse(String[] args) {
+         if (args.length != 3 || args[0].isBlank() || args[2].isBlank()
+                 || !VERSION.matcher(args[1]).matches())
+             throw new IllegalArgumentException("OPERATOR_USAGE");
+         long expected = Long.parseLong(args[1]); // Also rejects overflow above Long.MAX_VALUE.
+-        return new Request(Path.of(args[0]), expected, Path.of(args[2]));
++        return new Request(new ManifestIntakeRequest(Path.of(args[0]), 0),
++                new ManifestIntakeRequest(Path.of(args[2]), expected));
+     }
+ 
+     public static int run(String[] args, PrintStream out, PrintStream err) {
+@@ -66,13 +68,13 @@ public final class VersionedManifestOperator {
+         var session = compose.apply(settings);
+         try {
+             if (Thread.interrupted()) throw new InterruptedException("OPERATOR_INTERRUPTED");
+-            ManifestIntakeReceipt seed = session.importFileIfVersion(request.seed(), 0);
++            ManifestIntakeResult seed = session.execute(request.seed());
+             render("SEED", seed, session, out);
+-            int status = exitCode(seed);
++            int status = resultExitCode(seed);
+             if (status != 0) return status; // Never attempt intake after a failed seed.
+-            ManifestIntakeReceipt intake = session.importFileIfVersion(request.intake(), request.expected());
++            ManifestIntakeResult intake = session.execute(request.intake());
+             render("INTAKE", intake, session, out);
+-            return exitCode(intake);
++            return resultExitCode(intake);
+         } catch (InterruptedException interrupted) {
+             Thread.currentThread().interrupt();
+             err.println("status=INTERRUPTED action=INSPECT_SESSION");
+@@ -80,26 +82,26 @@ public final class VersionedManifestOperator {
+         }
+     }
+ 
+-    private static void render(String phase, ManifestIntakeReceipt receipt,
++    private static void render(String phase, ManifestIntakeResult result,
+             ManifestIntakeComposition.Session session, PrintStream out) {
+-        out.println("phase=" + phase + " " + ManifestIntakeReceiptText.format(receipt));
+-        if (receipt.publication() == Publication.UNKNOWN) return; // No inferred state or retry.
++        out.println("phase=" + phase + " " + ManifestIntakeReceiptText.formatResult(result));
++        if (result.publication() == ManifestIntakeResult.Publication.UNKNOWN) return; // No inferred state or retry.
+         var snapshot = session.snapshot();
+         out.println("session=LOCAL phase=" + phase + " version=" + snapshot.version()
+                 + " total=" + snapshot.surveys().size());
+     }
+ 
+     static int exitCode(ManifestIntakeReceipt receipt) {
+-        return switch (receipt) {
+-            case Published ignored -> 0;
+-            case Empty ignored -> 0;
+-            case RowRejected ignored -> 3;
+-            case BusinessRejected ignored -> 3;
+-            case FileRejected ignored -> 3;
+-            case Stale ignored -> 4;
+-            case ReadFailure ignored -> 5;
+-            case WorkerFailure ignored -> 5;
+-            case WriteUncertain ignored -> 6;
++        return resultExitCode(ManifestIntakeResult.fromReceipt(receipt));
++    }
++
++    private static int resultExitCode(ManifestIntakeResult result) {
++        return switch (result.status()) {
++            case APPLIED, EMPTY -> 0;
++            case ROW_REJECTED, BUSINESS_REJECTED, FILE_REJECTED -> 3;
++            case STALE -> 4;
++            case READ_FAILURE, WORKER_FAILURE -> 5;
++            case WRITE_UNCERTAIN -> 6;
+         };
+     }
+ }
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java b/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java
+index 6590ffc..e0cd479 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java
+@@ -21,11 +21,13 @@ public final class ManifestIntakeComposition {
+         private final ManifestIntakeSettings settings;
+         private final VersionedSurveyBatchPort port;
+         private final ManifestIntakeService intake;
++        private final ManifestIntakeUseCase useCase;
+ 
+         private Session(ManifestIntakeSettings settings, VersionedSurveyBatchPort port) {
+             this.settings = Objects.requireNonNull(settings, "settings");
+             this.port = Objects.requireNonNull(port, "port");
+             this.intake = new ManifestIntakeService(new ParallelManifestIntake(port, settings.workers()));
++            this.useCase = new ManifestIntakeUseCase(intake);
+         }
+ 
+         public ManifestIntakeSettings settings() { return settings; }
+@@ -34,6 +36,10 @@ public final class ManifestIntakeComposition {
+             return intake.importFileIfVersion(path, expected);
+         }
+ 
++        public ManifestIntakeResult execute(ManifestIntakeRequest request) throws InterruptedException {
++            return useCase.execute(request);
++        }
++
+         public VersionedSurveyBatchPort.VersionedSnapshot snapshot() {
+             return port.versionedSnapshot();
+         }
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java b/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java
+index c2ee77a..b914e18 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java
+@@ -1,6 +1,6 @@
+ package com.atsj.survey.service;
+ 
+-import com.atsj.survey.service.ManifestIntakeReceipt.*;
++import com.atsj.survey.service.ManifestIntakeResult.*;
+ import java.util.Locale;
+ import java.util.Objects;
+ import java.util.OptionalInt;
+@@ -11,35 +11,26 @@ public final class ManifestIntakeReceiptText {
+     private ManifestIntakeReceiptText() {}
+ 
+     public static String format(ManifestIntakeReceipt receipt) {
+-        Objects.requireNonNull(receipt, "receipt");
+-        String status = switch (receipt) {
+-            case Published ignored -> "APPLIED";
+-            case Empty ignored -> "EMPTY";
+-            case RowRejected ignored -> "ROW_REJECTED";
+-            case BusinessRejected ignored -> "BUSINESS_REJECTED";
+-            case Stale ignored -> "STALE";
+-            case FileRejected ignored -> "FILE_REJECTED";
+-            case ReadFailure ignored -> "READ_FAILURE";
+-            case WorkerFailure ignored -> "WORKER_FAILURE";
+-            case WriteUncertain ignored -> "WRITE_UNCERTAIN";
+-        };
+-        String details = switch (receipt) {
+-            case Published applied -> " version=" + number(applied.observedVersion());
+-            case Empty empty -> " version=" + number(empty.observedVersion());
+-            case RowRejected row -> " line=" + row.result().line() + " code=" + quote(row.result().code());
+-            case BusinessRejected rejected -> " line=" + rejected.physicalLine() + " reason="
+-                    + rejected.result().reason().name() + " id=" + quote(rejected.result().id())
+-                    + " version=" + number(rejected.observedVersion());
+-            case Stale stale -> " expectedVersion=" + stale.result().expected() + " actualVersion="
+-                    + stale.result().actual() + " action=REFRESH_AND_DECIDE";
+-            case FileRejected file -> " code=" + quote(file.code());
+-            case ReadFailure ignored -> " code=FILE_IO_FAILURE";
+-            case WorkerFailure ignored -> " code=WORKER_EXECUTION_FAILURE";
+-            case WriteUncertain ignored -> " action=RECONCILE_BEFORE_RETRY";
++        return formatResult(ManifestIntakeResult.fromReceipt(receipt));
++    }
++
++    public static String formatResult(ManifestIntakeResult result) {
++        Objects.requireNonNull(result, "result");
++        String details = switch (result.detail()) {
++            case Version version -> " version=" + number(version.observed());
++            case Row row -> " line=" + row.line() + " code=" + quote(row.code());
++            case Business rejected -> " line=" + rejected.line() + " reason="
++                    + rejected.reason() + " id=" + quote(rejected.id())
++                    + " version=" + number(rejected.observed());
++            case Conflict stale -> " expectedVersion=" + stale.expected() + " actualVersion="
++                    + stale.actual() + " action=" + result.action();
++            case FileCode file -> " code=" + quote(file.code());
++            case InfrastructureCode infrastructure -> " code=" + infrastructure.code();
++            case NoDetail ignored -> " action=" + result.action();
+         };
+-        return "status=" + status + " publication=" + receipt.publication()
+-                + " committedInserts=" + number(receipt.committedInserts())
+-                + " registryTotal=" + number(receipt.registryTotal()) + details;
++        return "status=" + result.status() + " publication=" + result.publication()
++                + " committedInserts=" + number(result.committedInserts())
++                + " registryTotal=" + number(result.registryTotal()) + details;
+     }
+ 
+     private static String number(OptionalInt value) {

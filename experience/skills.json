@@ -3405,6 +3405,11 @@
           "day": 64,
           "step": 1248,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1324,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -3955,6 +3960,11 @@
           "day": 66,
           "step": 1289,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1317,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4085,6 +4095,11 @@
           "day": 66,
           "step": 1300,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1329,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4135,6 +4150,11 @@
           "day": 66,
           "step": 1299,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1328,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4180,6 +4200,11 @@
           "day": 66,
           "step": 1300,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1329,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4310,6 +4335,11 @@
           "day": 66,
           "step": 1295,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1323,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4330,6 +4360,11 @@
           "day": 65,
           "step": 1272,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1325,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4350,6 +4385,11 @@
           "day": 66,
           "step": 1304,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1331,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4365,6 +4405,11 @@
           "day": 66,
           "step": 1303,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1332,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     },
@@ -4380,6 +4425,41 @@
           "day": 66,
           "step": 1297,
           "path": "career/day-066/VERIFICATION.md"
+        },
+        {
+          "day": 67,
+          "step": 1320,
+          "path": "career/day-067/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0183",
+      "day": 67,
+      "category": "Development",
+      "name": "Define a validated transport-independent application request and execute existing use-case dependencies exactly once",
+      "step": 1326,
+      "proof": "Blank/negative request values reject before invocation; real conditional results and interrupted calls demonstrate separation of request, application service and adapter.",
+      "evidence": [
+        {
+          "day": 67,
+          "step": 1326,
+          "path": "career/day-067/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0184",
+      "day": 67,
+      "category": "Development",
+      "name": "Project internal typed outcomes into a stable application result without retaining infrastructure causes",
+      "step": 1326,
+      "proof": "All nine receipt variants project precise status, counts, physical diagnostics and actions; actual lost acknowledgement preserves unknown effect and no retry; prior CLI compatibility passes.",
+      "evidence": [
+        {
+          "day": 67,
+          "step": 1326,
+          "path": "career/day-067/VERIFICATION.md"
         }
       ]
     }
@@ -5571,6 +5651,24 @@
         "Process compatibility"
       ],
       "task": "Test valid and invalid override precedence, compare default receipt bytes, and independently prove fresh versus intentionally shared session state."
+    },
+    {
+      "day": 67,
+      "achievement": "Validated request value, framework-independent application use case, stable typed projected outcome, unified receipt formatting and unchanged operator process contract.",
+      "next": "Day 68 — Controlled manifest staging and owned input lifecycle",
+      "reference": "28 new named checks; 60 Make mains and 2,005 named checks; 54 local JUnit cases; 268 production classes; 12 operator and 10 startup JVM cases.",
+      "tech": [
+        "Application request record",
+        "Use case boundary",
+        "Result projection",
+        "Sealed details",
+        "OptionalInt",
+        "OptionalLong",
+        "Exhaustive pattern switch",
+        "Failure cause exclusion",
+        "Process compatibility"
+      ],
+      "task": "Reproduce blank path validation, compare actual result details and snapshot, and inject acknowledgement loss to demonstrate no automatic retry."
     }
   ],
   "technologies": [

@@ -1,7 +1,8 @@
 package com.atsj.survey.cli;
 
 import com.atsj.survey.service.ManifestIntakeReceipt;
-import com.atsj.survey.service.ManifestIntakeReceipt.*;
+import com.atsj.survey.service.ManifestIntakeResult;
+import com.atsj.survey.service.ManifestIntakeRequest;
 import com.atsj.survey.service.ManifestIntakeReceiptText;
 import com.atsj.survey.service.ManifestIntakeComposition;
 import com.atsj.survey.service.ManifestIntakeSettings;
@@ -24,14 +25,15 @@ public final class VersionedManifestOperator {
         if (status != 0) System.exit(status);
     }
 
-    private record Request(Path seed, long expected, Path intake) {}
+    private record Request(ManifestIntakeRequest seed, ManifestIntakeRequest intake) {}
 
     private static Request parse(String[] args) {
         if (args.length != 3 || args[0].isBlank() || args[2].isBlank()
                 || !VERSION.matcher(args[1]).matches())
             throw new IllegalArgumentException("OPERATOR_USAGE");
         long expected = Long.parseLong(args[1]); // Also rejects overflow above Long.MAX_VALUE.
-        return new Request(Path.of(args[0]), expected, Path.of(args[2]));
+        return new Request(new ManifestIntakeRequest(Path.of(args[0]), 0),
+                new ManifestIntakeRequest(Path.of(args[2]), expected));
     }
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
@@ -66,13 +68,13 @@ public final class VersionedManifestOperator {
         var session = compose.apply(settings);
         try {
             if (Thread.interrupted()) throw new InterruptedException("OPERATOR_INTERRUPTED");
-            ManifestIntakeReceipt seed = session.importFileIfVersion(request.seed(), 0);
+            ManifestIntakeResult seed = session.execute(request.seed());
             render("SEED", seed, session, out);
-            int status = exitCode(seed);
+            int status = resultExitCode(seed);
             if (status != 0) return status; // Never attempt intake after a failed seed.
-            ManifestIntakeReceipt intake = session.importFileIfVersion(request.intake(), request.expected());
+            ManifestIntakeResult intake = session.execute(request.intake());
             render("INTAKE", intake, session, out);
-            return exitCode(intake);
+            return resultExitCode(intake);
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             err.println("status=INTERRUPTED action=INSPECT_SESSION");
@@ -80,26 +82,26 @@ public final class VersionedManifestOperator {
         }
     }
 
-    private static void render(String phase, ManifestIntakeReceipt receipt,
+    private static void render(String phase, ManifestIntakeResult result,
             ManifestIntakeComposition.Session session, PrintStream out) {
-        out.println("phase=" + phase + " " + ManifestIntakeReceiptText.format(receipt));
-        if (receipt.publication() == Publication.UNKNOWN) return; // No inferred state or retry.
+        out.println("phase=" + phase + " " + ManifestIntakeReceiptText.formatResult(result));
+        if (result.publication() == ManifestIntakeResult.Publication.UNKNOWN) return; // No inferred state or retry.
         var snapshot = session.snapshot();
         out.println("session=LOCAL phase=" + phase + " version=" + snapshot.version()
                 + " total=" + snapshot.surveys().size());
     }
 
     static int exitCode(ManifestIntakeReceipt receipt) {
-        return switch (receipt) {
-            case Published ignored -> 0;
-            case Empty ignored -> 0;
-            case RowRejected ignored -> 3;
-            case BusinessRejected ignored -> 3;
-            case FileRejected ignored -> 3;
-            case Stale ignored -> 4;
-            case ReadFailure ignored -> 5;
-            case WorkerFailure ignored -> 5;
-            case WriteUncertain ignored -> 6;
+        return resultExitCode(ManifestIntakeResult.fromReceipt(receipt));
+    }
+
+    private static int resultExitCode(ManifestIntakeResult result) {
+        return switch (result.status()) {
+            case APPLIED, EMPTY -> 0;
+            case ROW_REJECTED, BUSINESS_REJECTED, FILE_REJECTED -> 3;
+            case STALE -> 4;
+            case READ_FAILURE, WORKER_FAILURE -> 5;
+            case WRITE_UNCERTAIN -> 6;
         };
     }
 }

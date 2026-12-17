@@ -281,5 +281,15 @@
       291
     ],
     "reason": "Equivalent project exception-handling prompts share the demonstrated explanation while original IDs and wording remain searchable."
+  },
+  {
+    "canonical": 490,
+    "ids": [
+      490,
+      491,
+      492,
+      493
+    ],
+    "reason": "Equivalent practical Optional-use prompts share the demonstrated answer while retaining every original ID and wording."
   }
 ]

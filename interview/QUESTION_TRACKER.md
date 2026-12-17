@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 344 introduced, 1964 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 349 introduced, 1959 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -677,3 +677,12 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0833 — Do you know about the Factory pattern? [Step 1288](https://sabareeshrao.github.io/ATSJ/#step=1288&rv=5).
 - Q0666 — Is an Immutable Class always Thread-Safe? [Step 1289](https://sabareeshrao.github.io/ATSJ/#step=1289&rv=5).
 [Day mapping](day-066.json).
+
+## Day 067
+
+- Q0484 — Besides Null Handling, what other advantages does the Optional class provide? [Step 1314](https://sabareeshrao.github.io/ATSJ/#step=1314&rv=5).
+- Q0490 — Have you used Optional personally? [Step 1324](https://sabareeshrao.github.io/ATSJ/#step=1324&rv=5).
+- Q0491 — Do you use Optional practically in your project? [Step 1324](https://sabareeshrao.github.io/ATSJ/#step=1324&rv=5).
+- Q0492 — Did you guys leverage the Optional class? [Step 1324](https://sabareeshrao.github.io/ATSJ/#step=1324&rv=5).
+- Q0493 — Can you tell me a particular scenario where you used Optional? [Step 1324](https://sabareeshrao.github.io/ATSJ/#step=1324&rv=5).
+[Day mapping](day-067.json).
