@@ -6838,5 +6838,165 @@
     "path": "career/day-045/03-handover.md",
     "day": 45,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define explicit scoped remediation lifecycle and decision contract",
+    "step": 856,
+    "path": "career/day-046/01-contract.md",
+    "day": 46,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct unchecked mutable state and alias defect fixture",
+    "step": 857,
+    "path": "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java",
+    "day": 46,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce direct completion and mutation of prior alias",
+    "step": 858,
+    "path": "career/day-046/setup/01-unchecked-transition.sh",
+    "day": 46,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Encode allowed state transitions in enum switch",
+    "step": 859,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java",
+    "day": 46,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate scoped identity decision metadata and transition consistency",
+    "step": 860,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java",
+    "day": 46,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a fresh immutable snapshot for each accepted decision",
+    "step": 861,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java",
+    "day": 46,
+    "time": "10:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose deterministic lifecycle walkthrough and invalid scenarios",
+    "step": 862,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java",
+    "day": 46,
+    "time": "11:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Independently validate transition trace and immutable state evidence",
+    "step": 863,
+    "path": "career/day-046/setup/verify-lifecycle.py",
+    "day": 46,
+    "time": "11:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify guarded direct rejection and complete immutable walkthrough",
+    "step": 864,
+    "path": "career/day-046/setup/02-guarded-lifecycle.sh",
+    "day": 46,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify backdated terminal and invalid scope or scenario rejection",
+    "step": 865,
+    "path": "career/day-046/setup/03-invalid-transitions.sh",
+    "day": 46,
+    "time": "12:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify all-match and header-only input create no work items",
+    "step": 866,
+    "path": "career/day-046/setup/04-empty-review.sh",
+    "day": 46,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify individual immutable snapshots identity and decision history",
+    "step": 867,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java",
+    "day": 46,
+    "time": "13:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test all sixteen state and action combinations against explicit oracle",
+    "step": 868,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java",
+    "day": 46,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify key metadata Unicode time ordering and forged transition rejection",
+    "step": 869,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java",
+    "day": 46,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused immutable work-item lifecycle assertions",
+    "step": 870,
+    "path": "career/day-046/setup/05-lifecycle-tests.sh",
+    "day": 46,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register immutable remediation work-item regression main",
+    "step": 871,
+    "path": "career/project/Makefile",
+    "day": 46,
+    "time": "14:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean package and regression gate",
+    "step": 872,
+    "path": "career/day-046/setup/06-package-regression.sh",
+    "day": 46,
+    "time": "15:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twenty-eight packaged entry points and lifecycle integration",
+    "step": 873,
+    "path": "career/day-046/setup/07-artifact-launch.sh",
+    "day": 46,
+    "time": "15:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice transition matrix and immutable decision snapshots",
+    "step": 874,
+    "path": "career/day-046/02-practice.md",
+    "day": 46,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover immutable lifecycle and prepare multi-item review session",
+    "step": 875,
+    "path": "career/day-046/03-handover.md",
+    "day": 46,
+    "time": "17:00"
   }
 ]

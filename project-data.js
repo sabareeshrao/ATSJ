@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-045",
+  "revision": "atsj-career-046",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -209,7 +209,12 @@ window.DEEPRESEARCH_DATA={
     "Remediation diagnostics": "#e0ab8b",
     "Remediation implementation": "#9ec5eb",
     "Remediation integration": "#bba8dc",
-    "Remediation verification": "#b7d99e"
+    "Remediation verification": "#b7d99e",
+    "Lifecycle design": "#84c1b5",
+    "Lifecycle diagnostics": "#e0ab8b",
+    "Lifecycle implementation": "#9ec5eb",
+    "Lifecycle integration": "#bba8dc",
+    "Lifecycle verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -420,7 +425,12 @@ window.DEEPRESEARCH_DATA={
     "Remediation diagnostics": "Premature cutoff defect and global priority correction",
     "Remediation implementation": "Exclusive categories and bounded worst-first heap",
     "Remediation integration": "Ranked CLI output and explicit capacity checks",
-    "Remediation verification": "Independent full-sort oracle and boundary checks"
+    "Remediation verification": "Independent full-sort oracle and boundary checks",
+    "Lifecycle design": "Scoped work-item and decision contract",
+    "Lifecycle diagnostics": "Unchecked state mutation and guarded correction",
+    "Lifecycle implementation": "State machine, metadata and immutable snapshots",
+    "Lifecycle integration": "Deterministic decision and transition trace",
+    "Lifecycle verification": "Independent trace and exhaustive state matrix"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4904,6 +4914,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 045 · 14:40",
           "status": "Development action",
           "lessonId": "D045-A16"
+        },
+        {
+          "start": 144,
+          "end": 145,
+          "name": "Register immutable remediation work-item regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register immutable remediation work-item regression main",
+          "anchor": "Day 046 · 14:40",
+          "status": "Development action",
+          "lessonId": "D046-A16"
         }
       ]
     },
@@ -13911,6 +13932,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D045-A20"
         }
       ]
+    },
+    "career/day-046/01-contract.md": {
+      "primary": "Lifecycle design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define explicit scoped remediation lifecycle and decision contract",
+          "domain": "Lifecycle design",
+          "kind": "declaration",
+          "comment": "Define explicit scoped remediation lifecycle and decision contract",
+          "anchor": "Day 046 · 09:00",
+          "status": "Development action",
+          "lessonId": "D046-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java": {
+      "primary": "Lifecycle diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Construct unchecked mutable state and alias defect fixture",
+          "domain": "Lifecycle diagnostics",
+          "kind": "declaration",
+          "comment": "Construct unchecked mutable state and alias defect fixture",
+          "anchor": "Day 046 · 09:20",
+          "status": "Development action",
+          "lessonId": "D046-A02"
+        }
+      ]
+    },
+    "career/day-046/setup/01-unchecked-transition.sh": {
+      "primary": "Lifecycle diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reproduce direct completion and mutation of prior alias",
+          "domain": "Lifecycle diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce direct completion and mutation of prior alias",
+          "anchor": "Day 046 · 09:40",
+          "status": "Development action",
+          "lessonId": "D046-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java": {
+      "primary": "Lifecycle implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Encode allowed state transitions in enum switch",
+          "domain": "Lifecycle implementation",
+          "kind": "declaration",
+          "comment": "Encode allowed state transitions in enum switch",
+          "anchor": "Day 046 · 10:00",
+          "status": "Development action",
+          "lessonId": "D046-A04"
+        },
+        {
+          "start": 32,
+          "end": 67,
+          "name": "Validate scoped identity decision metadata and transition consistency",
+          "domain": "Lifecycle implementation",
+          "kind": "declaration",
+          "comment": "Validate scoped identity decision metadata and transition consistency",
+          "anchor": "Day 046 · 10:20",
+          "status": "Development action",
+          "lessonId": "D046-A05"
+        },
+        {
+          "start": 69,
+          "end": 100,
+          "name": "Create a fresh immutable snapshot for each accepted decision",
+          "domain": "Lifecycle implementation",
+          "kind": "declaration",
+          "comment": "Create a fresh immutable snapshot for each accepted decision",
+          "anchor": "Day 046 · 10:40",
+          "status": "Development action",
+          "lessonId": "D046-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java": {
+      "primary": "Lifecycle integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 67,
+          "name": "Expose deterministic lifecycle walkthrough and invalid scenarios",
+          "domain": "Lifecycle integration",
+          "kind": "declaration",
+          "comment": "Expose deterministic lifecycle walkthrough and invalid scenarios",
+          "anchor": "Day 046 · 11:00",
+          "status": "Development action",
+          "lessonId": "D046-A07"
+        }
+      ]
+    },
+    "career/day-046/setup/verify-lifecycle.py": {
+      "primary": "Lifecycle verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 42,
+          "name": "Independently validate transition trace and immutable state evidence",
+          "domain": "Lifecycle verification",
+          "kind": "declaration",
+          "comment": "Independently validate transition trace and immutable state evidence",
+          "anchor": "Day 046 · 11:20",
+          "status": "Development action",
+          "lessonId": "D046-A08"
+        }
+      ]
+    },
+    "career/day-046/setup/02-guarded-lifecycle.sh": {
+      "primary": "Lifecycle diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Verify guarded direct rejection and complete immutable walkthrough",
+          "domain": "Lifecycle diagnostics",
+          "kind": "declaration",
+          "comment": "Verify guarded direct rejection and complete immutable walkthrough",
+          "anchor": "Day 046 · 11:40",
+          "status": "Development action",
+          "lessonId": "D046-A09"
+        }
+      ]
+    },
+    "career/day-046/setup/03-invalid-transitions.sh": {
+      "primary": "Lifecycle integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify backdated terminal and invalid scope or scenario rejection",
+          "domain": "Lifecycle integration",
+          "kind": "declaration",
+          "comment": "Verify backdated terminal and invalid scope or scenario rejection",
+          "anchor": "Day 046 · 12:00",
+          "status": "Development action",
+          "lessonId": "D046-A10"
+        }
+      ]
+    },
+    "career/day-046/setup/04-empty-review.sh": {
+      "primary": "Lifecycle integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Verify all-match and header-only input create no work items",
+          "domain": "Lifecycle integration",
+          "kind": "declaration",
+          "comment": "Verify all-match and header-only input create no work items",
+          "anchor": "Day 046 · 13:00",
+          "status": "Development action",
+          "lessonId": "D046-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java": {
+      "primary": "Lifecycle verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 58,
+          "name": "Verify individual immutable snapshots identity and decision history",
+          "domain": "Lifecycle verification",
+          "kind": "declaration",
+          "comment": "Verify individual immutable snapshots identity and decision history",
+          "anchor": "Day 046 · 13:20",
+          "status": "Development action",
+          "lessonId": "D046-A12"
+        },
+        {
+          "start": 60,
+          "end": 88,
+          "name": "Test all sixteen state and action combinations against explicit oracle",
+          "domain": "Lifecycle verification",
+          "kind": "declaration",
+          "comment": "Test all sixteen state and action combinations against explicit oracle",
+          "anchor": "Day 046 · 13:40",
+          "status": "Development action",
+          "lessonId": "D046-A13"
+        },
+        {
+          "start": 90,
+          "end": 121,
+          "name": "Verify key metadata Unicode time ordering and forged transition rejection",
+          "domain": "Lifecycle verification",
+          "kind": "declaration",
+          "comment": "Verify key metadata Unicode time ordering and forged transition rejection",
+          "anchor": "Day 046 · 14:00",
+          "status": "Development action",
+          "lessonId": "D046-A14"
+        }
+      ]
+    },
+    "career/day-046/setup/05-lifecycle-tests.sh": {
+      "primary": "Lifecycle verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused immutable work-item lifecycle assertions",
+          "domain": "Lifecycle verification",
+          "kind": "declaration",
+          "comment": "Execute focused immutable work-item lifecycle assertions",
+          "anchor": "Day 046 · 14:20",
+          "status": "Development action",
+          "lessonId": "D046-A15"
+        }
+      ]
+    },
+    "career/day-046/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean package and regression gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean package and regression gate",
+          "anchor": "Day 046 · 15:00",
+          "status": "Development action",
+          "lessonId": "D046-A17"
+        }
+      ]
+    },
+    "career/day-046/setup/07-artifact-launch.sh": {
+      "primary": "Lifecycle verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 65,
+          "name": "Verify twenty-eight packaged entry points and lifecycle integration",
+          "domain": "Lifecycle verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-eight packaged entry points and lifecycle integration",
+          "anchor": "Day 046 · 15:40",
+          "status": "Development action",
+          "lessonId": "D046-A18"
+        }
+      ]
+    },
+    "career/day-046/02-practice.md": {
+      "primary": "Lifecycle design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice transition matrix and immutable decision snapshots",
+          "domain": "Lifecycle design",
+          "kind": "declaration",
+          "comment": "Practice transition matrix and immutable decision snapshots",
+          "anchor": "Day 046 · 16:20",
+          "status": "Development action",
+          "lessonId": "D046-A19"
+        }
+      ]
+    },
+    "career/day-046/03-handover.md": {
+      "primary": "Lifecycle design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover immutable lifecycle and prepare multi-item review session",
+          "domain": "Lifecycle design",
+          "kind": "declaration",
+          "comment": "Handover immutable lifecycle and prepare multi-item review session",
+          "anchor": "Day 046 · 17:00",
+          "status": "Development action",
+          "lessonId": "D046-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -14374,6 +14694,17 @@ window.DEEPRESEARCH_DATA={
         "Remediation implementation",
         "Remediation integration",
         "Remediation verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 046",
+      [
+        "Lifecycle design",
+        "Lifecycle diagnostics",
+        "Lifecycle implementation",
+        "Lifecycle integration",
+        "Lifecycle verification",
         "Build integration"
       ]
     ]
@@ -15457,6 +15788,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-045/setup/07-artifact-launch.sh#L1-L60",
         "career/day-045/02-practice.md#L1-L6",
         "career/day-045/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 046 · Explicit remediation work-item lifecycle and immutable review decisions",
+      "ids": [
+        "career/day-046/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java#L1-L26",
+        "career/day-046/setup/01-unchecked-transition.sh#L1-L7",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L1-L30",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L32-L67",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L69-L100",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java#L1-L67",
+        "career/day-046/setup/verify-lifecycle.py#L1-L42",
+        "career/day-046/setup/02-guarded-lifecycle.sh#L1-L5",
+        "career/day-046/setup/03-invalid-transitions.sh#L1-L4",
+        "career/day-046/setup/04-empty-review.sh#L1-L8",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L1-L58",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L60-L88",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L90-L121",
+        "career/day-046/setup/05-lifecycle-tests.sh#L1-L2",
+        "career/project/Makefile#L144-L145",
+        "career/day-046/setup/06-package-regression.sh#L1-L1",
+        "career/day-046/setup/07-artifact-launch.sh#L1-L65",
+        "career/day-046/02-practice.md#L1-L6",
+        "career/day-046/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -21438,6 +21794,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-045/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-046/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-046/setup/01-unchecked-transition.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java#L1-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/01-unchecked-transition.sh#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L32-L67",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L1-L30"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L69-L100",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L32-L67"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java#L1-L67",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L69-L100"
+    },
+    {
+      "to": "career/day-046/setup/verify-lifecycle.py#L1-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java#L1-L67"
+    },
+    {
+      "to": "career/day-046/setup/02-guarded-lifecycle.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/verify-lifecycle.py#L1-L42"
+    },
+    {
+      "to": "career/day-046/setup/03-invalid-transitions.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/02-guarded-lifecycle.sh#L1-L5"
+    },
+    {
+      "to": "career/day-046/setup/04-empty-review.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/03-invalid-transitions.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L1-L58",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/04-empty-review.sh#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L60-L88",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L1-L58"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L90-L121",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L60-L88"
+    },
+    {
+      "to": "career/day-046/setup/05-lifecycle-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L90-L121"
+    },
+    {
+      "to": "career/project/Makefile#L144-L145",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/05-lifecycle-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-046/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L144-L145"
+    },
+    {
+      "to": "career/day-046/setup/07-artifact-launch.sh#L1-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-046/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/setup/07-artifact-launch.sh#L1-L65"
+    },
+    {
+      "to": "career/day-046/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -22295,7 +22791,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-045/setup/06-package-regression.sh#L1-L1",
     "career/day-045/setup/07-artifact-launch.sh#L1-L60",
     "career/day-045/02-practice.md#L1-L6",
-    "career/day-045/03-handover.md#L1-L5"
+    "career/day-045/03-handover.md#L1-L5",
+    "career/day-046/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java#L1-L26",
+    "career/day-046/setup/01-unchecked-transition.sh#L1-L7",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L1-L30",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L32-L67",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L69-L100",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java#L1-L67",
+    "career/day-046/setup/verify-lifecycle.py#L1-L42",
+    "career/day-046/setup/02-guarded-lifecycle.sh#L1-L5",
+    "career/day-046/setup/03-invalid-transitions.sh#L1-L4",
+    "career/day-046/setup/04-empty-review.sh#L1-L8",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L1-L58",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L60-L88",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L90-L121",
+    "career/day-046/setup/05-lifecycle-tests.sh#L1-L2",
+    "career/project/Makefile#L144-L145",
+    "career/day-046/setup/06-package-regression.sh#L1-L1",
+    "career/day-046/setup/07-artifact-launch.sh#L1-L65",
+    "career/day-046/02-practice.md#L1-L6",
+    "career/day-046/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -22530,9 +23046,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 679,
-    "blocks": 855,
-    "steps": 855,
+    "files": 694,
+    "blocks": 875,
+    "steps": 875,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -26810,6 +27326,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 045 · Handover prioritized review and prepare remediation lifecycle",
       "startStep": 855,
       "id": "career/day-045/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 046 · Define explicit scoped remediation lifecycle and decision contract",
+      "startStep": 856,
+      "id": "career/day-046/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 046 · Construct unchecked mutable state and alias defect fixture",
+      "startStep": 857,
+      "id": "career/project/packaged/fixtures/remediationlifecycle/UncheckedLifecycleProbe.java#L1-L26"
+    },
+    {
+      "title": "Day 046 · Reproduce direct completion and mutation of prior alias",
+      "startStep": 858,
+      "id": "career/day-046/setup/01-unchecked-transition.sh#L1-L7"
+    },
+    {
+      "title": "Day 046 · Encode allowed state transitions in enum switch",
+      "startStep": 859,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L1-L30"
+    },
+    {
+      "title": "Day 046 · Validate scoped identity decision metadata and transition consistency",
+      "startStep": 860,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L32-L67"
+    },
+    {
+      "title": "Day 046 · Create a fresh immutable snapshot for each accepted decision",
+      "startStep": 861,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java#L69-L100"
+    },
+    {
+      "title": "Day 046 · Expose deterministic lifecycle walkthrough and invalid scenarios",
+      "startStep": 862,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLifecycleDemo.java#L1-L67"
+    },
+    {
+      "title": "Day 046 · Independently validate transition trace and immutable state evidence",
+      "startStep": 863,
+      "id": "career/day-046/setup/verify-lifecycle.py#L1-L42"
+    },
+    {
+      "title": "Day 046 · Verify guarded direct rejection and complete immutable walkthrough",
+      "startStep": 864,
+      "id": "career/day-046/setup/02-guarded-lifecycle.sh#L1-L5"
+    },
+    {
+      "title": "Day 046 · Verify backdated terminal and invalid scope or scenario rejection",
+      "startStep": 865,
+      "id": "career/day-046/setup/03-invalid-transitions.sh#L1-L4"
+    },
+    {
+      "title": "Day 046 · Verify all-match and header-only input create no work items",
+      "startStep": 866,
+      "id": "career/day-046/setup/04-empty-review.sh#L1-L8"
+    },
+    {
+      "title": "Day 046 · Verify individual immutable snapshots identity and decision history",
+      "startStep": 867,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L1-L58"
+    },
+    {
+      "title": "Day 046 · Test all sixteen state and action combinations against explicit oracle",
+      "startStep": 868,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L60-L88"
+    },
+    {
+      "title": "Day 046 · Verify key metadata Unicode time ordering and forged transition rejection",
+      "startStep": 869,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationWorkItemTest.java#L90-L121"
+    },
+    {
+      "title": "Day 046 · Execute focused immutable work-item lifecycle assertions",
+      "startStep": 870,
+      "id": "career/day-046/setup/05-lifecycle-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 046 · Register immutable remediation work-item regression main",
+      "startStep": 871,
+      "id": "career/project/Makefile#L144-L145"
+    },
+    {
+      "title": "Day 046 · Run complete clean package and regression gate",
+      "startStep": 872,
+      "id": "career/day-046/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 046 · Verify twenty-eight packaged entry points and lifecycle integration",
+      "startStep": 873,
+      "id": "career/day-046/setup/07-artifact-launch.sh#L1-L65"
+    },
+    {
+      "title": "Day 046 · Practice transition matrix and immutable decision snapshots",
+      "startStep": 874,
+      "id": "career/day-046/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 046 · Handover immutable lifecycle and prepare multi-item review session",
+      "startStep": 875,
+      "id": "career/day-046/03-handover.md#L1-L5"
     }
   ]
 };

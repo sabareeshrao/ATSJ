@@ -474,6 +474,13 @@
           "step": 84,
           "proof": "Extend constructor initialization with a delegating overload."
         }
+      ],
+      "evidence": [
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
+        }
       ]
     },
     {
@@ -581,6 +588,11 @@
           "day": 27,
           "step": 472,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
         }
       ]
     },
@@ -3033,6 +3045,11 @@
           "day": 45,
           "step": 850,
           "path": "career/day-045/VERIFICATION.md"
+        },
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
         }
       ]
     },
@@ -3128,6 +3145,11 @@
           "day": 45,
           "step": 850,
           "path": "career/day-045/VERIFICATION.md"
+        },
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
         }
       ]
     },
@@ -3163,6 +3185,11 @@
           "day": 45,
           "step": 850,
           "path": "career/day-045/VERIFICATION.md"
+        },
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
         }
       ]
     },
@@ -3178,6 +3205,41 @@
           "day": 45,
           "step": 850,
           "path": "career/day-045/VERIFICATION.md"
+        },
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0154",
+      "day": 46,
+      "category": "Core Java",
+      "name": "Encode and exhaustively verify an explicit work-item transition matrix",
+      "step": 859,
+      "proof": "Separate typed states and actions, enforce every permitted edge and reject all other combinations, including terminal state changes.",
+      "evidence": [
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0155",
+      "day": 46,
+      "category": "Development",
+      "name": "Apply immutable scoped review decisions with validated chronological history",
+      "step": 861,
+      "proof": "Validate scoped physical-line identity and metadata, copy and append decisions into fresh immutable snapshots, reject backdating and preserve original validation issue and prior snapshots.",
+      "evidence": [
+        {
+          "day": 46,
+          "step": 870,
+          "path": "career/day-046/VERIFICATION.md"
         }
       ]
     }
@@ -3950,6 +4012,28 @@
         "Outlook"
       ],
       "task": "Trace heap replacement and compare selected prefixes against full-sort oracle; reconcile all categories and omitted counts without automatically remediating issues."
+    },
+    {
+      "day": 46,
+      "achievement": "Explicit guarded state machine, scoped work-item keys, validated metadata, immutable decision history and nondecreasing explicit time.",
+      "next": "Immutable multi-item review session and explicit batch decision application",
+      "reference": "67 new assertions, 1311 total; unchecked lifecycle defect corrected; 139 production classes and twenty-eight JAR entry points",
+      "tech": [
+        "Java",
+        "Enums",
+        "Records",
+        "Switch expression",
+        "Instant",
+        "Pattern",
+        "List.copyOf",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Exercise all transition combinations, invalid metadata and backdated decisions; distinguish reviewed disposition from actual remediation."
     }
   ],
   "technologies": [

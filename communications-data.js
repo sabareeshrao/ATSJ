@@ -4351,6 +4351,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Prioritized bounded review verified. Next: explicit remediation work-item lifecycle and immutable review decisions.",
       "to": "Engineering team",
       "relatedAction": "Handover prioritized review and prepare remediation lifecycle"
+    },
+    {
+      "id": "COM-359",
+      "day": 46,
+      "step": 856,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-046",
+      "body": "Introduce explicit remediation work-item state transitions without modifying the captured validation result.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit scoped remediation lifecycle and decision contract"
+    },
+    {
+      "id": "COM-360",
+      "day": 46,
+      "step": 856,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Work-item lifecycle acceptance requirements",
+      "body": "Scope identity to review ID and physical line; record action, actor, reason and explicit time; reject illegal or backdated decisions. REVIEWED is a disposition, not proof of repair.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit scoped remediation lifecycle and decision contract"
+    },
+    {
+      "id": "COM-361",
+      "day": 46,
+      "step": 858,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Unchecked lifecycle defect reproduced",
+      "body": "Unrestricted state setter jumps OPEN to REVIEWED and changes the prior alias. Probe exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce direct completion and mutation of prior alias"
+    },
+    {
+      "id": "COM-362",
+      "day": 46,
+      "step": 864,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Guarded immutable lifecycle verified",
+      "body": "Direct completion rejected. Four accepted decisions reach REVIEWED through the valid edges; the original snapshot remains OPEN with no history and original rejection remains intact.",
+      "to": "Engineering team",
+      "relatedAction": "Verify guarded direct rejection and complete immutable walkthrough"
+    },
+    {
+      "id": "COM-363",
+      "day": 46,
+      "step": 866,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Boundary behavior verified",
+      "body": "Backdated and terminal actions fail. Invalid scope/scenario rejects before manifest access. All-match and empty reviews create no work items.",
+      "to": "Engineering team",
+      "relatedAction": "Verify all-match and header-only input create no work items"
+    },
+    {
+      "id": "COM-364",
+      "day": 46,
+      "step": 870,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Lifecycle regression passed",
+      "body": "67 focused assertions pass including all sixteen state/action combinations and immutable snapshots.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused immutable work-item lifecycle assertions"
+    },
+    {
+      "id": "COM-365",
+      "day": 46,
+      "step": 872,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1311 passing assertions plus parser probe; earlier packaged entry points retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean package and regression gate"
+    },
+    {
+      "id": "COM-366",
+      "day": 46,
+      "step": 875,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 046 handover — ATSJ-046",
+      "body": "Single-item lifecycle verified. Next: immutable multi-item review session with exact-key lookup and batch decision rejection/conflict semantics.",
+      "to": "Engineering team",
+      "relatedAction": "Handover immutable lifecycle and prepare multi-item review session"
     }
   ],
   "defects": [
@@ -4761,6 +4857,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 838,
       "verifiedAt": 844,
       "proof": "FirstKReviewProbe exited 1: naive lines 2, 3 and 4 omit high-priority path-review lines 7 and 9. Corrected RemediationReviewDemo returns lines 7, 9 and 4, reconciles 8 total issues, 3 selected and 5 omitted, and independent full-sort oracle passes."
+    },
+    {
+      "id": "BUG-046-A",
+      "title": "Unchecked state setter bypasses review and mutates prior snapshot",
+      "day": 46,
+      "opened": 858,
+      "verifiedAt": 864,
+      "proof": "UncheckedLifecycleProbe exited 1: unrestricted setter changed OPEN directly to REVIEWED and the previous alias also read REVIEWED. Corrected direct attempt rejects with REMEDIATION_TRANSITION_NOT_ALLOWED; valid four-decision trace independently verified prior OPEN/history=0 and final REVIEWED/history=4, original status REJECTED."
     }
   ]
 };

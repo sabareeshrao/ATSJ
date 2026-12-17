@@ -855,7 +855,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D045-A17": "The clean package passes 1244 assertions plus the parser probe and rebuilds the production archive.",
     "D045-A18": "Run all previous entry points plus the new remediation CLI. Independent full-sort oracle confirms the all-match packaged report and the archive contains exactly 132 production classes.",
     "D045-A19": "Trace worst-first replacement, explain why heap iteration is not sorted and compare limits against the full-sort oracle. Distinguish decision support from automatic repair.",
-    "D045-A20": "Bounded prioritized review and independent category counts are verified. Next, model explicit work-item lifecycle transitions and immutable review decisions."
+    "D045-A20": "Bounded prioritized review and independent category counts are verified. Next, model explicit work-item lifecycle transitions and immutable review decisions.",
+    "D046-A01": "Use four states and four allowed edges with scoped review identifier and original line. Record actor, reason and explicit time; REVIEWED means review disposition only, not a verified repair.",
+    "D046-A02": "A mutable work item with an unrestricted setter can skip directly to reviewed; another reference points to the same changed object, losing the earlier snapshot.",
+    "D046-A03": "The selected path issue jumps from OPEN to REVIEWED without a review decision, and the prior alias also reads REVIEWED. The isolated defect probe exits 1.",
+    "D046-A04": "Separate actions from states, permit only four defined edges and reject all others. Keep REVIEWED terminal for this snapshot so completion cannot silently reopen the workflow.",
+    "D046-A05": "Constrain review key and actor identifiers, preserve an explicit timestamp, trim Unicode reason and reject controls or invalid lengths. Check every transition against the state policy.",
+    "D046-A06": "Open with an empty history; require a legal next state and nondecreasing timestamps, copy the previous history, append the validated transition and return a fresh work item. Original issue and previous snapshots remain unchanged.",
+    "D046-A07": "Select the highest-ranked issue, build explicit example decisions, apply them and print actual state edges, metadata and preserved snapshots. Invalid scenarios throw; no issues return an empty review.",
+    "D046-A08": "Parse event records, apply the independent allowed-edge table, check actor, reason, nondecreasing timestamps and old/final snapshot states. Ensure original rejection remains unchanged.",
+    "D046-A09": "Direct completion now exits 1. The valid path progresses OPEN, IN_REVIEW, DEFERRED, IN_REVIEW, REVIEWED with four decisions. The prior snapshot remains OPEN and original rejected status remains unchanged.",
+    "D046-A10": "A backdated legal action and an action after review completion fail; malformed scope or scenario is rejected before opening a deliberately nonexistent manifest.",
+    "D046-A11": "Both valid duplicate and header-only manifest yield totalIssues=0 and selected=0; independent verification confirms no fabricated transition.",
+    "D046-A12": "Test each snapshot, exact predecessor and successor states, action order, actor, reason, timestamp and original issue identity. A completed review must not imply repair.",
+    "D046-A13": "Enumerate all combinations; assert four allowed and twelve rejected. Check earlier history size remains unchanged for every attempted transition.",
+    "D046-A14": "Test invalid scope and physical line, actor and reason bounds, controls, surrogate rejection, equal and backdated timestamps, nulls and inconsistent transition target.",
+    "D046-A15": "All 67 focused checks pass for the complete transition matrix, immutable snapshots, scoped keys, metadata and time ordering.",
+    "D046-A16": "Append the new lifecycle regression to the existing package suite; preserve all earlier review, validation and domain tests.",
+    "D046-A17": "The clean package passes 1311 assertions plus the parser probe and rebuilds the production archive.",
+    "D046-A18": "Run all previous packaged entry points plus the lifecycle CLI using generated artifact and receipt fixtures. Independent trace verification passes; archive contains exactly 139 production classes.",
+    "D046-A19": "Draw state edges, try invalid and backdated decisions, and explain why actor metadata is not authentication and REVIEWED is not a repaired artifact.",
+    "D046-A20": "Single-item lifecycle, scoped keys and validated chronological history are verified. Next, manage multiple work items independently in an immutable session and define batch decision rejection semantics."
   },
   "files": {},
   "briefEnglishDays": [
@@ -879,6 +899,7 @@ window.TRANSCRIPT_MENTOR_TE={
     42,
     43,
     44,
-    45
+    45,
+    46
   ]
 };

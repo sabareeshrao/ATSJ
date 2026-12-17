@@ -1,0 +1,13 @@
+[
+  {
+    "id": 235,
+    "code": "Q0235",
+    "question": "Have you ever got a chance to design an immutable class?",
+    "answer": "In this project RemediationWorkItem is an immutable class. It is final, uses private final fields, accepts only an immutable typed issue through its factory, and copies its history with List.copyOf. Rather than expose a setter, apply validates the action and timestamp, appends a decision to a fresh list, then returns a new snapshot. The previous reference still has its original state and history, demonstrated by the lifecycle tests. The nested key, issue, decision and transition values are immutable as well. The benefit is predictable old snapshots and safe sharing of their contents; the trade-off is allocation and copying. This does not make concurrent publication of a new current snapshot atomic, nor make the decisions authenticated or persisted.",
+    "day": 46,
+    "step": 861,
+    "action": "D046-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationWorkItem.java"
+  }
+]

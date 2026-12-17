@@ -140,3 +140,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ManifestValidationReportTest
 
 # Day 045 — bounded prioritized remediation review regression.
 PACKAGED_TESTS += com.atsj.survey.service.RemediationReviewTest
+
+# Day 046 — immutable remediation work-item lifecycle regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationWorkItemTest
