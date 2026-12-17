@@ -127,3 +127,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 034
 
 34 observed Linux command responses. Shared builder leakage and raw ID multiline defects reproduced and corrected; independent immutable text and exact total parity verified. 41 new checks (885 total), sixteen JAR launches, exact 80 production classes. [Actual outputs](../career/day-034/VERIFICATION.md).
+
+## Day 035
+
+42 observed Linux command responses. Naive delimiter defect reproduced and corrected; independent Python parser verifies ten edge-case rows, four manifest exports and packaged output. 39 new checks (924 total), seventeen JAR launches, exact 82 production classes. [Actual outputs](../career/day-035/VERIFICATION.md).

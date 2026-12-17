@@ -632,7 +632,30 @@ window.TRANSCRIPT_MENTOR_TE={
     "D034-A20": "The clean package gate passes 885 assertions plus the parser probe before producing the executable JAR.",
     "D034-A21": "Run the prior demos and the new report CLI from the production archive. The archive contains exactly 80 production classes with no test or fixture payload.",
     "D034-A22": "Reproduce the defects, test your own mixed identifiers and selected metadata, and explain the separate plain-text display and structured export contracts.",
-    "D034-A23": "The in-memory text report now preserves exact totals and independent builder ownership. Next, implement a separate CSV export contract with StringJoiner and round-trip verification."
+    "D034-A23": "The in-memory text report now preserves exact totals and independent builder ownership. Next, implement a separate CSV export contract with StringJoiner and round-trip verification.",
+    "D035-A01": "Export each selected survey occurrence as id,images,bytes without a TOTAL footer. Quote IDs, preserve valid text, reject unsupported controls, and distinguish machine CSV from spreadsheet-safe display.",
+    "D035-A02": "Explore delimiter placement, prefix/suffix and setEmptyValue; compare ordinary joining APIs and a CRLF record joiner.",
+    "D035-A03": "The three joining approaches produce equivalent comma-separated labels; the bracketed joiner applies its prefix and suffix, and the record joiner adds CRLF boundaries.",
+    "D035-A04": "Joining raw field text with commas does not encode a comma inside an ID. The draft row has an extra column instead of one quoted identifier.",
+    "D035-A05": "The unquoted SUR-A,B identifier splits the row into four fields. The isolated assertion exits 1; joining delimiters alone is not CSV serialization.",
+    "D035-A06": "Always quote the ID and double embedded quotes; preserve commas, CR/LF, tabs and ordinary Unicode. Reject unpaired surrogates and unsupported ISO controls instead of silently changing data.",
+    "D035-A07": "Snapshot the source, filter once per occurrence, join each encoded row and then join records with CRLF. Keep numeric text exact and include the header even for zero rows.",
+    "D035-A08": "Create ten data rows with commas, quotes, CR, LF, CRLF, tabs, ordinary Unicode, repeated occurrences and maximum metadata. Encode into explicit UTF-8 bytes.",
+    "D035-A09": "Read UTF-8 with newline translation disabled and use Python csv.reader in strict mode. Assert exact logical fields and schema, and sum integer values without imposing a long limit.",
+    "D035-A10": "The independent parser decodes all ten records and three fields per record, including the comma, embedded newlines, quote and Unicode values. The probe exits 0.",
+    "D035-A11": "Import existing accepted records, apply the minimum-image predicate and write only CSV bytes to stdout. Keep registry evidence on stderr and detect output failure.",
+    "D035-A12": "Redirect the CLI output into four build artifacts for verification. Registry diagnostics appear separately, and all four invocations exit 0.",
+    "D035-A13": "Decode four ordinary rows, two filtered rows, two boundary rows and zero header-only rows. The boundary record bytes independently sum to 18446744073709551614.",
+    "D035-A14": "Verify empty and rejected-only headers, trailing CRLF, row order, duplicate occurrences, zero bytes and maximum integer metadata.",
+    "D035-A15": "Verify the exact serialized forms for comma, quote, CR/LF, tabs, spaces, backslash and Unicode. Unsupported controls and unpaired surrogates fail explicitly.",
+    "D035-A16": "Check null rejection, duplicate filtering and independent returned Strings. Unsupported selected identifiers fail; excluded identifiers are not serialized.",
+    "D035-A17": "Compare complete expected CSV strings for actual accepted manifests and verify both registries remain unchanged.",
+    "D035-A18": "Append the CSV export test entry point without changing prior tests or packaging targets.",
+    "D035-A19": "All 39 focused checks pass, including schema, quoting, Unicode, ownership and manifest parity.",
+    "D035-A20": "The clean package gate passes 924 assertions plus the parser probe before creating the production-only archive.",
+    "D035-A21": "Run all previous demos and the new CSV CLI from the rebuilt JAR. The independent parser confirms the archive output and the archive contains exactly 82 production classes.",
+    "D035-A22": "Predict joining results, reproduce the naive delimiter defect, create your own edge cases and check them with an independent parser. Explain the separate machine and spreadsheet policies.",
+    "D035-A23": "Verified UTF-8 machine CSV is now distinct from the plain-text report. Next, use NIO Files for explicit output paths, overwrite policy and controlled file publication."
   },
   "files": {},
   "briefEnglishDays": [
@@ -645,6 +668,7 @@ window.TRANSCRIPT_MENTOR_TE={
     31,
     32,
     33,
-    34
+    34,
+    35
   ]
 };

@@ -1,0 +1,1461 @@
+# Day 035 — Actual reference execution
+
+Linux / GNU Make / OpenJDK 21 compiler and archive modules / Python 3 standard library; POSIX shell. Commands from career/project. Day34 clean package (885 assertions plus separate parser probe), sixteen JAR launches and exact 80 production classes passed before authoring. Early commands use compiled baseline. Negative fixture isolated from production. Machine CSV only; not a spreadsheet-safe dialect. Native Windows/IDE not executed.
+
+## D035-A03
+
+```text
+$ mkdir -p build/csv-probes
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -m jdk.compiler/com.sun.tools.javac.Main -d build/csv-probes packaged/fixtures/csv/JoinerProbe.java
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -cp build/csv-probes JoinerProbe
+Empty with delimiters=[]
+Explicit empty value=(none)
+Joiner after add=[A,B,C]
+String.join=A,B,C
+Collectors.joining=A,B,C
+CRLF records visible=id,images,bytes\r\n"A",1,10\r\n
+Exit code: 0
+```
+
+## D035-A05
+
+```text
+$ java -m jdk.compiler/com.sun.tools.javac.Main -d build/csv-probes packaged/fixtures/csv/NaiveCsvDefectProbe.java
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -cp build/csv-probes NaiveCsvDefectProbe
+Naively joined row=SUR-A,B,1,10
+Fields on unquoted comma split=4
+Exception in thread "main" java.lang.AssertionError: Naive delimiter joining changed CSV column count
+	at NaiveCsvDefectProbe.main(NaiveCsvDefectProbe.java:8)
+Exit code: 1
+```
+
+## D035-A10
+
+```text
+$ java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/csv-probes packaged/fixtures/csv/CsvRoundTripFixture.java
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ mkdir -p build/csv-exports
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -cp build/packaged/main:build/csv-probes CsvRoundTripFixture > build/csv-exports/edge.csv
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ python3 ../day-035/setup/verify-csv.py edge build/csv-exports/edge.csv
+edge: 248 UTF-8 bytes; 10 data records; all 3 fields per record
+["id", "images", "bytes"]
+["SUR-A,B", "1", "10"]
+["SUR-\"quote\"", "2", "20"]
+["SUR-LF\nnext", "3", "30"]
+["SUR-CR\rnext", "4", "40"]
+["SUR-CRLF\r\nnext", "5", "50"]
+[" SUR-తెలుగు-😀\\ ", "6", "60"]
+["SUR-tab\tend", "7", "70"]
+["=1+1", "8", "80"]
+["SUR-A,B", "1", "10"]
+["SUR-MAX", "2147483647", "9223372036854775807"]
+Verified images=2147483684 bytes=9223372036854776177
+PASS independent CSV round trip
+Exit code: 0
+```
+
+## D035-A12
+
+```text
+$ java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -cp build/packaged/main com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/mixed.tsv 0 > build/csv-exports/mixed.csv
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/packaged/main com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/mixed.tsv 5 > build/csv-exports/filtered.csv
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/packaged/main com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/large-totals.tsv 0 > build/csv-exports/big.csv
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/packaged/main com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/mixed.tsv 100 > build/csv-exports/empty.csv
+Registry unchanged=true
+Exit code: 0
+```
+
+## D035-A13
+
+```text
+$ python3 ../day-035/setup/verify-csv.py mixed build/csv-exports/mixed.csv
+mixed: 103 UTF-8 bytes; 4 data records; all 3 fields per record
+["id", "images", "bytes"]
+["SUR-1602", "10", "100"]
+["SUR-1601", "20", "200"]
+["SUR-1603", "3", "30"]
+["SUR-తెలుగు", "4", "40"]
+Verified images=37 bytes=370
+PASS independent CSV round trip
+Exit code: 0
+```
+
+```text
+$ python3 ../day-035/setup/verify-csv.py filtered build/csv-exports/filtered.csv
+filtered: 55 UTF-8 bytes; 2 data records; all 3 fields per record
+["id", "images", "bytes"]
+["SUR-1602", "10", "100"]
+["SUR-1601", "20", "200"]
+Verified images=30 bytes=300
+PASS independent CSV round trip
+Exit code: 0
+```
+
+```text
+$ python3 ../day-035/setup/verify-csv.py big build/csv-exports/big.csv
+big: 109 UTF-8 bytes; 2 data records; all 3 fields per record
+["id", "images", "bytes"]
+["SUR-LARGE-A", "2147483647", "9223372036854775807"]
+["SUR-LARGE-B", "2147483647", "9223372036854775807"]
+Verified images=4294967294 bytes=18446744073709551614
+PASS independent CSV round trip
+Exit code: 0
+```
+
+```text
+$ python3 ../day-035/setup/verify-csv.py empty build/csv-exports/empty.csv
+empty: 17 UTF-8 bytes; 0 data records; all 3 fields per record
+["id", "images", "bytes"]
+Verified images=0 bytes=0
+PASS independent CSV round trip
+Exit code: 0
+```
+
+## D035-A19
+
+```text
+$ java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/test packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.SurveyCsvExportTest
+PASS Header-only empty CSV
+PASS Header-only reject-all CSV
+PASS Canonical single record
+PASS Encounter order and duplicate rows
+PASS Final CRLF
+PASS No incompatible summary footer
+PASS Zero bytes rendered
+PASS Maximum values exact decimal text
+PASS Comma preserved inside quotes
+PASS Embedded quote doubled
+PASS Literal LF preserved
+PASS Literal CR preserved
+PASS Literal CRLF preserved
+PASS Tab preserved in quoted field
+PASS Spaces and literal backslash preserved
+PASS Telugu and supplementary character preserved
+PASS Exact UTF-8 round trip
+PASS Machine data preserved; not spreadsheet sanitization
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS Predicate once per occurrence
+PASS Filtered duplicate rows
+PASS Input list unchanged
+PASS Earlier result independent of list mutation
+PASS MISSING_CSV_SOURCE
+PASS MISSING_CSV_RULE
+PASS NullPointerException
+PASS Null input rejected before predicate
+PASS RULE_FAILED
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS Excluded unsupported ID not serialized
+PASS Later export independent of failure
+PASS Ordinary accepted manifest exact CSV
+PASS Selected manifest exact CSV
+PASS Ordinary registry unchanged
+PASS Boundary metadata exact rows
+PASS Boundary registry unchanged
+39 checks passed
+Exit code: 0
+```
+
+## D035-A20
+
+```text
+$ make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'
+rm -rf build
+mkdir -p build/packaged/main build/packaged/test build/historical
+Compiling 78 packaged production sources
+Compiling 24 packaged test sources
+Compiling 45 historical sources
+=== com.atsj.survey.service.ManifestImportTest ===
+PASS ID preserved; numeric whitespace stripped
+PASS parser rejects INVALID_NUMERIC_FIELD
+PASS parser rejects INVALID_COLUMN_COUNT
+PASS parser rejects INVALID_COLUMN_COUNT
+PASS parser rejects INVALID_NUMERIC_FIELD
+PASS parser rejects INVALID_NUMERIC_FIELD
+PASS parser rejects INVALID_ID
+PASS parser rejects INVALID_COUNT
+PASS parser rejects INVALID_BYTES
+PASS parser rejects INVALID_LATITUDE
+PASS parser rejects INVALID_LONGITUDE
+PASS mixed summary counts
+PASS physical line numbers include header
+PASS duplicate row rejected
+PASS trailing field correctly classified
+PASS blank physical row rejected
+PASS duplicate never overwrites accepted value
+PASS accepted records retain input order
+PASS UTF-8 ID decoded
+PASS inventory includes accepted records only
+PASS immutable outcome list
+PASS repeat import is insert-only
+PASS header-only manifest
+PASS bad header fails before writes
+PASS empty file must have header
+PASS missing file propagates IOException without writes
+PASS invalid UTF-8 propagates file-level IOException
+PASS null path rejected
+PASS null dependency rejected
+PASS late read failure propagates
+PASS successful earlier write remains after I/O failure
+PASS borrowed reader not closed by importer
+PASS try-with-resources owner closes reader after failure
+33 checks passed
+=== com.atsj.survey.service.ManifestParserProbe ===
+Trailing empty longitude code: INVALID_NUMERIC_FIELD
+Numeric cause preserved: true
+=== com.atsj.survey.service.SurveyInterfaceTest ===
+PASS empty store through interface
+PASS empty inventory reports zero
+PASS register through interface
+PASS exact ID lookup through interface
+PASS real inventory sum
+PASS interface preserves insert-only rule
+PASS interface accepts existing correction
+PASS existing report reads fresh snapshot after update
+PASS updated value and same size
+PASS old snapshot retains old value
+PASS first-registration order retained
+PASS missing correction does not insert
+PASS rejected change leaves inventory intact
+PASS constructor does not read data
+PASS report accepts a different snapshot implementation
+PASS one snapshot per report invocation
+PASS second invocation takes a fresh snapshot
+PASS empty read-only source
+PASS long total avoids int overflow
+PASS null dependency rejected
+20 checks passed
+=== com.atsj.survey.service.SurveyUpdateEqualityTest ===
+PASS register still refuses duplicate
+PASS duplicate retains original reference
+PASS explicit existing update succeeds
+PASS replacement stored by exact ID
+PASS update maintains size
+PASS update preserves insertion order
+PASS old snapshot keeps old value
+PASS missing update refused
+PASS missing update does not insert
+PASS case-sensitive update
+PASS null replacement rejected
+PASS distinct references equal by value
+PASS reflexive
+PASS symmetric
+PASS transitive
+PASS consistent immutable comparison
+PASS not equal to null
+PASS not equal to another type
+PASS same ID with changed metadata is unequal
+PASS ID participates in equality
+PASS count participates in equality
+PASS bytes participate in equality
+PASS latitude participates in equality
+PASS longitude participates in equality
+PASS signed zero is distinct
+PASS equal values have equal hashes
+PASS hash stable for immutable value
+PASS HashSet deduplicates equal values
+PASS HashSet keeps changed metadata
+PASS HashMap finds equal value key
+PASS different metadata is a different value key
+PASS registry identity remains ID based
+32 checks passed
+=== com.atsj.survey.service.SurveyRegistryTest ===
+PASS empty registry
+PASS first registration
+PASS second registration
+PASS duplicate refused by ID value
+PASS duplicate leaves size unchanged
+PASS original reference retained
+PASS original metadata retained
+PASS missing valid ID
+PASS case-sensitive lookup
+PASS no silent trimming
+PASS separate registry instance
+PASS null survey rejected
+PASS invalid lookup ID: null
+PASS invalid lookup ID: 
+PASS invalid lookup ID:  
+PASS insertion order not sorted
+PASS registration after rejected inputs
+PASS snapshot independent of later additions
+PASS new snapshot includes third survey
+PASS snapshot mutation refused
+PASS failed mutation leaves state unchanged
+21 checks passed
+=== com.atsj.survey.service.RoutingServiceTest ===
+PASS manual review
+PASS import bulk
+PASS partner check
+PASS import 99 normal
+PASS import 100 high
+PASS partner normal
+PASS manual normal
+PASS survey identity
+PASS internal policy accessible in service package
+PASS missing submission
+PASS invalid record rejected before routing
+11 checks passed
+=== com.atsj.survey.service.ExternalIntakeServiceTest ===
+PASS survey identity
+PASS import route
+PASS inclusive threshold
+PASS manual route
+PASS partner route
+PASS UNKNOWN_SOURCE
+PASS parser cause retained
+PASS original enum cause retained
+PASS INVALID_SOURCE
+PASS INVALID_SOURCE
+PASS MISSING_RECORD
+PASS INVALID_ID
+PASS INVALID_COUNT
+PASS no invented cause for status rejection
+PASS INVALID_BYTES
+PASS INVALID_LATITUDE
+PASS INVALID_LONGITUDE
+PASS UNKNOWN_SOURCE
+PASS valid request after rejection
+19 checks passed
+=== com.atsj.survey.service.PageTest ===
+PASS first page order
+PASS first page metadata
+PASS first page next offset
+PASS partial final page
+PASS final page boundary
+PASS offset at total
+PASS empty source
+PASS overflow-safe large limit
+PASS INVALID_PAGE_OFFSET offset=-1 limit=2
+PASS INVALID_PAGE_OFFSET offset=5 limit=2
+PASS INVALID_PAGE_LIMIT offset=0 limit=0
+PASS INVALID_PAGE_LIMIT offset=0 limit=-1
+PASS MISSING_PAGE_SOURCE offset=0 limit=1
+PASS source mutation does not alter page
+PASS immutable page items
+PASS selected null element rejected
+PASS null outside selected slice not scanned
+PASS producer wildcard and typed reads
+PASS accepted survey page
+PASS row outcome page
+PASS review does not mutate registry
+21 checks passed
+=== com.atsj.survey.service.OrderedViewsTest ===
+PASS natural comparable order and duplicates
+PASS original source not sorted
+PASS explicit comparator overrides natural order
+PASS equal comparison preserves stable source order
+PASS inherited supertype comparable bound
+PASS supertype comparator consumes subtype values
+PASS empty source
+PASS single element
+PASS MISSING_REVIEW_SOURCE
+PASS MISSING_REVIEW_COMPARATOR
+PASS null element rejected before sort
+PASS sorted result immutable
+PASS source mutation does not change sorted snapshot
+PASS image descending and ID tie-break
+PASS ascending ID on equal image count
+PASS large byte counts descending
+PASS large-byte sign symmetry
+PASS ascending ID on equal bytes
+PASS comparison equality not object equality
+PASS zero comparison retains distinct entries
+PASS representative transitivity
+PASS actual manifest image order
+PASS sort before paginate
+PASS registry insertion order unchanged
+PASS registry values unchanged
+PASS actual fixture byte ranking
+26 checks passed
+=== com.atsj.survey.service.FilteredViewsTest ===
+PASS consumer predicate, encounter order and duplicates
+PASS source unchanged
+PASS shallow snapshot independent of source edit
+PASS immutable result
+PASS empty source
+PASS none match
+PASS all match
+PASS MISSING_FILTER_SOURCE
+PASS MISSING_FILTER_RULE
+PASS null element rejected before callbacks
+PASS rule evaluated once per item in encounter order
+PASS callback failure propagates
+PASS lambda and anonymous class same result
+PASS Comparable is also a functional interface
+PASS inclusive image minimum
+PASS inclusive byte minimum
+PASS zero minima valid
+PASS long boundary
+PASS NEGATIVE_IMAGE_MINIMUM
+PASS NEGATIVE_BYTE_MINIMUM
+PASS EMPTY_ID_PREFIX
+PASS EMPTY_ID_PREFIX
+PASS exact UTF-8 case-sensitive prefix
+PASS AND requires both rules
+PASS OR admits either rule
+PASS NOT complements composite
+PASS AND skips right on false
+PASS OR skips right on true
+PASS AND evaluates right on true
+PASS OR evaluates right on false
+PASS factory captures original parameter value
+PASS actual manifest preserves matching encounter order
+PASS filter then sort then paginate
+PASS second page exhausts matching total
+PASS empty filtered page
+PASS registry unchanged
+36 checks passed
+=== com.atsj.survey.service.SurveyStreamReviewTest ===
+PASS global filter-sort and duplicate preservation
+PASS stream and loop parity
+PASS source unchanged
+PASS unmodifiable stream list
+PASS result unaffected by later source replacement
+PASS sort before limit and map ID
+PASS zero preview limit
+PASS oversized preview retains all matches
+PASS alternate byte ranking
+PASS consumer variance and stable equal keys
+PASS empty ranked source
+PASS empty preview
+PASS first encounter not highest ranked
+PASS no match Optional empty
+PASS empty source fallback
+PASS findFirst short-circuits before later element
+PASS independent fresh pipelines
+PASS MISSING_STREAM_SOURCE
+PASS MISSING_STREAM_RULE
+PASS MISSING_STREAM_ORDER
+PASS NEGATIVE_STREAM_LIMIT
+PASS snapshot rejects null before short circuit
+PASS callback failure propagates
+PASS filter even then double
+PASS natural ascending stream sort
+PASS descending top three
+PASS actual manifest loop parity
+PASS actual ranked page total
+PASS actual second page
+PASS actual top ID projection
+PASS actual first matching ID
+PASS actual Unicode ID projection
+PASS actual empty ranked page
+PASS registry unchanged
+34 checks passed
+=== com.atsj.survey.service.SurveyNumericReviewTest ===
+PASS record count not image count
+PASS exact image total
+PASS exact byte total
+PASS minimum image count
+PASS maximum image count
+PASS average images per survey
+PASS unweighted mean per-survey ratio
+PASS weighted mean bytes per image
+PASS predicate applied once per record in encounter order
+PASS source unchanged
+PASS summary survives source changes
+PASS filter before reductions
+PASS one match extrema
+PASS single record average
+PASS duplicate occurrences counted
+PASS consumer variance
+PASS zero identities for no matches
+PASS empty extrema not zero
+PASS empty averages not fabricated
+PASS empty input
+PASS valid zero bytes differs from absence
+PASS widen image counts before addition
+PASS exact long upper boundary
+PASS int maximum remains representable
+PASS primitive average over widened sum
+PASS long byte overflow rejected
+PASS MISSING_NUMERIC_SOURCE
+PASS MISSING_NUMERIC_RULE
+PASS null entry rejected before predicate
+PASS callback exception propagated
+PASS int sum wrap demonstration
+PASS long sum wrap demonstration
+PASS practice exact whole sum
+PASS practice odd sum
+PASS practice even sum
+PASS practice odd square sum
+PASS actual full manifest totals
+PASS actual selected totals
+PASS actual selected extrema and average
+PASS actual byte averages
+PASS actual registry and old report unchanged
+41 checks passed
+=== com.atsj.survey.service.SurveyGroupedReviewTest ===
+PASS 9 is small
+PASS 10 is medium
+PASS 19 is medium
+PASS 20 is large
+PASS enum declaration order not encounter order
+PASS small totals
+PASS medium totals
+PASS large totals
+PASS group unweighted ratio
+PASS group weighted ratio
+PASS one filter visit per occurrence
+PASS source unchanged
+PASS summary independent of later source change
+PASS group result immutable
+PASS no matching groups
+PASS empty source has no bands
+PASS missing small key after filtering
+PASS duplicate occurrences retained
+PASS both keys in explicit order
+PASS false retains rejected records
+PASS true retains matching records
+PASS partition predicate once per occurrence
+PASS partition immutable
+PASS empty partition has both zero summaries
+PASS empty partition optional metrics absent
+PASS all match still has false key
+PASS none match still has true key
+PASS predicate supertype accepted
+PASS overflow within band rejected
+PASS overflow within partition rejected
+PASS separate representable groups even when global byte total overflows
+PASS null grouping source rejected
+PASS null partition predicate rejected
+PASS null entry rejected
+PASS no callback before snapshot validation
+PASS partition callback exception propagated
+PASS toMap rejects colliding keys
+PASS group words by length without dropping values
+PASS downstream counting counts elements in each key
+PASS manifest small
+PASS manifest medium
+PASS manifest large
+PASS manifest below threshold
+PASS manifest at or above threshold
+PASS registry and old inventory unchanged
+45 checks passed
+=== com.atsj.survey.service.SurveyMapReviewTest ===
+PASS index preserves encountered keys
+PASS index retains original immutable value
+PASS identifier lookup is exact
+PASS absent ID
+PASS empty index
+PASS index immutable
+PASS index leaves source unchanged
+PASS index owns its mapping snapshot
+PASS identical duplicate rejected
+PASS conflicting duplicate diagnostic
+PASS representatives use enum order
+PASS larger count wins, first tie retained
+PASS reverse tie retains new first
+PASS smaller later candidate cannot replace winner
+PASS other bands unaffected
+PASS absent bands not manufactured
+PASS empty representatives
+PASS representative map immutable
+PASS representatives leave source unchanged
+PASS representatives own snapshot
+PASS group keys in enum order
+PASS nested IDs preserve order and repetitions
+PASS other band projected
+PASS absent band omitted
+PASS empty grouped map
+PASS outer group map immutable
+PASS nested list immutable
+PASS grouping leaves source unchanged
+PASS grouped IDs own snapshot
+PASS null index source rejected
+PASS null representative source rejected
+PASS null grouped source rejected
+PASS null index element rejected
+PASS null representative element rejected
+PASS null group element rejected
+PASS manifest index parity
+PASS accepted first duplicate remains
+PASS manifest small representative
+PASS manifest medium representative
+PASS manifest large representative
+PASS manifest small IDs retain both records
+PASS grouped ID count equals accepted count
+PASS registry unchanged
+43 checks passed
+=== com.atsj.survey.service.SurveyOptionalReviewTest ===
+PASS present survey wraps original value
+PASS exact case-sensitive absent lookup
+PASS missing survey returns empty
+PASS legacy null API unchanged
+PASS required existing survey
+PASS required lookup reports named missing error
+PASS of rejects null
+PASS ofNullable turns null into empty
+PASS unchecked empty get fails
+PASS eligible preferred wins
+PASS fallback lookup and predicate remain lazy
+PASS missing preferred uses fallback
+PASS empty preferred skips predicate
+PASS ineligible preferred uses eligible fallback
+PASS fallback read after preferred rejection
+PASS both ineligible gives empty
+PASS both missing gives empty
+PASS same ineligible ID gives empty
+PASS same ID evaluated once
+PASS selection does not mutate registry
+PASS missing store rejected
+PASS blank ID rejected
+PASS null ID rejected
+PASS invalid fallback rejected even when primary present
+PASS null filter rejected
+PASS null choice filter rejected
+PASS invalid requests do not read store
+PASS store failure propagates without fallback
+PASS predicate failure propagates without fallback
+PASS orElse evaluates argument eagerly
+PASS orElseGet skips present fallback
+PASS orElseGet evaluates empty fallback once
+PASS map transforms present value
+PASS map skips empty value
+PASS filter skips empty value
+PASS map null result becomes empty
+PASS flatMap composes optional result
+PASS flatMap callback must return Optional
+PASS manifest preferred choice
+PASS manifest fallback choice
+PASS manifest no eligible selection
+PASS stream ID flatMaps to survey
+PASS empty stream selection remains empty
+PASS manifest registry unchanged
+44 checks passed
+=== com.atsj.survey.service.SurveyRecordReviewTest ===
+PASS record component accessors
+PASS distinct references with equal record values
+PASS equal records have equal hash
+PASS ID participates in value equality
+PASS images participate in value equality
+PASS bytes participate in value equality
+PASS equal values deduplicate in hash set
+PASS generated display names and values
+PASS domain projection matches direct value
+PASS projection equality deliberately excludes coordinates
+PASS zero bytes are permitted
+PASS null ID rejected
+PASS blank ID rejected
+PASS zero images rejected
+PASS negative images rejected
+PASS negative bytes rejected
+PASS null domain projection rejected
+PASS constructor copies mutable input
+PASS ID projection retains order
+PASS size and first value
+PASS record hash remains stable after source mutation
+PASS report equality follows ordered component list
+PASS reversed order is a different report
+PASS record list accessor immutable
+PASS derived ID list immutable
+PASS null component list rejected
+PASS null element rejected
+PASS empty report is valid
+PASS empty report has no first value
+PASS eligible preferred mapped
+PASS fallback mapped
+PASS empty selection preserved
+PASS invalid fallback still fails
+PASS rule failure does not become absence
+PASS ranking preserves existing deterministic ties
+PASS projection parity with existing ranking
+PASS review reads do not write registry
+PASS old report remains stable after actual registry update
+PASS fresh selection sees explicit registry update
+PASS no matches returns empty report
+PASS null source rejected by existing stream contract
+PASS null rule rejected by existing stream contract
+PASS null order rejected by existing stream contract
+PASS mixed manifest preferred typed value
+PASS mixed manifest fallback typed value
+PASS mixed manifest ranked IDs
+PASS mixed manifest empty report
+PASS real manifest registry unchanged
+48 checks passed
+=== com.atsj.survey.service.SurveyOutcomeReviewTest ===
+PASS instanceof binding obtains typed preferred payload
+PASS fallback carries same value type
+PASS empty outcome preserves both input IDs
+PASS variant equality uses record values
+PASS equal payloads with different variants are distinct
+PASS preferred dispatch extracts nested components
+PASS fallback dispatch extracts nested components
+PASS empty dispatch extracts both IDs
+PASS preferred optional bridge
+PASS fallback optional bridge
+PASS empty optional bridge
+PASS preferred rejects null value
+PASS fallback rejects null value
+PASS empty result rejects null preferred
+PASS empty result rejects blank fallback
+PASS formatter rejects null outcome explicitly
+PASS bridge rejects null outcome
+PASS preferred selected when eligible
+PASS preferred selection does not read or evaluate fallback
+PASS missing preferred uses typed fallback
+PASS missing preferred skips rule and reads fallback once
+PASS ineligible preferred classified as fallback
+PASS ineligible preferred and fallback read once each
+PASS both ineligible produce explicit empty variant
+PASS empty result preserves fallback lookup order
+PASS same eligible ID uses preferred variant
+PASS same selected ID read once
+PASS same absent ID produces empty variant
+PASS same missing ID read once
+PASS ID matching remains case sensitive
+PASS typed selection never writes registry
+PASS missing store rejected
+PASS invalid preferred rejected
+PASS invalid fallback rejected before preferred read
+PASS null rule rejected
+PASS all invalid requests rejected before any store read
+PASS store failure propagates unchanged without fallback
+PASS rule failure propagates unchanged without fallback
+PASS real manifest optional parity at 10
+PASS real manifest typed variant at 10
+PASS real manifest optional parity at 15
+PASS real manifest typed variant at 15
+PASS real manifest optional parity at 21
+PASS real manifest typed variant at 21
+PASS real manifest registry unchanged
+PASS header-only manifest produces explicit empty variant
+46 checks passed
+=== com.atsj.survey.service.SurveyTimestampReviewTest ===
+PASS record equality includes outcome and instant
+PASS different instants remain distinct
+PASS canonical first UTC timestamp
+PASS canonical second UTC timestamp
+PASS ISO instant text round trip
+PASS overlap has identical local date and time
+PASS first overlap offset
+PASS second overlap offset
+PASS first zoned conversion preserves instant
+PASS second zoned conversion preserves instant
+PASS explicit UTC presentation
+PASS timeline order independent of local time
+PASS null outcome rejected
+PASS null timestamp rejected
+PASS null display zone rejected
+PASS null clock rejected
+PASS preferred wrapped without changing outcome
+PASS clock result retained
+PASS one capture after preferred selection
+PASS fallback wrapped
+PASS one capture after fallback selection
+PASS normal no-selection timestamped
+PASS one capture after no selection
+PASS same ID read once and stamped once
+PASS invalid fallback rejected
+PASS invalid request never reads clock or store
+PASS store failure propagates without clock
+PASS rule failure propagates without clock
+PASS clock failure propagates without fallback
+PASS timestamped reviews never write registry
+PASS real manifest outcome parity 10
+PASS clock zone does not alter timestamp 10
+PASS deterministic capture 10
+PASS real manifest outcome parity 15
+PASS clock zone does not alter timestamp 15
+PASS deterministic capture 15
+PASS real manifest outcome parity 21
+PASS clock zone does not alter timestamp 21
+PASS deterministic capture 21
+PASS manifest registry unchanged
+PASS empty manifest yields stamped absence
+41 checks passed
+=== com.atsj.survey.service.SurveyReviewWindowTest ===
+PASS one nanosecond before start excluded
+PASS start included
+PASS last nanosecond included
+PASS end excluded
+PASS after end excluded
+PASS next window owns boundary
+PASS elapsed duration computed from instant endpoints
+PASS equal bounds yield empty window
+PASS fixed 24h lookback distinct from 25h calendar day
+PASS zero duration yields empty lookback
+PASS reversed endpoints rejected
+PASS negative lookback rejected
+PASS null start rejected
+PASS null end rejected
+PASS null point rejected
+PASS null lookback rejected
+PASS null lookback end rejected
+PASS instant underflow propagates
+PASS spring start UTC
+PASS spring end UTC
+PASS spring calendar day 23 hours
+PASS fall endpoints preserve actual offsets
+PASS fall calendar day 25 hours
+PASS UTC calendar day 24 hours
+PASS adjacent calendar windows touch without gaps
+PASS one calendar day reaches next midnight
+PASS 24 elapsed hours do not reach fall next midnight
+PASS calendar month handles shorter February
+PASS skipped civil date has empty window
+PASS null report date rejected
+PASS null calendar zone rejected
+PASS encounter order and equal duplicate entries retained
+PASS filter leaves input unchanged
+PASS filter owns independent immutable snapshot
+PASS result rejects mutation
+PASS empty input produces empty result
+PASS empty window produces empty result
+PASS null list rejected
+PASS null window rejected
+PASS null entry rejected even when no valid matches
+PASS manifest outcomes filtered by time, including absence
+PASS preferred outcome preserved
+PASS fallback outcome preserved
+PASS no eligible outcome preserved
+PASS manifest registry unchanged
+45 checks passed
+=== com.atsj.survey.service.SurveyCostEstimatorTest ===
+PASS Normalized rate equality
+PASS Normalized rate hash parity
+PASS Canonical six-place scale
+PASS Zero rates allowed
+PASS Maximum rate precision
+PASS Exact trailing-zero normalization
+PASS COST_RATE_OUT_OF_RANGE
+PASS COST_RATE_OUT_OF_RANGE
+PASS COST_RATE_PRECISION
+PASS COST_RATE_PRECISION
+PASS MISSING_COST_RATE
+PASS MISSING_COST_RATE
+PASS Image multiplication exact
+PASS Decimal GB conversion preserves one byte
+PASS No intermediate rounding
+PASS Round combined total to cents
+PASS Two half-cent lines exact
+PASS Premature rounding regression
+PASS HALF_UP exact midpoint
+PASS Below midpoint rounds down
+PASS Above midpoint rounds up
+PASS Canonical exact total scale
+PASS Aggregate image counts exceed int safely
+PASS Aggregate bytes exceed long safely
+PASS Large totals remain exact
+PASS Input list unchanged
+PASS Duplicate occurrences retained
+PASS Result independent of later list mutation
+PASS Empty estimate is zero with cents scale
+PASS Empty exact total is zero
+PASS Zero rates produce zero cost
+PASS MISSING_COST_SURVEYS
+PASS MISSING_COST_RATES
+PASS MISSING_COST_SURVEY
+PASS NEGATIVE_COST_COMPONENT
+PASS MISSING_COST_COMPONENT
+PASS Cost value canonical equality
+PASS Only four accepted manifest records priced
+PASS 37 accepted images priced exactly
+PASS 370 accepted bytes priced exactly
+PASS Manifest combined estimate exact
+PASS Manifest estimate rounded once
+PASS Manifest registry unchanged
+43 checks passed
+=== com.atsj.survey.service.ProcessingReferenceTest ===
+PASS Named date group parsed
+PASS Named sequence group parsed as integer
+PASS Leading zeros reproduced
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_REFERENCE_SHAPE
+PASS MISSING_PROCESSING_REFERENCE
+PASS Leap day accepted
+PASS INVALID_REFERENCE_DATE
+PASS INVALID_REFERENCE_DATE
+PASS INVALID_REFERENCE_DATE
+PASS INVALID_REFERENCE_DATE
+PASS Minimum year accepted
+PASS Maximum supported date and sequence
+PASS REFERENCE_YEAR_OUT_OF_RANGE
+PASS REFERENCE_SEQUENCE_OUT_OF_RANGE
+PASS MISSING_REFERENCE_DATE
+PASS REFERENCE_YEAR_OUT_OF_RANGE
+PASS REFERENCE_SEQUENCE_OUT_OF_RANGE
+PASS REFERENCE_SEQUENCE_OUT_OF_RANGE
+PASS Round trip PR-20261216-000042
+PASS Round trip PR-00010101-000001
+PASS Round trip PR-99991231-999999
+PASS Round trip PR-20240229-000010
+PASS Fixture confirms Arabic locale changes numeric formatting
+PASS Canonical reference uses ASCII regardless of ambient locale
+PASS Existing Unicode survey ID preserved
+PASS Draft uses accepted snapshot metadata
+PASS Separate structured reference
+PASS UNKNOWN_SURVEY_ID
+PASS UNKNOWN_SURVEY_ID
+PASS INVALID_REFERENCE_SHAPE
+PASS INVALID_ID
+PASS MISSING_SURVEY_STORE
+PASS MISSING_DRAFT_REFERENCE
+PASS MISSING_DRAFT_SURVEY
+PASS All draft attempts leave registry unchanged
+PASS Explicit later update succeeds
+PASS Existing immutable draft unaffected by later registry update
+PASS New draft sees updated metadata
+50 checks passed
+=== com.atsj.survey.service.SurveyExactInventoryTest ===
+PASS Empty exact identity
+PASS Zero bytes allowed
+PASS MISSING_EXACT_SURVEYS
+PASS MISSING_EXACT_IMAGES
+PASS MISSING_EXACT_BYTES
+PASS NEGATIVE_EXACT_TOTAL
+PASS NEGATIVE_EXACT_TOTAL
+PASS NEGATIVE_EXACT_TOTAL
+PASS INCONSISTENT_EXACT_TOTAL
+PASS INCONSISTENT_EXACT_TOTAL
+PASS INCONSISTENT_EXACT_TOTAL
+PASS INCONSISTENT_EXACT_TOTAL
+PASS INCONSISTENT_EXACT_TOTAL
+PASS MISSING_EXACT_SURVEY
+PASS MISSING_EXACT_TOTAL
+PASS Largest long converts exactly
+PASS Max plus one exact
+PASS Image aggregation crosses int safely
+PASS ArithmeticException
+PASS Operands stay immutable
+PASS Right identity
+PASS Left identity
+PASS Component-wise commutativity
+PASS Component-wise associativity
+PASS Two maximum byte metadata values exact
+PASS Synthetic disjoint-summary composition exceeds long count
+PASS Synthetic image total remains exact
+PASS Synthetic byte total remains exact
+PASS No primitive aggregate ceiling
+PASS Predicate once per occurrence
+PASS Duplicate accepted occurrences retained
+PASS Filtered totals reflect repetitions
+PASS Input list unchanged
+PASS Result independent of later source mutation
+PASS Empty list identity
+PASS Reject-all identity
+PASS MISSING_EXACT_SOURCE
+PASS MISSING_EXACT_RULE
+PASS NullPointerException
+PASS Null source element rejected before predicate
+PASS RULE_FAILED
+PASS Independent partition totals combine exactly
+PASS Ordinary manifest exact totals
+PASS Legacy in-range totals agree
+PASS Ordinary registry unchanged
+PASS Both maximum metadata records accepted
+PASS Large image total exact
+PASS Large manifest byte total exact
+PASS ArithmeticException
+PASS ArithmeticException
+PASS Large registry unchanged
+51 checks passed
+=== com.atsj.survey.service.SurveyInventoryTextReportTest ===
+PASS Exact first report layout
+PASS Second report independent
+PASS No previous report rows
+PASS Earlier returned String unchanged
+PASS Empty report exact layout
+PASS Reject-all report exact layout
+PASS Encounter order preserved
+PASS Duplicate occurrences retained
+PASS Duplicate occurrences included in total
+PASS Canonical LF line endings
+PASS Backslash quote and whitespace escapes
+PASS Escaped whitespace does not add physical lines
+PASS No raw CR or tab in report
+PASS ISO and Unicode control escapes
+PASS No embedded ISO controls
+PASS Control-containing ID remains one row
+PASS Unpaired surrogate escaped
+PASS Telugu and supplementary Unicode preserved
+PASS Literal backslash-n distinguished from newline
+PASS Identifier cannot create an extra TOTAL line
+PASS Actual total unaffected by escaped identifier
+PASS Predicate evaluated once per occurrence
+PASS Excluded row absent
+PASS Filtered total exact
+PASS Input list unchanged
+PASS Returned report independent of later source mutation
+PASS MISSING_TEXT_SOURCE
+PASS MISSING_TEXT_RULE
+PASS NullPointerException
+PASS Null entry rejected before predicate runs
+PASS RULE_FAILED
+PASS Later report unaffected by prior failed render
+PASS Four accepted rows plus header and footer
+PASS Imported Unicode ID retained
+PASS Ordinary manifest totals
+PASS Filtered manifest totals
+PASS Filtered report exact physical lines
+PASS Ordinary registry unchanged
+PASS Maximum row byte values rendered exactly
+PASS BigInteger footer unabridged
+PASS Boundary metadata registry unchanged
+41 checks passed
+=== com.atsj.survey.service.SurveyCsvExportTest ===
+PASS Header-only empty CSV
+PASS Header-only reject-all CSV
+PASS Canonical single record
+PASS Encounter order and duplicate rows
+PASS Final CRLF
+PASS No incompatible summary footer
+PASS Zero bytes rendered
+PASS Maximum values exact decimal text
+PASS Comma preserved inside quotes
+PASS Embedded quote doubled
+PASS Literal LF preserved
+PASS Literal CR preserved
+PASS Literal CRLF preserved
+PASS Tab preserved in quoted field
+PASS Spaces and literal backslash preserved
+PASS Telugu and supplementary character preserved
+PASS Exact UTF-8 round trip
+PASS Machine data preserved; not spreadsheet sanitization
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS Predicate once per occurrence
+PASS Filtered duplicate rows
+PASS Input list unchanged
+PASS Earlier result independent of list mutation
+PASS MISSING_CSV_SOURCE
+PASS MISSING_CSV_RULE
+PASS NullPointerException
+PASS Null input rejected before predicate
+PASS RULE_FAILED
+PASS CSV_UNSUPPORTED_ID_CODE_POINT
+PASS Excluded unsupported ID not serialized
+PASS Later export independent of failure
+PASS Ordinary accepted manifest exact CSV
+PASS Selected manifest exact CSV
+PASS Ordinary registry unchanged
+PASS Boundary metadata exact rows
+PASS Boundary registry unchanged
+39 checks passed
+=== AcceptedSurveyTest ===
+PASS all accessor values
+PASS fractional average
+PASS MISSING_RECORD
+PASS INVALID_ID
+PASS INVALID_COUNT
+PASS INVALID_BYTES
+PASS INVALID_LATITUDE
+PASS INVALID_LONGITUDE
+PASS compact array and order
+PASS empty import
+PASS all invalid import
+PASS null import contract
+12 checks passed
+=== BatchSubmissionTest ===
+PASS zero arguments
+PASS one argument default
+PASS multiple arguments
+PASS array order
+PASS explicit source
+PASS input unchanged
+PASS coordinate preserved
+PASS INVALID_SOURCE
+PASS INVALID_SOURCE
+PASS MISSING_ARRAY
+PASS MISSING_RECORD
+PASS INVALID_LATITUDE
+12 checks passed
+=== FullSurveyBatchTest ===
+PASS valid record
+PASS invalid latitude
+PASS missing record
+PASS blank ID
+PASS null ID
+PASS mixed totals
+PASS first invalid index
+PASS empty batch
+PASS all valid
+PASS null array contract
+10 checks passed
+=== RoutePolicyTest ===
+PASS manual route
+PASS import route
+PASS partner route
+PASS statement parity MANUAL
+PASS statement parity IMPORT
+PASS statement parity PARTNER
+PASS import below threshold
+PASS import at threshold
+PASS partner not import
+PASS null route rejected
+PASS invalid count rejected
+PASS external parser preserved
+12 checks passed
+=== SubmissionTest ===
+PASS constructor default
+PASS constructor explicit
+PASS overload defaults agree
+PASS explicit source preserved
+PASS coordinate preserved
+PASS fractional average
+PASS INVALID_SOURCE
+PASS INVALID_SOURCE
+PASS missing accepted survey
+PASS INVALID_LATITUDE
+10 checks passed
+=== SurveyBatchTest ===
+PASS mixed accepted
+PASS mixed rejected
+PASS empty accepted
+PASS empty rejected
+PASS all invalid accepted
+PASS all invalid rejected
+PASS first invalid
+PASS all valid
+PASS empty search
+9 checks passed
+=== SurveyValidationTest ===
+PASS normal -> VALID
+PASS zero count -> INVALID_COUNT
+PASS negative count -> INVALID_COUNT
+PASS negative bytes -> INVALID_BYTES
+PASS lower boundaries -> VALID
+PASS upper boundaries -> VALID
+PASS latitude outside -> INVALID_LATITUDE
+PASS longitude outside -> INVALID_LONGITUDE
+PASS NaN latitude -> INVALID_LATITUDE
+PASS infinite longitude -> INVALID_LONGITUDE
+PASS fractional average and zero count guard
+12 checks passed
+=== TypedSubmissionTest ===
+PASS three categories
+PASS enum identity
+PASS display label
+PASS default
+PASS order and typed source
+PASS metadata preserved
+PASS external partner
+PASS empty batch
+PASS UNKNOWN_SOURCE
+PASS UNKNOWN_SOURCE
+PASS INVALID_SOURCE
+PASS INVALID_SOURCE
+PASS MISSING_ARRAY
+PASS MISSING_RECORD
+PASS INVALID_LATITUDE
+PASS typed null source
+PASS legacy contract unchanged
+17 checks passed
+All configured test entry points completed successfully.
+mkdir -p build/dist
+java -m jdk.jartool/sun.tools.jar.Main --create --file "build/dist/atsj-manifest.jar" --main-class "com.atsj.survey.cli.ManifestImportDemo" -C build/packaged/main .
+Packaged build/dist/atsj-manifest.jar
+Exit code: 0
+```
+
+## D035-A21
+
+```text
+$ java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv
+Line 2: ACCEPTED
+Line 3: ACCEPTED
+Line 4: DUPLICATE_ID
+Line 5: INVALID_NUMERIC_FIELD
+Line 6: INVALID_NUMERIC_FIELD
+Line 7: INVALID_COLUMN_COUNT
+Line 8: INVALID_COUNT
+Line 9: INVALID_LATITUDE
+Line 10: INVALID_COLUMN_COUNT
+Line 11: ACCEPTED
+Line 12: ACCEPTED
+Attempted=11 Accepted=4 Rejected=7
+Registry size=4 Total images=37
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv
+Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]
+Image-ranked top=[SUR-1601, SUR-1602] Next=2
+Image-ranked rest=[SUR-తెలుగు, SUR-1603]
+Byte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]
+Original order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]
+Registry unchanged=true Images=37
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv
+AND IDs=[SUR-1602, SUR-1601]
+OR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]
+NOT IDs=[SUR-1603, SUR-తెలుగు]
+Prefix IDs=[SUR-తెలుగు]
+Filtered ranked first=[SUR-1601] Total=2 Next=1
+Filtered ranked second=[SUR-1602] Has next=false
+Empty total=0
+Original IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]
+Registry unchanged=true Images=37
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv
+Stream ranked IDs=[SUR-1601, SUR-1602]
+Page one=[SUR-1601] Total=2 Next=1
+Page two=[SUR-1602] Has next=false
+Top ID=[SUR-1601]
+First encountered=SUR-1602
+Missing match=<none>
+Loop parity=true
+Original IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]
+Registry unchanged=true Images=37
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv
+All Surveys=4 Images=37 Bytes=370
+All Min=3 Max=20 AvgImages=9.25
+All MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00
+Filtered Surveys=2 Images=30 Bytes=300
+Filtered Min=10 Max=20 AvgImages=15.00
+Filtered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00
+Empty Surveys=0 Images=0 Bytes=0
+Empty Min=<none> Max=<none> AvgImages=<none>
+Empty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>
+Loop parity=true
+Registry unchanged=true Surveys=4
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv
+SMALL Surveys=2 Images=7 Bytes=70
+MEDIUM Surveys=1 Images=10 Bytes=100
+LARGE Surveys=1 Images=20 Bytes=200
+AtLeast10=false Surveys=2 Images=7 Bytes=70
+AtLeast10=true Surveys=2 Images=30 Bytes=300
+Filtered bands=[MEDIUM, LARGE]
+Empty=false Surveys=0 Images=0 Bytes=0
+Empty=true Surveys=0 Images=0 Bytes=0
+Group parity=true
+Partition parity=true
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv
+Index keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]
+SUR-1602 images=10
+Missing ID=null
+SMALL representative=SUR-తెలుగు
+MEDIUM representative=SUR-1602
+LARGE representative=SUR-1601
+SMALL IDs=[SUR-1603, SUR-తెలుగు]
+MEDIUM IDs=[SUR-1602]
+LARGE IDs=[SUR-1601]
+Index parity=true
+Grouped ID count=4
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15
+Preferred present=true
+Selected ID=SUR-1601
+Selected images=20
+First eligible ID=SUR-1601
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RecordReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15
+Selected=SurveyReviewValue[id=SUR-1601, images=20, bytes=200]
+Ranked IDs=[SUR-1601]
+First ranked=SUR-1601
+Report size=1
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OutcomeReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15
+Outcome=FALLBACK id=SUR-1601 images=20 bytes=200
+Optional parity=true
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimestampReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15 2026-11-01T06:30:00Z America/Chicago
+Outcome=FALLBACK id=SUR-1601 images=20 bytes=200
+ReviewedAt=2026-11-01T06:30:00Z
+Display=2026-11-01T01:30-05:00[America/Chicago]
+Instant round trip=true
+Outcome parity=true
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimeWindowReviewDemo packaged/fixtures/manifest/mixed.tsv 2026-11-01 America/Chicago
+Report date=2026-11-01 zone=America/Chicago
+Window UTC=[2026-11-01T05:00:00Z, 2026-11-02T06:00:00Z)
+Elapsed=PT25H
+Fixture reviews=4 matched=2
+2026-11-01T05:00:00Z FALLBACK id=SUR-1601 images=20 bytes=200
+2026-11-02T05:59:59.999999999Z NO_ELIGIBLE preferred=SUR-1602 fallback=SUR-1601
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.CostEstimateDemo packaged/fixtures/manifest/mixed.tsv 0.015 0.125
+Illustrative rates USD/image=0.015000 USD/decimal GB=0.125000
+Accepted surveys=4
+Exact image cost=0.555000
+Exact storage cost=0.000000046250000
+Exact estimate=0.555000046250000
+Rounded estimate USD=0.56
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042
+Draft reference=PR-20261216-000042
+Reference date=2026-12-16 sequence=42
+Survey=SUR-తెలుగు images=4 bytes=40
+Draft only; no job scheduled
+Registry unchanged=true size=4
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ExactInventoryDemo packaged/fixtures/manifest/large-totals.tsv
+Exact surveys=2
+Exact images=4294967294
+Exact bytes=18446744073709551614
+Legacy exact byte conversion rejected: BigInteger out of long range
+Prior checked-long report rejected: long overflow
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryTextReportDemo packaged/fixtures/manifest/large-totals.tsv 0
+INVENTORY REPORT
+row id="SUR-LARGE-A" images=2147483647 bytes=9223372036854775807
+row id="SUR-LARGE-B" images=2147483647 bytes=9223372036854775807
+TOTAL surveys=2 images=4294967294 bytes=18446744073709551614
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ mkdir -p build/csv-exports
+(No stdout/stderr)
+Exit code: 0
+```
+
+```text
+$ java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/large-totals.tsv 0 > build/csv-exports/jar-big.csv
+Registry unchanged=true
+Exit code: 0
+```
+
+```text
+$ python3 ../day-035/setup/verify-csv.py big build/csv-exports/jar-big.csv
+big: 109 UTF-8 bytes; 2 data records; all 3 fields per record
+["id", "images", "bytes"]
+["SUR-LARGE-A", "2147483647", "9223372036854775807"]
+["SUR-LARGE-B", "2147483647", "9223372036854775807"]
+Verified images=4294967294 bytes=18446744073709551614
+PASS independent CSV round trip
+Exit code: 0
+```
+
+```text
+$ sh ../day-018/setup/11-verify-archive.sh
+Artifact exists and is nonempty
+com/atsj/survey/cli/ManifestImportDemo.class
+Main-Class: com.atsj.survey.cli.ManifestImportDemo
+Exact production class set: 82
+No extra non-class payload (no Java source or TSV fixture)
+Exit code: 0
+```
+

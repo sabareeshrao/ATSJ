@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-034",
+  "revision": "atsj-career-035",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -156,7 +156,12 @@ window.DEEPRESEARCH_DATA={
     "Text diagnostics": "#e0ab8b",
     "Text implementation": "#9ec5eb",
     "Text integration": "#bba8dc",
-    "Text verification": "#b7d99e"
+    "Text verification": "#b7d99e",
+    "CSV export design": "#84c1b5",
+    "Joiner diagnostics": "#e0ab8b",
+    "CSV implementation": "#9ec5eb",
+    "CSV integration": "#bba8dc",
+    "CSV verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -314,7 +319,12 @@ window.DEEPRESEARCH_DATA={
     "Text diagnostics": "Builder state and raw identifier line-break defects",
     "Text implementation": "Local builders, exact aggregation and display escaping",
     "Text integration": "Manifest text report and predicate integration",
-    "Text verification": "Layout, Unicode, ownership and exact manifest parity"
+    "Text verification": "Layout, Unicode, ownership and exact manifest parity",
+    "CSV export design": "Machine CSV schema and serialization contract",
+    "Joiner diagnostics": "Delimiter placement and naive joining defect",
+    "CSV implementation": "Quote doubling and structured record assembly",
+    "CSV integration": "Manifest export with explicit UTF-8 bytes",
+    "CSV verification": "Independent round trips and regression assertions"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4677,6 +4687,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 034 · 15:20",
           "status": "Development action",
           "lessonId": "D034-A18"
+        },
+        {
+          "start": 111,
+          "end": 112,
+          "name": "Register structured CSV regression assertions in the package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register structured CSV regression assertions in the package gate",
+          "anchor": "Day 035 · 15:20",
+          "status": "Development action",
+          "lessonId": "D035-A18"
         }
       ]
     },
@@ -10326,6 +10347,356 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D034-A23"
         }
       ]
+    },
+    "career/day-035/01-contract.md": {
+      "primary": "CSV export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define fixed-schema machine CSV export and UTF-8 ownership",
+          "domain": "CSV export design",
+          "kind": "declaration",
+          "comment": "Define fixed-schema machine CSV export and UTF-8 ownership",
+          "anchor": "Day 035 · 09:00",
+          "status": "Development action",
+          "lessonId": "D035-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/csv/JoinerProbe.java": {
+      "primary": "Joiner diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Compare StringJoiner String.join and Collectors.joining",
+          "domain": "Joiner diagnostics",
+          "kind": "declaration",
+          "comment": "Compare StringJoiner String.join and Collectors.joining",
+          "anchor": "Day 035 · 09:20",
+          "status": "Development action",
+          "lessonId": "D035-A02"
+        }
+      ]
+    },
+    "career/day-035/setup/01-joiner-probe.sh": {
+      "primary": "Joiner diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute empty joiner prefix suffix and stream joining examples",
+          "domain": "Joiner diagnostics",
+          "kind": "declaration",
+          "comment": "Execute empty joiner prefix suffix and stream joining examples",
+          "anchor": "Day 035 · 09:40",
+          "status": "Development action",
+          "lessonId": "D035-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/csv/NaiveCsvDefectProbe.java": {
+      "primary": "Joiner diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Construct a naive CSV delimiter joining defect",
+          "domain": "Joiner diagnostics",
+          "kind": "declaration",
+          "comment": "Construct a naive CSV delimiter joining defect",
+          "anchor": "Day 035 · 10:00",
+          "status": "Development action",
+          "lessonId": "D035-A04"
+        }
+      ]
+    },
+    "career/day-035/setup/02-naive-csv-defect.sh": {
+      "primary": "Joiner diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce the four-field result from an unquoted comma identifier",
+          "domain": "Joiner diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the four-field result from an unquoted comma identifier",
+          "anchor": "Day 035 · 10:20",
+          "status": "Development action",
+          "lessonId": "D035-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java": {
+      "primary": "CSV implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Implement quote doubling and exportable identifier validation",
+          "domain": "CSV implementation",
+          "kind": "declaration",
+          "comment": "Implement quote doubling and exportable identifier validation",
+          "anchor": "Day 035 · 10:40",
+          "status": "Development action",
+          "lessonId": "D035-A06"
+        },
+        {
+          "start": 21,
+          "end": 37,
+          "name": "Assemble quoted CSV fields and CRLF records using independent joiners",
+          "domain": "CSV implementation",
+          "kind": "declaration",
+          "comment": "Assemble quoted CSV fields and CRLF records using independent joiners",
+          "anchor": "Day 035 · 11:00",
+          "status": "Development action",
+          "lessonId": "D035-A07"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/csv/CsvRoundTripFixture.java": {
+      "primary": "CSV verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Build direct accepted-domain fixture with multiline quoted and Unicode identifiers",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Build direct accepted-domain fixture with multiline quoted and Unicode identifiers",
+          "anchor": "Day 035 · 11:20",
+          "status": "Development action",
+          "lessonId": "D035-A08"
+        }
+      ]
+    },
+    "career/day-035/setup/verify-csv.py": {
+      "primary": "CSV verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 42,
+          "name": "Implement independent standard-library CSV field round-trip verification",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Implement independent standard-library CSV field round-trip verification",
+          "anchor": "Day 035 · 11:40",
+          "status": "Development action",
+          "lessonId": "D035-A09"
+        }
+      ]
+    },
+    "career/day-035/setup/03-round-trip-correction.sh": {
+      "primary": "CSV verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Verify ten encoded edge-case records and close the delimiter defect",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Verify ten encoded edge-case records and close the delimiter defect",
+          "anchor": "Day 035 · 12:00",
+          "status": "Development action",
+          "lessonId": "D035-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java": {
+      "primary": "CSV integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 25,
+          "name": "Integrate explicit UTF-8 CSV bytes with manifest export CLI",
+          "domain": "CSV integration",
+          "kind": "declaration",
+          "comment": "Integrate explicit UTF-8 CSV bytes with manifest export CLI",
+          "anchor": "Day 035 · 13:00",
+          "status": "Development action",
+          "lessonId": "D035-A11"
+        }
+      ]
+    },
+    "career/day-035/setup/04-manifest-export.sh": {
+      "primary": "CSV integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Create ordinary filtered large-metadata and empty machine CSV files",
+          "domain": "CSV integration",
+          "kind": "declaration",
+          "comment": "Create ordinary filtered large-metadata and empty machine CSV files",
+          "anchor": "Day 035 · 13:20",
+          "status": "Development action",
+          "lessonId": "D035-A12"
+        }
+      ]
+    },
+    "career/day-035/setup/05-manifest-round-trips.sh": {
+      "primary": "CSV verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Independently decode all four manifest CSV artifacts and verify numeric sums",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Independently decode all four manifest CSV artifacts and verify numeric sums",
+          "anchor": "Day 035 · 13:40",
+          "status": "Development action",
+          "lessonId": "D035-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java": {
+      "primary": "CSV verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 45,
+          "name": "Test canonical record schema order duplicates and exact numeric text",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Test canonical record schema order duplicates and exact numeric text",
+          "anchor": "Day 035 · 14:00",
+          "status": "Development action",
+          "lessonId": "D035-A14"
+        },
+        {
+          "start": 47,
+          "end": 64,
+          "name": "Test quote doubling literal multiline IDs UTF-8 and unsupported controls",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Test quote doubling literal multiline IDs UTF-8 and unsupported controls",
+          "anchor": "Day 035 · 14:20",
+          "status": "Development action",
+          "lessonId": "D035-A15"
+        },
+        {
+          "start": 66,
+          "end": 87,
+          "name": "Test predicate invocation snapshot ownership and failed export isolation",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Test predicate invocation snapshot ownership and failed export isolation",
+          "anchor": "Day 035 · 14:40",
+          "status": "Development action",
+          "lessonId": "D035-A16"
+        },
+        {
+          "start": 89,
+          "end": 112,
+          "name": "Test exact ordinary filtered and large metadata CSV manifest output",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Test exact ordinary filtered and large metadata CSV manifest output",
+          "anchor": "Day 035 · 15:00",
+          "status": "Development action",
+          "lessonId": "D035-A17"
+        }
+      ]
+    },
+    "career/day-035/setup/06-csv-tests.sh": {
+      "primary": "CSV verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused machine CSV contract assertions",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Execute focused machine CSV contract assertions",
+          "anchor": "Day 035 · 15:40",
+          "status": "Development action",
+          "lessonId": "D035-A19"
+        }
+      ]
+    },
+    "career/day-035/setup/07-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete regression suite and rebuild production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete regression suite and rebuild production archive",
+          "anchor": "Day 035 · 16:00",
+          "status": "Development action",
+          "lessonId": "D035-A20"
+        }
+      ]
+    },
+    "career/day-035/setup/08-artifact-launch.sh": {
+      "primary": "CSV verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Verify seventeen archive entry points and packaged CSV round trip",
+          "domain": "CSV verification",
+          "kind": "declaration",
+          "comment": "Verify seventeen archive entry points and packaged CSV round trip",
+          "anchor": "Day 035 · 16:20",
+          "status": "Development action",
+          "lessonId": "D035-A21"
+        }
+      ]
+    },
+    "career/day-035/02-practice.md": {
+      "primary": "CSV export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice structured CSV joining quoting and independent parsing",
+          "domain": "CSV export design",
+          "kind": "declaration",
+          "comment": "Practice structured CSV joining quoting and independent parsing",
+          "anchor": "Day 035 · 16:40",
+          "status": "Development action",
+          "lessonId": "D035-A22"
+        }
+      ]
+    },
+    "career/day-035/03-handover.md": {
+      "primary": "CSV export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover structured CSV export and prepare NIO file publication",
+          "domain": "CSV export design",
+          "kind": "declaration",
+          "comment": "Handover structured CSV export and prepare NIO file publication",
+          "anchor": "Day 035 · 17:00",
+          "status": "Development action",
+          "lessonId": "D035-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -10667,6 +11038,17 @@ window.DEEPRESEARCH_DATA={
         "Text implementation",
         "Text integration",
         "Text verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 035",
+      [
+        "CSV export design",
+        "Joiner diagnostics",
+        "CSV implementation",
+        "CSV integration",
+        "CSV verification",
         "Build integration"
       ]
     ]
@@ -11472,6 +11854,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-034/setup/08-artifact-launch.sh#L1-L17",
         "career/day-034/02-practice.md#L1-L5",
         "career/day-034/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 035 · StringJoiner and structured CSV export",
+      "ids": [
+        "career/day-035/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/csv/JoinerProbe.java#L1-L20",
+        "career/day-035/setup/01-joiner-probe.sh#L1-L3",
+        "career/project/packaged/fixtures/csv/NaiveCsvDefectProbe.java#L1-L10",
+        "career/day-035/setup/02-naive-csv-defect.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L1-L19",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L21-L37",
+        "career/project/packaged/fixtures/csv/CsvRoundTripFixture.java#L1-L23",
+        "career/day-035/setup/verify-csv.py#L1-L42",
+        "career/day-035/setup/03-round-trip-correction.sh#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java#L1-L25",
+        "career/day-035/setup/04-manifest-export.sh#L1-L5",
+        "career/day-035/setup/05-manifest-round-trips.sh#L1-L4",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L1-L45",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L47-L64",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L66-L87",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L89-L112",
+        "career/project/Makefile#L111-L112",
+        "career/day-035/setup/06-csv-tests.sh#L1-L2",
+        "career/day-035/setup/07-package-regression.sh#L1-L1",
+        "career/day-035/setup/08-artifact-launch.sh#L1-L20",
+        "career/day-035/02-practice.md#L1-L5",
+        "career/day-035/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -15892,6 +16302,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-034/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-035/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/csv/JoinerProbe.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-035/setup/01-joiner-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/csv/JoinerProbe.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/fixtures/csv/NaiveCsvDefectProbe.java#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/01-joiner-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/day-035/setup/02-naive-csv-defect.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/csv/NaiveCsvDefectProbe.java#L1-L10"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/02-naive-csv-defect.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L21-L37",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/fixtures/csv/CsvRoundTripFixture.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L21-L37"
+    },
+    {
+      "to": "career/day-035/setup/verify-csv.py#L1-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/csv/CsvRoundTripFixture.java#L1-L23"
+    },
+    {
+      "to": "career/day-035/setup/03-round-trip-correction.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/verify-csv.py#L1-L42"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java#L1-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/03-round-trip-correction.sh#L1-L5"
+    },
+    {
+      "to": "career/day-035/setup/04-manifest-export.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java#L1-L25"
+    },
+    {
+      "to": "career/day-035/setup/05-manifest-round-trips.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/04-manifest-export.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L1-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/05-manifest-round-trips.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L47-L64",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L1-L45"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L66-L87",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L47-L64"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L89-L112",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L66-L87"
+    },
+    {
+      "to": "career/project/Makefile#L111-L112",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L89-L112"
+    },
+    {
+      "to": "career/day-035/setup/06-csv-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L111-L112"
+    },
+    {
+      "to": "career/day-035/setup/07-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/06-csv-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-035/setup/08-artifact-launch.sh#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-035/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/setup/08-artifact-launch.sh#L1-L20"
+    },
+    {
+      "to": "career/day-035/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -16526,7 +17097,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-034/setup/07-package-regression.sh#L1-L1",
     "career/day-034/setup/08-artifact-launch.sh#L1-L17",
     "career/day-034/02-practice.md#L1-L5",
-    "career/day-034/03-handover.md#L1-L5"
+    "career/day-034/03-handover.md#L1-L5",
+    "career/day-035/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/csv/JoinerProbe.java#L1-L20",
+    "career/day-035/setup/01-joiner-probe.sh#L1-L3",
+    "career/project/packaged/fixtures/csv/NaiveCsvDefectProbe.java#L1-L10",
+    "career/day-035/setup/02-naive-csv-defect.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L1-L19",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L21-L37",
+    "career/project/packaged/fixtures/csv/CsvRoundTripFixture.java#L1-L23",
+    "career/day-035/setup/verify-csv.py#L1-L42",
+    "career/day-035/setup/03-round-trip-correction.sh#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java#L1-L25",
+    "career/day-035/setup/04-manifest-export.sh#L1-L5",
+    "career/day-035/setup/05-manifest-round-trips.sh#L1-L4",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L1-L45",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L47-L64",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L66-L87",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L89-L112",
+    "career/project/Makefile#L111-L112",
+    "career/day-035/setup/06-csv-tests.sh#L1-L2",
+    "career/day-035/setup/07-package-regression.sh#L1-L1",
+    "career/day-035/setup/08-artifact-launch.sh#L1-L20",
+    "career/day-035/02-practice.md#L1-L5",
+    "career/day-035/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -16761,9 +17355,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 508,
-    "blocks": 632,
-    "steps": 632,
+    "files": 526,
+    "blocks": 655,
+    "steps": 655,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -19926,6 +20520,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 034 · Handover safe text assembly and prepare structured delimited export",
       "startStep": 632,
       "id": "career/day-034/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 035 · Define fixed-schema machine CSV export and UTF-8 ownership",
+      "startStep": 633,
+      "id": "career/day-035/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 035 · Compare StringJoiner String.join and Collectors.joining",
+      "startStep": 634,
+      "id": "career/project/packaged/fixtures/csv/JoinerProbe.java#L1-L20"
+    },
+    {
+      "title": "Day 035 · Execute empty joiner prefix suffix and stream joining examples",
+      "startStep": 635,
+      "id": "career/day-035/setup/01-joiner-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 035 · Construct a naive CSV delimiter joining defect",
+      "startStep": 636,
+      "id": "career/project/packaged/fixtures/csv/NaiveCsvDefectProbe.java#L1-L10"
+    },
+    {
+      "title": "Day 035 · Reproduce the four-field result from an unquoted comma identifier",
+      "startStep": 637,
+      "id": "career/day-035/setup/02-naive-csv-defect.sh#L1-L2"
+    },
+    {
+      "title": "Day 035 · Implement quote doubling and exportable identifier validation",
+      "startStep": 638,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L1-L19"
+    },
+    {
+      "title": "Day 035 · Assemble quoted CSV fields and CRLF records using independent joiners",
+      "startStep": 639,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCsvExport.java#L21-L37"
+    },
+    {
+      "title": "Day 035 · Build direct accepted-domain fixture with multiline quoted and Unicode identifiers",
+      "startStep": 640,
+      "id": "career/project/packaged/fixtures/csv/CsvRoundTripFixture.java#L1-L23"
+    },
+    {
+      "title": "Day 035 · Implement independent standard-library CSV field round-trip verification",
+      "startStep": 641,
+      "id": "career/day-035/setup/verify-csv.py#L1-L42"
+    },
+    {
+      "title": "Day 035 · Verify ten encoded edge-case records and close the delimiter defect",
+      "startStep": 642,
+      "id": "career/day-035/setup/03-round-trip-correction.sh#L1-L5"
+    },
+    {
+      "title": "Day 035 · Integrate explicit UTF-8 CSV bytes with manifest export CLI",
+      "startStep": 643,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvExportDemo.java#L1-L25"
+    },
+    {
+      "title": "Day 035 · Create ordinary filtered large-metadata and empty machine CSV files",
+      "startStep": 644,
+      "id": "career/day-035/setup/04-manifest-export.sh#L1-L5"
+    },
+    {
+      "title": "Day 035 · Independently decode all four manifest CSV artifacts and verify numeric sums",
+      "startStep": 645,
+      "id": "career/day-035/setup/05-manifest-round-trips.sh#L1-L4"
+    },
+    {
+      "title": "Day 035 · Test canonical record schema order duplicates and exact numeric text",
+      "startStep": 646,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L1-L45"
+    },
+    {
+      "title": "Day 035 · Test quote doubling literal multiline IDs UTF-8 and unsupported controls",
+      "startStep": 647,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L47-L64"
+    },
+    {
+      "title": "Day 035 · Test predicate invocation snapshot ownership and failed export isolation",
+      "startStep": 648,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L66-L87"
+    },
+    {
+      "title": "Day 035 · Test exact ordinary filtered and large metadata CSV manifest output",
+      "startStep": 649,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCsvExportTest.java#L89-L112"
+    },
+    {
+      "title": "Day 035 · Register structured CSV regression assertions in the package gate",
+      "startStep": 650,
+      "id": "career/project/Makefile#L111-L112"
+    },
+    {
+      "title": "Day 035 · Execute focused machine CSV contract assertions",
+      "startStep": 651,
+      "id": "career/day-035/setup/06-csv-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 035 · Run complete regression suite and rebuild production archive",
+      "startStep": 652,
+      "id": "career/day-035/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 035 · Verify seventeen archive entry points and packaged CSV round trip",
+      "startStep": 653,
+      "id": "career/day-035/setup/08-artifact-launch.sh#L1-L20"
+    },
+    {
+      "title": "Day 035 · Practice structured CSV joining quoting and independent parsing",
+      "startStep": 654,
+      "id": "career/day-035/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 035 · Handover structured CSV export and prepare NIO file publication",
+      "startStep": 655,
+      "id": "career/day-035/03-handover.md#L1-L5"
     }
   ]
 };

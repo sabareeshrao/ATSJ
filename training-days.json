@@ -392,5 +392,18 @@
     "communications": 9,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 35,
+    "title": "StringJoiner and structured CSV export",
+    "start": 633,
+    "end": 655,
+    "actions": 23,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

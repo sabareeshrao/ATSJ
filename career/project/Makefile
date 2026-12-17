@@ -107,3 +107,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyExactInventoryTest
 
 # Day 034 — per-call text builders and exact escaped inventory reports.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyInventoryTextReportTest
+
+# Day 035 — independent structured CSV export contract.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyCsvExportTest

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 268 introduced, 2040 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 269 introduced, 2039 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -462,3 +462,9 @@ Shared answer: Q2099/Q2100.
 | Q0045 | Can you discuss a scenario where StringBuilder is preferable over StringBuffer? | 617 | Introduced; practice pending |
 | Q0047 | Why are you not using StringBuffer? | 617 | Introduced; practice pending |
 | Q1654 | A web server handles thousands of requests involving String manipulation. What would you choose among String, StringBuilder and StringBuffer, and which would perform better? | 617 | Introduced; practice pending |
+
+## Day 035
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0784 | You are given a List of Strings. Join all the Strings with a comma and return one single String using Stream API. | 635 | Introduced; practice pending |

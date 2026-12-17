@@ -3295,6 +3295,102 @@
       "body": "Plain-text inventory report verified. Next: separate structured delimited export with CSV quoting and round-trip tests.",
       "to": "Engineering team",
       "relatedAction": "Handover safe text assembly and prepare structured delimited export"
+    },
+    {
+      "id": "COM-271",
+      "day": 35,
+      "step": 633,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-035",
+      "body": "Create machine CSV from accepted metadata. Retain existing plain-text report and survey identity contracts.",
+      "to": "Engineering team",
+      "relatedAction": "Define fixed-schema machine CSV export and UTF-8 ownership"
+    },
+    {
+      "id": "COM-272",
+      "day": 35,
+      "step": 633,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Machine CSV schema",
+      "body": "Fixed id,images,bytes header and CRLF record separators. Encode IDs with double-quote escaping, preserve literal fields and numeric text; do not promise spreadsheet safety.",
+      "to": "Engineering team",
+      "relatedAction": "Define fixed-schema machine CSV export and UTF-8 ownership"
+    },
+    {
+      "id": "COM-273",
+      "day": 35,
+      "step": 637,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Naive delimiter defect reproduced",
+      "body": "SUR-A,B is treated as two raw fields by the naive row join. The three-column contract fails and assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the four-field result from an unquoted comma identifier"
+    },
+    {
+      "id": "COM-274",
+      "day": 35,
+      "step": 642,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Independent correction verified",
+      "body": "The Python standard-library parser decodes ten logical data records, each with three exact fields, including multiline IDs, embedded quote and Unicode. The correction exits 0.",
+      "to": "Engineering team",
+      "relatedAction": "Verify ten encoded edge-case records and close the delimiter defect"
+    },
+    {
+      "id": "COM-275",
+      "day": 35,
+      "step": 645,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Manifest export evidence verified",
+      "body": "Ordinary, filtered, large and empty artifacts independently round-trip. The two maximum-long byte values sum to 18446744073709551614 in the verifier.",
+      "to": "Engineering team",
+      "relatedAction": "Independently decode all four manifest CSV artifacts and verify numeric sums"
+    },
+    {
+      "id": "COM-276",
+      "day": 35,
+      "step": 651,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Machine CSV contract verified",
+      "body": "39 focused assertions passed including fixed schema, quoting, byte format, rejected controls and snapshot ownership.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused machine CSV contract assertions"
+    },
+    {
+      "id": "COM-277",
+      "day": 35,
+      "step": 652,
+      "time": "16:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "924 assertions plus the parser probe passed before packaging. Preserve all existing archive entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete regression suite and rebuild production archive"
+    },
+    {
+      "id": "COM-278",
+      "day": 35,
+      "step": 655,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 035 handover — ATSJ-035",
+      "body": "Structured CSV assembly and independent parser round trips verified. Next: NIO file writing and explicit publication policy.",
+      "to": "Engineering team",
+      "relatedAction": "Handover structured CSV export and prepare NIO file publication"
     }
   ],
   "defects": [
@@ -3617,6 +3713,14 @@
       "opened": 616,
       "verifiedAt": 620,
       "proof": "RawIdentifierDefectProbe exited 1: one survey produced two physical lines. SafeReportProbe exited 0: escaped newline remains inside one quoted row, true footer correct."
+    },
+    {
+      "id": "BUG-035-A",
+      "title": "Naive delimiter joining corrupts CSV column count",
+      "day": 35,
+      "opened": 637,
+      "verifiedAt": 642,
+      "proof": "NaiveCsvDefectProbe exited 1: unquoted comma produced four fields. Python csv.reader independently decoded ten corrected logical rows with exactly three fields; exit 0."
     }
   ]
 }

@@ -6265,10 +6265,10 @@
   },
   {
     "id": 784,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 35,
+    "step": 635,
+    "evidence": "career/day-035/setup/01-joiner-probe.sh",
     "learner_verified": false
   },
   {

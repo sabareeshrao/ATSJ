@@ -1,0 +1,13 @@
+[
+  {
+    "id": 784,
+    "code": "Q0784",
+    "question": "You are given a List of Strings. Join all the Strings with a comma and return one single String using Stream API.",
+    "answer": "Use values.stream().collect(Collectors.joining(\",\")) with import java.util.stream.Collectors. For List.of(\"A\", \"B\", \"C\") the result is \"A,B,C\"; an empty stream yields an empty String, and no extra trailing delimiter is added. String.join(\",\", values) gives the same result without a stream; StringJoiner supports incremental additions and optional prefix/suffix. Delimiter joining is not field serialization: CSV fields containing commas or quotes must be encoded separately before joining. The executed JoinerProbe demonstrates the output.",
+    "day": 35,
+    "step": 635,
+    "action": "D035-A03",
+    "status": "introduced",
+    "evidence": "career/day-035/setup/01-joiner-probe.sh"
+  }
+]

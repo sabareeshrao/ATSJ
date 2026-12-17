@@ -675,6 +675,11 @@
           "day": 34,
           "step": 628,
           "path": "career/day-034/VERIFICATION.md"
+        },
+        {
+          "day": 35,
+          "step": 651,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     },
@@ -868,6 +873,11 @@
           "day": 34,
           "step": 620,
           "path": "career/day-034/VERIFICATION.md"
+        },
+        {
+          "day": 35,
+          "step": 642,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     },
@@ -1261,6 +1271,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 35,
+          "step": 651,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     },
@@ -1411,6 +1426,11 @@
           "day": 34,
           "step": 629,
           "path": "career/day-034/VERIFICATION.md"
+        },
+        {
+          "day": 35,
+          "step": 652,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     },
@@ -1566,6 +1586,11 @@
           "day": 34,
           "step": 630,
           "path": "career/day-034/VERIFICATION.md"
+        },
+        {
+          "day": 35,
+          "step": 653,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     },
@@ -2471,6 +2496,11 @@
           "day": 34,
           "step": 628,
           "path": "career/day-034/VERIFICATION.md"
+        },
+        {
+          "day": 35,
+          "step": 651,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     },
@@ -2501,6 +2531,36 @@
           "day": 34,
           "step": 628,
           "path": "career/day-034/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0132",
+      "day": 35,
+      "category": "Core Java",
+      "name": "Use StringJoiner, String.join and stream joining for delimiter management",
+      "step": 634,
+      "proof": "Demonstrate delimiters, optional prefix/suffix, empty values and Collectors.joining; distinguish joining from field encoding.",
+      "evidence": [
+        {
+          "day": 35,
+          "step": 635,
+          "path": "career/day-035/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0133",
+      "day": 35,
+      "category": "Development",
+      "name": "Serialize machine CSV and verify logical field round trips",
+      "step": 638,
+      "proof": "Implement explicit schema, quote doubling, UTF-8 output, selected occurrence ownership and independent parser validation for multiline and Unicode field content.",
+      "evidence": [
+        {
+          "day": 35,
+          "step": 651,
+          "path": "career/day-035/VERIFICATION.md"
         }
       ]
     }
@@ -3048,6 +3108,25 @@
         "Outlook"
       ],
       "task": "Reproduce mutable-state and row-boundary defects, validate exact reports for your own identifiers and independently explain the display contract."
+    },
+    {
+      "day": 35,
+      "achievement": "StringJoiner assembly, machine CSV schema, quoted field encoding, CRLF logical records, explicit UTF-8 and independent parsing.",
+      "next": "NIO Files and controlled UTF-8 file publication",
+      "reference": "39 new assertions, 924 total; naive delimiter defect corrected; 82 production classes and seventeen JAR launches",
+      "tech": [
+        "Java",
+        "StringJoiner",
+        "Collectors",
+        "StandardCharsets",
+        "Python CSV",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Construct edge-case CSV, independently parse exact rows and verify the distinction between field encoding and delimiter joining."
     }
   ],
   "technologies": [
