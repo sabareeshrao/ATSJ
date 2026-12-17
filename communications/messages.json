@@ -4447,6 +4447,102 @@
       "body": "Single-item lifecycle verified. Next: immutable multi-item review session with exact-key lookup and batch decision rejection/conflict semantics.",
       "to": "Engineering team",
       "relatedAction": "Handover immutable lifecycle and prepare multi-item review session"
+    },
+    {
+      "id": "COM-367",
+      "day": 47,
+      "step": 876,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-047",
+      "body": "Build an immutable multi-item review session from the selected review without changing validation results.",
+      "to": "Engineering team",
+      "relatedAction": "Define selected-item session and all-or-nothing batch contract"
+    },
+    {
+      "id": "COM-368",
+      "day": 47,
+      "step": 876,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Batch acceptance requirements",
+      "body": "Use full scoped keys and expected item revisions; return one typed rejection with failing index and reason. Reject duplicate command keys, preserve priority order and publish nothing if any command fails.",
+      "to": "Engineering team",
+      "relatedAction": "Define selected-item session and all-or-nothing batch contract"
+    },
+    {
+      "id": "COM-369",
+      "day": 47,
+      "step": 878,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Partial-application defect reproduced",
+      "body": "A valid first decision escapes the mutable map even though the second item rejects direct completion. Probe exits 1; both items were required to remain OPEN.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce escaped update when a later command fails"
+    },
+    {
+      "id": "COM-370",
+      "day": 47,
+      "step": 884,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Staged all-or-nothing session verified",
+      "body": "Illegal second command returns INVALID_TRANSITION at index 1. Both originals remain OPEN; valid two-command batch returns two IN_REVIEW snapshots with revision 1.",
+      "to": "Engineering team",
+      "relatedAction": "Verify later illegal command rolls back staged decisions and valid batch succeeds"
+    },
+    {
+      "id": "COM-371",
+      "day": 47,
+      "step": 886,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Selection and conflict boundaries verified",
+      "body": "Stale, foreign, unknown, duplicate and backdated commands return distinct reasons without partial updates. All-match, header-only, zero-limit and no-op batches reconcile.",
+      "to": "Engineering team",
+      "relatedAction": "Reconcile no-issue zero-limit and empty-batch session behavior"
+    },
+    {
+      "id": "COM-372",
+      "day": 47,
+      "step": 890,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Session regression passed",
+      "body": "68 focused assertions pass, including all six rejection reasons and the maximum 256 distinct commands.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused session and all-or-nothing batch assertions"
+    },
+    {
+      "id": "COM-373",
+      "day": 47,
+      "step": 892,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1379 passing assertions plus parser probe; earlier packaged entry points retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean package with session regression included"
+    },
+    {
+      "id": "COM-374",
+      "day": 47,
+      "step": 895,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 047 handover — ATSJ-047",
+      "body": "Multi-item session and batch conflict semantics verified. Next: deterministic session summary with decision audit export and explicit reconciliation.",
+      "to": "Engineering team",
+      "relatedAction": "Handover immutable sessions and prepare audit export"
     }
   ],
   "defects": [
@@ -4865,6 +4961,14 @@
       "opened": 858,
       "verifiedAt": 864,
       "proof": "UncheckedLifecycleProbe exited 1: unrestricted setter changed OPEN directly to REVIEWED and the previous alias also read REVIEWED. Corrected direct attempt rejects with REMEDIATION_TRANSITION_NOT_ALLOWED; valid four-decision trace independently verified prior OPEN/history=0 and final REVIEWED/history=4, original status REJECTED."
+    },
+    {
+      "id": "BUG-047-A",
+      "title": "First staged update escapes when later batch command fails",
+      "day": 47,
+      "opened": 878,
+      "verifiedAt": 884,
+      "proof": "PartialBatchProbe exited 1: second decision rejected but first item changed to IN_REVIEW. Corrected CLI rejected index 1 INVALID_TRANSITION with both originals OPEN/revision=0; independent verification passed, and two valid commands published new IN_REVIEW/revision=1 snapshots."
     }
   ]
 }

@@ -1,0 +1,6 @@
+# Day 047 release audit
+- Reviewed main d4c93bcf1a2ffed673ec8377080013eda7e82f0b, rules, release checklist, prior handover, roadmap, skills and original interview inventory. 810 local baseline blobs matched remote; prior Day46 clean package verified 1311 assertions plus parser probe and 139 production classes.
+- 20 meaningful actions (876–895), 1 original interview question applied to the reproduced mutable-map defect, two new competencies, eight exact-step communications. Existing replay events and mentor notes preserved; only new session code, fixture, tests and Makefile registration added.
+- 123 observed Linux command responses; partial application reproduced and corrected. 68 new and 1311 existing assertions (1379 total), plus parser probe. Independent checks of success, all six rejection reasons, no-op and selected/omitted reconciliation; twenty-nine JAR entry points, exact 146 production classes.
+- M07 deepened; milestone count unchanged. Expected revisions and local all-or-nothing construction do not provide concurrent publication, persistence, authentication, or artifact repair. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

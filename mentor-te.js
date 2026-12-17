@@ -875,7 +875,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D046-A17": "The clean package passes 1311 assertions plus the parser probe and rebuilds the production archive.",
     "D046-A18": "Run all previous packaged entry points plus the lifecycle CLI using generated artifact and receipt fixtures. Independent trace verification passes; archive contains exactly 139 production classes.",
     "D046-A19": "Draw state edges, try invalid and backdated decisions, and explain why actor metadata is not authentication and REVIEWED is not a repaired artifact.",
-    "D046-A20": "Single-item lifecycle, scoped keys and validated chronological history are verified. Next, manage multiple work items independently in an immutable session and define batch decision rejection semantics."
+    "D046-A20": "Single-item lifecycle, scoped keys and validated chronological history are verified. Next, manage multiple work items independently in an immutable session and define batch decision rejection semantics.",
+    "D047-A01": "Retain the selected issue order and counts, use exact scoped keys and require the expected item revision. A batch either returns a new snapshot or one typed rejection; no partial update.",
+    "D047-A02": "Apply two decisions directly to the same map. The first succeeds but the second tries to complete an OPEN item; the mutation has already escaped.",
+    "D047-A03": "The defect probe reports firstState=IN_REVIEW and secondState=OPEN after the later rejection, then exits 1. A failed batch must not modify either item.",
+    "D047-A04": "Record the exact key, expected nonnegative revision and validated decision. Applied returns a snapshot and count; Rejected identifies the first failing index, key and typed reason.",
+    "D047-A05": "Populate a LinkedHashMap from the prioritized review, reject duplicate keys and validate scope even when empty. Preserve the full issue count and omission count; find uses the complete key.",
+    "D047-A06": "Copy the ordered map, reject wrong scope, unknown or duplicate key, stale revision and invalid decisions in caller order. Only after the loop returns successfully is a new immutable session constructed.",
+    "D047-A07": "Run deterministic example batches against actual manifest-derived issues. Print selected order, revision, original status and typed result; the original snapshot is printed again to expose any partial update.",
+    "D047-A08": "Parse the observed trace against explicit expected lines, count reconciliation, result indices and state/revision values. Both successful and rejected batches must retain the original snapshot.",
+    "D047-A09": "The rejected batch reports INVALID_TRANSITION at index 1 and both original states remain OPEN; a valid batch changes two new snapshots to IN_REVIEW with revision 1. Both independent checks pass.",
+    "D047-A10": "Each later failing command returns its distinct typed reason at index 1, no after snapshot is published, and all original snapshots and validation statuses remain unchanged.",
+    "D047-A11": "All-match and empty manifests have no issues, a zero limit retains three omitted issues, and a no-op batch preserves the existing selected snapshot. Independent checks pass.",
+    "D047-A12": "Use report rows in physical order, independently assert priority order, full-scoped equality, omission and cross-scope absence, immutable access and zero selection.",
+    "D047-A13": "Apply distinct commands in reverse priority order, check preserved originals and unchanged untouched item. Test all six rejection reasons and failure precedence; verify no staged object escapes.",
+    "D047-A14": "Reject nulls, invalid revisions and oversized batches; submit 256 distinct commands in reverse order and confirm every new revision, stable priority ordering and unchanged original snapshots.",
+    "D047-A15": "All 68 focused checks pass, covering scope, stale revisions, every rejection reason, atomic snapshot construction and the maximum batch.",
+    "D047-A16": "Append the session regression to the existing package test suite while retaining the earlier lifecycle and all prior modules.",
+    "D047-A17": "The full package passes 1379 assertions plus the parser probe and rebuilds the production archive.",
+    "D047-A18": "Run all previous packaged entry points plus the session CLI against generated receipts. Both package-level session traces verify; archive contains exactly 146 production classes.",
+    "D047-A19": "Predict snapshot and revision results for valid, stale, duplicate, unselected and invalid commands. Distinguish local all-or-nothing construction from a database transaction or concurrent compare-and-set.",
+    "D047-A20": "The ordered multi-item session and typed batch results are verified. Next, reconcile state and revision summaries and export an immutable decision audit without modifying the source artifacts."
   },
   "files": {},
   "briefEnglishDays": [
@@ -900,6 +920,7 @@ window.TRANSCRIPT_MENTOR_TE={
     43,
     44,
     45,
-    46
+    46,
+    47
   ]
 };

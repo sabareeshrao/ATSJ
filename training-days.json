@@ -548,5 +548,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 47,
+    "title": "Immutable multi-item review session and explicit batch decision application",
+    "start": 876,
+    "end": 895,
+    "actions": 20,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

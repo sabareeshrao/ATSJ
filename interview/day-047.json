@@ -1,0 +1,13 @@
+[
+  {
+    "id": 225,
+    "code": "Q0225",
+    "question": "How would you refactor an existing code base to enforce immutability?",
+    "answer": "I would first identify shared mutable state and its invariants, reproduce the failure, then constrain ownership and replace mutation with a new immutable snapshot. In this project the old mutable ordered map updated item one before item two failed, leaving a partial change. RemediationSession owns a defensive ordered map copy and exposes an immutable item list. applyBatch stages replacements in a private map; it returns a new immutable session only when every scoped key, revision and decision passes, otherwise returns a typed rejection. Tests cover old references, rollback after a later rejection, and the maximum batch. This refactoring trades copies for predictable snapshots; it is not a substitute for a database transaction or atomic concurrent publication.",
+    "day": 47,
+    "step": 881,
+    "action": "D047-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java"
+  }
+]

@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-046",
+  "revision": "atsj-career-047",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -214,7 +214,12 @@ window.DEEPRESEARCH_DATA={
     "Lifecycle diagnostics": "#e0ab8b",
     "Lifecycle implementation": "#9ec5eb",
     "Lifecycle integration": "#bba8dc",
-    "Lifecycle verification": "#b7d99e"
+    "Lifecycle verification": "#b7d99e",
+    "Session design": "#84c1b5",
+    "Session diagnostics": "#e0ab8b",
+    "Session implementation": "#9ec5eb",
+    "Session integration": "#bba8dc",
+    "Session verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -430,7 +435,12 @@ window.DEEPRESEARCH_DATA={
     "Lifecycle diagnostics": "Unchecked state mutation and guarded correction",
     "Lifecycle implementation": "State machine, metadata and immutable snapshots",
     "Lifecycle integration": "Deterministic decision and transition trace",
-    "Lifecycle verification": "Independent trace and exhaustive state matrix"
+    "Lifecycle verification": "Independent trace and exhaustive state matrix",
+    "Session design": "Selected-item scope, revision and batch contract",
+    "Session diagnostics": "Partial update reproduction and staged correction",
+    "Session implementation": "Immutable ordered lookup and guarded batch application",
+    "Session integration": "Explicit scoped batch outcome and trace",
+    "Session verification": "Independent trace, rollback and maximum batch tests"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4925,6 +4935,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 046 · 14:40",
           "status": "Development action",
           "lessonId": "D046-A16"
+        },
+        {
+          "start": 147,
+          "end": 148,
+          "name": "Register multi-item remediation session regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register multi-item remediation session regression main",
+          "anchor": "Day 047 · 14:40",
+          "status": "Development action",
+          "lessonId": "D047-A16"
         }
       ]
     },
@@ -14231,6 +14252,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D046-A20"
         }
       ]
+    },
+    "career/day-047/01-contract.md": {
+      "primary": "Session design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define selected-item session and all-or-nothing batch contract",
+          "domain": "Session design",
+          "kind": "declaration",
+          "comment": "Define selected-item session and all-or-nothing batch contract",
+          "anchor": "Day 047 · 09:00",
+          "status": "Development action",
+          "lessonId": "D047-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java": {
+      "primary": "Session diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Construct partial application defect with a mutable ordered map",
+          "domain": "Session diagnostics",
+          "kind": "declaration",
+          "comment": "Construct partial application defect with a mutable ordered map",
+          "anchor": "Day 047 · 09:20",
+          "status": "Development action",
+          "lessonId": "D047-A02"
+        }
+      ]
+    },
+    "career/day-047/setup/01-partial-batch.sh": {
+      "primary": "Session diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce escaped update when a later command fails",
+          "domain": "Session diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce escaped update when a later command fails",
+          "anchor": "Day 047 · 09:40",
+          "status": "Development action",
+          "lessonId": "D047-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java": {
+      "primary": "Session implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 39,
+          "name": "Define revisioned commands and typed batch result variants",
+          "domain": "Session implementation",
+          "kind": "declaration",
+          "comment": "Define revisioned commands and typed batch result variants",
+          "anchor": "Day 047 · 10:00",
+          "status": "Development action",
+          "lessonId": "D047-A04"
+        },
+        {
+          "start": 41,
+          "end": 69,
+          "name": "Construct ordered immutable session with exact scoped-key lookup",
+          "domain": "Session implementation",
+          "kind": "declaration",
+          "comment": "Construct ordered immutable session with exact scoped-key lookup",
+          "anchor": "Day 047 · 10:20",
+          "status": "Development action",
+          "lessonId": "D047-A05"
+        },
+        {
+          "start": 71,
+          "end": 102,
+          "name": "Stage batch decisions and publish only after every validation passes",
+          "domain": "Session implementation",
+          "kind": "declaration",
+          "comment": "Stage batch decisions and publish only after every validation passes",
+          "anchor": "Day 047 · 10:40",
+          "status": "Development action",
+          "lessonId": "D047-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java": {
+      "primary": "Session integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 86,
+          "name": "Expose selected-session batch scenarios and prior snapshot trace",
+          "domain": "Session integration",
+          "kind": "declaration",
+          "comment": "Expose selected-session batch scenarios and prior snapshot trace",
+          "anchor": "Day 047 · 11:00",
+          "status": "Development action",
+          "lessonId": "D047-A07"
+        }
+      ]
+    },
+    "career/day-047/setup/verify-session.py": {
+      "primary": "Session verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 49,
+          "name": "Define independent oracle for ordered snapshots and batch dispositions",
+          "domain": "Session verification",
+          "kind": "declaration",
+          "comment": "Define independent oracle for ordered snapshots and batch dispositions",
+          "anchor": "Day 047 · 11:20",
+          "status": "Development action",
+          "lessonId": "D047-A08"
+        }
+      ]
+    },
+    "career/day-047/setup/02-session-walkthrough.sh": {
+      "primary": "Session diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Verify later illegal command rolls back staged decisions and valid batch succeeds",
+          "domain": "Session diagnostics",
+          "kind": "declaration",
+          "comment": "Verify later illegal command rolls back staged decisions and valid batch succeeds",
+          "anchor": "Day 047 · 11:40",
+          "status": "Development action",
+          "lessonId": "D047-A09"
+        }
+      ]
+    },
+    "career/day-047/setup/03-rejected-batches.sh": {
+      "primary": "Session integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Verify stale revision duplicate foreign omitted and backdated decisions",
+          "domain": "Session integration",
+          "kind": "declaration",
+          "comment": "Verify stale revision duplicate foreign omitted and backdated decisions",
+          "anchor": "Day 047 · 12:00",
+          "status": "Development action",
+          "lessonId": "D047-A10"
+        }
+      ]
+    },
+    "career/day-047/setup/04-empty-sessions.sh": {
+      "primary": "Session integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Reconcile no-issue zero-limit and empty-batch session behavior",
+          "domain": "Session integration",
+          "kind": "declaration",
+          "comment": "Reconcile no-issue zero-limit and empty-batch session behavior",
+          "anchor": "Day 047 · 13:00",
+          "status": "Development action",
+          "lessonId": "D047-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java": {
+      "primary": "Session verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 65,
+          "name": "Test exact-key lookup selection order and immutable session initialization",
+          "domain": "Session verification",
+          "kind": "declaration",
+          "comment": "Test exact-key lookup selection order and immutable session initialization",
+          "anchor": "Day 047 · 13:20",
+          "status": "Development action",
+          "lessonId": "D047-A12"
+        },
+        {
+          "start": 66,
+          "end": 106,
+          "name": "Test successful successive batches and failure atomicity with revision conflicts",
+          "domain": "Session verification",
+          "kind": "declaration",
+          "comment": "Test successful successive batches and failure atomicity with revision conflicts",
+          "anchor": "Day 047 · 13:40",
+          "status": "Development action",
+          "lessonId": "D047-A13"
+        },
+        {
+          "start": 107,
+          "end": 139,
+          "name": "Exercise malformed command bounds and maximum distinct-key batch",
+          "domain": "Session verification",
+          "kind": "declaration",
+          "comment": "Exercise malformed command bounds and maximum distinct-key batch",
+          "anchor": "Day 047 · 14:00",
+          "status": "Development action",
+          "lessonId": "D047-A14"
+        }
+      ]
+    },
+    "career/day-047/setup/05-session-tests.sh": {
+      "primary": "Session verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused session and all-or-nothing batch assertions",
+          "domain": "Session verification",
+          "kind": "declaration",
+          "comment": "Execute focused session and all-or-nothing batch assertions",
+          "anchor": "Day 047 · 14:20",
+          "status": "Development action",
+          "lessonId": "D047-A15"
+        }
+      ]
+    },
+    "career/day-047/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean package with session regression included",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean package with session regression included",
+          "anchor": "Day 047 · 15:00",
+          "status": "Development action",
+          "lessonId": "D047-A17"
+        }
+      ]
+    },
+    "career/day-047/setup/07-artifact-launch.sh": {
+      "primary": "Session verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 76,
+          "name": "Verify packaged session success and conflict alongside prior entry points",
+          "domain": "Session verification",
+          "kind": "declaration",
+          "comment": "Verify packaged session success and conflict alongside prior entry points",
+          "anchor": "Day 047 · 15:40",
+          "status": "Development action",
+          "lessonId": "D047-A18"
+        }
+      ]
+    },
+    "career/day-047/02-practice.md": {
+      "primary": "Session design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice exact-key lookup and stale batch conflict reasoning",
+          "domain": "Session design",
+          "kind": "declaration",
+          "comment": "Practice exact-key lookup and stale batch conflict reasoning",
+          "anchor": "Day 047 · 16:20",
+          "status": "Development action",
+          "lessonId": "D047-A19"
+        }
+      ]
+    },
+    "career/day-047/03-handover.md": {
+      "primary": "Session design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover immutable sessions and prepare audit export",
+          "domain": "Session design",
+          "kind": "declaration",
+          "comment": "Handover immutable sessions and prepare audit export",
+          "anchor": "Day 047 · 17:00",
+          "status": "Development action",
+          "lessonId": "D047-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -14705,6 +15025,17 @@ window.DEEPRESEARCH_DATA={
         "Lifecycle implementation",
         "Lifecycle integration",
         "Lifecycle verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 047",
+      [
+        "Session design",
+        "Session diagnostics",
+        "Session implementation",
+        "Session integration",
+        "Session verification",
         "Build integration"
       ]
     ]
@@ -15813,6 +16144,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-046/setup/07-artifact-launch.sh#L1-L65",
         "career/day-046/02-practice.md#L1-L6",
         "career/day-046/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 047 · Immutable multi-item review session and explicit batch decision application",
+      "ids": [
+        "career/day-047/01-contract.md#L1-L7",
+        "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java#L1-L34",
+        "career/day-047/setup/01-partial-batch.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L1-L39",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L41-L69",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L71-L102",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java#L1-L86",
+        "career/day-047/setup/verify-session.py#L1-L49",
+        "career/day-047/setup/02-session-walkthrough.sh#L1-L12",
+        "career/day-047/setup/03-rejected-batches.sh#L1-L15",
+        "career/day-047/setup/04-empty-sessions.sh#L1-L14",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L1-L65",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L66-L106",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L107-L139",
+        "career/day-047/setup/05-session-tests.sh#L1-L2",
+        "career/project/Makefile#L147-L148",
+        "career/day-047/setup/06-package-regression.sh#L1-L1",
+        "career/day-047/setup/07-artifact-launch.sh#L1-L76",
+        "career/day-047/02-practice.md#L1-L6",
+        "career/day-047/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -21934,6 +22290,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-046/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-047/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-046/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/day-047/setup/01-partial-batch.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L1-L39",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/01-partial-batch.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L41-L69",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L1-L39"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L71-L102",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L41-L69"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java#L1-L86",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L71-L102"
+    },
+    {
+      "to": "career/day-047/setup/verify-session.py#L1-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java#L1-L86"
+    },
+    {
+      "to": "career/day-047/setup/02-session-walkthrough.sh#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/verify-session.py#L1-L49"
+    },
+    {
+      "to": "career/day-047/setup/03-rejected-batches.sh#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/02-session-walkthrough.sh#L1-L12"
+    },
+    {
+      "to": "career/day-047/setup/04-empty-sessions.sh#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/03-rejected-batches.sh#L1-L15"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L1-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/04-empty-sessions.sh#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L66-L106",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L1-L65"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L107-L139",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L66-L106"
+    },
+    {
+      "to": "career/day-047/setup/05-session-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L107-L139"
+    },
+    {
+      "to": "career/project/Makefile#L147-L148",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/05-session-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-047/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L147-L148"
+    },
+    {
+      "to": "career/day-047/setup/07-artifact-launch.sh#L1-L76",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-047/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/setup/07-artifact-launch.sh#L1-L76"
+    },
+    {
+      "to": "career/day-047/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -22811,7 +23307,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-046/setup/06-package-regression.sh#L1-L1",
     "career/day-046/setup/07-artifact-launch.sh#L1-L65",
     "career/day-046/02-practice.md#L1-L6",
-    "career/day-046/03-handover.md#L1-L5"
+    "career/day-046/03-handover.md#L1-L5",
+    "career/day-047/01-contract.md#L1-L7",
+    "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java#L1-L34",
+    "career/day-047/setup/01-partial-batch.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L1-L39",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L41-L69",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L71-L102",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java#L1-L86",
+    "career/day-047/setup/verify-session.py#L1-L49",
+    "career/day-047/setup/02-session-walkthrough.sh#L1-L12",
+    "career/day-047/setup/03-rejected-batches.sh#L1-L15",
+    "career/day-047/setup/04-empty-sessions.sh#L1-L14",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L1-L65",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L66-L106",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L107-L139",
+    "career/day-047/setup/05-session-tests.sh#L1-L2",
+    "career/project/Makefile#L147-L148",
+    "career/day-047/setup/06-package-regression.sh#L1-L1",
+    "career/day-047/setup/07-artifact-launch.sh#L1-L76",
+    "career/day-047/02-practice.md#L1-L6",
+    "career/day-047/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -23046,9 +23562,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 694,
-    "blocks": 875,
-    "steps": 875,
+    "files": 709,
+    "blocks": 895,
+    "steps": 895,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -27426,6 +27942,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 046 · Handover immutable lifecycle and prepare multi-item review session",
       "startStep": 875,
       "id": "career/day-046/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 047 · Define selected-item session and all-or-nothing batch contract",
+      "startStep": 876,
+      "id": "career/day-047/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 047 · Construct partial application defect with a mutable ordered map",
+      "startStep": 877,
+      "id": "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java#L1-L34"
+    },
+    {
+      "title": "Day 047 · Reproduce escaped update when a later command fails",
+      "startStep": 878,
+      "id": "career/day-047/setup/01-partial-batch.sh#L1-L3"
+    },
+    {
+      "title": "Day 047 · Define revisioned commands and typed batch result variants",
+      "startStep": 879,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L1-L39"
+    },
+    {
+      "title": "Day 047 · Construct ordered immutable session with exact scoped-key lookup",
+      "startStep": 880,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L41-L69"
+    },
+    {
+      "title": "Day 047 · Stage batch decisions and publish only after every validation passes",
+      "startStep": 881,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L71-L102"
+    },
+    {
+      "title": "Day 047 · Expose selected-session batch scenarios and prior snapshot trace",
+      "startStep": 882,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java#L1-L86"
+    },
+    {
+      "title": "Day 047 · Define independent oracle for ordered snapshots and batch dispositions",
+      "startStep": 883,
+      "id": "career/day-047/setup/verify-session.py#L1-L49"
+    },
+    {
+      "title": "Day 047 · Verify later illegal command rolls back staged decisions and valid batch succeeds",
+      "startStep": 884,
+      "id": "career/day-047/setup/02-session-walkthrough.sh#L1-L12"
+    },
+    {
+      "title": "Day 047 · Verify stale revision duplicate foreign omitted and backdated decisions",
+      "startStep": 885,
+      "id": "career/day-047/setup/03-rejected-batches.sh#L1-L15"
+    },
+    {
+      "title": "Day 047 · Reconcile no-issue zero-limit and empty-batch session behavior",
+      "startStep": 886,
+      "id": "career/day-047/setup/04-empty-sessions.sh#L1-L14"
+    },
+    {
+      "title": "Day 047 · Test exact-key lookup selection order and immutable session initialization",
+      "startStep": 887,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L1-L65"
+    },
+    {
+      "title": "Day 047 · Test successful successive batches and failure atomicity with revision conflicts",
+      "startStep": 888,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L66-L106"
+    },
+    {
+      "title": "Day 047 · Exercise malformed command bounds and maximum distinct-key batch",
+      "startStep": 889,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java#L107-L139"
+    },
+    {
+      "title": "Day 047 · Execute focused session and all-or-nothing batch assertions",
+      "startStep": 890,
+      "id": "career/day-047/setup/05-session-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 047 · Register multi-item remediation session regression main",
+      "startStep": 891,
+      "id": "career/project/Makefile#L147-L148"
+    },
+    {
+      "title": "Day 047 · Run clean package with session regression included",
+      "startStep": 892,
+      "id": "career/day-047/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 047 · Verify packaged session success and conflict alongside prior entry points",
+      "startStep": 893,
+      "id": "career/day-047/setup/07-artifact-launch.sh#L1-L76"
+    },
+    {
+      "title": "Day 047 · Practice exact-key lookup and stale batch conflict reasoning",
+      "startStep": 894,
+      "id": "career/day-047/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 047 · Handover immutable sessions and prepare audit export",
+      "startStep": 895,
+      "id": "career/day-047/03-handover.md#L1-L5"
     }
   ]
 };

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 282 introduced, 2026 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 283 introduced, 2025 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -535,3 +535,9 @@ No original interview questions introduced. The inventory has Java collection ha
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q0235 | Have you ever got a chance to design an immutable class? | 861 | Introduced; practice pending |
+
+## Day 047
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0225 | How would you refactor an existing code base to enforce immutability? | 881 | Introduced; practice pending |

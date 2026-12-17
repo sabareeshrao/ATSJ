@@ -7873,5 +7873,185 @@
     "day": 46,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define selected-item session and all-or-nothing batch contract",
+    "step": 876,
+    "path": "career/day-047/01-contract.md",
+    "day": 47,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct partial application defect with a mutable ordered map",
+    "step": 877,
+    "path": "career/project/packaged/fixtures/remediationsession/PartialBatchProbe.java",
+    "day": 47,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce escaped update when a later command fails",
+    "step": 878,
+    "path": "career/day-047/setup/01-partial-batch.sh",
+    "day": 47,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define revisioned commands and typed batch result variants",
+    "step": 879,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java",
+    "day": 47,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct ordered immutable session with exact scoped-key lookup",
+    "step": 880,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java",
+    "day": 47,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Stage batch decisions and publish only after every validation passes",
+    "step": 881,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java",
+    "day": 47,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose selected-session batch scenarios and prior snapshot trace",
+    "step": 882,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSessionDemo.java",
+    "day": 47,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define independent oracle for ordered snapshots and batch dispositions",
+    "step": 883,
+    "path": "career/day-047/setup/verify-session.py",
+    "day": 47,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify later illegal command rolls back staged decisions and valid batch succeeds",
+    "step": 884,
+    "path": "career/day-047/setup/02-session-walkthrough.sh",
+    "day": 47,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify stale revision duplicate foreign omitted and backdated decisions",
+    "step": 885,
+    "path": "career/day-047/setup/03-rejected-batches.sh",
+    "day": 47,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reconcile no-issue zero-limit and empty-batch session behavior",
+    "step": 886,
+    "path": "career/day-047/setup/04-empty-sessions.sh",
+    "day": 47,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test exact-key lookup selection order and immutable session initialization",
+    "step": 887,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java",
+    "day": 47,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test successful successive batches and failure atomicity with revision conflicts",
+    "step": 888,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java",
+    "day": 47,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise malformed command bounds and maximum distinct-key batch",
+    "step": 889,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSessionTest.java",
+    "day": 47,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused session and all-or-nothing batch assertions",
+    "step": 890,
+    "path": "career/day-047/setup/05-session-tests.sh",
+    "day": 47,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register multi-item remediation session regression main",
+    "step": 891,
+    "path": "career/project/Makefile",
+    "day": 47,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean package with session regression included",
+    "step": 892,
+    "path": "career/day-047/setup/06-package-regression.sh",
+    "day": 47,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged session success and conflict alongside prior entry points",
+    "step": 893,
+    "path": "career/day-047/setup/07-artifact-launch.sh",
+    "day": 47,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice exact-key lookup and stale batch conflict reasoning",
+    "step": 894,
+    "path": "career/day-047/02-practice.md",
+    "day": 47,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover immutable sessions and prepare audit export",
+    "step": 895,
+    "path": "career/day-047/03-handover.md",
+    "day": 47,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

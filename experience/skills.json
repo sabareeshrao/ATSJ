@@ -593,6 +593,11 @@
           "day": 46,
           "step": 870,
           "path": "career/day-046/VERIFICATION.md"
+        },
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
         }
       ]
     },
@@ -2240,6 +2245,11 @@
           "day": 26,
           "step": 449,
           "path": "career/day-026/VERIFICATION.md"
+        },
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
         }
       ]
     },
@@ -3050,6 +3060,11 @@
           "day": 46,
           "step": 870,
           "path": "career/day-046/VERIFICATION.md"
+        },
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
         }
       ]
     },
@@ -3080,6 +3095,11 @@
           "day": 45,
           "step": 850,
           "path": "career/day-045/VERIFICATION.md"
+        },
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
         }
       ]
     },
@@ -3225,6 +3245,11 @@
           "day": 46,
           "step": 870,
           "path": "career/day-046/VERIFICATION.md"
+        },
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
         }
       ]
     },
@@ -3240,6 +3265,41 @@
           "day": 46,
           "step": 870,
           "path": "career/day-046/VERIFICATION.md"
+        },
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0156",
+      "day": 47,
+      "category": "Development",
+      "name": "Stage multi-item decisions and construct all-or-nothing immutable snapshots",
+      "step": 881,
+      "proof": "Copy an ordered scoped map, stage all guarded changes and publish only after every command succeeds; preserve earlier snapshots and untouched items.",
+      "evidence": [
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0157",
+      "day": 47,
+      "category": "Core Java",
+      "name": "Model expected-revision checks and explicit batch conflict outcomes",
+      "step": 879,
+      "proof": "Use full-key commands with expected item revision; return typed first-failure index, key and reason for scope, selection, duplicate, revision, transition and time conflicts.",
+      "evidence": [
+        {
+          "day": 47,
+          "step": 890,
+          "path": "career/day-047/VERIFICATION.md"
         }
       ]
     }
@@ -4034,6 +4094,28 @@
         "Outlook"
       ],
       "task": "Exercise all transition combinations, invalid metadata and backdated decisions; distinguish reviewed disposition from actual remediation."
+    },
+    {
+      "day": 47,
+      "achievement": "Ordered scoped-key session, immutable staged batch application, typed rejection reasons and expected item revisions.",
+      "next": "Deterministic immutable review-session summary and decision audit export",
+      "reference": "68 new assertions, 1379 total; partial-update defect corrected; 146 production classes and twenty-nine JAR entry points",
+      "tech": [
+        "Java",
+        "LinkedHashMap",
+        "HashSet",
+        "Optional",
+        "Records",
+        "Sealed interfaces",
+        "Immutable snapshots",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict valid and stale batch results; exercise conflicting second commands and prove original snapshots remain unchanged."
     }
   ],
   "technologies": [
