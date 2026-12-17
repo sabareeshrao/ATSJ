@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-060",
+  "revision": "atsj-career-061",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -272,7 +272,10 @@ window.DEEPRESEARCH_DATA={
     "Build automation": "#c9b5dc",
     "Static quality": "#a7c7ec",
     "Toolchain integrity": "#9ac2a5",
-    "Build reproducibility": "#c7b5dc"
+    "Build reproducibility": "#c7b5dc",
+    "Concurrent registry": "#a5c6eb",
+    "Concurrency regression": "#f0b88d",
+    "Snapshot consistency": "#8ecfb9"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -546,7 +549,10 @@ window.DEEPRESEARCH_DATA={
     "Build automation": "Independent CI runner and documented setup",
     "Static quality": "Strict compiler diagnostics and code corrections",
     "Toolchain integrity": "Pinned verified toolchain distributions",
-    "Build reproducibility": "Repeated clean archive byte identity"
+    "Build reproducibility": "Repeated clean archive byte identity",
+    "Concurrent registry": "Shared private monitor and ordered publication",
+    "Concurrency regression": "Bounded races and observable invariants",
+    "Snapshot consistency": "Committed generation and independent snapshot ownership"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -18669,6 +18675,338 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D060-A18"
         }
       ]
+    },
+    "career/day-061/01-contract.md": {
+      "primary": "Concurrent registry",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Specify concurrent publication, ordered IDs and independent snapshot contracts",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Specify concurrent publication, ordered IDs and independent snapshot contracts",
+          "anchor": "Day 061 · 09:00",
+          "status": "Development action",
+          "lessonId": "D061-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java": {
+      "primary": "Concurrency regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 42,
+          "end": 62,
+          "name": "Coordinate competing worker tasks with bounded latches and futures",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Coordinate competing worker tasks with bounded latches and futures",
+          "anchor": "Day 061 · 09:20",
+          "status": "Development action",
+          "lessonId": "D061-A02"
+        },
+        {
+          "start": 64,
+          "end": 91,
+          "name": "Construct two disjoint ordered batches and assert both committed totals",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Construct two disjoint ordered batches and assert both committed totals",
+          "anchor": "Day 061 · 09:45",
+          "status": "Development action",
+          "lessonId": "D061-A03"
+        },
+        {
+          "start": 93,
+          "end": 113,
+          "name": "Verify precise duplicate competition and rejected-prefix isolation",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Verify precise duplicate competition and rejected-prefix isolation",
+          "anchor": "Day 061 · 12:00",
+          "status": "Development action",
+          "lessonId": "D061-A08"
+        },
+        {
+          "start": 115,
+          "end": 143,
+          "name": "Verify legacy single register and update against competing batches",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Verify legacy single register and update against competing batches",
+          "anchor": "Day 061 · 12:30",
+          "status": "Development action",
+          "lessonId": "D061-A09"
+        },
+        {
+          "start": 145,
+          "end": 177,
+          "name": "Exercise paired atomic replacements and immutable reader snapshots",
+          "domain": "Snapshot consistency",
+          "kind": "declaration",
+          "comment": "Exercise paired atomic replacements and immutable reader snapshots",
+          "anchor": "Day 061 · 13:00",
+          "status": "Development action",
+          "lessonId": "D061-A10"
+        },
+        {
+          "start": 179,
+          "end": 193,
+          "name": "Exercise same-store concurrency through the unchanged application port",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Exercise same-store concurrency through the unchanged application port",
+          "anchor": "Day 061 · 13:30",
+          "status": "Development action",
+          "lessonId": "D061-A11"
+        },
+        {
+          "start": 195,
+          "end": 210,
+          "name": "Close the bounded test executor and report named checks",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Close the bounded test executor and report named checks",
+          "anchor": "Day 061 · 13:50",
+          "status": "Development action",
+          "lessonId": "D061-A12"
+        }
+      ]
+    },
+    "career/day-061/setup/focused-regression.sh": {
+      "primary": "Concurrency regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Reproduce lost publication on the original single-owner adapter",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Reproduce lost publication on the original single-owner adapter",
+          "anchor": "Day 061 · 10:10",
+          "status": "Development action",
+          "lessonId": "D061-A04"
+        }
+      ]
+    },
+    "career/day-061/02-boundary.md": {
+      "primary": "Concurrent registry",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Choose one private monitor for the complete state transition",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Choose one private monitor for the complete state transition",
+          "anchor": "Day 061 · 10:35",
+          "status": "Development action",
+          "lessonId": "D061-A05"
+        }
+      ]
+    },
+    "career/day-061/concurrent-store.patch": {
+      "primary": "Concurrent registry",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 17,
+          "end": 45,
+          "name": "Guard all legacy reads and writes with the same private monitor",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Guard all legacy reads and writes with the same private monitor",
+          "anchor": "Day 061 · 11:00",
+          "status": "Development action",
+          "lessonId": "D061-A06"
+        },
+        {
+          "start": 47,
+          "end": 70,
+          "name": "Protect read, staging, validation and publication as a single critical section",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Protect read, staging, validation and publication as a single critical section",
+          "anchor": "Day 061 · 11:30",
+          "status": "Development action",
+          "lessonId": "D061-A07"
+        }
+      ]
+    },
+    "career/day-061/evidence/race-after.log": {
+      "primary": "Concurrency regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Execute the corrected strict concurrency regression",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Execute the corrected strict concurrency regression",
+          "anchor": "Day 061 · 14:15",
+          "status": "Development action",
+          "lessonId": "D061-A13"
+        }
+      ]
+    },
+    "career/day-061/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Register the concurrent regression in both independent test inventories",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Register the concurrent regression in both independent test inventories",
+          "anchor": "Day 061 · 14:35",
+          "status": "Development action",
+          "lessonId": "D061-A14"
+        }
+      ]
+    },
+    "career/day-061/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify complete regression registry parity",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify complete regression registry parity",
+          "anchor": "Day 061 · 14:50",
+          "status": "Development action",
+          "lessonId": "D061-A15"
+        }
+      ]
+    },
+    "career/day-061/evidence/local-strict-summary.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Run independent strict Make and JUnit regressions",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Run independent strict Make and JUnit regressions",
+          "anchor": "Day 061 · 15:10",
+          "status": "Development action",
+          "lessonId": "D061-A16"
+        }
+      ]
+    },
+    "career/day-061/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Verify the independent production archive and actual CLI output",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify the independent production archive and actual CLI output",
+          "anchor": "Day 061 · 15:30",
+          "status": "Development action",
+          "lessonId": "D061-A17"
+        }
+      ]
+    },
+    "career/day-061/evidence/ci-build.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 45,
+          "name": "Confirm full hosted JDK 21 strict Maven acceptance",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Confirm full hosted JDK 21 strict Maven acceptance",
+          "anchor": "Day 061 · 15:50",
+          "status": "Development action",
+          "lessonId": "D061-A18"
+        }
+      ]
+    },
+    "career/day-061/evidence/ci-repeat.log": {
+      "primary": "Build reproducibility",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Confirm the hosted offline clean rebuild and byte identity",
+          "domain": "Build reproducibility",
+          "kind": "declaration",
+          "comment": "Confirm the hosted offline clean rebuild and byte identity",
+          "anchor": "Day 061 · 16:05",
+          "status": "Development action",
+          "lessonId": "D061-A19"
+        }
+      ]
+    },
+    "career/day-061/05-acceptance.md": {
+      "primary": "Concurrent registry",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Reconcile concurrent registry acceptance and residual scope",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Reconcile concurrent registry acceptance and residual scope",
+          "anchor": "Day 061 · 16:20",
+          "status": "Development action",
+          "lessonId": "D061-A20"
+        }
+      ]
+    },
+    "career/day-061/03-practice.md": {
+      "primary": "Concurrency regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Practice reproducible contention and state visibility reasoning",
+          "domain": "Concurrency regression",
+          "kind": "declaration",
+          "comment": "Practice reproducible contention and state visibility reasoning",
+          "anchor": "Day 061 · 16:35",
+          "status": "Development action",
+          "lessonId": "D061-A21"
+        }
+      ]
+    },
+    "career/day-061/04-handover.md": {
+      "primary": "Concurrent registry",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over the synchronized registry and plan stale-version protection",
+          "domain": "Concurrent registry",
+          "kind": "declaration",
+          "comment": "Hand over the synchronized registry and plan stale-version protection",
+          "anchor": "Day 061 · 16:50",
+          "status": "Development action",
+          "lessonId": "D061-A22"
+        }
+      ]
     }
   },
   "sections": [
@@ -19291,6 +19629,16 @@ window.DEEPRESEARCH_DATA={
         "Build reproducibility",
         "Build automation",
         "Build diagnostics"
+      ]
+    ],
+    [
+      "Day 061",
+      [
+        "Concurrent registry",
+        "Concurrency regression",
+        "Snapshot consistency",
+        "Build automation",
+        "Build reproducibility"
       ]
     ]
   ],
@@ -20748,6 +21096,33 @@ window.DEEPRESEARCH_DATA={
         "career/day-060/02-acceptance.md#L1-L14",
         "career/day-060/03-practice.md#L1-L9",
         "career/day-060/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 061 · Concurrent registry publication and consistent snapshot boundary",
+      "ids": [
+        "career/day-061/01-contract.md#L1-L7",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L42-L62",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L64-L91",
+        "career/day-061/setup/focused-regression.sh#L1-L15",
+        "career/day-061/02-boundary.md#L1-L9",
+        "career/day-061/concurrent-store.patch#L17-L45",
+        "career/day-061/concurrent-store.patch#L47-L70",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L93-L113",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L115-L143",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L145-L177",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L179-L193",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L195-L210",
+        "career/day-061/evidence/race-after.log#L1-L17",
+        "career/day-061/regression-registration.patch#L1-L20",
+        "career/day-061/evidence/parity.log#L1-L2",
+        "career/day-061/evidence/local-strict-summary.log#L1-L22",
+        "career/day-061/evidence/make-archive.log#L1-L18",
+        "career/day-061/evidence/ci-build.log#L1-L45",
+        "career/day-061/evidence/ci-repeat.log#L1-L20",
+        "career/day-061/05-acceptance.md#L1-L15",
+        "career/day-061/03-practice.md#L1-L7",
+        "career/day-061/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -28829,6 +29204,160 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-060/03-practice.md#L1-L9"
+    },
+    {
+      "to": "career/day-061/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L42-L62",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L64-L91",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L42-L62"
+    },
+    {
+      "to": "career/day-061/setup/focused-regression.sh#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L64-L91"
+    },
+    {
+      "to": "career/day-061/02-boundary.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/setup/focused-regression.sh#L1-L15"
+    },
+    {
+      "to": "career/day-061/concurrent-store.patch#L17-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/02-boundary.md#L1-L9"
+    },
+    {
+      "to": "career/day-061/concurrent-store.patch#L47-L70",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/concurrent-store.patch#L17-L45"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L93-L113",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/concurrent-store.patch#L47-L70"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L115-L143",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L93-L113"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L145-L177",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L115-L143"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L179-L193",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L145-L177"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L195-L210",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L179-L193"
+    },
+    {
+      "to": "career/day-061/evidence/race-after.log#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L195-L210"
+    },
+    {
+      "to": "career/day-061/regression-registration.patch#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/evidence/race-after.log#L1-L17"
+    },
+    {
+      "to": "career/day-061/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/regression-registration.patch#L1-L20"
+    },
+    {
+      "to": "career/day-061/evidence/local-strict-summary.log#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-061/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/evidence/local-strict-summary.log#L1-L22"
+    },
+    {
+      "to": "career/day-061/evidence/ci-build.log#L1-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-061/evidence/ci-repeat.log#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/evidence/ci-build.log#L1-L45"
+    },
+    {
+      "to": "career/day-061/05-acceptance.md#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/evidence/ci-repeat.log#L1-L20"
+    },
+    {
+      "to": "career/day-061/03-practice.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/05-acceptance.md#L1-L15"
+    },
+    {
+      "to": "career/day-061/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/03-practice.md#L1-L7"
     }
   ],
   "events": [
@@ -29986,7 +30515,29 @@ window.DEEPRESEARCH_DATA={
     "career/day-060/quality-build.md#L1-L21",
     "career/day-060/02-acceptance.md#L1-L14",
     "career/day-060/03-practice.md#L1-L9",
-    "career/day-060/04-handover.md#L1-L5"
+    "career/day-060/04-handover.md#L1-L5",
+    "career/day-061/01-contract.md#L1-L7",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L42-L62",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L64-L91",
+    "career/day-061/setup/focused-regression.sh#L1-L15",
+    "career/day-061/02-boundary.md#L1-L9",
+    "career/day-061/concurrent-store.patch#L17-L45",
+    "career/day-061/concurrent-store.patch#L47-L70",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L93-L113",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L115-L143",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L145-L177",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L179-L193",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L195-L210",
+    "career/day-061/evidence/race-after.log#L1-L17",
+    "career/day-061/regression-registration.patch#L1-L20",
+    "career/day-061/evidence/parity.log#L1-L2",
+    "career/day-061/evidence/local-strict-summary.log#L1-L22",
+    "career/day-061/evidence/make-archive.log#L1-L18",
+    "career/day-061/evidence/ci-build.log#L1-L45",
+    "career/day-061/evidence/ci-repeat.log#L1-L20",
+    "career/day-061/05-acceptance.md#L1-L15",
+    "career/day-061/03-practice.md#L1-L7",
+    "career/day-061/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -30221,9 +30772,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 901,
-    "blocks": 1155,
-    "steps": 1155,
+    "files": 916,
+    "blocks": 1177,
+    "steps": 1177,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -36001,6 +36552,116 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 060 · Hand over the verified quality gate and define concurrent publication follow-up",
       "startStep": 1155,
       "id": "career/day-060/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 061 · Specify concurrent publication, ordered IDs and independent snapshot contracts",
+      "startStep": 1156,
+      "id": "career/day-061/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 061 · Coordinate competing worker tasks with bounded latches and futures",
+      "startStep": 1157,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L42-L62"
+    },
+    {
+      "title": "Day 061 · Construct two disjoint ordered batches and assert both committed totals",
+      "startStep": 1158,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L64-L91"
+    },
+    {
+      "title": "Day 061 · Reproduce lost publication on the original single-owner adapter",
+      "startStep": 1159,
+      "id": "career/day-061/setup/focused-regression.sh#L1-L15"
+    },
+    {
+      "title": "Day 061 · Choose one private monitor for the complete state transition",
+      "startStep": 1160,
+      "id": "career/day-061/02-boundary.md#L1-L9"
+    },
+    {
+      "title": "Day 061 · Guard all legacy reads and writes with the same private monitor",
+      "startStep": 1161,
+      "id": "career/day-061/concurrent-store.patch#L17-L45"
+    },
+    {
+      "title": "Day 061 · Protect read, staging, validation and publication as a single critical section",
+      "startStep": 1162,
+      "id": "career/day-061/concurrent-store.patch#L47-L70"
+    },
+    {
+      "title": "Day 061 · Verify precise duplicate competition and rejected-prefix isolation",
+      "startStep": 1163,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L93-L113"
+    },
+    {
+      "title": "Day 061 · Verify legacy single register and update against competing batches",
+      "startStep": 1164,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L115-L143"
+    },
+    {
+      "title": "Day 061 · Exercise paired atomic replacements and immutable reader snapshots",
+      "startStep": 1165,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L145-L177"
+    },
+    {
+      "title": "Day 061 · Exercise same-store concurrency through the unchanged application port",
+      "startStep": 1166,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L179-L193"
+    },
+    {
+      "title": "Day 061 · Close the bounded test executor and report named checks",
+      "startStep": 1167,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java#L195-L210"
+    },
+    {
+      "title": "Day 061 · Execute the corrected strict concurrency regression",
+      "startStep": 1168,
+      "id": "career/day-061/evidence/race-after.log#L1-L17"
+    },
+    {
+      "title": "Day 061 · Register the concurrent regression in both independent test inventories",
+      "startStep": 1169,
+      "id": "career/day-061/regression-registration.patch#L1-L20"
+    },
+    {
+      "title": "Day 061 · Verify complete regression registry parity",
+      "startStep": 1170,
+      "id": "career/day-061/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 061 · Run independent strict Make and JUnit regressions",
+      "startStep": 1171,
+      "id": "career/day-061/evidence/local-strict-summary.log#L1-L22"
+    },
+    {
+      "title": "Day 061 · Verify the independent production archive and actual CLI output",
+      "startStep": 1172,
+      "id": "career/day-061/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 061 · Confirm full hosted JDK 21 strict Maven acceptance",
+      "startStep": 1173,
+      "id": "career/day-061/evidence/ci-build.log#L1-L45"
+    },
+    {
+      "title": "Day 061 · Confirm the hosted offline clean rebuild and byte identity",
+      "startStep": 1174,
+      "id": "career/day-061/evidence/ci-repeat.log#L1-L20"
+    },
+    {
+      "title": "Day 061 · Reconcile concurrent registry acceptance and residual scope",
+      "startStep": 1175,
+      "id": "career/day-061/05-acceptance.md#L1-L15"
+    },
+    {
+      "title": "Day 061 · Practice reproducible contention and state visibility reasoning",
+      "startStep": 1176,
+      "id": "career/day-061/03-practice.md#L1-L7"
+    },
+    {
+      "title": "Day 061 · Hand over the synchronized registry and plan stale-version protection",
+      "startStep": 1177,
+      "id": "career/day-061/04-handover.md#L1-L5"
     }
   ]
 };

@@ -1,0 +1,5 @@
+Focused strict compilation: exit 0
+Exception in thread "main" java.lang.AssertionError: LOST_PUBLICATION round=0 results=Pair[first=Applied[inserted=2, replaced=0, total=130], second=Applied[inserted=2, replaced=0, total=130]] expectedSize=132 actualSize=130
+	at com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.require(ConcurrentBatchSurveyStoreTest.java:23)
+	at com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.disjointBatches(ConcurrentBatchSurveyStoreTest.java:75)
+	at com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.main(ConcurrentBatchSurveyStoreTest.java:198)

@@ -9238,5 +9238,181 @@
     "path": "career/day-060/04-handover.md",
     "day": 60,
     "time": "16:50"
+  },
+  {
+    "app": "Workspace",
+    "title": "Specify concurrent publication, ordered IDs and independent snapshot contracts",
+    "step": 1156,
+    "path": "career/day-061/01-contract.md",
+    "day": 61,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Coordinate competing worker tasks with bounded latches and futures",
+    "step": 1157,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "09:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct two disjoint ordered batches and assert both committed totals",
+    "step": 1158,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "09:45"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce lost publication on the original single-owner adapter",
+    "step": 1159,
+    "path": "career/day-061/setup/focused-regression.sh",
+    "day": 61,
+    "time": "10:10"
+  },
+  {
+    "app": "Workspace",
+    "title": "Choose one private monitor for the complete state transition",
+    "step": 1160,
+    "path": "career/day-061/02-boundary.md",
+    "day": 61,
+    "time": "10:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Guard all legacy reads and writes with the same private monitor",
+    "step": 1161,
+    "path": "career/day-061/concurrent-store.patch",
+    "day": 61,
+    "time": "11:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Protect read, staging, validation and publication as a single critical section",
+    "step": 1162,
+    "path": "career/day-061/concurrent-store.patch",
+    "day": 61,
+    "time": "11:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify precise duplicate competition and rejected-prefix isolation",
+    "step": 1163,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "12:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify legacy single register and update against competing batches",
+    "step": 1164,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "12:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise paired atomic replacements and immutable reader snapshots",
+    "step": 1165,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise same-store concurrency through the unchanged application port",
+    "step": 1166,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "13:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Close the bounded test executor and report named checks",
+    "step": 1167,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "day": 61,
+    "time": "13:50"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the corrected strict concurrency regression",
+    "step": 1168,
+    "path": "career/day-061/evidence/race-after.log",
+    "day": 61,
+    "time": "14:15"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the concurrent regression in both independent test inventories",
+    "step": 1169,
+    "path": "career/day-061/regression-registration.patch",
+    "day": 61,
+    "time": "14:35"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify complete regression registry parity",
+    "step": 1170,
+    "path": "career/day-061/evidence/parity.log",
+    "day": 61,
+    "time": "14:50"
+  },
+  {
+    "app": "Bash",
+    "title": "Run independent strict Make and JUnit regressions",
+    "step": 1171,
+    "path": "career/day-061/evidence/local-strict-summary.log",
+    "day": 61,
+    "time": "15:10"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify the independent production archive and actual CLI output",
+    "step": 1172,
+    "path": "career/day-061/evidence/make-archive.log",
+    "day": 61,
+    "time": "15:30"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm full hosted JDK 21 strict Maven acceptance",
+    "step": 1173,
+    "path": "career/day-061/evidence/ci-build.log",
+    "day": 61,
+    "time": "15:50"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm the hosted offline clean rebuild and byte identity",
+    "step": 1174,
+    "path": "career/day-061/evidence/ci-repeat.log",
+    "day": 61,
+    "time": "16:05"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile concurrent registry acceptance and residual scope",
+    "step": 1175,
+    "path": "career/day-061/05-acceptance.md",
+    "day": 61,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice reproducible contention and state visibility reasoning",
+    "step": 1176,
+    "path": "career/day-061/03-practice.md",
+    "day": 61,
+    "time": "16:35"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over the synchronized registry and plan stale-version protection",
+    "step": 1177,
+    "path": "career/day-061/04-handover.md",
+    "day": 61,
+    "time": "16:50"
   }
 ]

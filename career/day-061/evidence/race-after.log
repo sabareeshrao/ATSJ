@@ -1,0 +1,17 @@
+Focused strict compilation: exit 0
+PASS 64 disjoint batch races retain both complete publications and distinct commit totals
+PASS seed order, batch command order and prior snapshots preserved in every race
+PASS 64 duplicate races have exactly one winner and typed loser at command index 1
+PASS losing prefix never appears and winner retains the shared ID value
+PASS 64 legacy register versus batch races retain every accepted write
+PASS 64 legacy update versus batch races preserve both replacements and original order
+PASS 1,024 paired publications and 2,048 reader snapshots completed
+PASS retained snapshot still shows generation 1
+PASS final snapshot shows generation 1025
+PASS retained snapshot remains unmodifiable
+PASS individual read operations remain compatible
+PASS empty batch returns committed total
+PASS concurrent intake through unchanged application port
+PASS both accepted port writes present
+PASS bounded executor terminated
+15 checks passed

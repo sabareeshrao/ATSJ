@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 310 introduced, 1998 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 324 introduced, 1984 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -619,3 +619,21 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0519 — What is serialVersionUID, and why is it used in Java Serialization? [Step 1141](https://sabareeshrao.github.io/ATSJ/#step=1141&rv=5).
 - Q0969 — Can you explain a complex build process you have configured using Maven? [Step 1149](https://sabareeshrao.github.io/ATSJ/#step=1149&rv=5).
 [Day mapping](day-060.json).
+
+## Day 061
+
+- Q2181 — What is CountDownLatch, and when would you use it? [Step 1157](https://sabareeshrao.github.io/ATSJ/#step=1157&rv=5).
+- Q0672 — Can you describe a scenario where not using synchronized could cause an issue? [Step 1159](https://sabareeshrao.github.io/ATSJ/#step=1159&rv=5).
+- Q0690 — What are the limitations of the volatile keyword, and can it guarantee thread safety? [Step 1160](https://sabareeshrao.github.io/ATSJ/#step=1160&rv=5).
+- Q0695 — Does the volatile keyword resolve a concurrency problem, or is it just used for visibility issues? [Step 1160](https://sabareeshrao.github.io/ATSJ/#step=1160&rv=5).
+- Q0696 — Can volatile alone ensure thread safety? [Step 1160](https://sabareeshrao.github.io/ATSJ/#step=1160&rv=5).
+- Q0671 — Can you explain the concept of synchronized keyword in Java? [Step 1161](https://sabareeshrao.github.io/ATSJ/#step=1161&rv=5).
+- Q0678 — What does the synchronized keyword do? [Step 1161](https://sabareeshrao.github.io/ATSJ/#step=1161&rv=5).
+- Q0679 — What's the purpose of the synchronized keyword in Java, and how does it help with Thread Safety? [Step 1161](https://sabareeshrao.github.io/ATSJ/#step=1161&rv=5).
+- Q0680 — What's the difference between a Synchronized Method and a Synchronized Block? [Step 1161](https://sabareeshrao.github.io/ATSJ/#step=1161&rv=5).
+- Q0681 — When would you choose a Synchronized Method over a Synchronized Block, or vice versa? [Step 1161](https://sabareeshrao.github.io/ATSJ/#step=1161&rv=5).
+- Q0645 — Have you used the synchronized keyword anywhere? [Step 1162](https://sabareeshrao.github.io/ATSJ/#step=1162&rv=5).
+- Q0703 — How does the Java Memory Model affect the visibility of changes made by one thread to another? [Step 1165](https://sabareeshrao.github.io/ATSJ/#step=1165&rv=5).
+- Q0705 — How does the Java Memory Model affect visibility and atomicity guarantees in a multithreaded environment? [Step 1165](https://sabareeshrao.github.io/ATSJ/#step=1165&rv=5).
+- Q0659 — What are the limitations of using the synchronized keyword? [Step 1175](https://sabareeshrao.github.io/ATSJ/#step=1175&rv=5).
+[Day mapping](day-061.json).

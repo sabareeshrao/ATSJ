@@ -340,6 +340,11 @@
           "day": 60,
           "step": 1143,
           "path": "career/day-060/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -1120,6 +1125,11 @@
           "day": 56,
           "step": 1058,
           "path": "career/day-056/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -1205,6 +1215,11 @@
           "day": 58,
           "step": 1101,
           "path": "career/day-058/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3800,6 +3815,11 @@
           "day": 57,
           "step": 1087,
           "path": "career/day-057/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3825,6 +3845,11 @@
           "day": 58,
           "step": 1107,
           "path": "career/day-058/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3840,6 +3865,11 @@
           "day": 58,
           "step": 1107,
           "path": "career/day-058/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3855,6 +3885,11 @@
           "day": 58,
           "step": 1107,
           "path": "career/day-058/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3895,6 +3930,11 @@
           "day": 60,
           "step": 1150,
           "path": "career/day-060/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1173,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3915,6 +3955,11 @@
           "day": 60,
           "step": 1150,
           "path": "career/day-060/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1170,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3930,6 +3975,11 @@
           "day": 60,
           "step": 1143,
           "path": "career/day-060/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1171,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     },
@@ -3960,6 +4010,41 @@
           "day": 60,
           "step": 1151,
           "path": "career/day-060/VERIFICATION.md"
+        },
+        {
+          "day": 61,
+          "step": 1174,
+          "path": "career/day-061/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0176",
+      "day": 61,
+      "category": "Development",
+      "name": "Guard a complete multi-command registry state transition with one private monitor",
+      "step": 1168,
+      "proof": "Reproduce lost accepted publication, use one intrinsic monitor for all delegate operations and enforce all-or-nothing ordered publication across concurrent and legacy writers.",
+      "evidence": [
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0177",
+      "day": 61,
+      "category": "Development",
+      "name": "Design bounded concurrent regression scenarios with latches, futures and state invariants",
+      "step": 1168,
+      "proof": "Coordinate competing tasks with timeouts and cancellation, verify disjoint and duplicate races, paired generation snapshots and bounded executor termination.",
+      "evidence": [
+        {
+          "day": 61,
+          "step": 1168,
+          "path": "career/day-061/VERIFICATION.md"
         }
       ]
     }
@@ -5041,6 +5126,26 @@
         "Outlook"
       ],
       "task": "Reproduce isolated compiler and checksum probes; execute the independent strict quality build, compare artifact bytes and explain scope."
+    },
+    {
+      "day": 61,
+      "achievement": "Concurrent one-instance registry publication, typed duplicate conflicts, legacy writer safety, ordered immutable snapshots and unchanged application port.",
+      "next": "Day 62 — Versioned snapshots and conditional batch publication",
+      "reference": "15 new named focused checks; 54 Make mains and 1,774 named checks; 48 hosted JUnit cases; 220 production classes; two byte-identical Maven clean builds.",
+      "tech": [
+        "Java monitors",
+        "synchronized",
+        "JMM",
+        "CountDownLatch",
+        "Future",
+        "ExecutorService",
+        "Immutable snapshots",
+        "Maven",
+        "JUnit",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce the original lost batch in a disposable worktree, test the fixed store and reason about stale separate-call read-modify-write."
     }
   ],
   "technologies": [

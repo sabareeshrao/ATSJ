@@ -1,0 +1,20 @@
+diff --git a/career/project/Makefile b/career/project/Makefile
+index 59c5dcb..3081b9a 100644
+--- a/career/project/Makefile
++++ b/career/project/Makefile
+@@ -180,3 +180,6 @@ list-packaged-tests:
+ 	@printf '%s\n' $(PACKAGED_TESTS)
+ list-historical-tests:
+ 	@printf '%s\n' $(HISTORICAL_TESTS)
++
++# Day 061 — bounded competing writers and consistent immutable snapshots.
++PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
+diff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt
+index 891cfd3..fdb0ed9 100644
+--- a/career/project/packaged/regression-mains.txt
++++ b/career/project/packaged/regression-mains.txt
+@@ -43,3 +43,4 @@ com.atsj.survey.service.RemediationOperatorWorkflowTest
+ com.atsj.survey.service.BatchSurveyStoreTest
+ com.atsj.survey.service.SurveyBatchIntakeTest
+ com.atsj.survey.service.ParallelManifestIntakeTest
++com.atsj.survey.service.ConcurrentBatchSurveyStoreTest

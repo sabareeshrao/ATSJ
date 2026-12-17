@@ -5827,6 +5827,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Carry the verified build gate forward. Next deepen the concurrency boundary for the single-owner batch registry while preserving all established contracts.",
       "to": "Engineering team",
       "relatedAction": "Hand over the verified quality gate and define concurrent publication follow-up"
+    },
+    {
+      "id": "COM-482",
+      "day": 61,
+      "step": 1156,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Concurrent registry extension",
+      "body": "Keep the original single-owner scope in its historical evidence. Require one-instance concurrent atomicity, typed conflicts, consistent immutable snapshots and legacy compatibility.",
+      "to": "Engineering team",
+      "relatedAction": "Specify concurrent publication, ordered IDs and independent snapshot contracts"
+    },
+    {
+      "id": "COM-483",
+      "day": 61,
+      "step": 1159,
+      "time": "10:10",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Competing writers lose accepted records",
+      "body": "Baseline fixture: two successful batches both return total 130; final registry size 130 instead of 132. Treat this as a limitation when extending to concurrent owners.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce lost publication on the original single-owner adapter"
+    },
+    {
+      "id": "COM-484",
+      "day": 61,
+      "step": 1160,
+      "time": "10:35",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Synchronization scope agreed",
+      "body": "Use a single private monitor across all delegate accesses; no separate read-transaction across calls or distributed durability claim. Document coarse-lock trade-offs.",
+      "to": "Engineering team",
+      "relatedAction": "Choose one private monitor for the complete state transition"
+    },
+    {
+      "id": "COM-485",
+      "day": 61,
+      "step": 1164,
+      "time": "12:30",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Legacy operations must share the boundary",
+      "body": "Include register and update races, not only two batch calls. Existing consumer order and typed duplicate diagnostics must remain intact.",
+      "to": "Engineering team",
+      "relatedAction": "Verify legacy single register and update against competing batches"
+    },
+    {
+      "id": "COM-486",
+      "day": 61,
+      "step": 1168,
+      "time": "14:15",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused concurrency regression green",
+      "body": "15 named checks pass: 64 races in each of four writer scenarios, 1,024 paired publications, 2,048 reader-loop snapshots and unchanged application port.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the corrected strict concurrency regression"
+    },
+    {
+      "id": "COM-487",
+      "day": 61,
+      "step": 1170,
+      "time": "14:50",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Both test inventories match",
+      "body": "46 packaged mains and eight historical mains; Maven bridge now includes the new concurrent regression.",
+      "to": "Engineering team",
+      "relatedAction": "Verify complete regression registry parity"
+    },
+    {
+      "id": "COM-488",
+      "day": 61,
+      "step": 1174,
+      "time": "16:05",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Independent hosted quality success",
+      "body": "Pinned Maven and full JDK 21 pass 48 JUnit cases, exact archive/CLI verification and offline repeat with byte-identical artifacts.",
+      "to": "Engineering team",
+      "relatedAction": "Confirm the hosted offline clean rebuild and byte identity"
+    },
+    {
+      "id": "COM-489",
+      "day": 61,
+      "step": 1177,
+      "time": "16:50",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 061 handover",
+      "body": "Concurrent publication verified for one in-process store. Next add explicit versioned snapshot and conditional publication to protect stale read-modify-write intentions.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over the synchronized registry and plan stale-version protection"
     }
   ],
   "defects": [
@@ -6373,6 +6469,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1145,
       "verifiedAt": 1146,
       "proof": "Pinned SHA-512 comparison rejects corrupt fixture with exit 1; no extraction. Verified distribution passes and reports Maven 3.9.9; this is an intentional integrity probe."
+    },
+    {
+      "id": "BUG-061-A",
+      "title": "Concurrent use of the old single-owner store loses an accepted batch publication",
+      "day": 61,
+      "opened": 1159,
+      "verifiedAt": 1168,
+      "proof": "Baseline strict focused regression exits 1: both batches Applied total 130, expected final size 132, actual 130. Guard every access plus entire staged publication with one private monitor; corrected focused suite exits 0 with 15 named checks. Hosted quality builds also pass."
     }
   ]
 };

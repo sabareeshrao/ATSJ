@@ -40412,6 +40412,645 @@ window.ATSJ_DEMO={
     "day": 60,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D061-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Concurrent registry",
+    "path": "career/day-061/01-contract.md",
+    "title": "Specify concurrent publication, ordered IDs and independent snapshot contracts",
+    "body": "# Day 061 — Concurrent registry publication contract\n\nThe Day 56 BatchSurveyStore guarantees all-or-nothing staging for a single owner; Day 58 parallel workers validate independently before a caller-thread submission. Neither grants safe competing store owners. Two simultaneous batch writers can copy the same current registry, stage different commands and let a later assignment discard an earlier successful publication.\n\nExtend this local adapter so register, update, find, size, snapshot and apply each have one shared synchronization boundary. An accepted batch is visible as one ordered state transition; rejected batches publish nothing. Exact IDs, first-registration order, replacement identity and immutable independent snapshots remain unchanged. Both batch and legacy single writes must participate. Readers see one committed snapshot, never a partially staged batch; separate calls do not constitute one transaction.\n\nKeep application ports and the original SurveyRegistry single-owner primitive unchanged. No remote persistence, distributed locks, fairness, wait-free reads, cross-process guarantee or throughput claim. Caller-owned lists must not be mutated while input is copied. Test bounded competing operations with latches/futures, timeout and explicit shutdown; a successful stress run is not formal proof of all schedules.",
+    "te": "The existing adapter is scoped to one owner, not multiple writers. Define atomic operations on one instance while retaining typed failures, stable ordering and application ports.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1156,
+    "day": 61,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D061-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrency regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Coordinate competing worker tasks with bounded latches and futures",
+    "body": "    private static void await(CountDownLatch gate) throws InterruptedException {\n        if (!gate.await(TIMEOUT_SECONDS, TimeUnit.SECONDS)) throw new AssertionError(\"LATCH_TIMEOUT\");\n    }\n    private record Pair<A, B>(A first, B second) {}\n    private static <A, B> Pair<A, B> race(ExecutorService pool, Callable<A> a, Callable<B> b)\n            throws Exception {\n        CountDownLatch ready = new CountDownLatch(2);\n        CountDownLatch go = new CountDownLatch(1);\n        Future<A> left = pool.submit(() -> { ready.countDown(); await(go); return a.call(); });\n        Future<B> right = pool.submit(() -> { ready.countDown(); await(go); return b.call(); });\n        try {\n            await(ready);\n            go.countDown();\n            return new Pair<>(left.get(TIMEOUT_SECONDS, TimeUnit.SECONDS),\n                    right.get(TIMEOUT_SECONDS, TimeUnit.SECONDS));\n        } finally {\n            go.countDown();\n            if (!left.isDone()) left.cancel(true);\n            if (!right.isDone()) right.cancel(true);\n        }\n    }",
+    "te": "Start both tasks behind a gate after both announce readiness; Future.get has a timeout and unfinished tasks are cancelled. This encourages contention without relying on sleeps.",
+    "qs": [
+      [
+        2181,
+        "CountDownLatch is a one-shot synchronization aid. Initialize it with a count; countDown reduces the count; await blocks until it reaches zero (or a timed await returns false). Our fixture uses ready(2) so both workers reach the start gate, and go(1) to release them together. A separate handshake observes the first committed pair before further writes. Latches coordinate test phases, not store publication."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1157,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": [
+      {
+        "id": 2181,
+        "code": "Q2181",
+        "question": "What is CountDownLatch, and when would you use it?",
+        "answer": "CountDownLatch is a one-shot synchronization aid. Initialize it with a count; countDown reduces the count; await blocks until it reaches zero (or a timed await returns false). Our fixture uses ready(2) so both workers reach the start gate, and go(1) to release them together. A separate handshake observes the first committed pair before further writes. Latches coordinate test phases, not store publication.",
+        "day": 61,
+        "step": 1157,
+        "action": "D061-A02",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ]
+  },
+  "D061-A03": {
+    "time": "09:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrency regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Construct two disjoint ordered batches and assert both committed totals",
+    "body": "    private static void disjointBatches(ExecutorService pool) throws Exception {\n        for (int round = 0; round < ROUNDS; round++) {\n            BatchSurveyStore store = new BatchSurveyStore();\n            for (int n = 0; n < SEED; n++) require(store.register(survey(\"SEED-\" + n, 1)), \"seed\");\n            List<AcceptedSurvey> original = store.snapshot();\n            Pair<Result, Result> results = race(pool,\n                    () -> store.apply(List.of(insert(\"LEFT-1\", 2), insert(\"LEFT-2\", 3))),\n                    () -> store.apply(List.of(insert(\"RIGHT-1\", 4), insert(\"RIGHT-2\", 5))));\n            List<AcceptedSurvey> now = store.snapshot();\n            require(results.first() instanceof Applied && results.second() instanceof Applied,\n                    \"disjoint commands should both apply\");\n            require(now.size() == SEED + 4,\n                    \"LOST_PUBLICATION round=\" + round + \" results=\" + results\n                    + \" expectedSize=\" + (SEED + 4) + \" actualSize=\" + now.size());\n            int leftTotal = ((Applied) results.first()).total();\n            int rightTotal = ((Applied) results.second()).total();\n            require(Set.of(leftTotal, rightTotal).equals(Set.of(SEED + 2, SEED + 4)),\n                    \"each commit reports its own serialized total\");\n            require(now.subList(0, SEED).equals(original), \"seed order retained\");\n            List<String> suffix = ids(now.subList(SEED, SEED + 4));\n            require(suffix.equals(List.of(\"LEFT-1\", \"LEFT-2\", \"RIGHT-1\", \"RIGHT-2\"))\n                    || suffix.equals(List.of(\"RIGHT-1\", \"RIGHT-2\", \"LEFT-1\", \"LEFT-2\")),\n                    \"complete input-order suffixes without interleaving\");\n            require(original.size() == SEED, \"prior snapshot independent\");\n        }\n        check(true, \"64 disjoint batch races retain both complete publications and distinct commit totals\");\n        check(true, \"seed order, batch command order and prior snapshots preserved in every race\");\n    }",
+    "te": "Seed 128 records and submit two distinct two-item batches. Both must survive, and the returned commit totals must be 130 and 132 in either valid serialized order.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1158,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D061-A04": {
+    "time": "10:10",
+    "app": "Bash",
+    "domain": "Concurrency regression",
+    "path": "career/day-061/setup/focused-regression.sh",
+    "title": "Reproduce lost publication on the original single-owner adapter",
+    "body": "#!/bin/sh\n# From career/project; actual local compiler module (full JDK path uses --release 21).\nset -eu\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\nfind packaged/src/main/java -name '*.java' | sort > \"$work/sources\"\nprintf '%s\\n' packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java >> \"$work/sources\"\nif command -v javac >/dev/null 2>&1; then\n    javac --release 21 -encoding UTF-8 -Xlint:all -Werror -d \"$work\" @\"$work/sources\"\nelse\n    java -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 -encoding UTF-8 \\\n        -Xlint:all -Werror -d \"$work\" @\"$work/sources\"\nfi\necho \"Focused strict compilation: exit 0\"\njava -cp \"$work\" com.atsj.survey.service.ConcurrentBatchSurveyStoreTest",
+    "te": "The original strict compile passes but the concurrent regression exits 1 at round 0: two Applied results both report 130 and two accepted records disappear.",
+    "qs": [
+      [
+        672,
+        "Two batch writers can operate on the same mutable registry without mutual exclusion: each copies 128 existing records and independently adds two. Both may assign their staged delegates, causing the last assignment to discard the other accepted batch. Our baseline actually returned two Applied totals of 130 with final size 130 rather than 132. Guard the full read-stage-validate-publish sequence and all conflicting reads and writes using one lock."
+      ]
+    ],
+    "result": "[Verified reference]\nsh ../day-061/setup/focused-regression.sh (original Day 60 production source, new test fixture)\nFocused strict compilation: exit 0\nException in thread \"main\" java.lang.AssertionError: LOST_PUBLICATION round=0 results=Pair[first=Applied[inserted=2, replaced=0, total=130], second=Applied[inserted=2, replaced=0, total=130]] expectedSize=132 actualSize=130\n\tat com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.require(ConcurrentBatchSurveyStoreTest.java:23)\n\tat com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.disjointBatches(ConcurrentBatchSurveyStoreTest.java:75)\n\tat com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.main(ConcurrentBatchSurveyStoreTest.java:198)\nExit code: 1",
+    "verified": true,
+    "step": 1159,
+    "day": 61,
+    "screen": "Bash / focused-regression.sh",
+    "questions": [
+      {
+        "id": 672,
+        "code": "Q0672",
+        "question": "Can you describe a scenario where not using synchronized could cause an issue?",
+        "answer": "Two batch writers can operate on the same mutable registry without mutual exclusion: each copies 128 existing records and independently adds two. Both may assign their staged delegates, causing the last assignment to discard the other accepted batch. Our baseline actually returned two Applied totals of 130 with final size 130 rather than 132. Guard the full read-stage-validate-publish sequence and all conflicting reads and writes using one lock.",
+        "day": 61,
+        "step": 1159,
+        "action": "D061-A04",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ],
+    "responses": [
+      {
+        "command": "sh ../day-061/setup/focused-regression.sh (original Day 60 production source, new test fixture)",
+        "output": "Focused strict compilation: exit 0\nException in thread \"main\" java.lang.AssertionError: LOST_PUBLICATION round=0 results=Pair[first=Applied[inserted=2, replaced=0, total=130], second=Applied[inserted=2, replaced=0, total=130]] expectedSize=132 actualSize=130\n\tat com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.require(ConcurrentBatchSurveyStoreTest.java:23)\n\tat com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.disjointBatches(ConcurrentBatchSurveyStoreTest.java:75)\n\tat com.atsj.survey.service.ConcurrentBatchSurveyStoreTest.main(ConcurrentBatchSurveyStoreTest.java:198)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A05": {
+    "time": "10:35",
+    "app": "Workspace",
+    "domain": "Concurrent registry",
+    "path": "career/day-061/02-boundary.md",
+    "title": "Choose one private monitor for the complete state transition",
+    "body": "# Synchronization boundary decision\n\nA single private Object monitor guards every access to current and the mutable delegate. This is intentionally coarse-grained: a batch holds that monitor while reading the latest committed state, staging, validating and assigning current. The moment of assignment is the successful batch's publication point. A failed batch returns the typed rejection while holding the same monitor and never assigns current; single insert/update operations use it too.\n\nA volatile current reference would make publication visible, but two read-copy-stage-write sequences can still overwrite each other, and mutating the delegate remains unsafe. ConcurrentHashMap's per-key atomic operations do not by themselves make a multi-key ordered all-or-nothing transaction. A plain synchronized method on this could serialize operations but exposes the monitor to external callers; private monitor identity limits that interference. A lock release happens-before a later acquisition of the same monitor under the Java memory model.\n\nSnapshot creation holds the lock while the delegate copies its ordered immutable values. A returned list and its immutable AcceptedSurvey entries can be consumed outside the lock. Separate read calls can see different committed generations, and stale read-modify-write across separate operations is still a business conflict. We will add an explicit version/precondition contract next. Copy caller-owned input before taking the lock so application-supplied list methods do not run under it; callers must not mutate that list during copying.\n\nTrade-off: staging is O(registry size + commands) and serialized, so readers can block behind a large batch. No fairness, latency, cross-process or durability guarantee. The original local SurveyRegistry remains a single-owner primitive inside the adapter. Do not treat this as a database transaction or a distributed lock.",
+    "te": "A volatile reference alone makes reference updates visible but cannot serialize a read-copy-stage-write sequence. Choose a single private monitor, acknowledging serialized staging and no cross-process guarantee.",
+    "qs": [
+      [
+        690,
+        "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication."
+      ],
+      [
+        695,
+        "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication."
+      ],
+      [
+        696,
+        "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1160,
+    "day": 61,
+    "screen": "Workspace / 02-boundary.md",
+    "questions": [
+      {
+        "id": 690,
+        "code": "Q0690",
+        "question": "What are the limitations of the volatile keyword, and can it guarantee thread safety?",
+        "answer": "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication.",
+        "day": 61,
+        "step": 1160,
+        "action": "D061-A05",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 695,
+        "code": "Q0695",
+        "question": "Does the volatile keyword resolve a concurrency problem, or is it just used for visibility issues?",
+        "answer": "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication.",
+        "day": 61,
+        "step": 1160,
+        "action": "D061-A05",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 696,
+        "code": "Q0696",
+        "question": "Can volatile alone ensure thread safety?",
+        "answer": "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication.",
+        "day": 61,
+        "step": 1160,
+        "action": "D061-A05",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ]
+  },
+  "D061-A06": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrent registry",
+    "path": "career/day-061/concurrent-store.patch",
+    "title": "Guard all legacy reads and writes with the same private monitor",
+    "body": "@@ -24,19 +27,37 @@ public final class BatchSurveyStore implements SurveyStore {\n     public record Applied(int inserted, int replaced, int total) implements Result {}\n     public record Rejected(int index, String id, Reason reason) implements Result {}\n \n-    // The mutable delegate is private, never shared with callers.\n+    // All accesses to current and its mutable contents use this private monitor.\n+    private final Object monitor = new Object();\n     private SurveyRegistry current = new SurveyRegistry();\n \n-    @Override public boolean register(AcceptedSurvey survey) { return current.register(survey); }\n-    @Override public boolean update(AcceptedSurvey replacement) { return current.update(replacement); }\n-    @Override public AcceptedSurvey find(String id) { return current.find(id); }\n-    @Override public int size() { return current.size(); }\n-    @Override public List<AcceptedSurvey> snapshot() { return current.snapshot(); }\n+    @Override public boolean register(AcceptedSurvey survey) {\n+        synchronized (monitor) { return current.register(survey); }\n+    }\n+    @Override public boolean update(AcceptedSurvey replacement) {\n+        synchronized (monitor) { return current.update(replacement); }\n+    }\n+    @Override public AcceptedSurvey find(String id) {\n+        synchronized (monitor) { return current.find(id); }\n+    }\n+    @Override public int size() {\n+        synchronized (monitor) { return current.size(); }\n+    }\n+    @Override public List<AcceptedSurvey> snapshot() {\n+        synchronized (monitor) { return current.snapshot(); }\n+    }",
+    "te": "Use one final monitor and synchronize register, update, find, size and snapshot; the underlying mutable delegate never escapes. This makes operations mutually exclusive without exposing the monitor.",
+    "qs": [
+      [
+        671,
+        "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor."
+      ],
+      [
+        678,
+        "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor."
+      ],
+      [
+        679,
+        "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor."
+      ],
+      [
+        680,
+        "An instance synchronized method locks this; a static synchronized method locks the Class object. A synchronized block explicitly selects a monitor object and lexical region. Both use intrinsic monitors and release them on exit. ATSJ uses a private final Object monitor so external callers cannot directly acquire it and so caller-owned command copying remains outside the lock."
+      ],
+      [
+        681,
+        "Prefer a synchronized method when the whole method should use the receiver monitor and that monitor is an appropriate public coordination boundary. Prefer a synchronized block to choose a private monitor or limit the critical section precisely. ATSJ chooses a block because the command-list copy is outside the lock, while every access to current and staged publication shares the private monitor."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1161,
+    "day": 61,
+    "screen": "IntelliJ IDEA / concurrent-store.patch",
+    "questions": [
+      {
+        "id": 671,
+        "code": "Q0671",
+        "question": "Can you explain the concept of synchronized keyword in Java?",
+        "answer": "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor.",
+        "day": 61,
+        "step": 1161,
+        "action": "D061-A06",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 678,
+        "code": "Q0678",
+        "question": "What does the synchronized keyword do?",
+        "answer": "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor.",
+        "day": 61,
+        "step": 1161,
+        "action": "D061-A06",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 679,
+        "code": "Q0679",
+        "question": "What's the purpose of the synchronized keyword in Java, and how does it help with Thread Safety?",
+        "answer": "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor.",
+        "day": 61,
+        "step": 1161,
+        "action": "D061-A06",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 680,
+        "code": "Q0680",
+        "question": "What's the difference between a Synchronized Method and a Synchronized Block?",
+        "answer": "An instance synchronized method locks this; a static synchronized method locks the Class object. A synchronized block explicitly selects a monitor object and lexical region. Both use intrinsic monitors and release them on exit. ATSJ uses a private final Object monitor so external callers cannot directly acquire it and so caller-owned command copying remains outside the lock.",
+        "day": 61,
+        "step": 1161,
+        "action": "D061-A06",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 681,
+        "code": "Q0681",
+        "question": "When would you choose a Synchronized Method over a Synchronized Block, or vice versa?",
+        "answer": "Prefer a synchronized method when the whole method should use the receiver monitor and that monitor is an appropriate public coordination boundary. Prefer a synchronized block to choose a private monitor or limit the critical section precisely. ATSJ chooses a block because the command-list copy is outside the lock, while every access to current and staged publication shares the private monitor.",
+        "day": 61,
+        "step": 1161,
+        "action": "D061-A06",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ]
+  },
+  "D061-A07": {
+    "time": "11:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrent registry",
+    "path": "career/day-061/concurrent-store.patch",
+    "title": "Protect read, staging, validation and publication as a single critical section",
+    "body": "     public Result apply(List<Change> changes) {\n         if (changes == null) throw new IllegalArgumentException(\"MISSING_CHANGES\");\n-        // A private list allows a null element to become a typed rejection.\n+        // Copy caller-owned commands before acquiring the monitor; retain typed null rejection.\n         List<Change> commands = new ArrayList<>(changes);\n+        synchronized (monitor) {\n+            return applyLocked(commands);\n+        }\n+    }\n+\n+    // Only called while holding monitor: read, stage, validate and publish are one critical section.\n+    private Result applyLocked(List<Change> commands) {\n         if (commands.isEmpty()) return new Applied(0, 0, current.size());\n \n         SurveyRegistry staged = new SurveyRegistry();\n@@ -65,7 +86,7 @@ public final class BatchSurveyStore implements SurveyStore {\n             }\n         }\n \n-        // Publish only after every command succeeded against the staged delegate.\n+        // Publish exactly once while holding the same monitor used by every reader/writer.\n         current = staged;\n         return new Applied(inserted, replaced, current.size());\n     }",
+    "te": "Copy caller commands before the lock, then execute the complete stage-and-publish operation while holding the monitor. Do not lock only the final assignment or change typed rejections.",
+    "qs": [
+      [
+        645,
+        "In the ATSJ reference project I used synchronized(monitor) around every BatchSurveyStore operation, particularly the whole read-stage-validate-publish sequence. The prior fixture lost two accepted records when competing writes copied the same baseline; the corrected focused and hosted tests preserve both writes and ordered snapshots. This is project evidence, not employment or production experience."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1162,
+    "day": 61,
+    "screen": "IntelliJ IDEA / concurrent-store.patch",
+    "questions": [
+      {
+        "id": 645,
+        "code": "Q0645",
+        "question": "Have you used the synchronized keyword anywhere?",
+        "answer": "In the ATSJ reference project I used synchronized(monitor) around every BatchSurveyStore operation, particularly the whole read-stage-validate-publish sequence. The prior fixture lost two accepted records when competing writes copied the same baseline; the corrected focused and hosted tests preserve both writes and ordered snapshots. This is project evidence, not employment or production experience.",
+        "day": 61,
+        "step": 1162,
+        "action": "D061-A07",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ]
+  },
+  "D061-A08": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrency regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Verify precise duplicate competition and rejected-prefix isolation",
+    "body": "    private static void duplicateCompetition(ExecutorService pool) throws Exception {\n        for (int round = 0; round < ROUNDS; round++) {\n            BatchSurveyStore store = new BatchSurveyStore();\n            Pair<Result, Result> results = race(pool,\n                    () -> store.apply(List.of(insert(\"LEFT\", 1), insert(\"SHARED\", 2))),\n                    () -> store.apply(List.of(insert(\"RIGHT\", 3), insert(\"SHARED\", 4))));\n            boolean leftWon = results.first() instanceof Applied;\n            boolean rightWon = results.second() instanceof Applied;\n            require(leftWon != rightWon, \"exactly one competing batch must apply\");\n            Result won = leftWon ? results.first() : results.second();\n            Result lost = leftWon ? results.second() : results.first();\n            require(won.equals(new Applied(2, 0, 2)), \"winner counts\");\n            require(lost.equals(new Rejected(1, \"SHARED\", Reason.ALREADY_REGISTERED)),\n                    \"loser exact conflict diagnostic\");\n            require(ids(store.snapshot()).equals(List.of(leftWon ? \"LEFT\" : \"RIGHT\", \"SHARED\")),\n                    \"losing staged prefix must not escape\");\n            require(store.find(\"SHARED\").getCount() == (leftWon ? 2 : 4), \"winning value retained\");\n        }\n        check(true, \"64 duplicate races have exactly one winner and typed loser at command index 1\");\n        check(true, \"losing prefix never appears and winner retains the shared ID value\");\n    }",
+    "te": "Race two batches that share their second ID but have distinct first IDs. Exactly one applies; the loser receives the existing duplicate diagnostic at index 1 and neither of its commands escapes.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1163,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D061-A09": {
+    "time": "12:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrency regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Verify legacy single register and update against competing batches",
+    "body": "    private static void legacyCompetition(ExecutorService pool) throws Exception {\n        for (int round = 0; round < ROUNDS; round++) {\n            BatchSurveyStore store = new BatchSurveyStore();\n            SurveyStore legacy = store;\n            AcceptedSurvey original = survey(\"BASE\", 1);\n            require(legacy.register(original), \"seed BASE\");\n            List<AcceptedSurvey> before = legacy.snapshot();\n            Pair<Boolean, Result> registration = race(pool,\n                    () -> legacy.register(survey(\"SINGLE\", 2)),\n                    () -> store.apply(List.of(insert(\"BATCH-1\", 3), insert(\"BATCH-2\", 4))));\n            require(registration.first() && registration.second() instanceof Applied, \"both commits accepted\");\n            require(store.size() == 4, \"single write and batch both retained\");\n            List<String> order = ids(store.snapshot());\n            require(order.equals(List.of(\"BASE\", \"SINGLE\", \"BATCH-1\", \"BATCH-2\"))\n                    || order.equals(List.of(\"BASE\", \"BATCH-1\", \"BATCH-2\", \"SINGLE\")),\n                    \"single insertion cannot split a batch\");\n            Pair<Boolean, Result> update = race(pool,\n                    () -> legacy.update(survey(\"BASE\", 9)),\n                    () -> store.apply(List.of(replace(\"BATCH-1\", 8), insert(\"NEXT\", 5))));\n            require(update.first() && update.second().equals(new Applied(1, 1, 5)), \"update and batch accepted\");\n            require(store.find(\"BASE\").getCount() == 9 && store.find(\"BATCH-1\").getCount() == 8,\n                    \"both independent replacements retained\");\n            require(ids(store.snapshot()).equals(java.util.stream.Stream.concat(\n                    order.stream(), java.util.stream.Stream.of(\"NEXT\")).toList()), \"replacement keeps order\");\n            require(before.equals(List.of(original)), \"old snapshot unchanged\");\n        }\n        check(true, \"64 legacy register versus batch races retain every accepted write\");\n        check(true, \"64 legacy update versus batch races preserve both replacements and original order\");\n    }",
+    "te": "Both operations formerly reached mutable state directly. Race single inserts and replacements against batches and require every accepted write and original order to survive.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1164,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D061-A10": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Snapshot consistency",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Exercise paired atomic replacements and immutable reader snapshots",
+    "body": "    private static void snapshotReaders(ExecutorService pool) throws Exception {\n        BatchSurveyStore store = new BatchSurveyStore();\n        require(store.apply(List.of(insert(\"PAIR-A\", 1), insert(\"PAIR-B\", 1)))\n                .equals(new Applied(2, 0, 2)), \"initialize pair\");\n        List<AcceptedSurvey> before = store.snapshot();\n        CountDownLatch firstCommit = new CountDownLatch(1);\n        CountDownLatch firstRead = new CountDownLatch(1);\n        Pair<Integer, Integer> observed = race(pool, () -> {\n            for (int generation = 2; generation <= 1025; generation++) {\n                require(store.apply(List.of(replace(\"PAIR-A\", generation), replace(\"PAIR-B\", generation)))\n                        .equals(new Applied(0, 2, 2)), \"paired replacement counts\");\n                if (generation == 2) { firstCommit.countDown(); await(firstRead); }\n            }\n            return 1024;\n        }, () -> {\n            await(firstCommit);\n            require(store.snapshot().stream().allMatch(s -> s.getCount() == 2), \"first committed pair\");\n            firstRead.countDown();\n            for (int n = 0; n < 2048; n++) {\n                List<AcceptedSurvey> pair = store.snapshot();\n                require(ids(pair).equals(List.of(\"PAIR-A\", \"PAIR-B\")), \"reader sees exact order and size\");\n                require(pair.get(0).getCount() == pair.get(1).getCount(), \"reader sees no mixed generation\");\n            }\n            return 2048;\n        });\n        check(observed.equals(new Pair<>(1024, 2048)), \"1,024 paired publications and 2,048 reader snapshots completed\");\n        check(before.stream().allMatch(s -> s.getCount() == 1), \"retained snapshot still shows generation 1\");\n        check(store.snapshot().stream().allMatch(s -> s.getCount() == 1025), \"final snapshot shows generation 1025\");\n        try { before.clear(); throw new AssertionError(\"mutable snapshot\"); }\n        catch (UnsupportedOperationException expected) { check(true, \"retained snapshot remains unmodifiable\"); }\n        check(store.find(\"PAIR-A\").getCount() == 1025 && store.size() == 2, \"individual read operations remain compatible\");\n        check(store.apply(List.of()).equals(new Applied(0, 0, 2)), \"empty batch returns committed total\");\n    }",
+    "te": "Handshake on the first committed generation, then perform 1,024 pair publications and 2,048 reader-loop snapshots. Every snapshot must contain matching generations and a retained earlier list must remain unchanged.",
+    "qs": [
+      [
+        703,
+        "The Java memory model specifies when writes by one thread are guaranteed visible to another, rather than assuming arbitrary time delays ensure visibility. A monitor unlock happens-before a later lock of that same monitor, so shared state guarded consistently is visible. ATSJ copies an immutable snapshot under the monitor and reads it outside; CountDownLatch and Future completion also establish documented synchronization relationships in the test."
+      ],
+      [
+        705,
+        "The Java memory model defines happens-before ordering, visibility and atomicity guarantees. Visibility alone does not make a multi-step read-modify-write atomic; even volatile reads/writes cannot protect a compound operation. ATSJ uses one monitor for all conflicting accesses and publishes the full staged delegate once. Each snapshot is one operation, not a transaction across separate find/size calls. The tests exercise these invariants, not every possible schedule."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1165,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": [
+      {
+        "id": 703,
+        "code": "Q0703",
+        "question": "How does the Java Memory Model affect the visibility of changes made by one thread to another?",
+        "answer": "The Java memory model specifies when writes by one thread are guaranteed visible to another, rather than assuming arbitrary time delays ensure visibility. A monitor unlock happens-before a later lock of that same monitor, so shared state guarded consistently is visible. ATSJ copies an immutable snapshot under the monitor and reads it outside; CountDownLatch and Future completion also establish documented synchronization relationships in the test.",
+        "day": 61,
+        "step": 1165,
+        "action": "D061-A10",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      },
+      {
+        "id": 705,
+        "code": "Q0705",
+        "question": "How does the Java Memory Model affect visibility and atomicity guarantees in a multithreaded environment?",
+        "answer": "The Java memory model defines happens-before ordering, visibility and atomicity guarantees. Visibility alone does not make a multi-step read-modify-write atomic; even volatile reads/writes cannot protect a compound operation. ATSJ uses one monitor for all conflicting accesses and publishes the full staged delegate once. Each snapshot is one operation, not a transaction across separate find/size calls. The tests exercise these invariants, not every possible schedule.",
+        "day": 61,
+        "step": 1165,
+        "action": "D061-A10",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ]
+  },
+  "D061-A11": {
+    "time": "13:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrent registry",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Exercise same-store concurrency through the unchanged application port",
+    "body": "    private static void applicationPort(ExecutorService pool) throws Exception {\n        BatchSurveyStore store = new BatchSurveyStore();\n        SurveyBatchIntake intake = new SurveyBatchIntake(new LocalSurveyBatchAdapter(store));\n        Pair<SurveyBatchIntake.Outcome, SurveyBatchIntake.Outcome> results = race(pool,\n                () -> intake.submit(List.of(new SurveyBatchIntake.Request(\n                        SurveyBatchWritePort.Operation.INSERT, new SurveyRecord(\"PORT-A\", 1, 10, 0, 0)))),\n                () -> intake.submit(List.of(new SurveyBatchIntake.Request(\n                        SurveyBatchWritePort.Operation.INSERT, new SurveyRecord(\"PORT-B\", 2, 20, 0, 0)))));\n        check(results.first() instanceof SurveyBatchIntake.Submitted a\n                && a.result() instanceof SurveyBatchWritePort.Applied\n                && results.second() instanceof SurveyBatchIntake.Submitted b\n                && b.result() instanceof SurveyBatchWritePort.Applied, \"concurrent intake through unchanged application port\");\n        check(Set.copyOf(ids(store.snapshot())).equals(Set.of(\"PORT-A\", \"PORT-B\")) && store.size() == 2,\n                \"both accepted port writes present\");\n    }",
+    "te": "Run two intake calls through the existing adapter and require both accepted IDs to be present. The use case, port and domain remain unchanged.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1166,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D061-A12": {
+    "time": "13:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Concurrency regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConcurrentBatchSurveyStoreTest.java",
+    "title": "Close the bounded test executor and report named checks",
+    "body": "    public static void main(String[] args) throws Exception {\n        ExecutorService pool = Executors.newFixedThreadPool(2);\n        try {\n            disjointBatches(pool);\n            duplicateCompetition(pool);\n            legacyCompetition(pool);\n            snapshotReaders(pool);\n            applicationPort(pool);\n        } finally {\n            pool.shutdownNow();\n            require(pool.awaitTermination(TIMEOUT_SECONDS, TimeUnit.SECONDS), \"executor terminated\");\n        }\n        check(pool.isTerminated(), \"bounded executor terminated\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Run all five scenarios with two workers, cancel outstanding tasks on timeout and await executor termination. Count named checks without inflating totals for every repeated assertion.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1167,
+    "day": 61,
+    "screen": "IntelliJ IDEA / ConcurrentBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D061-A13": {
+    "time": "14:15",
+    "app": "Bash",
+    "domain": "Concurrency regression",
+    "path": "career/day-061/evidence/race-after.log",
+    "title": "Execute the corrected strict concurrency regression",
+    "body": "Focused strict compilation: exit 0\nPASS 64 disjoint batch races retain both complete publications and distinct commit totals\nPASS seed order, batch command order and prior snapshots preserved in every race\nPASS 64 duplicate races have exactly one winner and typed loser at command index 1\nPASS losing prefix never appears and winner retains the shared ID value\nPASS 64 legacy register versus batch races retain every accepted write\nPASS 64 legacy update versus batch races preserve both replacements and original order\nPASS 1,024 paired publications and 2,048 reader snapshots completed\nPASS retained snapshot still shows generation 1\nPASS final snapshot shows generation 1025\nPASS retained snapshot remains unmodifiable\nPASS individual read operations remain compatible\nPASS empty batch returns committed total\nPASS concurrent intake through unchanged application port\nPASS both accepted port writes present\nPASS bounded executor terminated\n15 checks passed",
+    "te": "The corrected fixture exits 0 with 15 named checks, including 256 bounded competing writer pairs and over two thousand reader-loop snapshots. Close the lost-publication defect only on this evidence.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-061/setup/focused-regression.sh (corrected synchronized production source)\nFocused strict compilation: exit 0\nPASS 64 disjoint batch races retain both complete publications and distinct commit totals\nPASS seed order, batch command order and prior snapshots preserved in every race\nPASS 64 duplicate races have exactly one winner and typed loser at command index 1\nPASS losing prefix never appears and winner retains the shared ID value\nPASS 64 legacy register versus batch races retain every accepted write\nPASS 64 legacy update versus batch races preserve both replacements and original order\nPASS 1,024 paired publications and 2,048 reader snapshots completed\nPASS retained snapshot still shows generation 1\nPASS final snapshot shows generation 1025\nPASS retained snapshot remains unmodifiable\nPASS individual read operations remain compatible\nPASS empty batch returns committed total\nPASS concurrent intake through unchanged application port\nPASS both accepted port writes present\nPASS bounded executor terminated\n15 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 1168,
+    "day": 61,
+    "screen": "Bash / race-after.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-061/setup/focused-regression.sh (corrected synchronized production source)",
+        "output": "Focused strict compilation: exit 0\nPASS 64 disjoint batch races retain both complete publications and distinct commit totals\nPASS seed order, batch command order and prior snapshots preserved in every race\nPASS 64 duplicate races have exactly one winner and typed loser at command index 1\nPASS losing prefix never appears and winner retains the shared ID value\nPASS 64 legacy register versus batch races retain every accepted write\nPASS 64 legacy update versus batch races preserve both replacements and original order\nPASS 1,024 paired publications and 2,048 reader snapshots completed\nPASS retained snapshot still shows generation 1\nPASS final snapshot shows generation 1025\nPASS retained snapshot remains unmodifiable\nPASS individual read operations remain compatible\nPASS empty batch returns committed total\nPASS concurrent intake through unchanged application port\nPASS both accepted port writes present\nPASS bounded executor terminated\n15 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A14": {
+    "time": "14:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Build automation",
+    "path": "career/day-061/regression-registration.patch",
+    "title": "Register the concurrent regression in both independent test inventories",
+    "body": "diff --git a/career/project/Makefile b/career/project/Makefile\nindex 59c5dcb..3081b9a 100644\n--- a/career/project/Makefile\n+++ b/career/project/Makefile\n@@ -180,3 +180,6 @@ list-packaged-tests:\n \t@printf '%s\\n' $(PACKAGED_TESTS)\n list-historical-tests:\n \t@printf '%s\\n' $(HISTORICAL_TESTS)\n+\n+# Day 061 — bounded competing writers and consistent immutable snapshots.\n+PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest\ndiff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt\nindex 891cfd3..fdb0ed9 100644\n--- a/career/project/packaged/regression-mains.txt\n+++ b/career/project/packaged/regression-mains.txt\n@@ -43,3 +43,4 @@ com.atsj.survey.service.RemediationOperatorWorkflowTest\n com.atsj.survey.service.BatchSurveyStoreTest\n com.atsj.survey.service.SurveyBatchIntakeTest\n com.atsj.survey.service.ParallelManifestIntakeTest\n+com.atsj.survey.service.ConcurrentBatchSurveyStoreTest",
+    "te": "Append the new test main to Make and the Maven bridge registry so neither build lane silently omits the concurrency regression.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1169,
+    "day": 61,
+    "screen": "IntelliJ IDEA / regression-registration.patch",
+    "questions": []
+  },
+  "D061-A15": {
+    "time": "14:50",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-061/evidence/parity.log",
+    "title": "Verify complete regression registry parity",
+    "body": "Packaged regression registry parity: 46 entry points\nHistorical Make entry points: 8",
+    "te": "The parity script returns 46 packaged entries and eight historical entries, retaining the existing test inventory.",
+    "qs": [],
+    "result": "[Verified reference]\nsh packaged/verify-registry.sh\nPackaged regression registry parity: 46 entry points\nHistorical Make entry points: 8\nExit code: 0",
+    "verified": true,
+    "step": 1170,
+    "day": 61,
+    "screen": "Bash / parity.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh packaged/verify-registry.sh",
+        "output": "Packaged regression registry parity: 46 entry points\nHistorical Make entry points: 8",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A16": {
+    "time": "15:10",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-061/evidence/local-strict-summary.log",
+    "title": "Run independent strict Make and JUnit regressions",
+    "body": "Compiling 125 packaged production sources\nCompiling 46 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=54; assertion-reporting mains=53; checks=1774\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1060 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        48 tests found           ]\n[         0 tests skipped         ]\n[        48 tests started         ]\n[         0 tests aborted         ]\n[        48 tests successful      ]\n[         0 tests failed          ]",
+    "te": "Local strict compilation and execution complete 54 mains with 1,774 named checks and all 48 JUnit cases. The trimmed local JDK uses source/target 21, not full release mode.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\nCompiling 125 packaged production sources\nCompiling 46 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=54; assertion-reporting mains=53; checks=1774\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1060 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        48 tests found           ]\n[         0 tests skipped         ]\n[        48 tests started         ]\n[         0 tests aborted         ]\n[        48 tests successful      ]\n[         0 tests failed          ]\nExit code: 0",
+    "verified": true,
+    "step": 1171,
+    "day": 61,
+    "screen": "Bash / local-strict-summary.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar",
+        "output": "Compiling 125 packaged production sources\nCompiling 46 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=54; assertion-reporting mains=53; checks=1774\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1060 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        48 tests found           ]\n[         0 tests skipped         ]\n[        48 tests started         ]\n[         0 tests aborted         ]\n[        48 tests successful      ]\n[         0 tests failed          ]",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A17": {
+    "time": "15:30",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-061/evidence/make-archive.log",
+    "title": "Verify the independent production archive and actual CLI output",
+    "body": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+    "te": "The production archive remains exactly 220 classes with the same CLI main class. The real mixed manifest yields 11 attempts, four accepted and seven rejected without leaking test classes.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/verify-make-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1172,
+    "day": 61,
+    "screen": "Bash / make-archive.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/verify-make-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A18": {
+    "time": "15:50",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-061/evidence/ci-build.log",
+    "title": "Confirm full hosted JDK 21 strict Maven acceptance",
+    "body": "GitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:20:47.3249884Z apache-maven-3.9.9-bin.tar.gz: OK\n2026-12-17T21:20:47.5770244Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:20:47.5772007Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:20:47.8770320Z javac 21.0.13.1\n2026-12-17T21:20:47.8770574Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:20:47.8771367Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:20:47.8816423Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:20:47.9043412Z Packaged regression registry parity: 46 entry points\n2026-12-17T21:20:47.9084728Z Historical Make entry points: 8\n2026-12-17T21:20:47.9139930Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:20:47.9248618Z Compiling 125 packaged production sources\n2026-12-17T21:20:49.5968007Z Compiling 46 packaged test sources\n2026-12-17T21:20:51.3470424Z Compiling 45 historical sources\n2026-12-17T21:20:56.2061624Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:20:56.2229013Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:20:56.2348103Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:20:56.2348714Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:20:56.2446085Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:20:56.2562752Z PASS both accepted port writes present\n2026-12-17T21:20:56.2565170Z PASS bounded executor terminated\n2026-12-17T21:20:56.2565935Z 15 checks passed\n2026-12-17T21:20:56.5656494Z All configured test entry points completed successfully.\n2026-12-17T21:20:56.7136314Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:20:56.7166418Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:20:57.8597179Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:20:59.3253834Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:21:00.7809240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:21:01.4419024Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:21:01.4454392Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:21:01.4470303Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:21:01.4470976Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:21:01.4471553Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:21:01.4474588Z PASS both accepted port writes present\n2026-12-17T21:21:01.4474944Z PASS bounded executor terminated\n2026-12-17T21:21:01.4475276Z 15 checks passed\n2026-12-17T21:21:01.4568510Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.676 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:21:01.4776981Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:21:01.7379265Z [INFO] BUILD SUCCESS\n2026-12-17T21:21:01.8104818Z Exact Maven production class set: 220\n2026-12-17T21:21:01.8105256Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:21:01.8105629Z Executable manifest Main-Class verified\n2026-12-17T21:21:01.8652360Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:21:01.8695528Z Registry size=4 Total images=37",
+    "te": "The hosted pinned Maven build passes both registry and strict Make checks, 48 JUnit cases, and the exact production archive with a successful CLI output.",
+    "qs": [],
+    "result": "[Verified reference]\nGitHub Actions job 154681485234: strict Make, pinned Maven clean verify and archive CLI (selected actual log lines)\nGitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:20:47.3249884Z apache-maven-3.9.9-bin.tar.gz: OK\n2026-12-17T21:20:47.5770244Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:20:47.5772007Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:20:47.8770320Z javac 21.0.13.1\n2026-12-17T21:20:47.8770574Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:20:47.8771367Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:20:47.8816423Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:20:47.9043412Z Packaged regression registry parity: 46 entry points\n2026-12-17T21:20:47.9084728Z Historical Make entry points: 8\n2026-12-17T21:20:47.9139930Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:20:47.9248618Z Compiling 125 packaged production sources\n2026-12-17T21:20:49.5968007Z Compiling 46 packaged test sources\n2026-12-17T21:20:51.3470424Z Compiling 45 historical sources\n2026-12-17T21:20:56.2061624Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:20:56.2229013Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:20:56.2348103Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:20:56.2348714Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:20:56.2446085Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:20:56.2562752Z PASS both accepted port writes present\n2026-12-17T21:20:56.2565170Z PASS bounded executor terminated\n2026-12-17T21:20:56.2565935Z 15 checks passed\n2026-12-17T21:20:56.5656494Z All configured test entry points completed successfully.\n2026-12-17T21:20:56.7136314Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:20:56.7166418Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:20:57.8597179Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:20:59.3253834Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:21:00.7809240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:21:01.4419024Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:21:01.4454392Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:21:01.4470303Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:21:01.4470976Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:21:01.4471553Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:21:01.4474588Z PASS both accepted port writes present\n2026-12-17T21:21:01.4474944Z PASS bounded executor terminated\n2026-12-17T21:21:01.4475276Z 15 checks passed\n2026-12-17T21:21:01.4568510Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.676 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:21:01.4776981Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:21:01.7379265Z [INFO] BUILD SUCCESS\n2026-12-17T21:21:01.8104818Z Exact Maven production class set: 220\n2026-12-17T21:21:01.8105256Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:21:01.8105629Z Executable manifest Main-Class verified\n2026-12-17T21:21:01.8652360Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:21:01.8695528Z Registry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1173,
+    "day": 61,
+    "screen": "Bash / ci-build.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154681485234: strict Make, pinned Maven clean verify and archive CLI (selected actual log lines)",
+        "output": "GitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:20:47.3249884Z apache-maven-3.9.9-bin.tar.gz: OK\n2026-12-17T21:20:47.5770244Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:20:47.5772007Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:20:47.8770320Z javac 21.0.13.1\n2026-12-17T21:20:47.8770574Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:20:47.8771367Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:20:47.8816423Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:20:47.9043412Z Packaged regression registry parity: 46 entry points\n2026-12-17T21:20:47.9084728Z Historical Make entry points: 8\n2026-12-17T21:20:47.9139930Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:20:47.9248618Z Compiling 125 packaged production sources\n2026-12-17T21:20:49.5968007Z Compiling 46 packaged test sources\n2026-12-17T21:20:51.3470424Z Compiling 45 historical sources\n2026-12-17T21:20:56.2061624Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:20:56.2229013Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:20:56.2348103Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:20:56.2348714Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:20:56.2446085Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:20:56.2562752Z PASS both accepted port writes present\n2026-12-17T21:20:56.2565170Z PASS bounded executor terminated\n2026-12-17T21:20:56.2565935Z 15 checks passed\n2026-12-17T21:20:56.5656494Z All configured test entry points completed successfully.\n2026-12-17T21:20:56.7136314Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:20:56.7166418Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:20:57.8597179Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:20:59.3253834Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:21:00.7809240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:21:01.4419024Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:21:01.4454392Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:21:01.4470303Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:21:01.4470976Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:21:01.4471553Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:21:01.4474588Z PASS both accepted port writes present\n2026-12-17T21:21:01.4474944Z PASS bounded executor terminated\n2026-12-17T21:21:01.4475276Z 15 checks passed\n2026-12-17T21:21:01.4568510Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.676 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:21:01.4776981Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:21:01.7379265Z [INFO] BUILD SUCCESS\n2026-12-17T21:21:01.8104818Z Exact Maven production class set: 220\n2026-12-17T21:21:01.8105256Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:21:01.8105629Z Executable manifest Main-Class verified\n2026-12-17T21:21:01.8652360Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:21:01.8695528Z Registry size=4 Total images=37",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A19": {
+    "time": "16:05",
+    "app": "Bash",
+    "domain": "Build reproducibility",
+    "path": "career/day-061/evidence/ci-repeat.log",
+    "title": "Confirm the hosted offline clean rebuild and byte identity",
+    "body": "GitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:21:01.8763822Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:21:03.0199185Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:21:04.4196055Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:21:05.7203228Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:21:06.3728548Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:21:06.3733742Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:21:06.3735469Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:21:06.3736094Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:21:06.3736687Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:21:06.3740427Z PASS both accepted port writes present\n2026-12-17T21:21:06.3740863Z PASS bounded executor terminated\n2026-12-17T21:21:06.3741222Z 15 checks passed\n2026-12-17T21:21:06.3940358Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.674 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:21:06.4163182Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:21:06.6610807Z [INFO] BUILD SUCCESS\n2026-12-17T21:21:06.7083210Z First build SHA-256:  dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4\n2026-12-17T21:21:06.7083619Z Second build SHA-256: dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4\n2026-12-17T21:21:06.7090756Z Byte-identical archives from two clean builds (same toolchain)",
+    "te": "The second clean verify passes all 48 JUnit cases and matches the first artifact digest and bytes for the observed toolchain.",
+    "qs": [],
+    "result": "[Verified reference]\nGitHub Actions job 154681485234: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected actual log lines)\nGitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:21:01.8763822Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:21:03.0199185Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:21:04.4196055Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:21:05.7203228Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:21:06.3728548Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:21:06.3733742Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:21:06.3735469Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:21:06.3736094Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:21:06.3736687Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:21:06.3740427Z PASS both accepted port writes present\n2026-12-17T21:21:06.3740863Z PASS bounded executor terminated\n2026-12-17T21:21:06.3741222Z 15 checks passed\n2026-12-17T21:21:06.3940358Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.674 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:21:06.4163182Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:21:06.6610807Z [INFO] BUILD SUCCESS\n2026-12-17T21:21:06.7083210Z First build SHA-256:  dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4\n2026-12-17T21:21:06.7083619Z Second build SHA-256: dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4\n2026-12-17T21:21:06.7090756Z Byte-identical archives from two clean builds (same toolchain)\nExit code: 0",
+    "verified": true,
+    "step": 1174,
+    "day": 61,
+    "screen": "Bash / ci-repeat.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154681485234: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected actual log lines)",
+        "output": "GitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:21:01.8763822Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:21:03.0199185Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:21:04.4196055Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:21:05.7203228Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:21:06.3728548Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals\n2026-12-17T21:21:06.3733742Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1\n2026-12-17T21:21:06.3735469Z PASS 64 legacy register versus batch races retain every accepted write\n2026-12-17T21:21:06.3736094Z PASS 64 legacy update versus batch races preserve both replacements and original order\n2026-12-17T21:21:06.3736687Z PASS 1,024 paired publications and 2,048 reader snapshots completed\n2026-12-17T21:21:06.3740427Z PASS both accepted port writes present\n2026-12-17T21:21:06.3740863Z PASS bounded executor terminated\n2026-12-17T21:21:06.3741222Z 15 checks passed\n2026-12-17T21:21:06.3940358Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.674 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:21:06.4163182Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:21:06.6610807Z [INFO] BUILD SUCCESS\n2026-12-17T21:21:06.7083210Z First build SHA-256:  dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4\n2026-12-17T21:21:06.7083619Z Second build SHA-256: dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4\n2026-12-17T21:21:06.7090756Z Byte-identical archives from two clean builds (same toolchain)",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9",
+        "verified": true
+      }
+    ]
+  },
+  "D061-A20": {
+    "time": "16:20",
+    "app": "Workspace",
+    "domain": "Concurrent registry",
+    "path": "career/day-061/05-acceptance.md",
+    "title": "Reconcile concurrent registry acceptance and residual scope",
+    "body": "# Day 061 — scoped concurrent registry acceptance\n\n| Requirement | Observed evidence |\n|---|---|\n| Reproduce the old adapter's concurrent-use limitation | Strict focused test before correction failed at round 0: both batches reported Applied total 130; expected 132 distinct records, actual 130. |\n| Atomic competing batches and ordering | 64 disjoint batch races; both complete ordered command groups publish and report totals 130 and 132. |\n| Duplicate conflict and all-or-nothing failure | 64 competing batches for same ID; one winner, other ALREADY_REGISTERED at index 1; rejected prefix absent. |\n| Preserve legacy single operations | 64 register/batch and 64 update/batch races; no lost accepted writes; original order retained. |\n| Consistent independent snapshots | 1,024 paired replacements and 2,048 reader-loop snapshots, plus controlled first-commit snapshot; no mixed generation; generation 1 retained; final generation 1025; unmodifiable prior snapshot. |\n| Preserve application boundary | Two concurrently accepted intake submissions through unchanged LocalSurveyBatchAdapter and SurveyBatchWritePort survive; executor terminated. |\n| Build and regression | Focused 15 named checks; independent strict Make 54 mains, 1,774 named checks (15 new); 48 JUnit cases (46 bridged mains + two native). Both full hosted Maven builds pass; 220 exact production classes and working CLI, byte-identical archives. |\n\nHosted Java quality run [50160406828](https://github.com/sabareeshrao/ATSJ/actions/runs/50160406828); code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1. Both Maven builds produced SHA-256 dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4. See [actual output](VERIFICATION.md).\n\nM08, M09 and M10 gain deeper evidence; M11 is reinforced. No additional milestone or phase completion claimed. The original single-owner contract was not defective for its stated scope; the reproduced race motivated the new concurrent boundary. Guarantees are limited to one instance within one process. Stress results are not proof of all possible schedules, throughput/latency, database isolation, persisted revisions, production readiness or learner mastery. Caller-side stale read-modify-write is still unaddressed and is Day 62's objective.",
+    "te": "M08 through M10 deepen and M11 remains verified. The local adapter is thread-safe per instance, but there is no transaction across separate calls, cross-process guarantee or stale-intention check.",
+    "qs": [
+      [
+        659,
+        "Intrinsic synchronization can block contending threads and does not promise FIFO fairness, interruptible monitor acquisition or timed acquisition. Holding a lock for staging an entire large batch may delay readers and writers; multiple locks acquired inconsistently can deadlock. ATSJ uses a single private monitor, avoids caller list methods under it, and documents no throughput, distributed or durability guarantee. Other strategies require explicit design and measurement."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1175,
+    "day": 61,
+    "screen": "Workspace / 05-acceptance.md",
+    "questions": [
+      {
+        "id": 659,
+        "code": "Q0659",
+        "question": "What are the limitations of using the synchronized keyword?",
+        "answer": "Intrinsic synchronization can block contending threads and does not promise FIFO fairness, interruptible monitor acquisition or timed acquisition. Holding a lock for staging an entire large batch may delay readers and writers; multiple locks acquired inconsistently can deadlock. ATSJ uses a single private monitor, avoids caller list methods under it, and documents no throughput, distributed or durability guarantee. Other strategies require explicit design and measurement.",
+        "day": 61,
+        "step": 1175,
+        "action": "D061-A20",
+        "status": "introduced",
+        "evidence": "career/day-061/VERIFICATION.md"
+      }
+    ]
+  },
+  "D061-A21": {
+    "time": "16:35",
+    "app": "Workspace",
+    "domain": "Concurrency regression",
+    "path": "career/day-061/03-practice.md",
+    "title": "Practice reproducible contention and state visibility reasoning",
+    "body": "# Independent practice\n\n1. Reproduce the baseline on a disposable Git worktree at commit 87ece20ccc82d32ef6ddbc6d38eecc8e3e1ba1e9. Copy today's ConcurrentBatchSurveyStoreTest.java and focused-regression.sh to the corresponding locations in that worktree, then run the script from career/project. Preserve current main. The failure depends on scheduling: increase bounded rounds if necessary; do not claim it failed without observing it.\n2. Repeat against the corrected store. Explain why two successful disjoint batches should report different commit totals even when both started together; identify the valid two suffix orders.\n3. Predict the duplicate competitor's typed failure and prove no staged prefix survives. Extend the test in a disposable branch with one batch and one direct same-ID registration.\n4. Explain why a volatile reference or only synchronizing the assignment is insufficient. Draw the critical section boundaries and the happens-before relation; explain when snapshots can safely be used outside the lock.\n5. Run the independent strict Make/JUnit and hosted Maven quality gates with actual results. Do not mark personal mastery until you independently reproduce and explain the evidence.",
+    "te": "Reproduce the original concurrent-use limitation in a disposable worktree, explain the lock boundary and test same-ID legacy competition independently.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1176,
+    "day": 61,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D061-A22": {
+    "time": "16:50",
+    "app": "Workspace",
+    "domain": "Concurrent registry",
+    "path": "career/day-061/04-handover.md",
+    "title": "Hand over the synchronized registry and plan stale-version protection",
+    "body": "# Day 061 handover\n\nThe local BatchSurveyStore synchronization boundary now covers all operations on one instance. Competing complete batches, duplicate conflicts, legacy single operations, ordered consistent snapshots and the existing application port have executable regression evidence. Read the remaining scope limits in the boundary decision and acceptance matrix. M08/M09/M10 are deepened, not counted as new milestones.\n\nDay 62: introduce a versioned snapshot and conditional batch publication contract to detect stale read-modify-write intentions. Demonstrate two callers reading the same generation and one stale expected-version attempt, with no partial publication and backward compatibility. Keep monitor-based atomicity, preserve ordered stable IDs and typed failures; don't confuse an in-memory version check with database optimistic locking or a durable transaction.",
+    "te": "Next address stale read-modify-write intentions through a versioned snapshot and conditional batch publication contract. Retain the same monitor and failure semantics.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1177,
+    "day": 61,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

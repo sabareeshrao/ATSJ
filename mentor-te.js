@@ -1155,7 +1155,29 @@ window.TRANSCRIPT_MENTOR_TE={
     "D060-A15": "Document prerequisites, pinned bootstrap, registry comparison, strict Make and Maven, archive inspection and the repeatability check with the observed local environment limitation.",
     "D060-A16": "Record the dependency-managed repeated build, unit-test results, strict compiler checks and runbook. Accept only the scoped local-reference milestone; no code coverage or production claim.",
     "D060-A17": "Reproduce both negative fixtures in isolation, run the strict quality build and explain why the repeated JUnit results are not newly added assertions. Record independent evidence before self-assessment.",
-    "D060-A18": "Keep the full quality gate on subsequent Java changes; the current batch store is deliberately single-owner. Next investigate safe competing writers and readers while preserving stable-ID semantics."
+    "D060-A18": "Keep the full quality gate on subsequent Java changes; the current batch store is deliberately single-owner. Next investigate safe competing writers and readers while preserving stable-ID semantics.",
+    "D061-A01": "The existing adapter is scoped to one owner, not multiple writers. Define atomic operations on one instance while retaining typed failures, stable ordering and application ports.",
+    "D061-A02": "Start both tasks behind a gate after both announce readiness; Future.get has a timeout and unfinished tasks are cancelled. This encourages contention without relying on sleeps.",
+    "D061-A03": "Seed 128 records and submit two distinct two-item batches. Both must survive, and the returned commit totals must be 130 and 132 in either valid serialized order.",
+    "D061-A04": "The original strict compile passes but the concurrent regression exits 1 at round 0: two Applied results both report 130 and two accepted records disappear.",
+    "D061-A05": "A volatile reference alone makes reference updates visible but cannot serialize a read-copy-stage-write sequence. Choose a single private monitor, acknowledging serialized staging and no cross-process guarantee.",
+    "D061-A06": "Use one final monitor and synchronize register, update, find, size and snapshot; the underlying mutable delegate never escapes. This makes operations mutually exclusive without exposing the monitor.",
+    "D061-A07": "Copy caller commands before the lock, then execute the complete stage-and-publish operation while holding the monitor. Do not lock only the final assignment or change typed rejections.",
+    "D061-A08": "Race two batches that share their second ID but have distinct first IDs. Exactly one applies; the loser receives the existing duplicate diagnostic at index 1 and neither of its commands escapes.",
+    "D061-A09": "Both operations formerly reached mutable state directly. Race single inserts and replacements against batches and require every accepted write and original order to survive.",
+    "D061-A10": "Handshake on the first committed generation, then perform 1,024 pair publications and 2,048 reader-loop snapshots. Every snapshot must contain matching generations and a retained earlier list must remain unchanged.",
+    "D061-A11": "Run two intake calls through the existing adapter and require both accepted IDs to be present. The use case, port and domain remain unchanged.",
+    "D061-A12": "Run all five scenarios with two workers, cancel outstanding tasks on timeout and await executor termination. Count named checks without inflating totals for every repeated assertion.",
+    "D061-A13": "The corrected fixture exits 0 with 15 named checks, including 256 bounded competing writer pairs and over two thousand reader-loop snapshots. Close the lost-publication defect only on this evidence.",
+    "D061-A14": "Append the new test main to Make and the Maven bridge registry so neither build lane silently omits the concurrency regression.",
+    "D061-A15": "The parity script returns 46 packaged entries and eight historical entries, retaining the existing test inventory.",
+    "D061-A16": "Local strict compilation and execution complete 54 mains with 1,774 named checks and all 48 JUnit cases. The trimmed local JDK uses source/target 21, not full release mode.",
+    "D061-A17": "The production archive remains exactly 220 classes with the same CLI main class. The real mixed manifest yields 11 attempts, four accepted and seven rejected without leaking test classes.",
+    "D061-A18": "The hosted pinned Maven build passes both registry and strict Make checks, 48 JUnit cases, and the exact production archive with a successful CLI output.",
+    "D061-A19": "The second clean verify passes all 48 JUnit cases and matches the first artifact digest and bytes for the observed toolchain.",
+    "D061-A20": "M08 through M10 deepen and M11 remains verified. The local adapter is thread-safe per instance, but there is no transaction across separate calls, cross-process guarantee or stale-intention check.",
+    "D061-A21": "Reproduce the original concurrent-use limitation in a disposable worktree, explain the lock boundary and test same-ID legacy competition independently.",
+    "D061-A22": "Next address stale read-modify-write intentions through a versioned snapshot and conditional batch publication contract. Retain the same monitor and failure semantics."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1194,6 +1216,7 @@ window.TRANSCRIPT_MENTOR_TE={
     57,
     58,
     59,
-    60
+    60,
+    61
   ]
 };

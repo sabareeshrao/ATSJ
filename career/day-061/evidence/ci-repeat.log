@@ -1,0 +1,20 @@
+GitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1
+Selected actual log lines (timestamps preserved, ANSI formatting removed):
+2026-12-17T21:21:01.8763822Z ##[group]Run sh tooling/verify-reproducible.sh "$(command -v mvn)"
+2026-12-17T21:21:03.0199185Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes
+2026-12-17T21:21:04.4196055Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:21:05.7203228Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:21:06.3728548Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals
+2026-12-17T21:21:06.3733742Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1
+2026-12-17T21:21:06.3735469Z PASS 64 legacy register versus batch races retain every accepted write
+2026-12-17T21:21:06.3736094Z PASS 64 legacy update versus batch races preserve both replacements and original order
+2026-12-17T21:21:06.3736687Z PASS 1,024 paired publications and 2,048 reader snapshots completed
+2026-12-17T21:21:06.3740427Z PASS both accepted port writes present
+2026-12-17T21:21:06.3740863Z PASS bounded executor terminated
+2026-12-17T21:21:06.3741222Z 15 checks passed
+2026-12-17T21:21:06.3940358Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.674 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:21:06.4163182Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:21:06.6610807Z [INFO] BUILD SUCCESS
+2026-12-17T21:21:06.7083210Z First build SHA-256:  dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4
+2026-12-17T21:21:06.7083619Z Second build SHA-256: dd57dca4cc3a3ad69cc82848d9f17daa88b94749bcecea0aacf86a11287cffd4
+2026-12-17T21:21:06.7090756Z Byte-identical archives from two clean builds (same toolchain)

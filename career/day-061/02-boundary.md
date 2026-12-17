@@ -1,0 +1,9 @@
+# Synchronization boundary decision
+
+A single private Object monitor guards every access to current and the mutable delegate. This is intentionally coarse-grained: a batch holds that monitor while reading the latest committed state, staging, validating and assigning current. The moment of assignment is the successful batch's publication point. A failed batch returns the typed rejection while holding the same monitor and never assigns current; single insert/update operations use it too.
+
+A volatile current reference would make publication visible, but two read-copy-stage-write sequences can still overwrite each other, and mutating the delegate remains unsafe. ConcurrentHashMap's per-key atomic operations do not by themselves make a multi-key ordered all-or-nothing transaction. A plain synchronized method on this could serialize operations but exposes the monitor to external callers; private monitor identity limits that interference. A lock release happens-before a later acquisition of the same monitor under the Java memory model.
+
+Snapshot creation holds the lock while the delegate copies its ordered immutable values. A returned list and its immutable AcceptedSurvey entries can be consumed outside the lock. Separate read calls can see different committed generations, and stale read-modify-write across separate operations is still a business conflict. We will add an explicit version/precondition contract next. Copy caller-owned input before taking the lock so application-supplied list methods do not run under it; callers must not mutate that list during copying.
+
+Trade-off: staging is O(registry size + commands) and serialized, so readers can block behind a large batch. No fairness, latency, cross-process or durability guarantee. The original local SurveyRegistry remains a single-owner primitive inside the adapter. Do not treat this as a database transaction or a distributed lock.

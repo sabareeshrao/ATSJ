@@ -1,0 +1,156 @@
+[
+  {
+    "id": 2181,
+    "code": "Q2181",
+    "question": "What is CountDownLatch, and when would you use it?",
+    "answer": "CountDownLatch is a one-shot synchronization aid. Initialize it with a count; countDown reduces the count; await blocks until it reaches zero (or a timed await returns false). Our fixture uses ready(2) so both workers reach the start gate, and go(1) to release them together. A separate handshake observes the first committed pair before further writes. Latches coordinate test phases, not store publication.",
+    "day": 61,
+    "step": 1157,
+    "action": "D061-A02",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 672,
+    "code": "Q0672",
+    "question": "Can you describe a scenario where not using synchronized could cause an issue?",
+    "answer": "Two batch writers can operate on the same mutable registry without mutual exclusion: each copies 128 existing records and independently adds two. Both may assign their staged delegates, causing the last assignment to discard the other accepted batch. Our baseline actually returned two Applied totals of 130 with final size 130 rather than 132. Guard the full read-stage-validate-publish sequence and all conflicting reads and writes using one lock.",
+    "day": 61,
+    "step": 1159,
+    "action": "D061-A04",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 690,
+    "code": "Q0690",
+    "question": "What are the limitations of the volatile keyword, and can it guarantee thread safety?",
+    "answer": "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication.",
+    "day": 61,
+    "step": 1160,
+    "action": "D061-A05",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 695,
+    "code": "Q0695",
+    "question": "Does the volatile keyword resolve a concurrency problem, or is it just used for visibility issues?",
+    "answer": "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication.",
+    "day": 61,
+    "step": 1160,
+    "action": "D061-A05",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 696,
+    "code": "Q0696",
+    "question": "Can volatile alone ensure thread safety?",
+    "answer": "A volatile reference makes reads and writes of that reference visible and establishes happens-before for the corresponding write/read. It does not make a compound read-copy-stage-write operation atomic, nor make the mutable object it refers to safe from concurrent mutation. Two writers could read the same old reference and each overwrite it with distinct staged state. In ATSJ we use mutual exclusion around the complete operation, not just volatile publication.",
+    "day": 61,
+    "step": 1160,
+    "action": "D061-A05",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 671,
+    "code": "Q0671",
+    "question": "Can you explain the concept of synchronized keyword in Java?",
+    "answer": "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor.",
+    "day": 61,
+    "step": 1161,
+    "action": "D061-A06",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 678,
+    "code": "Q0678",
+    "question": "What does the synchronized keyword do?",
+    "answer": "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor.",
+    "day": 61,
+    "step": 1161,
+    "action": "D061-A06",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 679,
+    "code": "Q0679",
+    "question": "What's the purpose of the synchronized keyword in Java, and how does it help with Thread Safety?",
+    "answer": "synchronized acquires a Java object monitor before entering its method or block and releases it on exit, including exceptional exit. Threads contending for the same monitor cannot execute their protected critical sections simultaneously. Unlock happens-before a subsequent lock on that monitor, supporting visibility. In ATSJ one private monitor guards both reads and writes of the mutable registry; all cooperating access must use the same monitor.",
+    "day": 61,
+    "step": 1161,
+    "action": "D061-A06",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 680,
+    "code": "Q0680",
+    "question": "What's the difference between a Synchronized Method and a Synchronized Block?",
+    "answer": "An instance synchronized method locks this; a static synchronized method locks the Class object. A synchronized block explicitly selects a monitor object and lexical region. Both use intrinsic monitors and release them on exit. ATSJ uses a private final Object monitor so external callers cannot directly acquire it and so caller-owned command copying remains outside the lock.",
+    "day": 61,
+    "step": 1161,
+    "action": "D061-A06",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 681,
+    "code": "Q0681",
+    "question": "When would you choose a Synchronized Method over a Synchronized Block, or vice versa?",
+    "answer": "Prefer a synchronized method when the whole method should use the receiver monitor and that monitor is an appropriate public coordination boundary. Prefer a synchronized block to choose a private monitor or limit the critical section precisely. ATSJ chooses a block because the command-list copy is outside the lock, while every access to current and staged publication shares the private monitor.",
+    "day": 61,
+    "step": 1161,
+    "action": "D061-A06",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 645,
+    "code": "Q0645",
+    "question": "Have you used the synchronized keyword anywhere?",
+    "answer": "In the ATSJ reference project I used synchronized(monitor) around every BatchSurveyStore operation, particularly the whole read-stage-validate-publish sequence. The prior fixture lost two accepted records when competing writes copied the same baseline; the corrected focused and hosted tests preserve both writes and ordered snapshots. This is project evidence, not employment or production experience.",
+    "day": 61,
+    "step": 1162,
+    "action": "D061-A07",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 703,
+    "code": "Q0703",
+    "question": "How does the Java Memory Model affect the visibility of changes made by one thread to another?",
+    "answer": "The Java memory model specifies when writes by one thread are guaranteed visible to another, rather than assuming arbitrary time delays ensure visibility. A monitor unlock happens-before a later lock of that same monitor, so shared state guarded consistently is visible. ATSJ copies an immutable snapshot under the monitor and reads it outside; CountDownLatch and Future completion also establish documented synchronization relationships in the test.",
+    "day": 61,
+    "step": 1165,
+    "action": "D061-A10",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 705,
+    "code": "Q0705",
+    "question": "How does the Java Memory Model affect visibility and atomicity guarantees in a multithreaded environment?",
+    "answer": "The Java memory model defines happens-before ordering, visibility and atomicity guarantees. Visibility alone does not make a multi-step read-modify-write atomic; even volatile reads/writes cannot protect a compound operation. ATSJ uses one monitor for all conflicting accesses and publishes the full staged delegate once. Each snapshot is one operation, not a transaction across separate find/size calls. The tests exercise these invariants, not every possible schedule.",
+    "day": 61,
+    "step": 1165,
+    "action": "D061-A10",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  },
+  {
+    "id": 659,
+    "code": "Q0659",
+    "question": "What are the limitations of using the synchronized keyword?",
+    "answer": "Intrinsic synchronization can block contending threads and does not promise FIFO fairness, interruptible monitor acquisition or timed acquisition. Holding a lock for staging an entire large batch may delay readers and writers; multiple locks acquired inconsistently can deadlock. ATSJ uses a single private monitor, avoids caller list methods under it, and documents no throughput, distributed or durability guarantee. Other strategies require explicit design and measurement.",
+    "day": 61,
+    "step": 1175,
+    "action": "D061-A20",
+    "status": "introduced",
+    "evidence": "career/day-061/VERIFICATION.md"
+  }
+]

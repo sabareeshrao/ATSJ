@@ -1,0 +1,45 @@
+GitHub Actions run 50160406828, job 154681485234, code commit 282a6498c3dbc68f2a5ba8918596e1663bc174e1
+Selected actual log lines (timestamps preserved, ANSI formatting removed):
+2026-12-17T21:20:47.3249884Z apache-maven-3.9.9-bin.tar.gz: OK
+2026-12-17T21:20:47.5770244Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:20:47.5772007Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:20:47.8770320Z javac 21.0.13.1
+2026-12-17T21:20:47.8770574Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:20:47.8771367Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:20:47.8816423Z Toolchain accepted: full JDK 21 and Maven 3.9.9
+2026-12-17T21:20:47.9043412Z Packaged regression registry parity: 46 entry points
+2026-12-17T21:20:47.9084728Z Historical Make entry points: 8
+2026-12-17T21:20:47.9139930Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'
+2026-12-17T21:20:47.9248618Z Compiling 125 packaged production sources
+2026-12-17T21:20:49.5968007Z Compiling 46 packaged test sources
+2026-12-17T21:20:51.3470424Z Compiling 45 historical sources
+2026-12-17T21:20:56.2061624Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals
+2026-12-17T21:20:56.2229013Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1
+2026-12-17T21:20:56.2348103Z PASS 64 legacy register versus batch races retain every accepted write
+2026-12-17T21:20:56.2348714Z PASS 64 legacy update versus batch races preserve both replacements and original order
+2026-12-17T21:20:56.2446085Z PASS 1,024 paired publications and 2,048 reader snapshots completed
+2026-12-17T21:20:56.2562752Z PASS both accepted port writes present
+2026-12-17T21:20:56.2565170Z PASS bounded executor terminated
+2026-12-17T21:20:56.2565935Z 15 checks passed
+2026-12-17T21:20:56.5656494Z All configured test entry points completed successfully.
+2026-12-17T21:20:56.7136314Z Packaged build/dist/atsj-manifest.jar
+2026-12-17T21:20:56.7166418Z ##[group]Run mvn -B -ntp -C clean verify
+2026-12-17T21:20:57.8597179Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes
+2026-12-17T21:20:59.3253834Z [INFO] Compiling 48 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:21:00.7809240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:21:01.4419024Z PASS 64 disjoint batch races retain both complete publications and distinct commit totals
+2026-12-17T21:21:01.4454392Z PASS 64 duplicate races have exactly one winner and typed loser at command index 1
+2026-12-17T21:21:01.4470303Z PASS 64 legacy register versus batch races retain every accepted write
+2026-12-17T21:21:01.4470976Z PASS 64 legacy update versus batch races preserve both replacements and original order
+2026-12-17T21:21:01.4471553Z PASS 1,024 paired publications and 2,048 reader snapshots completed
+2026-12-17T21:21:01.4474588Z PASS both accepted port writes present
+2026-12-17T21:21:01.4474944Z PASS bounded executor terminated
+2026-12-17T21:21:01.4475276Z 15 checks passed
+2026-12-17T21:21:01.4568510Z [INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.676 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:21:01.4776981Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:21:01.7379265Z [INFO] BUILD SUCCESS
+2026-12-17T21:21:01.8104818Z Exact Maven production class set: 220
+2026-12-17T21:21:01.8105256Z Only expected Maven metadata; no JUnit, test, historical or fixture payload
+2026-12-17T21:21:01.8105629Z Executable manifest Main-Class verified
+2026-12-17T21:21:01.8652360Z Attempted=11 Accepted=4 Rejected=7
+2026-12-17T21:21:01.8695528Z Registry size=4 Total images=37

@@ -246,5 +246,23 @@
       867
     ],
     "reason": "Equivalent Maven or JUnit prompts share an explanation while original IDs and wording are retained."
+  },
+  {
+    "canonical": 690,
+    "ids": [
+      690,
+      695,
+      696
+    ],
+    "reason": "Equivalent synchronization/volatile questions share the demonstrated explanation while original IDs and wording remain searchable."
+  },
+  {
+    "canonical": 671,
+    "ids": [
+      671,
+      678,
+      679
+    ],
+    "reason": "Equivalent synchronization/volatile questions share the demonstrated explanation while original IDs and wording remain searchable."
   }
 ]

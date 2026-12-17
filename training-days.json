@@ -730,5 +730,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 61,
+    "title": "Concurrent registry publication and consistent snapshot boundary",
+    "start": 1156,
+    "end": 1177,
+    "actions": 22,
+    "questions": 14,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]
