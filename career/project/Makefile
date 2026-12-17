@@ -190,3 +190,5 @@ PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest
 PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest
 
 PACKAGED_TESTS += com.atsj.survey.cli.VersionedManifestOperatorTest
+
+PACKAGED_TESTS += com.atsj.survey.cli.ManifestIntakeConfigurationTest

@@ -38176,5 +38176,131 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D066-A02": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-066/setup/config-acceptance.sh baseline (Day 65 packaged JAR)"
+    ],
+    [
+      "output",
+      "\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nASSERTION FAILED: expected exit 2"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D066-A15": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-066/setup/focused-regression.sh"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nPASS absence preserves Day 65 default of two\nPASS both sources accept worker count 1\nPASS both sources accept worker count 2\nPASS both sources accept worker count 3\nPASS both sources accept worker count 4\nPASS property overrides valid environment\nPASS unselected environment does not block property\nPASS invalid property never falls back: \nPASS invalid environment never falls back: \nPASS invalid property never falls back:  \nPASS invalid environment never falls back:  \nPASS invalid property never falls back: 0\nPASS invalid environment never falls back: 0\nPASS invalid property never falls back: 5\nPASS invalid environment never falls back: 5\nPASS invalid property never falls back: -1\nPASS invalid environment never falls back: -1\nPASS invalid property never falls back: +2\nPASS invalid environment never falls back: +2\nPASS invalid property never falls back: 02\nPASS invalid environment never falls back: 02\nPASS invalid property never falls back: 2 \nPASS invalid environment never falls back: 2 \nPASS invalid property never falls back: 2\\n\nPASS invalid environment never falls back: 2\\n\nPASS invalid property never falls back: ٢\nPASS invalid environment never falls back: ٢\nPASS invalid property never falls back: 2147483648\nPASS invalid environment never falls back: 2147483648\nPASS direct construction enforces minimum\nPASS direct construction enforces maximum\nPASS record value semantics\nPASS new local session starts empty\nPASS seed uses the session-owned store\nPASS second local session is independent\nPASS same session maintains coherent version and survey state\nPASS explicit supplied port remains owned by caller\nPASS only explicitly sharing a port shares state\nPASS configured composition preserves ordered result for workers=1\nPASS configured composition preserves ordered result for workers=2\nPASS configured composition preserves ordered result for workers=3\nPASS configured composition preserves ordered result for workers=4\nPASS composition rejects missing port\nPASS configuration failure returns exact stable error without echoing supplied text\nPASS invalid configuration never invokes composition or writes\nPASS invalid configuration wins before attempted absent-file read\nPASS usage validation precedes configuration resolution\nPASS valid property reaches composition exactly once\nPASS configured CLI keeps receipt and state semantics\nPASS programming failure is not misclassified as config error\n50 checks passed\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D066-A17": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh packaged/verify-registry.sh"
+    ],
+    [
+      "output",
+      "Packaged regression registry parity: 51 entry points\nHistorical Make entry points: 8"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D066-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (selected actual summary; full log archived)"
+    ],
+    [
+      "output",
+      "Compiling 132 packaged production sources\nCompiling 51 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=59; assertion-reporting mains=58; checks=1977\nStrict JUnit test compilation: exit 0 (no warnings)\n[        53 tests found           ]\n[        53 tests successful      ]\n[         0 tests failed          ]"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D066-A19": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/verify-make-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 252\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D066-A21": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-066/setup/config-acceptance.sh"
+    ],
+    [
+      "output",
+      "\n$ env -u ATSJ_INTAKE_WORKERS java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ env ATSJ_INTAKE_WORKERS=1 java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nEnvironment worker=1 output identical to default (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=4 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nProperty worker=4 output identical to default (cmp exit 0)\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -Datsj.intake.workers=3 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nExplicit property overrides invalid lower-priority environment (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=2 java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=4 java -Datsj.intake.workers= -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS= java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=5 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nAll ten startup configuration process cases passed."
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D066-A22": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "env -u ATSJ_INTAKE_WORKERS sh ../day-065/setup/operator-acceptance.sh"
+    ],
+    [
+      "output",
+      "\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks."
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

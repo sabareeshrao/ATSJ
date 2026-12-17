@@ -1,0 +1,96 @@
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java b/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java
+index b86624c..d6d7b35 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java
+@@ -1,15 +1,14 @@
+ package com.atsj.survey.cli;
+ 
+-import com.atsj.survey.service.BatchSurveyStore;
+-import com.atsj.survey.service.LocalSurveyBatchAdapter;
+ import com.atsj.survey.service.ManifestIntakeReceipt;
+ import com.atsj.survey.service.ManifestIntakeReceipt.*;
+ import com.atsj.survey.service.ManifestIntakeReceiptText;
+-import com.atsj.survey.service.ManifestIntakeService;
+-import com.atsj.survey.service.ParallelManifestIntake;
++import com.atsj.survey.service.ManifestIntakeComposition;
++import com.atsj.survey.service.ManifestIntakeSettings;
+ import com.atsj.survey.service.VersionedSurveyBatchPort;
+ import java.io.PrintStream;
+ import java.nio.file.Path;
++import java.util.function.Function;
+ import java.util.regex.Pattern;
+ 
+ /** Separate, process-local operator entry point; the legacy executable JAR main is unchanged. */
+@@ -19,7 +18,9 @@ public final class VersionedManifestOperator {
+     private VersionedManifestOperator() {}
+ 
+     public static void main(String[] args) {
+-        int status = run(args, System.out, System.err);
++        int status = runConfigured(args, System.out, System.err,
++                System.getProperty(ManifestIntakeSettings.PROPERTY),
++                System.getenv(ManifestIntakeSettings.ENVIRONMENT), ManifestIntakeComposition::local);
+         if (status != 0) System.exit(status);
+     }
+ 
+@@ -34,11 +35,19 @@ public final class VersionedManifestOperator {
+     }
+ 
+     public static int run(String[] args, PrintStream out, PrintStream err) {
+-        return run(args, out, err, new LocalSurveyBatchAdapter(new BatchSurveyStore()));
++        return runConfigured(args, out, err, null, null, ManifestIntakeComposition::local);
+     }
+ 
+     // Package scope permits deterministic adapter failure tests without a JVM exit.
+     static int run(String[] args, PrintStream out, PrintStream err, VersionedSurveyBatchPort port) {
++        return runConfigured(args, out, err, null, null,
++                settings -> ManifestIntakeComposition.withPort(settings, port));
++    }
++
++    // Parse both startup inputs before invoking composition, opening files or writing.
++    static int runConfigured(String[] args, PrintStream out, PrintStream err,
++            String property, String environment,
++            Function<ManifestIntakeSettings, ManifestIntakeComposition.Session> compose) {
+         final Request request;
+         try {
+             request = parse(args);
+@@ -47,15 +56,22 @@ public final class VersionedManifestOperator {
+             err.println(USAGE);
+             return 2;
+         }
+-        var service = new ManifestIntakeService(new ParallelManifestIntake(port, 2));
++        final ManifestIntakeSettings settings;
++        try {
++            settings = ManifestIntakeSettings.resolve(property, environment);
++        } catch (IllegalArgumentException invalid) {
++            err.println("status=CONFIG_ERROR code=" + ManifestIntakeSettings.INVALID);
++            return 2;
++        }
++        var session = compose.apply(settings);
+         try {
+             if (Thread.interrupted()) throw new InterruptedException("OPERATOR_INTERRUPTED");
+-            ManifestIntakeReceipt seed = service.importFileIfVersion(request.seed(), 0);
+-            render("SEED", seed, port, out);
++            ManifestIntakeReceipt seed = session.importFileIfVersion(request.seed(), 0);
++            render("SEED", seed, session, out);
+             int status = exitCode(seed);
+             if (status != 0) return status; // Never attempt intake after a failed seed.
+-            ManifestIntakeReceipt intake = service.importFileIfVersion(request.intake(), request.expected());
+-            render("INTAKE", intake, port, out);
++            ManifestIntakeReceipt intake = session.importFileIfVersion(request.intake(), request.expected());
++            render("INTAKE", intake, session, out);
+             return exitCode(intake);
+         } catch (InterruptedException interrupted) {
+             Thread.currentThread().interrupt();
+@@ -65,10 +81,10 @@ public final class VersionedManifestOperator {
+     }
+ 
+     private static void render(String phase, ManifestIntakeReceipt receipt,
+-            VersionedSurveyBatchPort port, PrintStream out) {
++            ManifestIntakeComposition.Session session, PrintStream out) {
+         out.println("phase=" + phase + " " + ManifestIntakeReceiptText.format(receipt));
+         if (receipt.publication() == Publication.UNKNOWN) return; // No inferred state or retry.
+-        var snapshot = port.versionedSnapshot();
++        var snapshot = session.snapshot();
+         out.println("session=LOCAL phase=" + phase + " version=" + snapshot.version()
+                 + " total=" + snapshot.surveys().size());
+     }

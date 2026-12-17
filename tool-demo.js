@@ -43267,6 +43267,520 @@ window.ATSJ_DEMO={
     "day": 65,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D066-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Startup configuration",
+    "path": "career/day-066/01-contract.md",
+    "title": "Define explicit external settings and fail-fast startup policy",
+    "body": "# Startup configuration contract\n\nMove the worker-count decision out of the operator into an immutable validated settings value and an explicit Java composition root. Keep the bounded domain parser, receipt facade, conditional write port and original JAR entry point.\n\nConfiguration is read only at the executable edge: JVM property `atsj.intake.workers` > environment variable `ATSJ_INTAKE_WORKERS` > default 2. A present value must be exactly one ASCII digit 1–4 (no signs, whitespace, leading zeros or alternate numerals). An invalid winning source never falls back to a valid lower-priority source; an unselected source is irrelevant. Resolve once for the lifetime of a session, not on every request.\n\nValidate operator arguments first, then configuration, then compose. Invalid selected input returns exit 2 with stable stderr `status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS`, empty stdout, no composition, file access or write. Existing usage errors and receipt/exit policy remain unchanged. Public in-process run uses deterministic defaults; the executable main reads the ambient property and environment explicitly.",
+    "te": "Move the existing two-worker default outside the operator, define explicit source precedence and reject malformed selected configuration before composition or file access.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1283,
+    "day": 66,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D066-A02": {
+    "time": "09:20",
+    "app": "Bash",
+    "domain": "Configuration regression",
+    "path": "career/day-066/evidence/baseline.log",
+    "title": "Observe Day 65 baseline against the new override acceptance",
+    "body": "\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nASSERTION FAILED: expected exit 2",
+    "te": "The old packaged operator ignores worker=0 and imports both files, so the new acceptance script exits 1. This is the gap in the new requirement, not a retroactive violation of the Day 65 fixed-default contract.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-066/setup/config-acceptance.sh baseline (Day 65 packaged JAR)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nASSERTION FAILED: expected exit 2\nExit code: 1",
+    "verified": true,
+    "step": 1284,
+    "day": 66,
+    "screen": "Bash / baseline.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-066/setup/config-acceptance.sh baseline (Day 65 packaged JAR)",
+        "output": "\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nASSERTION FAILED: expected exit 2",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A03": {
+    "time": "09:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Startup configuration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java",
+    "title": "Make worker settings an immutable validated record",
+    "body": "/** Immutable validated application startup settings; no environment access here. */\npublic record ManifestIntakeSettings(int workers) {\n    public static final String PROPERTY = \"atsj.intake.workers\";\n    public static final String ENVIRONMENT = \"ATSJ_INTAKE_WORKERS\";\n    public static final String INVALID = \"INVALID_INTAKE_WORKERS\";\n\n    public ManifestIntakeSettings {\n        if (workers < 1 || workers > 4) throw new IllegalArgumentException(INVALID);\n    }\n\n    public static ManifestIntakeSettings defaults() {\n        return new ManifestIntakeSettings(2);\n    }",
+    "te": "The compact constructor establishes the supported range even when callers directly instantiate the record. The explicit default retains two workers.",
+    "qs": [
+      [
+        226,
+        "Immutability means an object cannot change its observable value after construction. ManifestIntakeSettings is a record with a primitive int component and a constructor that enforces the 1–4 range. It has no setter; resolution creates a new value rather than mutating an existing one. A record alone does not guarantee deep immutability if its components refer to mutable objects."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1285,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeSettings.java",
+    "questions": [
+      {
+        "id": 226,
+        "code": "Q0226",
+        "question": "What does immutability mean in Java?",
+        "answer": "Immutability means an object cannot change its observable value after construction. ManifestIntakeSettings is a record with a primitive int component and a constructor that enforces the 1–4 range. It has no setter; resolution creates a new value rather than mutating an existing one. A record alone does not guarantee deep immutability if its components refer to mutable objects.",
+        "day": 66,
+        "step": 1285,
+        "action": "D066-A03",
+        "status": "introduced",
+        "evidence": "career/day-066/VERIFICATION.md"
+      }
+    ]
+  },
+  "D066-A04": {
+    "time": "10:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Startup configuration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java",
+    "title": "Resolve precedence and reject noncanonical overrides",
+    "body": "    /** Explicit property wins over environment; only absence permits fallback. */\n    public static ManifestIntakeSettings resolve(String property, String environment) {\n        String effective = property != null ? property : environment;\n        if (effective == null) return defaults();\n        // Exactly one ASCII digit within the supported bounds. No silent trimming or fallback.\n        if (effective.length() != 1 || effective.charAt(0) < '1' || effective.charAt(0) > '4')\n            throw new IllegalArgumentException(INVALID);\n        return new ManifestIntakeSettings(effective.charAt(0) - '0');\n    }\n}",
+    "te": "Only a null property allows the environment source, and only total absence allows default. Validate the selected value as one ASCII digit; no trimming or silent fallback.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1286,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeSettings.java",
+    "questions": []
+  },
+  "D066-A05": {
+    "time": "10:35",
+    "app": "Workspace",
+    "domain": "Application composition",
+    "path": "career/day-066/02-composition.md",
+    "title": "Separate store lifecycle and application dependency wiring",
+    "body": "# Composition and ownership\n\n`ManifestIntakeComposition.local(settings)` constructs a fresh local store and adapter, then builds the existing bounded intake and receipt facade. It creates no global singleton. The nested session exposes the selected immutable settings, conditional intake, and coherent snapshot. The same session retains the store for seed and intake.\n\n`withPort(settings, port)` accepts an application-owned versioned port. The caller owns the supplied lifecycle and consistency contract. Separate local sessions never share state accidentally; explicitly sharing a port intentionally shares its state. Worker pools remain invocation-scoped in the existing bounded importer. Composition does not turn the in-memory token into durable or distributed state.\n\nThis is plain Java dependency construction, not Spring or a dependency-injection framework. It prepares a clean seam for future adapters without changing validated domain contracts.",
+    "te": "Define ownership before adding the factory: local sessions own fresh stores, injected ports remain caller-owned. No singleton, persistence or Spring runtime is implied.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1287,
+    "day": 66,
+    "screen": "Workspace / 02-composition.md",
+    "questions": []
+  },
+  "D066-A06": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Application composition",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java",
+    "title": "Create explicit local and supplied-port factory methods",
+    "body": "/** Plain Java composition root; edge adapters choose settings and store lifetime explicitly. */\npublic final class ManifestIntakeComposition {\n    private ManifestIntakeComposition() {}\n\n    public static Session local(ManifestIntakeSettings settings) {\n        Objects.requireNonNull(settings, \"settings\");\n        return withPort(settings, new LocalSurveyBatchAdapter(new BatchSurveyStore()));\n    }\n\n    /** Uses the supplied versioned port; its owner retains lifecycle and consistency responsibility. */\n    public static Session withPort(ManifestIntakeSettings settings, VersionedSurveyBatchPort port) {\n        return new Session(settings, port);\n    }",
+    "te": "The local factory makes a new store on each invocation; the supplied-port variant uses the caller-owned adapter. Both produce the same session abstraction.",
+    "qs": [
+      [
+        833,
+        "A factory encapsulates object creation so callers depend on the returned abstraction rather than the construction sequence. The plain Java composition root provides local(settings), which creates a fresh store and adapter, and withPort(settings, port), which accepts a caller-owned port. Both return a session constructed with the same bounded importer and receipt facade. This is a simple factory method composition seam, not a claim of using the GoF Factory Method subclass pattern or Spring."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1288,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeComposition.java",
+    "questions": [
+      {
+        "id": 833,
+        "code": "Q0833",
+        "question": "Do you know about the Factory pattern?",
+        "answer": "A factory encapsulates object creation so callers depend on the returned abstraction rather than the construction sequence. The plain Java composition root provides local(settings), which creates a fresh store and adapter, and withPort(settings, port), which accepts a caller-owned port. Both return a session constructed with the same bounded importer and receipt facade. This is a simple factory method composition seam, not a claim of using the GoF Factory Method subclass pattern or Spring.",
+        "day": 66,
+        "step": 1288,
+        "action": "D066-A06",
+        "status": "introduced",
+        "evidence": "career/day-066/VERIFICATION.md"
+      }
+    ]
+  },
+  "D066-A07": {
+    "time": "11:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Application composition",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java",
+    "title": "Construct a session with validated settings and bounded intake",
+    "body": "    public static final class Session {\n        private final ManifestIntakeSettings settings;\n        private final VersionedSurveyBatchPort port;\n        private final ManifestIntakeService intake;\n\n        private Session(ManifestIntakeSettings settings, VersionedSurveyBatchPort port) {\n            this.settings = Objects.requireNonNull(settings, \"settings\");\n            this.port = Objects.requireNonNull(port, \"port\");\n            this.intake = new ManifestIntakeService(new ParallelManifestIntake(port, settings.workers()));\n        }",
+    "te": "The private constructor retains the immutable settings and required versioned port, then passes the selected worker count into the existing parallel importer and receipt facade.",
+    "qs": [
+      [
+        666,
+        "A properly constructed immutable object with no externally mutable state can be shared safely for reads, but a final field or record alone does not guarantee thread safety. A final reference can refer to mutable data. The settings record contains only a validated int; the composition session contains a stateful port and therefore relies on that port’s concurrency and lifecycle contract. Do not infer session immutability from final references."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1289,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeComposition.java",
+    "questions": [
+      {
+        "id": 666,
+        "code": "Q0666",
+        "question": "Is an Immutable Class always Thread-Safe?",
+        "answer": "A properly constructed immutable object with no externally mutable state can be shared safely for reads, but a final field or record alone does not guarantee thread safety. A final reference can refer to mutable data. The settings record contains only a validated int; the composition session contains a stateful port and therefore relies on that port’s concurrency and lifecycle contract. Do not infer session immutability from final references.",
+        "day": 66,
+        "step": 1289,
+        "action": "D066-A07",
+        "status": "introduced",
+        "evidence": "career/day-066/VERIFICATION.md"
+      }
+    ]
+  },
+  "D066-A08": {
+    "time": "11:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Application composition",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java",
+    "title": "Expose conditional use and a coherent snapshot through the same session",
+    "body": "        public ManifestIntakeSettings settings() { return settings; }\n\n        public ManifestIntakeReceipt importFileIfVersion(Path path, long expected) throws InterruptedException {\n            return intake.importFileIfVersion(path, expected);\n        }\n\n        public VersionedSurveyBatchPort.VersionedSnapshot snapshot() {\n            return port.versionedSnapshot();\n        }\n    }\n}",
+    "te": "The session delegates conditionally and reads the same port snapshot; it does not expose mutable storage or fabricate state, and retains interruption propagation.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1290,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeComposition.java",
+    "questions": []
+  },
+  "D066-A09": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Application composition",
+    "path": "career/day-066/operator-composition.patch",
+    "title": "Read ambient startup inputs only at the executable edge",
+    "body": "@@ -19,7 +18,9 @@ public final class VersionedManifestOperator {\n     private VersionedManifestOperator() {}\n \n     public static void main(String[] args) {\n-        int status = run(args, System.out, System.err);\n+        int status = runConfigured(args, System.out, System.err,\n+                System.getProperty(ManifestIntakeSettings.PROPERTY),\n+                System.getenv(ManifestIntakeSettings.ENVIRONMENT), ManifestIntakeComposition::local);\n         if (status != 0) System.exit(status);\n     }\n \n@@ -34,11 +35,19 @@ public final class VersionedManifestOperator {\n     }\n \n     public static int run(String[] args, PrintStream out, PrintStream err) {\n-        return run(args, out, err, new LocalSurveyBatchAdapter(new BatchSurveyStore()));\n+        return runConfigured(args, out, err, null, null, ManifestIntakeComposition::local);\n     }\n \n     // Package scope permits deterministic adapter failure tests without a JVM exit.\n     static int run(String[] args, PrintStream out, PrintStream err, VersionedSurveyBatchPort port) {\n+        return runConfigured(args, out, err, null, null,\n+                settings -> ManifestIntakeComposition.withPort(settings, port));\n+    }",
+    "te": "Main reads the explicit system property and environment; in-process callers continue to use deterministic defaults or the injected port seam.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1291,
+    "day": 66,
+    "screen": "IntelliJ IDEA / operator-composition.patch",
+    "questions": []
+  },
+  "D066-A10": {
+    "time": "12:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Application composition",
+    "path": "career/day-066/operator-composition.patch",
+    "title": "Validate configuration before invoking the composition function",
+    "body": "+\n+    // Parse both startup inputs before invoking composition, opening files or writing.\n+    static int runConfigured(String[] args, PrintStream out, PrintStream err,\n+            String property, String environment,\n+            Function<ManifestIntakeSettings, ManifestIntakeComposition.Session> compose) {\n         final Request request;\n         try {\n             request = parse(args);\n@@ -47,15 +56,22 @@ public final class VersionedManifestOperator {\n             err.println(USAGE);\n             return 2;\n         }\n-        var service = new ManifestIntakeService(new ParallelManifestIntake(port, 2));\n+        final ManifestIntakeSettings settings;\n+        try {\n+            settings = ManifestIntakeSettings.resolve(property, environment);\n+        } catch (IllegalArgumentException invalid) {\n+            err.println(\"status=CONFIG_ERROR code=\" + ManifestIntakeSettings.INVALID);\n+            return 2;\n+        }\n+        var session = compose.apply(settings);",
+    "te": "The narrow argument and configuration catches return separate stable diagnostics with exit 2. Session construction follows successful validation and programming failures are not mislabeled.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1292,
+    "day": 66,
+    "screen": "IntelliJ IDEA / operator-composition.patch",
+    "questions": []
+  },
+  "D066-A11": {
+    "time": "12:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Application composition",
+    "path": "career/day-066/operator-composition.patch",
+    "title": "Route seed, intake and known-state rendering through the session",
+    "body": "         try {\n             if (Thread.interrupted()) throw new InterruptedException(\"OPERATOR_INTERRUPTED\");\n-            ManifestIntakeReceipt seed = service.importFileIfVersion(request.seed(), 0);\n-            render(\"SEED\", seed, port, out);\n+            ManifestIntakeReceipt seed = session.importFileIfVersion(request.seed(), 0);\n+            render(\"SEED\", seed, session, out);\n             int status = exitCode(seed);\n             if (status != 0) return status; // Never attempt intake after a failed seed.\n-            ManifestIntakeReceipt intake = service.importFileIfVersion(request.intake(), request.expected());\n-            render(\"INTAKE\", intake, port, out);\n+            ManifestIntakeReceipt intake = session.importFileIfVersion(request.intake(), request.expected());\n+            render(\"INTAKE\", intake, session, out);\n             return exitCode(intake);\n         } catch (InterruptedException interrupted) {\n             Thread.currentThread().interrupt();\n@@ -65,10 +81,10 @@ public final class VersionedManifestOperator {\n     }\n \n     private static void render(String phase, ManifestIntakeReceipt receipt,\n-            VersionedSurveyBatchPort port, PrintStream out) {\n+            ManifestIntakeComposition.Session session, PrintStream out) {\n         out.println(\"phase=\" + phase + \" \" + ManifestIntakeReceiptText.format(receipt));\n         if (receipt.publication() == Publication.UNKNOWN) return; // No inferred state or retry.\n-        var snapshot = port.versionedSnapshot();\n+        var snapshot = session.snapshot();\n         out.println(\"session=LOCAL phase=\" + phase + \" version=\" + snapshot.version()\n                 + \" total=\" + snapshot.surveys().size());\n     }",
+    "te": "Use the same session for seed and subsequent conditional import, preserving short-circuiting, exit mapping and unknown acknowledgement suppression.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1293,
+    "day": 66,
+    "screen": "IntelliJ IDEA / operator-composition.patch",
+    "questions": []
+  },
+  "D066-A12": {
+    "time": "13:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Configuration regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java",
+    "title": "Test defaults, precedence and immutable settings invariants",
+    "body": "    private static void settings() {\n        check(ManifestIntakeSettings.resolve(null, null).workers() == 2, \"absence preserves Day 65 default of two\");\n        for (int n = 1; n <= 4; n++) {\n            var expected = new ManifestIntakeSettings(n);\n            String text = Integer.toString(n);\n            check(expected.equals(ManifestIntakeSettings.resolve(text, null))\n                    && expected.equals(ManifestIntakeSettings.resolve(null, text)), \"both sources accept worker count \" + n);\n        }\n        check(ManifestIntakeSettings.resolve(\"3\", \"4\").workers() == 3, \"property overrides valid environment\");\n        check(ManifestIntakeSettings.resolve(\"4\", \"bad\").workers() == 4, \"unselected environment does not block property\");\n        for (String malformed : List.of(\"\", \" \", \"0\", \"5\", \"-1\", \"+2\", \"02\", \"2 \", \"2\\n\", \"٢\", \"2147483648\")) {\n            rejected(() -> ManifestIntakeSettings.resolve(malformed, \"2\"), \"invalid property never falls back: \" + malformed.replace(\"\\n\", \"\\\\n\"));\n            rejected(() -> ManifestIntakeSettings.resolve(null, malformed), \"invalid environment never falls back: \" + malformed.replace(\"\\n\", \"\\\\n\"));\n        }\n        rejected(() -> new ManifestIntakeSettings(0), \"direct construction enforces minimum\");\n        rejected(() -> new ManifestIntakeSettings(5), \"direct construction enforces maximum\");\n        check(new ManifestIntakeSettings(2).equals(ManifestIntakeSettings.defaults()), \"record value semantics\");\n    }",
+    "te": "Test both explicit sources for every valid worker count and malformed signed, blank, Unicode, whitespace and overflow input; direct construction must reject out-of-range values.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1294,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeConfigurationTest.java",
+    "questions": []
+  },
+  "D066-A13": {
+    "time": "13:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Configuration regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java",
+    "title": "Verify session ownership and ordered imports across configured counts",
+    "body": "    private static void sessionCases(Path seed, Path intake) throws Exception {\n        var retained = ManifestIntakeComposition.local(ManifestIntakeSettings.defaults());\n        check(retained.snapshot().version() == 0 && retained.snapshot().surveys().isEmpty(), \"new local session starts empty\");\n        var seedResult = retained.importFileIfVersion(seed, 0);\n        check(seedResult instanceof Published p && p.observedVersion().orElseThrow() == 1,\n                \"seed uses the session-owned store\");\n        var other = ManifestIntakeComposition.local(new ManifestIntakeSettings(4));\n        check(other.snapshot().version() == 0 && other.snapshot().surveys().isEmpty(), \"second local session is independent\");\n        check(retained.importFileIfVersion(intake, 1) instanceof Published\n                && retained.snapshot().version() == 2 && retained.snapshot().surveys().size() == 2,\n                \"same session maintains coherent version and survey state\");\n        var store = new BatchSurveyStore();\n        var port = new LocalSurveyBatchAdapter(store);\n        var supplied = ManifestIntakeComposition.withPort(new ManifestIntakeSettings(1), port);\n        check(supplied.settings().workers() == 1 && supplied.importFileIfVersion(seed, 0) instanceof Published\n                && store.size() == 1, \"explicit supplied port remains owned by caller\");\n        var shared = ManifestIntakeComposition.withPort(new ManifestIntakeSettings(3), port);\n        check(shared.snapshot().version() == 1 && shared.snapshot().surveys().size() == 1,\n                \"only explicitly sharing a port shares state\");\n        for (int n = 1; n <= 4; n++) {\n            var configured = ManifestIntakeComposition.local(new ManifestIntakeSettings(n));\n            check(configured.settings().workers() == n\n                    && configured.importFileIfVersion(seed, 0) instanceof Published\n                    && configured.importFileIfVersion(intake, 1) instanceof Published\n                    && configured.snapshot().surveys().stream().map(s -> s.getId()).toList().equals(List.of(\"SUR-A\", \"SUR-B\")),\n                    \"configured composition preserves ordered result for workers=\" + n);\n        }\n        try {\n            ManifestIntakeComposition.withPort(ManifestIntakeSettings.defaults(), null);\n            throw new AssertionError(\"null port accepted\");\n        } catch (NullPointerException ex) {\n            check(Objects.equals(\"port\", ex.getMessage()), \"composition rejects missing port\");\n        }\n    }",
+    "te": "Independent local factories start from version zero; explicitly shared ports share state. Exercise actual imports for workers 1–4 and verify ordered IDs.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1295,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeConfigurationTest.java",
+    "questions": []
+  },
+  "D066-A14": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Configuration regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java",
+    "title": "Use an injected composition function and observe side effects",
+    "body": "    private record Run(int code, String out, String err) {}\n    private static Run run(String[] args, String property, String env,\n            Function<ManifestIntakeSettings, ManifestIntakeComposition.Session> compose) {\n        var stdout = new ByteArrayOutputStream();\n        var stderr = new ByteArrayOutputStream();\n        try (var out = new PrintStream(stdout, true, StandardCharsets.UTF_8);\n             var err = new PrintStream(stderr, true, StandardCharsets.UTF_8)) {\n            int code = VersionedManifestOperator.runConfigured(args, out, err, property, env, compose);\n            return new Run(code, stdout.toString(StandardCharsets.UTF_8), stderr.toString(StandardCharsets.UTF_8));\n        }\n    }\n    private static void operatorCases(Path seed, Path intake) {\n        var created = new AtomicInteger();\n        var selected = new AtomicReference<ManifestIntakeSettings>();\n        var store = new BatchSurveyStore();\n        Function<ManifestIntakeSettings, ManifestIntakeComposition.Session> compose = settings -> {\n            created.incrementAndGet();\n            selected.set(settings);\n            return ManifestIntakeComposition.withPort(settings, new LocalSurveyBatchAdapter(store));\n        };\n        String[] args = {seed.toString(), \"1\", intake.toString()};\n        var invalid = run(args, \"0\", \"2\", compose);\n        check(invalid.code() == 2 && invalid.out().isEmpty()\n                && invalid.err().equals(\"status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\\n\"),\n                \"configuration failure returns exact stable error without echoing supplied text\");\n        check(created.get() == 0 && store.size() == 0, \"invalid configuration never invokes composition or writes\");\n        var absent = run(new String[]{seed.resolveSibling(\"absent.tsv\").toString(), \"1\", intake.toString()}, null, \"bad\", compose);\n        check(absent.code() == 2 && absent.out().isEmpty() && created.get() == 0,\n                \"invalid configuration wins before attempted absent-file read\");\n        var usage = run(new String[]{\"missing\"}, \"bad\", \"bad\", compose);\n        check(usage.code() == 2 && usage.err().startsWith(\"status=USAGE_ERROR\\n\") && created.get() == 0,\n                \"usage validation precedes configuration resolution\");\n        var valid = run(args, \"4\", \"bad\", compose);\n        check(valid.code() == 0 && valid.err().isEmpty() && created.get() == 1 && selected.get().workers() == 4,\n                \"valid property reaches composition exactly once\");\n        check(valid.out().endsWith(\"session=LOCAL phase=INTAKE version=2 total=2\\n\")\n                && store.size() == 2, \"configured CLI keeps receipt and state semantics\");\n        try {\n            run(args, \"1\", null, settings -> { throw new IllegalStateException(\"BROKEN_COMPOSITION\"); });\n            throw new AssertionError(\"composition failure swallowed\");\n        } catch (IllegalStateException ex) {\n            check(ex.getMessage().equals(\"BROKEN_COMPOSITION\"), \"programming failure is not misclassified as config error\");\n        }\n    }",
+    "te": "Capture streams and count composition calls. Invalid arguments or settings never compose; a valid selection reaches the factory exactly once, and unexpected wiring faults propagate.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1296,
+    "day": 66,
+    "screen": "IntelliJ IDEA / ManifestIntakeConfigurationTest.java",
+    "questions": []
+  },
+  "D066-A15": {
+    "time": "14:25",
+    "app": "Bash",
+    "domain": "Configuration regression",
+    "path": "career/day-066/evidence/focused.log",
+    "title": "Run focused startup and existing operator regression",
+    "body": "Focused strict compilation: exit 0\nPASS absence preserves Day 65 default of two\nPASS both sources accept worker count 1\nPASS both sources accept worker count 2\nPASS both sources accept worker count 3\nPASS both sources accept worker count 4\nPASS property overrides valid environment\nPASS unselected environment does not block property\nPASS invalid property never falls back: \nPASS invalid environment never falls back: \nPASS invalid property never falls back:  \nPASS invalid environment never falls back:  \nPASS invalid property never falls back: 0\nPASS invalid environment never falls back: 0\nPASS invalid property never falls back: 5\nPASS invalid environment never falls back: 5\nPASS invalid property never falls back: -1\nPASS invalid environment never falls back: -1\nPASS invalid property never falls back: +2\nPASS invalid environment never falls back: +2\nPASS invalid property never falls back: 02\nPASS invalid environment never falls back: 02\nPASS invalid property never falls back: 2 \nPASS invalid environment never falls back: 2 \nPASS invalid property never falls back: 2\\n\nPASS invalid environment never falls back: 2\\n\nPASS invalid property never falls back: ٢\nPASS invalid environment never falls back: ٢\nPASS invalid property never falls back: 2147483648\nPASS invalid environment never falls back: 2147483648\nPASS direct construction enforces minimum\nPASS direct construction enforces maximum\nPASS record value semantics\nPASS new local session starts empty\nPASS seed uses the session-owned store\nPASS second local session is independent\nPASS same session maintains coherent version and survey state\nPASS explicit supplied port remains owned by caller\nPASS only explicitly sharing a port shares state\nPASS configured composition preserves ordered result for workers=1\nPASS configured composition preserves ordered result for workers=2\nPASS configured composition preserves ordered result for workers=3\nPASS configured composition preserves ordered result for workers=4\nPASS composition rejects missing port\nPASS configuration failure returns exact stable error without echoing supplied text\nPASS invalid configuration never invokes composition or writes\nPASS invalid configuration wins before attempted absent-file read\nPASS usage validation precedes configuration resolution\nPASS valid property reaches composition exactly once\nPASS configured CLI keeps receipt and state semantics\nPASS programming failure is not misclassified as config error\n50 checks passed\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed",
+    "te": "Strict compile passes 50 new configuration checks and all 27 prior operator checks. Invalid selected input produces no writes or composition call; all supported counts preserve results.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-066/setup/focused-regression.sh\nFocused strict compilation: exit 0\nPASS absence preserves Day 65 default of two\nPASS both sources accept worker count 1\nPASS both sources accept worker count 2\nPASS both sources accept worker count 3\nPASS both sources accept worker count 4\nPASS property overrides valid environment\nPASS unselected environment does not block property\nPASS invalid property never falls back: \nPASS invalid environment never falls back: \nPASS invalid property never falls back:  \nPASS invalid environment never falls back:  \nPASS invalid property never falls back: 0\nPASS invalid environment never falls back: 0\nPASS invalid property never falls back: 5\nPASS invalid environment never falls back: 5\nPASS invalid property never falls back: -1\nPASS invalid environment never falls back: -1\nPASS invalid property never falls back: +2\nPASS invalid environment never falls back: +2\nPASS invalid property never falls back: 02\nPASS invalid environment never falls back: 02\nPASS invalid property never falls back: 2 \nPASS invalid environment never falls back: 2 \nPASS invalid property never falls back: 2\\n\nPASS invalid environment never falls back: 2\\n\nPASS invalid property never falls back: ٢\nPASS invalid environment never falls back: ٢\nPASS invalid property never falls back: 2147483648\nPASS invalid environment never falls back: 2147483648\nPASS direct construction enforces minimum\nPASS direct construction enforces maximum\nPASS record value semantics\nPASS new local session starts empty\nPASS seed uses the session-owned store\nPASS second local session is independent\nPASS same session maintains coherent version and survey state\nPASS explicit supplied port remains owned by caller\nPASS only explicitly sharing a port shares state\nPASS configured composition preserves ordered result for workers=1\nPASS configured composition preserves ordered result for workers=2\nPASS configured composition preserves ordered result for workers=3\nPASS configured composition preserves ordered result for workers=4\nPASS composition rejects missing port\nPASS configuration failure returns exact stable error without echoing supplied text\nPASS invalid configuration never invokes composition or writes\nPASS invalid configuration wins before attempted absent-file read\nPASS usage validation precedes configuration resolution\nPASS valid property reaches composition exactly once\nPASS configured CLI keeps receipt and state semantics\nPASS programming failure is not misclassified as config error\n50 checks passed\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 1297,
+    "day": 66,
+    "screen": "Bash / focused.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-066/setup/focused-regression.sh",
+        "output": "Focused strict compilation: exit 0\nPASS absence preserves Day 65 default of two\nPASS both sources accept worker count 1\nPASS both sources accept worker count 2\nPASS both sources accept worker count 3\nPASS both sources accept worker count 4\nPASS property overrides valid environment\nPASS unselected environment does not block property\nPASS invalid property never falls back: \nPASS invalid environment never falls back: \nPASS invalid property never falls back:  \nPASS invalid environment never falls back:  \nPASS invalid property never falls back: 0\nPASS invalid environment never falls back: 0\nPASS invalid property never falls back: 5\nPASS invalid environment never falls back: 5\nPASS invalid property never falls back: -1\nPASS invalid environment never falls back: -1\nPASS invalid property never falls back: +2\nPASS invalid environment never falls back: +2\nPASS invalid property never falls back: 02\nPASS invalid environment never falls back: 02\nPASS invalid property never falls back: 2 \nPASS invalid environment never falls back: 2 \nPASS invalid property never falls back: 2\\n\nPASS invalid environment never falls back: 2\\n\nPASS invalid property never falls back: ٢\nPASS invalid environment never falls back: ٢\nPASS invalid property never falls back: 2147483648\nPASS invalid environment never falls back: 2147483648\nPASS direct construction enforces minimum\nPASS direct construction enforces maximum\nPASS record value semantics\nPASS new local session starts empty\nPASS seed uses the session-owned store\nPASS second local session is independent\nPASS same session maintains coherent version and survey state\nPASS explicit supplied port remains owned by caller\nPASS only explicitly sharing a port shares state\nPASS configured composition preserves ordered result for workers=1\nPASS configured composition preserves ordered result for workers=2\nPASS configured composition preserves ordered result for workers=3\nPASS configured composition preserves ordered result for workers=4\nPASS composition rejects missing port\nPASS configuration failure returns exact stable error without echoing supplied text\nPASS invalid configuration never invokes composition or writes\nPASS invalid configuration wins before attempted absent-file read\nPASS usage validation precedes configuration resolution\nPASS valid property reaches composition exactly once\nPASS configured CLI keeps receipt and state semantics\nPASS programming failure is not misclassified as config error\n50 checks passed\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A16": {
+    "time": "14:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Build automation",
+    "path": "career/day-066/regression-registration.patch",
+    "title": "Register the new CLI regression in both test inventories",
+    "body": "diff --git a/career/project/Makefile b/career/project/Makefile\nindex 14d4d20..3a0f319 100644\n--- a/career/project/Makefile\n+++ b/career/project/Makefile\n@@ -190,3 +190,5 @@ PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest\n PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest\n \n PACKAGED_TESTS += com.atsj.survey.cli.VersionedManifestOperatorTest\n+\n+PACKAGED_TESTS += com.atsj.survey.cli.ManifestIntakeConfigurationTest\ndiff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt\nindex e2074bb..0e6e3bb 100644\n--- a/career/project/packaged/regression-mains.txt\n+++ b/career/project/packaged/regression-mains.txt\n@@ -48,3 +48,4 @@ com.atsj.survey.service.VersionedBatchSurveyStoreTest\n com.atsj.survey.service.ConditionalParallelManifestIntakeTest\n com.atsj.survey.service.ManifestIntakeReceiptTest\n com.atsj.survey.cli.VersionedManifestOperatorTest\n+com.atsj.survey.cli.ManifestIntakeConfigurationTest",
+    "te": "Reuse the corrected Day 65 compilation scope and JUnit bridge guard. Add the new CLI test main to both Make and the maintained registry.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1298,
+    "day": 66,
+    "screen": "IntelliJ IDEA / regression-registration.patch",
+    "questions": []
+  },
+  "D066-A17": {
+    "time": "15:00",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-066/evidence/parity.log",
+    "title": "Verify independent test inventories match",
+    "body": "Packaged regression registry parity: 51 entry points\nHistorical Make entry points: 8",
+    "te": "51 packaged and eight historical Make entries agree; full regression still proves actual execution.",
+    "qs": [],
+    "result": "[Verified reference]\nsh packaged/verify-registry.sh\nPackaged regression registry parity: 51 entry points\nHistorical Make entry points: 8\nExit code: 0",
+    "verified": true,
+    "step": 1299,
+    "day": 66,
+    "screen": "Bash / parity.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh packaged/verify-registry.sh",
+        "output": "Packaged regression registry parity: 51 entry points\nHistorical Make entry points: 8",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A18": {
+    "time": "15:20",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-066/evidence/local-strict-brief.log",
+    "title": "Execute strict local full regression and independent JUnit",
+    "body": "Compiling 132 packaged production sources\nCompiling 51 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=59; assertion-reporting mains=58; checks=1977\nStrict JUnit test compilation: exit 0 (no warnings)\n[        53 tests found           ]\n[        53 tests successful      ]\n[         0 tests failed          ]",
+    "te": "All 59 Make mains produce 1,977 named checks; 53 JUnit cases pass with no failures. The trimmed local JDK uses source/target 21.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (selected actual summary; full log archived)\nCompiling 132 packaged production sources\nCompiling 51 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=59; assertion-reporting mains=58; checks=1977\nStrict JUnit test compilation: exit 0 (no warnings)\n[        53 tests found           ]\n[        53 tests successful      ]\n[         0 tests failed          ]\nExit code: 0",
+    "verified": true,
+    "step": 1300,
+    "day": 66,
+    "screen": "Bash / local-strict-brief.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (selected actual summary; full log archived)",
+        "output": "Compiling 132 packaged production sources\nCompiling 51 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=59; assertion-reporting mains=58; checks=1977\nStrict JUnit test compilation: exit 0 (no warnings)\n[        53 tests found           ]\n[        53 tests successful      ]\n[         0 tests failed          ]",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A19": {
+    "time": "15:40",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-066/evidence/make-archive.log",
+    "title": "Verify exact packaged archive and legacy main compatibility",
+    "body": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 252\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+    "te": "The archive contains exactly 252 production classes and the original legacy main still reports 11 attempts, four accepted, seven rejected, 37 images.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/verify-make-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 252\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1301,
+    "day": 66,
+    "screen": "Bash / make-archive.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/verify-make-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 252\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A20": {
+    "time": "16:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Configuration regression",
+    "path": "career/day-066/setup/config-acceptance.sh",
+    "title": "Construct isolated packaged startup cases and compare receipt bytes",
+    "body": "#!/bin/sh\n# Run from career/project with the packaged JAR. Baseline uses the Day 65 JAR.\nset -eu\njar=\"$(pwd)/build/dist/atsj-manifest.jar\"\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\ncd \"$work\"\nprintf 'id\\tcount\\tbytes\\tlatitude\\tlongitude\\nSUR-A\\t2\\t100\\t30\\t-97\\n' > seed.tsv\nprintf 'id\\tcount\\tbytes\\tlatitude\\tlongitude\\nSUR-B\\t3\\t100\\t30\\t-97\\nSUR-C\\t4\\t100\\t30\\t-97\\n' > intake.tsv\nrun() {\n    expected=$1; env_value=$2; property=$3\n    printf '\\n$ '\n    if [ \"$env_value\" = UNSET ]; then\n        printf 'env -u ATSJ_INTAKE_WORKERS '\n    else\n        printf 'env ATSJ_INTAKE_WORKERS=%s ' \"$env_value\"\n    fi\n    # Reconstruct command explicitly to avoid shell evaluation.\n    code=0\n    if [ \"$env_value\" = UNSET ]; then\n        if [ \"$property\" = UNSET ]; then\n            printf 'java -cp %s com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\\n' \"$jar\"\n            env -u ATSJ_INTAKE_WORKERS java -cp \"$jar\" com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv > out.log 2> err.log || code=$?\n        else\n            printf 'java -Datsj.intake.workers=%s -cp %s com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\\n' \"$property\" \"$jar\"\n            env -u ATSJ_INTAKE_WORKERS java \"-Datsj.intake.workers=$property\" -cp \"$jar\" com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv > out.log 2> err.log || code=$?\n        fi\n    else\n        if [ \"$property\" = UNSET ]; then\n            printf 'java -cp %s com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\\n' \"$jar\"\n            env \"ATSJ_INTAKE_WORKERS=$env_value\" java -cp \"$jar\" com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv > out.log 2> err.log || code=$?\n        else\n            printf 'java -Datsj.intake.workers=%s -cp %s com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\\n' \"$property\" \"$jar\"\n            env \"ATSJ_INTAKE_WORKERS=$env_value\" java \"-Datsj.intake.workers=$property\" -cp \"$jar\" com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv > out.log 2> err.log || code=$?\n        fi\n    fi\n    if [ -s out.log ]; then cat out.log; else echo '[stdout empty]'; fi\n    if [ -s err.log ]; then echo '[stderr]'; cat err.log; else echo '[stderr empty]'; fi\n    printf 'Exit code: %s\\n' \"$code\"\n    test \"$code\" -eq \"$expected\" || { echo \"ASSERTION FAILED: expected exit $expected\"; return 1; }\n    if [ \"$expected\" -eq 2 ]; then\n        test ! -s out.log\n        grep -Fx 'status=CONFIG_ERROR code=INVALID_INTAKE_WORKERS' err.log\n    else\n        test ! -s err.log\n        grep -Fx 'session=LOCAL phase=INTAKE version=2 total=3' out.log\n    fi\n}\nif [ \"${1:-fixed}\" = baseline ]; then\n    run 2 UNSET 0\n    exit\nfi\nrun 0 UNSET UNSET\ncp out.log default.log\nrun 0 1 UNSET\ncmp default.log out.log; echo 'Environment worker=1 output identical to default (cmp exit 0)'\nrun 0 UNSET 4\ncmp default.log out.log; echo 'Property worker=4 output identical to default (cmp exit 0)'\nrun 0 invalid 3\ncmp default.log out.log; echo 'Explicit property overrides invalid lower-priority environment (cmp exit 0)'\nrun 2 UNSET 0\nrun 2 2 0\nrun 2 invalid UNSET\nrun 2 4 ''\nrun 2 '' UNSET\nrun 2 UNSET 5\necho 'All ten startup configuration process cases passed.'",
+    "te": "The script sets or unsets environment explicitly, passes the JVM property before -cp, captures streams and exit codes, and compares valid outputs to default without mutating the parent environment.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1302,
+    "day": 66,
+    "screen": "IntelliJ IDEA / config-acceptance.sh",
+    "questions": []
+  },
+  "D066-A21": {
+    "time": "16:20",
+    "app": "Bash",
+    "domain": "Configuration regression",
+    "path": "career/day-066/evidence/config-process.log",
+    "title": "Execute ten packaged startup cases and verify corrected rejection",
+    "body": "\n$ env -u ATSJ_INTAKE_WORKERS java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ env ATSJ_INTAKE_WORKERS=1 java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nEnvironment worker=1 output identical to default (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=4 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nProperty worker=4 output identical to default (cmp exit 0)\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -Datsj.intake.workers=3 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nExplicit property overrides invalid lower-priority environment (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=2 java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=4 java -Datsj.intake.workers= -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS= java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=5 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nAll ten startup configuration process cases passed.",
+    "te": "The exact former worker=0 baseline now exits 2 with empty stdout; valid property and environment variants give byte-identical receipt output. All ten startup cases pass.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-066/setup/config-acceptance.sh\n\n$ env -u ATSJ_INTAKE_WORKERS java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ env ATSJ_INTAKE_WORKERS=1 java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nEnvironment worker=1 output identical to default (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=4 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nProperty worker=4 output identical to default (cmp exit 0)\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -Datsj.intake.workers=3 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nExplicit property overrides invalid lower-priority environment (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=2 java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=4 java -Datsj.intake.workers= -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS= java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=5 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nAll ten startup configuration process cases passed.\nExit code: 0",
+    "verified": true,
+    "step": 1303,
+    "day": 66,
+    "screen": "Bash / config-process.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-066/setup/config-acceptance.sh",
+        "output": "\n$ env -u ATSJ_INTAKE_WORKERS java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ env ATSJ_INTAKE_WORKERS=1 java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nEnvironment worker=1 output identical to default (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=4 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nProperty worker=4 output identical to default (cmp exit 0)\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -Datsj.intake.workers=3 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\n[stderr empty]\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nExplicit property overrides invalid lower-priority environment (cmp exit 0)\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=2 java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=invalid java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS=4 java -Datsj.intake.workers= -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env ATSJ_INTAKE_WORKERS= java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\n\n$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=5 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\n[stdout empty]\n[stderr]\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nExit code: 2\nstatus=CONFIG_ERROR code=INVALID_INTAKE_WORKERS\nAll ten startup configuration process cases passed.",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A22": {
+    "time": "16:40",
+    "app": "Bash",
+    "domain": "Configuration regression",
+    "path": "career/day-066/evidence/legacy-operator-process.log",
+    "title": "Re-run the twelve Day 65 packaged CLI scenarios",
+    "body": "\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks.",
+    "te": "With configuration absent, all twelve isolated JVM scenarios preserve the previous receipt and exit policy, including late rejection, stale empty and fresh local state.",
+    "qs": [],
+    "result": "[Verified reference]\nenv -u ATSJ_INTAKE_WORKERS sh ../day-065/setup/operator-acceptance.sh\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks.\nExit code: 0",
+    "verified": true,
+    "step": 1304,
+    "day": 66,
+    "screen": "Bash / legacy-operator-process.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "env -u ATSJ_INTAKE_WORKERS sh ../day-065/setup/operator-acceptance.sh",
+        "output": "\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks.",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D066-A23": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Application composition",
+    "path": "career/day-066/05-acceptance.md",
+    "title": "Reconcile composition acceptance and explicit scope limits",
+    "body": "# Day 066 acceptance\n\n- Actual Day 65 packaged baseline ignored a new invalid worker override and exited 0. This is a new startup requirement gap, not a retroactive defect in Day 65's documented fixed-default contract.\n- Immutable settings enforce 1–4 both on direct construction and external resolution. Property wins, environment fallback only on absence, default 2; invalid selected inputs have stable stderr and no composition or write.\n- Fresh local composition sessions retain independent state. Shared supplied ports share state only intentionally; actual imports at configured counts preserve ordered results.\n- Existing Day 65 tests are rerun, new configuration cases and isolated packaged-process checks executed, original entry point retained. See [actual evidence](VERIFICATION.md).\n- M09–M11 reinforced; no new milestone claimed. No live config reload, durable store, Spring runtime, or measured worker-performance claim. Hosted full JDK/Maven and Pages are separately subject to their workflow status.",
+    "te": "The tested slice reinforces M09–M11. There is no live reload, measured concurrency throughput, durable state or Spring container yet.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1305,
+    "day": 66,
+    "screen": "Workspace / 05-acceptance.md",
+    "questions": []
+  },
+  "D066-A24": {
+    "time": "17:20",
+    "app": "Workspace",
+    "domain": "Configuration regression",
+    "path": "career/day-066/03-practice.md",
+    "title": "Practice precedence, invalid-startup and independent session debugging",
+    "body": "# Independent practice\n\n1. Run the same seed and intake with default, environment 1 and JVM property 4. Compare actual receipt output and exit status.\n2. Set invalid environment plus valid property 3; predict which setting wins. Reverse the validity and verify the program rejects rather than silently falling back.\n3. Test a blank property and absent seed path. Observe that configuration fails before file access. Explain why invalid arguments still report usage first.\n4. Create two independent local composition sessions, import into one, and compare snapshots. Then deliberately share one supplied port and explain the different ownership semantics.\n5. Add a test that checks both configured settings propagation and real ordered result; distinguish checking configured count from instrumenting actual worker scheduling.\n6. Independently explain why reading ambient configuration inside the business service would make test isolation harder. Record actual command/output and your explanation rather than auto-rating mastery.",
+    "te": "Predict highest present source and exact failure status, then create fresh and intentionally shared sessions to prove state ownership with snapshots.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1306,
+    "day": 66,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D066-A25": {
+    "time": "17:40",
+    "app": "Workspace",
+    "domain": "Application composition",
+    "path": "career/day-066/04-handover.md",
+    "title": "Hand over configuration and plan the application request boundary",
+    "body": "# Day 066 handover\n\nThe operator loads explicit startup settings at main and delegates validated composition to a plain Java factory. Default remains two workers; allowed values 1–4, property precedence over environment, rejected selected values fail before composition. Same-session receipts and exit codes remain unchanged; old JAR main remains intact. The supplied port seam supports explicit lifecycle ownership without claiming persistence.\n\nDay 67 — Intake application request boundary and stable batch result mapping. Define a transport-independent request value and one application-facing use case for conditional intake, with explicit expected version and validated path/request contract, while retaining existing operator diagnostics. Prepare bounded request/result semantics for eventual Spring REST adaptation, not an HTTP layer yet. Reuse the receipt and composition boundaries rather than duplicating the importer.",
+    "te": "Next introduce a transport-independent request and use case for conditional intake, preserving the receipt and composition boundaries ahead of Spring Boot.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1307,
+    "day": 66,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

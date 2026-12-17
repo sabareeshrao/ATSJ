@@ -31,3 +31,15 @@ sh ../day-065/setup/operator-acceptance.sh
 ```
 
 This creates a fresh local store for the seed and conditional intake, not a durable registry. See [operator contract](../day-065/01-contract.md) and [exit policy](../day-065/02-exit-policy.md) for status codes, snapshot scope and uncertainty.
+
+## Day 66 — immutable startup configuration
+
+The existing three-argument operator defaults to two workers. Set a JVM property or environment variable at startup:
+
+```sh
+ATSJ_INTAKE_WORKERS=1 java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+java -Datsj.intake.workers=4 -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+sh ../day-066/setup/config-acceptance.sh
+```
+
+The property takes precedence; present values must be 1–4. Invalid selected config exits 2 before composition or file access. See [startup contract](../day-066/01-contract.md) and [composition ownership](../day-066/02-composition.md).

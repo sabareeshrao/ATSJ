@@ -139,3 +139,5 @@ Compress calendar allocation, not acceptance criteria: integrate related changes
 [Day 64 acceptance](career/day-064/05-acceptance.md) reinforces M08–M11: structured intake receipts, physical-line diagnostics, explicit write uncertainty, original API compatibility and reproducible strict build. No additional milestone is claimed.
 
 [Day 65 acceptance](career/day-065/05-acceptance.md) reinforces M08–M11 through the separate local version-aware operator, exact exit statuses and state, verified regression discovery and compatibility. No new milestone is claimed. Hosted full JDK/Maven result for Day 65 is pending.
+
+[Day 66 acceptance](career/day-066/05-acceptance.md) reinforces M09–M11 through immutable configured startup, explicit composition/lifecycle, actual process verification and unchanged legacy behavior. No additional milestone claimed; hosted full JDK/Maven workflow pending.

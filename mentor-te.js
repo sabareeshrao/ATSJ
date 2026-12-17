@@ -1282,7 +1282,32 @@ window.TRANSCRIPT_MENTOR_TE={
     "D065-A22": "Applied, stale, empty, duplicate, invalid row, invalid header, missing file, failed seed, overflow and fresh sessions produce the recorded status and coherent state.",
     "D065-A23": "The tested slice reinforces M08–M11 without a new milestone. Seed and intake are separate operations; durable recovery and hosted build verification are outside the local evidence.",
     "D065-A24": "Predict and verify matching and stale tokens, header-only no-op, late duplicate and process-local reset, then reproduce the test inventory problem independently.",
-    "D065-A25": "The local adapter works end to end. Next make application configuration and composition explicit for reusable service integration without silently changing session scope."
+    "D065-A25": "The local adapter works end to end. Next make application configuration and composition explicit for reusable service integration without silently changing session scope.",
+    "D066-A01": "Move the existing two-worker default outside the operator, define explicit source precedence and reject malformed selected configuration before composition or file access.",
+    "D066-A02": "The old packaged operator ignores worker=0 and imports both files, so the new acceptance script exits 1. This is the gap in the new requirement, not a retroactive violation of the Day 65 fixed-default contract.",
+    "D066-A03": "The compact constructor establishes the supported range even when callers directly instantiate the record. The explicit default retains two workers.",
+    "D066-A04": "Only a null property allows the environment source, and only total absence allows default. Validate the selected value as one ASCII digit; no trimming or silent fallback.",
+    "D066-A05": "Define ownership before adding the factory: local sessions own fresh stores, injected ports remain caller-owned. No singleton, persistence or Spring runtime is implied.",
+    "D066-A06": "The local factory makes a new store on each invocation; the supplied-port variant uses the caller-owned adapter. Both produce the same session abstraction.",
+    "D066-A07": "The private constructor retains the immutable settings and required versioned port, then passes the selected worker count into the existing parallel importer and receipt facade.",
+    "D066-A08": "The session delegates conditionally and reads the same port snapshot; it does not expose mutable storage or fabricate state, and retains interruption propagation.",
+    "D066-A09": "Main reads the explicit system property and environment; in-process callers continue to use deterministic defaults or the injected port seam.",
+    "D066-A10": "The narrow argument and configuration catches return separate stable diagnostics with exit 2. Session construction follows successful validation and programming failures are not mislabeled.",
+    "D066-A11": "Use the same session for seed and subsequent conditional import, preserving short-circuiting, exit mapping and unknown acknowledgement suppression.",
+    "D066-A12": "Test both explicit sources for every valid worker count and malformed signed, blank, Unicode, whitespace and overflow input; direct construction must reject out-of-range values.",
+    "D066-A13": "Independent local factories start from version zero; explicitly shared ports share state. Exercise actual imports for workers 1–4 and verify ordered IDs.",
+    "D066-A14": "Capture streams and count composition calls. Invalid arguments or settings never compose; a valid selection reaches the factory exactly once, and unexpected wiring faults propagate.",
+    "D066-A15": "Strict compile passes 50 new configuration checks and all 27 prior operator checks. Invalid selected input produces no writes or composition call; all supported counts preserve results.",
+    "D066-A16": "Reuse the corrected Day 65 compilation scope and JUnit bridge guard. Add the new CLI test main to both Make and the maintained registry.",
+    "D066-A17": "51 packaged and eight historical Make entries agree; full regression still proves actual execution.",
+    "D066-A18": "All 59 Make mains produce 1,977 named checks; 53 JUnit cases pass with no failures. The trimmed local JDK uses source/target 21.",
+    "D066-A19": "The archive contains exactly 252 production classes and the original legacy main still reports 11 attempts, four accepted, seven rejected, 37 images.",
+    "D066-A20": "The script sets or unsets environment explicitly, passes the JVM property before -cp, captures streams and exit codes, and compares valid outputs to default without mutating the parent environment.",
+    "D066-A21": "The exact former worker=0 baseline now exits 2 with empty stdout; valid property and environment variants give byte-identical receipt output. All ten startup cases pass.",
+    "D066-A22": "With configuration absent, all twelve isolated JVM scenarios preserve the previous receipt and exit policy, including late rejection, stale empty and fresh local state.",
+    "D066-A23": "The tested slice reinforces M09–M11. There is no live reload, measured concurrency throughput, durable state or Spring container yet.",
+    "D066-A24": "Predict highest present source and exact failure status, then create fresh and intentionally shared sessions to prove state ownership with snapshots.",
+    "D066-A25": "Next introduce a transport-independent request and use case for conditional intake, preserving the receipt and composition boundaries ahead of Spring Boot."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1326,6 +1351,7 @@ window.TRANSCRIPT_MENTOR_TE={
     62,
     63,
     64,
-    65
+    65,
+    66
   ]
 };

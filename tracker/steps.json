@@ -11536,5 +11536,230 @@
     "day": 65,
     "time": "17:35",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define explicit external settings and fail-fast startup policy",
+    "step": 1283,
+    "path": "career/day-066/01-contract.md",
+    "day": 66,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Observe Day 65 baseline against the new override acceptance",
+    "step": 1284,
+    "path": "career/day-066/evidence/baseline.log",
+    "day": 66,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Make worker settings an immutable validated record",
+    "step": 1285,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java",
+    "day": 66,
+    "time": "09:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Resolve precedence and reject noncanonical overrides",
+    "step": 1286,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java",
+    "day": 66,
+    "time": "10:10",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Separate store lifecycle and application dependency wiring",
+    "step": 1287,
+    "path": "career/day-066/02-composition.md",
+    "day": 66,
+    "time": "10:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create explicit local and supplied-port factory methods",
+    "step": 1288,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java",
+    "day": 66,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct a session with validated settings and bounded intake",
+    "step": 1289,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java",
+    "day": 66,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose conditional use and a coherent snapshot through the same session",
+    "step": 1290,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java",
+    "day": 66,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Read ambient startup inputs only at the executable edge",
+    "step": 1291,
+    "path": "career/day-066/operator-composition.patch",
+    "day": 66,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate configuration before invoking the composition function",
+    "step": 1292,
+    "path": "career/day-066/operator-composition.patch",
+    "day": 66,
+    "time": "12:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Route seed, intake and known-state rendering through the session",
+    "step": 1293,
+    "path": "career/day-066/operator-composition.patch",
+    "day": 66,
+    "time": "12:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test defaults, precedence and immutable settings invariants",
+    "step": 1294,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java",
+    "day": 66,
+    "time": "13:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify session ownership and ordered imports across configured counts",
+    "step": 1295,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java",
+    "day": 66,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Use an injected composition function and observe side effects",
+    "step": 1296,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java",
+    "day": 66,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run focused startup and existing operator regression",
+    "step": 1297,
+    "path": "career/day-066/evidence/focused.log",
+    "day": 66,
+    "time": "14:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the new CLI regression in both test inventories",
+    "step": 1298,
+    "path": "career/day-066/regression-registration.patch",
+    "day": 66,
+    "time": "14:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify independent test inventories match",
+    "step": 1299,
+    "path": "career/day-066/evidence/parity.log",
+    "day": 66,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute strict local full regression and independent JUnit",
+    "step": 1300,
+    "path": "career/day-066/evidence/local-strict-brief.log",
+    "day": 66,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify exact packaged archive and legacy main compatibility",
+    "step": 1301,
+    "path": "career/day-066/evidence/make-archive.log",
+    "day": 66,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct isolated packaged startup cases and compare receipt bytes",
+    "step": 1302,
+    "path": "career/day-066/setup/config-acceptance.sh",
+    "day": 66,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute ten packaged startup cases and verify corrected rejection",
+    "step": 1303,
+    "path": "career/day-066/evidence/config-process.log",
+    "day": 66,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Re-run the twelve Day 65 packaged CLI scenarios",
+    "step": 1304,
+    "path": "career/day-066/evidence/legacy-operator-process.log",
+    "day": 66,
+    "time": "16:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile composition acceptance and explicit scope limits",
+    "step": 1305,
+    "path": "career/day-066/05-acceptance.md",
+    "day": 66,
+    "time": "17:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice precedence, invalid-startup and independent session debugging",
+    "step": 1306,
+    "path": "career/day-066/03-practice.md",
+    "day": 66,
+    "time": "17:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over configuration and plan the application request boundary",
+    "step": 1307,
+    "path": "career/day-066/04-handover.md",
+    "day": 66,
+    "time": "17:40",
+    "kind": "action"
   }
 ]

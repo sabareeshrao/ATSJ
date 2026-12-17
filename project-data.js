@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-065",
+  "revision": "atsj-career-066",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -285,7 +285,10 @@ window.DEEPRESEARCH_DATA={
     "Receipt formatting": "#8ecfb9",
     "Receipt regression": "#f0b88d",
     "Operator CLI": "#a5c6eb",
-    "Operator regression": "#f0b88d"
+    "Operator regression": "#f0b88d",
+    "Startup configuration": "#a5c6eb",
+    "Application composition": "#8ecfb9",
+    "Configuration regression": "#f0b88d"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -572,7 +575,10 @@ window.DEEPRESEARCH_DATA={
     "Receipt formatting": "Deterministic operator diagnostics",
     "Receipt regression": "Real outcomes, uncertainty and receipt correctness",
     "Operator CLI": "Version-aware process boundary and local state",
-    "Operator regression": "Exact process status and same-session state"
+    "Operator regression": "Exact process status and same-session state",
+    "Startup configuration": "Immutable validated external settings and precedence",
+    "Application composition": "Application dependency construction and explicit lifecycle",
+    "Configuration regression": "Startup compatibility and real process evidence"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -20590,6 +20596,389 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D065-A25"
         }
       ]
+    },
+    "career/day-066/01-contract.md": {
+      "primary": "Startup configuration",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define explicit external settings and fail-fast startup policy",
+          "domain": "Startup configuration",
+          "kind": "declaration",
+          "comment": "Define explicit external settings and fail-fast startup policy",
+          "anchor": "Day 066 · 09:00",
+          "status": "Development action",
+          "lessonId": "D066-A01"
+        }
+      ]
+    },
+    "career/day-066/evidence/baseline.log": {
+      "primary": "Configuration regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Observe Day 65 baseline against the new override acceptance",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Observe Day 65 baseline against the new override acceptance",
+          "anchor": "Day 066 · 09:20",
+          "status": "Development action",
+          "lessonId": "D066-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java": {
+      "primary": "Startup configuration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 3,
+          "end": 15,
+          "name": "Make worker settings an immutable validated record",
+          "domain": "Startup configuration",
+          "kind": "declaration",
+          "comment": "Make worker settings an immutable validated record",
+          "anchor": "Day 066 · 09:45",
+          "status": "Development action",
+          "lessonId": "D066-A03"
+        },
+        {
+          "start": 17,
+          "end": 26,
+          "name": "Resolve precedence and reject noncanonical overrides",
+          "domain": "Startup configuration",
+          "kind": "declaration",
+          "comment": "Resolve precedence and reject noncanonical overrides",
+          "anchor": "Day 066 · 10:10",
+          "status": "Development action",
+          "lessonId": "D066-A04"
+        }
+      ]
+    },
+    "career/day-066/02-composition.md": {
+      "primary": "Application composition",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Separate store lifecycle and application dependency wiring",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Separate store lifecycle and application dependency wiring",
+          "anchor": "Day 066 · 10:35",
+          "status": "Development action",
+          "lessonId": "D066-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java": {
+      "primary": "Application composition",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 6,
+          "end": 18,
+          "name": "Create explicit local and supplied-port factory methods",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Create explicit local and supplied-port factory methods",
+          "anchor": "Day 066 · 11:00",
+          "status": "Development action",
+          "lessonId": "D066-A06"
+        },
+        {
+          "start": 20,
+          "end": 29,
+          "name": "Construct a session with validated settings and bounded intake",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Construct a session with validated settings and bounded intake",
+          "anchor": "Day 066 · 11:20",
+          "status": "Development action",
+          "lessonId": "D066-A07"
+        },
+        {
+          "start": 31,
+          "end": 41,
+          "name": "Expose conditional use and a coherent snapshot through the same session",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Expose conditional use and a coherent snapshot through the same session",
+          "anchor": "Day 066 · 11:40",
+          "status": "Development action",
+          "lessonId": "D066-A08"
+        }
+      ]
+    },
+    "career/day-066/operator-composition.patch": {
+      "primary": "Application composition",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 24,
+          "end": 47,
+          "name": "Read ambient startup inputs only at the executable edge",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Read ambient startup inputs only at the executable edge",
+          "anchor": "Day 066 · 12:00",
+          "status": "Development action",
+          "lessonId": "D066-A09"
+        },
+        {
+          "start": 48,
+          "end": 68,
+          "name": "Validate configuration before invoking the composition function",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Validate configuration before invoking the composition function",
+          "anchor": "Day 066 · 12:25",
+          "status": "Development action",
+          "lessonId": "D066-A10"
+        },
+        {
+          "start": 69,
+          "end": 96,
+          "name": "Route seed, intake and known-state rendering through the session",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Route seed, intake and known-state rendering through the session",
+          "anchor": "Day 066 · 12:50",
+          "status": "Development action",
+          "lessonId": "D066-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java": {
+      "primary": "Configuration regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 36,
+          "end": 53,
+          "name": "Test defaults, precedence and immutable settings invariants",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Test defaults, precedence and immutable settings invariants",
+          "anchor": "Day 066 · 13:15",
+          "status": "Development action",
+          "lessonId": "D066-A12"
+        },
+        {
+          "start": 58,
+          "end": 91,
+          "name": "Verify session ownership and ordered imports across configured counts",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Verify session ownership and ordered imports across configured counts",
+          "anchor": "Day 066 · 13:40",
+          "status": "Development action",
+          "lessonId": "D066-A13"
+        },
+        {
+          "start": 93,
+          "end": 136,
+          "name": "Use an injected composition function and observe side effects",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Use an injected composition function and observe side effects",
+          "anchor": "Day 066 · 14:00",
+          "status": "Development action",
+          "lessonId": "D066-A14"
+        }
+      ]
+    },
+    "career/day-066/evidence/focused.log": {
+      "primary": "Configuration regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 80,
+          "name": "Run focused startup and existing operator regression",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Run focused startup and existing operator regression",
+          "anchor": "Day 066 · 14:25",
+          "status": "Development action",
+          "lessonId": "D066-A15"
+        }
+      ]
+    },
+    "career/day-066/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Register the new CLI regression in both test inventories",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Register the new CLI regression in both test inventories",
+          "anchor": "Day 066 · 14:45",
+          "status": "Development action",
+          "lessonId": "D066-A16"
+        }
+      ]
+    },
+    "career/day-066/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify independent test inventories match",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify independent test inventories match",
+          "anchor": "Day 066 · 15:00",
+          "status": "Development action",
+          "lessonId": "D066-A17"
+        }
+      ]
+    },
+    "career/day-066/evidence/local-strict-brief.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Execute strict local full regression and independent JUnit",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Execute strict local full regression and independent JUnit",
+          "anchor": "Day 066 · 15:20",
+          "status": "Development action",
+          "lessonId": "D066-A18"
+        }
+      ]
+    },
+    "career/day-066/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Verify exact packaged archive and legacy main compatibility",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify exact packaged archive and legacy main compatibility",
+          "anchor": "Day 066 · 15:40",
+          "status": "Development action",
+          "lessonId": "D066-A19"
+        }
+      ]
+    },
+    "career/day-066/setup/config-acceptance.sh": {
+      "primary": "Configuration regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 67,
+          "name": "Construct isolated packaged startup cases and compare receipt bytes",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Construct isolated packaged startup cases and compare receipt bytes",
+          "anchor": "Day 066 · 16:00",
+          "status": "Development action",
+          "lessonId": "D066-A20"
+        }
+      ]
+    },
+    "career/day-066/evidence/config-process.log": {
+      "primary": "Configuration regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 82,
+          "name": "Execute ten packaged startup cases and verify corrected rejection",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Execute ten packaged startup cases and verify corrected rejection",
+          "anchor": "Day 066 · 16:20",
+          "status": "Development action",
+          "lessonId": "D066-A21"
+        }
+      ]
+    },
+    "career/day-066/evidence/legacy-operator-process.log": {
+      "primary": "Configuration regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 89,
+          "name": "Re-run the twelve Day 65 packaged CLI scenarios",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Re-run the twelve Day 65 packaged CLI scenarios",
+          "anchor": "Day 066 · 16:40",
+          "status": "Development action",
+          "lessonId": "D066-A22"
+        }
+      ]
+    },
+    "career/day-066/05-acceptance.md": {
+      "primary": "Application composition",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reconcile composition acceptance and explicit scope limits",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Reconcile composition acceptance and explicit scope limits",
+          "anchor": "Day 066 · 17:00",
+          "status": "Development action",
+          "lessonId": "D066-A23"
+        }
+      ]
+    },
+    "career/day-066/03-practice.md": {
+      "primary": "Configuration regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Practice precedence, invalid-startup and independent session debugging",
+          "domain": "Configuration regression",
+          "kind": "declaration",
+          "comment": "Practice precedence, invalid-startup and independent session debugging",
+          "anchor": "Day 066 · 17:20",
+          "status": "Development action",
+          "lessonId": "D066-A24"
+        }
+      ]
+    },
+    "career/day-066/04-handover.md": {
+      "primary": "Application composition",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over configuration and plan the application request boundary",
+          "domain": "Application composition",
+          "kind": "declaration",
+          "comment": "Hand over configuration and plan the application request boundary",
+          "anchor": "Day 066 · 17:40",
+          "status": "Development action",
+          "lessonId": "D066-A25"
+        }
+      ]
     }
   },
   "sections": [
@@ -21258,6 +21647,15 @@ window.DEEPRESEARCH_DATA={
       [
         "Operator CLI",
         "Operator regression",
+        "Build automation"
+      ]
+    ],
+    [
+      "Day 066",
+      [
+        "Startup configuration",
+        "Application composition",
+        "Configuration regression",
         "Build automation"
       ]
     ]
@@ -22868,6 +23266,36 @@ window.DEEPRESEARCH_DATA={
         "career/day-065/05-acceptance.md#L1-L7",
         "career/day-065/03-practice.md#L1-L10",
         "career/day-065/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 066 · Application configuration and composition boundary for manifest intake",
+      "ids": [
+        "career/day-066/01-contract.md#L1-L7",
+        "career/day-066/evidence/baseline.log#L1-L9",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L3-L15",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L17-L26",
+        "career/day-066/02-composition.md#L1-L7",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L6-L18",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L20-L29",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L31-L41",
+        "career/day-066/operator-composition.patch#L24-L47",
+        "career/day-066/operator-composition.patch#L48-L68",
+        "career/day-066/operator-composition.patch#L69-L96",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L36-L53",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L58-L91",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L93-L136",
+        "career/day-066/evidence/focused.log#L1-L80",
+        "career/day-066/regression-registration.patch#L1-L19",
+        "career/day-066/evidence/parity.log#L1-L2",
+        "career/day-066/evidence/local-strict-brief.log#L1-L10",
+        "career/day-066/evidence/make-archive.log#L1-L18",
+        "career/day-066/setup/config-acceptance.sh#L1-L67",
+        "career/day-066/evidence/config-process.log#L1-L82",
+        "career/day-066/evidence/legacy-operator-process.log#L1-L89",
+        "career/day-066/05-acceptance.md#L1-L7",
+        "career/day-066/03-practice.md#L1-L8",
+        "career/day-066/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -31838,6 +32266,181 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-065/03-practice.md#L1-L10"
+    },
+    {
+      "to": "career/day-066/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-066/evidence/baseline.log#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L3-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/baseline.log#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L17-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L3-L15"
+    },
+    {
+      "to": "career/day-066/02-composition.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L17-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L6-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/02-composition.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L20-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L6-L18"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L31-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L20-L29"
+    },
+    {
+      "to": "career/day-066/operator-composition.patch#L24-L47",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L31-L41"
+    },
+    {
+      "to": "career/day-066/operator-composition.patch#L48-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/operator-composition.patch#L24-L47"
+    },
+    {
+      "to": "career/day-066/operator-composition.patch#L69-L96",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/operator-composition.patch#L48-L68"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L36-L53",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/operator-composition.patch#L69-L96"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L58-L91",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L36-L53"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L93-L136",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L58-L91"
+    },
+    {
+      "to": "career/day-066/evidence/focused.log#L1-L80",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L93-L136"
+    },
+    {
+      "to": "career/day-066/regression-registration.patch#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/focused.log#L1-L80"
+    },
+    {
+      "to": "career/day-066/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/regression-registration.patch#L1-L19"
+    },
+    {
+      "to": "career/day-066/evidence/local-strict-brief.log#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-066/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/local-strict-brief.log#L1-L10"
+    },
+    {
+      "to": "career/day-066/setup/config-acceptance.sh#L1-L67",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-066/evidence/config-process.log#L1-L82",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/setup/config-acceptance.sh#L1-L67"
+    },
+    {
+      "to": "career/day-066/evidence/legacy-operator-process.log#L1-L89",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/config-process.log#L1-L82"
+    },
+    {
+      "to": "career/day-066/05-acceptance.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/evidence/legacy-operator-process.log#L1-L89"
+    },
+    {
+      "to": "career/day-066/03-practice.md#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/05-acceptance.md#L1-L7"
+    },
+    {
+      "to": "career/day-066/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-066/03-practice.md#L1-L8"
     }
   ],
   "events": [
@@ -33122,7 +33725,32 @@ window.DEEPRESEARCH_DATA={
     "career/day-065/evidence/operator-process.log#L1-L89",
     "career/day-065/05-acceptance.md#L1-L7",
     "career/day-065/03-practice.md#L1-L10",
-    "career/day-065/04-handover.md#L1-L5"
+    "career/day-065/04-handover.md#L1-L5",
+    "career/day-066/01-contract.md#L1-L7",
+    "career/day-066/evidence/baseline.log#L1-L9",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L3-L15",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L17-L26",
+    "career/day-066/02-composition.md#L1-L7",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L6-L18",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L20-L29",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L31-L41",
+    "career/day-066/operator-composition.patch#L24-L47",
+    "career/day-066/operator-composition.patch#L48-L68",
+    "career/day-066/operator-composition.patch#L69-L96",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L36-L53",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L58-L91",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L93-L136",
+    "career/day-066/evidence/focused.log#L1-L80",
+    "career/day-066/regression-registration.patch#L1-L19",
+    "career/day-066/evidence/parity.log#L1-L2",
+    "career/day-066/evidence/local-strict-brief.log#L1-L10",
+    "career/day-066/evidence/make-archive.log#L1-L18",
+    "career/day-066/setup/config-acceptance.sh#L1-L67",
+    "career/day-066/evidence/config-process.log#L1-L82",
+    "career/day-066/evidence/legacy-operator-process.log#L1-L89",
+    "career/day-066/05-acceptance.md#L1-L7",
+    "career/day-066/03-practice.md#L1-L8",
+    "career/day-066/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -33357,9 +33985,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 984,
-    "blocks": 1282,
-    "steps": 1282,
+    "files": 1002,
+    "blocks": 1307,
+    "steps": 1307,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -39772,6 +40400,131 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 065 · Hand over the operator and plan a validated composition boundary",
       "startStep": 1282,
       "id": "career/day-065/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 066 · Define explicit external settings and fail-fast startup policy",
+      "startStep": 1283,
+      "id": "career/day-066/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 066 · Observe Day 65 baseline against the new override acceptance",
+      "startStep": 1284,
+      "id": "career/day-066/evidence/baseline.log#L1-L9"
+    },
+    {
+      "title": "Day 066 · Make worker settings an immutable validated record",
+      "startStep": 1285,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L3-L15"
+    },
+    {
+      "title": "Day 066 · Resolve precedence and reject noncanonical overrides",
+      "startStep": 1286,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeSettings.java#L17-L26"
+    },
+    {
+      "title": "Day 066 · Separate store lifecycle and application dependency wiring",
+      "startStep": 1287,
+      "id": "career/day-066/02-composition.md#L1-L7"
+    },
+    {
+      "title": "Day 066 · Create explicit local and supplied-port factory methods",
+      "startStep": 1288,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L6-L18"
+    },
+    {
+      "title": "Day 066 · Construct a session with validated settings and bounded intake",
+      "startStep": 1289,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L20-L29"
+    },
+    {
+      "title": "Day 066 · Expose conditional use and a coherent snapshot through the same session",
+      "startStep": 1290,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeComposition.java#L31-L41"
+    },
+    {
+      "title": "Day 066 · Read ambient startup inputs only at the executable edge",
+      "startStep": 1291,
+      "id": "career/day-066/operator-composition.patch#L24-L47"
+    },
+    {
+      "title": "Day 066 · Validate configuration before invoking the composition function",
+      "startStep": 1292,
+      "id": "career/day-066/operator-composition.patch#L48-L68"
+    },
+    {
+      "title": "Day 066 · Route seed, intake and known-state rendering through the session",
+      "startStep": 1293,
+      "id": "career/day-066/operator-composition.patch#L69-L96"
+    },
+    {
+      "title": "Day 066 · Test defaults, precedence and immutable settings invariants",
+      "startStep": 1294,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L36-L53"
+    },
+    {
+      "title": "Day 066 · Verify session ownership and ordered imports across configured counts",
+      "startStep": 1295,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L58-L91"
+    },
+    {
+      "title": "Day 066 · Use an injected composition function and observe side effects",
+      "startStep": 1296,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/ManifestIntakeConfigurationTest.java#L93-L136"
+    },
+    {
+      "title": "Day 066 · Run focused startup and existing operator regression",
+      "startStep": 1297,
+      "id": "career/day-066/evidence/focused.log#L1-L80"
+    },
+    {
+      "title": "Day 066 · Register the new CLI regression in both test inventories",
+      "startStep": 1298,
+      "id": "career/day-066/regression-registration.patch#L1-L19"
+    },
+    {
+      "title": "Day 066 · Verify independent test inventories match",
+      "startStep": 1299,
+      "id": "career/day-066/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 066 · Execute strict local full regression and independent JUnit",
+      "startStep": 1300,
+      "id": "career/day-066/evidence/local-strict-brief.log#L1-L10"
+    },
+    {
+      "title": "Day 066 · Verify exact packaged archive and legacy main compatibility",
+      "startStep": 1301,
+      "id": "career/day-066/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 066 · Construct isolated packaged startup cases and compare receipt bytes",
+      "startStep": 1302,
+      "id": "career/day-066/setup/config-acceptance.sh#L1-L67"
+    },
+    {
+      "title": "Day 066 · Execute ten packaged startup cases and verify corrected rejection",
+      "startStep": 1303,
+      "id": "career/day-066/evidence/config-process.log#L1-L82"
+    },
+    {
+      "title": "Day 066 · Re-run the twelve Day 65 packaged CLI scenarios",
+      "startStep": 1304,
+      "id": "career/day-066/evidence/legacy-operator-process.log#L1-L89"
+    },
+    {
+      "title": "Day 066 · Reconcile composition acceptance and explicit scope limits",
+      "startStep": 1305,
+      "id": "career/day-066/05-acceptance.md#L1-L7"
+    },
+    {
+      "title": "Day 066 · Practice precedence, invalid-startup and independent session debugging",
+      "startStep": 1306,
+      "id": "career/day-066/03-practice.md#L1-L8"
+    },
+    {
+      "title": "Day 066 · Hand over configuration and plan the application request boundary",
+      "startStep": 1307,
+      "id": "career/day-066/04-handover.md#L1-L5"
     }
   ]
 };

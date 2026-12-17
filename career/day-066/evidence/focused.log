@@ -1,0 +1,80 @@
+Focused strict compilation: exit 0
+PASS absence preserves Day 65 default of two
+PASS both sources accept worker count 1
+PASS both sources accept worker count 2
+PASS both sources accept worker count 3
+PASS both sources accept worker count 4
+PASS property overrides valid environment
+PASS unselected environment does not block property
+PASS invalid property never falls back: 
+PASS invalid environment never falls back: 
+PASS invalid property never falls back:  
+PASS invalid environment never falls back:  
+PASS invalid property never falls back: 0
+PASS invalid environment never falls back: 0
+PASS invalid property never falls back: 5
+PASS invalid environment never falls back: 5
+PASS invalid property never falls back: -1
+PASS invalid environment never falls back: -1
+PASS invalid property never falls back: +2
+PASS invalid environment never falls back: +2
+PASS invalid property never falls back: 02
+PASS invalid environment never falls back: 02
+PASS invalid property never falls back: 2 
+PASS invalid environment never falls back: 2 
+PASS invalid property never falls back: 2\n
+PASS invalid environment never falls back: 2\n
+PASS invalid property never falls back: ٢
+PASS invalid environment never falls back: ٢
+PASS invalid property never falls back: 2147483648
+PASS invalid environment never falls back: 2147483648
+PASS direct construction enforces minimum
+PASS direct construction enforces maximum
+PASS record value semantics
+PASS new local session starts empty
+PASS seed uses the session-owned store
+PASS second local session is independent
+PASS same session maintains coherent version and survey state
+PASS explicit supplied port remains owned by caller
+PASS only explicitly sharing a port shares state
+PASS configured composition preserves ordered result for workers=1
+PASS configured composition preserves ordered result for workers=2
+PASS configured composition preserves ordered result for workers=3
+PASS configured composition preserves ordered result for workers=4
+PASS composition rejects missing port
+PASS configuration failure returns exact stable error without echoing supplied text
+PASS invalid configuration never invokes composition or writes
+PASS invalid configuration wins before attempted absent-file read
+PASS usage validation precedes configuration resolution
+PASS valid property reaches composition exactly once
+PASS configured CLI keeps receipt and state semantics
+PASS programming failure is not misclassified as config error
+50 checks passed
+PASS applied returns 0 and no stderr
+PASS exact same-session applied receipts and coherent state
+PASS stale exits 4 without publication
+PASS matched empty returns 0 without advancing token
+PASS empty conditional file still checks stale token
+PASS late duplicate rejects all rows
+PASS invalid physical row precedes stale
+PASS file rejection returns 3
+PASS read failure returns 5; seed remains local
+PASS failed seed short-circuits intake
+PASS empty seed leaves initial version zero
+PASS maximum signed long accepted as token
+PASS invalid version rejected before seed: [-1]
+PASS invalid version rejected before seed: [+1]
+PASS invalid version rejected before seed: [01]
+PASS invalid version rejected before seed: [ 1]
+PASS invalid version rejected before seed: [1.0]
+PASS invalid version rejected before seed: [9223372036854775808]
+PASS invalid version rejected before seed: []
+PASS wrong arity returns usage
+PASS invalid path rejected before seed
+PASS usage failures never publish
+PASS interruption retains flag and exits 130 without publishing
+PASS uncertain exit 6 suppresses inferred state
+PASS lost acknowledgement after real commit is never retried
+PASS worker failure maps to infrastructure exit 5
+PASS file rejection maps to validation exit 3
+27 checks passed

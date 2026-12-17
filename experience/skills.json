@@ -3950,6 +3950,11 @@
           "day": 65,
           "step": 1262,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1289,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     },
@@ -3975,6 +3980,11 @@
           "day": 63,
           "step": 1215,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1295,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     },
@@ -4070,6 +4080,11 @@
           "day": 65,
           "step": 1276,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1300,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     },
@@ -4115,6 +4130,11 @@
           "day": 65,
           "step": 1275,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1299,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     },
@@ -4155,6 +4175,11 @@
           "day": 65,
           "step": 1276,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1300,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     },
@@ -4280,6 +4305,11 @@
           "day": 65,
           "step": 1279,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1295,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     },
@@ -4315,6 +4345,41 @@
           "day": 65,
           "step": 1279,
           "path": "career/day-065/VERIFICATION.md"
+        },
+        {
+          "day": 66,
+          "step": 1304,
+          "path": "career/day-066/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0181",
+      "day": 66,
+      "category": "Development",
+      "name": "Resolve immutable startup configuration with explicit source precedence and fail-fast validation",
+      "step": 1303,
+      "proof": "Invalid winning property/environment values cause exit 2 before composition or file access; valid overrides preserve default output across ten process checks.",
+      "evidence": [
+        {
+          "day": 66,
+          "step": 1303,
+          "path": "career/day-066/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0182",
+      "day": 66,
+      "category": "Development",
+      "name": "Create a reusable application composition root with explicit local and supplied-port lifecycle ownership",
+      "step": 1297,
+      "proof": "Fresh sessions are independent, explicitly shared ports share state; tests validate selected settings and ordered results for counts 1–4.",
+      "evidence": [
+        {
+          "day": 66,
+          "step": 1297,
+          "path": "career/day-066/VERIFICATION.md"
         }
       ]
     }
@@ -5488,6 +5553,24 @@
         "Packaged process acceptance"
       ],
       "task": "Predict matching and stale versions, verify late duplicate state, explain unknown acknowledgement and independently reproduce the test discovery gap."
+    },
+    {
+      "day": 66,
+      "achievement": "Immutable external settings with precedence, explicit startup validation, reusable composition root and local versus supplied-port ownership.",
+      "next": "Day 67 — Intake application request boundary and stable batch result mapping",
+      "reference": "50 new named checks; 59 Make mains and 1,977 named checks; 53 local JUnit cases; 252 production classes; 10 startup and 12 legacy isolated JVM invocations.",
+      "tech": [
+        "System properties",
+        "Environment variables",
+        "Immutable configuration record",
+        "Canonical value validation",
+        "Factory methods",
+        "Composition root",
+        "Function injection",
+        "Explicit session ownership",
+        "Process compatibility"
+      ],
+      "task": "Test valid and invalid override precedence, compare default receipt bytes, and independently prove fresh versus intentionally shared session state."
     }
   ],
   "technologies": [

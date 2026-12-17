@@ -1,0 +1,19 @@
+diff --git a/career/project/Makefile b/career/project/Makefile
+index 14d4d20..3a0f319 100644
+--- a/career/project/Makefile
++++ b/career/project/Makefile
+@@ -190,3 +190,5 @@ PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest
+ PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest
+ 
+ PACKAGED_TESTS += com.atsj.survey.cli.VersionedManifestOperatorTest
++
++PACKAGED_TESTS += com.atsj.survey.cli.ManifestIntakeConfigurationTest
+diff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt
+index e2074bb..0e6e3bb 100644
+--- a/career/project/packaged/regression-mains.txt
++++ b/career/project/packaged/regression-mains.txt
+@@ -48,3 +48,4 @@ com.atsj.survey.service.VersionedBatchSurveyStoreTest
+ com.atsj.survey.service.ConditionalParallelManifestIntakeTest
+ com.atsj.survey.service.ManifestIntakeReceiptTest
+ com.atsj.survey.cli.VersionedManifestOperatorTest
++com.atsj.survey.cli.ManifestIntakeConfigurationTest

@@ -1,0 +1,35 @@
+[
+  {
+    "id": 226,
+    "code": "Q0226",
+    "question": "What does immutability mean in Java?",
+    "answer": "Immutability means an object cannot change its observable value after construction. ManifestIntakeSettings is a record with a primitive int component and a constructor that enforces the 1–4 range. It has no setter; resolution creates a new value rather than mutating an existing one. A record alone does not guarantee deep immutability if its components refer to mutable objects.",
+    "day": 66,
+    "step": 1285,
+    "action": "D066-A03",
+    "status": "introduced",
+    "evidence": "career/day-066/VERIFICATION.md"
+  },
+  {
+    "id": 833,
+    "code": "Q0833",
+    "question": "Do you know about the Factory pattern?",
+    "answer": "A factory encapsulates object creation so callers depend on the returned abstraction rather than the construction sequence. The plain Java composition root provides local(settings), which creates a fresh store and adapter, and withPort(settings, port), which accepts a caller-owned port. Both return a session constructed with the same bounded importer and receipt facade. This is a simple factory method composition seam, not a claim of using the GoF Factory Method subclass pattern or Spring.",
+    "day": 66,
+    "step": 1288,
+    "action": "D066-A06",
+    "status": "introduced",
+    "evidence": "career/day-066/VERIFICATION.md"
+  },
+  {
+    "id": 666,
+    "code": "Q0666",
+    "question": "Is an Immutable Class always Thread-Safe?",
+    "answer": "A properly constructed immutable object with no externally mutable state can be shared safely for reads, but a final field or record alone does not guarantee thread safety. A final reference can refer to mutable data. The settings record contains only a validated int; the composition session contains a stateful port and therefore relies on that port’s concurrency and lifecycle contract. Do not infer session immutability from final references.",
+    "day": 66,
+    "step": 1289,
+    "action": "D066-A07",
+    "status": "introduced",
+    "evidence": "career/day-066/VERIFICATION.md"
+  }
+]

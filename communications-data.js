@@ -6307,6 +6307,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "The separate CLI reference is locally verified and the legacy JAR entry point retained. Next introduce validated application settings and a reusable composition boundary.",
       "to": "Engineering team",
       "relatedAction": "Hand over the operator and plan a validated composition boundary"
+    },
+    {
+      "id": "COM-522",
+      "day": 66,
+      "step": 1283,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Validated startup boundary",
+      "body": "Move worker count configuration out of business logic. Keep limits 1–4 and default 2; explicit startup override must not be silently ignored.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit external settings and fail-fast startup policy"
+    },
+    {
+      "id": "COM-523",
+      "day": 66,
+      "step": 1284,
+      "time": "09:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Baseline acceptance gap reproduced",
+      "body": "Day 65 fixed-default executable ignored worker=0 and ran both imports. New requirement must reject before store creation or file access; this is a new contract, not a historical defect.",
+      "to": "Engineering team",
+      "relatedAction": "Observe Day 65 baseline against the new override acceptance"
+    },
+    {
+      "id": "COM-524",
+      "day": 66,
+      "step": 1287,
+      "time": "10:35",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Session ownership approved",
+      "body": "Local factory must create fresh state. Supplied versioned port stays caller-owned; no implicit reuse or global singleton, and no promise of durable tokens.",
+      "to": "Engineering team",
+      "relatedAction": "Separate store lifecycle and application dependency wiring"
+    },
+    {
+      "id": "COM-525",
+      "day": 66,
+      "step": 1292,
+      "time": "12:25",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Precedence and fail-fast boundary",
+      "body": "Property wins over environment; only absence permits fallback. Resolve selected input before composing; keep invalid configuration, invalid args and unexpected programming errors distinct.",
+      "to": "Engineering team",
+      "relatedAction": "Validate configuration before invoking the composition function"
+    },
+    {
+      "id": "COM-526",
+      "day": 66,
+      "step": 1297,
+      "time": "14:25",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused configuration tests green",
+      "body": "50 new checks and 27 prior CLI checks pass; the composition function is never invoked for invalid selected settings or args.",
+      "to": "Engineering team",
+      "relatedAction": "Run focused startup and existing operator regression"
+    },
+    {
+      "id": "COM-527",
+      "day": 66,
+      "step": 1300,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Full regression green",
+      "body": "59 Make mains, 1,977 named checks and 53 independent JUnit cases pass; existing regression registration is retained.",
+      "to": "Engineering team",
+      "relatedAction": "Execute strict local full regression and independent JUnit"
+    },
+    {
+      "id": "COM-528",
+      "day": 66,
+      "step": 1303,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Packaged startup correction verified",
+      "body": "Ten isolated process cases pass. The formerly ignored worker=0 now exits 2 with empty stdout; valid override outputs are byte-identical to default.",
+      "to": "Engineering team",
+      "relatedAction": "Execute ten packaged startup cases and verify corrected rejection"
+    },
+    {
+      "id": "COM-529",
+      "day": 66,
+      "step": 1307,
+      "time": "17:40",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 066 handover",
+      "body": "Validated settings and reusable composition session verified locally. Next establish a transport-independent request/use-case boundary for conditional intake.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over configuration and plan the application request boundary"
     }
   ],
   "defects": [
@@ -6901,6 +6997,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1273,
       "verifiedAt": 1276,
       "proof": "Full Make exits 2 with ClassNotFoundException for VersionedManifestOperatorTest despite registry parity. Include CLI tests in compilation and bridge guard; 58 Make mains and 52 JUnit cases pass."
+    },
+    {
+      "id": "BUG-066-A",
+      "title": "New startup acceptance rejects previously ignored invalid worker override",
+      "day": 66,
+      "opened": 1284,
+      "verifiedAt": 1303,
+      "proof": "Actual Day 65 JAR with property 0 exits 0 and imports both files while the new acceptance assertion exits 1; corrected packaged CLI exits 2 with empty stdout, invalid settings never invoke composition, 50 focused and 10 process checks pass. New requirement gap, not a retroactive Day 65 bug."
     }
   ]
 };

@@ -251,3 +251,7 @@ Original unsafe lost-acknowledgement consumer, 52 corrected focused checks with 
 ## Day 065
 
 Focused source/fixture failure and correction, initial Make test discovery failure, 27 focused checks, local strict Make and independent JUnit, exact archive compatibility and twelve isolated packaged CLI executions. [Actual outputs](../career/day-065/VERIFICATION.md).
+
+## Day 066
+
+Day 65 packaged baseline against new invalid-configuration requirement, 50 new focused checks and 27 prior CLI checks, strict Make and JUnit, exact archive and 10 startup plus 12 prior packaged process cases. [Actual outputs](../career/day-066/VERIFICATION.md).

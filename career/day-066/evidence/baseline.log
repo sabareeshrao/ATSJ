@@ -1,0 +1,9 @@
+
+$ env -u ATSJ_INTAKE_WORKERS java -Datsj.intake.workers=0 -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+phase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1
+session=LOCAL phase=SEED version=1 total=1
+phase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2
+session=LOCAL phase=INTAKE version=2 total=3
+[stderr empty]
+Exit code: 0
+ASSERTION FAILED: expected exit 2

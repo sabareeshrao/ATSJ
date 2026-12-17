@@ -795,5 +795,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 66,
+    "title": "Application configuration and composition boundary for manifest intake",
+    "start": 1283,
+    "end": 1307,
+    "actions": 25,
+    "questions": 3,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]
