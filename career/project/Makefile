@@ -187,3 +187,4 @@ PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
 # Day 062 — versioned snapshots and conditional publication regressions.
 PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest
 PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest
+PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest
