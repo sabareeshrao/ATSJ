@@ -1,0 +1,6 @@
+# Day 030 release audit
+- Reviewed main d6e5ad06ec64ba18b48fc0ec7a85ccc136c99062, repo rules, release checklist, prior day, roadmap, interview and skills. All 447 available local tracked files matched remote blob hashes. Prior Day29 clean package re-executed: 655 assertions and parser probe; eleven JAR launches and exact 65 classes. No outstanding Day29 acceptance item.
+- 22 meaningful actions (521–542), 1 original interview question, two new competencies, eight exact-step English communications. Existing lesson IDs, Java sources, original question wording and prior mentor narration preserved; Makefile appended test registration.
+- 29 observed Linux command responses; isolated shared-boundary duplication reproduced and corrected. 45 new and 655 existing assertions (700 total), plus parser probe. Twelve archive entry points and exact 68 production classes verified.
+- M07 deepened; milestone count unchanged. Fixed instants are fixtures; filtering supplied in-memory review lists, not persisted history; no actual execution latency measurement. Native Windows/IDE and learner assessment pending.
+- Project-first mode: 22 short, step-specific English mentor notes; observed commands/errors/results/exit codes in terminal and evidence archive. Detailed upgrade pending.

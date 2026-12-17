@@ -823,6 +823,11 @@
           "day": 29,
           "step": 507,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 529,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -1336,6 +1341,11 @@
           "day": 29,
           "step": 517,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 539,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -1466,6 +1476,11 @@
           "day": 29,
           "step": 518,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 540,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -1711,6 +1726,11 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -2066,6 +2086,11 @@
           "day": 29,
           "step": 516,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -2166,6 +2191,11 @@
           "day": 29,
           "step": 502,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -2181,6 +2211,11 @@
           "day": 29,
           "step": 507,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     },
@@ -2196,6 +2231,41 @@
           "day": 29,
           "step": 516,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0122",
+      "day": 30,
+      "category": "Core Java",
+      "name": "Distinguish elapsed Duration from calendar Period and regional date arithmetic",
+      "step": 522,
+      "proof": "Verify 23-hour and 25-hour local days, exact 24-hour elapsed lookbacks, shorter calendar months and skipped civil dates.",
+      "evidence": [
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0123",
+      "day": 30,
+      "category": "Development",
+      "name": "Implement half-open Instant windows for temporal review filtering",
+      "step": 526,
+      "proof": "Validate interval endpoints and lookbacks, prevent adjacent boundary duplicates, and preserve immutable typed review values in encounter order.",
+      "evidence": [
+        {
+          "day": 30,
+          "step": 538,
+          "path": "career/day-030/VERIFICATION.md"
         }
       ]
     }
@@ -2652,6 +2722,26 @@
         "Outlook"
       ],
       "task": "Reproduce the overlap, predict temporal type outputs, verify fixed-clock capture order and failure behavior independently."
+    },
+    {
+      "day": 30,
+      "achievement": "Elapsed versus calendar arithmetic, validated half-open review windows, regional date filtering and immutable outcome retention.",
+      "next": "BigDecimal and exact decimal survey cost estimates",
+      "reference": "45 new assertions, 700 total; inclusive boundary defect corrected; 68 production classes and twelve JAR launches",
+      "tech": [
+        "Java",
+        "Duration",
+        "Period",
+        "Instant",
+        "LocalDate",
+        "ZoneId",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Compare elapsed and calendar windows, reproduce boundary collision, verify exact nanoseconds and independently test immutable filtering."
     }
   ],
   "technologies": [

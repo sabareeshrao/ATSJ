@@ -2803,6 +2803,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Deterministic completion timestamp and explicit zone conversion verified. Next: elapsed Duration, calendar Period and half-open time windows.",
       "to": "Engineering team",
       "relatedAction": "Handover deterministic timestamps and prepare time-window calculations"
+    },
+    {
+      "id": "COM-230",
+      "day": 30,
+      "step": 521,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-030",
+      "body": "Filter previously completed review evidence by elapsed lookback or a regional calendar date. Keep the existing timestamped outcome and registry interfaces.",
+      "to": "Engineering team",
+      "relatedAction": "Define elapsed and regional calendar review window contracts"
+    },
+    {
+      "id": "COM-231",
+      "day": 30,
+      "step": 521,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Reporting interval semantics",
+      "body": "Include the start, exclude the end, and retain normal no-eligible outcomes. Equal bounds are empty, reversed bounds invalid. Preserve order and duplicate entries; no database query today.",
+      "to": "Engineering team",
+      "relatedAction": "Define elapsed and regional calendar review window contracts"
+    },
+    {
+      "id": "COM-232",
+      "day": 30,
+      "step": 525,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Shared endpoint defect reproduced",
+      "body": "The inclusive-end draft includes the same boundary review in both adjacent windows. The assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Capture duplicate inclusion at a shared time-window boundary"
+    },
+    {
+      "id": "COM-233",
+      "day": 30,
+      "step": 529,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Half-open boundary verified",
+      "body": "The corrected probe excludes the shared endpoint from the first window, includes it in the next, and retains the preceding nanosecond (exit 0).",
+      "to": "Engineering team",
+      "relatedAction": "Verify half-open boundary behavior and close the duplicate defect"
+    },
+    {
+      "id": "COM-234",
+      "day": 30,
+      "step": 532,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Regional calendar reports verified",
+      "body": "The Chicago examples run for 23 and 25 hours, UTC for 24 hours, and the skipped Apia date has zero length. Source registry state is unchanged in all four demos.",
+      "to": "Engineering team",
+      "relatedAction": "Run spring fall UTC and skipped-day manifest reporting examples"
+    },
+    {
+      "id": "COM-235",
+      "day": 30,
+      "step": 538,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Date-window contract verified",
+      "body": "45 focused assertions passed. Negative lookback, invalid bounds, ownership, DST day length, skipped date and typed outcomes are covered.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused date-window and calendar regression assertions"
+    },
+    {
+      "id": "COM-236",
+      "day": 30,
+      "step": 539,
+      "time": "16:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Full regression passed",
+      "body": "700 assertions plus the parser probe passed before packaging. Retain all existing entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run the complete regression gate and rebuild the archive"
+    },
+    {
+      "id": "COM-237",
+      "day": 30,
+      "step": 542,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 030 handover — ATSJ-030",
+      "body": "Calendar and elapsed window filtering verified. Next: BigDecimal and exact decimal survey cost estimates.",
+      "to": "Engineering team",
+      "relatedAction": "Handover review time windows and prepare precise decimal calculations"
     }
   ],
   "defects": [
@@ -3077,6 +3173,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 504,
       "verifiedAt": 507,
       "proof": "AmbiguousLocalTimestamp exited 1: Distinct review instants collapsed to the same local timestamp. UnambiguousInstantTimestamp exited 0, retaining 06:30Z and 07:30Z with distinct -05:00/-06:00 regional offsets."
+    },
+    {
+      "id": "BUG-030-A",
+      "title": "Adjacent inclusive windows duplicate boundary reviews",
+      "day": 30,
+      "opened": 525,
+      "verifiedAt": 529,
+      "proof": "InclusiveWindowBoundary exited 1: Adjacent inclusive windows duplicate the boundary review; both true. HalfOpenWindowBoundary exited 0: first false, second true, last nanosecond true."
     }
   ]
 };

@@ -4678,5 +4678,203 @@
     "day": 29,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define elapsed and regional calendar review window contracts",
+    "step": 521,
+    "path": "career/day-030/01-contract.md",
+    "day": 30,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compare calendar Period and elapsed Duration arithmetic",
+    "step": 522,
+    "path": "career/project/packaged/fixtures/time/CalendarElapsedProbe.java",
+    "day": 30,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute calendar and elapsed time arithmetic across DST",
+    "step": 523,
+    "path": "career/day-030/setup/01-calendar-elapsed.sh",
+    "day": 30,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct the inclusive-end double-counting defect",
+    "step": 524,
+    "path": "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java",
+    "day": 30,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Capture duplicate inclusion at a shared time-window boundary",
+    "step": 525,
+    "path": "career/day-030/setup/02-inclusive-boundary.sh",
+    "day": 30,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement validated half-open Instant boundaries and elapsed duration",
+    "step": 526,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java",
+    "day": 30,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add fixed lookback and region-specific civil-date window factories",
+    "step": 527,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java",
+    "day": 30,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise corrected adjacent windows and nanosecond precision",
+    "step": 528,
+    "path": "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java",
+    "day": 30,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify half-open boundary behavior and close the duplicate defect",
+    "step": 529,
+    "path": "career/day-030/setup/03-half-open-correction.sh",
+    "day": 30,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Filter existing immutable review values without reselecting surveys",
+    "step": 530,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java",
+    "day": 30,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate calendar reporting with fixed-clock manifest review samples",
+    "step": 531,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java",
+    "day": 30,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run spring fall UTC and skipped-day manifest reporting examples",
+    "step": 532,
+    "path": "career/day-030/setup/04-window-demo.sh",
+    "day": 30,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert exact nanosecond boundaries and elapsed lookback contracts",
+    "step": 533,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java",
+    "day": 30,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert regional calendar boundaries including a skipped civil date",
+    "step": 534,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java",
+    "day": 30,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert independent immutable filter ownership and encounter order",
+    "step": 535,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java",
+    "day": 30,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify real manifest outcome variants remain intact through date filtering",
+    "step": 536,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java",
+    "day": 30,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register review window assertions in the existing package gate",
+    "step": 537,
+    "path": "career/project/Makefile",
+    "day": 30,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused date-window and calendar regression assertions",
+    "step": 538,
+    "path": "career/day-030/setup/05-window-tests.sh",
+    "day": 30,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the complete regression gate and rebuild the archive",
+    "step": 539,
+    "path": "career/day-030/setup/06-package-regression.sh",
+    "day": 30,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twelve archive entry points and production class membership",
+    "step": 540,
+    "path": "career/day-030/setup/07-artifact-launch.sh",
+    "day": 30,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice window endpoints and elapsed versus calendar arithmetic independently",
+    "step": 541,
+    "path": "career/day-030/02-practice.md",
+    "day": 30,
+    "time": "16:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover review time windows and prepare precise decimal calculations",
+    "step": 542,
+    "path": "career/day-030/03-handover.md",
+    "day": 30,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

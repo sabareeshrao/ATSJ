@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-029",
+  "revision": "atsj-career-030",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -131,7 +131,12 @@ window.DEEPRESEARCH_DATA={
     "Temporal diagnostics": "#e0ab8b",
     "Temporal implementation": "#9ec5eb",
     "Temporal integration": "#bba8dc",
-    "Temporal verification": "#b7d99e"
+    "Temporal verification": "#b7d99e",
+    "Window design": "#84c1b5",
+    "Window diagnostics": "#e0ab8b",
+    "Window implementation": "#9ec5eb",
+    "Window integration": "#bba8dc",
+    "Window verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -264,7 +269,12 @@ window.DEEPRESEARCH_DATA={
     "Temporal diagnostics": "Java temporal types, local collision and instant correction",
     "Temporal implementation": "Immutable timestamps and injected clock",
     "Temporal integration": "Manifest timestamp and explicit zone integration",
-    "Temporal verification": "Temporal invariants, clock traces and archive checks"
+    "Temporal verification": "Temporal invariants, clock traces and archive checks",
+    "Window design": "Half-open review date and elapsed interval requirements",
+    "Window diagnostics": "Elapsed/calendar arithmetic and boundary defects",
+    "Window implementation": "Validated windows and immutable timestamp filtering",
+    "Window integration": "Regional date reporting on real manifest outcomes",
+    "Window verification": "Window boundaries, DST cases, ownership and archive checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4572,6 +4582,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 029 · 15:00",
           "status": "Development action",
           "lessonId": "D029-A16"
+        },
+        {
+          "start": 96,
+          "end": 97,
+          "name": "Register review window assertions in the existing package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register review window assertions in the existing package gate",
+          "anchor": "Day 030 · 15:20",
+          "status": "Development action",
+          "lessonId": "D030-A17"
         }
       ]
     },
@@ -8516,6 +8537,339 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D029-A21"
         }
       ]
+    },
+    "career/day-030/01-contract.md": {
+      "primary": "Window design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define elapsed and regional calendar review window contracts",
+          "domain": "Window design",
+          "kind": "declaration",
+          "comment": "Define elapsed and regional calendar review window contracts",
+          "anchor": "Day 030 · 09:00",
+          "status": "Development action",
+          "lessonId": "D030-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/time/CalendarElapsedProbe.java": {
+      "primary": "Window diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Compare calendar Period and elapsed Duration arithmetic",
+          "domain": "Window diagnostics",
+          "kind": "declaration",
+          "comment": "Compare calendar Period and elapsed Duration arithmetic",
+          "anchor": "Day 030 · 09:20",
+          "status": "Development action",
+          "lessonId": "D030-A02"
+        }
+      ]
+    },
+    "career/day-030/setup/01-calendar-elapsed.sh": {
+      "primary": "Window diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute calendar and elapsed time arithmetic across DST",
+          "domain": "Window diagnostics",
+          "kind": "declaration",
+          "comment": "Execute calendar and elapsed time arithmetic across DST",
+          "anchor": "Day 030 · 09:40",
+          "status": "Development action",
+          "lessonId": "D030-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java": {
+      "primary": "Window diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Construct the inclusive-end double-counting defect",
+          "domain": "Window diagnostics",
+          "kind": "declaration",
+          "comment": "Construct the inclusive-end double-counting defect",
+          "anchor": "Day 030 · 10:00",
+          "status": "Development action",
+          "lessonId": "D030-A04"
+        }
+      ]
+    },
+    "career/day-030/setup/02-inclusive-boundary.sh": {
+      "primary": "Window diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Capture duplicate inclusion at a shared time-window boundary",
+          "domain": "Window diagnostics",
+          "kind": "declaration",
+          "comment": "Capture duplicate inclusion at a shared time-window boundary",
+          "anchor": "Day 030 · 10:20",
+          "status": "Development action",
+          "lessonId": "D030-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java": {
+      "primary": "Window implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Implement validated half-open Instant boundaries and elapsed duration",
+          "domain": "Window implementation",
+          "kind": "declaration",
+          "comment": "Implement validated half-open Instant boundaries and elapsed duration",
+          "anchor": "Day 030 · 10:40",
+          "status": "Development action",
+          "lessonId": "D030-A06"
+        },
+        {
+          "start": 25,
+          "end": 38,
+          "name": "Add fixed lookback and region-specific civil-date window factories",
+          "domain": "Window implementation",
+          "kind": "declaration",
+          "comment": "Add fixed lookback and region-specific civil-date window factories",
+          "anchor": "Day 030 · 11:00",
+          "status": "Development action",
+          "lessonId": "D030-A07"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java": {
+      "primary": "Window diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Exercise corrected adjacent windows and nanosecond precision",
+          "domain": "Window diagnostics",
+          "kind": "declaration",
+          "comment": "Exercise corrected adjacent windows and nanosecond precision",
+          "anchor": "Day 030 · 11:20",
+          "status": "Development action",
+          "lessonId": "D030-A08"
+        }
+      ]
+    },
+    "career/day-030/setup/03-half-open-correction.sh": {
+      "primary": "Window diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify half-open boundary behavior and close the duplicate defect",
+          "domain": "Window diagnostics",
+          "kind": "declaration",
+          "comment": "Verify half-open boundary behavior and close the duplicate defect",
+          "anchor": "Day 030 · 11:40",
+          "status": "Development action",
+          "lessonId": "D030-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java": {
+      "primary": "Window implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Filter existing immutable review values without reselecting surveys",
+          "domain": "Window implementation",
+          "kind": "declaration",
+          "comment": "Filter existing immutable review values without reselecting surveys",
+          "anchor": "Day 030 · 13:00",
+          "status": "Development action",
+          "lessonId": "D030-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java": {
+      "primary": "Window integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 48,
+          "name": "Integrate calendar reporting with fixed-clock manifest review samples",
+          "domain": "Window integration",
+          "kind": "declaration",
+          "comment": "Integrate calendar reporting with fixed-clock manifest review samples",
+          "anchor": "Day 030 · 13:20",
+          "status": "Development action",
+          "lessonId": "D030-A11"
+        }
+      ]
+    },
+    "career/day-030/setup/04-window-demo.sh": {
+      "primary": "Window verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Run spring fall UTC and skipped-day manifest reporting examples",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Run spring fall UTC and skipped-day manifest reporting examples",
+          "anchor": "Day 030 · 13:40",
+          "status": "Development action",
+          "lessonId": "D030-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java": {
+      "primary": "Window verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 59,
+          "name": "Assert exact nanosecond boundaries and elapsed lookback contracts",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Assert exact nanosecond boundaries and elapsed lookback contracts",
+          "anchor": "Day 030 · 14:00",
+          "status": "Development action",
+          "lessonId": "D030-A13"
+        },
+        {
+          "start": 61,
+          "end": 80,
+          "name": "Assert regional calendar boundaries including a skipped civil date",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Assert regional calendar boundaries including a skipped civil date",
+          "anchor": "Day 030 · 14:20",
+          "status": "Development action",
+          "lessonId": "D030-A14"
+        },
+        {
+          "start": 82,
+          "end": 103,
+          "name": "Assert independent immutable filter ownership and encounter order",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Assert independent immutable filter ownership and encounter order",
+          "anchor": "Day 030 · 14:40",
+          "status": "Development action",
+          "lessonId": "D030-A15"
+        },
+        {
+          "start": 105,
+          "end": 130,
+          "name": "Verify real manifest outcome variants remain intact through date filtering",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Verify real manifest outcome variants remain intact through date filtering",
+          "anchor": "Day 030 · 15:00",
+          "status": "Development action",
+          "lessonId": "D030-A16"
+        }
+      ]
+    },
+    "career/day-030/setup/05-window-tests.sh": {
+      "primary": "Window verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused date-window and calendar regression assertions",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Execute focused date-window and calendar regression assertions",
+          "anchor": "Day 030 · 15:40",
+          "status": "Development action",
+          "lessonId": "D030-A18"
+        }
+      ]
+    },
+    "career/day-030/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run the complete regression gate and rebuild the archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run the complete regression gate and rebuild the archive",
+          "anchor": "Day 030 · 16:00",
+          "status": "Development action",
+          "lessonId": "D030-A19"
+        }
+      ]
+    },
+    "career/day-030/setup/07-artifact-launch.sh": {
+      "primary": "Window verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Verify twelve archive entry points and production class membership",
+          "domain": "Window verification",
+          "kind": "declaration",
+          "comment": "Verify twelve archive entry points and production class membership",
+          "anchor": "Day 030 · 16:20",
+          "status": "Development action",
+          "lessonId": "D030-A20"
+        }
+      ]
+    },
+    "career/day-030/02-practice.md": {
+      "primary": "Window design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice window endpoints and elapsed versus calendar arithmetic independently",
+          "domain": "Window design",
+          "kind": "declaration",
+          "comment": "Practice window endpoints and elapsed versus calendar arithmetic independently",
+          "anchor": "Day 030 · 16:40",
+          "status": "Development action",
+          "lessonId": "D030-A21"
+        }
+      ]
+    },
+    "career/day-030/03-handover.md": {
+      "primary": "Window design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Handover review time windows and prepare precise decimal calculations",
+          "domain": "Window design",
+          "kind": "declaration",
+          "comment": "Handover review time windows and prepare precise decimal calculations",
+          "anchor": "Day 030 · 17:00",
+          "status": "Development action",
+          "lessonId": "D030-A22"
+        }
+      ]
     }
   },
   "sections": [
@@ -8802,6 +9156,17 @@ window.DEEPRESEARCH_DATA={
         "Temporal implementation",
         "Temporal integration",
         "Temporal verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 030",
+      [
+        "Window design",
+        "Window diagnostics",
+        "Window implementation",
+        "Window integration",
+        "Window verification",
         "Build integration"
       ]
     ]
@@ -9470,6 +9835,33 @@ window.DEEPRESEARCH_DATA={
         "career/day-029/setup/07-artifact-launch.sh#L1-L12",
         "career/day-029/02-practice.md#L1-L5",
         "career/day-029/03-handover.md#L1-L6"
+      ]
+    },
+    {
+      "name": "Day 030 · Duration, Period and half-open review time windows",
+      "ids": [
+        "career/day-030/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/time/CalendarElapsedProbe.java#L1-L24",
+        "career/day-030/setup/01-calendar-elapsed.sh#L1-L3",
+        "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java#L1-L17",
+        "career/day-030/setup/02-inclusive-boundary.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L1-L23",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L25-L38",
+        "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java#L1-L18",
+        "career/day-030/setup/03-half-open-correction.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java#L1-L20",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java#L1-L48",
+        "career/day-030/setup/04-window-demo.sh#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L1-L59",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L61-L80",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L82-L103",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L105-L130",
+        "career/project/Makefile#L96-L97",
+        "career/day-030/setup/05-window-tests.sh#L1-L2",
+        "career/day-030/setup/06-package-regression.sh#L1-L1",
+        "career/day-030/setup/07-artifact-launch.sh#L1-L13",
+        "career/day-030/02-practice.md#L1-L5",
+        "career/day-030/03-handover.md#L1-L6"
       ]
     }
   ],
@@ -13106,6 +13498,160 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-029/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-030/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-029/03-handover.md#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/fixtures/time/CalendarElapsedProbe.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-030/setup/01-calendar-elapsed.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/time/CalendarElapsedProbe.java#L1-L24"
+    },
+    {
+      "to": "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/01-calendar-elapsed.sh#L1-L3"
+    },
+    {
+      "to": "career/day-030/setup/02-inclusive-boundary.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java#L1-L17"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/02-inclusive-boundary.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L25-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L1-L23"
+    },
+    {
+      "to": "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L25-L38"
+    },
+    {
+      "to": "career/day-030/setup/03-half-open-correction.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java#L1-L18"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/03-half-open-correction.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java#L1-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java#L1-L20"
+    },
+    {
+      "to": "career/day-030/setup/04-window-demo.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java#L1-L48"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L1-L59",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/04-window-demo.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L61-L80",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L1-L59"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L82-L103",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L61-L80"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L105-L130",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L82-L103"
+    },
+    {
+      "to": "career/project/Makefile#L96-L97",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L105-L130"
+    },
+    {
+      "to": "career/day-030/setup/05-window-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L96-L97"
+    },
+    {
+      "to": "career/day-030/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/05-window-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-030/setup/07-artifact-launch.sh#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-030/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/setup/07-artifact-launch.sh#L1-L13"
+    },
+    {
+      "to": "career/day-030/03-handover.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -13628,7 +14174,29 @@ window.DEEPRESEARCH_DATA={
     "career/day-029/setup/06-package-regression.sh#L1-L1",
     "career/day-029/setup/07-artifact-launch.sh#L1-L12",
     "career/day-029/02-practice.md#L1-L5",
-    "career/day-029/03-handover.md#L1-L6"
+    "career/day-029/03-handover.md#L1-L6",
+    "career/day-030/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/time/CalendarElapsedProbe.java#L1-L24",
+    "career/day-030/setup/01-calendar-elapsed.sh#L1-L3",
+    "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java#L1-L17",
+    "career/day-030/setup/02-inclusive-boundary.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L1-L23",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L25-L38",
+    "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java#L1-L18",
+    "career/day-030/setup/03-half-open-correction.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java#L1-L20",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java#L1-L48",
+    "career/day-030/setup/04-window-demo.sh#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L1-L59",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L61-L80",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L82-L103",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L105-L130",
+    "career/project/Makefile#L96-L97",
+    "career/day-030/setup/05-window-tests.sh#L1-L2",
+    "career/day-030/setup/06-package-regression.sh#L1-L1",
+    "career/day-030/setup/07-artifact-launch.sh#L1-L13",
+    "career/day-030/02-practice.md#L1-L5",
+    "career/day-030/03-handover.md#L1-L6"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -13863,9 +14431,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 420,
-    "blocks": 520,
-    "steps": 520,
+    "files": 437,
+    "blocks": 542,
+    "steps": 542,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -16468,6 +17036,116 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 029 · Handover deterministic timestamps and prepare time-window calculations",
       "startStep": 520,
       "id": "career/day-029/03-handover.md#L1-L6"
+    },
+    {
+      "title": "Day 030 · Define elapsed and regional calendar review window contracts",
+      "startStep": 521,
+      "id": "career/day-030/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 030 · Compare calendar Period and elapsed Duration arithmetic",
+      "startStep": 522,
+      "id": "career/project/packaged/fixtures/time/CalendarElapsedProbe.java#L1-L24"
+    },
+    {
+      "title": "Day 030 · Execute calendar and elapsed time arithmetic across DST",
+      "startStep": 523,
+      "id": "career/day-030/setup/01-calendar-elapsed.sh#L1-L3"
+    },
+    {
+      "title": "Day 030 · Construct the inclusive-end double-counting defect",
+      "startStep": 524,
+      "id": "career/project/packaged/fixtures/time/InclusiveWindowBoundary.java#L1-L17"
+    },
+    {
+      "title": "Day 030 · Capture duplicate inclusion at a shared time-window boundary",
+      "startStep": 525,
+      "id": "career/day-030/setup/02-inclusive-boundary.sh#L1-L2"
+    },
+    {
+      "title": "Day 030 · Implement validated half-open Instant boundaries and elapsed duration",
+      "startStep": 526,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L1-L23"
+    },
+    {
+      "title": "Day 030 · Add fixed lookback and region-specific civil-date window factories",
+      "startStep": 527,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ReviewTimeWindow.java#L25-L38"
+    },
+    {
+      "title": "Day 030 · Exercise corrected adjacent windows and nanosecond precision",
+      "startStep": 528,
+      "id": "career/project/packaged/fixtures/time/HalfOpenWindowBoundary.java#L1-L18"
+    },
+    {
+      "title": "Day 030 · Verify half-open boundary behavior and close the duplicate defect",
+      "startStep": 529,
+      "id": "career/day-030/setup/03-half-open-correction.sh#L1-L3"
+    },
+    {
+      "title": "Day 030 · Filter existing immutable review values without reselecting surveys",
+      "startStep": 530,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyReviewWindow.java#L1-L20"
+    },
+    {
+      "title": "Day 030 · Integrate calendar reporting with fixed-clock manifest review samples",
+      "startStep": 531,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/TimeWindowReviewDemo.java#L1-L48"
+    },
+    {
+      "title": "Day 030 · Run spring fall UTC and skipped-day manifest reporting examples",
+      "startStep": 532,
+      "id": "career/day-030/setup/04-window-demo.sh#L1-L5"
+    },
+    {
+      "title": "Day 030 · Assert exact nanosecond boundaries and elapsed lookback contracts",
+      "startStep": 533,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L1-L59"
+    },
+    {
+      "title": "Day 030 · Assert regional calendar boundaries including a skipped civil date",
+      "startStep": 534,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L61-L80"
+    },
+    {
+      "title": "Day 030 · Assert independent immutable filter ownership and encounter order",
+      "startStep": 535,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L82-L103"
+    },
+    {
+      "title": "Day 030 · Verify real manifest outcome variants remain intact through date filtering",
+      "startStep": 536,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyReviewWindowTest.java#L105-L130"
+    },
+    {
+      "title": "Day 030 · Register review window assertions in the existing package gate",
+      "startStep": 537,
+      "id": "career/project/Makefile#L96-L97"
+    },
+    {
+      "title": "Day 030 · Execute focused date-window and calendar regression assertions",
+      "startStep": 538,
+      "id": "career/day-030/setup/05-window-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 030 · Run the complete regression gate and rebuild the archive",
+      "startStep": 539,
+      "id": "career/day-030/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 030 · Verify twelve archive entry points and production class membership",
+      "startStep": 540,
+      "id": "career/day-030/setup/07-artifact-launch.sh#L1-L13"
+    },
+    {
+      "title": "Day 030 · Practice window endpoints and elapsed versus calendar arithmetic independently",
+      "startStep": 541,
+      "id": "career/day-030/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 030 · Handover review time windows and prepare precise decimal calculations",
+      "startStep": 542,
+      "id": "career/day-030/03-handover.md#L1-L6"
     }
   ]
 };

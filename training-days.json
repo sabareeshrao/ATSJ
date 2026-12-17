@@ -327,5 +327,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 30,
+    "title": "Duration, Period and half-open review time windows",
+    "start": 521,
+    "end": 542,
+    "actions": 22,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

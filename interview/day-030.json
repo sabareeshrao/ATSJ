@@ -1,0 +1,13 @@
+[
+  {
+    "id": 2172,
+    "code": "Q2172",
+    "question": "What is the difference between Period and Duration?",
+    "answer": "Duration represents an elapsed time amount in seconds and nanoseconds; Duration.ofDays(1) means exactly 24 hours. Period represents date-based amounts in years, months and days, applied in calendar terms. On the Chicago spring transition, midnight plus Period.ofDays(1) reaches the next midnight after 23 elapsed hours; in fall it reaches the next midnight after 25 hours. Adding Duration.ofDays(1) instead lands at 01:00 on the next spring date or 23:00 on the same fall date. Adding Period.ofMonths(1) to 2026-01-31 produces 2026-02-28. Use Duration for fixed lookbacks and elapsed spans, and calendar-date arithmetic for regional reporting windows; do not assume a calendar month has a fixed number of seconds.",
+    "day": 30,
+    "step": 523,
+    "action": "D030-A03",
+    "status": "introduced",
+    "evidence": "career/day-030/setup/01-calendar-elapsed.sh"
+  }
+]

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 249 introduced, 2059 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 250 introduced, 2058 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -418,3 +418,9 @@ Shared answer: Q2099/Q2100.
 | Q2174 | Why is storing a timestamp as LocalDateTime sometimes unsafe for distributed systems? | 504 | Introduced; practice pending |
 | Q2175 | How do DateTimeFormatter objects differ from SimpleDateFormat? | 505 | Introduced; practice pending |
 | Q2176 | Why is java.time generally safer for concurrent applications than SimpleDateFormat? | 505 | Introduced; practice pending |
+
+## Day 030
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2172 | What is the difference between Period and Duration? | 523 | Introduced; practice pending |

@@ -92,3 +92,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyOutcomeReviewTest
 
 # Day 029 — injected clock, explicit zones and timestamped outcomes.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyTimestampReviewTest
+
+# Day 030 — half-open time windows, calendar/elapsed contracts and immutable filtering.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyReviewWindowTest

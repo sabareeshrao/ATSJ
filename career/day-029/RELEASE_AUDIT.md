@@ -4,3 +4,7 @@
 - 28 observed Linux command responses; isolated local timestamp collision reproduced and corrected. 41 new and 614 existing assertions (655 total), plus parser probe. Eleven archive entry points and exact 65 production classes verified.
 - M07 deepened; milestone count unchanged. Fixed times are fixtures; timestamps are not unique IDs or monotonic sequence numbers. No persistence was added. Native Windows/IDE and learner assessment pending.
 - Project-first mode: 21 short, step-specific English mentor notes; observed commands/errors/results/exit codes in terminal and evidence archive. Detailed upgrade pending.
+
+## Day 030 preflight re-audit
+
+Latest main d6e5ad06ec64ba18b48fc0ec7a85ccc136c99062 confirmed. Clean package re-executed before authoring: 655 assertions plus parser probe, all eleven JAR launches and exact 65 production classes. No outstanding Day29 acceptance item found.

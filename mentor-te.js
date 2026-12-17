@@ -520,7 +520,29 @@ window.TRANSCRIPT_MENTOR_TE={
     "D029-A18": "The clean package gate passes all 655 assertions plus the parser probe before producing the JAR.",
     "D029-A19": "Launch every existing CLI and the timestamped review from the JAR. The archive contains exactly 65 production classes and excludes test or fixture payload.",
     "D029-A20": "Predict the UTC and regional outputs, reproduce the collision, and compare clock read traces for each selection and failure before self-assessing.",
-    "D029-A21": "Completed review timestamps now retain an Instant and explicit zone presentation. Next, distinguish elapsed Duration from calendar Period and define half-open review windows."
+    "D029-A21": "Completed review timestamps now retain an Instant and explicit zone presentation. Next, distinguish elapsed Duration from calendar Period and define half-open review windows.",
+    "D030-A01": "Filter previously recorded completion timestamps with start-inclusive, end-exclusive bounds. A calendar day is not necessarily 24 hours; retain an explicit zone and do not mutate or re-run selection.",
+    "D030-A02": "Contrast adding one calendar day and exactly 24 hours to regional midnight in spring and fall. A calendar month also adjusts to the shorter February.",
+    "D030-A03": "The regional days span 23 and 25 elapsed hours; adding a fixed 24 hours misses the next midnight. One calendar month after January 31 is February 28.",
+    "D030-A04": "The isolated draft accepts both boundaries. Two adjacent windows consequently accept the same review at their shared endpoint.",
+    "D030-A05": "Both inclusive windows report true for the boundary and the assertion exits 1. The end of the first window must be exclusive.",
+    "D030-A06": "The record rejects reversed endpoints, treats equal endpoints as empty, and includes start but excludes end. Duration.between measures the elapsed span.",
+    "D030-A07": "A Duration subtracts an exact elapsed interval from the end. A civil date instead resolves the start of each calendar date using the supplied zone, including a skipped date.",
+    "D030-A08": "Verify that the boundary belongs to the second window only and that the last nanosecond before it remains in the first.",
+    "D030-A09": "The first window excludes the boundary, the second includes it, and the preceding nanosecond is retained. The corrected probe exits 0.",
+    "D030-A10": "Inspect each completion Instant with the window predicate, preserving input order and duplicate values. Return an independent unmodifiable list and reject null entries.",
+    "D030-A11": "Build four review samples around the window boundaries using the existing importer and fixed clocks. Filter these completed outcomes without reading the clock again.",
+    "D030-A12": "Chicago spring and fall days span 23 and 25 hours, UTC spans 24, and the skipped Apia day is empty. The nonempty windows include exactly two samples and the registry stays unchanged.",
+    "D030-A13": "Test before, at and after each endpoint, adjacent ownership, equal and reversed bounds, negative durations, nulls and timestamp underflow.",
+    "D030-A14": "Verify both DST transitions, UTC, adjacent dates, month-end arithmetic and a historically skipped Apia date. Null date and zone are rejected.",
+    "D030-A15": "Provide out-of-order and duplicate records to prove filtering does not sort or deduplicate. Check empty windows, null entries and the immutable independent result.",
+    "D030-A16": "Generate preferred, fallback and no-eligible results with fixed clocks. Verify time filtering excludes the end boundary while preserving all included variants and the registry.",
+    "D030-A17": "Append the new test entry point while preserving all prior build targets and regression checks.",
+    "D030-A18": "All 45 focused checks passed, including exact boundaries, calendar lengths, immutable filtering and typed outcome preservation.",
+    "D030-A19": "The clean package gate passes 700 assertions plus the parser probe before creating the production JAR.",
+    "D030-A20": "Launch all prior demos and the new calendar-window CLI from the JAR. The archive contains exactly 68 production classes, without test or fixture payload.",
+    "D030-A21": "Predict the DST day lengths, reproduce the shared-boundary defect and test the corrected filters, including duplicate inputs and invalid intervals.",
+    "D030-A22": "Completed review values can now be filtered by elapsed or regional calendar intervals without changing their original outcomes. Next, introduce BigDecimal and explicit decimal rounding."
   },
   "files": {},
   "briefEnglishDays": [
@@ -528,6 +550,7 @@ window.TRANSCRIPT_MENTOR_TE={
     26,
     27,
     28,
-    29
+    29,
+    30
   ]
 };

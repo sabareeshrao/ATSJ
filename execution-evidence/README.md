@@ -107,3 +107,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 029
 
 28 observed Linux command responses. DST local timestamp collision reproduced and corrected; deterministic clock capture and existing selection parity verified. 41 new checks (655 total), eleven JAR launches, exact 65 production classes. [Actual outputs](../career/day-029/VERIFICATION.md).
+
+## Day 030
+
+29 observed Linux command responses. Inclusive boundary duplication reproduced and corrected; DST calendar windows, skipped date and immutable filtering verified. 45 new checks (700 total), twelve JAR launches, exact 68 production classes. [Actual outputs](../career/day-030/VERIFICATION.md).
