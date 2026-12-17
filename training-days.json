@@ -509,5 +509,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 44,
+    "title": "Reusable manifest validation diagnostics and immutable validation report export",
+    "start": 816,
+    "end": 835,
+    "actions": 20,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

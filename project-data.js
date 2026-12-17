@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-043",
+  "revision": "atsj-career-044",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -199,7 +199,12 @@ window.DEEPRESEARCH_DATA={
     "Batch verification": "#b7d99e",
     "Path diagnostics": "#e0ab8b",
     "Manifest implementation": "#9ec5eb",
-    "Manifest integration": "#bba8dc"
+    "Manifest integration": "#bba8dc",
+    "Report design": "#84c1b5",
+    "Report diagnostics": "#e0ab8b",
+    "Report implementation": "#9ec5eb",
+    "Report export": "#bba8dc",
+    "Report verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -400,7 +405,12 @@ window.DEEPRESEARCH_DATA={
     "Batch verification": "Independent order/count verification and invariant tests",
     "Path diagnostics": "Path escape defect and controlled root policy",
     "Manifest implementation": "Strict UTF-8 parsing and physical row types",
-    "Manifest integration": "Rejoin typed outcomes at original physical lines"
+    "Manifest integration": "Rejoin typed outcomes at original physical lines",
+    "Report design": "Structured validation report contract",
+    "Report diagnostics": "Accepted-only report loss and corrected physical rows",
+    "Report implementation": "Typed stable diagnoses, immutable report and ordering",
+    "Report export": "Fixed CSV schema and explicit no-clobber publication",
+    "Report verification": "Independent CSV readback and report invariants"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4862,6 +4872,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 043 · 14:40",
           "status": "Development action",
           "lessonId": "D043-A16"
+        },
+        {
+          "start": 138,
+          "end": 139,
+          "name": "Register immutable validation report regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register immutable validation report regression main",
+          "anchor": "Day 044 · 14:40",
+          "status": "Development action",
+          "lessonId": "D044-A16"
         }
       ]
     },
@@ -13271,6 +13292,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D043-A20"
         }
       ]
+    },
+    "career/day-044/01-contract.md": {
+      "primary": "Report design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define reusable version-one validation report schema",
+          "domain": "Report design",
+          "kind": "declaration",
+          "comment": "Define reusable version-one validation report schema",
+          "anchor": "Day 044 · 09:00",
+          "status": "Development action",
+          "lessonId": "D044-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/validationreport/AcceptedOnlyReportProbe.java": {
+      "primary": "Report diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Construct accepted-only report loss defect fixture",
+          "domain": "Report diagnostics",
+          "kind": "declaration",
+          "comment": "Construct accepted-only report loss defect fixture",
+          "anchor": "Day 044 · 09:20",
+          "status": "Development action",
+          "lessonId": "D044-A02"
+        }
+      ]
+    },
+    "career/day-044/setup/01-report-defect.sh": {
+      "primary": "Report diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Reproduce missing rejected row in accepted-only output",
+          "domain": "Report diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce missing rejected row in accepted-only output",
+          "anchor": "Day 044 · 09:40",
+          "status": "Development action",
+          "lessonId": "D044-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java": {
+      "primary": "Report implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 48,
+          "name": "Define typed status diagnostic code and optional comparison invariants",
+          "domain": "Report implementation",
+          "kind": "declaration",
+          "comment": "Define typed status diagnostic code and optional comparison invariants",
+          "anchor": "Day 044 · 10:00",
+          "status": "Development action",
+          "lessonId": "D044-A04"
+        },
+        {
+          "start": 50,
+          "end": 65,
+          "name": "Snapshot ordered rows and derive zero-inclusive status summaries",
+          "domain": "Report implementation",
+          "kind": "declaration",
+          "comment": "Snapshot ordered rows and derive zero-inclusive status summaries",
+          "anchor": "Day 044 · 10:20",
+          "status": "Development action",
+          "lessonId": "D044-A05"
+        },
+        {
+          "start": 67,
+          "end": 100,
+          "name": "Project typed batch outcomes back to original physical rows",
+          "domain": "Report implementation",
+          "kind": "declaration",
+          "comment": "Project typed batch outcomes back to original physical rows",
+          "anchor": "Day 044 · 10:40",
+          "status": "Development action",
+          "lessonId": "D044-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java": {
+      "primary": "Report export",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 37,
+          "name": "Serialize fixed six-column validation CSV and publish without overwrite",
+          "domain": "Report export",
+          "kind": "declaration",
+          "comment": "Serialize fixed six-column validation CSV and publish without overwrite",
+          "anchor": "Day 044 · 11:00",
+          "status": "Development action",
+          "lessonId": "D044-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestValidationReportDemo.java": {
+      "primary": "Report export",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Expose report publication and aggregate exit code in CLI",
+          "domain": "Report export",
+          "kind": "declaration",
+          "comment": "Expose report publication and aggregate exit code in CLI",
+          "anchor": "Day 044 · 11:20",
+          "status": "Development action",
+          "lessonId": "D044-A08"
+        }
+      ]
+    },
+    "career/day-044/setup/02-mixed-report.sh": {
+      "primary": "Report diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Verify corrected seven-row export includes rejection and mismatch",
+          "domain": "Report diagnostics",
+          "kind": "declaration",
+          "comment": "Verify corrected seven-row export includes rejection and mismatch",
+          "anchor": "Day 044 · 11:40",
+          "status": "Development action",
+          "lessonId": "D044-A09"
+        }
+      ]
+    },
+    "career/day-044/setup/03-valid-empty-report.sh": {
+      "primary": "Report export",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Verify valid duplicates and header-only empty CSV",
+          "domain": "Report export",
+          "kind": "declaration",
+          "comment": "Verify valid duplicates and header-only empty CSV",
+          "anchor": "Day 044 · 12:00",
+          "status": "Development action",
+          "lessonId": "D044-A10"
+        }
+      ]
+    },
+    "career/day-044/setup/04-publication-errors.sh": {
+      "primary": "Report export",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Verify no-clobber collision and global input rejection",
+          "domain": "Report export",
+          "kind": "declaration",
+          "comment": "Verify no-clobber collision and global input rejection",
+          "anchor": "Day 044 · 13:00",
+          "status": "Development action",
+          "lessonId": "D044-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java": {
+      "primary": "Report verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 61,
+          "name": "Test mixed real requests and exact diagnostic and flag projection",
+          "domain": "Report verification",
+          "kind": "declaration",
+          "comment": "Test mixed real requests and exact diagnostic and flag projection",
+          "anchor": "Day 044 · 13:20",
+          "status": "Development action",
+          "lessonId": "D044-A12"
+        },
+        {
+          "start": 63,
+          "end": 79,
+          "name": "Test defensive ownership and reject invalid structured results",
+          "domain": "Report verification",
+          "kind": "declaration",
+          "comment": "Test defensive ownership and reject invalid structured results",
+          "anchor": "Day 044 · 13:40",
+          "status": "Development action",
+          "lessonId": "D044-A13"
+        },
+        {
+          "start": 81,
+          "end": 117,
+          "name": "Test exact CSV fields staged collision and fixture cleanup",
+          "domain": "Report verification",
+          "kind": "declaration",
+          "comment": "Test exact CSV fields staged collision and fixture cleanup",
+          "anchor": "Day 044 · 14:00",
+          "status": "Development action",
+          "lessonId": "D044-A14"
+        }
+      ]
+    },
+    "career/day-044/setup/05-report-tests.sh": {
+      "primary": "Report verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused immutable validation report regression assertions",
+          "domain": "Report verification",
+          "kind": "declaration",
+          "comment": "Execute focused immutable validation report regression assertions",
+          "anchor": "Day 044 · 14:20",
+          "status": "Development action",
+          "lessonId": "D044-A15"
+        }
+      ]
+    },
+    "career/day-044/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean package and regression gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean package and regression gate",
+          "anchor": "Day 044 · 15:00",
+          "status": "Development action",
+          "lessonId": "D044-A17"
+        }
+      ]
+    },
+    "career/day-044/setup/07-artifact-launch.sh": {
+      "primary": "Report verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 56,
+          "name": "Verify twenty-six packaged entry points including report CSV export",
+          "domain": "Report verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-six packaged entry points including report CSV export",
+          "anchor": "Day 044 · 15:40",
+          "status": "Development action",
+          "lessonId": "D044-A18"
+        }
+      ]
+    },
+    "career/day-044/setup/verify-report.py": {
+      "primary": "Report verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Inspect independent CSV readback and summary reconciliation",
+          "domain": "Report verification",
+          "kind": "declaration",
+          "comment": "Inspect independent CSV readback and summary reconciliation",
+          "anchor": "Day 044 · 16:20",
+          "status": "Development action",
+          "lessonId": "D044-A19"
+        }
+      ]
+    },
+    "career/day-044/03-handover.md": {
+      "primary": "Report design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover reusable validation report and prepare remediation review",
+          "domain": "Report design",
+          "kind": "declaration",
+          "comment": "Handover reusable validation report and prepare remediation review",
+          "anchor": "Day 044 · 17:00",
+          "status": "Development action",
+          "lessonId": "D044-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -13712,6 +14032,17 @@ window.DEEPRESEARCH_DATA={
         "Manifest implementation",
         "Manifest integration",
         "Manifest verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 044",
+      [
+        "Report design",
+        "Report diagnostics",
+        "Report implementation",
+        "Report export",
+        "Report verification",
         "Build integration"
       ]
     ]
@@ -14745,6 +15076,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-043/setup/07-artifact-launch.sh#L1-L51",
         "career/day-043/02-practice.md#L1-L5",
         "career/day-043/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 044 · Reusable manifest validation diagnostics and immutable validation report export",
+      "ids": [
+        "career/day-044/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/validationreport/AcceptedOnlyReportProbe.java#L1-L16",
+        "career/day-044/setup/01-report-defect.sh#L1-L8",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L1-L48",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L50-L65",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L67-L100",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java#L1-L37",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestValidationReportDemo.java#L1-L21",
+        "career/day-044/setup/02-mixed-report.sh#L1-L5",
+        "career/day-044/setup/03-valid-empty-report.sh#L1-L10",
+        "career/day-044/setup/04-publication-errors.sh#L1-L7",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L1-L61",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L63-L79",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L81-L117",
+        "career/day-044/setup/05-report-tests.sh#L1-L2",
+        "career/project/Makefile#L138-L139",
+        "career/day-044/setup/06-package-regression.sh#L1-L1",
+        "career/day-044/setup/07-artifact-launch.sh#L1-L56",
+        "career/day-044/setup/verify-report.py#L1-L33",
+        "career/day-044/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -20446,6 +20802,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-043/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-044/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/validationreport/AcceptedOnlyReportProbe.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-044/setup/01-report-defect.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/validationreport/AcceptedOnlyReportProbe.java#L1-L16"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L1-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/01-report-defect.sh#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L50-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L1-L48"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L67-L100",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L50-L65"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java#L1-L37",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L67-L100"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestValidationReportDemo.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java#L1-L37"
+    },
+    {
+      "to": "career/day-044/setup/02-mixed-report.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestValidationReportDemo.java#L1-L21"
+    },
+    {
+      "to": "career/day-044/setup/03-valid-empty-report.sh#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/02-mixed-report.sh#L1-L5"
+    },
+    {
+      "to": "career/day-044/setup/04-publication-errors.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/03-valid-empty-report.sh#L1-L10"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L1-L61",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/04-publication-errors.sh#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L63-L79",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L1-L61"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L81-L117",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L63-L79"
+    },
+    {
+      "to": "career/day-044/setup/05-report-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L81-L117"
+    },
+    {
+      "to": "career/project/Makefile#L138-L139",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/05-report-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-044/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L138-L139"
+    },
+    {
+      "to": "career/day-044/setup/07-artifact-launch.sh#L1-L56",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-044/setup/verify-report.py#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/07-artifact-launch.sh#L1-L56"
+    },
+    {
+      "to": "career/day-044/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/setup/verify-report.py#L1-L33"
     }
   ],
   "events": [
@@ -21263,7 +21759,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-043/setup/06-package-regression.sh#L1-L1",
     "career/day-043/setup/07-artifact-launch.sh#L1-L51",
     "career/day-043/02-practice.md#L1-L5",
-    "career/day-043/03-handover.md#L1-L5"
+    "career/day-043/03-handover.md#L1-L5",
+    "career/day-044/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/validationreport/AcceptedOnlyReportProbe.java#L1-L16",
+    "career/day-044/setup/01-report-defect.sh#L1-L8",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L1-L48",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L50-L65",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L67-L100",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java#L1-L37",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestValidationReportDemo.java#L1-L21",
+    "career/day-044/setup/02-mixed-report.sh#L1-L5",
+    "career/day-044/setup/03-valid-empty-report.sh#L1-L10",
+    "career/day-044/setup/04-publication-errors.sh#L1-L7",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L1-L61",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L63-L79",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L81-L117",
+    "career/day-044/setup/05-report-tests.sh#L1-L2",
+    "career/project/Makefile#L138-L139",
+    "career/day-044/setup/06-package-regression.sh#L1-L1",
+    "career/day-044/setup/07-artifact-launch.sh#L1-L56",
+    "career/day-044/setup/verify-report.py#L1-L33",
+    "career/day-044/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -21498,9 +22014,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 649,
-    "blocks": 815,
-    "steps": 815,
+    "files": 664,
+    "blocks": 835,
+    "steps": 835,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -25578,6 +26094,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 043 · Handover request manifest parser and prepare validation report export",
       "startStep": 815,
       "id": "career/day-043/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 044 · Define reusable version-one validation report schema",
+      "startStep": 816,
+      "id": "career/day-044/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 044 · Construct accepted-only report loss defect fixture",
+      "startStep": 817,
+      "id": "career/project/packaged/fixtures/validationreport/AcceptedOnlyReportProbe.java#L1-L16"
+    },
+    {
+      "title": "Day 044 · Reproduce missing rejected row in accepted-only output",
+      "startStep": 818,
+      "id": "career/day-044/setup/01-report-defect.sh#L1-L8"
+    },
+    {
+      "title": "Day 044 · Define typed status diagnostic code and optional comparison invariants",
+      "startStep": 819,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L1-L48"
+    },
+    {
+      "title": "Day 044 · Snapshot ordered rows and derive zero-inclusive status summaries",
+      "startStep": 820,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L50-L65"
+    },
+    {
+      "title": "Day 044 · Project typed batch outcomes back to original physical rows",
+      "startStep": 821,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationReport.java#L67-L100"
+    },
+    {
+      "title": "Day 044 · Serialize fixed six-column validation CSV and publish without overwrite",
+      "startStep": 822,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java#L1-L37"
+    },
+    {
+      "title": "Day 044 · Expose report publication and aggregate exit code in CLI",
+      "startStep": 823,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ManifestValidationReportDemo.java#L1-L21"
+    },
+    {
+      "title": "Day 044 · Verify corrected seven-row export includes rejection and mismatch",
+      "startStep": 824,
+      "id": "career/day-044/setup/02-mixed-report.sh#L1-L5"
+    },
+    {
+      "title": "Day 044 · Verify valid duplicates and header-only empty CSV",
+      "startStep": 825,
+      "id": "career/day-044/setup/03-valid-empty-report.sh#L1-L10"
+    },
+    {
+      "title": "Day 044 · Verify no-clobber collision and global input rejection",
+      "startStep": 826,
+      "id": "career/day-044/setup/04-publication-errors.sh#L1-L7"
+    },
+    {
+      "title": "Day 044 · Test mixed real requests and exact diagnostic and flag projection",
+      "startStep": 827,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L1-L61"
+    },
+    {
+      "title": "Day 044 · Test defensive ownership and reject invalid structured results",
+      "startStep": 828,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L63-L79"
+    },
+    {
+      "title": "Day 044 · Test exact CSV fields staged collision and fixture cleanup",
+      "startStep": 829,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestValidationReportTest.java#L81-L117"
+    },
+    {
+      "title": "Day 044 · Execute focused immutable validation report regression assertions",
+      "startStep": 830,
+      "id": "career/day-044/setup/05-report-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 044 · Register immutable validation report regression main",
+      "startStep": 831,
+      "id": "career/project/Makefile#L138-L139"
+    },
+    {
+      "title": "Day 044 · Run complete clean package and regression gate",
+      "startStep": 832,
+      "id": "career/day-044/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 044 · Verify twenty-six packaged entry points including report CSV export",
+      "startStep": 833,
+      "id": "career/day-044/setup/07-artifact-launch.sh#L1-L56"
+    },
+    {
+      "title": "Day 044 · Inspect independent CSV readback and summary reconciliation",
+      "startStep": 834,
+      "id": "career/day-044/setup/verify-report.py#L1-L33"
+    },
+    {
+      "title": "Day 044 · Handover reusable validation report and prepare remediation review",
+      "startStep": 835,
+      "id": "career/day-044/03-handover.md#L1-L5"
     }
   ]
 };

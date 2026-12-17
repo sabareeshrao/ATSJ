@@ -1,0 +1,13 @@
+[
+  {
+    "id": 809,
+    "code": "Q0809",
+    "question": "Can you explain the Single Responsibility Principle?",
+    "answer": "The Single Responsibility Principle asks that a module have one cohesive reason to change, not that it contain only one method. Here the manifest parser owns input validation, the receipt batch owns measurement and verification, ManifestValidationReport owns typed row semantics and summary construction, ManifestValidationCsv owns the external CSV format and publication, and the CLI owns command-line orchestration. A change in the external schema need not alter artifact verification, and adding another report renderer can reuse the immutable report rather than repeating parsing. This separation is a design trade-off rather than a mandate to split every small function.",
+    "day": 44,
+    "step": 822,
+    "action": "D044-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestValidationCsv.java"
+  }
+]

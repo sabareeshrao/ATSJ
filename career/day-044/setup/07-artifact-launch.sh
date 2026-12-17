@@ -1,0 +1,56 @@
+java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RecordReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OutcomeReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimestampReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15 2026-11-01T06:30:00Z America/Chicago
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimeWindowReviewDemo packaged/fixtures/manifest/mixed.tsv 2026-11-01 America/Chicago
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.CostEstimateDemo packaged/fixtures/manifest/mixed.tsv 0.015 0.125
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ExactInventoryDemo packaged/fixtures/manifest/large-totals.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryTextReportDemo packaged/fixtures/manifest/large-totals.tsv 0
+mkdir -p build/csv-exports
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/large-totals.tsv 0 > build/csv-exports/jar-big.csv
+python3 ../day-035/setup/verify-csv.py big build/csv-exports/jar-big.csv
+mkdir -p build/published
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryCsvFileDemo packaged/fixtures/manifest/mixed.tsv 0 build/published/jar.csv CREATE
+python3 ../day-035/setup/verify-csv.py mixed build/published/jar.csv
+mkdir -p build/streamed
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryStreamingCsvDemo packaged/fixtures/manifest/mixed.tsv 0 build/streamed/jar.csv CREATE
+python3 ../day-035/setup/verify-csv.py mixed build/streamed/jar.csv
+mkdir -p build/zip-exports
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryZipExportDemo packaged/fixtures/manifest/mixed.tsv 0 build/zip-exports/jar.zip CREATE
+python3 ../day-038/setup/verify-zip.py mixed build/zip-exports/jar.zip
+mkdir -p build/digests
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactDigestDemo hash build/zip-exports/jar.zip > build/digests/jar.sha256
+python3 ../day-039/setup/verify-digest.py build/zip-exports/jar.zip build/digests/jar.sha256
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactDigestDemo verify build/zip-exports/jar.zip "$(cat build/digests/jar.sha256)"
+mkdir -p build/receipts
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptDemo observe build/zip-exports/jar.zip > build/receipts/jar.txt
+cat build/receipts/jar.txt
+python3 ../day-040/setup/verify-receipt.py build/zip-exports/jar.zip build/receipts/jar.txt
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptDemo verify build/zip-exports/jar.zip "$(sed -n 's/^filename=//p' build/receipts/jar.txt)" "$(sed -n 's/^bytes=//p' build/receipts/jar.txt)" "$(sed -n 's/^sha256=//p' build/receipts/jar.txt)" "$(sed -n 's/^observedAt=//p' build/receipts/jar.txt)" "$(sed -n 's/^provenance=//p' build/receipts/jar.txt)"
+mkdir -p build/receipt-v1
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo observe build/zip-exports/jar.zip build/receipt-v1/jar.receipt CREATE
+python3 ../day-041/setup/verify-receipt-v1.py build/zip-exports/jar.zip build/receipt-v1/jar.receipt
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo verify build/zip-exports/jar.zip build/receipt-v1/jar.receipt
+mkdir -p build/receipt-batch
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ReceiptBatchDemo build/zip-exports/jar.zip build/receipt-v1/jar.receipt build/zip-exports/jar.zip build/receipt-v1/jar.receipt > build/receipt-batch/jar.txt
+cat build/receipt-batch/jar.txt
+python3 ../day-042/setup/verify-batch.py valid build/receipt-batch/jar.txt
+mkdir -p build/request-manifest
+printf 'artifact\treceipt\nzip-exports/jar.zip\treceipt-v1/jar.receipt\nzip-exports/jar.zip\treceipt-v1/jar.receipt\n' > build/request-manifest/jar.tsv
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ReceiptManifestDemo build build/request-manifest/jar.tsv > build/request-manifest/jar.txt
+cat build/request-manifest/jar.txt
+python3 ../day-043/setup/verify-manifest-summary.py valid build/request-manifest/jar.txt
+mkdir -p build/validation-report
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestValidationReportDemo build build/request-manifest/jar.tsv build/validation-report/jar.csv > build/validation-report/jar.txt
+cat build/validation-report/jar.csv
+cat build/validation-report/jar.txt
+python3 ../day-044/setup/verify-report.py valid build/validation-report/jar.csv build/validation-report/jar.txt
+sh ../day-018/setup/11-verify-archive.sh

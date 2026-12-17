@@ -134,3 +134,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptBatchTest
 
 # Day 043 — bounded request manifest and controlled path policy regression.
 PACKAGED_TESTS += com.atsj.survey.service.BatchRequestManifestTest
+
+# Day 044 — immutable validation report and structured CSV regression.
+PACKAGED_TESTS += com.atsj.survey.service.ManifestValidationReportTest

@@ -163,3 +163,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 043
 
 77 observed Linux command responses. Lexical path escape reproduced and corrected; mixed, valid and empty manifests independently reconciled. 22 new checks (1168 total), twenty-five JAR entry points, exact 120 production classes. [Actual outputs](../career/day-043/VERIFICATION.md).
+
+## Day 044
+
+89 observed Linux command responses. Accepted-only report loss reproduced and corrected; mixed, valid and empty CSV reports independently reconciled. 35 new checks (1203 total), twenty-six JAR entry points, exact 127 production classes. [Actual outputs](../career/day-044/VERIFICATION.md).

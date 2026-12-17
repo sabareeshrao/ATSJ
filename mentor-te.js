@@ -815,7 +815,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D043-A17": "The clean package passes 1168 assertions plus the parser probe and rebuilds the production archive.",
     "D043-A18": "Execute all existing packaged entry points plus the new manifest CLI against generated ZIP and receipt fixtures. Independent output verification and the exact 120 production class set pass.",
     "D043-A19": "Try mixed, valid and empty manifests; explain why global errors differ from per-row failures and why normalize alone cannot guarantee containment.",
-    "D043-A20": "Bounded manifest parsing and ordered batch integration are verified. Next, extract reusable structured diagnostics and export an immutable validation report with independent round-trip checks."
+    "D043-A20": "Bounded manifest parsing and ordered batch integration are verified. Next, extract reusable structured diagnostics and export an immutable validation report with independent round-trip checks.",
+    "D044-A01": "Keep one row per physical line, with stable status, diagnostic code and optional comparison flags. Use a fixed CSV schema and staged no-clobber publication; exclude raw exception messages and paths.",
+    "D044-A02": "Build a naive report from accepted batch outcomes without the rejected input rows. Compare its size to the number of physical rows in the request manifest.",
+    "D044-A03": "The seven-row mixed manifest produces six accepted batch results. The probe exits 1 because the report loses the rejected physical line.",
+    "D044-A04": "Use enum vocabulary and an optional comparison record to distinguish unavailable flags from false. Reject inconsistent match, mismatch, rejection and failure variants at construction.",
+    "D044-A05": "Require consecutive physical lines and a bounded row count. Copy rows and derive immutable counts and allMatched rather than accepting independently supplied totals.",
+    "D044-A06": "Use the existing parser and batch service; rejoin accepted outcomes with original rejected rows and check identity and order. Project only stable codes and comparison flags, not raw exception messages.",
+    "D044-A07": "Write the schema and each typed value with CRLF. Blank fields indicate not applicable; boolean false represents an actual failed comparison. Use the existing staged CREATE publisher.",
+    "D044-A08": "Construct the immutable report, publish to a new path and print derived counts. Mixed validation exits 2 after publication while global errors fail before export.",
+    "D044-A09": "The actual CSV preserves seven rows in order, including one rejection, one mismatch, three stage failures and two matches. Exit 2 reflects the mixed result; independent readback passes.",
+    "D044-A10": "Duplicate valid requests produce two matching rows and exit 0. Empty report contains only the schema header and all zero counts; independent readback passes for both.",
+    "D044-A11": "Existing target returns FileAlreadyExistsException and remains byte-identical. No temporary file remains. A bad manifest header fails before publication and creates no report.",
+    "D044-A12": "Construct matching, changed, missing and invalid files. Assert exact physical row sequence, stage codes, false versus unavailable flags, duplicate preservation and summary totals.",
+    "D044-A13": "Verify defensive snapshots, immutable summaries and rejection of inconsistent status, code, line and comparison combinations, including empty-report behavior.",
+    "D044-A14": "Check the schema, CRLF, flag distinction, absence of paths and raw errors, published content parity, collision safety, header-only output and isolated cleanup.",
+    "D044-A15": "All 35 focused checks pass for typed invariants, immutable ownership, physical rows, controlled CSV fields and no-clobber publication.",
+    "D044-A16": "Append the focused report test to the existing package target while retaining the preceding regression suite.",
+    "D044-A17": "The clean package runs 1203 passing assertions plus the parser probe and rebuilds the production archive.",
+    "D044-A18": "Run all earlier packaged entry points and the new report CLI. Independent CSV verification passes and the archive contains exactly 127 production classes.",
+    "D044-A19": "Review the Python oracle used throughout the day: it verifies exact six columns, CRLF, every physical line and expected value, and reconciles derived counts with the CLI summary. Use the independent practice notes to extend the checks.",
+    "D044-A20": "Immutable structured validation reports and independent round-trip export are verified. Next, aggregate diagnostic categories and create a bounded ordered remediation review."
   },
   "files": {},
   "briefEnglishDays": [
@@ -837,6 +857,7 @@ window.TRANSCRIPT_MENTOR_TE={
     40,
     41,
     42,
-    43
+    43,
+    44
   ]
 };

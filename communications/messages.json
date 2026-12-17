@@ -4159,6 +4159,102 @@
       "body": "Bounded request manifest integration verified. Next: reusable validation diagnostics and immutable structured validation report export.",
       "to": "Engineering team",
       "relatedAction": "Handover request manifest parser and prepare validation report export"
+    },
+    {
+      "id": "COM-343",
+      "day": 44,
+      "step": 816,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-044",
+      "body": "Extract reusable validation results rather than relying on console text. Preserve every physical manifest row.",
+      "to": "Engineering team",
+      "relatedAction": "Define reusable version-one validation report schema"
+    },
+    {
+      "id": "COM-344",
+      "day": 44,
+      "step": 816,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Structured report acceptance requirements",
+      "body": "Use fixed status and diagnostic vocabulary, distinguish unavailable flags from false, and publish the six-column CSV only to a new destination. Do not export filesystem paths or raw diagnostic messages.",
+      "to": "Engineering team",
+      "relatedAction": "Define reusable version-one validation report schema"
+    },
+    {
+      "id": "COM-345",
+      "day": 44,
+      "step": 818,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Accepted-only report defect reproduced",
+      "body": "Seven physical rows yield six accepted results. Rejected source line is lost and the probe exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce missing rejected row in accepted-only output"
+    },
+    {
+      "id": "COM-346",
+      "day": 44,
+      "step": 824,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Corrected CSV verified",
+      "body": "The corrected report contains all seven source lines including the rejection and digest mismatch. Independent readback agrees with all status totals; mixed exit 2 is expected.",
+      "to": "Engineering team",
+      "relatedAction": "Verify corrected seven-row export includes rejection and mismatch"
+    },
+    {
+      "id": "COM-347",
+      "day": 44,
+      "step": 826,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Publication boundary verified",
+      "body": "Valid and empty reports exit 0. Existing destination returns a collision without changing bytes or leaving staged files; bad header produces no report.",
+      "to": "Engineering team",
+      "relatedAction": "Verify no-clobber collision and global input rejection"
+    },
+    {
+      "id": "COM-348",
+      "day": 44,
+      "step": 830,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Structured report tests passed",
+      "body": "35 focused assertions passed including immutable rows, status/flag consistency and exact publication.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused immutable validation report regression assertions"
+    },
+    {
+      "id": "COM-349",
+      "day": 44,
+      "step": 832,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1203 passing assertions plus parser probe; earlier package entry points remain available.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean package and regression gate"
+    },
+    {
+      "id": "COM-350",
+      "day": 44,
+      "step": 835,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 044 handover — ATSJ-044",
+      "body": "Structured report export verified. Next: diagnostic-category aggregation and bounded remediation review.",
+      "to": "Engineering team",
+      "relatedAction": "Handover reusable validation report and prepare remediation review"
     }
   ],
   "defects": [
@@ -4553,6 +4649,14 @@
       "opened": 798,
       "verifiedAt": 804,
       "proof": "NaiveResolveProbe exited 1 after lexical parent-path resolution escaped the root without reading an outside file. Corrected ReceiptManifestDemo rejects traversal and existing symlinks, retains all 9 rows, verifies both matches and reconciles 5 rejected and 4 accepted rows."
+    },
+    {
+      "id": "BUG-044-A",
+      "title": "Accepted-only report omits rejected physical rows",
+      "day": 44,
+      "opened": 818,
+      "verifiedAt": 824,
+      "proof": "AcceptedOnlyReportProbe exited 1: seven physical rows versus six accepted batch outcomes. Corrected ManifestValidationReportDemo exported all seven CSV rows and independent readback matched exact status order and summaries (mixed exit 2)."
     }
   ]
 }
