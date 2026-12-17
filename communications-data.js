@@ -5527,6 +5527,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "M09 accepted for local reference. Start M10 bounded staged file intake and parallel validation on Day 58; M10 and M11 remain open.",
       "to": "Engineering team",
       "relatedAction": "Hand over M09 and prepare bounded file-processing work"
+    },
+    {
+      "id": "COM-457",
+      "day": 58,
+      "step": 1091,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-058",
+      "body": "Build bounded staged intake using the existing write port. Keep the per-row importer behavior unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Specify bounded manifest snapshot and ordered publication"
+    },
+    {
+      "id": "COM-458",
+      "day": 58,
+      "step": 1091,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Manifest input limits",
+      "body": "Cap each invocation at 64 KiB, 256 data rows, 512 UTF-16 code units per row and four parsing workers. Reject invalid input before publication.",
+      "to": "Engineering team",
+      "relatedAction": "Specify bounded manifest snapshot and ordered publication"
+    },
+    {
+      "id": "COM-459",
+      "day": 58,
+      "step": 1095,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Completion order fixture reproduced",
+      "body": "The deliberate completion-service collector emits SUR-B before SUR-A and exits 1. File order must remain deterministic.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce completion-order collection changing encounter order"
+    },
+    {
+      "id": "COM-460",
+      "day": 58,
+      "step": 1099,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Concurrency boundary review",
+      "body": "Workers parse only. The caller owns the executor lifecycle and invokes the batch write port after validation and cleanup.",
+      "to": "Engineering team",
+      "relatedAction": "Cancel unfinished futures and publish only after executor closure"
+    },
+    {
+      "id": "COM-461",
+      "day": 58,
+      "step": 1106,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Clean package evidence",
+      "body": "53 configured mains completed with 1,759 passing checks and a new production archive.",
+      "to": "Engineering team",
+      "relatedAction": "Compile and run the full regression inventory"
+    },
+    {
+      "id": "COM-462",
+      "day": 58,
+      "step": 1107,
+      "time": "15:25",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Ordering correction and cancellation verified",
+      "body": "39 checks passed, including forced reverse completion, original file ordering, cancellation and no-write failure paths.",
+      "to": "Engineering team",
+      "relatedAction": "Execute 39 focused file, ordering and cancellation checks"
+    },
+    {
+      "id": "COM-463",
+      "day": 58,
+      "step": 1108,
+      "time": "15:50",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Independent manifest consumer accepted",
+      "body": "The JAR consumer accepts two surveys and rejects line 3 of a second file, preserving two survey IDs and five images.",
+      "to": "Engineering team",
+      "relatedAction": "Execute independent production-JAR file consumer"
+    },
+    {
+      "id": "COM-464",
+      "day": 58,
+      "step": 1111,
+      "time": "16:45",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 058 M10 handover",
+      "body": "M10 accepted for the local reference. Begin M11 dependency-managed build and quality automation; retain all regression entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over M10 and prepare dependency-managed build work"
     }
   ],
   "defects": [
@@ -6041,6 +6137,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1072,
       "verifiedAt": 1086,
       "proof": "Intentional premature write fixture exits 1 WRITE_BEFORE_COMPLETE_VALIDATION: RECORDED_WRITE SUR-GOOD, INPUT_REJECTED INVALID_COUNT, portCalls=1. Corrected use case focused tests exit 0 with 38 checks; late invalid raw input makes zero calls and leaves real state unchanged."
+    },
+    {
+      "id": "BUG-058-A",
+      "title": "Naive completion-order collection changes manifest encounter order",
+      "day": 58,
+      "opened": 1095,
+      "verifiedAt": 1107,
+      "proof": "Intentional completion-order fixture exits 1 COMPLETION_ORDER_CHANGED_INPUT_ORDER, returning [SUR-B, SUR-A]. Corrected intake focused suite exits 0 with 39 checks including forced reverse parse completion and original submission-order publication."
     }
   ]
 };

@@ -1,0 +1,4 @@
+Input order: [SUR-A, SUR-B]
+Completion-order collection: [SUR-B, SUR-A]
+Exception in thread "main" java.lang.AssertionError: COMPLETION_ORDER_CHANGED_INPUT_ORDER
+	at CompletionOrderProbe.main(CompletionOrderProbe.java:18)

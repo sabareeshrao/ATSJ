@@ -1090,7 +1090,28 @@ window.TRANSCRIPT_MENTOR_TE={
     "D057-A18": "The production-only archive has 213 class entries. The independent consumer accepts two surveys, rejects invalid input and duplicate conflict, and reports the unchanged five images.",
     "D057-A19": "Trace every original M09 criterion to the isolated compile, recording/failing double tests, concrete adapter mapping and packaged acceptance. Later file/concurrency/build work remains open.",
     "D057-A20": "Inject a substitute writer, predict zero or one call and verify failure propagation, then compile the application without the concrete adapter.",
-    "D057-A21": "The local M09 reference is verified. Day 58 begins bounded staged file intake and independent parallel validation without changing the prior per-row importer behavior."
+    "D057-A21": "The local M09 reference is verified. Day 58 begins bounded staged file intake and independent parallel validation without changing the prior per-row importer behavior.",
+    "D058-A01": "Set explicit local intake limits and separate input, row, worker, interruption and write failures. Keep the old partial importer unchanged.",
+    "D058-A02": "Read 65,537 bytes at most, rejecting excess actual content instead of trusting a preflight file-size check. Close the owned stream on every exit.",
+    "D058-A03": "Use a reporting decoder on the bounded snapshot so a malformed byte sequence cannot become a different survey identifier.",
+    "D058-A04": "Reuse the exact five-column header, enforce 256 data rows and 512 UTF-16 code units per line, and expose an immutable snapshot.",
+    "D058-A05": "The deliberate completion-service collector returns SUR-B before SUR-A. The actual assertion fails because completion order is not file order.",
+    "D058-A06": "Model no-op, physical-line rejection and submitted results independently. Inject the existing parser and writer; permit one to four workers.",
+    "D058-A07": "After reading the bounded snapshot, submit value-returning callables without any storage side effects. The row cap bounds the number of queued tasks per invocation.",
+    "D058-A08": "Get each future in submission order so the first physical invalid row wins. Preserve an unexpected worker cause as ExecutionException.",
+    "D058-A09": "Cancel unfinished tasks on exit, let the Java 21 executor close, and check caller interruption before the single immutable write. No worker touches storage.",
+    "D058-A10": "Check CRLF and missing final newline, exact and excess byte/row/line limits, invalid UTF-8, read failure and close-time failure using owned streams.",
+    "D058-A11": "Latches make two parsers overlap and SUR-B complete parsing first; verify immutable commands in original order, caller-only publication and terminated workers.",
+    "D058-A12": "Force the later invalid row to report earlier while retaining first physical line precedence. Unexpected worker failure reaches the caller and the pool terminates.",
+    "D058-A13": "Interrupt a separate waiting caller, then verify its interruption, worker exit, and no additional port call.",
+    "D058-A14": "Test header-only and oversize no-write paths, checked failure without retry, successful batch, duplicate rejection and invalid-row rollback of the staged prefix.",
+    "D058-A15": "Add the new test main to the existing clean build so later releases run the concurrency and file boundary checks.",
+    "D058-A16": "The clean build executes 53 mains with 1,759 passing checks, preserving previous tests and adding the new bounded intake suite.",
+    "D058-A17": "The real test demonstrates overlapping workers, reverse parse completion with ordered publication, strict input bounds, resource cleanup and no write for failure.",
+    "D058-A18": "The exact production-only JAR has 220 class entries. A valid manifest publishes two surveys; a late invalid count retains the original order and five images.",
+    "D058-A19": "Trace all M10 criteria to bounded file reading, independent parallel work, error handling and proven cleanup. Local reference only.",
+    "D058-A20": "Reproduce the ordering issue, change worker count, predict line failures and compare file-level rejection, no-op and interrupted processing.",
+    "D058-A21": "M10 is accepted for the local reference; Day 59 begins M11 build and quality automation with the existing package boundary preserved."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1126,6 +1147,7 @@ window.TRANSCRIPT_MENTOR_TE={
     54,
     55,
     56,
-    57
+    57,
+    58
   ]
 };

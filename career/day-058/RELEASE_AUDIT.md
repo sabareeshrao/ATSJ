@@ -1,0 +1,6 @@
+# Day 058 release audit
+- Main baseline 4debfe70f098c109bb0bb0eb0d6ace06e923be31, exact local tree 94a62302defc8366c93aa35fe3378a99bcef47bf. Prior handover, existing partial importer, port, M10 criterion, competency and question registries reviewed.
+- 21 substantive actions, 1091–1111; four original interview questions, two distinct concurrency competencies, eight communications. Existing per-row importer unchanged.
+- Two new production sources; 39 focused assertions and 1,759 total across 53 configured mains; exact 220-class production archive. Intentional completion-order fixture exits 1; focused tests and independent JAR consumer exit 0. Raw evidence retained including exact diagnostics.
+- M10 verified for the finite local reference, M11 remains planned. Per-invocation caps chosen explicitly (64 KiB, 256 rows, 512 UTF-16 code units, 1–4 workers); no global workload cap, malicious/special-file handling, hard deadline, concurrent store access or durable persistence guarantee.
+- Local day navigation and exact-arrival communication/bug status tests, mentor syntax, readability and language tests pass. Original inventory, historical replay, personal assessment and roadmap criteria preserved. Live browser/mobile rendering and Windows/IDE execution not verified.

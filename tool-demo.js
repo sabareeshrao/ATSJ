@@ -38878,6 +38878,444 @@ window.ATSJ_DEMO={
     "day": 57,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D058-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Bounded intake",
+    "path": "career/day-058/01-contract.md",
+    "title": "Specify bounded manifest snapshot and ordered publication",
+    "body": "# ATSJ-058 — Bounded, staged manifest intake\nRead a caller-selected local UTF-8 TSV manifest with the existing five-column grammar. Cap the byte snapshot at 65,536 bytes, data rows at 256, each data line at 512 UTF-16 code units, and parallel parsing at one to four workers per invocation. Reject invalid structure before submitting tasks; no prefix writes. Keep file encounter order and the first invalid physical line even when workers finish differently. Only the calling thread invokes the application write port once, after complete validation and worker cleanup. Distinguish file/encoding errors, typed row rejection, unexpected worker failure, interruption, port rejection and checked write failure. Keep the existing per-row importer unchanged. Limits are local learning-reference policy, not service-wide limits, security isolation, throughput guarantees or timeouts.",
+    "te": "Set explicit local intake limits and separate input, row, worker, interruption and write failures. Keep the old partial importer unchanged.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1091,
+    "day": 58,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D058-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Bounded intake",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java",
+    "title": "Read at most the byte limit plus one and close the owned stream",
+    "body": "/** Snapshot a small UTF-8 TSV manifest before any validation or publication. */\nfinal class BoundedManifestReader {\n    static final int MAX_BYTES = 65_536;\n    static final int MAX_ROWS = 256;\n    static final int MAX_LINE_CHARS = 512;\n\n    static List<String> read(Path path) throws IOException, SurveyInputException {\n        return readOwned(Files.newInputStream(Objects.requireNonNull(path, \"MISSING_MANIFEST_PATH\")));\n    }\n\n    // Takes ownership even on malformed input, oversize input or a read/close failure.\n    static List<String> readOwned(InputStream input) throws IOException, SurveyInputException {\n        final byte[] bytes;\n        try (InputStream owned = input) {\n            bytes = owned.readNBytes(MAX_BYTES + 1);\n            if (bytes.length > MAX_BYTES) throw new SurveyInputException(\"MANIFEST_BYTE_LIMIT\");\n        }",
+    "te": "Read 65,537 bytes at most, rejecting excess actual content instead of trusting a preflight file-size check. Close the owned stream on every exit.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1092,
+    "day": 58,
+    "screen": "IntelliJ IDEA / BoundedManifestReader.java",
+    "questions": []
+  },
+  "D058-A03": {
+    "time": "09:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Bounded intake",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java",
+    "title": "Decode UTF-8 strictly instead of silently replacing malformed bytes",
+    "body": "        String content = StandardCharsets.UTF_8.newDecoder()\n                .onMalformedInput(CodingErrorAction.REPORT)\n                .onUnmappableCharacter(CodingErrorAction.REPORT)\n                .decode(ByteBuffer.wrap(bytes)).toString();",
+    "te": "Use a reporting decoder on the bounded snapshot so a malformed byte sequence cannot become a different survey identifier.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1093,
+    "day": 58,
+    "screen": "IntelliJ IDEA / BoundedManifestReader.java",
+    "questions": []
+  },
+  "D058-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Bounded intake",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java",
+    "title": "Check header and enforce row and line limits",
+    "body": "        try (BufferedReader reader = new BufferedReader(new StringReader(content))) {\n            if (!ManifestImporter.HEADER.equals(reader.readLine()))\n                throw new SurveyInputException(\"INVALID_MANIFEST_HEADER\");\n            List<String> rows = new ArrayList<>();\n            String row;\n            while ((row = reader.readLine()) != null) {\n                if (rows.size() == MAX_ROWS) throw new SurveyInputException(\"MANIFEST_ROW_LIMIT\");\n                if (row.length() > MAX_LINE_CHARS) throw new SurveyInputException(\"MANIFEST_LINE_LIMIT\");\n                rows.add(row);\n            }\n            return List.copyOf(rows);\n        }\n    }\n}",
+    "te": "Reuse the exact five-column header, enforce 256 data rows and 512 UTF-16 code units per line, and expose an immutable snapshot.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1094,
+    "day": 58,
+    "screen": "IntelliJ IDEA / BoundedManifestReader.java",
+    "questions": []
+  },
+  "D058-A05": {
+    "time": "10:20",
+    "app": "Bash",
+    "domain": "Concurrency diagnostics",
+    "path": "career/day-058/setup/CompletionOrderProbe.java",
+    "title": "Reproduce completion-order collection changing encounter order",
+    "body": "import java.util.*;\nimport java.util.concurrent.*;\n\npublic class CompletionOrderProbe {\n    public static void main(String[] args) throws Exception {\n        try (ExecutorService pool = Executors.newFixedThreadPool(2)) {\n            CompletionService<String> ready = new ExecutorCompletionService<>(pool);\n            CountDownLatch release = new CountDownLatch(1);\n            ready.submit(() -> { release.await(); return \"SUR-A\"; });\n            ready.submit(() -> \"SUR-B\");\n            String first;\n            try { first = ready.take().get(); }\n            finally { release.countDown(); }\n            List<String> result = List.of(first, ready.take().get());\n            System.out.println(\"Input order: [SUR-A, SUR-B]\");\n            System.out.println(\"Completion-order collection: \" + result);\n            if (!result.equals(List.of(\"SUR-A\", \"SUR-B\")))\n                throw new AssertionError(\"COMPLETION_ORDER_CHANGED_INPUT_ORDER\");\n        }\n    }\n}",
+    "te": "The deliberate completion-service collector returns SUR-B before SUR-A. The actual assertion fails because completion order is not file order.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-058/setup/run-order-probe.sh\nInput order: [SUR-A, SUR-B]\nCompletion-order collection: [SUR-B, SUR-A]\nException in thread \"main\" java.lang.AssertionError: COMPLETION_ORDER_CHANGED_INPUT_ORDER\n\tat CompletionOrderProbe.main(CompletionOrderProbe.java:18)\nExit code: 1",
+    "verified": true,
+    "step": 1095,
+    "day": 58,
+    "screen": "Bash / CompletionOrderProbe.java",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-058/setup/run-order-probe.sh",
+        "output": "Input order: [SUR-A, SUR-B]\nCompletion-order collection: [SUR-B, SUR-A]\nException in thread \"main\" java.lang.AssertionError: COMPLETION_ORDER_CHANGED_INPUT_ORDER\n\tat CompletionOrderProbe.main(CompletionOrderProbe.java:18)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D058-A06": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Parallel validation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "title": "Define typed file outcomes and capped parser workers",
+    "body": "/** Bounded local file intake: independent workers parse; the caller alone publishes. */\npublic final class ParallelManifestIntake {\n    public sealed interface Outcome permits InvalidRow, NoChanges, Submitted {}\n    public record InvalidRow(int line, String code) implements Outcome {}\n    public record NoChanges() implements Outcome {}\n    public record Submitted(Result result) implements Outcome {\n        public Submitted { Objects.requireNonNull(result, \"MISSING_WRITE_RESULT\"); }\n    }\n\n    @FunctionalInterface\n    interface Parser { AcceptedSurvey parse(String row) throws SurveyInputException; }\n\n    private final SurveyBatchWritePort writer;\n    private final Parser parser;\n    private final int workers;\n\n    public ParallelManifestIntake(SurveyBatchWritePort writer, int workers) {\n        this(writer, workers, ManifestRowParser::parse);\n    }\n\n    ParallelManifestIntake(SurveyBatchWritePort writer, int workers, Parser parser) {\n        if (workers < 1 || workers > 4) throw new IllegalArgumentException(\"INVALID_WORKER_COUNT\");\n        this.writer = Objects.requireNonNull(writer, \"MISSING_BATCH_WRITER\");\n        this.parser = Objects.requireNonNull(parser, \"MISSING_PARSER\");\n        this.workers = workers;\n    }",
+    "te": "Model no-op, physical-line rejection and submitted results independently. Inject the existing parser and writer; permit one to four workers.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1096,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntake.java",
+    "questions": []
+  },
+  "D058-A07": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Parallel validation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "title": "Submit independent parsing tasks to a private fixed pool",
+    "body": "    public Outcome importFile(Path path)\n            throws IOException, SurveyInputException, InterruptedException, ExecutionException, WriteFailure {\n        List<String> rows = BoundedManifestReader.read(path);\n        if (rows.isEmpty()) return new NoChanges();\n        List<Change> commands = new ArrayList<>(rows.size());\n        // This private pool has at most 4 workers and at most 256 submitted tasks per invocation.\n        try (ExecutorService pool = Executors.newFixedThreadPool(workers)) {\n            List<Future<AcceptedSurvey>> pending = new ArrayList<>(rows.size());\n            try {\n                for (String row : rows) pending.add(pool.submit(() -> parser.parse(row)));",
+    "te": "After reading the bounded snapshot, submit value-returning callables without any storage side effects. The row cap bounds the number of queued tasks per invocation.",
+    "qs": [
+      [
+        616,
+        "Runnable.run returns void and cannot declare checked exceptions. Callable.call returns a value and may throw checked exceptions. Each manifest task returns an AcceptedSurvey or throws SurveyInputException, so submit selects Callable and returns a Future<AcceptedSurvey>."
+      ],
+      [
+        708,
+        "ExecutorService manages the execution and lifecycle of submitted tasks. This intake uses newFixedThreadPool with one to four workers; its input snapshot caps submitted tasks at 256. Submit independent tasks, retain futures, get results in file order, cancel unfinished work on failure and close the private executor. Fixed pools normally have an unbounded queue; our invocation-level row cap bounds actual submissions, not global traffic."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1097,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntake.java",
+    "questions": [
+      {
+        "id": 616,
+        "code": "Q0616",
+        "question": "What's the difference between Runnable and Callable?",
+        "answer": "Runnable.run returns void and cannot declare checked exceptions. Callable.call returns a value and may throw checked exceptions. Each manifest task returns an AcceptedSurvey or throws SurveyInputException, so submit selects Callable and returns a Future<AcceptedSurvey>.",
+        "day": 58,
+        "step": 1097,
+        "action": "D058-A07",
+        "status": "introduced",
+        "evidence": "career/day-058/VERIFICATION.md"
+      },
+      {
+        "id": 708,
+        "code": "Q0708",
+        "question": "If someone joins your team newly, how would you explain ExecutorService and how to configure and use it?",
+        "answer": "ExecutorService manages the execution and lifecycle of submitted tasks. This intake uses newFixedThreadPool with one to four workers; its input snapshot caps submitted tasks at 256. Submit independent tasks, retain futures, get results in file order, cancel unfinished work on failure and close the private executor. Fixed pools normally have an unbounded queue; our invocation-level row cap bounds actual submissions, not global traffic.",
+        "day": 58,
+        "step": 1097,
+        "action": "D058-A07",
+        "status": "introduced",
+        "evidence": "career/day-058/VERIFICATION.md"
+      }
+    ]
+  },
+  "D058-A08": {
+    "time": "11:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Parallel validation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "title": "Collect futures in file order and distinguish worker exceptions",
+    "body": "                // Traverse futures in submission order, not completion order.\n                for (int i = 0; i < pending.size(); i++) {\n                    final AcceptedSurvey accepted;\n                    try {\n                        accepted = pending.get(i).get();\n                    } catch (ExecutionException failure) {\n                        if (failure.getCause() instanceof SurveyInputException invalid)\n                            return new InvalidRow(i + 2, invalid.getCode());\n                        throw failure;\n                    }\n                    commands.add(new Change(Operation.INSERT, accepted));\n                }",
+    "te": "Get each future in submission order so the first physical invalid row wins. Preserve an unexpected worker cause as ExecutionException.",
+    "qs": [
+      [
+        710,
+        "execute accepts Runnable and returns no Future. submit accepts Runnable or Callable and returns a Future that can be awaited, cancelled and inspected for task failures through get. Here submit is needed to collect AcceptedSurvey values in file order and distinguish wrapped validation exceptions from unexpected failures."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1098,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntake.java",
+    "questions": [
+      {
+        "id": 710,
+        "code": "Q0710",
+        "question": "What is the difference between submit() and execute() in ExecutorService?",
+        "answer": "execute accepts Runnable and returns no Future. submit accepts Runnable or Callable and returns a Future that can be awaited, cancelled and inspected for task failures through get. Here submit is needed to collect AcceptedSurvey values in file order and distinguish wrapped validation exceptions from unexpected failures.",
+        "day": 58,
+        "step": 1098,
+        "action": "D058-A08",
+        "status": "introduced",
+        "evidence": "career/day-058/VERIFICATION.md"
+      }
+    ]
+  },
+  "D058-A09": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Parallel validation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "title": "Cancel unfinished futures and publish only after executor closure",
+    "body": "            } finally {\n                // Interrupt unfinished work on rejection, failure or caller interruption.\n                // The bounded production parser is finite and side-effect free.\n                for (Future<?> future : pending) if (!future.isDone()) future.cancel(true);\n            }\n        }\n        // close() can restore an interrupt received during shutdown; never publish then.\n        if (Thread.interrupted()) throw new InterruptedException(\"MANIFEST_INTAKE_INTERRUPTED\");\n        return new Submitted(writer.submit(List.copyOf(commands)));\n    }\n}",
+    "te": "Cancel unfinished tasks on exit, let the Java 21 executor close, and check caller interruption before the single immutable write. No worker touches storage.",
+    "qs": [
+      [
+        712,
+        "Keep the Future returned by submit and call cancel(true) to request interruption of an unfinished task. Cancellation is cooperative, not forced termination. In this example a controlled waiting worker exits on interruption, the caller receives InterruptedException and the executor is closed before any storage call. A task that ignores interrupts needs separate design and cannot be assumed to terminate promptly."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1099,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntake.java",
+    "questions": [
+      {
+        "id": 712,
+        "code": "Q0712",
+        "question": "How would you cancel a long-running Callable?",
+        "answer": "Keep the Future returned by submit and call cancel(true) to request interruption of an unfinished task. Cancellation is cooperative, not forced termination. In this example a controlled waiting worker exits on interruption, the caller receives InterruptedException and the executor is closed before any storage call. A task that ignores interrupts needs separate design and cannot be assumed to terminate promptly.",
+        "day": 58,
+        "step": 1099,
+        "action": "D058-A09",
+        "status": "introduced",
+        "evidence": "career/day-058/VERIFICATION.md"
+      }
+    ]
+  },
+  "D058-A10": {
+    "time": "12:30",
+    "app": "IntelliJ IDEA",
+    "domain": "File concurrency verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "title": "Verify exact file limits, strict decoding and close failures",
+    "body": "    private static final String HEADER = ManifestImporter.HEADER + \"\\n\";\n    private static String row(String id, int count) { return id + \"\\t\" + count + \"\\t100\\t30\\t-97\"; }\n    private static byte[] bytes(String s) { return s.getBytes(StandardCharsets.UTF_8); }\n    private static final class Owned extends ByteArrayInputStream {\n        boolean closed;\n        Owned(byte[] bytes) { super(bytes); }\n        @Override public void close() { closed = true; }\n    }\n    private static final class Recorder implements SurveyBatchWritePort {\n        int calls;\n        Thread caller;\n        List<Change> commands;\n        WriteFailure failure;\n        public Result submit(List<Change> changes) throws WriteFailure {\n            calls++; caller = Thread.currentThread(); commands = changes;\n            if (failure != null) throw failure;\n            return new Applied(changes.size(), 0, changes.size());\n        }\n    }\n    private static void reject(Owned input, String code) throws Exception {\n        try { BoundedManifestReader.readOwned(input); throw new AssertionError(code); }\n        catch (SurveyInputException e) { check(code.equals(e.getCode()), code); }\n        check(input.closed, \"rejected stream closed\");\n    }\n    private static void readerChecks() throws Exception {\n        Owned valid = new Owned(bytes(HEADER + row(\"SUR-A\", 2) + \"\\r\\n\" + row(\"SUR-B\", 3)));\n        check(BoundedManifestReader.readOwned(valid).size() == 2, \"CRLF and no final newline\");\n        check(valid.closed, \"successful stream closed\");\n        reject(new Owned(bytes(\"wrong\\n\")), \"INVALID_MANIFEST_HEADER\");\n        reject(new Owned(new byte[BoundedManifestReader.MAX_BYTES + 1]), \"MANIFEST_BYTE_LIMIT\");\n        reject(new Owned(bytes(HEADER + \"x\".repeat(513))), \"MANIFEST_LINE_LIMIT\");\n        reject(new Owned(bytes(HEADER + \"x\\n\".repeat(257))), \"MANIFEST_ROW_LIMIT\");\n        byte[] malformed = Arrays.copyOf(bytes(HEADER), HEADER.length() + 1);\n        malformed[malformed.length - 1] = (byte) 0xc3;\n        Owned badUtf8 = new Owned(malformed);\n        try { BoundedManifestReader.readOwned(badUtf8); throw new AssertionError(\"malformed UTF-8\"); }\n        catch (CharacterCodingException e) { check(badUtf8.closed, \"invalid UTF-8 and closed\"); }\n        String exact = HEADER + \"x\".repeat(512) + \"\\n\" + \"a\\n\".repeat(255);\n        List<String> rows = BoundedManifestReader.readOwned(new Owned(bytes(exact)));\n        check(rows.size() == 256 && rows.getFirst().length() == 512, \"exact row and line limits\");\n        String pad = HEADER + (\"x\".repeat(511) + \"\\n\").repeat(127);\n        String exactBytes = pad + \"x\".repeat(65_536 - pad.length());\n        check(BoundedManifestReader.readOwned(new Owned(bytes(exactBytes))).size() == 128, \"exact byte cap accepted\");\n        InputStream closeBroken = new ByteArrayInputStream(bytes(HEADER)) {\n            @Override public void close() throws IOException { throw new IOException(\"CLOSE_FAILED\"); }\n        };\n        try { BoundedManifestReader.readOwned(closeBroken); throw new AssertionError(\"close error swallowed\"); }\n        catch (IOException e) { check(\"CLOSE_FAILED\".equals(e.getMessage()), \"close failure propagated\"); }\n        AtomicBoolean closed = new AtomicBoolean();\n        InputStream broken = new InputStream() {\n            public int read() throws IOException { throw new IOException(\"READ_FAILED\"); }\n            public void close() { closed.set(true); }\n        };\n        try { BoundedManifestReader.readOwned(broken); throw new AssertionError(\"read error swallowed\"); }\n        catch (IOException e) { check(\"READ_FAILED\".equals(e.getMessage()) && closed.get(), \"read failure propagated and closed\"); }\n    }",
+    "te": "Check CRLF and missing final newline, exact and excess byte/row/line limits, invalid UTF-8, read failure and close-time failure using owned streams.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1100,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntakeTest.java",
+    "questions": []
+  },
+  "D058-A11": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "File concurrency verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "title": "Force two workers to overlap and finish in reverse order",
+    "body": "    private static void put(Path path, String... rows) throws IOException {\n        Files.writeString(path, HEADER + String.join(\"\\n\", rows), StandardCharsets.UTF_8);\n    }\n    private static void waitFor(CountDownLatch latch) {\n        try {\n            if (!latch.await(5, TimeUnit.SECONDS)) throw new AssertionError(\"latch timeout\");\n        } catch (InterruptedException e) {\n            Thread.currentThread().interrupt();\n            throw new AssertionError(\"unexpected interruption\", e);\n        }\n    }\n    private static boolean terminated(Set<Thread> threads) throws InterruptedException {\n        for (Thread thread : threads) thread.join(5_000);\n        return threads.stream().noneMatch(Thread::isAlive);\n    }\n    private static void parallelChecks(Path path, Recorder recorder) throws Exception {\n        CountDownLatch entered = new CountDownLatch(2), secondParsed = new CountDownLatch(1);\n        Set<Thread> threads = ConcurrentHashMap.newKeySet();\n        List<String> completed = Collections.synchronizedList(new ArrayList<>());\n        ParallelManifestIntake.Parser ordered = line -> {\n            threads.add(Thread.currentThread());\n            entered.countDown(); waitFor(entered);\n            if (line.startsWith(\"SUR-A\")) waitFor(secondParsed);\n            AcceptedSurvey accepted = ManifestRowParser.parse(line);\n            completed.add(accepted.getId());\n            if (line.startsWith(\"SUR-B\")) secondParsed.countDown();\n            return accepted;\n        };\n        put(path, row(\"SUR-A\", 1), row(\"SUR-B\", 2));\n        check(new ParallelManifestIntake(recorder, 2, ordered).importFile(path)\n                .equals(new Submitted(new Applied(2, 0, 2))), \"accepted batch\");\n        check(threads.size() == 2 && terminated(threads), \"two concurrent workers terminated\");\n        check(completed.equals(List.of(\"SUR-B\", \"SUR-A\")), \"forced reverse completion\");\n        check(recorder.commands.stream().map(c -> c.survey().getId()).toList().equals(List.of(\"SUR-A\", \"SUR-B\")), \"encounter order retained\");\n        check(recorder.calls == 1 && recorder.caller == Thread.currentThread(), \"one caller-thread write\");\n        try { recorder.commands.clear(); throw new AssertionError(\"mutable commands\"); }\n        catch (UnsupportedOperationException e) { check(true, \"commands immutable\"); }\n",
+    "te": "Latches make two parsers overlap and SUR-B complete parsing first; verify immutable commands in original order, caller-only publication and terminated workers.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1101,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntakeTest.java",
+    "questions": []
+  },
+  "D058-A12": {
+    "time": "13:25",
+    "app": "IntelliJ IDEA",
+    "domain": "File concurrency verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "title": "Verify first rejected line and unexpected worker failure",
+    "body": "        CountDownLatch laterRejected = new CountDownLatch(1);\n        put(path, row(\"SUR-C\", 0), \"bad-columns\");\n        var invalid = new ParallelManifestIntake(recorder, 2, line -> {\n            if (line.startsWith(\"SUR-C\")) waitFor(laterRejected);\n            try { return ManifestRowParser.parse(line); }\n            finally { if (line.equals(\"bad-columns\")) laterRejected.countDown(); }\n        });\n        check(invalid.importFile(path).equals(new InvalidRow(2, \"INVALID_COUNT\")), \"earliest file line wins\");\n        check(recorder.calls == 1, \"no write for invalid rows\");\n\n        Set<Thread> failedThreads = ConcurrentHashMap.newKeySet();\n        RuntimeException bug = new IllegalStateException(\"WORKER_BROKEN\");\n        put(path, row(\"SUR-D\", 1));\n        try {\n            new ParallelManifestIntake(recorder, 2, line -> { failedThreads.add(Thread.currentThread()); throw bug; }).importFile(path);\n            throw new AssertionError(\"worker failure swallowed\");\n        } catch (ExecutionException e) { check(e.getCause() == bug, \"unexpected worker cause retained\"); }\n        check(recorder.calls == 1 && terminated(failedThreads), \"failed worker pool terminated without write\");\n    }",
+    "te": "Force the later invalid row to report earlier while retaining first physical line precedence. Unexpected worker failure reaches the caller and the pool terminates.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1102,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntakeTest.java",
+    "questions": []
+  },
+  "D058-A13": {
+    "time": "13:50",
+    "app": "IntelliJ IDEA",
+    "domain": "File concurrency verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "title": "Interrupt the caller and assert cooperative worker cancellation",
+    "body": "    private static void interruptionChecks(Path path, Recorder recorder) throws Exception {\n        CountDownLatch started = new CountDownLatch(1), stopped = new CountDownLatch(1);\n        AtomicReference<Throwable> outcome = new AtomicReference<>();\n        put(path, row(\"SUR-I\", 1));\n        ParallelManifestIntake intake = new ParallelManifestIntake(recorder, 1, line -> {\n            started.countDown();\n            try { new CountDownLatch(1).await(); throw new AssertionError(\"not cancelled\"); }\n            catch (InterruptedException e) { throw new AssertionError(\"worker cancelled\", e); }\n            finally { stopped.countDown(); }\n        });\n        Thread caller = new Thread(() -> {\n            try { intake.importFile(path); outcome.set(new AssertionError(\"interruption lost\")); }\n            catch (Throwable e) { outcome.set(e); }\n        });\n        caller.start();\n        try { waitFor(started); }\n        finally { caller.interrupt(); caller.join(5_000); }\n        check(!caller.isAlive(), \"interrupted caller terminated\");\n        check(stopped.getCount() == 0, \"pending worker cancelled and awaited\");\n        check(outcome.get() instanceof InterruptedException, \"caller interruption propagated\");\n        check(recorder.calls == 1, \"interruption does not publish\");\n    }",
+    "te": "Interrupt a separate waiting caller, then verify its interruption, worker exit, and no additional port call.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1103,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntakeTest.java",
+    "questions": []
+  },
+  "D058-A14": {
+    "time": "14:15",
+    "app": "IntelliJ IDEA",
+    "domain": "File concurrency verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "title": "Verify bounded intake and real local adapter publication",
+    "body": "    public static void main(String[] args) throws Exception {\n        readerChecks();\n        Path path = Files.createTempFile(\"atsj-bounded-\", \".tsv\");\n        try {\n            Recorder recorder = new Recorder();\n            var intake = new ParallelManifestIntake(recorder, 2);\n            put(path);\n            check(intake.importFile(path).equals(new NoChanges()) && recorder.calls == 0, \"header-only no write\");\n            try { new ParallelManifestIntake(recorder, 5); throw new AssertionError(\"worker cap\"); }\n            catch (IllegalArgumentException e) { check(\"INVALID_WORKER_COUNT\".equals(e.getMessage()), \"worker cap\"); }\n            Files.write(path, new byte[65_537]);\n            try { intake.importFile(path); throw new AssertionError(\"oversized intake\"); }\n            catch (SurveyInputException e) {\n                check(\"MANIFEST_BYTE_LIMIT\".equals(e.getCode()) && recorder.calls == 0, \"file rejection never writes\");\n            }\n            parallelChecks(path, recorder);\n            interruptionChecks(path, recorder);\n            put(path, row(\"SUR-A\", 1));\n            recorder.failure = new WriteFailure(\"WRITE_UNCERTAIN\", new IOException(\"unavailable\"));\n            try { intake.importFile(path); throw new AssertionError(\"port error\"); }\n            catch (WriteFailure e) { check(e == recorder.failure && recorder.calls == 2, \"no retry of checked write failure\"); }\n\n            BatchSurveyStore store = new BatchSurveyStore();\n            var real = new ParallelManifestIntake(new LocalSurveyBatchAdapter(store), 4);\n            put(path, row(\"SUR-A\", 2), row(\"SUR-B\", 3));\n            check(real.importFile(path).equals(new Submitted(new Applied(2, 0, 2))), \"actual local store published\");\n            put(path, row(\"SUR-C\", 7), row(\"SUR-A\", 9));\n            check(real.importFile(path).equals(new Submitted(new Rejected(1, \"SUR-A\", Reason.ALREADY_REGISTERED))), \"duplicate typed rejection\");\n            check(store.snapshot().stream().map(AcceptedSurvey::getId).toList().equals(List.of(\"SUR-A\", \"SUR-B\")), \"no duplicate prefix\");\n            put(path, row(\"SUR-C\", 7), row(\"SUR-D\", 0));\n            check(real.importFile(path).equals(new InvalidRow(3, \"INVALID_COUNT\")), \"late row rejection\");\n            check(store.find(\"SUR-C\") == null, \"no invalid prefix\");\n        } finally { Files.delete(path); }\n        check(!Files.exists(path), \"test file removed\");\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Test header-only and oversize no-write paths, checked failure without retry, successful batch, duplicate rejection and invalid-row rollback of the staged prefix.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1104,
+    "day": 58,
+    "screen": "IntelliJ IDEA / ParallelManifestIntakeTest.java",
+    "questions": []
+  },
+  "D058-A15": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register the file and concurrency tests in the package suite",
+    "body": "# Day 058 — bounded file intake and independent parallel validation.\nPACKAGED_TESTS += com.atsj.survey.service.ParallelManifestIntakeTest",
+    "te": "Add the new test main to the existing clean build so later releases run the concurrency and file boundary checks.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1105,
+    "day": 58,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D058-A16": {
+    "time": "15:00",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-058/setup/package.sh",
+    "title": "Compile and run the full regression inventory",
+    "body": "#!/bin/sh\n# Run from career/project, using compiler and archive modules from OpenJDK 21.\nset -eu\nlog=$(mktemp)\ntrap 'rm -f \"$log\"' EXIT\nif make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' > \"$log\" 2>&1; then\n    status=0\nelse\n    status=$?\nfi\nmkdir -p build/day58\ncp \"$log\" build/day58/regression.log\nif [ \"$status\" -ne 0 ]; then cat \"$log\"; exit \"$status\"; fi\ngrep -E '^Compiling |^All configured test entry points|^Packaged ' \"$log\"\npython3 - \"$log\" <<'PY'\nimport re,sys\ns=open(sys.argv[1]).read()\nsections=re.split(r\"^=== (.+?) ===\\s*$\",s,flags=re.M)\nassert len(sections[1::2]) == len(set(sections[1::2]))\ncounts=[int(x) for x in re.findall(r\"^(\\d+) checks passed$\",s,re.M)]\nassert len(counts)==len(sections[1::2])-1\nprint(f\"Executed mains={len(sections[1::2])}; assertion-reporting mains={len(counts)}; checks={sum(counts)}\")\nPY",
+    "te": "The clean build executes 53 mains with 1,759 passing checks, preserving previous tests and adding the new bounded intake suite.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-058/setup/package.sh\nCompiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759\nExit code: 0",
+    "verified": true,
+    "step": 1106,
+    "day": 58,
+    "screen": "Bash / package.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-058/setup/package.sh",
+        "output": "Compiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D058-A17": {
+    "time": "15:25",
+    "app": "Bash",
+    "domain": "File concurrency verification",
+    "path": "career/day-058/setup/focused.sh",
+    "title": "Execute 39 focused file, ordering and cancellation checks",
+    "body": "#!/bin/sh\nset -eu\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.ParallelManifestIntakeTest",
+    "te": "The real test demonstrates overlapping workers, reverse parse completion with ordered publication, strict input bounds, resource cleanup and no write for failure.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-058/setup/focused.sh\n39 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 1107,
+    "day": 58,
+    "screen": "Bash / focused.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-058/setup/focused.sh",
+        "output": "39 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D058-A18": {
+    "time": "15:50",
+    "app": "Bash",
+    "domain": "File concurrency verification",
+    "path": "career/day-058/setup/FileAcceptance.java",
+    "title": "Execute independent production-JAR file consumer",
+    "body": "import java.nio.file.*;\nimport com.atsj.survey.service.*;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic class FileAcceptance {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"atsj-accept-\", \".tsv\");\n        String head = \"id\\tcount\\tbytes\\tlatitude\\tlongitude\\n\";\n        try {\n            BatchSurveyStore store = new BatchSurveyStore();\n            var intake = new ParallelManifestIntake(new LocalSurveyBatchAdapter(store), 2);\n            Files.writeString(file, head + \"SUR-A\\t2\\t100\\t30\\t-97\\nSUR-B\\t3\\t200\\t30\\t-97\\n\");\n            var accepted = intake.importFile(file);\n            System.out.println(\"Valid manifest: \" + accepted);\n            if (!accepted.toString().equals(\"Submitted[result=Applied[inserted=2, replaced=0, total=2]]\"))\n                throw new AssertionError(\"acceptance\");\n            Files.writeString(file, head + \"SUR-C\\t1\\t100\\t30\\t-97\\nSUR-D\\t0\\t100\\t30\\t-97\\n\");\n            var invalid = intake.importFile(file);\n            System.out.println(\"Invalid manifest: \" + invalid);\n            if (!invalid.equals(new ParallelManifestIntake.InvalidRow(3, \"INVALID_COUNT\")))\n                throw new AssertionError(\"rejection\");\n            var ids = store.snapshot().stream().map(AcceptedSurvey::getId).toList();\n            System.out.println(\"Retained order: \" + ids);\n            System.out.println(\"Retained image count: \" + store.snapshot().stream().mapToInt(AcceptedSurvey::getCount).sum());\n            if (!ids.equals(java.util.List.of(\"SUR-A\", \"SUR-B\")) || store.find(\"SUR-C\") != null)\n                throw new AssertionError(\"prefix leaked\");\n        } finally { Files.delete(file); }\n        System.out.println(\"Temporary manifest removed: \" + !Files.exists(file));\n    }\n}",
+    "te": "The exact production-only JAR has 220 class entries. A valid manifest publishes two surveys; a late invalid count retains the original order and five images.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-058/setup/accept-package.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nValid manifest: Submitted[result=Applied[inserted=2, replaced=0, total=2]]\nInvalid manifest: InvalidRow[line=3, code=INVALID_COUNT]\nRetained order: [SUR-A, SUR-B]\nRetained image count: 5\nTemporary manifest removed: true\nExit code: 0",
+    "verified": true,
+    "step": 1108,
+    "day": 58,
+    "screen": "Bash / FileAcceptance.java",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-058/setup/accept-package.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nValid manifest: Submitted[result=Applied[inserted=2, replaced=0, total=2]]\nInvalid manifest: InvalidRow[line=3, code=INVALID_COUNT]\nRetained order: [SUR-A, SUR-B]\nRetained image count: 5\nTemporary manifest removed: true",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D058-A19": {
+    "time": "16:10",
+    "app": "Workspace",
+    "domain": "Bounded intake",
+    "path": "career/day-058/02-acceptance.md",
+    "title": "Accept M10 using file and concurrency evidence",
+    "body": "# M10 acceptance — file and concurrent processing foundations\n\n| Original criterion | Evidence |\n|---|---|\n| Read representative manifests safely | UTF-8 bounded snapshot, exact byte/row/line boundaries, malformed encoding, invalid header and read/close failure checks; independent JAR consumer reads two-row files. |\n| Demonstrate bounded parallel work | One to four workers, bounded 256-task submission, latch-controlled two-worker overlap and reversed completion; ordered commands remain in physical file order. |\n| Error handling | Earliest invalid row, unexpected worker cause, caller interruption, typed duplicate rejection and original checked port failure; no write on malformed or incomplete input. |\n| Resource cleanup | Owned stream closed on success/rejection/read failure; close failure propagated; private executor shuts down, unfinished futures cancelled, interruption and worker termination demonstrated; temporary file removed. |\n\nM10 accepted for this finite local reference; no benchmark, global concurrency limit, malicious path/special-file policy, hard deadline, concurrent registry safety or durable transaction claim. M11 remains planned.",
+    "te": "Trace all M10 criteria to bounded file reading, independent parallel work, error handling and proven cleanup. Local reference only.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1109,
+    "day": 58,
+    "screen": "Workspace / 02-acceptance.md",
+    "questions": []
+  },
+  "D058-A20": {
+    "time": "16:25",
+    "app": "Workspace",
+    "domain": "Parallel validation",
+    "path": "career/day-058/03-practice.md",
+    "title": "Practice predicting order and interrupting independent work",
+    "body": "# Independent practice\n1. Create a three-row UTF-8 TSV with a late invalid count; predict the physical-line diagnostic and record the number of port calls. Correct the row and check ordered publication.\n2. Change the worker count to one, then four. Explain why the results remain ordered despite changed completion order. Reproduce the deliberate completion-order fixture and repair it using submitted futures.\n3. Construct an input one byte above the cap, and a header-only manifest. Explain why neither can write; distinguish file rejection from a no-op.\n4. Interrupt a caller waiting for a controlled worker. Observe cancellation, cleanup and unchanged write-call count. Explain why cancellation is cooperative, not a hard deadline.",
+    "te": "Reproduce the ordering issue, change worker count, predict line failures and compare file-level rejection, no-op and interrupted processing.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1110,
+    "day": 58,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D058-A21": {
+    "time": "16:45",
+    "app": "Workspace",
+    "domain": "Bounded intake",
+    "path": "career/day-058/04-handover.md",
+    "title": "Hand over M10 and prepare dependency-managed build work",
+    "body": "# Day 058 handover\nM10 local reference verified by bounded UTF-8 intake, independent worker validation and single ordered write port; the historical partial importer remains unchanged. A caller-selected finite local file is assumed; no service-wide workload or persistence guarantee. From Day 59 start M11 dependency-managed reproducible build and quality automation; inventory existing GNU Make and JDK-only tests, select a build tool, preserve exact production/test boundaries and all regression entry points. Keep M11 open until dependency-managed build, unit testing, static checks and setup criteria are demonstrated. Keep the 365-day provisional roadmap and all milestones.",
+    "te": "M10 is accepted for the local reference; Day 59 begins M11 build and quality automation with the existing package boundary preserved.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1111,
+    "day": 58,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

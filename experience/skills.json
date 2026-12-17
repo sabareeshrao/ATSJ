@@ -1190,6 +1190,11 @@
           "day": 56,
           "step": 1065,
           "path": "career/day-056/VERIFICATION.md"
+        },
+        {
+          "day": 58,
+          "step": 1101,
+          "path": "career/day-058/VERIFICATION.md"
         }
       ]
     },
@@ -1380,6 +1385,11 @@
           "day": 43,
           "step": 810,
           "path": "career/day-043/VERIFICATION.md"
+        },
+        {
+          "day": 58,
+          "step": 1100,
+          "path": "career/day-058/VERIFICATION.md"
         }
       ]
     },
@@ -3255,6 +3265,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 58,
+          "step": 1100,
+          "path": "career/day-058/VERIFICATION.md"
         }
       ]
     },
@@ -3765,6 +3780,41 @@
           "day": 57,
           "step": 1086,
           "path": "career/day-057/VERIFICATION.md"
+        },
+        {
+          "day": 58,
+          "step": 1107,
+          "path": "career/day-058/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0168",
+      "day": 58,
+      "category": "Development",
+      "name": "Run bounded independent Callable tasks and preserve order with Future results",
+      "step": 1107,
+      "proof": "Use capped per-invocation task submission and fixed workers, demonstrate overlap and reversed completion while retaining encounter-order results.",
+      "evidence": [
+        {
+          "day": 58,
+          "step": 1107,
+          "path": "career/day-058/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0169",
+      "day": 58,
+      "category": "Development",
+      "name": "Propagate worker failures and manage cooperative cancellation and executor cleanup",
+      "step": 1107,
+      "proof": "Distinguish wrapped domain and unexpected task errors, interrupt unfinished work, await cleanup and verify zero caller-thread publication on interruption.",
+      "evidence": [
+        {
+          "day": 58,
+          "step": 1107,
+          "path": "career/day-058/VERIFICATION.md"
         }
       ]
     }
@@ -4786,6 +4836,27 @@
         "Outlook"
       ],
       "task": "Compile port and intake with domain only; inject recording/failing writer, verify zero/one calls, and explain failure uncertainty."
+    },
+    {
+      "day": 58,
+      "achievement": "Bounded UTF-8 manifest snapshots, independent parallel parsing, ordered Future collection, cancellation and caller-only publication; M10 accepted.",
+      "next": "Day 59 — M11 dependency-managed build and quality automation",
+      "reference": "39 new checks, 1,759 passing assertions, 220 exact production class entries, independent JAR consumer.",
+      "tech": [
+        "Java",
+        "UTF-8",
+        "NIO",
+        "Callable",
+        "ExecutorService",
+        "Future",
+        "CountDownLatch",
+        "Interruption",
+        "GNU Make",
+        "JAR",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Predict physical-line errors and command ordering at different worker counts; reproduce completion-order failure and cancel a controlled caller."
     }
   ],
   "technologies": [

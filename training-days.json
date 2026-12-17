@@ -691,5 +691,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 58,
+    "title": "Bounded manifest intake and independent parallel validation",
+    "start": 1091,
+    "end": 1111,
+    "actions": 21,
+    "questions": 4,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

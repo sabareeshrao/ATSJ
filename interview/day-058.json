@@ -1,0 +1,46 @@
+[
+  {
+    "id": 616,
+    "code": "Q0616",
+    "question": "What's the difference between Runnable and Callable?",
+    "answer": "Runnable.run returns void and cannot declare checked exceptions. Callable.call returns a value and may throw checked exceptions. Each manifest task returns an AcceptedSurvey or throws SurveyInputException, so submit selects Callable and returns a Future<AcceptedSurvey>.",
+    "day": 58,
+    "step": 1097,
+    "action": "D058-A07",
+    "status": "introduced",
+    "evidence": "career/day-058/VERIFICATION.md"
+  },
+  {
+    "id": 708,
+    "code": "Q0708",
+    "question": "If someone joins your team newly, how would you explain ExecutorService and how to configure and use it?",
+    "answer": "ExecutorService manages the execution and lifecycle of submitted tasks. This intake uses newFixedThreadPool with one to four workers; its input snapshot caps submitted tasks at 256. Submit independent tasks, retain futures, get results in file order, cancel unfinished work on failure and close the private executor. Fixed pools normally have an unbounded queue; our invocation-level row cap bounds actual submissions, not global traffic.",
+    "day": 58,
+    "step": 1097,
+    "action": "D058-A07",
+    "status": "introduced",
+    "evidence": "career/day-058/VERIFICATION.md"
+  },
+  {
+    "id": 710,
+    "code": "Q0710",
+    "question": "What is the difference between submit() and execute() in ExecutorService?",
+    "answer": "execute accepts Runnable and returns no Future. submit accepts Runnable or Callable and returns a Future that can be awaited, cancelled and inspected for task failures through get. Here submit is needed to collect AcceptedSurvey values in file order and distinguish wrapped validation exceptions from unexpected failures.",
+    "day": 58,
+    "step": 1098,
+    "action": "D058-A08",
+    "status": "introduced",
+    "evidence": "career/day-058/VERIFICATION.md"
+  },
+  {
+    "id": 712,
+    "code": "Q0712",
+    "question": "How would you cancel a long-running Callable?",
+    "answer": "Keep the Future returned by submit and call cancel(true) to request interruption of an unfinished task. Cancellation is cooperative, not forced termination. In this example a controlled waiting worker exits on interruption, the caller receives InterruptedException and the executor is closed before any storage call. A task that ignores interrupts needs separate design and cannot be assumed to terminate promptly.",
+    "day": 58,
+    "step": 1099,
+    "action": "D058-A09",
+    "status": "introduced",
+    "evidence": "career/day-058/VERIFICATION.md"
+  }
+]

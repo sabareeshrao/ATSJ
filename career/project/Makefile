@@ -170,3 +170,6 @@ PACKAGED_TESTS += com.atsj.survey.service.BatchSurveyStoreTest
 
 # Day 057 — application-owned batch port and real/recording adapter contract regression.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyBatchIntakeTest
+
+# Day 058 — bounded file intake and independent parallel validation.
+PACKAGED_TESTS += com.atsj.survey.service.ParallelManifestIntakeTest

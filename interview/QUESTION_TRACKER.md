@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 291 introduced, 2017 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 295 introduced, 2013 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -588,3 +588,11 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q1116 — Other than avoiding NullPointerException, are there other benefits of Constructor Injection? Is it better for testing? [Step 1078](https://sabareeshrao.github.io/ATSJ/#step=1078&rv=5).
 - Q0810 — In SOLID principles, can you explain Liskov Substitution and Interface Segregation with real examples? [Step 1082](https://sabareeshrao.github.io/ATSJ/#step=1082&rv=5).
 [Day mapping](day-057.json).
+
+## Day 058
+
+- Q0616 — What's the difference between Runnable and Callable? [Step 1097](https://sabareeshrao.github.io/ATSJ/#step=1097&rv=5).
+- Q0708 — If someone joins your team newly, how would you explain ExecutorService and how to configure and use it? [Step 1097](https://sabareeshrao.github.io/ATSJ/#step=1097&rv=5).
+- Q0710 — What is the difference between submit() and execute() in ExecutorService? [Step 1098](https://sabareeshrao.github.io/ATSJ/#step=1098&rv=5).
+- Q0712 — How would you cancel a long-running Callable? [Step 1099](https://sabareeshrao.github.io/ATSJ/#step=1099&rv=5).
+[Day mapping](day-058.json).

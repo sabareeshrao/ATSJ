@@ -1,0 +1,10 @@
+Artifact exists and is nonempty
+com/atsj/survey/cli/ManifestImportDemo.class
+Main-Class: com.atsj.survey.cli.ManifestImportDemo
+Exact production class set: 220
+No extra non-class payload (no Java source or TSV fixture)
+Valid manifest: Submitted[result=Applied[inserted=2, replaced=0, total=2]]
+Invalid manifest: InvalidRow[line=3, code=INVALID_COUNT]
+Retained order: [SUR-A, SUR-B]
+Retained image count: 5
+Temporary manifest removed: true

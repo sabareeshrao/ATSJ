@@ -37156,5 +37156,77 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D058-A05": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-058/setup/run-order-probe.sh"
+    ],
+    [
+      "output",
+      "Input order: [SUR-A, SUR-B]\nCompletion-order collection: [SUR-B, SUR-A]\nException in thread \"main\" java.lang.AssertionError: COMPLETION_ORDER_CHANGED_INPUT_ORDER\n\tat CompletionOrderProbe.main(CompletionOrderProbe.java:18)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D058-A16": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-058/setup/package.sh"
+    ],
+    [
+      "output",
+      "Compiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D058-A17": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-058/setup/focused.sh"
+    ],
+    [
+      "output",
+      "39 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D058-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-058/setup/accept-package.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nValid manifest: Submitted[result=Applied[inserted=2, replaced=0, total=2]]\nInvalid manifest: InvalidRow[line=3, code=INVALID_COUNT]\nRetained order: [SUR-A, SUR-B]\nRetained image count: 5\nTemporary manifest removed: true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

@@ -451,8 +451,24 @@
           "id": "M10",
           "title": "Implement file and concurrent processing foundations",
           "criteria": "Read representative manifests safely; demonstrate bounded parallel work, error handling and resource cleanup.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 58,
+              "step": 1107,
+              "path": "career/day-058/VERIFICATION.md"
+            },
+            {
+              "day": 58,
+              "step": 1108,
+              "path": "career/day-058/VERIFICATION.md"
+            },
+            {
+              "day": 58,
+              "step": 1109,
+              "path": "career/day-058/02-acceptance.md"
+            }
+          ]
         },
         {
           "id": "M11",

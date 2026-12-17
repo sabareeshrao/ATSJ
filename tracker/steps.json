@@ -9808,5 +9808,194 @@
     "day": 57,
     "time": "16:40",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Specify bounded manifest snapshot and ordered publication",
+    "step": 1091,
+    "path": "career/day-058/01-contract.md",
+    "day": 58,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Read at most the byte limit plus one and close the owned stream",
+    "step": 1092,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java",
+    "day": 58,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Decode UTF-8 strictly instead of silently replacing malformed bytes",
+    "step": 1093,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java",
+    "day": 58,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Check header and enforce row and line limits",
+    "step": 1094,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java",
+    "day": 58,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce completion-order collection changing encounter order",
+    "step": 1095,
+    "path": "career/day-058/setup/CompletionOrderProbe.java",
+    "day": 58,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define typed file outcomes and capped parser workers",
+    "step": 1096,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "day": 58,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Submit independent parsing tasks to a private fixed pool",
+    "step": 1097,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "day": 58,
+    "time": "11:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Collect futures in file order and distinguish worker exceptions",
+    "step": 1098,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "day": 58,
+    "time": "11:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Cancel unfinished futures and publish only after executor closure",
+    "step": 1099,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java",
+    "day": 58,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify exact file limits, strict decoding and close failures",
+    "step": 1100,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "day": 58,
+    "time": "12:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Force two workers to overlap and finish in reverse order",
+    "step": 1101,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "day": 58,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify first rejected line and unexpected worker failure",
+    "step": 1102,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "day": 58,
+    "time": "13:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Interrupt the caller and assert cooperative worker cancellation",
+    "step": 1103,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "day": 58,
+    "time": "13:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify bounded intake and real local adapter publication",
+    "step": 1104,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java",
+    "day": 58,
+    "time": "14:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the file and concurrency tests in the package suite",
+    "step": 1105,
+    "path": "career/project/Makefile",
+    "day": 58,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Compile and run the full regression inventory",
+    "step": 1106,
+    "path": "career/day-058/setup/package.sh",
+    "day": 58,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute 39 focused file, ordering and cancellation checks",
+    "step": 1107,
+    "path": "career/day-058/setup/focused.sh",
+    "day": 58,
+    "time": "15:25",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute independent production-JAR file consumer",
+    "step": 1108,
+    "path": "career/day-058/setup/FileAcceptance.java",
+    "day": 58,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Accept M10 using file and concurrency evidence",
+    "step": 1109,
+    "path": "career/day-058/02-acceptance.md",
+    "day": 58,
+    "time": "16:10",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice predicting order and interrupting independent work",
+    "step": 1110,
+    "path": "career/day-058/03-practice.md",
+    "day": 58,
+    "time": "16:25",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over M10 and prepare dependency-managed build work",
+    "step": 1111,
+    "path": "career/day-058/04-handover.md",
+    "day": 58,
+    "time": "16:45",
+    "kind": "action"
   }
 ]

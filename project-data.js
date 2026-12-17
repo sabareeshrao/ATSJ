@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-057",
+  "revision": "atsj-career-058",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -261,7 +261,11 @@ window.DEEPRESEARCH_DATA={
     "Intake diagnostics": "#e5af87",
     "Application intake": "#9ac5eb",
     "Outbound adapter": "#c9b5dc",
-    "Port verification": "#badba0"
+    "Port verification": "#badba0",
+    "Bounded intake": "#80c5b6",
+    "Parallel validation": "#9ac5eb",
+    "File concurrency verification": "#badba0",
+    "Concurrency diagnostics": "#e5af87"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -524,7 +528,11 @@ window.DEEPRESEARCH_DATA={
     "Intake diagnostics": "Premature write reproduction and validation order",
     "Application intake": "Complete domain validation and injected write capability",
     "Outbound adapter": "Translate concrete storage results at the edge",
-    "Port verification": "Recording double, checked failures and adapter substitution"
+    "Port verification": "Recording double, checked failures and adapter substitution",
+    "Bounded intake": "Byte, row, character caps and strict UTF-8",
+    "Parallel validation": "Fixed worker pool and ordered future results",
+    "File concurrency verification": "Latches, cancellation, file and worker cleanup",
+    "Concurrency diagnostics": "Intentional completion-order negative fixture"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -5118,6 +5126,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 057 · 14:40",
           "status": "Development action",
           "lessonId": "D057-A14"
+        },
+        {
+          "start": 174,
+          "end": 175,
+          "name": "Register the file and concurrency tests in the package suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register the file and concurrency tests in the package suite",
+          "anchor": "Day 058 · 14:40",
+          "status": "Development action",
+          "lessonId": "D058-A15"
         }
       ]
     },
@@ -17644,6 +17663,292 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D057-A21"
         }
       ]
+    },
+    "career/day-058/01-contract.md": {
+      "primary": "Bounded intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Specify bounded manifest snapshot and ordered publication",
+          "domain": "Bounded intake",
+          "kind": "declaration",
+          "comment": "Specify bounded manifest snapshot and ordered publication",
+          "anchor": "Day 058 · 09:00",
+          "status": "Development action",
+          "lessonId": "D058-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java": {
+      "primary": "Bounded intake",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 17,
+          "end": 33,
+          "name": "Read at most the byte limit plus one and close the owned stream",
+          "domain": "Bounded intake",
+          "kind": "declaration",
+          "comment": "Read at most the byte limit plus one and close the owned stream",
+          "anchor": "Day 058 · 09:20",
+          "status": "Development action",
+          "lessonId": "D058-A02"
+        },
+        {
+          "start": 34,
+          "end": 37,
+          "name": "Decode UTF-8 strictly instead of silently replacing malformed bytes",
+          "domain": "Bounded intake",
+          "kind": "declaration",
+          "comment": "Decode UTF-8 strictly instead of silently replacing malformed bytes",
+          "anchor": "Day 058 · 09:40",
+          "status": "Development action",
+          "lessonId": "D058-A03"
+        },
+        {
+          "start": 39,
+          "end": 52,
+          "name": "Check header and enforce row and line limits",
+          "domain": "Bounded intake",
+          "kind": "declaration",
+          "comment": "Check header and enforce row and line limits",
+          "anchor": "Day 058 · 10:00",
+          "status": "Development action",
+          "lessonId": "D058-A04"
+        }
+      ]
+    },
+    "career/day-058/setup/CompletionOrderProbe.java": {
+      "primary": "Concurrency diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Reproduce completion-order collection changing encounter order",
+          "domain": "Concurrency diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce completion-order collection changing encounter order",
+          "anchor": "Day 058 · 10:20",
+          "status": "Development action",
+          "lessonId": "D058-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java": {
+      "primary": "Parallel validation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 19,
+          "end": 44,
+          "name": "Define typed file outcomes and capped parser workers",
+          "domain": "Parallel validation",
+          "kind": "declaration",
+          "comment": "Define typed file outcomes and capped parser workers",
+          "anchor": "Day 058 · 10:45",
+          "status": "Development action",
+          "lessonId": "D058-A06"
+        },
+        {
+          "start": 46,
+          "end": 55,
+          "name": "Submit independent parsing tasks to a private fixed pool",
+          "domain": "Parallel validation",
+          "kind": "declaration",
+          "comment": "Submit independent parsing tasks to a private fixed pool",
+          "anchor": "Day 058 · 11:10",
+          "status": "Development action",
+          "lessonId": "D058-A07"
+        },
+        {
+          "start": 56,
+          "end": 67,
+          "name": "Collect futures in file order and distinguish worker exceptions",
+          "domain": "Parallel validation",
+          "kind": "declaration",
+          "comment": "Collect futures in file order and distinguish worker exceptions",
+          "anchor": "Day 058 · 11:35",
+          "status": "Development action",
+          "lessonId": "D058-A08"
+        },
+        {
+          "start": 68,
+          "end": 78,
+          "name": "Cancel unfinished futures and publish only after executor closure",
+          "domain": "Parallel validation",
+          "kind": "declaration",
+          "comment": "Cancel unfinished futures and publish only after executor closure",
+          "anchor": "Day 058 · 12:00",
+          "status": "Development action",
+          "lessonId": "D058-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java": {
+      "primary": "File concurrency verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 20,
+          "end": 75,
+          "name": "Verify exact file limits, strict decoding and close failures",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Verify exact file limits, strict decoding and close failures",
+          "anchor": "Day 058 · 12:30",
+          "status": "Development action",
+          "lessonId": "D058-A10"
+        },
+        {
+          "start": 77,
+          "end": 114,
+          "name": "Force two workers to overlap and finish in reverse order",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Force two workers to overlap and finish in reverse order",
+          "anchor": "Day 058 · 13:00",
+          "status": "Development action",
+          "lessonId": "D058-A11"
+        },
+        {
+          "start": 115,
+          "end": 133,
+          "name": "Verify first rejected line and unexpected worker failure",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Verify first rejected line and unexpected worker failure",
+          "anchor": "Day 058 · 13:25",
+          "status": "Development action",
+          "lessonId": "D058-A12"
+        },
+        {
+          "start": 135,
+          "end": 156,
+          "name": "Interrupt the caller and assert cooperative worker cancellation",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Interrupt the caller and assert cooperative worker cancellation",
+          "anchor": "Day 058 · 13:50",
+          "status": "Development action",
+          "lessonId": "D058-A13"
+        },
+        {
+          "start": 158,
+          "end": 194,
+          "name": "Verify bounded intake and real local adapter publication",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Verify bounded intake and real local adapter publication",
+          "anchor": "Day 058 · 14:15",
+          "status": "Development action",
+          "lessonId": "D058-A14"
+        }
+      ]
+    },
+    "career/day-058/setup/package.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Compile and run the full regression inventory",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Compile and run the full regression inventory",
+          "anchor": "Day 058 · 15:00",
+          "status": "Development action",
+          "lessonId": "D058-A16"
+        }
+      ]
+    },
+    "career/day-058/setup/focused.sh": {
+      "primary": "File concurrency verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute 39 focused file, ordering and cancellation checks",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Execute 39 focused file, ordering and cancellation checks",
+          "anchor": "Day 058 · 15:25",
+          "status": "Development action",
+          "lessonId": "D058-A17"
+        }
+      ]
+    },
+    "career/day-058/setup/FileAcceptance.java": {
+      "primary": "File concurrency verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Execute independent production-JAR file consumer",
+          "domain": "File concurrency verification",
+          "kind": "declaration",
+          "comment": "Execute independent production-JAR file consumer",
+          "anchor": "Day 058 · 15:50",
+          "status": "Development action",
+          "lessonId": "D058-A18"
+        }
+      ]
+    },
+    "career/day-058/02-acceptance.md": {
+      "primary": "Bounded intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Accept M10 using file and concurrency evidence",
+          "domain": "Bounded intake",
+          "kind": "declaration",
+          "comment": "Accept M10 using file and concurrency evidence",
+          "anchor": "Day 058 · 16:10",
+          "status": "Development action",
+          "lessonId": "D058-A19"
+        }
+      ]
+    },
+    "career/day-058/03-practice.md": {
+      "primary": "Parallel validation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice predicting order and interrupting independent work",
+          "domain": "Parallel validation",
+          "kind": "declaration",
+          "comment": "Practice predicting order and interrupting independent work",
+          "anchor": "Day 058 · 16:25",
+          "status": "Development action",
+          "lessonId": "D058-A20"
+        }
+      ]
+    },
+    "career/day-058/04-handover.md": {
+      "primary": "Bounded intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Hand over M10 and prepare dependency-managed build work",
+          "domain": "Bounded intake",
+          "kind": "declaration",
+          "comment": "Hand over M10 and prepare dependency-managed build work",
+          "anchor": "Day 058 · 16:45",
+          "status": "Development action",
+          "lessonId": "D058-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -18234,6 +18539,16 @@ window.DEEPRESEARCH_DATA={
         "Application intake",
         "Outbound adapter",
         "Port verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 058",
+      [
+        "Bounded intake",
+        "Parallel validation",
+        "File concurrency verification",
+        "Concurrency diagnostics",
         "Build integration"
       ]
     ]
@@ -19612,6 +19927,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-057/02-acceptance.md#L1-L9",
         "career/day-057/03-practice.md#L1-L6",
         "career/day-057/04-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 058 · Bounded manifest intake and independent parallel validation",
+      "ids": [
+        "career/day-058/01-contract.md#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L17-L33",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L34-L37",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L39-L52",
+        "career/day-058/setup/CompletionOrderProbe.java#L1-L21",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L19-L44",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L46-L55",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L56-L67",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L68-L78",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L20-L75",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L77-L114",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L115-L133",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L135-L156",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L158-L194",
+        "career/project/Makefile#L174-L175",
+        "career/day-058/setup/package.sh#L1-L23",
+        "career/day-058/setup/focused.sh#L1-L3",
+        "career/day-058/setup/FileAcceptance.java#L1-L30",
+        "career/day-058/02-acceptance.md#L1-L10",
+        "career/day-058/03-practice.md#L1-L5",
+        "career/day-058/04-handover.md#L1-L2"
       ]
     }
   ],
@@ -27238,6 +27579,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-057/03-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-058/01-contract.md#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/04-handover.md#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L17-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/01-contract.md#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L34-L37",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L17-L33"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L39-L52",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L34-L37"
+    },
+    {
+      "to": "career/day-058/setup/CompletionOrderProbe.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L39-L52"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L19-L44",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/setup/CompletionOrderProbe.java#L1-L21"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L46-L55",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L19-L44"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L56-L67",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L46-L55"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L68-L78",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L56-L67"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L20-L75",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L68-L78"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L77-L114",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L20-L75"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L115-L133",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L77-L114"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L135-L156",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L115-L133"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L158-L194",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L135-L156"
+    },
+    {
+      "to": "career/project/Makefile#L174-L175",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L158-L194"
+    },
+    {
+      "to": "career/day-058/setup/package.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L174-L175"
+    },
+    {
+      "to": "career/day-058/setup/focused.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/setup/package.sh#L1-L23"
+    },
+    {
+      "to": "career/day-058/setup/FileAcceptance.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/setup/focused.sh#L1-L3"
+    },
+    {
+      "to": "career/day-058/02-acceptance.md#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/setup/FileAcceptance.java#L1-L30"
+    },
+    {
+      "to": "career/day-058/03-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/02-acceptance.md#L1-L10"
+    },
+    {
+      "to": "career/day-058/04-handover.md#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/03-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -28330,7 +28818,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-057/setup/PortAcceptance.java#L1-L32",
     "career/day-057/02-acceptance.md#L1-L9",
     "career/day-057/03-practice.md#L1-L6",
-    "career/day-057/04-handover.md#L1-L4"
+    "career/day-057/04-handover.md#L1-L4",
+    "career/day-058/01-contract.md#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L17-L33",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L34-L37",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L39-L52",
+    "career/day-058/setup/CompletionOrderProbe.java#L1-L21",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L19-L44",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L46-L55",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L56-L67",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L68-L78",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L20-L75",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L77-L114",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L115-L133",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L135-L156",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L158-L194",
+    "career/project/Makefile#L174-L175",
+    "career/day-058/setup/package.sh#L1-L23",
+    "career/day-058/setup/focused.sh#L1-L3",
+    "career/day-058/setup/FileAcceptance.java#L1-L30",
+    "career/day-058/02-acceptance.md#L1-L10",
+    "career/day-058/03-practice.md#L1-L5",
+    "career/day-058/04-handover.md#L1-L2"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -28565,9 +29074,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 853,
-    "blocks": 1090,
-    "steps": 1090,
+    "files": 864,
+    "blocks": 1111,
+    "steps": 1111,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -34020,6 +34529,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 057 · Hand over M09 and prepare bounded file-processing work",
       "startStep": 1090,
       "id": "career/day-057/04-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 058 · Specify bounded manifest snapshot and ordered publication",
+      "startStep": 1091,
+      "id": "career/day-058/01-contract.md#L1-L2"
+    },
+    {
+      "title": "Day 058 · Read at most the byte limit plus one and close the owned stream",
+      "startStep": 1092,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L17-L33"
+    },
+    {
+      "title": "Day 058 · Decode UTF-8 strictly instead of silently replacing malformed bytes",
+      "startStep": 1093,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L34-L37"
+    },
+    {
+      "title": "Day 058 · Check header and enforce row and line limits",
+      "startStep": 1094,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BoundedManifestReader.java#L39-L52"
+    },
+    {
+      "title": "Day 058 · Reproduce completion-order collection changing encounter order",
+      "startStep": 1095,
+      "id": "career/day-058/setup/CompletionOrderProbe.java#L1-L21"
+    },
+    {
+      "title": "Day 058 · Define typed file outcomes and capped parser workers",
+      "startStep": 1096,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L19-L44"
+    },
+    {
+      "title": "Day 058 · Submit independent parsing tasks to a private fixed pool",
+      "startStep": 1097,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L46-L55"
+    },
+    {
+      "title": "Day 058 · Collect futures in file order and distinguish worker exceptions",
+      "startStep": 1098,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L56-L67"
+    },
+    {
+      "title": "Day 058 · Cancel unfinished futures and publish only after executor closure",
+      "startStep": 1099,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java#L68-L78"
+    },
+    {
+      "title": "Day 058 · Verify exact file limits, strict decoding and close failures",
+      "startStep": 1100,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L20-L75"
+    },
+    {
+      "title": "Day 058 · Force two workers to overlap and finish in reverse order",
+      "startStep": 1101,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L77-L114"
+    },
+    {
+      "title": "Day 058 · Verify first rejected line and unexpected worker failure",
+      "startStep": 1102,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L115-L133"
+    },
+    {
+      "title": "Day 058 · Interrupt the caller and assert cooperative worker cancellation",
+      "startStep": 1103,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L135-L156"
+    },
+    {
+      "title": "Day 058 · Verify bounded intake and real local adapter publication",
+      "startStep": 1104,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ParallelManifestIntakeTest.java#L158-L194"
+    },
+    {
+      "title": "Day 058 · Register the file and concurrency tests in the package suite",
+      "startStep": 1105,
+      "id": "career/project/Makefile#L174-L175"
+    },
+    {
+      "title": "Day 058 · Compile and run the full regression inventory",
+      "startStep": 1106,
+      "id": "career/day-058/setup/package.sh#L1-L23"
+    },
+    {
+      "title": "Day 058 · Execute 39 focused file, ordering and cancellation checks",
+      "startStep": 1107,
+      "id": "career/day-058/setup/focused.sh#L1-L3"
+    },
+    {
+      "title": "Day 058 · Execute independent production-JAR file consumer",
+      "startStep": 1108,
+      "id": "career/day-058/setup/FileAcceptance.java#L1-L30"
+    },
+    {
+      "title": "Day 058 · Accept M10 using file and concurrency evidence",
+      "startStep": 1109,
+      "id": "career/day-058/02-acceptance.md#L1-L10"
+    },
+    {
+      "title": "Day 058 · Practice predicting order and interrupting independent work",
+      "startStep": 1110,
+      "id": "career/day-058/03-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 058 · Hand over M10 and prepare dependency-managed build work",
+      "startStep": 1111,
+      "id": "career/day-058/04-handover.md#L1-L2"
     }
   ]
 };
