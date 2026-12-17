@@ -1,0 +1,4 @@
+# Day 056 handover — Advanced Java
+M08 collection registry criteria are verified through original single-operation tests, 36 new focused mixed-batch assertions, a full suite of 1,682 checks and the external production JAR consumer. The old SurveyRegistry and SurveyStore APIs remain unchanged.
+The private staged delegate solves local all-or-nothing behavior only with a single owner; it copies existing registrations before applying distinct commands. It is not a concurrency or durable transaction guarantee.
+Day 57: begin M09 dependency inversion and test doubles — separate the coordinated intake use case from the concrete collection adapter, establish a narrow batch capability port and verify alternative adapter behavior using a recording/failing test double. Do not reimplement M08 or mark M09 verified before full criteria are demonstrated.

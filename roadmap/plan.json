@@ -410,8 +410,19 @@
           "id": "M08",
           "title": "Build collection-based registries",
           "criteria": "Register, find and update survey objects by stable ID; define duplicate handling and ordering.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 56,
+              "step": 1065,
+              "path": "career/day-056/VERIFICATION.md"
+            },
+            {
+              "day": 56,
+              "step": 1067,
+              "path": "career/day-056/02-acceptance.md"
+            }
+          ]
         },
         {
           "id": "M09",

@@ -1,0 +1,24 @@
+[
+  {
+    "id": 363,
+    "code": "Q0363",
+    "question": "What's the average lookup time in LinkedHashMap?",
+    "answer": "Expected average lookup by key is O(1) when hash distribution is suitable, like HashMap; LinkedHashMap also maintains a linked encounter-order structure. The registry uses exact String keys for this reason. The batch copies n existing registrations and stages k commands, so expected whole-batch cost is O(n+k), not O(1); no benchmark or collision bound is claimed.",
+    "day": 56,
+    "step": 1056,
+    "action": "D056-A04",
+    "status": "introduced",
+    "evidence": "career/day-056/VERIFICATION.md"
+  },
+  {
+    "id": 338,
+    "code": "Q0338",
+    "question": "In Collections, how does HashSet ensure that there are no duplicates?",
+    "answer": "HashSet uses hashing and equality to identify existing elements. add returns false when an equal element is already in the set. The staged registry uses HashSet<String> of stable IDs rather than AcceptedSurvey values so changed metadata cannot conceal two commands targeting the same exact ID. String IDs are immutable and case-sensitive; hash collisions alone do not make unequal keys duplicates.",
+    "day": 56,
+    "step": 1058,
+    "action": "D056-A06",
+    "status": "introduced",
+    "evidence": "career/day-056/VERIFICATION.md"
+  }
+]

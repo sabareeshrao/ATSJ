@@ -665,5 +665,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 56,
+    "title": "Mixed stable-ID registry batch and ordered all-or-nothing publication",
+    "start": 1053,
+    "end": 1069,
+    "actions": 17,
+    "questions": 2,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

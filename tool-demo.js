@@ -38121,6 +38121,348 @@ window.ATSJ_DEMO={
     "day": 55,
     "screen": "Workspace / 05-handover.md",
     "questions": []
+  },
+  "D056-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Registry batch contract",
+    "path": "career/day-056/01-contract.md",
+    "title": "Define the mixed registry batch contract",
+    "body": "# ATSJ-056 — Mixed registry batch with stable identity and ordered publication\nM08 requires register, find and update by stable ID plus explicit duplicate and ordering contracts. The existing SurveyRegistry already provides these single-item guarantees; reuse it rather than rebuild its collection logic.\nNew feature: a privately owned registry adapter applies an ordered batch of distinct INSERT and REPLACE commands as a single local state transition. INSERT requires absence; REPLACE requires presence. Within one batch, a repeated exact ID is rejected regardless of operation. An empty batch is a no-op, null list is an invalid argument, null element is a typed rejection. First rejection records zero-based command index, ID when known and reason; no accepted prefix is published.\nRetain first-registration order (replacements do not move existing IDs; insertions append in command order). Immutable AcceptedSurvey objects and independent snapshots provide stable retained references. Copy/stage then swap under single-thread ownership; O(n+k) expected work and extra memory. No concurrent or database transaction guarantee.",
+    "te": "Reuse the existing stable-ID registry and add a mixed insert/replace batch with explicit duplicate, order and rejection rules under single-owner scope.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1053,
+    "day": 56,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D056-A02": {
+    "time": "09:20",
+    "app": "Bash",
+    "domain": "Registry batch diagnostics",
+    "path": "career/day-056/setup/NaiveBatchProbe.java",
+    "title": "Reproduce partial publication from naive per-item registration",
+    "body": "import com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.SurveyRegistry;\nimport java.util.List;\n\npublic class NaiveBatchProbe {\n    private static AcceptedSurvey survey(String id) {\n        return AcceptedSurvey.from(new SurveyRecord(id, 1, 10L, 0, 0));\n    }\n\n    public static void main(String[] args) {\n        SurveyRegistry registry = new SurveyRegistry();\n        registry.register(survey(\"SUR-BASE\"));\n        var before = registry.snapshot();\n        for (var item : List.of(survey(\"SUR-NEW\"), survey(\"SUR-BASE\"))) {\n            if (!registry.register(item)) {\n                System.out.println(\"DUPLICATE \" + item.getId());\n                break;\n            }\n        }\n        System.out.println(\"before=\" + before.stream().map(AcceptedSurvey::getId).toList());\n        System.out.println(\"after=\" + registry.snapshot().stream().map(AcceptedSurvey::getId).toList());\n        if (!registry.snapshot().equals(before)) {\n            throw new AssertionError(\"BATCH_PREFIX_PUBLISHED\");\n        }\n    }\n}",
+    "te": "The first insert is still visible after the second command is rejected as a duplicate. The single-item API is correct, but a naive caller violates the intended batch contract.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-056/setup/run-naive.sh\nDUPLICATE SUR-BASE\nbefore=[SUR-BASE]\nafter=[SUR-BASE, SUR-NEW]\nException in thread \"main\" java.lang.AssertionError: BATCH_PREFIX_PUBLISHED\n\tat NaiveBatchProbe.main(NaiveBatchProbe.java:24)\nExit code: 1",
+    "verified": true,
+    "step": 1054,
+    "day": 56,
+    "screen": "Bash / NaiveBatchProbe.java",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-056/setup/run-naive.sh",
+        "output": "DUPLICATE SUR-BASE\nbefore=[SUR-BASE]\nafter=[SUR-BASE, SUR-NEW]\nException in thread \"main\" java.lang.AssertionError: BATCH_PREFIX_PUBLISHED\n\tat NaiveBatchProbe.main(NaiveBatchProbe.java:24)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D056-A03": {
+    "time": "09:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "title": "Model explicit operations and typed batch results",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport java.util.ArrayList;\nimport java.util.HashSet;\nimport java.util.List;\nimport java.util.Objects;\nimport java.util.Set;\n\n/** Local single-owner adapter; not a concurrent store or a database transaction. */\npublic final class BatchSurveyStore implements SurveyStore {\n    public enum Operation { INSERT, REPLACE }\n\n    public record Change(Operation operation, AcceptedSurvey survey) {\n        public Change {\n            Objects.requireNonNull(operation, \"MISSING_OPERATION\");\n            Objects.requireNonNull(survey, \"MISSING_ACCEPTED_SURVEY\");\n        }\n    }\n\n    public enum Reason { NULL_CHANGE, REPEATED_BATCH_ID, ALREADY_REGISTERED, NOT_REGISTERED }\n\n    public sealed interface Result permits Applied, Rejected {}\n    public record Applied(int inserted, int replaced, int total) implements Result {}\n    public record Rejected(int index, String id, Reason reason) implements Result {}",
+    "te": "Use an operation enum, validated immutable change records and a sealed result to distinguish successful counts from precise indexed rejections.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1055,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStore.java",
+    "questions": []
+  },
+  "D056-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "title": "Delegate existing SurveyStore operations without changing their contract",
+    "body": "    // The mutable delegate is private, never shared with callers.\n    private SurveyRegistry current = new SurveyRegistry();\n\n    @Override public boolean register(AcceptedSurvey survey) { return current.register(survey); }\n    @Override public boolean update(AcceptedSurvey replacement) { return current.update(replacement); }\n    @Override public AcceptedSurvey find(String id) { return current.find(id); }\n    @Override public int size() { return current.size(); }\n    @Override public List<AcceptedSurvey> snapshot() { return current.snapshot(); }",
+    "te": "The adapter privately owns the existing SurveyRegistry and delegates single-key register, find, update and snapshot behavior. LinkedHashMap provides expected fast lookup and insertion order.",
+    "qs": [
+      [
+        363,
+        "Expected average lookup by key is O(1) when hash distribution is suitable, like HashMap; LinkedHashMap also maintains a linked encounter-order structure. The registry uses exact String keys for this reason. The batch copies n existing registrations and stages k commands, so expected whole-batch cost is O(n+k), not O(1); no benchmark or collision bound is claimed."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1056,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStore.java",
+    "questions": [
+      {
+        "id": 363,
+        "code": "Q0363",
+        "question": "What's the average lookup time in LinkedHashMap?",
+        "answer": "Expected average lookup by key is O(1) when hash distribution is suitable, like HashMap; LinkedHashMap also maintains a linked encounter-order structure. The registry uses exact String keys for this reason. The batch copies n existing registrations and stages k commands, so expected whole-batch cost is O(n+k), not O(1); no benchmark or collision bound is claimed.",
+        "day": 56,
+        "step": 1056,
+        "action": "D056-A04",
+        "status": "introduced",
+        "evidence": "career/day-056/VERIFICATION.md"
+      }
+    ]
+  },
+  "D056-A05": {
+    "time": "10:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "title": "Capture caller commands and stage a private registry copy",
+    "body": "    public Result apply(List<Change> changes) {\n        if (changes == null) throw new IllegalArgumentException(\"MISSING_CHANGES\");\n        // A private list allows a null element to become a typed rejection.\n        List<Change> commands = new ArrayList<>(changes);\n        if (commands.isEmpty()) return new Applied(0, 0, current.size());\n\n        SurveyRegistry staged = new SurveyRegistry();\n        for (AcceptedSurvey existing : current.snapshot()) {\n            if (!staged.register(existing)) throw new IllegalStateException(\"BROKEN_SNAPSHOT_ID\");\n        }",
+    "te": "Copy the command list, treat empty input as a no-op and reconstruct a staged registry from the private current snapshot without mutating accepted state.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1057,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStore.java",
+    "questions": []
+  },
+  "D056-A06": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "title": "Reject repeated exact IDs and dispatch insert or replacement",
+    "body": "        Set<String> seen = new HashSet<>();\n        int inserted = 0;\n        int replaced = 0;\n        for (int i = 0; i < commands.size(); i++) {\n            Change command = commands.get(i);\n            if (command == null) return new Rejected(i, null, Reason.NULL_CHANGE);\n            AcceptedSurvey survey = command.survey();\n            String id = survey.getId();\n            if (!seen.add(id)) return new Rejected(i, id, Reason.REPEATED_BATCH_ID);\n            switch (command.operation()) {\n                case INSERT -> {\n                    if (!staged.register(survey)) return new Rejected(i, id, Reason.ALREADY_REGISTERED);\n                    inserted++;\n                }\n                case REPLACE -> {\n                    if (!staged.update(survey)) return new Rejected(i, id, Reason.NOT_REGISTERED);\n                    replaced++;\n                }\n            }\n        }",
+    "te": "A HashSet of exact String IDs refuses repeated commands even when values differ; each operation delegates its insert-only or update-only rule to the staged registry.",
+    "qs": [
+      [
+        338,
+        "HashSet uses hashing and equality to identify existing elements. add returns false when an equal element is already in the set. The staged registry uses HashSet<String> of stable IDs rather than AcceptedSurvey values so changed metadata cannot conceal two commands targeting the same exact ID. String IDs are immutable and case-sensitive; hash collisions alone do not make unequal keys duplicates."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1058,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStore.java",
+    "questions": [
+      {
+        "id": 338,
+        "code": "Q0338",
+        "question": "In Collections, how does HashSet ensure that there are no duplicates?",
+        "answer": "HashSet uses hashing and equality to identify existing elements. add returns false when an equal element is already in the set. The staged registry uses HashSet<String> of stable IDs rather than AcceptedSurvey values so changed metadata cannot conceal two commands targeting the same exact ID. String IDs are immutable and case-sensitive; hash collisions alone do not make unequal keys duplicates.",
+        "day": 56,
+        "step": 1058,
+        "action": "D056-A06",
+        "status": "introduced",
+        "evidence": "career/day-056/VERIFICATION.md"
+      }
+    ]
+  },
+  "D056-A07": {
+    "time": "11:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "title": "Publish the staged delegate only after all commands pass",
+    "body": "        // Publish only after every command succeeded against the staged delegate.\n        current = staged;\n        return new Applied(inserted, replaced, current.size());\n    }\n}",
+    "te": "Only the final assignment makes the staged registry visible; a rejection returns before that assignment. The single-owner scope is explicit, not a concurrent or durable transaction.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1059,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStore.java",
+    "questions": []
+  },
+  "D056-A08": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java",
+    "title": "Test original interface compatibility and ordered mixed success",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.BatchSurveyStore.*;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\n\npublic class BatchSurveyStoreTest {\n    private static int passed;\n    private static void check(boolean condition, String label) {\n        if (!condition) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n    private static AcceptedSurvey survey(String id, int count) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, 10L * count, 0, 0));\n    }\n    private static Change insert(AcceptedSurvey survey) { return new Change(Operation.INSERT, survey); }\n    private static Change replace(AcceptedSurvey survey) { return new Change(Operation.REPLACE, survey); }\n\n    public static void main(String[] args) {\n        BatchSurveyStore store = new BatchSurveyStore();\n        SurveyStore single = store;\n        var a = survey(\"SUR-B\", 1);\n        var b = survey(\"SUR-A\", 2);\n        check(single.register(a), \"first ID registered through original interface\");\n        check(single.register(b), \"second ID registered through original interface\");\n        check(!single.register(survey(new String(\"SUR-B\"), 99)), \"duplicate registration retains original\");\n        check(single.find(new String(\"SUR-B\")) == a, \"exact ID value lookup\");\n        check(single.find(\"sur-b\") == null, \"case-sensitive missing ID\");\n        check(!single.update(survey(\"SUR-MISSING\", 9)), \"single update does not insert\");\n\n        List<AcceptedSurvey> before = store.snapshot();\n        var updated = survey(new String(\"SUR-B\"), 3);\n        var c = survey(\"SUR-C\", 4);\n        var d = survey(\"SUR-D\", 5);\n        List<Change> changes = new ArrayList<>(List.of(insert(c), replace(updated), insert(d)));\n        check(store.apply(changes).equals(new Applied(2, 1, 4)), \"typed mixed batch counts\");\n        changes.clear();\n        check(store.size() == 4, \"caller list independent after publication\");\n        check(store.snapshot().equals(List.of(updated, b, c, d)), \"first-registration order and input-order appends\");\n        check(store.find(\"SUR-B\") == updated, \"replacement keeps exact identity\");\n        check(before.equals(List.of(a, b)), \"retained snapshot keeps prior values\");\n        check(before.getFirst() == a, \"old value identity preserved\");\n        try { store.snapshot().clear(); throw new AssertionError(\"mutable snapshot\"); }\n        catch (UnsupportedOperationException expected) { check(true, \"published snapshot unmodifiable\"); }\n        check(store.apply(List.of()).equals(new Applied(0, 0, 4)), \"empty batch no-op\");",
+    "te": "Assert stable ID lookup, duplicate refusal, case sensitivity, exact mixed counts, immutable snapshots and first-registration ordering after replacement and append.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1060,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D056-A09": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java",
+    "title": "Test rejection paths and unchanged accepted state",
+    "body": "        var published = store.snapshot();\n        var e = survey(\"SUR-E\", 6);\n        check(store.apply(List.of(insert(e), insert(a))).equals(\n                new Rejected(1, \"SUR-B\", Reason.ALREADY_REGISTERED)), \"late existing duplicate typed rejection\");\n        check(store.snapshot().equals(published) && store.find(\"SUR-E\") == null, \"existing duplicate discards staged prefix\");\n        check(store.apply(List.of(replace(a), replace(survey(\"SUR-MISS\", 7)))).equals(\n                new Rejected(1, \"SUR-MISS\", Reason.NOT_REGISTERED)), \"missing replacement typed rejection\");\n        check(store.find(\"SUR-B\") == updated && store.snapshot().equals(published), \"missing replacement discards previous replacement\");\n        check(store.apply(List.of(insert(e), replace(survey(new String(\"SUR-E\"), 8)))).equals(\n                new Rejected(1, \"SUR-E\", Reason.REPEATED_BATCH_ID)), \"same ID rejected across different commands\");\n        check(store.snapshot().equals(published), \"repeated ID does not publish staged insert\");\n        check(store.apply(List.of(replace(a), replace(updated))).equals(\n                new Rejected(1, \"SUR-B\", Reason.REPEATED_BATCH_ID)), \"duplicate replacement ID rejected\");\n        check(store.find(\"SUR-B\") == updated, \"repeated replacement retains current version\");\n        check(store.apply(Arrays.asList(insert(e), null)).equals(\n                new Rejected(1, null, Reason.NULL_CHANGE)), \"null element typed rejection at exact index\");\n        check(store.snapshot().equals(published), \"null element discards prefix\");\n        try { store.apply(null); throw new AssertionError(\"null accepted\"); }\n        catch (IllegalArgumentException ex) { check(\"MISSING_CHANGES\".equals(ex.getMessage()), \"null list rejected explicitly\"); }\n        try { new Change(null, a); throw new AssertionError(\"null operation accepted\"); }\n        catch (NullPointerException ex) { check(\"MISSING_OPERATION\".equals(ex.getMessage()), \"null operation rejected\"); }\n        try { new Change(Operation.INSERT, null); throw new AssertionError(\"null survey accepted\"); }\n        catch (NullPointerException ex) { check(\"MISSING_ACCEPTED_SURVEY\".equals(ex.getMessage()), \"null survey rejected\"); }",
+    "te": "Move valid commands ahead of duplicate, missing replacement, repeated ID and null element conflicts to verify every staged prefix is discarded.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1061,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D056-A10": {
+    "time": "13:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Registry batch verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java",
+    "title": "Verify case variants, legacy updates and inventory consumer parity",
+    "body": "        var lower = survey(\"sur-b\", 6);\n        check(store.apply(List.of(insert(lower))).equals(new Applied(1, 0, 5)), \"case variant remains distinct exact ID\");\n        check(store.find(\"sur-b\") == lower && store.find(\"SUR-B\") == updated, \"case variant does not replace original\");\n        check(store.snapshot().equals(List.of(updated, b, c, d, lower)), \"ordered case variant appended\");\n        check(single.update(a), \"legacy single update delegates after batch publication\");\n        check(store.snapshot().equals(List.of(a, b, c, d, lower)), \"legacy update preserves order after batch\");\n        check(store.apply(List.of(replace(updated))).equals(new Applied(0, 1, 5)), \"replacement only batch\");\n        check(store.snapshot().equals(List.of(updated, b, c, d, lower)), \"replacement only keeps registration order\");\n        check(new BatchSurveyStore().size() == 0, \"separate owner separate state\");\n\n        String report = SurveyInventoryTextReport.render(single.snapshot(), ignored -> true);\n        String expected = \"\"\"\n                INVENTORY REPORT\n                row id=\"SUR-B\" images=3 bytes=30\n                row id=\"SUR-A\" images=2 bytes=20\n                row id=\"SUR-C\" images=4 bytes=40\n                row id=\"SUR-D\" images=5 bytes=50\n                row id=\"sur-b\" images=6 bytes=60\n                TOTAL surveys=5 images=20 bytes=200\n                \"\"\";\n        check(report.equals(expected), \"existing inventory renderer consumes exact ordered accepted snapshot\");\n        System.out.print(report);\n        System.out.println(passed + \" checks passed\");\n    }\n}",
+    "te": "Check exact case variants, replacement-only batches, independent owners and the existing inventory renderer against a separately specified complete report.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1062,
+    "day": 56,
+    "screen": "IntelliJ IDEA / BatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D056-A11": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register the new regression main in the existing suite",
+    "body": "# Day 056 — mixed stable-ID registry batch and ordered publication regression.\nPACKAGED_TESTS += com.atsj.survey.service.BatchSurveyStoreTest",
+    "te": "Append the focused test to the configured package gate so future builds run it alongside all prior regressions.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1063,
+    "day": 56,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D056-A12": {
+    "time": "14:30",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-056/setup/package.sh",
+    "title": "Build clean package and run all configured regressions",
+    "body": "#!/bin/sh\n# Run from career/project, using compiler and archive modules from OpenJDK 21.\nset -eu\nlog=$(mktemp)\ntrap 'rm -f \"$log\"' EXIT\nif make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main' > \"$log\" 2>&1; then\n    status=0\nelse\n    status=$?\nfi\nmkdir -p build/day56\ncp \"$log\" build/day56/regression.log\nif [ \"$status\" -ne 0 ]; then cat \"$log\"; exit \"$status\"; fi\ngrep -E '^Compiling |^All configured test entry points|^Packaged ' \"$log\"\npython3 - \"$log\" <<'PY'\nimport re,sys\ns=open(sys.argv[1]).read()\nsections=re.split(r\"^=== (.+?) ===\\s*$\",s,flags=re.M)\nassert len(sections[1::2]) == len(set(sections[1::2]))\ncounts=[int(x) for x in re.findall(r\"^(\\d+) checks passed$\",s,re.M)]\nassert len(counts)==len(sections[1::2])-1\nprint(f\"Executed mains={len(sections[1::2])}; assertion-reporting mains={len(counts)}; checks={sum(counts)}\")\nPY",
+    "te": "All 51 configured mains complete and 1,682 checks pass. The new Java source compiles alongside existing tests and the archive is produced only after success.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-056/setup/package.sh\nCompiling 120 packaged production sources\nCompiling 43 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=51; assertion-reporting mains=50; checks=1682\nExit code: 0",
+    "verified": true,
+    "step": 1064,
+    "day": 56,
+    "screen": "Bash / package.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-056/setup/package.sh",
+        "output": "Compiling 120 packaged production sources\nCompiling 43 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=51; assertion-reporting mains=50; checks=1682",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D056-A13": {
+    "time": "15:00",
+    "app": "Bash",
+    "domain": "Registry batch verification",
+    "path": "career/day-056/setup/focused.sh",
+    "title": "Execute focused mixed-registry checks and close prefix defect",
+    "body": "#!/bin/sh\n# Run from career/project, after package.sh has completed.\nset -eu\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.BatchSurveyStoreTest",
+    "te": "All 36 focused assertions pass, including late duplicate rejection with an unchanged snapshot and exact inventory order and totals. This closes the deliberate naive-loop failure.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-056/setup/focused.sh\nPASS first ID registered through original interface\nPASS second ID registered through original interface\nPASS duplicate registration retains original\nPASS exact ID value lookup\nPASS case-sensitive missing ID\nPASS single update does not insert\nPASS typed mixed batch counts\nPASS caller list independent after publication\nPASS first-registration order and input-order appends\nPASS replacement keeps exact identity\nPASS retained snapshot keeps prior values\nPASS old value identity preserved\nPASS published snapshot unmodifiable\nPASS empty batch no-op\nPASS late existing duplicate typed rejection\nPASS existing duplicate discards staged prefix\nPASS missing replacement typed rejection\nPASS missing replacement discards previous replacement\nPASS same ID rejected across different commands\nPASS repeated ID does not publish staged insert\nPASS duplicate replacement ID rejected\nPASS repeated replacement retains current version\nPASS null element typed rejection at exact index\nPASS null element discards prefix\nPASS null list rejected explicitly\nPASS null operation rejected\nPASS null survey rejected\nPASS case variant remains distinct exact ID\nPASS case variant does not replace original\nPASS ordered case variant appended\nPASS legacy single update delegates after batch publication\nPASS legacy update preserves order after batch\nPASS replacement only batch\nPASS replacement only keeps registration order\nPASS separate owner separate state\nPASS existing inventory renderer consumes exact ordered accepted snapshot\nINVENTORY REPORT\nrow id=\"SUR-B\" images=3 bytes=30\nrow id=\"SUR-A\" images=2 bytes=20\nrow id=\"SUR-C\" images=4 bytes=40\nrow id=\"SUR-D\" images=5 bytes=50\nrow id=\"sur-b\" images=6 bytes=60\nTOTAL surveys=5 images=20 bytes=200\n36 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 1065,
+    "day": 56,
+    "screen": "Bash / focused.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-056/setup/focused.sh",
+        "output": "PASS first ID registered through original interface\nPASS second ID registered through original interface\nPASS duplicate registration retains original\nPASS exact ID value lookup\nPASS case-sensitive missing ID\nPASS single update does not insert\nPASS typed mixed batch counts\nPASS caller list independent after publication\nPASS first-registration order and input-order appends\nPASS replacement keeps exact identity\nPASS retained snapshot keeps prior values\nPASS old value identity preserved\nPASS published snapshot unmodifiable\nPASS empty batch no-op\nPASS late existing duplicate typed rejection\nPASS existing duplicate discards staged prefix\nPASS missing replacement typed rejection\nPASS missing replacement discards previous replacement\nPASS same ID rejected across different commands\nPASS repeated ID does not publish staged insert\nPASS duplicate replacement ID rejected\nPASS repeated replacement retains current version\nPASS null element typed rejection at exact index\nPASS null element discards prefix\nPASS null list rejected explicitly\nPASS null operation rejected\nPASS null survey rejected\nPASS case variant remains distinct exact ID\nPASS case variant does not replace original\nPASS ordered case variant appended\nPASS legacy single update delegates after batch publication\nPASS legacy update preserves order after batch\nPASS replacement only batch\nPASS replacement only keeps registration order\nPASS separate owner separate state\nPASS existing inventory renderer consumes exact ordered accepted snapshot\nINVENTORY REPORT\nrow id=\"SUR-B\" images=3 bytes=30\nrow id=\"SUR-A\" images=2 bytes=20\nrow id=\"SUR-C\" images=4 bytes=40\nrow id=\"SUR-D\" images=5 bytes=50\nrow id=\"sur-b\" images=6 bytes=60\nTOTAL surveys=5 images=20 bytes=200\n36 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D056-A14": {
+    "time": "15:30",
+    "app": "Bash",
+    "domain": "Registry batch verification",
+    "path": "career/day-056/setup/BatchRegistryAcceptance.java",
+    "title": "Verify packaged consumer uses accepted registry state only",
+    "body": "import com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.BatchSurveyStore;\nimport com.atsj.survey.service.BatchSurveyStore.*;\nimport com.atsj.survey.service.SurveyInventoryTextReport;\nimport com.atsj.survey.service.SurveyStore;\nimport java.util.List;\n\npublic class BatchRegistryAcceptance {\n    private static AcceptedSurvey survey(String id, int count) {\n        return AcceptedSurvey.from(new SurveyRecord(id, count, count * 10L, 0, 0));\n    }\n    public static void main(String[] args) {\n        BatchSurveyStore batch = new BatchSurveyStore();\n        SurveyStore store = batch;\n        store.register(survey(\"SUR-101\", 2));\n        store.register(survey(\"SUR-100\", 4));\n        var after = batch.apply(List.of(new Change(Operation.REPLACE, survey(\"SUR-101\", 3)),\n                new Change(Operation.INSERT, survey(\"SUR-102\", 5))));\n        if (!after.equals(new Applied(1, 1, 3))) throw new AssertionError(after);\n        System.out.println(after);\n        var snapshot = store.snapshot();\n        var rejected = batch.apply(List.of(new Change(Operation.REPLACE, survey(\"SUR-100\", 7)),\n                new Change(Operation.INSERT, survey(\"SUR-101\", 8))));\n        if (!rejected.equals(new Rejected(1, \"SUR-101\", Reason.ALREADY_REGISTERED))\n                || !store.snapshot().equals(snapshot)) throw new AssertionError(rejected);\n        System.out.println(rejected);\n        System.out.print(SurveyInventoryTextReport.render(store.snapshot(), s -> true));\n        System.out.println(\"PACKAGED_REGISTRY_ACCEPTED\");\n    }\n}",
+    "te": "The production JAR contains exactly 197 class entries. A separate consumer applies a mixed batch, rejects a late duplicate without changing accepted state, and renders three surveys with 12 images.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-056/setup/accept-package.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 197\nNo extra non-class payload (no Java source or TSV fixture)\nApplied[inserted=1, replaced=1, total=3]\nRejected[index=1, id=SUR-101, reason=ALREADY_REGISTERED]\nINVENTORY REPORT\nrow id=\"SUR-101\" images=3 bytes=30\nrow id=\"SUR-100\" images=4 bytes=40\nrow id=\"SUR-102\" images=5 bytes=50\nTOTAL surveys=3 images=12 bytes=120\nPACKAGED_REGISTRY_ACCEPTED\nExit code: 0",
+    "verified": true,
+    "step": 1066,
+    "day": 56,
+    "screen": "Bash / BatchRegistryAcceptance.java",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-056/setup/accept-package.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 197\nNo extra non-class payload (no Java source or TSV fixture)\nApplied[inserted=1, replaced=1, total=3]\nRejected[index=1, id=SUR-101, reason=ALREADY_REGISTERED]\nINVENTORY REPORT\nrow id=\"SUR-101\" images=3 bytes=30\nrow id=\"SUR-100\" images=4 bytes=40\nrow id=\"SUR-102\" images=5 bytes=50\nTOTAL surveys=3 images=12 bytes=120\nPACKAGED_REGISTRY_ACCEPTED",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D056-A15": {
+    "time": "16:00",
+    "app": "Workspace",
+    "domain": "Registry batch contract",
+    "path": "career/day-056/02-acceptance.md",
+    "title": "Accept M08 against actual collection registry criteria",
+    "body": "# M08 collection-based registry acceptance\n| Original criterion | Actual scope and evidence |\n|---|---|\n| Register by stable ID | Original SurveyRegistryTest and BatchSurveyStoreTest confirm insert-only behavior, exact-value ID lookup, independent store instances and mixed insert results. |\n| Find by stable ID | Test distinguishes equal String values from object identity and case-sensitive variants. |\n| Update by stable ID | SurveyUpdateEqualityTest and mixed replacement tests confirm replace-only behavior, existing references, missing-ID rejection and old snapshot retention. |\n| Define duplicate handling | A naive single-call loop publishes a prefix before a late duplicate. The corrected stage/swap adapter returns a typed first rejection and leaves the previous state intact, including repeated IDs across different operation types. |\n| Define ordering | Existing insertion-order contract is retained; replacements keep their position and new IDs append in command order. Tests compare exact lists and rendered inventory text. |\n| Packaged evidence | Full suite: 51 mains, 1,682 assertions; 36 new focused checks, exact production-only archive of 197 class entries; external packaged consumer confirms apply/reject and exact report totals. |\nM08 is accepted for the local single-owner collection adapter. This is not a database transaction or concurrency guarantee; M09 must define port/adapter boundaries and substitutable test doubles. M10 and M11 remain planned.",
+    "te": "Map every original stable-ID, duplicate, update and ordering criterion to executed evidence; M09 through M11 remain outstanding.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1067,
+    "day": 56,
+    "screen": "Workspace / 02-acceptance.md",
+    "questions": []
+  },
+  "D056-A16": {
+    "time": "16:15",
+    "app": "Workspace",
+    "domain": "Registry batch contract",
+    "path": "career/day-056/03-practice.md",
+    "title": "Practice independent staged publication and collection reasoning",
+    "body": "# Independent practice\n- Predict the naive loop's before/after snapshots on a late duplicate, then run the negative fixture. Explain why the original insert-only contract behaved correctly per call but not as a batch.\n- Use a mixed INSERT/REPLACE list to register two surveys and replace one earlier ID. Predict the counts, exact insertion order and old snapshot identity before running a small test.\n- Insert the same String ID with a different survey value; then try a missing replacement after a valid insert. Demonstrate both rejections with unchanged state.\n- Explain why HashSet<String> is used for membership, LinkedHashMap preserves insertion order inside the registry, and the full stage/swap operation costs O(n+k) expected work and extra memory. Do not claim concurrent atomicity.\n- Explain how you would test an alternate adapter against SurveyStore without changing a domain consumer. Independently reproduce the packaged report and compare exact totals.",
+    "te": "Predict and verify a rejected prefix, mixed batch result, case sensitivity, retained snapshot and expected linear staging cost without asserting concurrent atomicity.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1068,
+    "day": 56,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D056-A17": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Registry batch contract",
+    "path": "career/day-056/04-handover.md",
+    "title": "Hand over M08 accepted registry and next adapter boundary",
+    "body": "# Day 056 handover — Advanced Java\nM08 collection registry criteria are verified through original single-operation tests, 36 new focused mixed-batch assertions, a full suite of 1,682 checks and the external production JAR consumer. The old SurveyRegistry and SurveyStore APIs remain unchanged.\nThe private staged delegate solves local all-or-nothing behavior only with a single owner; it copies existing registrations before applying distinct commands. It is not a concurrency or durable transaction guarantee.\nDay 57: begin M09 dependency inversion and test doubles — separate the coordinated intake use case from the concrete collection adapter, establish a narrow batch capability port and verify alternative adapter behavior using a recording/failing test double. Do not reimplement M08 or mark M09 verified before full criteria are demonstrated.",
+    "te": "The M08 local reference is accepted with its existing API and staged batch feature. Day 57 begins the M09 port and test-double work.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1069,
+    "day": 56,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

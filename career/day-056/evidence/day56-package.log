@@ -1,0 +1,6 @@
+Compiling 120 packaged production sources
+Compiling 43 packaged test sources
+Compiling 45 historical sources
+All configured test entry points completed successfully.
+Packaged build/dist/atsj-manifest.jar
+Executed mains=51; assertion-reporting mains=50; checks=1682

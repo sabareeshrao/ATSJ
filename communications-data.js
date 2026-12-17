@@ -5335,6 +5335,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "P01 local reference accepted, 286 project files identified and residual risks recorded; M08 through M11 remain open for dedicated work.",
       "to": "Engineering team",
       "relatedAction": "Accept local Core Java phase and hand off Day 56"
+    },
+    {
+      "id": "COM-441",
+      "day": 56,
+      "step": 1053,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-056",
+      "body": "Start M08 with the existing registry. Keep old single-item contracts and add ordered mixed batch behavior; do not duplicate the registry.",
+      "to": "Engineering team",
+      "relatedAction": "Define the mixed registry batch contract"
+    },
+    {
+      "id": "COM-442",
+      "day": 56,
+      "step": 1053,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Mixed change rules",
+      "body": "A late duplicate or missing update must reject the entire local batch. First-registration order and exact stable IDs are retained. No database or concurrency guarantee.",
+      "to": "Engineering team",
+      "relatedAction": "Define the mixed registry batch contract"
+    },
+    {
+      "id": "COM-443",
+      "day": 56,
+      "step": 1054,
+      "time": "09:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Naive batch prefix failure reproduced",
+      "body": "The intentional naive loop registers SUR-NEW before the duplicate SUR-BASE. The prior snapshot is not restored; the batch contract fails with BATCH_PREFIX_PUBLISHED.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce partial publication from naive per-item registration"
+    },
+    {
+      "id": "COM-444",
+      "day": 56,
+      "step": 1059,
+      "time": "11:30",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Staged adapter review",
+      "body": "Reuse the current registry as a private staged delegate and publish once at the end; reject repeated command IDs even across different operations.",
+      "to": "Engineering team",
+      "relatedAction": "Publish the staged delegate only after all commands pass"
+    },
+    {
+      "id": "COM-445",
+      "day": 56,
+      "step": 1064,
+      "time": "14:30",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Package regression results",
+      "body": "The clean build completed 51 test mains and 1,682 passing checks. Archive packaging succeeded.",
+      "to": "Engineering team",
+      "relatedAction": "Build clean package and run all configured regressions"
+    },
+    {
+      "id": "COM-446",
+      "day": 56,
+      "step": 1065,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Prefix defect corrected",
+      "body": "All 36 focused checks passed, including missing replacement, repeated ID, null command and late duplicate with unchanged state.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused mixed-registry checks and close prefix defect"
+    },
+    {
+      "id": "COM-447",
+      "day": 56,
+      "step": 1066,
+      "time": "15:30",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Packaged consumer accepted",
+      "body": "The separate JAR consumer reports three surveys and 12 images, with the rejected update/insert batch leaving the accepted snapshot unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Verify packaged consumer uses accepted registry state only"
+    },
+    {
+      "id": "COM-448",
+      "day": 56,
+      "step": 1069,
+      "time": "16:30",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 056 M08 handover",
+      "body": "M08 accepted for the local reference only. Begin M09 narrow capability port and test doubles on Day 57; M10 and M11 remain open.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over M08 accepted registry and next adapter boundary"
     }
   ],
   "defects": [
@@ -5833,6 +5929,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1045,
       "verifiedAt": 1047,
       "proof": "Initial gate exits 1: cat: career/project/build/day55-gate/operator-summary.log: No such file or directory. Corrected evidence retention exits 0; formal gate then exits 0 with all seven criteria and source identity verified."
+    },
+    {
+      "id": "BUG-056-A",
+      "title": "Naive mixed registry batch publishes accepted prefix before duplicate rejection",
+      "day": 56,
+      "opened": 1054,
+      "verifiedAt": 1065,
+      "proof": "Intentional naive-loop probe exits 1 BATCH_PREFIX_PUBLISHED: before=[SUR-BASE], after=[SUR-BASE, SUR-NEW]. Staged adapter focused tests exit 0 with 36 checks; existing duplicate discards staged prefix and leaves accepted snapshot unchanged."
     }
   ]
 };

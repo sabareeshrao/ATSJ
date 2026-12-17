@@ -1,0 +1,44 @@
+PASS first ID registered through original interface
+PASS second ID registered through original interface
+PASS duplicate registration retains original
+PASS exact ID value lookup
+PASS case-sensitive missing ID
+PASS single update does not insert
+PASS typed mixed batch counts
+PASS caller list independent after publication
+PASS first-registration order and input-order appends
+PASS replacement keeps exact identity
+PASS retained snapshot keeps prior values
+PASS old value identity preserved
+PASS published snapshot unmodifiable
+PASS empty batch no-op
+PASS late existing duplicate typed rejection
+PASS existing duplicate discards staged prefix
+PASS missing replacement typed rejection
+PASS missing replacement discards previous replacement
+PASS same ID rejected across different commands
+PASS repeated ID does not publish staged insert
+PASS duplicate replacement ID rejected
+PASS repeated replacement retains current version
+PASS null element typed rejection at exact index
+PASS null element discards prefix
+PASS null list rejected explicitly
+PASS null operation rejected
+PASS null survey rejected
+PASS case variant remains distinct exact ID
+PASS case variant does not replace original
+PASS ordered case variant appended
+PASS legacy single update delegates after batch publication
+PASS legacy update preserves order after batch
+PASS replacement only batch
+PASS replacement only keeps registration order
+PASS separate owner separate state
+PASS existing inventory renderer consumes exact ordered accepted snapshot
+INVENTORY REPORT
+row id="SUR-B" images=3 bytes=30
+row id="SUR-A" images=2 bytes=20
+row id="SUR-C" images=4 bytes=40
+row id="SUR-D" images=5 bytes=50
+row id="sur-b" images=6 bytes=60
+TOTAL surveys=5 images=20 bytes=200
+36 checks passed

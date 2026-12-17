@@ -8414,5 +8414,141 @@
     "path": "career/day-055/05-handover.md",
     "day": 55,
     "time": "16:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the mixed registry batch contract",
+    "step": 1053,
+    "path": "career/day-056/01-contract.md",
+    "day": 56,
+    "time": "09:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce partial publication from naive per-item registration",
+    "step": 1054,
+    "path": "career/day-056/setup/NaiveBatchProbe.java",
+    "day": 56,
+    "time": "09:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Model explicit operations and typed batch results",
+    "step": 1055,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "day": 56,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Delegate existing SurveyStore operations without changing their contract",
+    "step": 1056,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "day": 56,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Capture caller commands and stage a private registry copy",
+    "step": 1057,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "day": 56,
+    "time": "10:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Reject repeated exact IDs and dispatch insert or replacement",
+    "step": 1058,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "day": 56,
+    "time": "11:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Publish the staged delegate only after all commands pass",
+    "step": 1059,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java",
+    "day": 56,
+    "time": "11:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test original interface compatibility and ordered mixed success",
+    "step": 1060,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java",
+    "day": 56,
+    "time": "12:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test rejection paths and unchanged accepted state",
+    "step": 1061,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java",
+    "day": 56,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify case variants, legacy updates and inventory consumer parity",
+    "step": 1062,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java",
+    "day": 56,
+    "time": "13:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the new regression main in the existing suite",
+    "step": 1063,
+    "path": "career/project/Makefile",
+    "day": 56,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Build clean package and run all configured regressions",
+    "step": 1064,
+    "path": "career/day-056/setup/package.sh",
+    "day": 56,
+    "time": "14:30"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused mixed-registry checks and close prefix defect",
+    "step": 1065,
+    "path": "career/day-056/setup/focused.sh",
+    "day": 56,
+    "time": "15:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged consumer uses accepted registry state only",
+    "step": 1066,
+    "path": "career/day-056/setup/BatchRegistryAcceptance.java",
+    "day": 56,
+    "time": "15:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Accept M08 against actual collection registry criteria",
+    "step": 1067,
+    "path": "career/day-056/02-acceptance.md",
+    "day": 56,
+    "time": "16:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice independent staged publication and collection reasoning",
+    "step": 1068,
+    "path": "career/day-056/03-practice.md",
+    "day": 56,
+    "time": "16:15"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over M08 accepted registry and next adapter boundary",
+    "step": 1069,
+    "path": "career/day-056/04-handover.md",
+    "day": 56,
+    "time": "16:30"
   }
 ]

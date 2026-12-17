@@ -46,7 +46,7 @@ Compress calendar allocation, not acceptance criteria: integrate related changes
 
 ### P02 — Advanced Java and software design
 
-- [ ] **M08 Build collection-based registries** — Register, find and update survey objects by stable ID; define duplicate handling and ordering.
+- [x] **M08 Build collection-based registries** — Register, find and update survey objects by stable ID; define duplicate handling and ordering. [Day 56, step 1065](https://sabareeshrao.github.io/ATSJ/#step=1065&rv=5) ([evidence](career/day-056/VERIFICATION.md)): existing single-key contracts retained; mixed ordered batch staged and published only on success, 36 focused checks and independent packaged consumer. [Acceptance matrix](career/day-056/02-acceptance.md). Local single-owner scope; no database/concurrency guarantee.
 - [ ] **M09 Separate domain and infrastructure** — Use interfaces, dependency inversion and appropriate patterns; unit tests run against test doubles.
 - [ ] **M10 Implement file and concurrent processing foundations** — Read representative manifests safely; demonstrate bounded parallel work, error handling and resource cleanup.
 - [ ] **M11 Establish build and quality automation** — Repeatable dependency-managed build, unit tests, static checks and documented local setup.

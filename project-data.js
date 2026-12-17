@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-055",
+  "revision": "atsj-career-056",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -252,7 +252,11 @@ window.DEEPRESEARCH_DATA={
     "Phase acceptance": "#84c1b5",
     "Handover diagnostics": "#e0ab8b",
     "Phase baseline": "#9ec5eb",
-    "Phase handover": "#b7d99e"
+    "Phase handover": "#b7d99e",
+    "Registry batch contract": "#80c5b6",
+    "Registry batch diagnostics": "#e5af87",
+    "Registry batch implementation": "#9ac5eb",
+    "Registry batch verification": "#badba0"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -506,7 +510,11 @@ window.DEEPRESEARCH_DATA={
     "Phase acceptance": "Formal milestone evidence and prerequisite decision",
     "Handover diagnostics": "Fault reproduction, caller-directory isolation and evidence retention",
     "Phase baseline": "Canonical source identity and fail-closed baseline verification",
-    "Phase handover": "Residual risks and next-phase prerequisite ownership"
+    "Phase handover": "Residual risks and next-phase prerequisite ownership",
+    "Registry batch contract": "Stable ID, ordered updates and scope of local atomic publication",
+    "Registry batch diagnostics": "Naive-loop partial state and staged correction",
+    "Registry batch implementation": "Private delegate and typed mixed command outcomes",
+    "Registry batch verification": "Ordered snapshot, rejection isolation and packaged consumer"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -5078,6 +5086,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 053 · 15:40",
           "status": "Development action",
           "lessonId": "D053-A18"
+        },
+        {
+          "start": 168,
+          "end": 169,
+          "name": "Register the new regression main in the existing suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register the new regression main in the existing suite",
+          "anchor": "Day 056 · 14:00",
+          "status": "Development action",
+          "lessonId": "D056-A11"
         }
       ]
     },
@@ -17070,6 +17089,242 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D055-A16"
         }
       ]
+    },
+    "career/day-056/01-contract.md": {
+      "primary": "Registry batch contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Define the mixed registry batch contract",
+          "domain": "Registry batch contract",
+          "kind": "declaration",
+          "comment": "Define the mixed registry batch contract",
+          "anchor": "Day 056 · 09:00",
+          "status": "Development action",
+          "lessonId": "D056-A01"
+        }
+      ]
+    },
+    "career/day-056/setup/NaiveBatchProbe.java": {
+      "primary": "Registry batch diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Reproduce partial publication from naive per-item registration",
+          "domain": "Registry batch diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce partial publication from naive per-item registration",
+          "anchor": "Day 056 · 09:20",
+          "status": "Development action",
+          "lessonId": "D056-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java": {
+      "primary": "Registry batch implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 25,
+          "name": "Model explicit operations and typed batch results",
+          "domain": "Registry batch implementation",
+          "kind": "declaration",
+          "comment": "Model explicit operations and typed batch results",
+          "anchor": "Day 056 · 09:40",
+          "status": "Development action",
+          "lessonId": "D056-A03"
+        },
+        {
+          "start": 27,
+          "end": 34,
+          "name": "Delegate existing SurveyStore operations without changing their contract",
+          "domain": "Registry batch implementation",
+          "kind": "declaration",
+          "comment": "Delegate existing SurveyStore operations without changing their contract",
+          "anchor": "Day 056 · 10:00",
+          "status": "Development action",
+          "lessonId": "D056-A04"
+        },
+        {
+          "start": 36,
+          "end": 45,
+          "name": "Capture caller commands and stage a private registry copy",
+          "domain": "Registry batch implementation",
+          "kind": "declaration",
+          "comment": "Capture caller commands and stage a private registry copy",
+          "anchor": "Day 056 · 10:30",
+          "status": "Development action",
+          "lessonId": "D056-A05"
+        },
+        {
+          "start": 47,
+          "end": 66,
+          "name": "Reject repeated exact IDs and dispatch insert or replacement",
+          "domain": "Registry batch implementation",
+          "kind": "declaration",
+          "comment": "Reject repeated exact IDs and dispatch insert or replacement",
+          "anchor": "Day 056 · 11:00",
+          "status": "Development action",
+          "lessonId": "D056-A06"
+        },
+        {
+          "start": 68,
+          "end": 72,
+          "name": "Publish the staged delegate only after all commands pass",
+          "domain": "Registry batch implementation",
+          "kind": "declaration",
+          "comment": "Publish the staged delegate only after all commands pass",
+          "anchor": "Day 056 · 11:30",
+          "status": "Development action",
+          "lessonId": "D056-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java": {
+      "primary": "Registry batch verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 49,
+          "name": "Test original interface compatibility and ordered mixed success",
+          "domain": "Registry batch verification",
+          "kind": "declaration",
+          "comment": "Test original interface compatibility and ordered mixed success",
+          "anchor": "Day 056 · 12:00",
+          "status": "Development action",
+          "lessonId": "D056-A08"
+        },
+        {
+          "start": 51,
+          "end": 73,
+          "name": "Test rejection paths and unchanged accepted state",
+          "domain": "Registry batch verification",
+          "kind": "declaration",
+          "comment": "Test rejection paths and unchanged accepted state",
+          "anchor": "Day 056 · 13:00",
+          "status": "Development action",
+          "lessonId": "D056-A09"
+        },
+        {
+          "start": 75,
+          "end": 99,
+          "name": "Verify case variants, legacy updates and inventory consumer parity",
+          "domain": "Registry batch verification",
+          "kind": "declaration",
+          "comment": "Verify case variants, legacy updates and inventory consumer parity",
+          "anchor": "Day 056 · 13:30",
+          "status": "Development action",
+          "lessonId": "D056-A10"
+        }
+      ]
+    },
+    "career/day-056/setup/package.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Build clean package and run all configured regressions",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Build clean package and run all configured regressions",
+          "anchor": "Day 056 · 14:30",
+          "status": "Development action",
+          "lessonId": "D056-A12"
+        }
+      ]
+    },
+    "career/day-056/setup/focused.sh": {
+      "primary": "Registry batch verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute focused mixed-registry checks and close prefix defect",
+          "domain": "Registry batch verification",
+          "kind": "declaration",
+          "comment": "Execute focused mixed-registry checks and close prefix defect",
+          "anchor": "Day 056 · 15:00",
+          "status": "Development action",
+          "lessonId": "D056-A13"
+        }
+      ]
+    },
+    "career/day-056/setup/BatchRegistryAcceptance.java": {
+      "primary": "Registry batch verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 31,
+          "name": "Verify packaged consumer uses accepted registry state only",
+          "domain": "Registry batch verification",
+          "kind": "declaration",
+          "comment": "Verify packaged consumer uses accepted registry state only",
+          "anchor": "Day 056 · 15:30",
+          "status": "Development action",
+          "lessonId": "D056-A14"
+        }
+      ]
+    },
+    "career/day-056/02-acceptance.md": {
+      "primary": "Registry batch contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Accept M08 against actual collection registry criteria",
+          "domain": "Registry batch contract",
+          "kind": "declaration",
+          "comment": "Accept M08 against actual collection registry criteria",
+          "anchor": "Day 056 · 16:00",
+          "status": "Development action",
+          "lessonId": "D056-A15"
+        }
+      ]
+    },
+    "career/day-056/03-practice.md": {
+      "primary": "Registry batch contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice independent staged publication and collection reasoning",
+          "domain": "Registry batch contract",
+          "kind": "declaration",
+          "comment": "Practice independent staged publication and collection reasoning",
+          "anchor": "Day 056 · 16:15",
+          "status": "Development action",
+          "lessonId": "D056-A16"
+        }
+      ]
+    },
+    "career/day-056/04-handover.md": {
+      "primary": "Registry batch contract",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Hand over M08 accepted registry and next adapter boundary",
+          "domain": "Registry batch contract",
+          "kind": "declaration",
+          "comment": "Hand over M08 accepted registry and next adapter boundary",
+          "anchor": "Day 056 · 16:30",
+          "status": "Development action",
+          "lessonId": "D056-A17"
+        }
+      ]
     }
   },
   "sections": [
@@ -17640,6 +17895,16 @@ window.DEEPRESEARCH_DATA={
         "Handover diagnostics",
         "Phase baseline",
         "Phase handover"
+      ]
+    ],
+    [
+      "Day 056",
+      [
+        "Registry batch contract",
+        "Registry batch diagnostics",
+        "Registry batch implementation",
+        "Registry batch verification",
+        "Build integration"
       ]
     ]
   ],
@@ -18969,6 +19234,28 @@ window.DEEPRESEARCH_DATA={
         "career/day-055/03-risk-register.md#L1-L11",
         "career/day-055/04-practice.md#L1-L6",
         "career/day-055/05-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 056 · Mixed stable-ID registry batch and ordered all-or-nothing publication",
+      "ids": [
+        "career/day-056/01-contract.md#L1-L4",
+        "career/day-056/setup/NaiveBatchProbe.java#L1-L27",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L1-L25",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L27-L34",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L36-L45",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L47-L66",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L68-L72",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L1-L49",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L51-L73",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L75-L99",
+        "career/project/Makefile#L168-L169",
+        "career/day-056/setup/package.sh#L1-L23",
+        "career/day-056/setup/focused.sh#L1-L4",
+        "career/day-056/setup/BatchRegistryAcceptance.java#L1-L31",
+        "career/day-056/02-acceptance.md#L1-L10",
+        "career/day-056/03-practice.md#L1-L6",
+        "career/day-056/04-handover.md#L1-L4"
       ]
     }
   ],
@@ -26329,6 +26616,125 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-055/04-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-056/01-contract.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/05-handover.md#L1-L4"
+    },
+    {
+      "to": "career/day-056/setup/NaiveBatchProbe.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/01-contract.md#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L1-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/setup/NaiveBatchProbe.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L27-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L1-L25"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L36-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L27-L34"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L47-L66",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L36-L45"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L68-L72",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L47-L66"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L1-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L68-L72"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L51-L73",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L1-L49"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L75-L99",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L51-L73"
+    },
+    {
+      "to": "career/project/Makefile#L168-L169",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L75-L99"
+    },
+    {
+      "to": "career/day-056/setup/package.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L168-L169"
+    },
+    {
+      "to": "career/day-056/setup/focused.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/setup/package.sh#L1-L23"
+    },
+    {
+      "to": "career/day-056/setup/BatchRegistryAcceptance.java#L1-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/setup/focused.sh#L1-L4"
+    },
+    {
+      "to": "career/day-056/02-acceptance.md#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/setup/BatchRegistryAcceptance.java#L1-L31"
+    },
+    {
+      "to": "career/day-056/03-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/02-acceptance.md#L1-L10"
+    },
+    {
+      "to": "career/day-056/04-handover.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/03-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -27383,7 +27789,24 @@ window.DEEPRESEARCH_DATA={
     "career/day-055/setup/probe-gate.py#L1-L34",
     "career/day-055/03-risk-register.md#L1-L11",
     "career/day-055/04-practice.md#L1-L6",
-    "career/day-055/05-handover.md#L1-L4"
+    "career/day-055/05-handover.md#L1-L4",
+    "career/day-056/01-contract.md#L1-L4",
+    "career/day-056/setup/NaiveBatchProbe.java#L1-L27",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L1-L25",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L27-L34",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L36-L45",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L47-L66",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L68-L72",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L1-L49",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L51-L73",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L75-L99",
+    "career/project/Makefile#L168-L169",
+    "career/day-056/setup/package.sh#L1-L23",
+    "career/day-056/setup/focused.sh#L1-L4",
+    "career/day-056/setup/BatchRegistryAcceptance.java#L1-L31",
+    "career/day-056/02-acceptance.md#L1-L10",
+    "career/day-056/03-practice.md#L1-L6",
+    "career/day-056/04-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -27618,9 +28041,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 830,
-    "blocks": 1052,
-    "steps": 1052,
+    "files": 840,
+    "blocks": 1069,
+    "steps": 1069,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -32883,6 +33306,91 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 055 · Accept local Core Java phase and hand off Day 56",
       "startStep": 1052,
       "id": "career/day-055/05-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 056 · Define the mixed registry batch contract",
+      "startStep": 1053,
+      "id": "career/day-056/01-contract.md#L1-L4"
+    },
+    {
+      "title": "Day 056 · Reproduce partial publication from naive per-item registration",
+      "startStep": 1054,
+      "id": "career/day-056/setup/NaiveBatchProbe.java#L1-L27"
+    },
+    {
+      "title": "Day 056 · Model explicit operations and typed batch results",
+      "startStep": 1055,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L1-L25"
+    },
+    {
+      "title": "Day 056 · Delegate existing SurveyStore operations without changing their contract",
+      "startStep": 1056,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L27-L34"
+    },
+    {
+      "title": "Day 056 · Capture caller commands and stage a private registry copy",
+      "startStep": 1057,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L36-L45"
+    },
+    {
+      "title": "Day 056 · Reject repeated exact IDs and dispatch insert or replacement",
+      "startStep": 1058,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L47-L66"
+    },
+    {
+      "title": "Day 056 · Publish the staged delegate only after all commands pass",
+      "startStep": 1059,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchSurveyStore.java#L68-L72"
+    },
+    {
+      "title": "Day 056 · Test original interface compatibility and ordered mixed success",
+      "startStep": 1060,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L1-L49"
+    },
+    {
+      "title": "Day 056 · Test rejection paths and unchanged accepted state",
+      "startStep": 1061,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L51-L73"
+    },
+    {
+      "title": "Day 056 · Verify case variants, legacy updates and inventory consumer parity",
+      "startStep": 1062,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchSurveyStoreTest.java#L75-L99"
+    },
+    {
+      "title": "Day 056 · Register the new regression main in the existing suite",
+      "startStep": 1063,
+      "id": "career/project/Makefile#L168-L169"
+    },
+    {
+      "title": "Day 056 · Build clean package and run all configured regressions",
+      "startStep": 1064,
+      "id": "career/day-056/setup/package.sh#L1-L23"
+    },
+    {
+      "title": "Day 056 · Execute focused mixed-registry checks and close prefix defect",
+      "startStep": 1065,
+      "id": "career/day-056/setup/focused.sh#L1-L4"
+    },
+    {
+      "title": "Day 056 · Verify packaged consumer uses accepted registry state only",
+      "startStep": 1066,
+      "id": "career/day-056/setup/BatchRegistryAcceptance.java#L1-L31"
+    },
+    {
+      "title": "Day 056 · Accept M08 against actual collection registry criteria",
+      "startStep": 1067,
+      "id": "career/day-056/02-acceptance.md#L1-L10"
+    },
+    {
+      "title": "Day 056 · Practice independent staged publication and collection reasoning",
+      "startStep": 1068,
+      "id": "career/day-056/03-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 056 · Hand over M08 accepted registry and next adapter boundary",
+      "startStep": 1069,
+      "id": "career/day-056/04-handover.md#L1-L4"
     }
   ]
 };

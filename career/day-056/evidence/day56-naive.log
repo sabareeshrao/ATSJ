@@ -1,0 +1,5 @@
+DUPLICATE SUR-BASE
+before=[SUR-BASE]
+after=[SUR-BASE, SUR-NEW]
+Exception in thread "main" java.lang.AssertionError: BATCH_PREFIX_PUBLISHED
+	at NaiveBatchProbe.main(NaiveBatchProbe.java:24)

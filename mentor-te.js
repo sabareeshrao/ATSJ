@@ -1052,7 +1052,24 @@ window.TRANSCRIPT_MENTOR_TE={
     "D055-A13": "Disposable negative fixtures block M07 approval and a changed Makefile digest; the original plan and accepted baseline remain unchanged.",
     "D055-A14": "Record the separate M08–M11 work, unverified production and browser concerns, and independent learner assessment. Do not mark future criteria accepted.",
     "D055-A15": "Reproduce the acceptance gate and explain assertions versus criteria, evidence identity versus authority, and the consequences of a failed prerequisite.",
-    "D055-A16": "P01 is accepted for the tested local reference; Day 56 begins M08 stable-ID registry contracts and deterministic behavior under the unchanged 365-day plan."
+    "D055-A16": "P01 is accepted for the tested local reference; Day 56 begins M08 stable-ID registry contracts and deterministic behavior under the unchanged 365-day plan.",
+    "D056-A01": "Reuse the existing stable-ID registry and add a mixed insert/replace batch with explicit duplicate, order and rejection rules under single-owner scope.",
+    "D056-A02": "The first insert is still visible after the second command is rejected as a duplicate. The single-item API is correct, but a naive caller violates the intended batch contract.",
+    "D056-A03": "Use an operation enum, validated immutable change records and a sealed result to distinguish successful counts from precise indexed rejections.",
+    "D056-A04": "The adapter privately owns the existing SurveyRegistry and delegates single-key register, find, update and snapshot behavior. LinkedHashMap provides expected fast lookup and insertion order.",
+    "D056-A05": "Copy the command list, treat empty input as a no-op and reconstruct a staged registry from the private current snapshot without mutating accepted state.",
+    "D056-A06": "A HashSet of exact String IDs refuses repeated commands even when values differ; each operation delegates its insert-only or update-only rule to the staged registry.",
+    "D056-A07": "Only the final assignment makes the staged registry visible; a rejection returns before that assignment. The single-owner scope is explicit, not a concurrent or durable transaction.",
+    "D056-A08": "Assert stable ID lookup, duplicate refusal, case sensitivity, exact mixed counts, immutable snapshots and first-registration ordering after replacement and append.",
+    "D056-A09": "Move valid commands ahead of duplicate, missing replacement, repeated ID and null element conflicts to verify every staged prefix is discarded.",
+    "D056-A10": "Check exact case variants, replacement-only batches, independent owners and the existing inventory renderer against a separately specified complete report.",
+    "D056-A11": "Append the focused test to the configured package gate so future builds run it alongside all prior regressions.",
+    "D056-A12": "All 51 configured mains complete and 1,682 checks pass. The new Java source compiles alongside existing tests and the archive is produced only after success.",
+    "D056-A13": "All 36 focused assertions pass, including late duplicate rejection with an unchanged snapshot and exact inventory order and totals. This closes the deliberate naive-loop failure.",
+    "D056-A14": "The production JAR contains exactly 197 class entries. A separate consumer applies a mixed batch, rejects a late duplicate without changing accepted state, and renders three surveys with 12 images.",
+    "D056-A15": "Map every original stable-ID, duplicate, update and ordering criterion to executed evidence; M09 through M11 remain outstanding.",
+    "D056-A16": "Predict and verify a rejected prefix, mixed batch result, case sensitivity, retained snapshot and expected linear staging cost without asserting concurrent atomicity.",
+    "D056-A17": "The M08 local reference is accepted with its existing API and staged batch feature. Day 57 begins the M09 port and test-double work."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1086,6 +1103,7 @@ window.TRANSCRIPT_MENTOR_TE={
     52,
     53,
     54,
-    55
+    55,
+    56
   ]
 };

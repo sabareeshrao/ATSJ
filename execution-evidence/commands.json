@@ -16602,5 +16602,41 @@
       "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
       "verified": true
     }
+  ],
+  "D056-A02": [
+    {
+      "command": "sh ../day-056/setup/run-naive.sh",
+      "output": "DUPLICATE SUR-BASE\nbefore=[SUR-BASE]\nafter=[SUR-BASE, SUR-NEW]\nException in thread \"main\" java.lang.AssertionError: BATCH_PREFIX_PUBLISHED\n\tat NaiveBatchProbe.main(NaiveBatchProbe.java:24)",
+      "exit": 1,
+      "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+      "verified": true
+    }
+  ],
+  "D056-A12": [
+    {
+      "command": "sh -e ../day-056/setup/package.sh",
+      "output": "Compiling 120 packaged production sources\nCompiling 43 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=51; assertion-reporting mains=50; checks=1682",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+      "verified": true
+    }
+  ],
+  "D056-A13": [
+    {
+      "command": "sh -e ../day-056/setup/focused.sh",
+      "output": "PASS first ID registered through original interface\nPASS second ID registered through original interface\nPASS duplicate registration retains original\nPASS exact ID value lookup\nPASS case-sensitive missing ID\nPASS single update does not insert\nPASS typed mixed batch counts\nPASS caller list independent after publication\nPASS first-registration order and input-order appends\nPASS replacement keeps exact identity\nPASS retained snapshot keeps prior values\nPASS old value identity preserved\nPASS published snapshot unmodifiable\nPASS empty batch no-op\nPASS late existing duplicate typed rejection\nPASS existing duplicate discards staged prefix\nPASS missing replacement typed rejection\nPASS missing replacement discards previous replacement\nPASS same ID rejected across different commands\nPASS repeated ID does not publish staged insert\nPASS duplicate replacement ID rejected\nPASS repeated replacement retains current version\nPASS null element typed rejection at exact index\nPASS null element discards prefix\nPASS null list rejected explicitly\nPASS null operation rejected\nPASS null survey rejected\nPASS case variant remains distinct exact ID\nPASS case variant does not replace original\nPASS ordered case variant appended\nPASS legacy single update delegates after batch publication\nPASS legacy update preserves order after batch\nPASS replacement only batch\nPASS replacement only keeps registration order\nPASS separate owner separate state\nPASS existing inventory renderer consumes exact ordered accepted snapshot\nINVENTORY REPORT\nrow id=\"SUR-B\" images=3 bytes=30\nrow id=\"SUR-A\" images=2 bytes=20\nrow id=\"SUR-C\" images=4 bytes=40\nrow id=\"SUR-D\" images=5 bytes=50\nrow id=\"sur-b\" images=6 bytes=60\nTOTAL surveys=5 images=20 bytes=200\n36 checks passed",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+      "verified": true
+    }
+  ],
+  "D056-A14": [
+    {
+      "command": "sh -e ../day-056/setup/accept-package.sh",
+      "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 197\nNo extra non-class payload (no Java source or TSV fixture)\nApplied[inserted=1, replaced=1, total=3]\nRejected[index=1, id=SUR-101, reason=ALREADY_REGISTERED]\nINVENTORY REPORT\nrow id=\"SUR-101\" images=3 bytes=30\nrow id=\"SUR-100\" images=4 bytes=40\nrow id=\"SUR-102\" images=5 bytes=50\nTOTAL surveys=3 images=12 bytes=120\nPACKAGED_REGISTRY_ACCEPTED",
+      "exit": 0,
+      "platform": "Linux / OpenJDK 21 / GNU Make / POSIX shell",
+      "verified": true
+    }
   ]
 }
