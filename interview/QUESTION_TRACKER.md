@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 329 introduced, 1979 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 331 introduced, 1977 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -646,3 +646,9 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q1085 — Do you know the difference between optimistic and pessimistic locking? [Step 1189](https://sabareeshrao.github.io/ATSJ/#step=1189&rv=5).
 - Q1086 — Can you provide a real-world scenario where optimistic locking might fail? [Step 1189](https://sabareeshrao.github.io/ATSJ/#step=1189&rv=5).
 [Day mapping](day-062.json).
+
+## Day 063
+
+- Q0031 — What is the purpose of the instanceof Operator? [Step 1209](https://sabareeshrao.github.io/ATSJ/#step=1209&rv=5).
+- Q0720 — Can you tell me about Thread Pool? Why do we use it, and have you used Thread Pool concepts in any personal or professional project? [Step 1215](https://sabareeshrao.github.io/ATSJ/#step=1215&rv=5).
+[Day mapping](day-063.json).

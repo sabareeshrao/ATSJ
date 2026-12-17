@@ -1,0 +1,5 @@
+# Conditional bounded parallel manifest intake
+
+A caller observes a coherent versioned registry snapshot, chooses to import a manifest for that generation, and supplies the expected version to intake. File read, size/UTF-8/header checks, worker parsing and ordered reconciliation must remain outside the store monitor. Only the caller submits a single immutable batch through the application-owned conditional capability; the store atomically checks the generation and publishes.
+
+Preserve the original unconditional import method, including header-only no-write behavior. Conditional import of a header-only manifest checks the token using an empty batch; matched no-op retains generation, while stale is explicit. A malformed file or row yields the original input failure before contacting the port, even if the token is stale. A negative token or missing capability is rejected before reading the file. A matched business rejection preserves its command index and version; a stale result includes expected and actual. Neither path retries unknown write outcomes or stale intentions. No database or cross-process guarantee.

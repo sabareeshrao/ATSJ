@@ -1,0 +1,43 @@
+2026-12-17T21:34:06.0397869Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:34:06.0400156Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:34:06.7222471Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:34:06.7223385Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:34:06.7272941Z Toolchain accepted: full JDK 21 and Maven 3.9.9
+2026-12-17T21:34:06.8755677Z Packaged regression registry parity: 48 entry points
+2026-12-17T21:34:06.8802107Z Historical Make entry points: 8
+2026-12-17T21:34:06.8841090Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'
+2026-12-17T21:34:06.8969333Z Compiling 126 packaged production sources
+2026-12-17T21:34:09.6205930Z Compiling 48 packaged test sources
+2026-12-17T21:34:12.0123785Z Compiling 45 historical sources
+2026-12-17T21:34:16.5625857Z 35 checks passed
+2026-12-17T21:34:19.0542110Z PASS stale header-only returns explicit stale version
+2026-12-17T21:34:19.0663273Z PASS earliest physical-line error precedes stale check despite reverse completion
+2026-12-17T21:34:19.0750915Z PASS competing writer commits while parsing is paused
+2026-12-17T21:34:19.0754591Z PASS conditional import rejects stale token after parsing
+2026-12-17T21:34:19.0759408Z PASS no stale prefix, no version advance, competing commit retained
+2026-12-17T21:34:19.0765184Z PASS explicit refreshed decision publishes batch at next generation
+2026-12-17T21:34:19.0796472Z PASS checked write failure propagated by identity without retry
+2026-12-17T21:34:19.0812712Z 35 checks passed
+2026-12-17T21:34:19.5202119Z All configured test entry points completed successfully.
+2026-12-17T21:34:19.6959136Z Packaged build/dist/atsj-manifest.jar
+2026-12-17T21:34:19.6992896Z ##[group]Run mvn -B -ntp -C clean verify
+2026-12-17T21:34:21.2334930Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes
+2026-12-17T21:34:22.9943218Z [INFO] Compiling 50 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:34:25.2087405Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:34:25.6673937Z 35 checks passed
+2026-12-17T21:34:26.1168805Z PASS stale header-only returns explicit stale version
+2026-12-17T21:34:26.1176042Z PASS earliest physical-line error precedes stale check despite reverse completion
+2026-12-17T21:34:26.1178280Z PASS competing writer commits while parsing is paused
+2026-12-17T21:34:26.1179164Z PASS conditional import rejects stale token after parsing
+2026-12-17T21:34:26.1179921Z PASS no stale prefix, no version advance, competing commit retained
+2026-12-17T21:34:26.1180275Z PASS explicit refreshed decision publishes batch at next generation
+2026-12-17T21:34:26.1181695Z PASS checked write failure propagated by identity without retry
+2026-12-17T21:34:26.1182183Z 35 checks passed
+2026-12-17T21:34:26.1338262Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.932 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:34:26.1575853Z [INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:34:26.4797678Z [INFO] BUILD SUCCESS
+2026-12-17T21:34:26.5583544Z Exact Maven production class set: 233
+2026-12-17T21:34:26.5584077Z Only expected Maven metadata; no JUnit, test, historical or fixture payload
+2026-12-17T21:34:26.5584553Z Executable manifest Main-Class verified
+2026-12-17T21:34:26.6226662Z Attempted=11 Accepted=4 Rejected=7
+2026-12-17T21:34:26.6277207Z Registry size=4 Total images=37

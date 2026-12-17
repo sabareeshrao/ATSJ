@@ -1,0 +1,18 @@
+diff --git a/career/project/Makefile b/career/project/Makefile
+index 33e031b..30f9c7d 100644
+--- a/career/project/Makefile
++++ b/career/project/Makefile
+@@ -186,3 +186,4 @@ PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
+ 
+ # Day 062 — versioned snapshots and conditional publication regressions.
+ PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest
++PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest
+diff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt
+index 0d0017c..9f37428 100644
+--- a/career/project/packaged/regression-mains.txt
++++ b/career/project/packaged/regression-mains.txt
+@@ -45,3 +45,4 @@ com.atsj.survey.service.SurveyBatchIntakeTest
+ com.atsj.survey.service.ParallelManifestIntakeTest
+ com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
+ com.atsj.survey.service.VersionedBatchSurveyStoreTest
++com.atsj.survey.service.ConditionalParallelManifestIntakeTest

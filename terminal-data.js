@@ -37782,5 +37782,131 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D063-A03": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-063/setup/focused-regression.sh baseline (original Day 62 production source)"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nObserved version=0; competing commit version=1\nLegacy intake outcome=Submitted[result=Applied[inserted=1, replaced=0, total=2]]\nFinal version=2; IDs=[SUR-OTHER, SUR-INTAKE]\nException in thread \"main\" java.lang.AssertionError: STALE_INTAKE_PUBLISHED: no conditional import entry point\n\tat com.atsj.survey.service.ConditionalIntakeGapProbe.main(ConditionalIntakeGapProbe.java:38)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D063-A17": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-063/setup/focused-regression.sh fixed (corrected production source)"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nPASS negative token rejected before opening file\nPASS missing optional capability rejected before file access\nPASS I/O error propagates without conditional publication\nPASS legacy header-only remains no write\nPASS matched conditional header-only is checked no-op\nPASS empty conditional call occurs once on caller and version stays unchanged\nPASS stale header-only returns explicit stale version\nPASS stale empty call never mutates registry\nPASS interrupted header-only conditional import does not publish\nPASS matched nonempty conditional import advances exactly once\nPASS forced reverse completion observed\nPASS conditional list preserves physical encounter order\nPASS exactly one caller-only conditional publication\nPASS workers terminated before completed request\nPASS conditional command list immutable\nPASS matched business failure preserves exact index and committed version\nPASS matched rejection publishes no prefix or generation\nPASS stale precedes store-level duplicate check\nPASS earliest physical-line error precedes stale check despite reverse completion\nPASS invalid rows never contact conditional port\nPASS invalid header before stale check\nPASS existing file cap before worker or write\nPASS legacy nonempty import remains independently compatible\nPASS competing writer commits while parsing is paused\nPASS competing commit advanced observed token\nPASS conditional import rejects stale token after parsing\nPASS conflict reported once without automatic retry\nPASS no stale prefix, no version advance, competing commit retained\nPASS explicit refreshed decision publishes batch at next generation\nPASS ordered final IDs retain competing commit\nPASS unexpected worker failure preserved without write\nPASS interrupted caller cancels and awaits worker\nPASS interruption does not publish\nPASS checked write failure propagated by identity without retry\nPASS temporary manifest removed\n35 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D063-A19": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh packaged/verify-registry.sh"
+    ],
+    [
+      "output",
+      "Packaged regression registry parity: 48 entry points\nHistorical Make entry points: 8"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D063-A20": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar"
+    ],
+    [
+      "output",
+      "Compiling 126 packaged production sources\nCompiling 48 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=56; assertion-reporting mains=55; checks=1848\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1030 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        50 tests found           ]\n[         0 tests skipped         ]\n[        50 tests started         ]\n[         0 tests aborted         ]\n[        50 tests successful      ]\n[         0 tests failed          ]"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D063-A21": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/verify-make-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 233\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D063-A22": [
+    [
+      "note",
+      "Verified GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9"
+    ],
+    [
+      "command",
+      "GitHub Actions job 154690497510: strict Make, pinned Maven clean verify and archive CLI (selected actual lines)"
+    ],
+    [
+      "output",
+      "2026-12-17T21:34:06.0397869Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:34:06.0400156Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:34:06.7222471Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:34:06.7223385Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:34:06.7272941Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:34:06.8755677Z Packaged regression registry parity: 48 entry points\n2026-12-17T21:34:06.8802107Z Historical Make entry points: 8\n2026-12-17T21:34:06.8841090Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:34:06.8969333Z Compiling 126 packaged production sources\n2026-12-17T21:34:09.6205930Z Compiling 48 packaged test sources\n2026-12-17T21:34:12.0123785Z Compiling 45 historical sources\n2026-12-17T21:34:16.5625857Z 35 checks passed\n2026-12-17T21:34:19.0542110Z PASS stale header-only returns explicit stale version\n2026-12-17T21:34:19.0663273Z PASS earliest physical-line error precedes stale check despite reverse completion\n2026-12-17T21:34:19.0750915Z PASS competing writer commits while parsing is paused\n2026-12-17T21:34:19.0754591Z PASS conditional import rejects stale token after parsing\n2026-12-17T21:34:19.0759408Z PASS no stale prefix, no version advance, competing commit retained\n2026-12-17T21:34:19.0765184Z PASS explicit refreshed decision publishes batch at next generation\n2026-12-17T21:34:19.0796472Z PASS checked write failure propagated by identity without retry\n2026-12-17T21:34:19.0812712Z 35 checks passed\n2026-12-17T21:34:19.5202119Z All configured test entry points completed successfully.\n2026-12-17T21:34:19.6959136Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:34:19.6992896Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:34:21.2334930Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:34:22.9943218Z [INFO] Compiling 50 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:34:25.2087405Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:34:25.6673937Z 35 checks passed\n2026-12-17T21:34:26.1168805Z PASS stale header-only returns explicit stale version\n2026-12-17T21:34:26.1176042Z PASS earliest physical-line error precedes stale check despite reverse completion\n2026-12-17T21:34:26.1178280Z PASS competing writer commits while parsing is paused\n2026-12-17T21:34:26.1179164Z PASS conditional import rejects stale token after parsing\n2026-12-17T21:34:26.1179921Z PASS no stale prefix, no version advance, competing commit retained\n2026-12-17T21:34:26.1180275Z PASS explicit refreshed decision publishes batch at next generation\n2026-12-17T21:34:26.1181695Z PASS checked write failure propagated by identity without retry\n2026-12-17T21:34:26.1182183Z 35 checks passed\n2026-12-17T21:34:26.1338262Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.932 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:34:26.1575853Z [INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:34:26.4797678Z [INFO] BUILD SUCCESS\n2026-12-17T21:34:26.5583544Z Exact Maven production class set: 233\n2026-12-17T21:34:26.5584077Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:34:26.5584553Z Executable manifest Main-Class verified\n2026-12-17T21:34:26.6226662Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:34:26.6277207Z Registry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D063-A23": [
+    [
+      "note",
+      "Verified GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9"
+    ],
+    [
+      "command",
+      "GitHub Actions job 154690497510: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected actual lines)"
+    ],
+    [
+      "output",
+      "2026-12-17T21:34:26.6355999Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:34:28.0417447Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:34:29.8802393Z [INFO] Compiling 50 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:34:31.5602516Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:34:32.0243875Z 35 checks passed\n2026-12-17T21:34:32.4549127Z PASS stale header-only returns explicit stale version\n2026-12-17T21:34:32.4577781Z PASS earliest physical-line error precedes stale check despite reverse completion\n2026-12-17T21:34:32.4583732Z PASS competing writer commits while parsing is paused\n2026-12-17T21:34:32.4584592Z PASS conditional import rejects stale token after parsing\n2026-12-17T21:34:32.4585304Z PASS no stale prefix, no version advance, competing commit retained\n2026-12-17T21:34:32.4585861Z PASS explicit refreshed decision publishes batch at next generation\n2026-12-17T21:34:32.4587304Z PASS checked write failure propagated by identity without retry\n2026-12-17T21:34:32.4587801Z 35 checks passed\n2026-12-17T21:34:32.4730675Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.918 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:34:32.4961008Z [INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:34:32.8196470Z [INFO] BUILD SUCCESS\n2026-12-17T21:34:32.8794013Z First build SHA-256:  87e6ac720acee7ac44635f95821e32226bc231bc9c64c82da50d5511152c9790\n2026-12-17T21:34:32.8794718Z Second build SHA-256: 87e6ac720acee7ac44635f95821e32226bc231bc9c64c82da50d5511152c9790\n2026-12-17T21:34:32.8803029Z Byte-identical archives from two clean builds (same toolchain)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

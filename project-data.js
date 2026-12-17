@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-062",
+  "revision": "atsj-career-063",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -278,7 +278,9 @@ window.DEEPRESEARCH_DATA={
     "Snapshot consistency": "#8ecfb9",
     "Versioned publication": "#a5c6eb",
     "Versioned regression": "#f0b88d",
-    "Versioned snapshots": "#8ecfb9"
+    "Versioned snapshots": "#8ecfb9",
+    "Conditional intake": "#a5c6eb",
+    "Intake regression": "#f0b88d"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -558,7 +560,9 @@ window.DEEPRESEARCH_DATA={
     "Snapshot consistency": "Committed generation and independent snapshot ownership",
     "Versioned publication": "Generation and atomic conditional publication",
     "Versioned regression": "Stale-intent and boundary regressions",
-    "Versioned snapshots": "Immutable coherent generation and state"
+    "Versioned snapshots": "Immutable coherent generation and state",
+    "Conditional intake": "Shared preparation and explicit conditional publication",
+    "Intake regression": "Bounded integration and failure-path checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -19396,6 +19400,388 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D062-A25"
         }
       ]
+    },
+    "career/day-063/01-contract.md": {
+      "primary": "Conditional intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Define conditional intake and compatibility requirements",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Define conditional intake and compatibility requirements",
+          "anchor": "Day 063 · 09:00",
+          "status": "Development action",
+          "lessonId": "D063-A01"
+        }
+      ]
+    },
+    "career/day-063/fixture/ConditionalIntakeGapProbe.java": {
+      "primary": "Intake regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Pause parsing and advance the registry in a competing operation",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Pause parsing and advance the registry in a competing operation",
+          "anchor": "Day 063 · 09:20",
+          "status": "Development action",
+          "lessonId": "D063-A02"
+        }
+      ]
+    },
+    "career/day-063/setup/focused-regression.sh": {
+      "primary": "Intake regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Reproduce the old unconditional publication gap",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Reproduce the old unconditional publication gap",
+          "anchor": "Day 063 · 09:40",
+          "status": "Development action",
+          "lessonId": "D063-A03"
+        }
+      ]
+    },
+    "career/day-063/02-publication-policy.md": {
+      "primary": "Conditional intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Separate preparation and capability-specific publication",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Separate preparation and capability-specific publication",
+          "anchor": "Day 063 · 10:00",
+          "status": "Development action",
+          "lessonId": "D063-A04"
+        }
+      ]
+    },
+    "career/day-063/conditional-intake.patch": {
+      "primary": "Conditional intake",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 5,
+          "end": 22,
+          "name": "Model distinct conditional outcomes and immutable preparation",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Model distinct conditional outcomes and immutable preparation",
+          "anchor": "Day 063 · 10:25",
+          "status": "Development action",
+          "lessonId": "D063-A05"
+        },
+        {
+          "start": 23,
+          "end": 35,
+          "name": "Retain legacy no-write and unconditional submission semantics",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Retain legacy no-write and unconditional submission semantics",
+          "anchor": "Day 063 · 10:50",
+          "status": "Development action",
+          "lessonId": "D063-A06"
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "name": "Require explicit expected version and optional capability",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Require explicit expected version and optional capability",
+          "anchor": "Day 063 · 11:15",
+          "status": "Development action",
+          "lessonId": "D063-A07"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "name": "Submit a conditional immutable batch once after successful preparation",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Submit a conditional immutable batch once after successful preparation",
+          "anchor": "Day 063 · 11:35",
+          "status": "Development action",
+          "lessonId": "D063-A08"
+        },
+        {
+          "start": 55,
+          "end": 76,
+          "name": "Extract shared bounded preparation and interruption guard",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Extract shared bounded preparation and interruption guard",
+          "anchor": "Day 063 · 12:00",
+          "status": "Development action",
+          "lessonId": "D063-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java": {
+      "primary": "Intake regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 37,
+          "end": 58,
+          "name": "Record port selection, token, caller and immutable command batch",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Record port selection, token, caller and immutable command batch",
+          "anchor": "Day 063 · 12:30",
+          "status": "Development action",
+          "lessonId": "D063-A10"
+        },
+        {
+          "start": 60,
+          "end": 81,
+          "name": "Test invalid capability, token and missing file without submission",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Test invalid capability, token and missing file without submission",
+          "anchor": "Day 063 · 12:50",
+          "status": "Development action",
+          "lessonId": "D063-A11"
+        },
+        {
+          "start": 82,
+          "end": 99,
+          "name": "Verify matched and stale header-only policies",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Verify matched and stale header-only policies",
+          "anchor": "Day 063 · 13:10",
+          "status": "Development action",
+          "lessonId": "D063-A12"
+        },
+        {
+          "start": 101,
+          "end": 128,
+          "name": "Verify ordered immutable publication despite reverse worker completion",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Verify ordered immutable publication despite reverse worker completion",
+          "anchor": "Day 063 · 13:30",
+          "status": "Development action",
+          "lessonId": "D063-A13"
+        },
+        {
+          "start": 129,
+          "end": 159,
+          "name": "Preserve input and business rejection precedence",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Preserve input and business rejection precedence",
+          "anchor": "Day 063 · 13:50",
+          "status": "Development action",
+          "lessonId": "D063-A14"
+        },
+        {
+          "start": 161,
+          "end": 190,
+          "name": "Exercise competing publication and explicit fresh caller decision",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Exercise competing publication and explicit fresh caller decision",
+          "anchor": "Day 063 · 14:15",
+          "status": "Development action",
+          "lessonId": "D063-A15"
+        },
+        {
+          "start": 192,
+          "end": 227,
+          "name": "Propagate unexpected worker, interruption and uncertain write failures",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Propagate unexpected worker, interruption and uncertain write failures",
+          "anchor": "Day 063 · 14:40",
+          "status": "Development action",
+          "lessonId": "D063-A16"
+        }
+      ]
+    },
+    "career/day-063/evidence/fixed.log": {
+      "primary": "Intake regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 37,
+          "name": "Execute corrected conditional intake regression",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Execute corrected conditional intake regression",
+          "anchor": "Day 063 · 15:00",
+          "status": "Development action",
+          "lessonId": "D063-A17"
+        }
+      ]
+    },
+    "career/day-063/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Register conditional intake regression in Make and Maven",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Register conditional intake regression in Make and Maven",
+          "anchor": "Day 063 · 15:15",
+          "status": "Development action",
+          "lessonId": "D063-A18"
+        }
+      ]
+    },
+    "career/day-063/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Check independent test inventory parity",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Check independent test inventory parity",
+          "anchor": "Day 063 · 15:25",
+          "status": "Development action",
+          "lessonId": "D063-A19"
+        }
+      ]
+    },
+    "career/day-063/evidence/local-strict-summary.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Execute full strict Make and independent JUnit regression",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Execute full strict Make and independent JUnit regression",
+          "anchor": "Day 063 · 15:35",
+          "status": "Development action",
+          "lessonId": "D063-A20"
+        }
+      ]
+    },
+    "career/day-063/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Inspect exact production archive and actual CLI result",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Inspect exact production archive and actual CLI result",
+          "anchor": "Day 063 · 15:50",
+          "status": "Development action",
+          "lessonId": "D063-A21"
+        }
+      ]
+    },
+    "career/day-063/evidence/ci-build.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 43,
+          "name": "Confirm full hosted JDK and pinned Maven quality gates",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Confirm full hosted JDK and pinned Maven quality gates",
+          "anchor": "Day 063 · 16:05",
+          "status": "Development action",
+          "lessonId": "D063-A22"
+        }
+      ]
+    },
+    "career/day-063/evidence/ci-repeat.log": {
+      "primary": "Build reproducibility",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Confirm offline repeat and byte-identical archive",
+          "domain": "Build reproducibility",
+          "kind": "declaration",
+          "comment": "Confirm offline repeat and byte-identical archive",
+          "anchor": "Day 063 · 16:20",
+          "status": "Development action",
+          "lessonId": "D063-A23"
+        }
+      ]
+    },
+    "career/day-063/05-acceptance.md": {
+      "primary": "Conditional intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Reconcile integration acceptance and preserved limits",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Reconcile integration acceptance and preserved limits",
+          "anchor": "Day 063 · 16:35",
+          "status": "Development action",
+          "lessonId": "D063-A24"
+        }
+      ]
+    },
+    "career/day-063/03-practice.md": {
+      "primary": "Intake regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice stale-import debugging and precedence reasoning",
+          "domain": "Intake regression",
+          "kind": "declaration",
+          "comment": "Practice stale-import debugging and precedence reasoning",
+          "anchor": "Day 063 · 16:50",
+          "status": "Development action",
+          "lessonId": "D063-A25"
+        }
+      ]
+    },
+    "career/day-063/04-handover.md": {
+      "primary": "Conditional intake",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over conditional intake and plan receipt projection",
+          "domain": "Conditional intake",
+          "kind": "declaration",
+          "comment": "Hand over conditional intake and plan receipt projection",
+          "anchor": "Day 063 · 17:05",
+          "status": "Development action",
+          "lessonId": "D063-A26"
+        }
+      ]
     }
   },
   "sections": [
@@ -20036,6 +20422,15 @@ window.DEEPRESEARCH_DATA={
         "Versioned publication",
         "Versioned regression",
         "Versioned snapshots",
+        "Build automation",
+        "Build reproducibility"
+      ]
+    ],
+    [
+      "Day 063",
+      [
+        "Conditional intake",
+        "Intake regression",
         "Build automation",
         "Build reproducibility"
       ]
@@ -21552,6 +21947,37 @@ window.DEEPRESEARCH_DATA={
         "career/day-062/05-acceptance.md#L1-L13",
         "career/day-062/03-practice.md#L1-L7",
         "career/day-062/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 063 · Conditional bounded parallel manifest intake",
+      "ids": [
+        "career/day-063/01-contract.md#L1-L5",
+        "career/day-063/fixture/ConditionalIntakeGapProbe.java#L1-L41",
+        "career/day-063/setup/focused-regression.sh#L1-L23",
+        "career/day-063/02-publication-policy.md#L1-L5",
+        "career/day-063/conditional-intake.patch#L5-L22",
+        "career/day-063/conditional-intake.patch#L23-L35",
+        "career/day-063/conditional-intake.patch#L37-L45",
+        "career/day-063/conditional-intake.patch#L46-L53",
+        "career/day-063/conditional-intake.patch#L55-L76",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L37-L58",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L60-L81",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L82-L99",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L101-L128",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L129-L159",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L161-L190",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L192-L227",
+        "career/day-063/evidence/fixed.log#L1-L37",
+        "career/day-063/regression-registration.patch#L1-L18",
+        "career/day-063/evidence/parity.log#L1-L2",
+        "career/day-063/evidence/local-strict-summary.log#L1-L23",
+        "career/day-063/evidence/make-archive.log#L1-L18",
+        "career/day-063/evidence/ci-build.log#L1-L43",
+        "career/day-063/evidence/ci-repeat.log#L1-L19",
+        "career/day-063/05-acceptance.md#L1-L13",
+        "career/day-063/03-practice.md#L1-L6",
+        "career/day-063/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -29962,6 +30388,188 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-062/03-practice.md#L1-L7"
+    },
+    {
+      "to": "career/day-063/01-contract.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-063/fixture/ConditionalIntakeGapProbe.java#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/01-contract.md#L1-L5"
+    },
+    {
+      "to": "career/day-063/setup/focused-regression.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/fixture/ConditionalIntakeGapProbe.java#L1-L41"
+    },
+    {
+      "to": "career/day-063/02-publication-policy.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/setup/focused-regression.sh#L1-L23"
+    },
+    {
+      "to": "career/day-063/conditional-intake.patch#L5-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/02-publication-policy.md#L1-L5"
+    },
+    {
+      "to": "career/day-063/conditional-intake.patch#L23-L35",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/conditional-intake.patch#L5-L22"
+    },
+    {
+      "to": "career/day-063/conditional-intake.patch#L37-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/conditional-intake.patch#L23-L35"
+    },
+    {
+      "to": "career/day-063/conditional-intake.patch#L46-L53",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/conditional-intake.patch#L37-L45"
+    },
+    {
+      "to": "career/day-063/conditional-intake.patch#L55-L76",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/conditional-intake.patch#L46-L53"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L37-L58",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/conditional-intake.patch#L55-L76"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L60-L81",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L37-L58"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L82-L99",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L60-L81"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L101-L128",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L82-L99"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L129-L159",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L101-L128"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L161-L190",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L129-L159"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L192-L227",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L161-L190"
+    },
+    {
+      "to": "career/day-063/evidence/fixed.log#L1-L37",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L192-L227"
+    },
+    {
+      "to": "career/day-063/regression-registration.patch#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/evidence/fixed.log#L1-L37"
+    },
+    {
+      "to": "career/day-063/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/regression-registration.patch#L1-L18"
+    },
+    {
+      "to": "career/day-063/evidence/local-strict-summary.log#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-063/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/evidence/local-strict-summary.log#L1-L23"
+    },
+    {
+      "to": "career/day-063/evidence/ci-build.log#L1-L43",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-063/evidence/ci-repeat.log#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/evidence/ci-build.log#L1-L43"
+    },
+    {
+      "to": "career/day-063/05-acceptance.md#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/evidence/ci-repeat.log#L1-L19"
+    },
+    {
+      "to": "career/day-063/03-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/05-acceptance.md#L1-L13"
+    },
+    {
+      "to": "career/day-063/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/03-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -31166,7 +31774,33 @@ window.DEEPRESEARCH_DATA={
     "career/day-062/evidence/ci-repeat.log#L1-L22",
     "career/day-062/05-acceptance.md#L1-L13",
     "career/day-062/03-practice.md#L1-L7",
-    "career/day-062/04-handover.md#L1-L5"
+    "career/day-062/04-handover.md#L1-L5",
+    "career/day-063/01-contract.md#L1-L5",
+    "career/day-063/fixture/ConditionalIntakeGapProbe.java#L1-L41",
+    "career/day-063/setup/focused-regression.sh#L1-L23",
+    "career/day-063/02-publication-policy.md#L1-L5",
+    "career/day-063/conditional-intake.patch#L5-L22",
+    "career/day-063/conditional-intake.patch#L23-L35",
+    "career/day-063/conditional-intake.patch#L37-L45",
+    "career/day-063/conditional-intake.patch#L46-L53",
+    "career/day-063/conditional-intake.patch#L55-L76",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L37-L58",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L60-L81",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L82-L99",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L101-L128",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L129-L159",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L161-L190",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L192-L227",
+    "career/day-063/evidence/fixed.log#L1-L37",
+    "career/day-063/regression-registration.patch#L1-L18",
+    "career/day-063/evidence/parity.log#L1-L2",
+    "career/day-063/evidence/local-strict-summary.log#L1-L23",
+    "career/day-063/evidence/make-archive.log#L1-L18",
+    "career/day-063/evidence/ci-build.log#L1-L43",
+    "career/day-063/evidence/ci-repeat.log#L1-L19",
+    "career/day-063/05-acceptance.md#L1-L13",
+    "career/day-063/03-practice.md#L1-L6",
+    "career/day-063/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -31401,9 +32035,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 934,
-    "blocks": 1202,
-    "steps": 1202,
+    "files": 950,
+    "blocks": 1228,
+    "steps": 1228,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -37416,6 +38050,136 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 062 · Hand over conditional publication for bounded parallel intake",
       "startStep": 1202,
       "id": "career/day-062/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 063 · Define conditional intake and compatibility requirements",
+      "startStep": 1203,
+      "id": "career/day-063/01-contract.md#L1-L5"
+    },
+    {
+      "title": "Day 063 · Pause parsing and advance the registry in a competing operation",
+      "startStep": 1204,
+      "id": "career/day-063/fixture/ConditionalIntakeGapProbe.java#L1-L41"
+    },
+    {
+      "title": "Day 063 · Reproduce the old unconditional publication gap",
+      "startStep": 1205,
+      "id": "career/day-063/setup/focused-regression.sh#L1-L23"
+    },
+    {
+      "title": "Day 063 · Separate preparation and capability-specific publication",
+      "startStep": 1206,
+      "id": "career/day-063/02-publication-policy.md#L1-L5"
+    },
+    {
+      "title": "Day 063 · Model distinct conditional outcomes and immutable preparation",
+      "startStep": 1207,
+      "id": "career/day-063/conditional-intake.patch#L5-L22"
+    },
+    {
+      "title": "Day 063 · Retain legacy no-write and unconditional submission semantics",
+      "startStep": 1208,
+      "id": "career/day-063/conditional-intake.patch#L23-L35"
+    },
+    {
+      "title": "Day 063 · Require explicit expected version and optional capability",
+      "startStep": 1209,
+      "id": "career/day-063/conditional-intake.patch#L37-L45"
+    },
+    {
+      "title": "Day 063 · Submit a conditional immutable batch once after successful preparation",
+      "startStep": 1210,
+      "id": "career/day-063/conditional-intake.patch#L46-L53"
+    },
+    {
+      "title": "Day 063 · Extract shared bounded preparation and interruption guard",
+      "startStep": 1211,
+      "id": "career/day-063/conditional-intake.patch#L55-L76"
+    },
+    {
+      "title": "Day 063 · Record port selection, token, caller and immutable command batch",
+      "startStep": 1212,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L37-L58"
+    },
+    {
+      "title": "Day 063 · Test invalid capability, token and missing file without submission",
+      "startStep": 1213,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L60-L81"
+    },
+    {
+      "title": "Day 063 · Verify matched and stale header-only policies",
+      "startStep": 1214,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L82-L99"
+    },
+    {
+      "title": "Day 063 · Verify ordered immutable publication despite reverse worker completion",
+      "startStep": 1215,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L101-L128"
+    },
+    {
+      "title": "Day 063 · Preserve input and business rejection precedence",
+      "startStep": 1216,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L129-L159"
+    },
+    {
+      "title": "Day 063 · Exercise competing publication and explicit fresh caller decision",
+      "startStep": 1217,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L161-L190"
+    },
+    {
+      "title": "Day 063 · Propagate unexpected worker, interruption and uncertain write failures",
+      "startStep": 1218,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java#L192-L227"
+    },
+    {
+      "title": "Day 063 · Execute corrected conditional intake regression",
+      "startStep": 1219,
+      "id": "career/day-063/evidence/fixed.log#L1-L37"
+    },
+    {
+      "title": "Day 063 · Register conditional intake regression in Make and Maven",
+      "startStep": 1220,
+      "id": "career/day-063/regression-registration.patch#L1-L18"
+    },
+    {
+      "title": "Day 063 · Check independent test inventory parity",
+      "startStep": 1221,
+      "id": "career/day-063/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 063 · Execute full strict Make and independent JUnit regression",
+      "startStep": 1222,
+      "id": "career/day-063/evidence/local-strict-summary.log#L1-L23"
+    },
+    {
+      "title": "Day 063 · Inspect exact production archive and actual CLI result",
+      "startStep": 1223,
+      "id": "career/day-063/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 063 · Confirm full hosted JDK and pinned Maven quality gates",
+      "startStep": 1224,
+      "id": "career/day-063/evidence/ci-build.log#L1-L43"
+    },
+    {
+      "title": "Day 063 · Confirm offline repeat and byte-identical archive",
+      "startStep": 1225,
+      "id": "career/day-063/evidence/ci-repeat.log#L1-L19"
+    },
+    {
+      "title": "Day 063 · Reconcile integration acceptance and preserved limits",
+      "startStep": 1226,
+      "id": "career/day-063/05-acceptance.md#L1-L13"
+    },
+    {
+      "title": "Day 063 · Practice stale-import debugging and precedence reasoning",
+      "startStep": 1227,
+      "id": "career/day-063/03-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 063 · Hand over conditional intake and plan receipt projection",
+      "startStep": 1228,
+      "id": "career/day-063/04-handover.md#L1-L5"
     }
   ]
 };

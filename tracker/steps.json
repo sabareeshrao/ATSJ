@@ -10816,5 +10816,239 @@
     "day": 62,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define conditional intake and compatibility requirements",
+    "step": 1203,
+    "path": "career/day-063/01-contract.md",
+    "day": 63,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Pause parsing and advance the registry in a competing operation",
+    "step": 1204,
+    "path": "career/day-063/fixture/ConditionalIntakeGapProbe.java",
+    "day": 63,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce the old unconditional publication gap",
+    "step": 1205,
+    "path": "career/day-063/setup/focused-regression.sh",
+    "day": 63,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Separate preparation and capability-specific publication",
+    "step": 1206,
+    "path": "career/day-063/02-publication-policy.md",
+    "day": 63,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Model distinct conditional outcomes and immutable preparation",
+    "step": 1207,
+    "path": "career/day-063/conditional-intake.patch",
+    "day": 63,
+    "time": "10:25",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Retain legacy no-write and unconditional submission semantics",
+    "step": 1208,
+    "path": "career/day-063/conditional-intake.patch",
+    "day": 63,
+    "time": "10:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Require explicit expected version and optional capability",
+    "step": 1209,
+    "path": "career/day-063/conditional-intake.patch",
+    "day": 63,
+    "time": "11:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Submit a conditional immutable batch once after successful preparation",
+    "step": 1210,
+    "path": "career/day-063/conditional-intake.patch",
+    "day": 63,
+    "time": "11:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Extract shared bounded preparation and interruption guard",
+    "step": 1211,
+    "path": "career/day-063/conditional-intake.patch",
+    "day": 63,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Record port selection, token, caller and immutable command batch",
+    "step": 1212,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "12:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test invalid capability, token and missing file without submission",
+    "step": 1213,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "12:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify matched and stale header-only policies",
+    "step": 1214,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "13:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify ordered immutable publication despite reverse worker completion",
+    "step": 1215,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Preserve input and business rejection precedence",
+    "step": 1216,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "13:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise competing publication and explicit fresh caller decision",
+    "step": 1217,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "14:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Propagate unexpected worker, interruption and uncertain write failures",
+    "step": 1218,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ConditionalParallelManifestIntakeTest.java",
+    "day": 63,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute corrected conditional intake regression",
+    "step": 1219,
+    "path": "career/day-063/evidence/fixed.log",
+    "day": 63,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register conditional intake regression in Make and Maven",
+    "step": 1220,
+    "path": "career/day-063/regression-registration.patch",
+    "day": 63,
+    "time": "15:15",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Check independent test inventory parity",
+    "step": 1221,
+    "path": "career/day-063/evidence/parity.log",
+    "day": 63,
+    "time": "15:25",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute full strict Make and independent JUnit regression",
+    "step": 1222,
+    "path": "career/day-063/evidence/local-strict-summary.log",
+    "day": 63,
+    "time": "15:35",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect exact production archive and actual CLI result",
+    "step": 1223,
+    "path": "career/day-063/evidence/make-archive.log",
+    "day": 63,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm full hosted JDK and pinned Maven quality gates",
+    "step": 1224,
+    "path": "career/day-063/evidence/ci-build.log",
+    "day": 63,
+    "time": "16:05",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm offline repeat and byte-identical archive",
+    "step": 1225,
+    "path": "career/day-063/evidence/ci-repeat.log",
+    "day": 63,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile integration acceptance and preserved limits",
+    "step": 1226,
+    "path": "career/day-063/05-acceptance.md",
+    "day": 63,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice stale-import debugging and precedence reasoning",
+    "step": 1227,
+    "path": "career/day-063/03-practice.md",
+    "day": 63,
+    "time": "16:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over conditional intake and plan receipt projection",
+    "step": 1228,
+    "path": "career/day-063/04-handover.md",
+    "day": 63,
+    "time": "17:05",
+    "kind": "action"
   }
 ]

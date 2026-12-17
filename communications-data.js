@@ -6019,6 +6019,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Versioned local registry verified. Next integrate conditional publication into bounded parallel manifest intake with explicit expected version and no worker publishing.",
       "to": "Engineering team",
       "relatedAction": "Hand over conditional publication for bounded parallel intake"
+    },
+    {
+      "id": "COM-498",
+      "day": 63,
+      "step": 1203,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Conditional import requirement",
+      "body": "Keep existing unconditional callers working. New callers provide their expected registry version, with one atomic submission only after bounded parallel validation.",
+      "to": "Engineering team",
+      "relatedAction": "Define conditional intake and compatibility requirements"
+    },
+    {
+      "id": "COM-499",
+      "day": 63,
+      "step": 1205,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Baseline accepts a stale import decision",
+      "body": "Observation version 0, another write advances to 1, legacy import succeeds and advances to 2. This was permitted by the old unconditional API; conditional callers need an explicit path.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the old unconditional publication gap"
+    },
+    {
+      "id": "COM-500",
+      "day": 63,
+      "step": 1206,
+      "time": "10:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Empty manifest and precedence agreed",
+      "body": "Conditional header-only checks the version without mutation; legacy header-only does not write. File and row errors precede storage checks; stale precedes store-level duplicate validation.",
+      "to": "Engineering team",
+      "relatedAction": "Separate preparation and capability-specific publication"
+    },
+    {
+      "id": "COM-501",
+      "day": 63,
+      "step": 1211,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Shared preparation without publication",
+      "body": "Keep existing parser and worker cancellation in private shared preparation. Return an immutable ordered list; only the caller may invoke either port path.",
+      "to": "Engineering team",
+      "relatedAction": "Extract shared bounded preparation and interruption guard"
+    },
+    {
+      "id": "COM-502",
+      "day": 63,
+      "step": 1219,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused integration regression green",
+      "body": "35 named checks pass: same-token conflict after paused parsing, competing write retained, explicit refresh, order, header-only, compatibility, no prefix and no retry.",
+      "to": "Engineering team",
+      "relatedAction": "Execute corrected conditional intake regression"
+    },
+    {
+      "id": "COM-503",
+      "day": 63,
+      "step": 1221,
+      "time": "15:25",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Both regression inventories agree",
+      "body": "48 packaged regression mains and eight historical Make mains. New conditional intake is included.",
+      "to": "Engineering team",
+      "relatedAction": "Check independent test inventory parity"
+    },
+    {
+      "id": "COM-504",
+      "day": 63,
+      "step": 1225,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Hosted quality gates green",
+      "body": "Full JDK 21, pinned Maven 3.9.9, 50 passing JUnit cases, exact archive and byte-identical clean rebuild.",
+      "to": "Engineering team",
+      "relatedAction": "Confirm offline repeat and byte-identical archive"
+    },
+    {
+      "id": "COM-505",
+      "day": 63,
+      "step": 1228,
+      "time": "17:05",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 063 handover",
+      "body": "Conditional intake complete for the tested local reference. Next classify input, stale, business and infrastructure outcomes in structured intake receipts.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over conditional intake and plan receipt projection"
     }
   ],
   "defects": [
@@ -6581,6 +6677,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1180,
       "verifiedAt": 1193,
       "proof": "Original probe exits 1: both read count 1 and apply count 2; intended count 3. Optional conditional publication accepts one same-version winner and rejects the stale loser, then explicit reread/recomputation reaches count 3. Corrected focused suite passes 39 named checks. Original unconditional API intentionally unchanged."
+    },
+    {
+      "id": "BUG-063-A",
+      "title": "Legacy intake cannot reject a stale caller decision after parallel preparation",
+      "day": 63,
+      "opened": 1205,
+      "verifiedAt": 1219,
+      "proof": "Actual baseline exits 1: observed 0, competing commit 1, unconditional import advances to 2. Corrected explicit conditional path with paused parsing returns stale 0/1 without a prefix; refreshing after caller decision applies at 2. All 35 focused checks pass. Old unconditional API intentionally unchanged."
     }
   ]
 };

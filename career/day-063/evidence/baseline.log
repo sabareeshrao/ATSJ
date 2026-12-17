@@ -1,0 +1,6 @@
+Focused strict compilation: exit 0
+Observed version=0; competing commit version=1
+Legacy intake outcome=Submitted[result=Applied[inserted=1, replaced=0, total=2]]
+Final version=2; IDs=[SUR-OTHER, SUR-INTAKE]
+Exception in thread "main" java.lang.AssertionError: STALE_INTAKE_PUBLISHED: no conditional import entry point
+	at com.atsj.survey.service.ConditionalIntakeGapProbe.main(ConditionalIntakeGapProbe.java:38)

@@ -3595,6 +3595,11 @@
           "day": 62,
           "step": 1193,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1219,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3645,6 +3650,11 @@
           "day": 53,
           "step": 1015,
           "path": "career/day-053/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1219,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3760,6 +3770,11 @@
           "day": 54,
           "step": 1032,
           "path": "career/day-054/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1219,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3845,6 +3860,11 @@
           "day": 62,
           "step": 1193,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1219,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3880,6 +3900,11 @@
           "day": 62,
           "step": 1193,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1219,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3900,6 +3925,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1215,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3920,6 +3950,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1218,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -3970,6 +4005,11 @@
           "day": 62,
           "step": 1198,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1224,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -4000,6 +4040,11 @@
           "day": 62,
           "step": 1195,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1221,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -4025,6 +4070,11 @@
           "day": 62,
           "step": 1196,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1222,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -4065,6 +4115,11 @@
           "day": 62,
           "step": 1199,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1225,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -4105,6 +4160,11 @@
           "day": 62,
           "step": 1193,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1217,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     },
@@ -4120,6 +4180,11 @@
           "day": 62,
           "step": 1193,
           "path": "career/day-062/VERIFICATION.md"
+        },
+        {
+          "day": 63,
+          "step": 1219,
+          "path": "career/day-063/VERIFICATION.md"
         }
       ]
     }
@@ -5239,6 +5304,24 @@
         "Maven"
       ],
       "task": "Reproduce stale intentions and then explicitly reread and recompute after a conditional conflict."
+    },
+    {
+      "day": 63,
+      "achievement": "Shared bounded preparation, caller-only conditional publication, physical-line precedence, checked header-only token and explicit refreshed decision.",
+      "next": "Day 64 — Structured manifest intake receipts and failure classification",
+      "reference": "35 new named checks; 56 Make mains and 1,848 named checks; 50 hosted JUnit cases; 233 production classes; two byte-identical Maven clean builds. Reinforced existing skills.",
+      "tech": [
+        "Optional capabilities",
+        "Pattern matching instanceof",
+        "Sealed outcomes",
+        "ExecutorService",
+        "Future",
+        "Conditional publication",
+        "Immutable commands",
+        "JUnit",
+        "Maven"
+      ],
+      "task": "Reproduce the stale import gap and test the corrected path, compare input and storage rejection precedence, and reason about explicit refresh after a conflict."
     }
   ],
   "technologies": [

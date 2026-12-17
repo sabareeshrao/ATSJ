@@ -1,0 +1,19 @@
+2026-12-17T21:34:26.6355999Z ##[group]Run sh tooling/verify-reproducible.sh "$(command -v mvn)"
+2026-12-17T21:34:28.0417447Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes
+2026-12-17T21:34:29.8802393Z [INFO] Compiling 50 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:34:31.5602516Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:34:32.0243875Z 35 checks passed
+2026-12-17T21:34:32.4549127Z PASS stale header-only returns explicit stale version
+2026-12-17T21:34:32.4577781Z PASS earliest physical-line error precedes stale check despite reverse completion
+2026-12-17T21:34:32.4583732Z PASS competing writer commits while parsing is paused
+2026-12-17T21:34:32.4584592Z PASS conditional import rejects stale token after parsing
+2026-12-17T21:34:32.4585304Z PASS no stale prefix, no version advance, competing commit retained
+2026-12-17T21:34:32.4585861Z PASS explicit refreshed decision publishes batch at next generation
+2026-12-17T21:34:32.4587304Z PASS checked write failure propagated by identity without retry
+2026-12-17T21:34:32.4587801Z 35 checks passed
+2026-12-17T21:34:32.4730675Z [INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.918 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:34:32.4961008Z [INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:34:32.8196470Z [INFO] BUILD SUCCESS
+2026-12-17T21:34:32.8794013Z First build SHA-256:  87e6ac720acee7ac44635f95821e32226bc231bc9c64c82da50d5511152c9790
+2026-12-17T21:34:32.8794718Z Second build SHA-256: 87e6ac720acee7ac44635f95821e32226bc231bc9c64c82da50d5511152c9790
+2026-12-17T21:34:32.8803029Z Byte-identical archives from two clean builds (same toolchain)

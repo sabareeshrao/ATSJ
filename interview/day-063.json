@@ -1,0 +1,24 @@
+[
+  {
+    "id": 31,
+    "code": "Q0031",
+    "question": "What is the purpose of the instanceof Operator?",
+    "answer": "The instanceof operator checks whether a non-null object is compatible with a type. A pattern such as writer instanceof VersionedSurveyBatchPort versioned also binds a typed variable on a successful check. The negated guard throws if the capability is absent; after that guard, the compiler knows versioned is available. No unchecked downcast to a concrete store is needed.",
+    "day": 63,
+    "step": 1209,
+    "action": "D063-A07",
+    "status": "introduced",
+    "evidence": "career/day-063/VERIFICATION.md"
+  },
+  {
+    "id": 720,
+    "code": "Q0720",
+    "question": "Can you tell me about Thread Pool? Why do we use it, and have you used Thread Pool concepts in any personal or professional project?",
+    "answer": "A thread pool reuses or manages a bounded set of workers instead of creating one thread per submitted task. In the ATSJ reference project a private fixed pool uses one to four workers for up to 256 independently validated rows per invocation; futures are reconciled in file order, pending tasks are cancelled on failure and the pool is closed before one caller-only conditional publish. This is tested project work, not employment experience. A fixed pool by itself has an unbounded queue; the file cap bounds this invocation, not aggregate traffic.",
+    "day": 63,
+    "step": 1215,
+    "action": "D063-A13",
+    "status": "introduced",
+    "evidence": "career/day-063/VERIFICATION.md"
+  }
+]

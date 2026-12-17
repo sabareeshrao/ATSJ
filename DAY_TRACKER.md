@@ -64,10 +64,11 @@
 | 060 | Published | Full Maven build verification, strict static checks and reproducible tooling | 18 | 1138–1155 | 4 | Not assessed |
 | 061 | Published | Concurrent registry publication and consistent snapshot boundary | 22 | 1156–1177 | 14 | Not assessed |
 | 062 | Published | Versioned snapshots and conditional batch publication | 25 | 1178–1202 | 5 | Not assessed |
-| 063 | Planned | Conditional bounded parallel manifest intake | — | — | — | Not started |
-| 064–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 063 | Published | Conditional bounded parallel manifest intake | 26 | 1203–1228 | 2 | Not assessed |
+| 064 | Planned | Structured manifest intake receipts and failure classification | — | — | — | Not started |
+| 065–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 62. Original questions: 2308. Introduced: 329. Unmapped: 1979. Learner-verified: 0.
+Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 63. Original questions: 2308. Introduced: 331. Unmapped: 1977. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -137,6 +138,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 060 | 5 | 2 | 1 | 8 |
 | 061 | 5 | 2 | 1 | 8 |
 | 062 | 5 | 2 | 1 | 8 |
+| 063 | 5 | 2 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -148,7 +150,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 1202 substantive actions / 1202 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 1228 substantive actions / 1228 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -263,3 +265,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 061](career/day-061/README.md) · [Actual execution evidence](career/day-061/VERIFICATION.md). Concurrent local registry boundary verified; existing milestone count unchanged.
 
 [Day 062](career/day-062/README.md) · [Actual execution evidence](career/day-062/VERIFICATION.md). Versioned conditional local publication verified; milestone count unchanged.
+
+[Day 063](career/day-063/README.md) · [Actual execution evidence](career/day-063/VERIFICATION.md). Conditional bounded parallel intake verified; milestone count unchanged.

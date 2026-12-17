@@ -1,0 +1,76 @@
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java b/career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java
+index d299578..e22be73 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/ParallelManifestIntake.java
+@@ -19,7 +19,16 @@ import java.util.concurrent.Future;
+ /** Bounded local file intake: independent workers parse; the caller alone publishes. */
+ public final class ParallelManifestIntake {
+     public sealed interface Outcome permits InvalidRow, NoChanges, Submitted {}
+-    public record InvalidRow(int line, String code) implements Outcome {}
++    public sealed interface ConditionalOutcome permits InvalidRow, ConditionalSubmitted {}
++    private sealed interface Preparation permits InvalidRow, PreparedChanges {}
++    public record InvalidRow(int line, String code) implements Outcome, ConditionalOutcome, Preparation {}
++    public record ConditionalSubmitted(VersionedSurveyBatchPort.ConditionalResult result)
++            implements ConditionalOutcome {
++        public ConditionalSubmitted { Objects.requireNonNull(result, "MISSING_CONDITIONAL_RESULT"); }
++    }
++    private record PreparedChanges(List<Change> commands) implements Preparation {
++        private PreparedChanges { commands = List.copyOf(commands); }
++    }
+     public record NoChanges() implements Outcome {}
+     public record Submitted(Result result) implements Outcome {
+         public Submitted { Objects.requireNonNull(result, "MISSING_WRITE_RESULT"); }
+@@ -45,8 +54,39 @@ public final class ParallelManifestIntake {
+ 
+     public Outcome importFile(Path path)
+             throws IOException, SurveyInputException, InterruptedException, ExecutionException, WriteFailure {
++        return switch (prepare(path)) {
++            case InvalidRow invalid -> invalid;
++            case PreparedChanges prepared -> {
++                if (prepared.commands().isEmpty()) yield new NoChanges();
++                requireNotInterrupted();
++                yield new Submitted(writer.submit(prepared.commands()));
++            }
++        };
++    }
++
++    /**
++     * Validate the file first, then conditionally publish exactly once on the caller thread.
++     * Header-only input checks the token with an empty batch; stale is never silently ignored.
++     */
++    public ConditionalOutcome importFileIfVersion(Path path, long expectedVersion)
++            throws IOException, SurveyInputException, InterruptedException, ExecutionException, WriteFailure {
++        if (expectedVersion < 0) throw new IllegalArgumentException("INVALID_EXPECTED_VERSION");
++        if (!(writer instanceof VersionedSurveyBatchPort versioned))
++            throw new IllegalStateException("VERSIONED_BATCH_CAPABILITY_REQUIRED");
++        return switch (prepare(path)) {
++            case InvalidRow invalid -> invalid;
++            case PreparedChanges prepared -> {
++                requireNotInterrupted();
++                yield new ConditionalSubmitted(versioned.submitIfVersion(expectedVersion, prepared.commands()));
++            }
++        };
++    }
++
++    // Neither preparation nor any worker can submit to the port.
++    private Preparation prepare(Path path)
++            throws IOException, SurveyInputException, InterruptedException, ExecutionException {
+         List<String> rows = BoundedManifestReader.read(path);
+-        if (rows.isEmpty()) return new NoChanges();
++        if (rows.isEmpty()) return new PreparedChanges(List.of());
+         List<Change> commands = new ArrayList<>(rows.size());
+         // This private pool has at most 4 workers and at most 256 submitted tasks per invocation.
+         try (ExecutorService pool = Executors.newFixedThreadPool(workers)) {
+@@ -71,8 +111,11 @@ public final class ParallelManifestIntake {
+                 for (Future<?> future : pending) if (!future.isDone()) future.cancel(true);
+             }
+         }
++        return new PreparedChanges(commands);
++    }
++
++    private static void requireNotInterrupted() throws InterruptedException {
+         // close() can restore an interrupt received during shutdown; never publish then.
+         if (Thread.interrupted()) throw new InterruptedException("MANIFEST_INTAKE_INTERRUPTED");
+-        return new Submitted(writer.submit(List.copyOf(commands)));
+     }
+ }

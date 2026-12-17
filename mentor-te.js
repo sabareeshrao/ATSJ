@@ -1202,7 +1202,33 @@ window.TRANSCRIPT_MENTOR_TE={
     "D062-A22": "The clean offline repeat passes 49 tests and produces the same SHA-256 and bytes under the observed toolchain.",
     "D062-A23": "M08 through M11 remain verified. The new protection applies only to a single in-process store lifetime; separate processes or databases require their own concurrency contract.",
     "D062-A24": "Run the negative and corrected fixtures independently, explain the generation policy and plan a safe recomputation rather than blindly retrying a stale intent.",
-    "D062-A25": "Next integrate the optional capability into parallel manifest intake. Preserve ordered validation and forbid worker publication."
+    "D062-A25": "Next integrate the optional capability into parallel manifest intake. Preserve ordered validation and forbid worker publication.",
+    "D063-A01": "The caller must retain its observed token while bounded parsing occurs. Preserve unconditional behavior and establish the precedence of input validation, stale conflict and business rejection.",
+    "D063-A02": "Use bounded latches to delay a manifest worker while another caller commits. The original importer cannot carry the observed version.",
+    "D063-A03": "The original strict probe exits 1: observation version 0, competing commit version 1, import still accepted and final version 2. This is legal under the old unconditional contract.",
+    "D063-A04": "Use shared bounded preparation outside the store monitor. Conditional header-only input checks the expected token with an empty batch; legacy header-only input remains no-write.",
+    "D063-A05": "Preserve InvalidRow for both entry points, introduce ConditionalSubmitted and a private prepared-change result. Defensively copy the prepared list.",
+    "D063-A06": "Reuse shared preparation but preserve the existing empty-path outcome. After valid nonempty preparation, check interruption and call the old write method exactly once.",
+    "D063-A07": "Reject negative versions and unsupported writer capability before file access. Pattern matching selects the versioned port without a concrete store dependency.",
+    "D063-A08": "InvalidRow passes directly through; validated input including an empty manifest reaches submitIfVersion on the caller thread. Preserve the returned typed outcome without retry.",
+    "D063-A09": "Keep worker parsing and ordered future reconciliation in the preparation stage. Both publishing paths use the interruption guard and workers never submit to storage.",
+    "D063-A10": "Wrap the real local adapter in a recording versioned port. Distinguish conditional and unconditional calls and capture the publisher thread for exact boundary assertions.",
+    "D063-A11": "Assert that negative tokens and missing capability fail before file access; a genuine I/O failure must propagate without publishing.",
+    "D063-A12": "Legacy header-only returns NoChanges with zero writes. A current conditional token performs one checked no-op; a stale token or interruption must not publish.",
+    "D063-A13": "Force two tasks to complete in reverse order, then require physical encounter order, one caller-thread conditional submission, and terminated workers.",
+    "D063-A14": "Matched duplicate returns its exact batch index without prefix; stale precedes duplicate validation. Malformed input and reader caps still reject before contacting the port.",
+    "D063-A15": "Pause parsing until another commit changes version 0 to 1. The stale request must leave only the competitor; explicitly refresh and publish the newly approved batch at version 2.",
+    "D063-A16": "Preserve the worker cause, cancel and await pending work on caller interruption, and propagate the same checked write failure without retry.",
+    "D063-A17": "All 35 named checks pass, including the observed stale rejection, no partial prefix, exact refreshed decision and compatible legacy paths.",
+    "D063-A18": "Both test inventories include the new test main; neither independent build lane silently skips the integration.",
+    "D063-A19": "48 packaged mains and eight historical entries agree with the maintained inventories.",
+    "D063-A20": "56 mains produce 1,848 named checks; all 50 JUnit cases pass. The local compiler fallback uses source and target 21.",
+    "D063-A21": "The independently packaged archive contains 233 production classes; the real mixed manifest still reports 11 attempts, four accepted and seven rejected.",
+    "D063-A22": "The hosted full JDK strict build, registry parity, 50 JUnit cases and exact archive/CLI validation pass.",
+    "D063-A23": "The second clean build passes the same tests and has an identical archive digest under the observed toolchain.",
+    "D063-A24": "M08–M11 remain verified; conditional storage decisions are scoped to one adapter and store lifetime. No global traffic or distributed isolation claim.",
+    "D063-A25": "Reproduce the old behavior and fix, then independently test malformed stale input and explain why refreshing requires a new caller decision.",
+    "D063-A26": "Next expose structured results with reliable physical-line diagnostics and explicit infrastructure uncertainty without changing parser or publication semantics."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1243,6 +1269,7 @@ window.TRANSCRIPT_MENTOR_TE={
     59,
     60,
     61,
-    62
+    62,
+    63
   ]
 };
