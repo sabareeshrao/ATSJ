@@ -183,3 +183,6 @@ list-historical-tests:
 
 # Day 061 — bounded competing writers and consistent immutable snapshots.
 PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
+
+# Day 062 — versioned snapshots and conditional publication regressions.
+PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest

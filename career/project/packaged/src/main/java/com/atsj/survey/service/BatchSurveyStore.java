@@ -27,15 +27,44 @@ public final class BatchSurveyStore implements SurveyStore {
     public record Applied(int inserted, int replaced, int total) implements Result {}
     public record Rejected(int index, String id, Reason reason) implements Result {}
 
-    // All accesses to current and its mutable contents use this private monitor.
+    public record VersionedSnapshot(long version, List<AcceptedSurvey> surveys) {
+        public VersionedSnapshot {
+            if (version < 0) throw new IllegalArgumentException("INVALID_VERSION");
+            surveys = List.copyOf(surveys);
+        }
+    }
+
+    public sealed interface ConditionalResult permits VersionMatched, StaleVersion {}
+    public record VersionMatched(Result result, long version) implements ConditionalResult {}
+    public record StaleVersion(long expected, long actual) implements ConditionalResult {}
+
+    // All accesses to current, its mutable contents and version use this private monitor.
     private final Object monitor = new Object();
     private SurveyRegistry current = new SurveyRegistry();
+    private long version;
+
+    // Advance before mutation so overflow cannot publish or reuse a version.
+    private long nextVersionLocked() { return Math.incrementExact(version); }
 
     @Override public boolean register(AcceptedSurvey survey) {
-        synchronized (monitor) { return current.register(survey); }
+        synchronized (monitor) {
+            if (survey == null) throw new IllegalArgumentException("MISSING_ACCEPTED_SURVEY");
+            if (current.find(survey.getId()) != null) return false;
+            long next = nextVersionLocked();
+            if (!current.register(survey)) throw new IllegalStateException("BROKEN_REGISTRY_INSERT");
+            version = next;
+            return true;
+        }
     }
     @Override public boolean update(AcceptedSurvey replacement) {
-        synchronized (monitor) { return current.update(replacement); }
+        synchronized (monitor) {
+            if (replacement == null) throw new IllegalArgumentException("MISSING_ACCEPTED_SURVEY");
+            if (current.find(replacement.getId()) == null) return false;
+            long next = nextVersionLocked();
+            if (!current.update(replacement)) throw new IllegalStateException("BROKEN_REGISTRY_REPLACE");
+            version = next;
+            return true;
+        }
     }
     @Override public AcceptedSurvey find(String id) {
         synchronized (monitor) { return current.find(id); }
@@ -45,6 +74,22 @@ public final class BatchSurveyStore implements SurveyStore {
     }
     @Override public List<AcceptedSurvey> snapshot() {
         synchronized (monitor) { return current.snapshot(); }
+    }
+
+    public VersionedSnapshot versionedSnapshot() {
+        synchronized (monitor) { return new VersionedSnapshot(version, current.snapshot()); }
+    }
+
+    /** Compare the caller's same-instance observation and publish under one monitor. */
+    public ConditionalResult applyIfVersion(long expectedVersion, List<Change> changes) {
+        if (expectedVersion < 0) throw new IllegalArgumentException("INVALID_EXPECTED_VERSION");
+        if (changes == null) throw new IllegalArgumentException("MISSING_CHANGES");
+        List<Change> commands = new ArrayList<>(changes);
+        synchronized (monitor) {
+            if (expectedVersion != version) return new StaleVersion(expectedVersion, version);
+            Result result = applyLocked(commands);
+            return new VersionMatched(result, version);
+        }
     }
 
     public Result apply(List<Change> changes) {
@@ -87,7 +132,9 @@ public final class BatchSurveyStore implements SurveyStore {
         }
 
         // Publish exactly once while holding the same monitor used by every reader/writer.
+        long next = nextVersionLocked();
         current = staged;
+        version = next;
         return new Applied(inserted, replaced, current.size());
     }
 }
