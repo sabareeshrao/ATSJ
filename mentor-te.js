@@ -775,7 +775,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D041-A17": "The clean package gate passes 1112 assertions plus the parser probe. Previous receipt, digest, ZIP and CSV contracts remain intact.",
     "D041-A18": "Run all earlier package demos and the new file-based receipt commands. Independent parser confirms its fields and archive verification confirms exactly 105 production classes.",
     "D041-A19": "Try duplicate keys, unknown versions, malformed bytes and noncanonical values. Publish and verify a receipt, then explain why versioned encoding does not provide authentication.",
-    "D041-A20": "Versioned receipt files now support bounded decoding and controlled publication. Next, validate multiple artifact/receipt pairs with typed per-item outcomes and error isolation."
+    "D041-A20": "Versioned receipt files now support bounded decoding and controlled publication. Next, validate multiple artifact/receipt pairs with typed per-item outcomes and error isolation.",
+    "D042-A01": "Preserve request order and duplicate occurrences, produce one typed outcome per item, aggregate all status counts including zeros, and isolate expected file and parsing failures.",
+    "D042-A02": "Decode an ordered valid-invalid-valid receipt sequence without per-item error isolation. A malformed middle receipt interrupts later validation.",
+    "D042-A03": "The fixture completes one out of three requests, then aborts on the unsupported version. The isolated assertion exits 1 and the last valid receipt never runs.",
+    "D042-A04": "Represent match, mismatch and failure as sealed record variants with invariant-checked construction. The six status values distinguish valid comparison results from receipt and artifact failures.",
+    "D042-A05": "Copy report outcomes defensively and build EnumMap counts initialized with every status. Expose unmodifiable counts and use allMatch to define empty batch behavior.",
+    "D042-A06": "Catch malformed and I/O failures at their respective operation boundaries, retain diagnostics and continue with the next request. A snapshot preserves duplicates and order; unexpected failures still propagate.",
+    "D042-A07": "Construct explicit path pairs, switch exhaustively over the sealed outcomes, print per-item flags or diagnostics and fixed-order totals. Exit 2 if any item fails or mismatches.",
+    "D042-A08": "Python parses indexed status lines, verifies detailed match flags and every expected stage, then independently derives totals and checks the actual summary.",
+    "D042-A09": "The batch emits two matches and one occurrence of each other status, including the final match after failures. Exit 2 represents mixed results; independent order and totals verification passes.",
+    "D042-A10": "The same valid pair submitted twice yields two match outcomes, every other category is zero and exit 0. Independent summary verification passes.",
+    "D042-A11": "An empty batch reports all six zero counts and allMatched=true with exit 0. A lone artifact argument fails before processing with exit 1.",
+    "D042-A12": "Use valid, malformed, missing and changed files plus a duplicate request. Verify exact seven statuses, ordered request identity and mismatch comparison flags.",
+    "D042-A13": "Verify receipt-first failure precedence, I/O diagnostics, count reconciliation, unmodifiable report list and map, unchanged files and successful duplicate batch.",
+    "D042-A14": "Verify empty counts, reject null request structures before file operations and disallow inconsistent failure status. Clean the isolated test directory after execution.",
+    "D042-A15": "All 34 focused assertions pass for mixed outcomes, stable order, stage-specific errors, immutable counts and invalid input rejection.",
+    "D042-A16": "Append the new batch test to the existing test suite; preserve all previous receipt and archive targets.",
+    "D042-A17": "The clean package gate passes 1146 assertions plus the parser probe, preserving earlier code and file contracts.",
+    "D042-A18": "Run all previous packaged demos and the new batch CLI on the actual generated ZIP and receipt. Independent verification confirms both matches; exact 114 production classes verified.",
+    "D042-A19": "Build mixed, all-valid and empty batches; reconcile total outcomes and status counts and explain why invalid receipt errors are handled before artifact reads.",
+    "D042-A20": "Ordered batch outcomes now preserve errors without aborting later work. Next, read explicit request pairs from a bounded manifest with physical-line diagnostics and path policy."
   },
   "files": {},
   "briefEnglishDays": [
@@ -795,6 +815,7 @@ window.TRANSCRIPT_MENTOR_TE={
     38,
     39,
     40,
-    41
+    41,
+    42
   ]
 };

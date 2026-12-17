@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-041",
+  "revision": "atsj-career-042",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -191,7 +191,12 @@ window.DEEPRESEARCH_DATA={
     "Codec diagnostics": "#e0ab8b",
     "Codec implementation": "#9ec5eb",
     "Codec integration": "#bba8dc",
-    "Codec verification": "#b7d99e"
+    "Codec verification": "#b7d99e",
+    "Batch validation design": "#84c1b5",
+    "Batch diagnostics": "#e0ab8b",
+    "Typed batch implementation": "#9ec5eb",
+    "Batch integration": "#bba8dc",
+    "Batch verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -384,7 +389,12 @@ window.DEEPRESEARCH_DATA={
     "Codec diagnostics": "Duplicate field defect and strict rejection",
     "Codec implementation": "Explicit UTF-8, canonical parse and bounded read",
     "Codec integration": "File-based receipt observation and verification",
-    "Codec verification": "Independent parity, malformed data and boundary checks"
+    "Codec verification": "Independent parity, malformed data and boundary checks",
+    "Batch validation design": "Ordered per-artifact batch contract",
+    "Batch diagnostics": "Fail-fast defect and correction",
+    "Typed batch implementation": "Sealed results, narrow exception boundaries and summary counts",
+    "Batch integration": "CLI batch outcomes and fixed-order status totals",
+    "Batch verification": "Independent order/count verification and invariant tests"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4824,6 +4834,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 041 · 14:40",
           "status": "Development action",
           "lessonId": "D041-A16"
+        },
+        {
+          "start": 132,
+          "end": 133,
+          "name": "Register typed batch validation regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register typed batch validation regression main",
+          "anchor": "Day 042 · 14:40",
+          "status": "Development action",
+          "lessonId": "D042-A16"
         }
       ]
     },
@@ -12635,6 +12656,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D041-A20"
         }
       ]
+    },
+    "career/day-042/01-contract.md": {
+      "primary": "Batch validation design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define ordered batch receipt validation and stage-specific outcomes",
+          "domain": "Batch validation design",
+          "kind": "declaration",
+          "comment": "Define ordered batch receipt validation and stage-specific outcomes",
+          "anchor": "Day 042 · 09:00",
+          "status": "Development action",
+          "lessonId": "D042-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/receiptbatch/FailFastReceiptProbe.java": {
+      "primary": "Batch diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Construct fail-fast receipt processing defect fixture",
+          "domain": "Batch diagnostics",
+          "kind": "declaration",
+          "comment": "Construct fail-fast receipt processing defect fixture",
+          "anchor": "Day 042 · 09:20",
+          "status": "Development action",
+          "lessonId": "D042-A02"
+        }
+      ]
+    },
+    "career/day-042/setup/01-fail-fast-defect.sh": {
+      "primary": "Batch diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Reproduce early abort after malformed second receipt",
+          "domain": "Batch diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce early abort after malformed second receipt",
+          "anchor": "Day 042 · 09:40",
+          "status": "Development action",
+          "lessonId": "D042-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java": {
+      "primary": "Typed batch implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 62,
+          "name": "Define request pair sealed outcomes and stage-specific enum",
+          "domain": "Typed batch implementation",
+          "kind": "declaration",
+          "comment": "Define request pair sealed outcomes and stage-specific enum",
+          "anchor": "Day 042 · 10:00",
+          "status": "Development action",
+          "lessonId": "D042-A04"
+        },
+        {
+          "start": 64,
+          "end": 82,
+          "name": "Derive immutable summary counts from immutable ordered outcomes",
+          "domain": "Typed batch implementation",
+          "kind": "declaration",
+          "comment": "Derive immutable summary counts from immutable ordered outcomes",
+          "anchor": "Day 042 · 10:20",
+          "status": "Development action",
+          "lessonId": "D042-A05"
+        },
+        {
+          "start": 84,
+          "end": 110,
+          "name": "Validate each receipt before artifact and isolate expected failures",
+          "domain": "Typed batch implementation",
+          "kind": "declaration",
+          "comment": "Validate each receipt before artifact and isolate expected failures",
+          "anchor": "Day 042 · 10:40",
+          "status": "Development action",
+          "lessonId": "D042-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java": {
+      "primary": "Batch integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 43,
+          "name": "Expose alternating artifact and receipt batch CLI",
+          "domain": "Batch integration",
+          "kind": "declaration",
+          "comment": "Expose alternating artifact and receipt batch CLI",
+          "anchor": "Day 042 · 11:00",
+          "status": "Development action",
+          "lessonId": "D042-A07"
+        }
+      ]
+    },
+    "career/day-042/setup/verify-batch.py": {
+      "primary": "Batch verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 35,
+          "name": "Independently check sequenced outcomes and count reconciliation",
+          "domain": "Batch verification",
+          "kind": "declaration",
+          "comment": "Independently check sequenced outcomes and count reconciliation",
+          "anchor": "Day 042 · 11:20",
+          "status": "Development action",
+          "lessonId": "D042-A08"
+        }
+      ]
+    },
+    "career/day-042/setup/02-mixed-correction.sh": {
+      "primary": "Batch diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Verify seven-item mixed batch continues through every expected failure",
+          "domain": "Batch diagnostics",
+          "kind": "declaration",
+          "comment": "Verify seven-item mixed batch continues through every expected failure",
+          "anchor": "Day 042 · 11:40",
+          "status": "Development action",
+          "lessonId": "D042-A09"
+        }
+      ]
+    },
+    "career/day-042/setup/03-valid-batch.sh": {
+      "primary": "Batch integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify all-valid duplicate pair batch reports both occurrences",
+          "domain": "Batch integration",
+          "kind": "declaration",
+          "comment": "Verify all-valid duplicate pair batch reports both occurrences",
+          "anchor": "Day 042 · 12:00",
+          "status": "Development action",
+          "lessonId": "D042-A10"
+        }
+      ]
+    },
+    "career/day-042/setup/04-empty-arguments.sh": {
+      "primary": "Batch integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify empty batch semantics and malformed argument rejection",
+          "domain": "Batch integration",
+          "kind": "declaration",
+          "comment": "Verify empty batch semantics and malformed argument rejection",
+          "anchor": "Day 042 · 13:00",
+          "status": "Development action",
+          "lessonId": "D042-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java": {
+      "primary": "Batch verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 54,
+          "name": "Construct mixed batch and test typed outcomes and exact ordering",
+          "domain": "Batch verification",
+          "kind": "declaration",
+          "comment": "Construct mixed batch and test typed outcomes and exact ordering",
+          "anchor": "Day 042 · 13:20",
+          "status": "Development action",
+          "lessonId": "D042-A12"
+        },
+        {
+          "start": 55,
+          "end": 74,
+          "name": "Test stage diagnostics independent totals and immutable result ownership",
+          "domain": "Batch verification",
+          "kind": "declaration",
+          "comment": "Test stage diagnostics independent totals and immutable result ownership",
+          "anchor": "Day 042 · 13:40",
+          "status": "Development action",
+          "lessonId": "D042-A13"
+        },
+        {
+          "start": 76,
+          "end": 101,
+          "name": "Test empty and invalid request structures and remove fixture directory",
+          "domain": "Batch verification",
+          "kind": "declaration",
+          "comment": "Test empty and invalid request structures and remove fixture directory",
+          "anchor": "Day 042 · 14:00",
+          "status": "Development action",
+          "lessonId": "D042-A14"
+        }
+      ]
+    },
+    "career/day-042/setup/05-batch-tests.sh": {
+      "primary": "Batch verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused typed receipt batch regression assertions",
+          "domain": "Batch verification",
+          "kind": "declaration",
+          "comment": "Execute focused typed receipt batch regression assertions",
+          "anchor": "Day 042 · 14:20",
+          "status": "Development action",
+          "lessonId": "D042-A15"
+        }
+      ]
+    },
+    "career/day-042/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean regression and rebuild production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean regression and rebuild production archive",
+          "anchor": "Day 042 · 15:00",
+          "status": "Development action",
+          "lessonId": "D042-A17"
+        }
+      ]
+    },
+    "career/day-042/setup/07-artifact-launch.sh": {
+      "primary": "Batch verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 46,
+          "name": "Verify twenty-four packaged entry points and actual batch results from JAR",
+          "domain": "Batch verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-four packaged entry points and actual batch results from JAR",
+          "anchor": "Day 042 · 15:40",
+          "status": "Development action",
+          "lessonId": "D042-A18"
+        }
+      ]
+    },
+    "career/day-042/02-practice.md": {
+      "primary": "Batch validation design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice per-item failure isolation and independent reconciliation",
+          "domain": "Batch validation design",
+          "kind": "declaration",
+          "comment": "Practice per-item failure isolation and independent reconciliation",
+          "anchor": "Day 042 · 16:20",
+          "status": "Development action",
+          "lessonId": "D042-A19"
+        }
+      ]
+    },
+    "career/day-042/03-handover.md": {
+      "primary": "Batch validation design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover typed validation batch and prepare request manifest parser",
+          "domain": "Batch validation design",
+          "kind": "declaration",
+          "comment": "Handover typed validation batch and prepare request manifest parser",
+          "anchor": "Day 042 · 17:00",
+          "status": "Development action",
+          "lessonId": "D042-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -13054,6 +13374,17 @@ window.DEEPRESEARCH_DATA={
         "Codec implementation",
         "Codec integration",
         "Codec verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 042",
+      [
+        "Batch validation design",
+        "Batch diagnostics",
+        "Typed batch implementation",
+        "Batch integration",
+        "Batch verification",
         "Build integration"
       ]
     ]
@@ -14037,6 +14368,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-041/setup/07-artifact-launch.sh#L1-L42",
         "career/day-041/02-practice.md#L1-L5",
         "career/day-041/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 042 · Batch receipt validation and typed per-artifact outcomes",
+      "ids": [
+        "career/day-042/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/receiptbatch/FailFastReceiptProbe.java#L1-L18",
+        "career/day-042/setup/01-fail-fast-defect.sh#L1-L6",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L1-L62",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L64-L82",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L84-L110",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java#L1-L43",
+        "career/day-042/setup/verify-batch.py#L1-L35",
+        "career/day-042/setup/02-mixed-correction.sh#L1-L6",
+        "career/day-042/setup/03-valid-batch.sh#L1-L3",
+        "career/day-042/setup/04-empty-arguments.sh#L1-L4",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L1-L54",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L55-L74",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L76-L101",
+        "career/day-042/setup/05-batch-tests.sh#L1-L2",
+        "career/project/Makefile#L132-L133",
+        "career/day-042/setup/06-package-regression.sh#L1-L1",
+        "career/day-042/setup/07-artifact-launch.sh#L1-L46",
+        "career/day-042/02-practice.md#L1-L5",
+        "career/day-042/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -19458,6 +19814,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-041/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-042/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/receiptbatch/FailFastReceiptProbe.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-042/setup/01-fail-fast-defect.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/receiptbatch/FailFastReceiptProbe.java#L1-L18"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L1-L62",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/01-fail-fast-defect.sh#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L64-L82",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L1-L62"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L84-L110",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L64-L82"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java#L1-L43",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L84-L110"
+    },
+    {
+      "to": "career/day-042/setup/verify-batch.py#L1-L35",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java#L1-L43"
+    },
+    {
+      "to": "career/day-042/setup/02-mixed-correction.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/verify-batch.py#L1-L35"
+    },
+    {
+      "to": "career/day-042/setup/03-valid-batch.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/02-mixed-correction.sh#L1-L6"
+    },
+    {
+      "to": "career/day-042/setup/04-empty-arguments.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/03-valid-batch.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L1-L54",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/04-empty-arguments.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L55-L74",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L1-L54"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L76-L101",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L55-L74"
+    },
+    {
+      "to": "career/day-042/setup/05-batch-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L76-L101"
+    },
+    {
+      "to": "career/project/Makefile#L132-L133",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/05-batch-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-042/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L132-L133"
+    },
+    {
+      "to": "career/day-042/setup/07-artifact-launch.sh#L1-L46",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-042/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/setup/07-artifact-launch.sh#L1-L46"
+    },
+    {
+      "to": "career/day-042/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -20235,7 +20731,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-041/setup/06-package-regression.sh#L1-L1",
     "career/day-041/setup/07-artifact-launch.sh#L1-L42",
     "career/day-041/02-practice.md#L1-L5",
-    "career/day-041/03-handover.md#L1-L5"
+    "career/day-041/03-handover.md#L1-L5",
+    "career/day-042/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/receiptbatch/FailFastReceiptProbe.java#L1-L18",
+    "career/day-042/setup/01-fail-fast-defect.sh#L1-L6",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L1-L62",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L64-L82",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L84-L110",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java#L1-L43",
+    "career/day-042/setup/verify-batch.py#L1-L35",
+    "career/day-042/setup/02-mixed-correction.sh#L1-L6",
+    "career/day-042/setup/03-valid-batch.sh#L1-L3",
+    "career/day-042/setup/04-empty-arguments.sh#L1-L4",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L1-L54",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L55-L74",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L76-L101",
+    "career/day-042/setup/05-batch-tests.sh#L1-L2",
+    "career/project/Makefile#L132-L133",
+    "career/day-042/setup/06-package-regression.sh#L1-L1",
+    "career/day-042/setup/07-artifact-launch.sh#L1-L46",
+    "career/day-042/02-practice.md#L1-L5",
+    "career/day-042/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -20470,9 +20986,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 619,
-    "blocks": 775,
-    "steps": 775,
+    "files": 634,
+    "blocks": 795,
+    "steps": 795,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -24350,6 +24866,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 041 · Handover strict receipt codec and prepare batch validation",
       "startStep": 775,
       "id": "career/day-041/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 042 · Define ordered batch receipt validation and stage-specific outcomes",
+      "startStep": 776,
+      "id": "career/day-042/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 042 · Construct fail-fast receipt processing defect fixture",
+      "startStep": 777,
+      "id": "career/project/packaged/fixtures/receiptbatch/FailFastReceiptProbe.java#L1-L18"
+    },
+    {
+      "title": "Day 042 · Reproduce early abort after malformed second receipt",
+      "startStep": 778,
+      "id": "career/day-042/setup/01-fail-fast-defect.sh#L1-L6"
+    },
+    {
+      "title": "Day 042 · Define request pair sealed outcomes and stage-specific enum",
+      "startStep": 779,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L1-L62"
+    },
+    {
+      "title": "Day 042 · Derive immutable summary counts from immutable ordered outcomes",
+      "startStep": 780,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L64-L82"
+    },
+    {
+      "title": "Day 042 · Validate each receipt before artifact and isolate expected failures",
+      "startStep": 781,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java#L84-L110"
+    },
+    {
+      "title": "Day 042 · Expose alternating artifact and receipt batch CLI",
+      "startStep": 782,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java#L1-L43"
+    },
+    {
+      "title": "Day 042 · Independently check sequenced outcomes and count reconciliation",
+      "startStep": 783,
+      "id": "career/day-042/setup/verify-batch.py#L1-L35"
+    },
+    {
+      "title": "Day 042 · Verify seven-item mixed batch continues through every expected failure",
+      "startStep": 784,
+      "id": "career/day-042/setup/02-mixed-correction.sh#L1-L6"
+    },
+    {
+      "title": "Day 042 · Verify all-valid duplicate pair batch reports both occurrences",
+      "startStep": 785,
+      "id": "career/day-042/setup/03-valid-batch.sh#L1-L3"
+    },
+    {
+      "title": "Day 042 · Verify empty batch semantics and malformed argument rejection",
+      "startStep": 786,
+      "id": "career/day-042/setup/04-empty-arguments.sh#L1-L4"
+    },
+    {
+      "title": "Day 042 · Construct mixed batch and test typed outcomes and exact ordering",
+      "startStep": 787,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L1-L54"
+    },
+    {
+      "title": "Day 042 · Test stage diagnostics independent totals and immutable result ownership",
+      "startStep": 788,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L55-L74"
+    },
+    {
+      "title": "Day 042 · Test empty and invalid request structures and remove fixture directory",
+      "startStep": 789,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptBatchTest.java#L76-L101"
+    },
+    {
+      "title": "Day 042 · Execute focused typed receipt batch regression assertions",
+      "startStep": 790,
+      "id": "career/day-042/setup/05-batch-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 042 · Register typed batch validation regression main",
+      "startStep": 791,
+      "id": "career/project/Makefile#L132-L133"
+    },
+    {
+      "title": "Day 042 · Run complete clean regression and rebuild production archive",
+      "startStep": 792,
+      "id": "career/day-042/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 042 · Verify twenty-four packaged entry points and actual batch results from JAR",
+      "startStep": 793,
+      "id": "career/day-042/setup/07-artifact-launch.sh#L1-L46"
+    },
+    {
+      "title": "Day 042 · Practice per-item failure isolation and independent reconciliation",
+      "startStep": 794,
+      "id": "career/day-042/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 042 · Handover typed validation batch and prepare request manifest parser",
+      "startStep": 795,
+      "id": "career/day-042/03-handover.md#L1-L5"
     }
   ]
 };

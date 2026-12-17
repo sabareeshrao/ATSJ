@@ -1,0 +1,6 @@
+java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java packaged/src/main/java/com/atsj/survey/cli/ReceiptBatchDemo.java
+cp build/receipt-batch/valid/inventory.zip build/receipt-batch/changed/inventory.zip
+python3 -c "from pathlib import Path; p=Path('build/receipt-batch/changed/inventory.zip'); b=bytearray(p.read_bytes()); b[0]^=1; p.write_bytes(b)"
+java -cp build/packaged/main com.atsj.survey.cli.ReceiptBatchDemo build/receipt-batch/valid/inventory.zip build/receipt-batch/valid/inventory.receipt build/receipt-batch/missing.zip build/receipt-batch/invalid.receipt build/receipt-batch/changed/inventory.zip build/receipt-batch/valid/inventory.receipt build/receipt-batch/valid/inventory.zip build/receipt-batch/missing.receipt build/receipt-batch/missing.zip build/receipt-batch/valid/inventory.receipt / build/receipt-batch/valid/inventory.receipt build/receipt-batch/valid/inventory.zip build/receipt-batch/valid/inventory.receipt > build/receipt-batch/mixed.txt
+cat build/receipt-batch/mixed.txt
+python3 ../day-042/setup/verify-batch.py mixed build/receipt-batch/mixed.txt

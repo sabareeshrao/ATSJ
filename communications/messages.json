@@ -3967,6 +3967,102 @@
       "body": "Canonical bounded v1 receipt files verified. Next: batch validation and typed per-artifact outcomes with independent error handling.",
       "to": "Engineering team",
       "relatedAction": "Handover strict receipt codec and prepare batch validation"
+    },
+    {
+      "id": "COM-327",
+      "day": 42,
+      "step": 776,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-042",
+      "body": "Validate explicit artifact/receipt batches in input order. A malformed or missing item must not stop independent requests.",
+      "to": "Engineering team",
+      "relatedAction": "Define ordered batch receipt validation and stage-specific outcomes"
+    },
+    {
+      "id": "COM-328",
+      "day": 42,
+      "step": 776,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Batch acceptance requirements",
+      "body": "Preserve duplicate occurrences, classify six statuses and retain comparison flags or stage diagnostics; derive all counts from immutable outcomes. Do not swallow unexpected runtime failures.",
+      "to": "Engineering team",
+      "relatedAction": "Define ordered batch receipt validation and stage-specific outcomes"
+    },
+    {
+      "id": "COM-329",
+      "day": 42,
+      "step": 778,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Fail-fast receipt defect reproduced",
+      "body": "The valid-invalid-valid receipt fixture decodes one of three requests, then aborts. It does not reach the last valid receipt.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce early abort after malformed second receipt"
+    },
+    {
+      "id": "COM-330",
+      "day": 42,
+      "step": 784,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Mixed batch isolation verified",
+      "body": "Seven requests produce two matches and one of each other status, including a successful final request after errors. Mixed exit 2 and independent counts verified.",
+      "to": "Engineering team",
+      "relatedAction": "Verify seven-item mixed batch continues through every expected failure"
+    },
+    {
+      "id": "COM-331",
+      "day": 42,
+      "step": 786,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Valid and empty batch behavior verified",
+      "body": "Duplicate valid pairs produce two matches and exit 0. Empty returns all zero counts and exit 0; malformed argument list exits 1 before processing.",
+      "to": "Engineering team",
+      "relatedAction": "Verify empty batch semantics and malformed argument rejection"
+    },
+    {
+      "id": "COM-332",
+      "day": 42,
+      "step": 790,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Typed batch tests passed",
+      "body": "34 focused assertions passed including immutable counts, receipt-first error ordering and read-only artifacts.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused typed receipt batch regression assertions"
+    },
+    {
+      "id": "COM-333",
+      "day": 42,
+      "step": 792,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1146 assertions plus the parser probe passed; all previous exports and receipt verification remain available.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean regression and rebuild production archive"
+    },
+    {
+      "id": "COM-334",
+      "day": 42,
+      "step": 795,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 042 handover — ATSJ-042",
+      "body": "Ordered typed batch validation verified. Next: bounded request manifest parsing with physical-line diagnostics and controlled path policy.",
+      "to": "Engineering team",
+      "relatedAction": "Handover typed validation batch and prepare request manifest parser"
     }
   ],
   "defects": [
@@ -4345,6 +4441,14 @@
       "opened": 758,
       "verifiedAt": 764,
       "proof": "DuplicateReceiptProbe exited 1: naive map replaced bytes=3 with bytes=9. Corrected CLI rejected the same duplicate receipt with RECEIPT_STRUCTURE before attempting missing artifact access; intended validation exit 1."
+    },
+    {
+      "id": "BUG-042-A",
+      "title": "Fail-fast receipt validation aborts unrelated later requests",
+      "day": 42,
+      "opened": 778,
+      "verifiedAt": 784,
+      "proof": "FailFastReceiptProbe exited 1 after completing 1 of 3 receipts. Corrected ReceiptBatchDemo processes 7 of 7 including the final match; mixed exit 2 and independent ordered status totals passed."
     }
   ]
 }

@@ -43,10 +43,11 @@
 | 039 | Published | SHA-256 artifact integrity and streaming digest verification | 20 | 716–735 | 0 | Not assessed |
 | 040 | Published | Immutable artifact receipts and digest provenance | 20 | 736–755 | 1 | Not assessed |
 | 041 | Published | Versioned artifact receipt encoding and strict bounded parsing | 20 | 756–775 | 1 | Not assessed |
-| 042 | Planned | Batch receipt validation and typed per-artifact outcomes | — | — | — | Not started |
-| 043–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 042 | Published | Batch receipt validation and typed per-artifact outcomes | 20 | 776–795 | 1 | Not assessed |
+| 043 | Planned | Bounded batch request manifest parsing and controlled path policy | — | — | — | Not started |
+| 044–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 41. Original questions: 2308. Introduced: 277. Unmapped: 2031. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 42. Original questions: 2308. Introduced: 278. Unmapped: 2030. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -95,6 +96,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 039 | 5 | 2 | 1 | 8 |
 | 040 | 5 | 2 | 1 | 8 |
 | 041 | 5 | 2 | 1 | 8 |
+| 042 | 5 | 2 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -106,7 +108,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 775 substantive actions / 775 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 795 substantive actions / 795 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -179,3 +181,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 040](career/day-040/README.md) · [Actual execution evidence](career/day-040/VERIFICATION.md).
 
 [Day 041](career/day-041/README.md) · [Actual execution evidence](career/day-041/VERIFICATION.md).
+
+[Day 042](career/day-042/README.md) · [Actual execution evidence](career/day-042/VERIFICATION.md).

@@ -128,3 +128,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptTest
 
 # Day 041 — canonical bounded versioned receipt codec regression.
 PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptCodecTest
+
+# Day 042 — typed per-artifact batch validation regression.
+PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptBatchTest

@@ -1356,6 +1356,11 @@
           "day": 19,
           "step": 298,
           "path": "career/day-019/VERIFICATION.md"
+        },
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
         }
       ]
     },
@@ -1491,6 +1496,11 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
         }
       ]
     },
@@ -1681,6 +1691,11 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
         }
       ]
     },
@@ -2856,6 +2871,11 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
         }
       ]
     },
@@ -2896,6 +2916,11 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
         }
       ]
     },
@@ -2926,6 +2951,41 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0146",
+      "day": 42,
+      "category": "Core Java",
+      "name": "Represent ordered batch verification results with sealed typed outcomes",
+      "step": 779,
+      "proof": "Explicitly model match, mismatch and stage failures; preserve occurrence order and retain detailed verification or diagnostics while rejecting inconsistent variants.",
+      "evidence": [
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0147",
+      "day": 42,
+      "category": "Development",
+      "name": "Isolate expected per-item failures and reconcile immutable batch summaries",
+      "step": 781,
+      "proof": "Validate receipt before artifact, classify expected narrow-boundary exceptions, continue later requests, derive all status counts and expose distinct CLI exit codes.",
+      "evidence": [
+        {
+          "day": 42,
+          "step": 790,
+          "path": "career/day-042/VERIFICATION.md"
         }
       ]
     }
@@ -3615,6 +3675,27 @@
         "Outlook"
       ],
       "task": "Encode a Unicode receipt, test malformed and oversized inputs, publish a separate expected receipt and verify a changed artifact without trusting metadata as authentication."
+    },
+    {
+      "day": 42,
+      "achievement": "Ordered typed batch receipt validation, per-item error isolation, receipt-first checks, immutable outcomes and zero-inclusive status summaries.",
+      "next": "Bounded batch request manifest parsing and controlled path policy",
+      "reference": "34 new assertions, 1146 total; fail-fast defect corrected; 114 production classes and twenty-four JAR entry points",
+      "tech": [
+        "Java",
+        "Sealed interface",
+        "Records",
+        "EnumMap",
+        "List.copyOf",
+        "Pattern switch",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Run mixed, valid and empty batches; reconcile ordered outcome counts and explain expected versus unexpected exception handling."
     }
   ],
   "technologies": [

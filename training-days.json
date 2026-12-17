@@ -483,5 +483,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 42,
+    "title": "Batch receipt validation and typed per-artifact outcomes",
+    "start": 776,
+    "end": 795,
+    "actions": 20,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

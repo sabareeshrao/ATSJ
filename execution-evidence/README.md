@@ -155,3 +155,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 041
 
 63 observed Linux command responses. Duplicate overwrite defect reproduced and corrected; independent canonical receipt round-trip and artifact parity verified. 38 new checks (1112 total), twenty-three JAR entry points, exact 105 production classes. [Actual outputs](../career/day-041/VERIFICATION.md).
+
+## Day 042
+
+68 observed Linux command responses. Fail-fast receipt defect reproduced and corrected; mixed, valid and empty batches independently reconciled. 34 new checks (1146 total), twenty-four JAR entry points, exact 114 production classes. [Actual outputs](../career/day-042/VERIFICATION.md).

@@ -1,0 +1,13 @@
+[
+  {
+    "id": 289,
+    "code": "Q0289",
+    "question": "What strategies do you majorly use for exception handling?",
+    "answer": "Use narrow exception boundaries and distinguish expected item failures, ordinary non-exceptional business outcomes and unexpected programming errors. In the receipt batch, receipt parsing and receipt I/O failures become explicit typed statuses before any artifact read. Artifact input or I/O failures are classified separately; a digest mismatch is an ordinary comparison result. The batch continues later independent requests, but null request structures and unexpected runtime errors propagate. The CLI returns a nonzero aggregate mismatch status and retains per-item diagnostics rather than hiding failed work.",
+    "day": 42,
+    "step": 781,
+    "action": "D042-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptBatch.java"
+  }
+]
