@@ -146,3 +146,6 @@ PACKAGED_TESTS += com.atsj.survey.service.RemediationWorkItemTest
 
 # Day 047 — immutable multi-item review session and batch decision regression.
 PACKAGED_TESTS += com.atsj.survey.service.RemediationSessionTest
+
+# Day 048 — immutable review-session summary and decision audit regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationAuditTest

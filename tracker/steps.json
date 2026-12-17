@@ -8053,5 +8053,185 @@
     "day": 47,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define immutable session-summary and complete accepted-decision audit contract",
+    "step": 896,
+    "path": "career/day-048/01-contract.md",
+    "day": 48,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct latest-only audit defect fixture",
+    "step": 897,
+    "path": "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java",
+    "day": 48,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce audit history loss from selecting only the last decision",
+    "step": 898,
+    "path": "career/day-048/setup/01-latest-only.sh",
+    "day": 48,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Derive zero-inclusive state counters and long accepted-decision total",
+    "step": 899,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java",
+    "day": 48,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare stable eleven-field machine CSV schema and reason encoding",
+    "step": 900,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java",
+    "day": 48,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Stream every accepted transition and publish without overwriting audit files",
+    "step": 901,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java",
+    "day": 48,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create multi-item audit walkthrough and reject a stale staged batch",
+    "step": 902,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java",
+    "day": 48,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define independent CSV parser and revision reconciliation oracle",
+    "step": 903,
+    "path": "career/day-048/setup/verify-audit.py",
+    "day": 48,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify complete six-row audit and original validation outcomes",
+    "step": 904,
+    "path": "career/day-048/setup/02-audit-walkthrough.sh",
+    "day": 48,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce no-clobber rejection and verify existing audit digest",
+    "step": 905,
+    "path": "career/day-048/setup/03-audit-collision.sh",
+    "day": 48,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify header-only exports for initial zero-selection and no-issue cases",
+    "step": 906,
+    "path": "career/day-048/setup/04-empty-audits.sh",
+    "day": 48,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test zero-inclusive immutable summary and rejected batch exclusion",
+    "step": 907,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java",
+    "day": 48,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test deterministic audit rows and caller-owned Writer failure",
+    "step": 908,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java",
+    "day": 48,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify no-clobber file publication and maximum 512-history row audit",
+    "step": 909,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java",
+    "day": 48,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused audit completeness and reconciliation assertions",
+    "step": 910,
+    "path": "career/day-048/setup/05-audit-tests.sh",
+    "day": 48,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register session summary and decision audit regression main",
+    "step": 911,
+    "path": "career/project/Makefile",
+    "day": 48,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean package with audit regression included",
+    "step": 912,
+    "path": "career/day-048/setup/06-package-regression.sh",
+    "day": 48,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged audit export and all prior entry points",
+    "step": 913,
+    "path": "career/day-048/setup/07-artifact-launch.sh",
+    "day": 48,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice history reconciliation and machine CSV field encoding",
+    "step": 914,
+    "path": "career/day-048/02-practice.md",
+    "day": 48,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover complete audit and prepare bounded decision-command input",
+    "step": 915,
+    "path": "career/day-048/03-handover.md",
+    "day": 48,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

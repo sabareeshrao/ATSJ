@@ -179,3 +179,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 047
 
 123 observed Linux command responses. Partial application defect reproduced and corrected; typed rejected and successful snapshot traces independently verified. 68 new checks (1379 total), twenty-nine JAR entry points, exact 146 production classes. [Actual outputs](../career/day-047/VERIFICATION.md).
+
+## Day 048
+
+121 observed Linux command responses. Latest-only audit defect reproduced and corrected; exact accepted history, state and revision counts independently reconciled. 34 new checks (1413 total), thirty JAR entry points, exact 149 production classes. [Actual outputs](../career/day-048/VERIFICATION.md).

@@ -4543,6 +4543,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Multi-item session and batch conflict semantics verified. Next: deterministic session summary with decision audit export and explicit reconciliation.",
       "to": "Engineering team",
       "relatedAction": "Handover immutable sessions and prepare audit export"
+    },
+    {
+      "id": "COM-375",
+      "day": 48,
+      "step": 896,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-048",
+      "body": "Add a read-only review-session summary and accepted decision export derived from the same immutable snapshot.",
+      "to": "Engineering team",
+      "relatedAction": "Define immutable session-summary and complete accepted-decision audit contract"
+    },
+    {
+      "id": "COM-376",
+      "day": 48,
+      "step": 896,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Audit export acceptance requirements",
+      "body": "Reconcile selected and omitted counts and all state counts; one row per accepted decision with exact scope, original status, revision, state edge and metadata. Stable item/revision ordering, not global chronology; CREATE only.",
+      "to": "Engineering team",
+      "relatedAction": "Define immutable session-summary and complete accepted-decision audit contract"
+    },
+    {
+      "id": "COM-377",
+      "day": 48,
+      "step": 898,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Latest-only audit defect reproduced",
+      "body": "Two accepted transitions produced one projected row and discarded the first decision. Probe exits 1; complete history is required.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce audit history loss from selecting only the last decision"
+    },
+    {
+      "id": "COM-378",
+      "day": 48,
+      "step": 904,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Full audit reconciliation verified",
+      "body": "Six accepted decisions produce six exact rows from three selected items. A staged third decision is rejected and not exported. Original statuses remain intact; Unicode and quotes verify.",
+      "to": "Engineering team",
+      "relatedAction": "Verify complete six-row audit and original validation outcomes"
+    },
+    {
+      "id": "COM-379",
+      "day": 48,
+      "step": 905,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Audit destination protection verified",
+      "body": "Second CREATE fails with FileAlreadyExistsException. SHA-256 and byte comparison match, no temporary staging file remains, and existing audit passes independent verification.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce no-clobber rejection and verify existing audit digest"
+    },
+    {
+      "id": "COM-380",
+      "day": 48,
+      "step": 910,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Audit regression passed",
+      "body": "34 focused checks pass including maximum 512 audit rows and exact schema/encoding.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused audit completeness and reconciliation assertions"
+    },
+    {
+      "id": "COM-381",
+      "day": 48,
+      "step": 912,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1413 assertions plus parser probe; prior packaged entry points retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean package with audit regression included"
+    },
+    {
+      "id": "COM-382",
+      "day": 48,
+      "step": 915,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 048 handover — ATSJ-048",
+      "body": "Immutable session summary and complete decision audit verified. Next: strict bounded decision-command format and typed revision-aware application.",
+      "to": "Engineering team",
+      "relatedAction": "Handover complete audit and prepare bounded decision-command input"
     }
   ],
   "defects": [
@@ -4969,6 +5065,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 878,
       "verifiedAt": 884,
       "proof": "PartialBatchProbe exited 1: second decision rejected but first item changed to IN_REVIEW. Corrected CLI rejected index 1 INVALID_TRANSITION with both originals OPEN/revision=0; independent verification passed, and two valid commands published new IN_REVIEW/revision=1 snapshots."
+    },
+    {
+      "id": "BUG-048-A",
+      "title": "Latest-only export discards earlier accepted transitions",
+      "day": 48,
+      "opened": 898,
+      "verifiedAt": 904,
+      "proof": "LatestOnlyAuditProbe exited 1: acceptedDecisions=2 but exportedRows=1. Corrected CLI produced six expected rows for six accepted decisions, including all four first-item revisions and two second-item revisions. Independent CSV parser verified exact rows, immutable states and rejected-attempt exclusion."
     }
   ]
 };

@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-047",
+  "revision": "atsj-career-048",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -219,7 +219,12 @@ window.DEEPRESEARCH_DATA={
     "Session diagnostics": "#e0ab8b",
     "Session implementation": "#9ec5eb",
     "Session integration": "#bba8dc",
-    "Session verification": "#b7d99e"
+    "Session verification": "#b7d99e",
+    "Audit design": "#84c1b5",
+    "Audit diagnostics": "#e0ab8b",
+    "Audit implementation": "#9ec5eb",
+    "Audit integration": "#bba8dc",
+    "Audit verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -440,7 +445,12 @@ window.DEEPRESEARCH_DATA={
     "Session diagnostics": "Partial update reproduction and staged correction",
     "Session implementation": "Immutable ordered lookup and guarded batch application",
     "Session integration": "Explicit scoped batch outcome and trace",
-    "Session verification": "Independent trace, rollback and maximum batch tests"
+    "Session verification": "Independent trace, rollback and maximum batch tests",
+    "Audit design": "Complete accepted-decision and summary contract",
+    "Audit diagnostics": "Latest-only history loss and full audit correction",
+    "Audit implementation": "Zero-inclusive state summary and ordered CSV export",
+    "Audit integration": "Deterministic multi-item audit and file publication",
+    "Audit verification": "Independent CSV readback, revision reconciliation and no-clobber tests"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4946,6 +4956,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 047 · 14:40",
           "status": "Development action",
           "lessonId": "D047-A16"
+        },
+        {
+          "start": 150,
+          "end": 151,
+          "name": "Register session summary and decision audit regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register session summary and decision audit regression main",
+          "anchor": "Day 048 · 14:40",
+          "status": "Development action",
+          "lessonId": "D048-A16"
         }
       ]
     },
@@ -14551,6 +14572,311 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D047-A20"
         }
       ]
+    },
+    "career/day-048/01-contract.md": {
+      "primary": "Audit design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define immutable session-summary and complete accepted-decision audit contract",
+          "domain": "Audit design",
+          "kind": "declaration",
+          "comment": "Define immutable session-summary and complete accepted-decision audit contract",
+          "anchor": "Day 048 · 09:00",
+          "status": "Development action",
+          "lessonId": "D048-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java": {
+      "primary": "Audit diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Construct latest-only audit defect fixture",
+          "domain": "Audit diagnostics",
+          "kind": "declaration",
+          "comment": "Construct latest-only audit defect fixture",
+          "anchor": "Day 048 · 09:20",
+          "status": "Development action",
+          "lessonId": "D048-A02"
+        }
+      ]
+    },
+    "career/day-048/setup/01-latest-only.sh": {
+      "primary": "Audit diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce audit history loss from selecting only the last decision",
+          "domain": "Audit diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce audit history loss from selecting only the last decision",
+          "anchor": "Day 048 · 09:40",
+          "status": "Development action",
+          "lessonId": "D048-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java": {
+      "primary": "Audit implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 47,
+          "name": "Derive zero-inclusive state counters and long accepted-decision total",
+          "domain": "Audit implementation",
+          "kind": "declaration",
+          "comment": "Derive zero-inclusive state counters and long accepted-decision total",
+          "anchor": "Day 048 · 10:00",
+          "status": "Development action",
+          "lessonId": "D048-A04"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java": {
+      "primary": "Audit implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Declare stable eleven-field machine CSV schema and reason encoding",
+          "domain": "Audit implementation",
+          "kind": "declaration",
+          "comment": "Declare stable eleven-field machine CSV schema and reason encoding",
+          "anchor": "Day 048 · 10:20",
+          "status": "Development action",
+          "lessonId": "D048-A05"
+        },
+        {
+          "start": 18,
+          "end": 43,
+          "name": "Stream every accepted transition and publish without overwriting audit files",
+          "domain": "Audit implementation",
+          "kind": "declaration",
+          "comment": "Stream every accepted transition and publish without overwriting audit files",
+          "anchor": "Day 048 · 10:40",
+          "status": "Development action",
+          "lessonId": "D048-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java": {
+      "primary": "Audit integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 74,
+          "name": "Create multi-item audit walkthrough and reject a stale staged batch",
+          "domain": "Audit integration",
+          "kind": "declaration",
+          "comment": "Create multi-item audit walkthrough and reject a stale staged batch",
+          "anchor": "Day 048 · 11:00",
+          "status": "Development action",
+          "lessonId": "D048-A07"
+        }
+      ]
+    },
+    "career/day-048/setup/verify-audit.py": {
+      "primary": "Audit verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 68,
+          "name": "Define independent CSV parser and revision reconciliation oracle",
+          "domain": "Audit verification",
+          "kind": "declaration",
+          "comment": "Define independent CSV parser and revision reconciliation oracle",
+          "anchor": "Day 048 · 11:20",
+          "status": "Development action",
+          "lessonId": "D048-A08"
+        }
+      ]
+    },
+    "career/day-048/setup/02-audit-walkthrough.sh": {
+      "primary": "Audit diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Verify complete six-row audit and original validation outcomes",
+          "domain": "Audit diagnostics",
+          "kind": "declaration",
+          "comment": "Verify complete six-row audit and original validation outcomes",
+          "anchor": "Day 048 · 11:40",
+          "status": "Development action",
+          "lessonId": "D048-A09"
+        }
+      ]
+    },
+    "career/day-048/setup/03-audit-collision.sh": {
+      "primary": "Audit integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reproduce no-clobber rejection and verify existing audit digest",
+          "domain": "Audit integration",
+          "kind": "declaration",
+          "comment": "Reproduce no-clobber rejection and verify existing audit digest",
+          "anchor": "Day 048 · 12:00",
+          "status": "Development action",
+          "lessonId": "D048-A10"
+        }
+      ]
+    },
+    "career/day-048/setup/04-empty-audits.sh": {
+      "primary": "Audit integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Verify header-only exports for initial zero-selection and no-issue cases",
+          "domain": "Audit integration",
+          "kind": "declaration",
+          "comment": "Verify header-only exports for initial zero-selection and no-issue cases",
+          "anchor": "Day 048 · 13:00",
+          "status": "Development action",
+          "lessonId": "D048-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java": {
+      "primary": "Audit verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 83,
+          "name": "Test zero-inclusive immutable summary and rejected batch exclusion",
+          "domain": "Audit verification",
+          "kind": "declaration",
+          "comment": "Test zero-inclusive immutable summary and rejected batch exclusion",
+          "anchor": "Day 048 · 13:20",
+          "status": "Development action",
+          "lessonId": "D048-A12"
+        },
+        {
+          "start": 84,
+          "end": 113,
+          "name": "Test deterministic audit rows and caller-owned Writer failure",
+          "domain": "Audit verification",
+          "kind": "declaration",
+          "comment": "Test deterministic audit rows and caller-owned Writer failure",
+          "anchor": "Day 048 · 13:40",
+          "status": "Development action",
+          "lessonId": "D048-A13"
+        },
+        {
+          "start": 114,
+          "end": 156,
+          "name": "Verify no-clobber file publication and maximum 512-history row audit",
+          "domain": "Audit verification",
+          "kind": "declaration",
+          "comment": "Verify no-clobber file publication and maximum 512-history row audit",
+          "anchor": "Day 048 · 14:00",
+          "status": "Development action",
+          "lessonId": "D048-A14"
+        }
+      ]
+    },
+    "career/day-048/setup/05-audit-tests.sh": {
+      "primary": "Audit verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused audit completeness and reconciliation assertions",
+          "domain": "Audit verification",
+          "kind": "declaration",
+          "comment": "Execute focused audit completeness and reconciliation assertions",
+          "anchor": "Day 048 · 14:20",
+          "status": "Development action",
+          "lessonId": "D048-A15"
+        }
+      ]
+    },
+    "career/day-048/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean package with audit regression included",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean package with audit regression included",
+          "anchor": "Day 048 · 15:00",
+          "status": "Development action",
+          "lessonId": "D048-A17"
+        }
+      ]
+    },
+    "career/day-048/setup/07-artifact-launch.sh": {
+      "primary": "Audit verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 84,
+          "name": "Verify packaged audit export and all prior entry points",
+          "domain": "Audit verification",
+          "kind": "declaration",
+          "comment": "Verify packaged audit export and all prior entry points",
+          "anchor": "Day 048 · 15:40",
+          "status": "Development action",
+          "lessonId": "D048-A18"
+        }
+      ]
+    },
+    "career/day-048/02-practice.md": {
+      "primary": "Audit design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice history reconciliation and machine CSV field encoding",
+          "domain": "Audit design",
+          "kind": "declaration",
+          "comment": "Practice history reconciliation and machine CSV field encoding",
+          "anchor": "Day 048 · 16:20",
+          "status": "Development action",
+          "lessonId": "D048-A19"
+        }
+      ]
+    },
+    "career/day-048/03-handover.md": {
+      "primary": "Audit design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover complete audit and prepare bounded decision-command input",
+          "domain": "Audit design",
+          "kind": "declaration",
+          "comment": "Handover complete audit and prepare bounded decision-command input",
+          "anchor": "Day 048 · 17:00",
+          "status": "Development action",
+          "lessonId": "D048-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -15036,6 +15362,17 @@ window.DEEPRESEARCH_DATA={
         "Session implementation",
         "Session integration",
         "Session verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 048",
+      [
+        "Audit design",
+        "Audit diagnostics",
+        "Audit implementation",
+        "Audit integration",
+        "Audit verification",
         "Build integration"
       ]
     ]
@@ -16169,6 +16506,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-047/setup/07-artifact-launch.sh#L1-L76",
         "career/day-047/02-practice.md#L1-L6",
         "career/day-047/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 048 · Deterministic immutable review-session summary and decision audit export",
+      "ids": [
+        "career/day-048/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java#L1-L33",
+        "career/day-048/setup/01-latest-only.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java#L1-L47",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L1-L16",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L18-L43",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java#L1-L74",
+        "career/day-048/setup/verify-audit.py#L1-L68",
+        "career/day-048/setup/02-audit-walkthrough.sh#L1-L10",
+        "career/day-048/setup/03-audit-collision.sh#L1-L7",
+        "career/day-048/setup/04-empty-audits.sh#L1-L14",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L1-L83",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L84-L113",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L114-L156",
+        "career/day-048/setup/05-audit-tests.sh#L1-L2",
+        "career/project/Makefile#L150-L151",
+        "career/day-048/setup/06-package-regression.sh#L1-L1",
+        "career/day-048/setup/07-artifact-launch.sh#L1-L84",
+        "career/day-048/02-practice.md#L1-L6",
+        "career/day-048/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -22430,6 +22792,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-047/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-048/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-047/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-048/setup/01-latest-only.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java#L1-L33"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java#L1-L47",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/01-latest-only.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java#L1-L47"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L18-L43",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L1-L16"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java#L1-L74",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L18-L43"
+    },
+    {
+      "to": "career/day-048/setup/verify-audit.py#L1-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java#L1-L74"
+    },
+    {
+      "to": "career/day-048/setup/02-audit-walkthrough.sh#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/verify-audit.py#L1-L68"
+    },
+    {
+      "to": "career/day-048/setup/03-audit-collision.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/02-audit-walkthrough.sh#L1-L10"
+    },
+    {
+      "to": "career/day-048/setup/04-empty-audits.sh#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/03-audit-collision.sh#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L1-L83",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/04-empty-audits.sh#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L84-L113",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L1-L83"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L114-L156",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L84-L113"
+    },
+    {
+      "to": "career/day-048/setup/05-audit-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L114-L156"
+    },
+    {
+      "to": "career/project/Makefile#L150-L151",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/05-audit-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-048/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L150-L151"
+    },
+    {
+      "to": "career/day-048/setup/07-artifact-launch.sh#L1-L84",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-048/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/setup/07-artifact-launch.sh#L1-L84"
+    },
+    {
+      "to": "career/day-048/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -23327,7 +23829,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-047/setup/06-package-regression.sh#L1-L1",
     "career/day-047/setup/07-artifact-launch.sh#L1-L76",
     "career/day-047/02-practice.md#L1-L6",
-    "career/day-047/03-handover.md#L1-L5"
+    "career/day-047/03-handover.md#L1-L5",
+    "career/day-048/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java#L1-L33",
+    "career/day-048/setup/01-latest-only.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java#L1-L47",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L1-L16",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L18-L43",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java#L1-L74",
+    "career/day-048/setup/verify-audit.py#L1-L68",
+    "career/day-048/setup/02-audit-walkthrough.sh#L1-L10",
+    "career/day-048/setup/03-audit-collision.sh#L1-L7",
+    "career/day-048/setup/04-empty-audits.sh#L1-L14",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L1-L83",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L84-L113",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L114-L156",
+    "career/day-048/setup/05-audit-tests.sh#L1-L2",
+    "career/project/Makefile#L150-L151",
+    "career/day-048/setup/06-package-regression.sh#L1-L1",
+    "career/day-048/setup/07-artifact-launch.sh#L1-L84",
+    "career/day-048/02-practice.md#L1-L6",
+    "career/day-048/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -23562,9 +24084,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 709,
-    "blocks": 895,
-    "steps": 895,
+    "files": 725,
+    "blocks": 915,
+    "steps": 915,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -28042,6 +28564,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 047 · Handover immutable sessions and prepare audit export",
       "startStep": 895,
       "id": "career/day-047/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 048 · Define immutable session-summary and complete accepted-decision audit contract",
+      "startStep": 896,
+      "id": "career/day-048/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 048 · Construct latest-only audit defect fixture",
+      "startStep": 897,
+      "id": "career/project/packaged/fixtures/remediationaudit/LatestOnlyAuditProbe.java#L1-L33"
+    },
+    {
+      "title": "Day 048 · Reproduce audit history loss from selecting only the last decision",
+      "startStep": 898,
+      "id": "career/day-048/setup/01-latest-only.sh#L1-L3"
+    },
+    {
+      "title": "Day 048 · Derive zero-inclusive state counters and long accepted-decision total",
+      "startStep": 899,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSessionSummary.java#L1-L47"
+    },
+    {
+      "title": "Day 048 · Declare stable eleven-field machine CSV schema and reason encoding",
+      "startStep": 900,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L1-L16"
+    },
+    {
+      "title": "Day 048 · Stream every accepted transition and publish without overwriting audit files",
+      "startStep": 901,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAuditCsv.java#L18-L43"
+    },
+    {
+      "title": "Day 048 · Create multi-item audit walkthrough and reject a stale staged batch",
+      "startStep": 902,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAuditDemo.java#L1-L74"
+    },
+    {
+      "title": "Day 048 · Define independent CSV parser and revision reconciliation oracle",
+      "startStep": 903,
+      "id": "career/day-048/setup/verify-audit.py#L1-L68"
+    },
+    {
+      "title": "Day 048 · Verify complete six-row audit and original validation outcomes",
+      "startStep": 904,
+      "id": "career/day-048/setup/02-audit-walkthrough.sh#L1-L10"
+    },
+    {
+      "title": "Day 048 · Reproduce no-clobber rejection and verify existing audit digest",
+      "startStep": 905,
+      "id": "career/day-048/setup/03-audit-collision.sh#L1-L7"
+    },
+    {
+      "title": "Day 048 · Verify header-only exports for initial zero-selection and no-issue cases",
+      "startStep": 906,
+      "id": "career/day-048/setup/04-empty-audits.sh#L1-L14"
+    },
+    {
+      "title": "Day 048 · Test zero-inclusive immutable summary and rejected batch exclusion",
+      "startStep": 907,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L1-L83"
+    },
+    {
+      "title": "Day 048 · Test deterministic audit rows and caller-owned Writer failure",
+      "startStep": 908,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L84-L113"
+    },
+    {
+      "title": "Day 048 · Verify no-clobber file publication and maximum 512-history row audit",
+      "startStep": 909,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAuditTest.java#L114-L156"
+    },
+    {
+      "title": "Day 048 · Execute focused audit completeness and reconciliation assertions",
+      "startStep": 910,
+      "id": "career/day-048/setup/05-audit-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 048 · Register session summary and decision audit regression main",
+      "startStep": 911,
+      "id": "career/project/Makefile#L150-L151"
+    },
+    {
+      "title": "Day 048 · Run clean package with audit regression included",
+      "startStep": 912,
+      "id": "career/day-048/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 048 · Verify packaged audit export and all prior entry points",
+      "startStep": 913,
+      "id": "career/day-048/setup/07-artifact-launch.sh#L1-L84"
+    },
+    {
+      "title": "Day 048 · Practice history reconciliation and machine CSV field encoding",
+      "startStep": 914,
+      "id": "career/day-048/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 048 · Handover complete audit and prepare bounded decision-command input",
+      "startStep": 915,
+      "id": "career/day-048/03-handover.md#L1-L5"
     }
   ]
 };

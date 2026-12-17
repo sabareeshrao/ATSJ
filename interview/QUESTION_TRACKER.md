@@ -541,3 +541,7 @@ No original interview questions introduced. The inventory has Java collection ha
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q0225 | How would you refactor an existing code base to enforce immutability? | 881 | Introduced; practice pending |
+
+## Day 048
+
+No new original questions introduced. Revisit Q0784 (joining versus field serialization) and Q2101 (Writer versus OutputStream) through independent practice; neither is counted as new coverage.

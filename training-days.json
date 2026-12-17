@@ -561,5 +561,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 48,
+    "title": "Deterministic immutable review-session summary and decision audit export",
+    "start": 896,
+    "end": 915,
+    "actions": 20,
+    "questions": 0,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

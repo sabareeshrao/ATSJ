@@ -895,7 +895,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D047-A17": "The full package passes 1379 assertions plus the parser probe and rebuilds the production archive.",
     "D047-A18": "Run all previous packaged entry points plus the session CLI against generated receipts. Both package-level session traces verify; archive contains exactly 146 production classes.",
     "D047-A19": "Predict snapshot and revision results for valid, stale, duplicate, unselected and invalid commands. Distinguish local all-or-nothing construction from a database transaction or concurrent compare-and-set.",
-    "D047-A20": "The ordered multi-item session and typed batch results are verified. Next, reconcile state and revision summaries and export an immutable decision audit without modifying the source artifacts."
+    "D047-A20": "The ordered multi-item session and typed batch results are verified. Next, reconcile state and revision summaries and export an immutable decision audit without modifying the source artifacts.",
+    "D048-A01": "Reconcile selected and omitted counts, all four states and summed item revisions. Export every accepted decision in selected priority and per-item revision order; no rejected attempts or repair claims.",
+    "D048-A02": "Drive a real item through two accepted transitions, then project only its latest event. This shortcut cannot account for prior accepted revisions.",
+    "D048-A03": "The probe reports acceptedDecisions=2, exportedRows=1 and latestAction=COMPLETE_REVIEW before exiting 1. A final state is insufficient to reconstruct its history.",
+    "D048-A04": "Build an EnumMap with all states and sum every selected item history size into a long. Capture immutable counts from one exact session so later snapshots cannot change the summary.",
+    "D048-A05": "Preserve original status, scope and one-based revision with each transition; quote exact validated reason text and double embedded quotes. Raw machine data is not a safe untrusted spreadsheet format.",
+    "D048-A06": "Traverse priority-ordered items then each history in revision order, retaining actor, reason and time. The existing UTF-8 staged publisher uses CREATE, so an existing destination is never replaced.",
+    "D048-A07": "Apply four decisions to the first item and two to the second; the third remains OPEN after a conflicting later command rejects its staged update. Export and print summary from the same snapshot.",
+    "D048-A08": "Read UTF-8 CSV with strict parsing; compare exact schema, rows, reason, statuses and revision chains. Reconcile row counts and final item states to the observed summary, without assuming global chronology.",
+    "D048-A09": "Three selected and one omitted; OPEN=1, DEFERRED=1, REVIEWED=1, IN_REVIEW=0. Six accepted transitions are retained, rejected attempt excluded, and the earlier snapshot has zero decisions; the independent oracle passes.",
+    "D048-A10": "A second CREATE attempt exits 1 with FileAlreadyExistsException; matching SHA-256 and cmp confirm the original bytes remain unchanged. No staging file remains and the original audit still reconciles.",
+    "D048-A11": "Initial three OPEN items, all omitted at zero limit, header-only input and all-match input produce zero accepted rows with correct counts. Independent CSV checks pass.",
+    "D048-A12": "Use known session snapshots and check exact states, total selected omitted, history counts and immutable map. A partially staged but rejected command does not increase accepted history.",
+    "D048-A13": "Assert exact header, stable item/revision order and Unicode quote escaping; earlier and empty snapshots emit header only. A Writer failure propagates without closing the caller-owned writer.",
+    "D048-A14": "Compare published UTF-8 bytes, require collision rejection and no staging leak, then build 256 items with two accepted decisions each; all 512 audit rows must appear in stable order.",
+    "D048-A15": "All 34 checks pass: counts, histories, exact CSV bytes, caller-owned Writer error, CREATE collision and maximum 512 accepted rows.",
+    "D048-A16": "Append the audit regression to the existing package test suite, retaining prior session, validation and export tests.",
+    "D048-A17": "The full package passes 1413 assertions plus the parser probe and rebuilds the production archive.",
+    "D048-A18": "Run all previous packaged entry points plus the audit CLI against generated fixtures. The independent audit parser reconciles the packaged output; archive contains exactly 149 production classes.",
+    "D048-A19": "Revisit prior joining and Writer prompts in a new application: explain why joining alone is not field serialization, and why a local audit export is not tamper-proof storage.",
+    "D048-A20": "The complete accepted-decision audit and reconciled summary are verified. Next, define a strict bounded command input format with typed diagnostics and revision-aware application."
   },
   "files": {},
   "briefEnglishDays": [
@@ -921,6 +941,7 @@ window.TRANSCRIPT_MENTOR_TE={
     44,
     45,
     46,
-    47
+    47,
+    48
   ]
 };
