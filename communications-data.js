@@ -5431,6 +5431,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "M08 accepted for the local reference only. Begin M09 narrow capability port and test doubles on Day 57; M10 and M11 remain open.",
       "to": "Engineering team",
       "relatedAction": "Hand over M08 accepted registry and next adapter boundary"
+    },
+    {
+      "id": "COM-449",
+      "day": 57,
+      "step": 1070,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-057",
+      "body": "Design an application-owned write capability and inject it into the coordinated intake use case. Preserve M08 registry behavior.",
+      "to": "Engineering team",
+      "relatedAction": "Define an application-owned batch intake boundary"
+    },
+    {
+      "id": "COM-450",
+      "day": 57,
+      "step": 1070,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Input, conflict and failure semantics",
+      "body": "Validate the complete input before calling storage. A business rejection is not an infrastructure failure and must not trigger a blind retry.",
+      "to": "Engineering team",
+      "relatedAction": "Define an application-owned batch intake boundary"
+    },
+    {
+      "id": "COM-451",
+      "day": 57,
+      "step": 1072,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Premature write fixture reproduced",
+      "body": "The deliberate per-request loop makes one recorded call before INVALID_COUNT on the second item. The full-validation constraint fails.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce premature port call before complete validation"
+    },
+    {
+      "id": "COM-452",
+      "day": 57,
+      "step": 1077,
+      "time": "11:45",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Adapter translation review",
+      "body": "Keep independent command and result types at the port; map concrete operations and typed conflict reasons only in the outbound adapter.",
+      "to": "Engineering team",
+      "relatedAction": "Map store outcomes without losing conflict reason or index"
+    },
+    {
+      "id": "COM-453",
+      "day": 57,
+      "step": 1084,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Clean regression evidence",
+      "body": "52 configured mains completed with 1,720 passing checks and the new production package.",
+      "to": "Engineering team",
+      "relatedAction": "Compile clean package and execute full regression inventory"
+    },
+    {
+      "id": "COM-454",
+      "day": 57,
+      "step": 1086,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete-validation correction verified",
+      "body": "38 focused checks passed: rejected input makes zero calls, valid input makes one, and checked failure is propagated without a retry.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused test-double and local-adapter checks"
+    },
+    {
+      "id": "COM-455",
+      "day": 57,
+      "step": 1087,
+      "time": "16:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Independent port consumer accepted",
+      "body": "The production-only JAR consumer returns distinct input and business rejections and the accepted report stays at two surveys and five images.",
+      "to": "Engineering team",
+      "relatedAction": "Verify independent production-JAR consumer and unchanged report"
+    },
+    {
+      "id": "COM-456",
+      "day": 57,
+      "step": 1090,
+      "time": "16:40",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 057 M09 handover",
+      "body": "M09 accepted for local reference. Start M10 bounded staged file intake and parallel validation on Day 58; M10 and M11 remain open.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over M09 and prepare bounded file-processing work"
     }
   ],
   "defects": [
@@ -5937,6 +6033,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1054,
       "verifiedAt": 1065,
       "proof": "Intentional naive-loop probe exits 1 BATCH_PREFIX_PUBLISHED: before=[SUR-BASE], after=[SUR-BASE, SUR-NEW]. Staged adapter focused tests exit 0 with 36 checks; existing duplicate discards staged prefix and leaves accepted snapshot unchanged."
+    },
+    {
+      "id": "BUG-057-A",
+      "title": "Naive intake writes a valid prefix before later input validation fails",
+      "day": 57,
+      "opened": 1072,
+      "verifiedAt": 1086,
+      "proof": "Intentional premature write fixture exits 1 WRITE_BEFORE_COMPLETE_VALIDATION: RECORDED_WRITE SUR-GOOD, INPUT_REJECTED INVALID_COUNT, portCalls=1. Corrected use case focused tests exit 0 with 38 checks; late invalid raw input makes zero calls and leaves real state unchanged."
     }
   ]
 };

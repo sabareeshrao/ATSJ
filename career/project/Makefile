@@ -167,3 +167,6 @@ PACKAGED_TESTS += com.atsj.survey.service.RemediationOperatorWorkflowTest
 
 # Day 056 — mixed stable-ID registry batch and ordered publication regression.
 PACKAGED_TESTS += com.atsj.survey.service.BatchSurveyStoreTest
+
+# Day 057 — application-owned batch port and real/recording adapter contract regression.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyBatchIntakeTest

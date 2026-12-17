@@ -1,0 +1,5 @@
+RECORDED_WRITE SUR-GOOD
+INPUT_REJECTED INVALID_COUNT
+portCalls=1
+Exception in thread "main" java.lang.AssertionError: WRITE_BEFORE_COMPLETE_VALIDATION
+	at PrematureWriteProbe.main(PrematureWriteProbe.java:25)

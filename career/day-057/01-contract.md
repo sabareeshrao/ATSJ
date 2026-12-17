@@ -1,0 +1,5 @@
+# ATSJ-057 — Dependency inversion for coordinated survey intake
+M09 requires interfaces, dependency inversion, appropriate patterns and tests against doubles. Day 56 proved the local registry's mixed-write contract; keep that implementation intact.
+Define an application-owned, write-only batch port using domain AcceptedSurvey values and application-owned command/result types. A concrete adapter translates between this port and BatchSurveyStore; no application code imports the concrete store or its nested types.
+The use case accepts ordered raw commands, validates every request into an accepted domain value before making exactly one port call, and returns indexed input errors without calling the port. Empty input is a no-op. Store conflicts remain typed results; a checked write failure propagates unchanged (the caller cannot assume it did not commit), with no automatic retry.
+Constructor injection assembles the use case with the local adapter at the composition edge, or with a recording/failing test double in unit tests. The local adapter remains a single-owner in-memory implementation, not a durable or concurrent transaction.

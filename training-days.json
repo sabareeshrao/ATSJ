@@ -678,5 +678,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 57,
+    "title": "Application-owned batch write port, dependency inversion and test doubles",
+    "start": 1070,
+    "end": 1090,
+    "actions": 21,
+    "questions": 2,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

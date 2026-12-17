@@ -1,0 +1,4 @@
+# Day 057 handover — application dependency boundary
+M09 is accepted for the local reference: application-owned write-only interface, constructors requiring dependencies, complete validation before one immutable ordered port call, concrete local adapter translator, recording/failing unit test double and packaged consumer. The Day 56 BatchSurveyStore and SurveyStore APIs remain intact.
+The checked failure carries its original cause and is neither a business rejection nor a guarantee of rollback. No automatic retry or concurrent/durable claims.
+Day 58: begin M10 safe file-processing foundation and bounded parallelism. Preserve prior ManifestImporter per-row semantics; design a separate bounded staged intake reader with explicit limits, resource ownership and independent parallel validation that preserves original order before exactly one port call. Do not mark M10 verified until representative file/error/resource/concurrency evidence is available.

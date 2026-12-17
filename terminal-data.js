@@ -37066,5 +37066,95 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D057-A03": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-057/setup/run-premature.sh"
+    ],
+    [
+      "output",
+      "RECORDED_WRITE SUR-GOOD\nINPUT_REJECTED INVALID_COUNT\nportCalls=1\nException in thread \"main\" java.lang.AssertionError: WRITE_BEFORE_COMPLETE_VALIDATION\n\tat PrematureWriteProbe.main(PrematureWriteProbe.java:25)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D057-A15": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-057/setup/package.sh"
+    ],
+    [
+      "output",
+      "Compiling 123 packaged production sources\nCompiling 44 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=52; assertion-reporting mains=51; checks=1720"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D057-A16": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-057/setup/verify-boundary.sh"
+    ],
+    [
+      "output",
+      "PASS: port and intake compiled with only domain classes; no concrete storage adapter on classpath\nCompiled application class entries: 14"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D057-A17": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-057/setup/focused.sh"
+    ],
+    [
+      "output",
+      "PASS empty request does not invent store totals\nPASS empty list does not call writer\nPASS null input list rejected\nPASS mandatory writer constructor dependency\nPASS late invalid domain record returns exact index and code\nPASS late invalid record cannot publish valid prefix\nPASS null request indexed\nPASS missing operation indexed\nPASS missing raw record indexed\nPASS domain coordinate validation reused\nPASS all input rejection paths make zero calls\nPASS successful result passed through\nPASS complete batch uses exactly one port call\nPASS both accepted commands transferred\nPASS operation and encounter order retained\nPASS accepted domain value passed, not raw request\nPASS replacement metadata retained\nPASS caller list mutation does not affect submitted commands\nPASS port receives immutable list\nPASS business rejection retained\nPASS rejection not retried\nPASS same checked infrastructure failure propagated\nPASS original cause retained\nPASS infrastructure failure not blindly retried\nPASS broken port implementation fails loudly\nPASS broken result not retried\nPASS real adapter translates successful mixed batch\nPASS real adapter keeps existing registry order\nPASS real replacement applied\nPASS duplicate maps typed reason and index\nPASS real duplicate discards prefix\nPASS missing replacement maps typed reason\nPASS real missing replacement discards prefix\nPASS repeated exact ID maps typed reason\nPASS real repeated ID discards prefix\nPASS late invalid raw input blocked before real adapter\nPASS late invalid raw input leaves real state intact\nPASS adapter requires store at edge\n38 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D057-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-057/setup/accept-package.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 213\nNo extra non-class payload (no Java source or TSV fixture)\nSubmitted[result=Applied[inserted=2, replaced=0, total=2]]\nInvalid[index=1, code=INVALID_COUNT]\nSubmitted[result=Rejected[index=1, id=SUR-PORT-B, reason=ALREADY_REGISTERED]]\nINVENTORY REPORT\nrow id=\"SUR-PORT-A\" images=2 bytes=20\nrow id=\"SUR-PORT-B\" images=3 bytes=30\nTOTAL surveys=2 images=5 bytes=50\nPACKAGED_PORT_ACCEPTED"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

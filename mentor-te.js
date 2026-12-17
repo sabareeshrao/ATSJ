@@ -1069,7 +1069,28 @@ window.TRANSCRIPT_MENTOR_TE={
     "D056-A14": "The production JAR contains exactly 197 class entries. A separate consumer applies a mixed batch, rejects a late duplicate without changing accepted state, and renders three surveys with 12 images.",
     "D056-A15": "Map every original stable-ID, duplicate, update and ordering criterion to executed evidence; M09 through M11 remain outstanding.",
     "D056-A16": "Predict and verify a rejected prefix, mixed batch result, case sensitivity, retained snapshot and expected linear staging cost without asserting concurrent atomicity.",
-    "D056-A17": "The M08 local reference is accepted with its existing API and staged batch feature. Day 57 begins the M09 port and test-double work."
+    "D056-A17": "The M08 local reference is accepted with its existing API and staged batch feature. Day 57 begins the M09 port and test-double work.",
+    "D057-A01": "Preserve the verified local registry and move coordinated intake behind a narrow application-owned capability. Separate input errors, business rejections and infrastructure failure.",
+    "D057-A02": "Declare accepted domain commands, typed results and a checked infrastructure failure. The write-only interface does not expose concrete registry or unrelated read behavior.",
+    "D057-A03": "The deliberate naive per-request composition calls the recorder once before the second raw command is rejected. That violates validation-before-publication.",
+    "D057-A04": "The use case accepts raw requests, represents no-op, indexed invalid input and submitted results separately, and requires the port in its constructor.",
+    "D057-A05": "Copy inputs, guard missing request/operation, reuse AcceptedSurvey construction and return the exact first input error before storage is called.",
+    "D057-A06": "Only the final write call receives validated commands. Checked failures propagate unchanged, with no blind retry or assumption of rollback.",
+    "D057-A07": "Inject the existing BatchSurveyStore into the adapter and convert application operations to store-specific operations without leaking them into intake.",
+    "D057-A08": "Exhaustively translate the concrete store result back to application-owned types, preserving successful counts and every typed rejection reason.",
+    "D057-A09": "The recording writer captures calls and commands without a store. A configurable result or checked failure lets the same use case be tested in isolation.",
+    "D057-A10": "Exercise empty, null and late-invalid input with exact zero writer calls; this test catches the premature-write fixture failure.",
+    "D057-A11": "Record exactly one call with accepted values, mixed operations and encounter order, and check caller mutation cannot change submitted commands.",
+    "D057-A12": "Verify unchanged rejection, same checked failure and original cause, no retry, and explicit failure for a broken null port result.",
+    "D057-A13": "Wire the concrete local adapter at the edge and exercise success plus duplicate, missing, repeated and invalid inputs against actual retained registry state.",
+    "D057-A14": "Register the new test main so every future clean package runs both recording-double and real-adapter assertions with prior regressions.",
+    "D057-A15": "The clean package compiles all sources and runs 52 mains, yielding 1,720 passing checks including the new port tests.",
+    "D057-A16": "Compile only the port and intake with domain classes on the classpath; 14 application class entries are emitted without the concrete store or local adapter.",
+    "D057-A17": "All 38 focused checks pass. Late invalid input has zero writer calls, and business/checked failure paths preserve their distinct outcomes without retries.",
+    "D057-A18": "The production-only archive has 213 class entries. The independent consumer accepts two surveys, rejects invalid input and duplicate conflict, and reports the unchanged five images.",
+    "D057-A19": "Trace every original M09 criterion to the isolated compile, recording/failing double tests, concrete adapter mapping and packaged acceptance. Later file/concurrency/build work remains open.",
+    "D057-A20": "Inject a substitute writer, predict zero or one call and verify failure propagation, then compile the application without the concrete adapter.",
+    "D057-A21": "The local M09 reference is verified. Day 58 begins bounded staged file intake and independent parallel validation without changing the prior per-row importer behavior."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1104,6 +1125,7 @@ window.TRANSCRIPT_MENTOR_TE={
     53,
     54,
     55,
-    56
+    56,
+    57
   ]
 };

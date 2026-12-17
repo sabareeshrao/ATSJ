@@ -1,0 +1,39 @@
+PASS empty request does not invent store totals
+PASS empty list does not call writer
+PASS null input list rejected
+PASS mandatory writer constructor dependency
+PASS late invalid domain record returns exact index and code
+PASS late invalid record cannot publish valid prefix
+PASS null request indexed
+PASS missing operation indexed
+PASS missing raw record indexed
+PASS domain coordinate validation reused
+PASS all input rejection paths make zero calls
+PASS successful result passed through
+PASS complete batch uses exactly one port call
+PASS both accepted commands transferred
+PASS operation and encounter order retained
+PASS accepted domain value passed, not raw request
+PASS replacement metadata retained
+PASS caller list mutation does not affect submitted commands
+PASS port receives immutable list
+PASS business rejection retained
+PASS rejection not retried
+PASS same checked infrastructure failure propagated
+PASS original cause retained
+PASS infrastructure failure not blindly retried
+PASS broken port implementation fails loudly
+PASS broken result not retried
+PASS real adapter translates successful mixed batch
+PASS real adapter keeps existing registry order
+PASS real replacement applied
+PASS duplicate maps typed reason and index
+PASS real duplicate discards prefix
+PASS missing replacement maps typed reason
+PASS real missing replacement discards prefix
+PASS repeated exact ID maps typed reason
+PASS real repeated ID discards prefix
+PASS late invalid raw input blocked before real adapter
+PASS late invalid raw input leaves real state intact
+PASS adapter requires store at edge
+38 checks passed

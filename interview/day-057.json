@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1116,
+    "code": "Q1116",
+    "question": "Other than avoiding NullPointerException, are there other benefits of Constructor Injection? Is it better for testing?",
+    "answer": "Constructor injection declares the required dependency, lets it remain final and makes construction explicit. The recording/failing writer can be passed directly to SurveyBatchIntake without building a concrete registry or Spring context. Tests control result, captured commands and checked failure, while production composition supplies LocalSurveyBatchAdapter. This reduces coupling and enables isolated deterministic unit tests.",
+    "day": 57,
+    "step": 1078,
+    "action": "D057-A09",
+    "status": "introduced",
+    "evidence": "career/day-057/VERIFICATION.md"
+  },
+  {
+    "id": 810,
+    "code": "Q0810",
+    "question": "In SOLID principles, can you explain Liskov Substitution and Interface Segregation with real examples?",
+    "answer": "Interface segregation means a consumer relies only on operations it needs. SurveyBatchIntake depends on the write-only SurveyBatchWritePort, not all SurveyStore reads or concrete registry methods. Liskov substitution means an implementation may be substituted without breaking the observable contract. The local adapter and recording writer can be injected into the same use case; a conforming implementation must preserve the ordered write contract, typed outcomes and failure distinction. The fake is a test double, not a persistent store.",
+    "day": 57,
+    "step": 1082,
+    "action": "D057-A13",
+    "status": "introduced",
+    "evidence": "career/day-057/VERIFICATION.md"
+  }
+]

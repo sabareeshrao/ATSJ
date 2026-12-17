@@ -6473,10 +6473,10 @@
   },
   {
     "id": 810,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 57,
+    "step": 1082,
+    "evidence": "career/day-057/VERIFICATION.md",
     "learner_verified": false
   },
   {
@@ -8921,10 +8921,10 @@
   },
   {
     "id": 1116,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 57,
+    "step": 1078,
+    "evidence": "career/day-057/VERIFICATION.md",
     "learner_verified": false
   },
   {

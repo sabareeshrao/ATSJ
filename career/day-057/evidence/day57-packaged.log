@@ -1,0 +1,13 @@
+Artifact exists and is nonempty
+com/atsj/survey/cli/ManifestImportDemo.class
+Main-Class: com.atsj.survey.cli.ManifestImportDemo
+Exact production class set: 213
+No extra non-class payload (no Java source or TSV fixture)
+Submitted[result=Applied[inserted=2, replaced=0, total=2]]
+Invalid[index=1, code=INVALID_COUNT]
+Submitted[result=Rejected[index=1, id=SUR-PORT-B, reason=ALREADY_REGISTERED]]
+INVENTORY REPORT
+row id="SUR-PORT-A" images=2 bytes=20
+row id="SUR-PORT-B" images=3 bytes=30
+TOTAL surveys=2 images=5 bytes=50
+PACKAGED_PORT_ACCEPTED

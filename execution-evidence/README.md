@@ -215,3 +215,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 056
 
 Four observed Linux command responses: naive loop fails with a partial prefix; full package runs 51 mains and 1,682 checks; 36 focused checks and external production archive consumer pass. [Actual outputs](../career/day-056/VERIFICATION.md).
+
+## Day 057
+
+Five observed Linux command responses: premature per-item call fixture exits 1; clean package runs 52 mains and 1,720 checks; application compiles without storage adapter, 38 focused checks and external archived consumer pass. [Actual outputs](../career/day-057/VERIFICATION.md).

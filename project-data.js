@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-056",
+  "revision": "atsj-career-057",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -256,7 +256,12 @@ window.DEEPRESEARCH_DATA={
     "Registry batch contract": "#80c5b6",
     "Registry batch diagnostics": "#e5af87",
     "Registry batch implementation": "#9ac5eb",
-    "Registry batch verification": "#badba0"
+    "Registry batch verification": "#badba0",
+    "Application boundary": "#80c5b6",
+    "Intake diagnostics": "#e5af87",
+    "Application intake": "#9ac5eb",
+    "Outbound adapter": "#c9b5dc",
+    "Port verification": "#badba0"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -514,7 +519,12 @@ window.DEEPRESEARCH_DATA={
     "Registry batch contract": "Stable ID, ordered updates and scope of local atomic publication",
     "Registry batch diagnostics": "Naive-loop partial state and staged correction",
     "Registry batch implementation": "Private delegate and typed mixed command outcomes",
-    "Registry batch verification": "Ordered snapshot, rejection isolation and packaged consumer"
+    "Registry batch verification": "Ordered snapshot, rejection isolation and packaged consumer",
+    "Application boundary": "Dependency inversion, write-only port and scope",
+    "Intake diagnostics": "Premature write reproduction and validation order",
+    "Application intake": "Complete domain validation and injected write capability",
+    "Outbound adapter": "Translate concrete storage results at the edge",
+    "Port verification": "Recording double, checked failures and adapter substitution"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -5097,6 +5107,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 056 · 14:00",
           "status": "Development action",
           "lessonId": "D056-A11"
+        },
+        {
+          "start": 171,
+          "end": 172,
+          "name": "Add port and adapter contract tests to the existing package suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Add port and adapter contract tests to the existing package suite",
+          "anchor": "Day 057 · 14:40",
+          "status": "Development action",
+          "lessonId": "D057-A14"
         }
       ]
     },
@@ -17325,6 +17346,304 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D056-A17"
         }
       ]
+    },
+    "career/day-057/01-contract.md": {
+      "primary": "Application boundary",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Define an application-owned batch intake boundary",
+          "domain": "Application boundary",
+          "kind": "declaration",
+          "comment": "Define an application-owned batch intake boundary",
+          "anchor": "Day 057 · 09:00",
+          "status": "Development action",
+          "lessonId": "D057-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java": {
+      "primary": "Application boundary",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Define write-only port and independent command/result contract",
+          "domain": "Application boundary",
+          "kind": "declaration",
+          "comment": "Define write-only port and independent command/result contract",
+          "anchor": "Day 057 · 09:20",
+          "status": "Development action",
+          "lessonId": "D057-A02"
+        }
+      ]
+    },
+    "career/day-057/setup/PrematureWriteProbe.java": {
+      "primary": "Intake diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Reproduce premature port call before complete validation",
+          "domain": "Intake diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce premature port call before complete validation",
+          "anchor": "Day 057 · 09:40",
+          "status": "Development action",
+          "lessonId": "D057-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java": {
+      "primary": "Application intake",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Model raw intake outcomes and inject mandatory write dependency",
+          "domain": "Application intake",
+          "kind": "declaration",
+          "comment": "Model raw intake outcomes and inject mandatory write dependency",
+          "anchor": "Day 057 · 10:00",
+          "status": "Development action",
+          "lessonId": "D057-A04"
+        },
+        {
+          "start": 28,
+          "end": 45,
+          "name": "Validate the entire ordered input into accepted domain commands",
+          "domain": "Application intake",
+          "kind": "declaration",
+          "comment": "Validate the entire ordered input into accepted domain commands",
+          "anchor": "Day 057 · 10:30",
+          "status": "Development action",
+          "lessonId": "D057-A05"
+        },
+        {
+          "start": 47,
+          "end": 50,
+          "name": "Submit one immutable ordered batch with honest failure propagation",
+          "domain": "Application intake",
+          "kind": "declaration",
+          "comment": "Submit one immutable ordered batch with honest failure propagation",
+          "anchor": "Day 057 · 11:00",
+          "status": "Development action",
+          "lessonId": "D057-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java": {
+      "primary": "Outbound adapter",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Translate independent application commands at the local storage edge",
+          "domain": "Outbound adapter",
+          "kind": "declaration",
+          "comment": "Translate independent application commands at the local storage edge",
+          "anchor": "Day 057 · 11:20",
+          "status": "Development action",
+          "lessonId": "D057-A07"
+        },
+        {
+          "start": 24,
+          "end": 35,
+          "name": "Map store outcomes without losing conflict reason or index",
+          "domain": "Outbound adapter",
+          "kind": "declaration",
+          "comment": "Map store outcomes without losing conflict reason or index",
+          "anchor": "Day 057 · 11:45",
+          "status": "Development action",
+          "lessonId": "D057-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java": {
+      "primary": "Port verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Implement a recording and failing narrow port test double",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Implement a recording and failing narrow port test double",
+          "anchor": "Day 057 · 12:15",
+          "status": "Development action",
+          "lessonId": "D057-A09"
+        },
+        {
+          "start": 40,
+          "end": 60,
+          "name": "Assert complete validation before any call to storage",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Assert complete validation before any call to storage",
+          "anchor": "Day 057 · 13:00",
+          "status": "Development action",
+          "lessonId": "D057-A10"
+        },
+        {
+          "start": 62,
+          "end": 75,
+          "name": "Verify one immutable ordered command list on successful validation",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Verify one immutable ordered command list on successful validation",
+          "anchor": "Day 057 · 13:25",
+          "status": "Development action",
+          "lessonId": "D057-A11"
+        },
+        {
+          "start": 77,
+          "end": 92,
+          "name": "Distinguish typed business rejection from infrastructure failure",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Distinguish typed business rejection from infrastructure failure",
+          "anchor": "Day 057 · 13:50",
+          "status": "Development action",
+          "lessonId": "D057-A12"
+        },
+        {
+          "start": 94,
+          "end": 121,
+          "name": "Substitute real adapter and verify unchanged registry on conflict",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Substitute real adapter and verify unchanged registry on conflict",
+          "anchor": "Day 057 · 14:15",
+          "status": "Development action",
+          "lessonId": "D057-A13"
+        }
+      ]
+    },
+    "career/day-057/setup/package.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Compile clean package and execute full regression inventory",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Compile clean package and execute full regression inventory",
+          "anchor": "Day 057 · 15:00",
+          "status": "Development action",
+          "lessonId": "D057-A15"
+        }
+      ]
+    },
+    "career/day-057/setup/verify-boundary.sh": {
+      "primary": "Port verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Prove application compilation without a concrete adapter",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Prove application compilation without a concrete adapter",
+          "anchor": "Day 057 · 15:20",
+          "status": "Development action",
+          "lessonId": "D057-A16"
+        }
+      ]
+    },
+    "career/day-057/setup/focused.sh": {
+      "primary": "Port verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute focused test-double and local-adapter checks",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Execute focused test-double and local-adapter checks",
+          "anchor": "Day 057 · 15:40",
+          "status": "Development action",
+          "lessonId": "D057-A17"
+        }
+      ]
+    },
+    "career/day-057/setup/PortAcceptance.java": {
+      "primary": "Port verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 32,
+          "name": "Verify independent production-JAR consumer and unchanged report",
+          "domain": "Port verification",
+          "kind": "declaration",
+          "comment": "Verify independent production-JAR consumer and unchanged report",
+          "anchor": "Day 057 · 16:00",
+          "status": "Development action",
+          "lessonId": "D057-A18"
+        }
+      ]
+    },
+    "career/day-057/02-acceptance.md": {
+      "primary": "Application boundary",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Accept M09 against interface, inversion, pattern and unit-test evidence",
+          "domain": "Application boundary",
+          "kind": "declaration",
+          "comment": "Accept M09 against interface, inversion, pattern and unit-test evidence",
+          "anchor": "Day 057 · 16:15",
+          "status": "Development action",
+          "lessonId": "D057-A19"
+        }
+      ]
+    },
+    "career/day-057/03-practice.md": {
+      "primary": "Application boundary",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice independent dependency inversion verification",
+          "domain": "Application boundary",
+          "kind": "declaration",
+          "comment": "Practice independent dependency inversion verification",
+          "anchor": "Day 057 · 16:25",
+          "status": "Development action",
+          "lessonId": "D057-A20"
+        }
+      ]
+    },
+    "career/day-057/04-handover.md": {
+      "primary": "Application boundary",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Hand over M09 and prepare bounded file-processing work",
+          "domain": "Application boundary",
+          "kind": "declaration",
+          "comment": "Hand over M09 and prepare bounded file-processing work",
+          "anchor": "Day 057 · 16:40",
+          "status": "Development action",
+          "lessonId": "D057-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -17904,6 +18223,17 @@ window.DEEPRESEARCH_DATA={
         "Registry batch diagnostics",
         "Registry batch implementation",
         "Registry batch verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 057",
+      [
+        "Application boundary",
+        "Intake diagnostics",
+        "Application intake",
+        "Outbound adapter",
+        "Port verification",
         "Build integration"
       ]
     ]
@@ -19256,6 +19586,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-056/02-acceptance.md#L1-L10",
         "career/day-056/03-practice.md#L1-L6",
         "career/day-056/04-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 057 · Application-owned batch write port, dependency inversion and test doubles",
+      "ids": [
+        "career/day-057/01-contract.md#L1-L5",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java#L1-L34",
+        "career/day-057/setup/PrematureWriteProbe.java#L1-L27",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L1-L26",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L28-L45",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L47-L50",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L1-L23",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L24-L35",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L1-L38",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L40-L60",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L62-L75",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L77-L92",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L94-L121",
+        "career/project/Makefile#L171-L172",
+        "career/day-057/setup/package.sh#L1-L23",
+        "career/day-057/setup/verify-boundary.sh#L1-L19",
+        "career/day-057/setup/focused.sh#L1-L4",
+        "career/day-057/setup/PortAcceptance.java#L1-L32",
+        "career/day-057/02-acceptance.md#L1-L9",
+        "career/day-057/03-practice.md#L1-L6",
+        "career/day-057/04-handover.md#L1-L4"
       ]
     }
   ],
@@ -26735,6 +27091,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-056/03-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-057/01-contract.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-056/04-handover.md#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/01-contract.md#L1-L5"
+    },
+    {
+      "to": "career/day-057/setup/PrematureWriteProbe.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/setup/PrematureWriteProbe.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L28-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L1-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L47-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L28-L45"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L47-L50"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L24-L35",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L1-L23"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L24-L35"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L40-L60",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L1-L38"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L62-L75",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L40-L60"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L77-L92",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L62-L75"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L94-L121",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L77-L92"
+    },
+    {
+      "to": "career/project/Makefile#L171-L172",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L94-L121"
+    },
+    {
+      "to": "career/day-057/setup/package.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L171-L172"
+    },
+    {
+      "to": "career/day-057/setup/verify-boundary.sh#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/setup/package.sh#L1-L23"
+    },
+    {
+      "to": "career/day-057/setup/focused.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/setup/verify-boundary.sh#L1-L19"
+    },
+    {
+      "to": "career/day-057/setup/PortAcceptance.java#L1-L32",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/setup/focused.sh#L1-L4"
+    },
+    {
+      "to": "career/day-057/02-acceptance.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/setup/PortAcceptance.java#L1-L32"
+    },
+    {
+      "to": "career/day-057/03-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/02-acceptance.md#L1-L9"
+    },
+    {
+      "to": "career/day-057/04-handover.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-057/03-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -27806,7 +28309,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-056/setup/BatchRegistryAcceptance.java#L1-L31",
     "career/day-056/02-acceptance.md#L1-L10",
     "career/day-056/03-practice.md#L1-L6",
-    "career/day-056/04-handover.md#L1-L4"
+    "career/day-056/04-handover.md#L1-L4",
+    "career/day-057/01-contract.md#L1-L5",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java#L1-L34",
+    "career/day-057/setup/PrematureWriteProbe.java#L1-L27",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L1-L26",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L28-L45",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L47-L50",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L1-L23",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L24-L35",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L1-L38",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L40-L60",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L62-L75",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L77-L92",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L94-L121",
+    "career/project/Makefile#L171-L172",
+    "career/day-057/setup/package.sh#L1-L23",
+    "career/day-057/setup/verify-boundary.sh#L1-L19",
+    "career/day-057/setup/focused.sh#L1-L4",
+    "career/day-057/setup/PortAcceptance.java#L1-L32",
+    "career/day-057/02-acceptance.md#L1-L9",
+    "career/day-057/03-practice.md#L1-L6",
+    "career/day-057/04-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -28041,9 +28565,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 840,
-    "blocks": 1069,
-    "steps": 1069,
+    "files": 853,
+    "blocks": 1090,
+    "steps": 1090,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -33391,6 +33915,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 056 · Hand over M08 accepted registry and next adapter boundary",
       "startStep": 1069,
       "id": "career/day-056/04-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 057 · Define an application-owned batch intake boundary",
+      "startStep": 1070,
+      "id": "career/day-057/01-contract.md#L1-L5"
+    },
+    {
+      "title": "Day 057 · Define write-only port and independent command/result contract",
+      "startStep": 1071,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java#L1-L34"
+    },
+    {
+      "title": "Day 057 · Reproduce premature port call before complete validation",
+      "startStep": 1072,
+      "id": "career/day-057/setup/PrematureWriteProbe.java#L1-L27"
+    },
+    {
+      "title": "Day 057 · Model raw intake outcomes and inject mandatory write dependency",
+      "startStep": 1073,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L1-L26"
+    },
+    {
+      "title": "Day 057 · Validate the entire ordered input into accepted domain commands",
+      "startStep": 1074,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L28-L45"
+    },
+    {
+      "title": "Day 057 · Submit one immutable ordered batch with honest failure propagation",
+      "startStep": 1075,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchIntake.java#L47-L50"
+    },
+    {
+      "title": "Day 057 · Translate independent application commands at the local storage edge",
+      "startStep": 1076,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L1-L23"
+    },
+    {
+      "title": "Day 057 · Map store outcomes without losing conflict reason or index",
+      "startStep": 1077,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java#L24-L35"
+    },
+    {
+      "title": "Day 057 · Implement a recording and failing narrow port test double",
+      "startStep": 1078,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L1-L38"
+    },
+    {
+      "title": "Day 057 · Assert complete validation before any call to storage",
+      "startStep": 1079,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L40-L60"
+    },
+    {
+      "title": "Day 057 · Verify one immutable ordered command list on successful validation",
+      "startStep": 1080,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L62-L75"
+    },
+    {
+      "title": "Day 057 · Distinguish typed business rejection from infrastructure failure",
+      "startStep": 1081,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L77-L92"
+    },
+    {
+      "title": "Day 057 · Substitute real adapter and verify unchanged registry on conflict",
+      "startStep": 1082,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyBatchIntakeTest.java#L94-L121"
+    },
+    {
+      "title": "Day 057 · Add port and adapter contract tests to the existing package suite",
+      "startStep": 1083,
+      "id": "career/project/Makefile#L171-L172"
+    },
+    {
+      "title": "Day 057 · Compile clean package and execute full regression inventory",
+      "startStep": 1084,
+      "id": "career/day-057/setup/package.sh#L1-L23"
+    },
+    {
+      "title": "Day 057 · Prove application compilation without a concrete adapter",
+      "startStep": 1085,
+      "id": "career/day-057/setup/verify-boundary.sh#L1-L19"
+    },
+    {
+      "title": "Day 057 · Execute focused test-double and local-adapter checks",
+      "startStep": 1086,
+      "id": "career/day-057/setup/focused.sh#L1-L4"
+    },
+    {
+      "title": "Day 057 · Verify independent production-JAR consumer and unchanged report",
+      "startStep": 1087,
+      "id": "career/day-057/setup/PortAcceptance.java#L1-L32"
+    },
+    {
+      "title": "Day 057 · Accept M09 against interface, inversion, pattern and unit-test evidence",
+      "startStep": 1088,
+      "id": "career/day-057/02-acceptance.md#L1-L9"
+    },
+    {
+      "title": "Day 057 · Practice independent dependency inversion verification",
+      "startStep": 1089,
+      "id": "career/day-057/03-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 057 · Hand over M09 and prepare bounded file-processing work",
+      "startStep": 1090,
+      "id": "career/day-057/04-handover.md#L1-L4"
     }
   ]
 };

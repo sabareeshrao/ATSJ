@@ -428,8 +428,24 @@
           "id": "M09",
           "title": "Separate domain and infrastructure",
           "criteria": "Use interfaces, dependency inversion and appropriate patterns; unit tests run against test doubles.",
-          "status": "planned",
-          "evidence": []
+          "status": "verified",
+          "evidence": [
+            {
+              "day": 57,
+              "step": 1085,
+              "path": "career/day-057/VERIFICATION.md"
+            },
+            {
+              "day": 57,
+              "step": 1086,
+              "path": "career/day-057/VERIFICATION.md"
+            },
+            {
+              "day": 57,
+              "step": 1088,
+              "path": "career/day-057/02-acceptance.md"
+            }
+          ]
         },
         {
           "id": "M10",

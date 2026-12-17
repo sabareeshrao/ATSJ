@@ -1,0 +1,2 @@
+PASS: port and intake compiled with only domain classes; no concrete storage adapter on classpath
+Compiled application class entries: 14

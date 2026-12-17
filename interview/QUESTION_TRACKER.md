@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 289 introduced, 2019 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 291 introduced, 2017 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -582,3 +582,9 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0363 — What's the average lookup time in LinkedHashMap? [Step 1056](https://sabareeshrao.github.io/ATSJ/#step=1056&rv=5).
 - Q0338 — In Collections, how does HashSet ensure that there are no duplicates? [Step 1058](https://sabareeshrao.github.io/ATSJ/#step=1058&rv=5).
 [Day mapping](day-056.json).
+
+## Day 057
+
+- Q1116 — Other than avoiding NullPointerException, are there other benefits of Constructor Injection? Is it better for testing? [Step 1078](https://sabareeshrao.github.io/ATSJ/#step=1078&rv=5).
+- Q0810 — In SOLID principles, can you explain Liskov Substitution and Interface Segregation with real examples? [Step 1082](https://sabareeshrao.github.io/ATSJ/#step=1082&rv=5).
+[Day mapping](day-057.json).

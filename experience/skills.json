@@ -1270,6 +1270,11 @@
           "day": 15,
           "step": 223,
           "path": "career/day-015/VERIFICATION.md"
+        },
+        {
+          "day": 57,
+          "step": 1071,
+          "path": "career/day-057/VERIFICATION.md"
         }
       ]
     },
@@ -1295,6 +1300,11 @@
           "day": 29,
           "step": 516,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 57,
+          "step": 1086,
+          "path": "career/day-057/VERIFICATION.md"
         }
       ]
     },
@@ -1945,6 +1955,11 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 57,
+          "step": 1082,
+          "path": "career/day-057/VERIFICATION.md"
         }
       ]
     },
@@ -2460,6 +2475,11 @@
           "day": 28,
           "step": 482,
           "path": "career/day-028/VERIFICATION.md"
+        },
+        {
+          "day": 57,
+          "step": 1073,
+          "path": "career/day-057/VERIFICATION.md"
         }
       ]
     },
@@ -3720,6 +3740,31 @@
           "day": 56,
           "step": 1066,
           "path": "career/day-056/VERIFICATION.md"
+        },
+        {
+          "day": 57,
+          "step": 1087,
+          "path": "career/day-057/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0167",
+      "day": 57,
+      "category": "Development",
+      "name": "Design an application-owned batch write port with isolated validation and checked failure propagation",
+      "step": 1086,
+      "proof": "Use narrow capability-driven constructor injection, compile application with domain only, translate at the concrete adapter edge, verify zero/one calls and original checked failure with a recording/failing double.",
+      "evidence": [
+        {
+          "day": 57,
+          "step": 1085,
+          "path": "career/day-057/VERIFICATION.md"
+        },
+        {
+          "day": 57,
+          "step": 1086,
+          "path": "career/day-057/VERIFICATION.md"
         }
       ]
     }
@@ -4721,6 +4766,26 @@
         "Outlook"
       ],
       "task": "Predict a late-conflict rejection and exact retained inventory order; independently execute the packaged consumer and explain staging cost and single-owner scope."
+    },
+    {
+      "day": 57,
+      "achievement": "Application-owned port, validation-before-write, local adapter translation and recording/failing test doubles; M09 accepted.",
+      "next": "Day 58 — M10 bounded file intake and independent parallel validation",
+      "reference": "38 new focused checks, 1,720 passing assertions, 213 exact production class entries, 14 application classes compiled without concrete store, independent packaged consumer.",
+      "tech": [
+        "Java",
+        "Dependency inversion",
+        "Constructor injection",
+        "Functional interfaces",
+        "Test doubles",
+        "Sealed interfaces",
+        "Checked exceptions",
+        "GNU Make",
+        "JAR",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Compile port and intake with domain only; inject recording/failing writer, verify zero/one calls, and explain failure uncertainty."
     }
   ],
   "technologies": [

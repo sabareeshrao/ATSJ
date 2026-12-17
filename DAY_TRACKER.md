@@ -58,10 +58,11 @@
 | 054 | Published | Core-domain end-to-end acceptance audit and repeatable operator handover | 16 | 1021–1036 | 2 | Not assessed |
 | 055 | Published | Core Java phase acceptance gate and Advanced Java prerequisite handover | 16 | 1037–1052 | 0 | Not assessed |
 | 056 | Published | Mixed stable-ID registry batch and ordered all-or-nothing publication | 17 | 1053–1069 | 2 | Not assessed |
-| 057 | Planned | M09 narrow batch capability port, dependency inversion and test doubles | — | — | — | Not started |
-| 058–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 057 | Published | Application-owned batch write port, dependency inversion and test doubles | 21 | 1070–1090 | 2 | Not assessed |
+| 058 | Planned | M10 bounded file intake and independent parallel validation | — | — | — | Not started |
+| 059–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 56. Original questions: 2308. Introduced: 289. Unmapped: 2019. Learner-verified: 0.
+Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 57. Original questions: 2308. Introduced: 291. Unmapped: 2017. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -125,6 +126,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 054 | 5 | 2 | 1 | 8 |
 | 055 | 5 | 2 | 1 | 8 |
 | 056 | 5 | 2 | 1 | 8 |
+| 057 | 5 | 2 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -239,3 +241,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 055](career/day-055/README.md) · [Actual execution evidence](career/day-055/VERIFICATION.md). P01 accepted for the local tested reference; P02 starts Day 56.
 
 [Day 056](career/day-056/README.md) · [Actual execution evidence](career/day-056/VERIFICATION.md). M08 verified; M09–M11 planned.
+
+[Day 057](career/day-057/README.md) · [Actual execution evidence](career/day-057/VERIFICATION.md). M09 verified; M10–M11 planned.
