@@ -1,0 +1,68 @@
+[
+  {
+    "id": 2154,
+    "code": "Q2154",
+    "question": "Why should BigDecimal usually be preferred over double for monetary calculations?",
+    "answer": "Binary double cannot exactly represent many decimal fractions (0.1 + 0.2 prints 0.30000000000000004). BigDecimal represents decimal values using an arbitrary-precision unscaled integer and a scale, so addition and multiplication can preserve exact decimal amounts. Use decimal text or exact integer input, explicit division precision and an agreed rounding boundary. BigDecimal does not itself determine a currency or billing policy; this project rounds the combined USD estimate only once.",
+    "day": 31,
+    "step": 545,
+    "action": "D031-A03",
+    "status": "introduced",
+    "evidence": "career/day-031/setup/01-decimal-probe.sh"
+  },
+  {
+    "id": 2155,
+    "code": "Q2155",
+    "question": "What is the difference between new BigDecimal(double) and BigDecimal.valueOf(double)?",
+    "answer": "new BigDecimal(double) captures the exact decimal expansion of the already approximated binary floating-point value. new BigDecimal(0.1) therefore contains many digits. BigDecimal.valueOf(0.1) uses Double.toString and produces the decimal representation 0.1; it cannot recover precision already lost in double arithmetic. Parse authoritative decimal text directly (new BigDecimal(\"0.1\")).",
+    "day": 31,
+    "step": 545,
+    "action": "D031-A03",
+    "status": "introduced",
+    "evidence": "career/day-031/setup/01-decimal-probe.sh"
+  },
+  {
+    "id": 2156,
+    "code": "Q2156",
+    "question": "What is scale in BigDecimal?",
+    "answer": "Scale is the number of decimal places for nonnegative scale; value = unscaled integer × 10^(-scale). 2.0 has scale 1 and 2.00 scale 2. Negative scales represent powers of ten, e.g. 1E+3 has scale -3. setScale specifies a representation change and may require rounding. The cost-rate record normalizes exactly to scale 6 with UNNECESSARY.",
+    "day": 31,
+    "step": 545,
+    "action": "D031-A03",
+    "status": "introduced",
+    "evidence": "career/day-031/setup/01-decimal-probe.sh"
+  },
+  {
+    "id": 2157,
+    "code": "Q2157",
+    "question": "What is precision in BigDecimal?",
+    "answer": "Precision is the number of digits in the unscaled value (zero has precision 1). In the probe 2.0 has precision 2 and 2.00 has precision 3, even though both have numeric value 2. Precision differs from scale; MathContext controls significant digits whereas setScale controls decimal places. The maximum accepted rate 999999999.999999 has 15 digits at scale 6.",
+    "day": 31,
+    "step": 545,
+    "action": "D031-A03",
+    "status": "introduced",
+    "evidence": "career/day-031/setup/01-decimal-probe.sh"
+  },
+  {
+    "id": 2158,
+    "code": "Q2158",
+    "question": "Why can BigDecimal.equals() produce a different result from BigDecimal.compareTo()?",
+    "answer": "BigDecimal.equals considers both numerical value and scale, but compareTo compares the numeric value. Thus 2.0.equals(2.00) is false and compareTo returns 0; their representation-based hash codes can also differ. Use compareTo for numeric equality and a documented canonical scale when value-object equality and hash-based collections require consistent representation.",
+    "day": 31,
+    "step": 545,
+    "action": "D031-A03",
+    "status": "introduced",
+    "evidence": "career/day-031/setup/01-decimal-probe.sh"
+  },
+  {
+    "id": 2159,
+    "code": "Q2159",
+    "question": "What is RoundingMode, and when is it required with BigDecimal operations?",
+    "answer": "RoundingMode specifies how discarded digits are handled. Exact 1/3 cannot be represented as a terminating decimal and divide without an applicable rounding policy throws ArithmeticException; divide(..., 4, HALF_UP) produces 0.3333. HALF_UP rounds a tie away from zero, HALF_EVEN toward the even retained digit, and UNNECESSARY rejects inexact operations. The estimate uses UNNECESSARY for exact rate normalization and HALF_UP only when converting the full estimate to USD cents.",
+    "day": 31,
+    "step": 545,
+    "action": "D031-A03",
+    "status": "introduced",
+    "evidence": "career/day-031/setup/01-decimal-probe.sh"
+  }
+]

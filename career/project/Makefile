@@ -95,3 +95,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyTimestampReviewTest
 
 # Day 030 — half-open time windows, calendar/elapsed contracts and immutable filtering.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyReviewWindowTest
+
+# Day 031 — exact decimal cost contracts and deferred rounding.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyCostEstimatorTest

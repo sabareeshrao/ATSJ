@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 250 introduced, 2058 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 256 introduced, 2052 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -424,3 +424,14 @@ Shared answer: Q2099/Q2100.
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q2172 | What is the difference between Period and Duration? | 523 | Introduced; practice pending |
+
+## Day 031
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2154 | Why should BigDecimal usually be preferred over double for monetary calculations? | 545 | Introduced; practice pending |
+| Q2155 | What is the difference between new BigDecimal(double) and BigDecimal.valueOf(double)? | 545 | Introduced; practice pending |
+| Q2156 | What is scale in BigDecimal? | 545 | Introduced; practice pending |
+| Q2157 | What is precision in BigDecimal? | 545 | Introduced; practice pending |
+| Q2158 | Why can BigDecimal.equals() produce a different result from BigDecimal.compareTo()? | 545 | Introduced; practice pending |
+| Q2159 | What is RoundingMode, and when is it required with BigDecimal operations? | 545 | Introduced; practice pending |

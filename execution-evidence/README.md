@@ -111,3 +111,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 030
 
 29 observed Linux command responses. Inclusive boundary duplication reproduced and corrected; DST calendar windows, skipped date and immutable filtering verified. 45 new checks (700 total), twelve JAR launches, exact 68 production classes. [Actual outputs](../career/day-030/VERIFICATION.md).
+
+## Day 031
+
+28 observed Linux command responses. Premature rounding reproduced and corrected; exact image and decimal-GB pricing with final cent rounding verified. 43 new checks (743 total), thirteen JAR launches, exact 72 production classes. [Actual outputs](../career/day-031/VERIFICATION.md).

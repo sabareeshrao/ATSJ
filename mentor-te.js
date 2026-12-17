@@ -542,7 +542,29 @@ window.TRANSCRIPT_MENTOR_TE={
     "D030-A19": "The clean package gate passes 700 assertions plus the parser probe before creating the production JAR.",
     "D030-A20": "Launch all prior demos and the new calendar-window CLI from the JAR. The archive contains exactly 68 production classes, without test or fixture payload.",
     "D030-A21": "Predict the DST day lengths, reproduce the shared-boundary defect and test the corrected filters, including duplicate inputs and invalid intervals.",
-    "D030-A22": "Completed review values can now be filtered by elapsed or regional calendar intervals without changing their original outcomes. Next, introduce BigDecimal and explicit decimal rounding."
+    "D030-A22": "Completed review values can now be filtered by elapsed or regional calendar intervals without changing their original outcomes. Next, introduce BigDecimal and explicit decimal rounding.",
+    "D031-A01": "Price each image and decimal gigabyte with explicit illustrative USD rates, accumulating exact costs before rounding the combined estimate once. Keep the registry unchanged.",
+    "D031-A02": "Contrast binary double arithmetic, decimal text construction, scale, precision, numeric comparison and nonterminating division.",
+    "D031-A03": "The double sum is 0.30000000000000004 while decimal text produces 0.3 exactly. Scale affects equals, and explicit rounding resolves nonterminating division.",
+    "D031-A04": "Two half-cent charges should total one cent. Rounding each separately before addition overstates the batch by a cent.",
+    "D031-A05": "The per-line method returns 0.02 while the required combined result is 0.01. The isolated assertion fails with exit 1.",
+    "D031-A06": "Normalize equivalent decimal rates to a common scale with UNNECESSARY so unsupported fractional precision fails instead of being silently rounded.",
+    "D031-A07": "Keep image and storage amounts at canonical exact scales, then use HALF_UP only on the combined total. The immutable result exposes both exact and rounded values.",
+    "D031-A08": "Convert each count and byte value to BigDecimal before multiplication; shifting the decimal point left nine converts bytes to decimal GB without division rounding.",
+    "D031-A09": "Pass two review values and an exact half-cent rate to the actual estimator. Assert the once-rounded total is precisely 0.01.",
+    "D031-A10": "The production estimator reports exact 0.010000000000000 and rounded 0.01 USD. The correction probe exits 0.",
+    "D031-A11": "Use the existing importer and review projection to price accepted surveys without editing the registry. The CLI accepts decimal rate text rather than binary doubles.",
+    "D031-A12": "Four accepted records produce exact image cost 0.555000, storage cost 0.000000046250000 and rounded USD 0.56; zero rates yield 0.00. Both leave the registry unchanged.",
+    "D031-A13": "Exercise equivalent scales, allowed zero and maximum, excessive precision, out-of-range and missing rates.",
+    "D031-A14": "Verify one-byte precision, two half-cent lines, values just below and above the midpoint and canonical output scale.",
+    "D031-A15": "Check totals beyond primitive count and byte limits, independent results, duplicate occurrences, zero totals and rejected null input.",
+    "D031-A16": "Price the four accepted manifest records and verify exact image, byte and overall subtotals alongside the unchanged registry.",
+    "D031-A17": "Append the new regression entry point without altering existing tests or packaging targets.",
+    "D031-A18": "All 43 focused assertions pass, including pricing precision, rounding boundaries, large totals and manifest integration.",
+    "D031-A19": "The package gate passes 743 assertions plus the parser probe before creating the production-only JAR.",
+    "D031-A20": "Launch the prior demos and the new cost-estimate CLI from the JAR. The archive contains exactly 72 production classes, with no tests or fixture payload.",
+    "D031-A21": "Predict decimal comparisons and midpoint rounding, then build a different estimate and verify it using independent calculations.",
+    "D031-A22": "Cost estimation now preserves exact components and rounds a combined USD estimate once. Next, apply regular expressions to structured processing references without changing survey ID contracts."
   },
   "files": {},
   "briefEnglishDays": [
@@ -551,6 +573,7 @@ window.TRANSCRIPT_MENTOR_TE={
     27,
     28,
     29,
-    30
+    30,
+    31
   ]
 };

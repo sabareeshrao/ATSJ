@@ -655,6 +655,11 @@
           "day": 12,
           "step": 174,
           "path": "career/day-012/VERIFICATION.md"
+        },
+        {
+          "day": 31,
+          "step": 560,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     },
@@ -828,6 +833,11 @@
           "day": 30,
           "step": 529,
           "path": "career/day-030/VERIFICATION.md"
+        },
+        {
+          "day": 31,
+          "step": 552,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     },
@@ -1141,6 +1151,11 @@
           "day": 27,
           "step": 472,
           "path": "career/day-027/VERIFICATION.md"
+        },
+        {
+          "day": 31,
+          "step": 560,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     },
@@ -1346,6 +1361,11 @@
           "day": 30,
           "step": 539,
           "path": "career/day-030/VERIFICATION.md"
+        },
+        {
+          "day": 31,
+          "step": 561,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     },
@@ -1481,6 +1501,11 @@
           "day": 30,
           "step": 540,
           "path": "career/day-030/VERIFICATION.md"
+        },
+        {
+          "day": 31,
+          "step": 562,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     },
@@ -1856,6 +1881,11 @@
           "day": 24,
           "step": 405,
           "path": "career/day-024/VERIFICATION.md"
+        },
+        {
+          "day": 31,
+          "step": 560,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     },
@@ -2266,6 +2296,36 @@
           "day": 30,
           "step": 538,
           "path": "career/day-030/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0124",
+      "day": 31,
+      "category": "Core Java",
+      "name": "Distinguish BigDecimal construction, precision, scale and numerical equality",
+      "step": 544,
+      "proof": "Explain binary floating-point approximation, decimal text construction, exact division, scale-sensitive equality and explicit rounding modes.",
+      "evidence": [
+        {
+          "day": 31,
+          "step": 545,
+          "path": "career/day-031/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0125",
+      "day": 31,
+      "category": "Development",
+      "name": "Validate decimal rate contracts and implement exact cost estimation",
+      "step": 548,
+      "proof": "Normalize rate scale without inexact coercion, preserve exact image and byte components through accumulation, and round once at the agreed boundary.",
+      "evidence": [
+        {
+          "day": 31,
+          "step": 560,
+          "path": "career/day-031/VERIFICATION.md"
         }
       ]
     }
@@ -2742,6 +2802,23 @@
         "Outlook"
       ],
       "task": "Compare elapsed and calendar windows, reproduce boundary collision, verify exact nanoseconds and independently test immutable filtering."
+    },
+    {
+      "day": 31,
+      "achievement": "Exact decimal rates, validated scale, precise image and storage components, and once-rounded cost estimates.",
+      "next": "Regular expressions and structured processing-reference validation",
+      "reference": "43 new assertions, 743 total; premature rounding defect corrected; 72 production classes and thirteen JAR launches",
+      "tech": [
+        "Java",
+        "BigDecimal",
+        "RoundingMode",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce a rounding error, compare decimal representations and independently verify a survey estimate."
     }
   ],
   "technologies": [

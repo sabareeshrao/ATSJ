@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-030",
+  "revision": "atsj-career-031",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -136,7 +136,12 @@ window.DEEPRESEARCH_DATA={
     "Window diagnostics": "#e0ab8b",
     "Window implementation": "#9ec5eb",
     "Window integration": "#bba8dc",
-    "Window verification": "#b7d99e"
+    "Window verification": "#b7d99e",
+    "Decimal design": "#84c1b5",
+    "Decimal diagnostics": "#e0ab8b",
+    "Decimal implementation": "#9ec5eb",
+    "Decimal integration": "#bba8dc",
+    "Decimal verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -274,7 +279,12 @@ window.DEEPRESEARCH_DATA={
     "Window diagnostics": "Elapsed/calendar arithmetic and boundary defects",
     "Window implementation": "Validated windows and immutable timestamp filtering",
     "Window integration": "Regional date reporting on real manifest outcomes",
-    "Window verification": "Window boundaries, DST cases, ownership and archive checks"
+    "Window verification": "Window boundaries, DST cases, ownership and archive checks",
+    "Decimal design": "Exact decimal cost and rounding requirements",
+    "Decimal diagnostics": "Decimal representation and premature rounding defects",
+    "Decimal implementation": "Validated rates and exact cost arithmetic",
+    "Decimal integration": "Manifest pricing integration",
+    "Decimal verification": "Cost rounding, boundary, and archive checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4593,6 +4603,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 030 · 15:20",
           "status": "Development action",
           "lessonId": "D030-A17"
+        },
+        {
+          "start": 99,
+          "end": 100,
+          "name": "Register exact cost estimation assertions in the package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register exact cost estimation assertions in the package gate",
+          "anchor": "Day 031 · 15:00",
+          "status": "Development action",
+          "lessonId": "D031-A17"
         }
       ]
     },
@@ -8870,6 +8891,345 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D030-A22"
         }
       ]
+    },
+    "career/day-031/01-contract.md": {
+      "primary": "Decimal design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Define exact survey estimate and rounding contracts",
+          "domain": "Decimal design",
+          "kind": "declaration",
+          "comment": "Define exact survey estimate and rounding contracts",
+          "anchor": "Day 031 · 09:00",
+          "status": "Development action",
+          "lessonId": "D031-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/decimal/DecimalPrecisionProbe.java": {
+      "primary": "Decimal diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Compare binary floating point with decimal representation",
+          "domain": "Decimal diagnostics",
+          "kind": "declaration",
+          "comment": "Compare binary floating point with decimal representation",
+          "anchor": "Day 031 · 09:20",
+          "status": "Development action",
+          "lessonId": "D031-A02"
+        }
+      ]
+    },
+    "career/day-031/setup/01-decimal-probe.sh": {
+      "primary": "Decimal diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute decimal construction comparison and rounding examples",
+          "domain": "Decimal diagnostics",
+          "kind": "declaration",
+          "comment": "Execute decimal construction comparison and rounding examples",
+          "anchor": "Day 031 · 09:40",
+          "status": "Development action",
+          "lessonId": "D031-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/decimal/PrematureRoundProbe.java": {
+      "primary": "Decimal diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Build the premature per-line rounding defect probe",
+          "domain": "Decimal diagnostics",
+          "kind": "declaration",
+          "comment": "Build the premature per-line rounding defect probe",
+          "anchor": "Day 031 · 10:00",
+          "status": "Development action",
+          "lessonId": "D031-A04"
+        }
+      ]
+    },
+    "career/day-031/setup/02-premature-rounding.sh": {
+      "primary": "Decimal diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce the one-cent overestimate from premature rounding",
+          "domain": "Decimal diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce the one-cent overestimate from premature rounding",
+          "anchor": "Day 031 · 10:20",
+          "status": "Development action",
+          "lessonId": "D031-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostRates.java": {
+      "primary": "Decimal implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Validate and normalize exact six-place cost rates",
+          "domain": "Decimal implementation",
+          "kind": "declaration",
+          "comment": "Validate and normalize exact six-place cost rates",
+          "anchor": "Day 031 · 10:40",
+          "status": "Development action",
+          "lessonId": "D031-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimate.java": {
+      "primary": "Decimal implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Model exact cost components and derive a rounded USD estimate",
+          "domain": "Decimal implementation",
+          "kind": "declaration",
+          "comment": "Model exact cost components and derive a rounded USD estimate",
+          "anchor": "Day 031 · 11:00",
+          "status": "Development action",
+          "lessonId": "D031-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimator.java": {
+      "primary": "Decimal implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Accumulate image and decimal-gigabyte costs without primitive overflow",
+          "domain": "Decimal implementation",
+          "kind": "declaration",
+          "comment": "Accumulate image and decimal-gigabyte costs without primitive overflow",
+          "anchor": "Day 031 · 11:20",
+          "status": "Development action",
+          "lessonId": "D031-A08"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/decimal/ExactBatchProbe.java": {
+      "primary": "Decimal diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Exercise the corrected production estimator with two half-cent lines",
+          "domain": "Decimal diagnostics",
+          "kind": "declaration",
+          "comment": "Exercise the corrected production estimator with two half-cent lines",
+          "anchor": "Day 031 · 11:40",
+          "status": "Development action",
+          "lessonId": "D031-A09"
+        }
+      ]
+    },
+    "career/day-031/setup/03-exact-correction.sh": {
+      "primary": "Decimal diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify the exact batch estimate and close the rounding defect",
+          "domain": "Decimal diagnostics",
+          "kind": "declaration",
+          "comment": "Verify the exact batch estimate and close the rounding defect",
+          "anchor": "Day 031 · 12:00",
+          "status": "Development action",
+          "lessonId": "D031-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/CostEstimateDemo.java": {
+      "primary": "Decimal integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Integrate exact cost estimation into accepted manifest review",
+          "domain": "Decimal integration",
+          "kind": "declaration",
+          "comment": "Integrate exact cost estimation into accepted manifest review",
+          "anchor": "Day 031 · 13:00",
+          "status": "Development action",
+          "lessonId": "D031-A11"
+        }
+      ]
+    },
+    "career/day-031/setup/04-cost-demo.sh": {
+      "primary": "Decimal verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute manifest estimates with fractional and zero rates",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Execute manifest estimates with fractional and zero rates",
+          "anchor": "Day 031 · 13:20",
+          "status": "Development action",
+          "lessonId": "D031-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java": {
+      "primary": "Decimal verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 49,
+          "name": "Test rate canonical equality validation and precision rejection",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Test rate canonical equality validation and precision rejection",
+          "anchor": "Day 031 · 13:40",
+          "status": "Development action",
+          "lessonId": "D031-A13"
+        },
+        {
+          "start": 51,
+          "end": 64,
+          "name": "Test exact arithmetic and midpoint rounding boundaries",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Test exact arithmetic and midpoint rounding boundaries",
+          "anchor": "Day 031 · 14:00",
+          "status": "Development action",
+          "lessonId": "D031-A14"
+        },
+        {
+          "start": 66,
+          "end": 88,
+          "name": "Test large totals duplicate retention ownership and empty estimates",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Test large totals duplicate retention ownership and empty estimates",
+          "anchor": "Day 031 · 14:20",
+          "status": "Development action",
+          "lessonId": "D031-A15"
+        },
+        {
+          "start": 90,
+          "end": 111,
+          "name": "Test manifest pricing parity and unchanged source registry",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Test manifest pricing parity and unchanged source registry",
+          "anchor": "Day 031 · 14:40",
+          "status": "Development action",
+          "lessonId": "D031-A16"
+        }
+      ]
+    },
+    "career/day-031/setup/05-cost-tests.sh": {
+      "primary": "Decimal verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused decimal cost regression assertions",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Execute focused decimal cost regression assertions",
+          "anchor": "Day 031 · 15:20",
+          "status": "Development action",
+          "lessonId": "D031-A18"
+        }
+      ]
+    },
+    "career/day-031/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run all regression assertions and rebuild the executable archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run all regression assertions and rebuild the executable archive",
+          "anchor": "Day 031 · 15:40",
+          "status": "Development action",
+          "lessonId": "D031-A19"
+        }
+      ]
+    },
+    "career/day-031/setup/07-artifact-launch.sh": {
+      "primary": "Decimal verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Verify thirteen archive entry points and exact production class membership",
+          "domain": "Decimal verification",
+          "kind": "declaration",
+          "comment": "Verify thirteen archive entry points and exact production class membership",
+          "anchor": "Day 031 · 16:00",
+          "status": "Development action",
+          "lessonId": "D031-A20"
+        }
+      ]
+    },
+    "career/day-031/02-practice.md": {
+      "primary": "Decimal design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice scale arithmetic rounding defects and cost estimation independently",
+          "domain": "Decimal design",
+          "kind": "declaration",
+          "comment": "Practice scale arithmetic rounding defects and cost estimation independently",
+          "anchor": "Day 031 · 16:20",
+          "status": "Development action",
+          "lessonId": "D031-A21"
+        }
+      ]
+    },
+    "career/day-031/03-handover.md": {
+      "primary": "Decimal design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover exact cost estimation and prepare structured reference validation",
+          "domain": "Decimal design",
+          "kind": "declaration",
+          "comment": "Handover exact cost estimation and prepare structured reference validation",
+          "anchor": "Day 031 · 17:00",
+          "status": "Development action",
+          "lessonId": "D031-A22"
+        }
+      ]
     }
   },
   "sections": [
@@ -9167,6 +9527,17 @@ window.DEEPRESEARCH_DATA={
         "Window implementation",
         "Window integration",
         "Window verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 031",
+      [
+        "Decimal design",
+        "Decimal diagnostics",
+        "Decimal implementation",
+        "Decimal integration",
+        "Decimal verification",
         "Build integration"
       ]
     ]
@@ -9862,6 +10233,33 @@ window.DEEPRESEARCH_DATA={
         "career/day-030/setup/07-artifact-launch.sh#L1-L13",
         "career/day-030/02-practice.md#L1-L5",
         "career/day-030/03-handover.md#L1-L6"
+      ]
+    },
+    {
+      "name": "Day 031 · BigDecimal and exact decimal survey cost estimates",
+      "ids": [
+        "career/day-031/01-contract.md#L1-L4",
+        "career/project/packaged/fixtures/decimal/DecimalPrecisionProbe.java#L1-L24",
+        "career/day-031/setup/01-decimal-probe.sh#L1-L3",
+        "career/project/packaged/fixtures/decimal/PrematureRoundProbe.java#L1-L14",
+        "career/day-031/setup/02-premature-rounding.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostRates.java#L1-L27",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimate.java#L1-L26",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimator.java#L1-L23",
+        "career/project/packaged/fixtures/decimal/ExactBatchProbe.java#L1-L20",
+        "career/day-031/setup/03-exact-correction.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/CostEstimateDemo.java#L1-L34",
+        "career/day-031/setup/04-cost-demo.sh#L1-L3",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L1-L49",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L51-L64",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L66-L88",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L90-L111",
+        "career/project/Makefile#L99-L100",
+        "career/day-031/setup/05-cost-tests.sh#L1-L2",
+        "career/day-031/setup/06-package-regression.sh#L1-L1",
+        "career/day-031/setup/07-artifact-launch.sh#L1-L14",
+        "career/day-031/02-practice.md#L1-L5",
+        "career/day-031/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -13652,6 +14050,160 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-030/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-031/01-contract.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-030/03-handover.md#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/fixtures/decimal/DecimalPrecisionProbe.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/01-contract.md#L1-L4"
+    },
+    {
+      "to": "career/day-031/setup/01-decimal-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/decimal/DecimalPrecisionProbe.java#L1-L24"
+    },
+    {
+      "to": "career/project/packaged/fixtures/decimal/PrematureRoundProbe.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/01-decimal-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/day-031/setup/02-premature-rounding.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/decimal/PrematureRoundProbe.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostRates.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/02-premature-rounding.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimate.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostRates.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimator.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimate.java#L1-L26"
+    },
+    {
+      "to": "career/project/packaged/fixtures/decimal/ExactBatchProbe.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimator.java#L1-L23"
+    },
+    {
+      "to": "career/day-031/setup/03-exact-correction.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/decimal/ExactBatchProbe.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/CostEstimateDemo.java#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/03-exact-correction.sh#L1-L3"
+    },
+    {
+      "to": "career/day-031/setup/04-cost-demo.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/CostEstimateDemo.java#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L1-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/04-cost-demo.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L51-L64",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L1-L49"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L66-L88",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L51-L64"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L90-L111",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L66-L88"
+    },
+    {
+      "to": "career/project/Makefile#L99-L100",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L90-L111"
+    },
+    {
+      "to": "career/day-031/setup/05-cost-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L99-L100"
+    },
+    {
+      "to": "career/day-031/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/05-cost-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-031/setup/07-artifact-launch.sh#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-031/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/setup/07-artifact-launch.sh#L1-L14"
+    },
+    {
+      "to": "career/day-031/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -14196,7 +14748,29 @@ window.DEEPRESEARCH_DATA={
     "career/day-030/setup/06-package-regression.sh#L1-L1",
     "career/day-030/setup/07-artifact-launch.sh#L1-L13",
     "career/day-030/02-practice.md#L1-L5",
-    "career/day-030/03-handover.md#L1-L6"
+    "career/day-030/03-handover.md#L1-L6",
+    "career/day-031/01-contract.md#L1-L4",
+    "career/project/packaged/fixtures/decimal/DecimalPrecisionProbe.java#L1-L24",
+    "career/day-031/setup/01-decimal-probe.sh#L1-L3",
+    "career/project/packaged/fixtures/decimal/PrematureRoundProbe.java#L1-L14",
+    "career/day-031/setup/02-premature-rounding.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostRates.java#L1-L27",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimate.java#L1-L26",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimator.java#L1-L23",
+    "career/project/packaged/fixtures/decimal/ExactBatchProbe.java#L1-L20",
+    "career/day-031/setup/03-exact-correction.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/CostEstimateDemo.java#L1-L34",
+    "career/day-031/setup/04-cost-demo.sh#L1-L3",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L1-L49",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L51-L64",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L66-L88",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L90-L111",
+    "career/project/Makefile#L99-L100",
+    "career/day-031/setup/05-cost-tests.sh#L1-L2",
+    "career/day-031/setup/06-package-regression.sh#L1-L1",
+    "career/day-031/setup/07-artifact-launch.sh#L1-L14",
+    "career/day-031/02-practice.md#L1-L5",
+    "career/day-031/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -14431,9 +15005,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 437,
-    "blocks": 542,
-    "steps": 542,
+    "files": 455,
+    "blocks": 564,
+    "steps": 564,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -17146,6 +17720,116 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 030 · Handover review time windows and prepare precise decimal calculations",
       "startStep": 542,
       "id": "career/day-030/03-handover.md#L1-L6"
+    },
+    {
+      "title": "Day 031 · Define exact survey estimate and rounding contracts",
+      "startStep": 543,
+      "id": "career/day-031/01-contract.md#L1-L4"
+    },
+    {
+      "title": "Day 031 · Compare binary floating point with decimal representation",
+      "startStep": 544,
+      "id": "career/project/packaged/fixtures/decimal/DecimalPrecisionProbe.java#L1-L24"
+    },
+    {
+      "title": "Day 031 · Execute decimal construction comparison and rounding examples",
+      "startStep": 545,
+      "id": "career/day-031/setup/01-decimal-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 031 · Build the premature per-line rounding defect probe",
+      "startStep": 546,
+      "id": "career/project/packaged/fixtures/decimal/PrematureRoundProbe.java#L1-L14"
+    },
+    {
+      "title": "Day 031 · Reproduce the one-cent overestimate from premature rounding",
+      "startStep": 547,
+      "id": "career/day-031/setup/02-premature-rounding.sh#L1-L2"
+    },
+    {
+      "title": "Day 031 · Validate and normalize exact six-place cost rates",
+      "startStep": 548,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostRates.java#L1-L27"
+    },
+    {
+      "title": "Day 031 · Model exact cost components and derive a rounded USD estimate",
+      "startStep": 549,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimate.java#L1-L26"
+    },
+    {
+      "title": "Day 031 · Accumulate image and decimal-gigabyte costs without primitive overflow",
+      "startStep": 550,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyCostEstimator.java#L1-L23"
+    },
+    {
+      "title": "Day 031 · Exercise the corrected production estimator with two half-cent lines",
+      "startStep": 551,
+      "id": "career/project/packaged/fixtures/decimal/ExactBatchProbe.java#L1-L20"
+    },
+    {
+      "title": "Day 031 · Verify the exact batch estimate and close the rounding defect",
+      "startStep": 552,
+      "id": "career/day-031/setup/03-exact-correction.sh#L1-L3"
+    },
+    {
+      "title": "Day 031 · Integrate exact cost estimation into accepted manifest review",
+      "startStep": 553,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/CostEstimateDemo.java#L1-L34"
+    },
+    {
+      "title": "Day 031 · Execute manifest estimates with fractional and zero rates",
+      "startStep": 554,
+      "id": "career/day-031/setup/04-cost-demo.sh#L1-L3"
+    },
+    {
+      "title": "Day 031 · Test rate canonical equality validation and precision rejection",
+      "startStep": 555,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L1-L49"
+    },
+    {
+      "title": "Day 031 · Test exact arithmetic and midpoint rounding boundaries",
+      "startStep": 556,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L51-L64"
+    },
+    {
+      "title": "Day 031 · Test large totals duplicate retention ownership and empty estimates",
+      "startStep": 557,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L66-L88"
+    },
+    {
+      "title": "Day 031 · Test manifest pricing parity and unchanged source registry",
+      "startStep": 558,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyCostEstimatorTest.java#L90-L111"
+    },
+    {
+      "title": "Day 031 · Register exact cost estimation assertions in the package gate",
+      "startStep": 559,
+      "id": "career/project/Makefile#L99-L100"
+    },
+    {
+      "title": "Day 031 · Execute focused decimal cost regression assertions",
+      "startStep": 560,
+      "id": "career/day-031/setup/05-cost-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 031 · Run all regression assertions and rebuild the executable archive",
+      "startStep": 561,
+      "id": "career/day-031/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 031 · Verify thirteen archive entry points and exact production class membership",
+      "startStep": 562,
+      "id": "career/day-031/setup/07-artifact-launch.sh#L1-L14"
+    },
+    {
+      "title": "Day 031 · Practice scale arithmetic rounding defects and cost estimation independently",
+      "startStep": 563,
+      "id": "career/day-031/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 031 · Handover exact cost estimation and prepare structured reference validation",
+      "startStep": 564,
+      "id": "career/day-031/03-handover.md#L1-L5"
     }
   ]
 };

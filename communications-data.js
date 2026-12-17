@@ -2899,6 +2899,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Calendar and elapsed window filtering verified. Next: BigDecimal and exact decimal survey cost estimates.",
       "to": "Engineering team",
       "relatedAction": "Handover review time windows and prepare precise decimal calculations"
+    },
+    {
+      "id": "COM-238",
+      "day": 31,
+      "step": 543,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-031",
+      "body": "Introduce a cost estimate for accepted survey metadata using illustrative image and decimal-GB rates. No billing or registry changes.",
+      "to": "Engineering team",
+      "relatedAction": "Define exact survey estimate and rounding contracts"
+    },
+    {
+      "id": "COM-239",
+      "day": 31,
+      "step": 543,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Decimal pricing policy",
+      "body": "Accept nonnegative rates at six exact fractional places. Accumulate the exact components across all input and round the final total to cents using HALF_UP.",
+      "to": "Engineering team",
+      "relatedAction": "Define exact survey estimate and rounding contracts"
+    },
+    {
+      "id": "COM-240",
+      "day": 31,
+      "step": 547,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Premature rounding defect reproduced",
+      "body": "Two 0.005 lines become 0.02 if separately rounded; the correct combined amount is 0.01. The assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce the one-cent overestimate from premature rounding"
+    },
+    {
+      "id": "COM-241",
+      "day": 31,
+      "step": 552,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Cost correction verified",
+      "body": "The production estimator returns exact 0.010000000000000 and rounded 0.01. The regression probe exits 0.",
+      "to": "Engineering team",
+      "relatedAction": "Verify the exact batch estimate and close the rounding defect"
+    },
+    {
+      "id": "COM-242",
+      "day": 31,
+      "step": 554,
+      "time": "13:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Manifest estimate verified",
+      "body": "Four accepted records price to USD 0.56 with the demonstration rates, and USD 0.00 with zero rates. The registry remains unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Execute manifest estimates with fractional and zero rates"
+    },
+    {
+      "id": "COM-243",
+      "day": 31,
+      "step": 560,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Decimal cost contract verified",
+      "body": "43 focused assertions passed, including excessive rate precision, overflow-sized totals and rounding boundaries.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused decimal cost regression assertions"
+    },
+    {
+      "id": "COM-244",
+      "day": 31,
+      "step": 561,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Full regression passed",
+      "body": "743 assertions plus the parser probe passed before packaging. Preserve all previous archive entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run all regression assertions and rebuild the executable archive"
+    },
+    {
+      "id": "COM-245",
+      "day": 31,
+      "step": 564,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 031 handover — ATSJ-031",
+      "body": "Exact illustrative survey estimates verified. Next: regular expressions and structured processing-reference validation.",
+      "to": "Engineering team",
+      "relatedAction": "Handover exact cost estimation and prepare structured reference validation"
     }
   ],
   "defects": [
@@ -3181,6 +3277,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 525,
       "verifiedAt": 529,
       "proof": "InclusiveWindowBoundary exited 1: Adjacent inclusive windows duplicate the boundary review; both true. HalfOpenWindowBoundary exited 0: first false, second true, last nanosecond true."
+    },
+    {
+      "id": "BUG-031-A",
+      "title": "Premature line rounding overstates batch estimate",
+      "day": 31,
+      "opened": 547,
+      "verifiedAt": 552,
+      "proof": "PrematureRoundProbe exited 1: per-line 0.02 vs combined 0.01. ExactBatchProbe exited 0: exact 0.010000000000000, rounded 0.01."
     }
   ]
 };
