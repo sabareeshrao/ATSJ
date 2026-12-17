@@ -158,3 +158,6 @@ PACKAGED_TESTS += com.atsj.survey.service.RemediationSnapshotTest
 
 # Day 051 — fingerprint-bound local single-batch lineage and guarded publication regression.
 PACKAGED_TESTS += com.atsj.survey.service.RemediationLineageTest
+
+# Day 052 — bounded anchored ancestry verification regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationAncestryTest

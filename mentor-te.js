@@ -977,7 +977,28 @@ window.TRANSCRIPT_MENTOR_TE={
     "D051-A18": "The complete package passes 1580 assertions plus the parser probe before building the production archive.",
     "D051-A19": "Run all earlier packaged CLIs, then create and verify a separate process lineage chain from the rebuilt JAR. Independent digest oracle agrees; archive contains exactly 175 production classes.",
     "D051-A20": "Predict parent substitution, forged history and collision outcomes before reading output. Explain why a retained digest and an authenticated globally current head are different.",
-    "D051-A21": "Fingerprint-bound local successor publication and independent parent-child edge verification are complete. Next: bounded multi-generation ancestry walk and explicit missing-parent diagnostics."
+    "D051-A21": "Fingerprint-bound local successor publication and independent parent-child edge verification are complete. Next: bounded multi-generation ancestry walk and explicit missing-parent diagnostics.",
+    "D052-A01": "Both the tip and root fingerprints must be independently retained. Only a fully verified path returns a successful ordered history; one good edge is insufficient.",
+    "D052-A02": "Reuse Day 50–51 fixtures. The immediate edge verifies even when its root is unavailable; using that result as proof of complete ancestry would be incorrect.",
+    "D052-A03": "Define a typed resolver, distinct failure codes and a sealed result. A complete report owns its ordered list; a rejection carries only failure evidence.",
+    "D052-A04": "Validate the requested lowercase digest before resolving a file name. Only a missing file becomes Optional.empty; decoding and other I/O errors propagate.",
+    "D052-A05": "Iterate backward, check the expected tip before reads, and check the root anchor before returning success. Each lookup is budgeted, exact-content checked and verified with Day 51; reverse the digest list only on completion.",
+    "D052-A06": "The CLI prints generations only on success, a failing digest and verified suffix count on rejection, and a separate read/input failure. Exit 2 signals a failed verification.",
+    "D052-A07": "The compiler links the new service and CLI against the already verified local domain and snapshot classes; command completion has exit 0.",
+    "D052-A08": "The intended tip reports two edges and four accepted decisions in root-to-tip order. The sibling and root-only histories also verify at their exact budgets.",
+    "D052-A09": "Five explicit rejections exit 2, with distinct codes and verified suffix counts. The original artifact digests remain unchanged.",
+    "D052-A10": "Python independently hashes the fixture bytes and checks the two exact parent fields and expected decision count, then compares the complete CLI report.",
+    "D052-A11": "The observed root-to-tip generation list, two edges and four decisions match the independent digest proof.",
+    "D052-A12": "Use exact in-memory resolvers and lookup counters. Test complete and zero-edge roots, immutable results, missing entries, substitution, invalid earlier edges and separate I/O errors.",
+    "D052-A13": "Construct 128 real accepted transitions across two review items. Verify the hard limit, one-below-limit lookup count, missing and malformed files, and invalid fingerprint requests.",
+    "D052-A14": "The initial test build reports 13 ambiguous Code and Rejected references because multiple wildcard imports expose those names. The production ancestry implementation compiled earlier.",
+    "D052-A15": "Import only Row, Status, Comparison, Command and Applied from the other classes. Ancestry Code and Rejected now resolve unambiguously.",
+    "D052-A16": "Compile again and run all 39 checks. Verified suffix diagnostics, exact 128-edge boundary, immutable output and file-read failure handling pass.",
+    "D052-A17": "Add the test main to GNU Make without deleting any previously configured test entry points.",
+    "D052-A18": "The full clean package passes 1619 assertions plus the parser probe and produces the production-only JAR.",
+    "D052-A19": "Rebuild prior fixtures, run the new CLI from the actual JAR and compare against the oracle. Missing root rejects from the artifact; exact 182 production classes are present.",
+    "D052-A20": "Predict exact failure codes, suffix counts and successful generation order before executing. Explain why a shared root does not imply a unique latest branch.",
+    "D052-A21": "The bounded anchored history verifier is ready for the next operator-facing review workflow. Integrate existing domain features rather than add another isolated utility."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1007,6 +1028,7 @@ window.TRANSCRIPT_MENTOR_TE={
     48,
     49,
     50,
-    51
+    51,
+    52
   ]
 };

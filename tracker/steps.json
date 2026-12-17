@@ -8791,5 +8791,194 @@
     "day": 51,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define trusted-tip-to-root verification and diagnostic contract",
+    "step": 978,
+    "path": "career/day-052/01-contract.md",
+    "day": 52,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce one-edge-only acceptance gap with a missing older ancestor",
+    "step": 979,
+    "path": "career/day-052/setup/01-prepare-incomplete.sh",
+    "day": 52,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Represent a bounded resolver and immutable complete or rejected result",
+    "step": 980,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java",
+    "day": 52,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Resolve only exact SHA-256 names and distinguish absent bytes from read errors",
+    "step": 981,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java",
+    "day": 52,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Walk from tip to trusted root using inclusive depth budget",
+    "step": 982,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java",
+    "day": 52,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose complete ancestry verification and typed CLI diagnostics",
+    "step": 983,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java",
+    "day": 52,
+    "time": "10:50",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Compile ancestry verification service and operator CLI",
+    "step": 984,
+    "path": "career/day-052/setup/02-compile.sh",
+    "day": 52,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify complete two-edge history sibling branch and zero-edge root",
+    "step": 985,
+    "path": "career/day-052/setup/03-resolve-chain.sh",
+    "day": 52,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject missing ancestor depth exhaustion substituted content and wrong anchors",
+    "step": 986,
+    "path": "career/day-052/setup/04-rejections.sh",
+    "day": 52,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Write independent whole-envelope ancestry and generation-order oracle",
+    "step": 987,
+    "path": "career/day-052/setup/verify-walk.py",
+    "day": 52,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Compare full CLI output against independent ancestry oracle",
+    "step": 988,
+    "path": "career/day-052/setup/05-independent-oracle.sh",
+    "day": 52,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test successful ancestry rejected suffixes and anchor failures",
+    "step": 989,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java",
+    "day": 52,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test 128-edge boundary and exact-name file resolver",
+    "step": 990,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java",
+    "day": 52,
+    "time": "14:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce test compilation ambiguity from colliding wildcard imports",
+    "step": 991,
+    "path": "career/day-052/setup/06-ancestry-tests.sh",
+    "day": 52,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Correct ambiguous test imports with explicit nested types",
+    "step": 992,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java",
+    "day": 52,
+    "time": "14:55",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute corrected ancestry regression including exact upper bound",
+    "step": 993,
+    "path": "career/day-052/setup/06-ancestry-tests.sh",
+    "day": 52,
+    "time": "15:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register ancestry regression with existing Java suite",
+    "step": 994,
+    "path": "career/project/Makefile",
+    "day": 52,
+    "time": "15:35",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean package with complete regression coverage",
+    "step": 995,
+    "path": "career/day-052/setup/07-package-regression.sh",
+    "day": 52,
+    "time": "15:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged ancestry workflow success rejection and class inventory",
+    "step": 996,
+    "path": "career/day-052/setup/08-artifact-launch.sh",
+    "day": 52,
+    "time": "16:10",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Independently reason about partial ancestry and bounded lookups",
+    "step": 997,
+    "path": "career/day-052/02-practice.md",
+    "day": 52,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover complete local ancestry verification and plan operator integration",
+    "step": 998,
+    "path": "career/day-052/03-handover.md",
+    "day": 52,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

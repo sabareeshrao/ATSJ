@@ -1,0 +1,13 @@
+[
+  {
+    "id": 2014,
+    "code": "Q2014",
+    "question": "What is the difference between a for loop and a while loop?",
+    "answer": "Revision — A for loop is useful when a traversal count or range is known; a while loop repeats while a condition remains true. The ancestry length is not known before reads, so this implementation loops until it reaches the trusted root or returns a typed rejection. The edge counter limits resolver calls to the supplied budget, even if a root is missing. The root check precedes the budget check so exactly 128 verified edges are legal. A for loop could also enforce the limit, but it must still account for the root-only and exact-boundary cases.",
+    "day": 52,
+    "step": 982,
+    "action": "D052-A05",
+    "status": "revision",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java"
+  }
+]

@@ -4927,6 +4927,114 @@
       "body": "Single-edge parent proof and guarded publication verified. Next: bounded multi-generation ancestry walk with explicit missing-parent diagnostics.",
       "to": "Engineering team",
       "relatedAction": "Handover single-edge lineage validation and plan a bounded ancestry walk"
+    },
+    {
+      "id": "COM-407",
+      "day": 52,
+      "step": 978,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-052",
+      "body": "Close the review-history verification gap. Validate from the retained tip fingerprint all the way to the retained root, then integrate the operator workflow next day.",
+      "to": "Engineering team",
+      "relatedAction": "Define trusted-tip-to-root verification and diagnostic contract"
+    },
+    {
+      "id": "COM-408",
+      "day": 52,
+      "step": 978,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Ancestry acceptance criteria",
+      "body": "Distinguish partial verification from a complete audit. Provide exact failing fingerprint, verified suffix count and a bounded lookup limit; sibling branches remain valid.",
+      "to": "Engineering team",
+      "relatedAction": "Define trusted-tip-to-root verification and diagnostic contract"
+    },
+    {
+      "id": "COM-409",
+      "day": 52,
+      "step": 979,
+      "time": "09:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "One-edge-only acceptance gap reproduced",
+      "body": "The immediate link verifies although the root file is unavailable. Treat that as an intentional negative workflow fixture; the existing single-edge checker is behaving as specified.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce one-edge-only acceptance gap with a missing older ancestor"
+    },
+    {
+      "id": "COM-410",
+      "day": 52,
+      "step": 985,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Complete ancestry and sibling verified",
+      "body": "The two-edge tip reaches the independently retained root and reports four decisions. Root-only and sibling branches verify at their inclusive limits.",
+      "to": "Engineering team",
+      "relatedAction": "Verify complete two-edge history sibling branch and zero-edge root"
+    },
+    {
+      "id": "COM-411",
+      "day": 52,
+      "step": 986,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Missing and substituted ancestors rejected",
+      "body": "Missing root, depth limit, wrong named content and both wrong anchors reject with distinct codes and exit 2; the source hashes are unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Reject missing ancestor depth exhaustion substituted content and wrong anchors"
+    },
+    {
+      "id": "COM-412",
+      "day": 52,
+      "step": 991,
+      "time": "14:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Test imports collide",
+      "body": "The first test compile failed with 13 ambiguous Code and Rejected references; replace broad competing imports with explicit nested types.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce test compilation ambiguity from colliding wildcard imports"
+    },
+    {
+      "id": "COM-413",
+      "day": 52,
+      "step": 993,
+      "time": "15:10",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Focused ancestry checks passed",
+      "body": "Fixed explicit imports. 39 assertions passed, including the exact 128-edge boundary and malformed file handling.",
+      "to": "Engineering team",
+      "relatedAction": "Execute corrected ancestry regression including exact upper bound"
+    },
+    {
+      "id": "COM-414",
+      "day": 52,
+      "step": 995,
+      "time": "15:45",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete package regression passed",
+      "body": "1619 passing assertions plus the legacy parser probe. Previous regression entry points remain configured.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean package with complete regression coverage"
+    },
+    {
+      "id": "COM-415",
+      "day": 52,
+      "step": 998,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 052 handover — ATSJ-052",
+      "body": "Anchored ancestry walk and packaged CLI proof are complete. Next integrate intake, decisions, save and verification into a single operator-facing workflow.",
+      "to": "Engineering team",
+      "relatedAction": "Handover complete local ancestry verification and plan operator integration"
     }
   ],
   "defects": [
@@ -5385,6 +5493,22 @@
       "opened": 959,
       "verifiedAt": 967,
       "proof": "RevisionOnlyParentProbe exited 1: same scope and per-item revision accepted divergent accepted history. Actual advance using a sibling and intended parent fingerprint rejects PARENT_MISMATCH (exit 2); no successor, original hashes verified."
+    },
+    {
+      "id": "BUG-052-A",
+      "title": "One-edge-only verification used as full ancestry proof",
+      "day": 52,
+      "opened": 979,
+      "verifiedAt": 986,
+      "proof": "Day 52 intentional negative fixture: existing EDGE_VERIFIED succeeds with older root absent; new verifier exits 2 MISSING_PARENT with verifiedEdges=1 and exact absent root fingerprint. Existing single-edge behavior is unchanged."
+    },
+    {
+      "id": "BUG-052-B",
+      "title": "Ambiguous nested test imports",
+      "day": 52,
+      "opened": 991,
+      "verifiedAt": 993,
+      "proof": "Initial Java test compile exited 1 with 13 ambiguous Code and Rejected errors; explicit nested type imports corrected them; subsequent compile exit 0 and 39 focused checks passed."
     }
   ]
 }

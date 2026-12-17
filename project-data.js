@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-051",
+  "revision": "atsj-career-052",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -5030,6 +5030,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 051 · 15:00",
           "status": "Development action",
           "lessonId": "D051-A17"
+        },
+        {
+          "start": 162,
+          "end": 163,
+          "name": "Register ancestry regression with existing Java suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register ancestry regression with existing Java suite",
+          "anchor": "Day 052 · 15:35",
+          "status": "Development action",
+          "lessonId": "D052-A17"
         }
       ]
     },
@@ -15865,6 +15876,316 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D051-A21"
         }
       ]
+    },
+    "career/day-052/01-contract.md": {
+      "primary": "Lineage design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define trusted-tip-to-root verification and diagnostic contract",
+          "domain": "Lineage design",
+          "kind": "declaration",
+          "comment": "Define trusted-tip-to-root verification and diagnostic contract",
+          "anchor": "Day 052 · 09:00",
+          "status": "Development action",
+          "lessonId": "D052-A01"
+        }
+      ]
+    },
+    "career/day-052/setup/01-prepare-incomplete.sh": {
+      "primary": "Lineage diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Reproduce one-edge-only acceptance gap with a missing older ancestor",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce one-edge-only acceptance gap with a missing older ancestor",
+          "anchor": "Day 052 · 09:20",
+          "status": "Development action",
+          "lessonId": "D052-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java": {
+      "primary": "Lineage implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 29,
+          "name": "Represent a bounded resolver and immutable complete or rejected result",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Represent a bounded resolver and immutable complete or rejected result",
+          "anchor": "Day 052 · 09:40",
+          "status": "Development action",
+          "lessonId": "D052-A03"
+        },
+        {
+          "start": 31,
+          "end": 43,
+          "name": "Resolve only exact SHA-256 names and distinguish absent bytes from read errors",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Resolve only exact SHA-256 names and distinguish absent bytes from read errors",
+          "anchor": "Day 052 · 10:00",
+          "status": "Development action",
+          "lessonId": "D052-A04"
+        },
+        {
+          "start": 45,
+          "end": 85,
+          "name": "Walk from tip to trusted root using inclusive depth budget",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Walk from tip to trusted root using inclusive depth budget",
+          "anchor": "Day 052 · 10:20",
+          "status": "Development action",
+          "lessonId": "D052-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java": {
+      "primary": "Lineage integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 39,
+          "name": "Expose complete ancestry verification and typed CLI diagnostics",
+          "domain": "Lineage integration",
+          "kind": "declaration",
+          "comment": "Expose complete ancestry verification and typed CLI diagnostics",
+          "anchor": "Day 052 · 10:50",
+          "status": "Development action",
+          "lessonId": "D052-A06"
+        }
+      ]
+    },
+    "career/day-052/setup/02-compile.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Compile ancestry verification service and operator CLI",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Compile ancestry verification service and operator CLI",
+          "anchor": "Day 052 · 11:20",
+          "status": "Development action",
+          "lessonId": "D052-A07"
+        }
+      ]
+    },
+    "career/day-052/setup/03-resolve-chain.sh": {
+      "primary": "Lineage integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify complete two-edge history sibling branch and zero-edge root",
+          "domain": "Lineage integration",
+          "kind": "declaration",
+          "comment": "Verify complete two-edge history sibling branch and zero-edge root",
+          "anchor": "Day 052 · 11:40",
+          "status": "Development action",
+          "lessonId": "D052-A08"
+        }
+      ]
+    },
+    "career/day-052/setup/04-rejections.sh": {
+      "primary": "Lineage diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reject missing ancestor depth exhaustion substituted content and wrong anchors",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Reject missing ancestor depth exhaustion substituted content and wrong anchors",
+          "anchor": "Day 052 · 12:00",
+          "status": "Development action",
+          "lessonId": "D052-A09"
+        }
+      ]
+    },
+    "career/day-052/setup/verify-walk.py": {
+      "primary": "Lineage verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Write independent whole-envelope ancestry and generation-order oracle",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Write independent whole-envelope ancestry and generation-order oracle",
+          "anchor": "Day 052 · 13:00",
+          "status": "Development action",
+          "lessonId": "D052-A10"
+        }
+      ]
+    },
+    "career/day-052/setup/05-independent-oracle.sh": {
+      "primary": "Lineage verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Compare full CLI output against independent ancestry oracle",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Compare full CLI output against independent ancestry oracle",
+          "anchor": "Day 052 · 13:20",
+          "status": "Development action",
+          "lessonId": "D052-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java": {
+      "primary": "Lineage verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 21,
+          "end": 100,
+          "name": "Test successful ancestry rejected suffixes and anchor failures",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Test successful ancestry rejected suffixes and anchor failures",
+          "anchor": "Day 052 · 13:40",
+          "status": "Development action",
+          "lessonId": "D052-A12"
+        },
+        {
+          "start": 102,
+          "end": 138,
+          "name": "Test 128-edge boundary and exact-name file resolver",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Test 128-edge boundary and exact-name file resolver",
+          "anchor": "Day 052 · 14:10",
+          "status": "Development action",
+          "lessonId": "D052-A13"
+        },
+        {
+          "start": 12,
+          "end": 19,
+          "name": "Correct ambiguous test imports with explicit nested types",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Correct ambiguous test imports with explicit nested types",
+          "anchor": "Day 052 · 14:55",
+          "status": "Development action",
+          "lessonId": "D052-A15"
+        }
+      ]
+    },
+    "career/day-052/setup/06-ancestry-tests.sh": {
+      "primary": "Lineage diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Reproduce test compilation ambiguity from colliding wildcard imports",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce test compilation ambiguity from colliding wildcard imports",
+          "anchor": "Day 052 · 14:40",
+          "status": "Development action",
+          "lessonId": "D052-A14"
+        },
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute corrected ancestry regression including exact upper bound",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Execute corrected ancestry regression including exact upper bound",
+          "anchor": "Day 052 · 15:10",
+          "status": "Development action",
+          "lessonId": "D052-A16"
+        }
+      ]
+    },
+    "career/day-052/setup/07-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean package with complete regression coverage",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean package with complete regression coverage",
+          "anchor": "Day 052 · 15:45",
+          "status": "Development action",
+          "lessonId": "D052-A18"
+        }
+      ]
+    },
+    "career/day-052/setup/08-artifact-launch.sh": {
+      "primary": "Lineage verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Verify packaged ancestry workflow success rejection and class inventory",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Verify packaged ancestry workflow success rejection and class inventory",
+          "anchor": "Day 052 · 16:10",
+          "status": "Development action",
+          "lessonId": "D052-A19"
+        }
+      ]
+    },
+    "career/day-052/02-practice.md": {
+      "primary": "Lineage design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Independently reason about partial ancestry and bounded lookups",
+          "domain": "Lineage design",
+          "kind": "declaration",
+          "comment": "Independently reason about partial ancestry and bounded lookups",
+          "anchor": "Day 052 · 16:35",
+          "status": "Development action",
+          "lessonId": "D052-A20"
+        }
+      ]
+    },
+    "career/day-052/03-handover.md": {
+      "primary": "Lineage design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover complete local ancestry verification and plan operator integration",
+          "domain": "Lineage design",
+          "kind": "declaration",
+          "comment": "Handover complete local ancestry verification and plan operator integration",
+          "anchor": "Day 052 · 17:00",
+          "status": "Development action",
+          "lessonId": "D052-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -16388,6 +16709,17 @@ window.DEEPRESEARCH_DATA={
     ],
     [
       "Day 051",
+      [
+        "Lineage design",
+        "Lineage diagnostics",
+        "Lineage implementation",
+        "Lineage integration",
+        "Lineage verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 052",
       [
         "Lineage design",
         "Lineage diagnostics",
@@ -17629,6 +17961,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-051/setup/07-artifact-launch.sh#L1-L132",
         "career/day-051/02-practice.md#L1-L5",
         "career/day-051/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 052 · Bounded multi-generation ancestry walk and missing-parent diagnostics",
+      "ids": [
+        "career/day-052/01-contract.md#L1-L6",
+        "career/day-052/setup/01-prepare-incomplete.sh#L1-L11",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L1-L29",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L31-L43",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L45-L85",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java#L1-L39",
+        "career/day-052/setup/02-compile.sh#L1-L1",
+        "career/day-052/setup/03-resolve-chain.sh#L1-L4",
+        "career/day-052/setup/04-rejections.sh#L1-L7",
+        "career/day-052/setup/verify-walk.py#L1-L12",
+        "career/day-052/setup/05-independent-oracle.sh#L1-L3",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L21-L100",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L102-L138",
+        "career/day-052/setup/06-ancestry-tests.sh#L1-L1",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L12-L19",
+        "career/day-052/setup/06-ancestry-tests.sh#L1-L2",
+        "career/project/Makefile#L162-L163",
+        "career/day-052/setup/07-package-regression.sh#L1-L1",
+        "career/day-052/setup/08-artifact-launch.sh#L1-L7",
+        "career/day-052/02-practice.md#L1-L2",
+        "career/day-052/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -24464,6 +24822,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-051/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-052/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-052/setup/01-prepare-incomplete.sh#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L1-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/01-prepare-incomplete.sh#L1-L11"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L31-L43",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L1-L29"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L45-L85",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L31-L43"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java#L1-L39",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L45-L85"
+    },
+    {
+      "to": "career/day-052/setup/02-compile.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java#L1-L39"
+    },
+    {
+      "to": "career/day-052/setup/03-resolve-chain.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/02-compile.sh#L1-L1"
+    },
+    {
+      "to": "career/day-052/setup/04-rejections.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/03-resolve-chain.sh#L1-L4"
+    },
+    {
+      "to": "career/day-052/setup/verify-walk.py#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/04-rejections.sh#L1-L7"
+    },
+    {
+      "to": "career/day-052/setup/05-independent-oracle.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/verify-walk.py#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L21-L100",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/05-independent-oracle.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L102-L138",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L21-L100"
+    },
+    {
+      "to": "career/day-052/setup/06-ancestry-tests.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L102-L138"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L12-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/06-ancestry-tests.sh#L1-L1"
+    },
+    {
+      "to": "career/day-052/setup/06-ancestry-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L12-L19"
+    },
+    {
+      "to": "career/project/Makefile#L162-L163",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/06-ancestry-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-052/setup/07-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L162-L163"
+    },
+    {
+      "to": "career/day-052/setup/08-artifact-launch.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-052/02-practice.md#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/setup/08-artifact-launch.sh#L1-L7"
+    },
+    {
+      "to": "career/day-052/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/02-practice.md#L1-L2"
     }
   ],
   "events": [
@@ -25443,7 +25948,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-051/setup/06-package-regression.sh#L1-L1",
     "career/day-051/setup/07-artifact-launch.sh#L1-L132",
     "career/day-051/02-practice.md#L1-L5",
-    "career/day-051/03-handover.md#L1-L5"
+    "career/day-051/03-handover.md#L1-L5",
+    "career/day-052/01-contract.md#L1-L6",
+    "career/day-052/setup/01-prepare-incomplete.sh#L1-L11",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L1-L29",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L31-L43",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L45-L85",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java#L1-L39",
+    "career/day-052/setup/02-compile.sh#L1-L1",
+    "career/day-052/setup/03-resolve-chain.sh#L1-L4",
+    "career/day-052/setup/04-rejections.sh#L1-L7",
+    "career/day-052/setup/verify-walk.py#L1-L12",
+    "career/day-052/setup/05-independent-oracle.sh#L1-L3",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L21-L100",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L102-L138",
+    "career/day-052/setup/06-ancestry-tests.sh#L1-L1",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L12-L19",
+    "career/day-052/setup/06-ancestry-tests.sh#L1-L2",
+    "career/project/Makefile#L162-L163",
+    "career/day-052/setup/07-package-regression.sh#L1-L1",
+    "career/day-052/setup/08-artifact-launch.sh#L1-L7",
+    "career/day-052/02-practice.md#L1-L2",
+    "career/day-052/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -25678,9 +26204,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 771,
-    "blocks": 977,
-    "steps": 977,
+    "files": 786,
+    "blocks": 998,
+    "steps": 998,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -30568,6 +31094,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 051 · Handover single-edge lineage validation and plan a bounded ancestry walk",
       "startStep": 977,
       "id": "career/day-051/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 052 · Define trusted-tip-to-root verification and diagnostic contract",
+      "startStep": 978,
+      "id": "career/day-052/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 052 · Reproduce one-edge-only acceptance gap with a missing older ancestor",
+      "startStep": 979,
+      "id": "career/day-052/setup/01-prepare-incomplete.sh#L1-L11"
+    },
+    {
+      "title": "Day 052 · Represent a bounded resolver and immutable complete or rejected result",
+      "startStep": 980,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L1-L29"
+    },
+    {
+      "title": "Day 052 · Resolve only exact SHA-256 names and distinguish absent bytes from read errors",
+      "startStep": 981,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L31-L43"
+    },
+    {
+      "title": "Day 052 · Walk from tip to trusted root using inclusive depth budget",
+      "startStep": 982,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java#L45-L85"
+    },
+    {
+      "title": "Day 052 · Expose complete ancestry verification and typed CLI diagnostics",
+      "startStep": 983,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java#L1-L39"
+    },
+    {
+      "title": "Day 052 · Compile ancestry verification service and operator CLI",
+      "startStep": 984,
+      "id": "career/day-052/setup/02-compile.sh#L1-L1"
+    },
+    {
+      "title": "Day 052 · Verify complete two-edge history sibling branch and zero-edge root",
+      "startStep": 985,
+      "id": "career/day-052/setup/03-resolve-chain.sh#L1-L4"
+    },
+    {
+      "title": "Day 052 · Reject missing ancestor depth exhaustion substituted content and wrong anchors",
+      "startStep": 986,
+      "id": "career/day-052/setup/04-rejections.sh#L1-L7"
+    },
+    {
+      "title": "Day 052 · Write independent whole-envelope ancestry and generation-order oracle",
+      "startStep": 987,
+      "id": "career/day-052/setup/verify-walk.py#L1-L12"
+    },
+    {
+      "title": "Day 052 · Compare full CLI output against independent ancestry oracle",
+      "startStep": 988,
+      "id": "career/day-052/setup/05-independent-oracle.sh#L1-L3"
+    },
+    {
+      "title": "Day 052 · Test successful ancestry rejected suffixes and anchor failures",
+      "startStep": 989,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L21-L100"
+    },
+    {
+      "title": "Day 052 · Test 128-edge boundary and exact-name file resolver",
+      "startStep": 990,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L102-L138"
+    },
+    {
+      "title": "Day 052 · Reproduce test compilation ambiguity from colliding wildcard imports",
+      "startStep": 991,
+      "id": "career/day-052/setup/06-ancestry-tests.sh#L1-L1"
+    },
+    {
+      "title": "Day 052 · Correct ambiguous test imports with explicit nested types",
+      "startStep": 992,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationAncestryTest.java#L12-L19"
+    },
+    {
+      "title": "Day 052 · Execute corrected ancestry regression including exact upper bound",
+      "startStep": 993,
+      "id": "career/day-052/setup/06-ancestry-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 052 · Register ancestry regression with existing Java suite",
+      "startStep": 994,
+      "id": "career/project/Makefile#L162-L163"
+    },
+    {
+      "title": "Day 052 · Run clean package with complete regression coverage",
+      "startStep": 995,
+      "id": "career/day-052/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 052 · Verify packaged ancestry workflow success rejection and class inventory",
+      "startStep": 996,
+      "id": "career/day-052/setup/08-artifact-launch.sh#L1-L7"
+    },
+    {
+      "title": "Day 052 · Independently reason about partial ancestry and bounded lookups",
+      "startStep": 997,
+      "id": "career/day-052/02-practice.md#L1-L2"
+    },
+    {
+      "title": "Day 052 · Handover complete local ancestry verification and plan operator integration",
+      "startStep": 998,
+      "id": "career/day-052/03-handover.md#L1-L5"
     }
   ]
 };

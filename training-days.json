@@ -613,5 +613,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 52,
+    "title": "Bounded multi-generation ancestry walk and missing-parent diagnostics",
+    "start": 978,
+    "end": 998,
+    "actions": 21,
+    "questions": 0,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

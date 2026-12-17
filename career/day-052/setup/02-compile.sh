@@ -1,0 +1,1 @@
+java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/RemediationAncestry.java packaged/src/main/java/com/atsj/survey/cli/RemediationAncestryDemo.java

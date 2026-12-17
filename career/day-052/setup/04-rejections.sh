@@ -1,0 +1,7 @@
+java -cp build/packaged/main com.atsj.survey.cli.RemediationAncestryDemo build/lineage/finished.entry "$(sha256sum build/lineage/finished.entry | cut -d' ' -f1)" "$(sha256sum build/lineage/root.entry | cut -d' ' -f1)" 2 build/ancestry/incomplete
+java -cp build/packaged/main com.atsj.survey.cli.RemediationAncestryDemo build/lineage/finished.entry "$(sha256sum build/lineage/finished.entry | cut -d' ' -f1)" "$(sha256sum build/lineage/root.entry | cut -d' ' -f1)" 1 build/ancestry/complete
+cp "build/lineage/sibling.entry" "build/ancestry/substitute/$(sha256sum build/lineage/active.entry | cut -d' ' -f1).entry"
+java -cp build/packaged/main com.atsj.survey.cli.RemediationAncestryDemo build/lineage/finished.entry "$(sha256sum build/lineage/finished.entry | cut -d' ' -f1)" "$(sha256sum build/lineage/root.entry | cut -d' ' -f1)" 2 build/ancestry/substitute
+java -cp build/packaged/main com.atsj.survey.cli.RemediationAncestryDemo build/lineage/finished.entry "$(sha256sum build/lineage/sibling.entry | cut -d' ' -f1)" "$(sha256sum build/lineage/root.entry | cut -d' ' -f1)" 2 build/ancestry/complete
+java -cp build/packaged/main com.atsj.survey.cli.RemediationAncestryDemo build/lineage/finished.entry "$(sha256sum build/lineage/finished.entry | cut -d' ' -f1)" "$(sha256sum build/lineage/sibling.entry | cut -d' ' -f1)" 2 build/ancestry/complete
+sha256sum build/lineage/root.entry build/lineage/active.entry build/lineage/finished.entry build/lineage/sibling.entry
