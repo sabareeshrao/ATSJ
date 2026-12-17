@@ -1,0 +1,6 @@
+# Day 049 release audit
+- Reviewed main 713124a7ef43cd3756dc6edebac2edd1e47464b7, rules, release checklist, previous handover, roadmap, skills and original interview inventory. 851 local baseline blobs matched remote; prior Day48 clean package verified 1413 assertions plus parser probe and 149 production classes.
+- 20 meaningful actions (916–935), no newly introduced questions (revisit two prior prompts), one new competency and eight exact-step communications. Earlier replay and mentor notes preserved; only new command file, application, CLI, fixture, tests and Makefile registration added.
+- 165 observed Linux command responses; invalid-row filtering defect reproduced and corrected. 70 new and 1413 existing assertions (1483 total), plus parser probe. Independent oracle verifies valid, mixed, diagnostic and conflict fixtures; exact physical lines and original states. Thirty-one JAR entry points and exact 165 production classes.
+- M07 deepened; milestone count unchanged. CLI fresh session only, no persistent restoration, concurrent publication, authentication or repair; native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

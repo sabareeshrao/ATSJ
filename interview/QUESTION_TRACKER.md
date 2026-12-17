@@ -545,3 +545,7 @@ No original interview questions introduced. The inventory has Java collection ha
 ## Day 048
 
 No new original questions introduced. Revisit Q0784 (joining versus field serialization) and Q2101 (Writer versus OutputStream) through independent practice; neither is counted as new coverage.
+
+## Day 049
+
+No new original questions introduced. Revisit Q2119 (explicit UTF-8 versus default charset) and Q0256 (checked and unchecked exceptions) through independent practice; neither is counted as new coverage.

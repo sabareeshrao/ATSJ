@@ -915,7 +915,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D048-A17": "The full package passes 1413 assertions plus the parser probe and rebuilds the production archive.",
     "D048-A18": "Run all previous packaged entry points plus the audit CLI against generated fixtures. The independent audit parser reconciles the packaged output; archive contains exactly 149 production classes.",
     "D048-A19": "Revisit prior joining and Writer prompts in a new application: explain why joining alone is not field serialization, and why a local audit export is not tamper-proof storage.",
-    "D048-A20": "The complete accepted-decision audit and reconciled summary are verified. Next, define a strict bounded command input format with typed diagnostics and revision-aware application."
+    "D048-A20": "The complete accepted-decision audit and reconciled summary are verified. Next, define a strict bounded command input format with typed diagnostics and revision-aware application.",
+    "D049-A01": "Require the exact version and seven-column UTF-8 TSV schema, separate physical command lines from item keys, and reject an entire file if any row fails validation.",
+    "D049-A02": "The naive reader skips malformed input, then applies valid commands as a subset. This violates the submitted batch contract even though the original object stays immutable.",
+    "D049-A03": "One invalid row is skipped, one valid decision publishes IN_REVIEW, and the fixture exits 1. The entire file was required to reject without publishing a new session.",
+    "D049-A04": "Use sealed file and row outcomes with immutable contiguous physical lines; read at most 65,537 bytes, decode in reporting mode, and enforce version, exact header and row limit.",
+    "D049-A05": "Parse canonical decimal integers and typed keys, action and decision; reject invalid fields with precise row codes. Preserve validated Unicode reason and reject surrounding padding.",
+    "D049-A06": "Accumulate all invalid rows before invoking the batch; if any exist, return typed diagnostics. Otherwise use existing atomic session application and map zero-based conflict index to the original command-file line.",
+    "D049-A07": "Read the command file and fresh selected review, print typed file/row/batch rejection or accepted snapshot with exact metadata. Print original states again; exit 2 denotes typed rejected input.",
+    "D049-A08": "Verify scope and original validation status, distinguish file/row/batch errors, map exact physical lines, and compare accepted Unicode decision text and after snapshots.",
+    "D049-A09": "Mixed input reports ITEM_LINE at physical line 4 and leaves both original items OPEN. The valid UTF-8 file applies two decisions with exact reason text; independent checks pass.",
+    "D049-A10": "The second validly formatted but conflicting command reports physical line 4 with its exact key and reason. No after snapshot is published, and prior states and revisions remain unchanged.",
+    "D049-A11": "Command errors retain both physical lines; unsupported version, header, malformed UTF-8, byte bound and row bound return distinct file codes. Header-only file applies zero decisions.",
+    "D049-A12": "Verify physical versus item line, CRLF and optional terminal newline, version/header, malformed UTF-8, exact byte bound and typed row results.",
+    "D049-A13": "Reject wrong column counts, noncanonical scope and integers, invalid actions, time, actor and reason. Preserve all original physical rows and prove they cannot be mutated.",
+    "D049-A14": "Verify valid subset rejection, all six session conflicts including a backdated seeded decision, header-only no-op, 256 distinct commands and real missing-file I/O propagation.",
+    "D049-A15": "All 70 checks pass for structural errors, canonical values, physical lines, exact key conflicts, no partial application, row limit and bounded file read.",
+    "D049-A16": "Append the decision file regression to the existing package test suite without removing any prior tests.",
+    "D049-A17": "The complete package passes 1483 assertions plus the parser probe and rebuilds the production archive.",
+    "D049-A18": "Run the new packaged CLI with valid and malformed files; independent results confirm complete acceptance or rejection with no partial update. Archive contains exactly 165 production classes.",
+    "D049-A19": "Revisit charset and exception handling while distinguishing file errors, row errors and revision conflicts; derive command-file line 4 from batch index 1.",
+    "D049-A20": "The versioned parser and atomic command application are verified. Next, encode and restore a review-session snapshot with validated accepted history and original evidence."
   },
   "files": {},
   "briefEnglishDays": [
@@ -942,6 +962,7 @@ window.TRANSCRIPT_MENTOR_TE={
     45,
     46,
     47,
-    48
+    48,
+    49
   ]
 };

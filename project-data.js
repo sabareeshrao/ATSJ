@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-048",
+  "revision": "atsj-career-049",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -224,7 +224,12 @@ window.DEEPRESEARCH_DATA={
     "Audit diagnostics": "#e0ab8b",
     "Audit implementation": "#9ec5eb",
     "Audit integration": "#bba8dc",
-    "Audit verification": "#b7d99e"
+    "Audit verification": "#b7d99e",
+    "Command design": "#84c1b5",
+    "Command diagnostics": "#e0ab8b",
+    "Command implementation": "#9ec5eb",
+    "Command integration": "#bba8dc",
+    "Command verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -450,7 +455,12 @@ window.DEEPRESEARCH_DATA={
     "Audit diagnostics": "Latest-only history loss and full audit correction",
     "Audit implementation": "Zero-inclusive state summary and ordered CSV export",
     "Audit integration": "Deterministic multi-item audit and file publication",
-    "Audit verification": "Independent CSV readback, revision reconciliation and no-clobber tests"
+    "Audit verification": "Independent CSV readback, revision reconciliation and no-clobber tests",
+    "Command design": "Versioned command file and atomic application contract",
+    "Command diagnostics": "Invalid-row filtering and full-file rejection",
+    "Command implementation": "Canonical bounded parser and revision-aware application",
+    "Command integration": "Typed command file outcome and physical diagnostics",
+    "Command verification": "Independent state/diagnostic trace and maximum command bounds"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4967,6 +4977,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 048 · 14:40",
           "status": "Development action",
           "lessonId": "D048-A16"
+        },
+        {
+          "start": 153,
+          "end": 154,
+          "name": "Register decision-command parser and application regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register decision-command parser and application regression main",
+          "anchor": "Day 049 · 14:40",
+          "status": "Development action",
+          "lessonId": "D049-A16"
         }
       ]
     },
@@ -14877,6 +14898,311 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D048-A20"
         }
       ]
+    },
+    "career/day-049/01-contract.md": {
+      "primary": "Command design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define bounded versioned decision-command grammar and application barrier",
+          "domain": "Command design",
+          "kind": "declaration",
+          "comment": "Define bounded versioned decision-command grammar and application barrier",
+          "anchor": "Day 049 · 09:00",
+          "status": "Development action",
+          "lessonId": "D049-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java": {
+      "primary": "Command diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Construct invalid-row filtering defect fixture",
+          "domain": "Command diagnostics",
+          "kind": "declaration",
+          "comment": "Construct invalid-row filtering defect fixture",
+          "anchor": "Day 049 · 09:20",
+          "status": "Development action",
+          "lessonId": "D049-A02"
+        }
+      ]
+    },
+    "career/day-049/setup/01-filter-defect.sh": {
+      "primary": "Command diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Reproduce mixed command file partial acceptance",
+          "domain": "Command diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce mixed command file partial acceptance",
+          "anchor": "Day 049 · 09:40",
+          "status": "Development action",
+          "lessonId": "D049-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java": {
+      "primary": "Command implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 77,
+          "name": "Define typed parsing results and byte-bounded UTF-8 framing",
+          "domain": "Command implementation",
+          "kind": "declaration",
+          "comment": "Define typed parsing results and byte-bounded UTF-8 framing",
+          "anchor": "Day 049 · 10:00",
+          "status": "Development action",
+          "lessonId": "D049-A04"
+        },
+        {
+          "start": 78,
+          "end": 116,
+          "name": "Validate canonical revision scope action actor timestamp and reason",
+          "domain": "Command implementation",
+          "kind": "declaration",
+          "comment": "Validate canonical revision scope action actor timestamp and reason",
+          "anchor": "Day 049 · 10:20",
+          "status": "Development action",
+          "lessonId": "D049-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java": {
+      "primary": "Command implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 57,
+          "name": "Gate session application on complete parse and translate conflict index to physical line",
+          "domain": "Command implementation",
+          "kind": "declaration",
+          "comment": "Gate session application on complete parse and translate conflict index to physical line",
+          "anchor": "Day 049 · 10:40",
+          "status": "Development action",
+          "lessonId": "D049-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java": {
+      "primary": "Command integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 59,
+          "name": "Expose CLI outcomes and original immutable session evidence",
+          "domain": "Command integration",
+          "kind": "declaration",
+          "comment": "Expose CLI outcomes and original immutable session evidence",
+          "anchor": "Day 049 · 11:00",
+          "status": "Development action",
+          "lessonId": "D049-A07"
+        }
+      ]
+    },
+    "career/day-049/setup/verify-commands.py": {
+      "primary": "Command verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 50,
+          "name": "Define independent expected CLI outcome and state trace oracle",
+          "domain": "Command verification",
+          "kind": "declaration",
+          "comment": "Define independent expected CLI outcome and state trace oracle",
+          "anchor": "Day 049 · 11:20",
+          "status": "Development action",
+          "lessonId": "D049-A08"
+        }
+      ]
+    },
+    "career/day-049/setup/02-command-walkthrough.sh": {
+      "primary": "Command diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Verify mixed input rejects all rows and valid file publishes two decisions",
+          "domain": "Command diagnostics",
+          "kind": "declaration",
+          "comment": "Verify mixed input rejects all rows and valid file publishes two decisions",
+          "anchor": "Day 049 · 11:40",
+          "status": "Development action",
+          "lessonId": "D049-A09"
+        }
+      ]
+    },
+    "career/day-049/setup/03-batch-conflicts.sh": {
+      "primary": "Command integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Verify physical-line mapping for stale duplicate foreign omitted and illegal commands",
+          "domain": "Command integration",
+          "kind": "declaration",
+          "comment": "Verify physical-line mapping for stale duplicate foreign omitted and illegal commands",
+          "anchor": "Day 049 · 12:00",
+          "status": "Development action",
+          "lessonId": "D049-A10"
+        }
+      ]
+    },
+    "career/day-049/setup/04-parser-diagnostics.sh": {
+      "primary": "Command integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 28,
+          "name": "Verify multiple row errors fatal file diagnostics and header-only no-op",
+          "domain": "Command integration",
+          "kind": "declaration",
+          "comment": "Verify multiple row errors fatal file diagnostics and header-only no-op",
+          "anchor": "Day 049 · 13:00",
+          "status": "Development action",
+          "lessonId": "D049-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java": {
+      "primary": "Command verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 65,
+          "name": "Test strict header UTF-8 byte bounds and accepted Unicode fields",
+          "domain": "Command verification",
+          "kind": "declaration",
+          "comment": "Test strict header UTF-8 byte bounds and accepted Unicode fields",
+          "anchor": "Day 049 · 13:20",
+          "status": "Development action",
+          "lessonId": "D049-A12"
+        },
+        {
+          "start": 66,
+          "end": 90,
+          "name": "Test canonical row fields and immutable diagnostic ordering",
+          "domain": "Command verification",
+          "kind": "declaration",
+          "comment": "Test canonical row fields and immutable diagnostic ordering",
+          "anchor": "Day 049 · 13:40",
+          "status": "Development action",
+          "lessonId": "D049-A13"
+        },
+        {
+          "start": 91,
+          "end": 165,
+          "name": "Test all-or-nothing application all conflict reasons and maximum input bounds",
+          "domain": "Command verification",
+          "kind": "declaration",
+          "comment": "Test all-or-nothing application all conflict reasons and maximum input bounds",
+          "anchor": "Day 049 · 14:00",
+          "status": "Development action",
+          "lessonId": "D049-A14"
+        }
+      ]
+    },
+    "career/day-049/setup/05-command-tests.sh": {
+      "primary": "Command verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused decision-file and application assertions",
+          "domain": "Command verification",
+          "kind": "declaration",
+          "comment": "Execute focused decision-file and application assertions",
+          "anchor": "Day 049 · 14:20",
+          "status": "Development action",
+          "lessonId": "D049-A15"
+        }
+      ]
+    },
+    "career/day-049/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean package with decision-command regression included",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean package with decision-command regression included",
+          "anchor": "Day 049 · 15:00",
+          "status": "Development action",
+          "lessonId": "D049-A17"
+        }
+      ]
+    },
+    "career/day-049/setup/07-artifact-launch.sh": {
+      "primary": "Command verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 97,
+          "name": "Verify packaged command success and rejection with all prior entry points",
+          "domain": "Command verification",
+          "kind": "declaration",
+          "comment": "Verify packaged command success and rejection with all prior entry points",
+          "anchor": "Day 049 · 15:40",
+          "status": "Development action",
+          "lessonId": "D049-A18"
+        }
+      ]
+    },
+    "career/day-049/02-practice.md": {
+      "primary": "Command design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice physical diagnostics canonical values and typed conflict reasoning",
+          "domain": "Command design",
+          "kind": "declaration",
+          "comment": "Practice physical diagnostics canonical values and typed conflict reasoning",
+          "anchor": "Day 049 · 16:20",
+          "status": "Development action",
+          "lessonId": "D049-A19"
+        }
+      ]
+    },
+    "career/day-049/03-handover.md": {
+      "primary": "Command design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover bounded decision file and prepare canonical session restoration",
+          "domain": "Command design",
+          "kind": "declaration",
+          "comment": "Handover bounded decision file and prepare canonical session restoration",
+          "anchor": "Day 049 · 17:00",
+          "status": "Development action",
+          "lessonId": "D049-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -15373,6 +15699,17 @@ window.DEEPRESEARCH_DATA={
         "Audit implementation",
         "Audit integration",
         "Audit verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 049",
+      [
+        "Command design",
+        "Command diagnostics",
+        "Command implementation",
+        "Command integration",
+        "Command verification",
         "Build integration"
       ]
     ]
@@ -16531,6 +16868,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-048/setup/07-artifact-launch.sh#L1-L84",
         "career/day-048/02-practice.md#L1-L6",
         "career/day-048/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 049 · Strict bounded decision-command input and typed revision-aware application",
+      "ids": [
+        "career/day-049/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java#L1-L41",
+        "career/day-049/setup/01-filter-defect.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L1-L77",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L78-L116",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java#L1-L57",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java#L1-L59",
+        "career/day-049/setup/verify-commands.py#L1-L50",
+        "career/day-049/setup/02-command-walkthrough.sh#L1-L13",
+        "career/day-049/setup/03-batch-conflicts.sh#L1-L20",
+        "career/day-049/setup/04-parser-diagnostics.sh#L1-L28",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L1-L65",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L66-L90",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L91-L165",
+        "career/day-049/setup/05-command-tests.sh#L1-L2",
+        "career/project/Makefile#L153-L154",
+        "career/day-049/setup/06-package-regression.sh#L1-L1",
+        "career/day-049/setup/07-artifact-launch.sh#L1-L97",
+        "career/day-049/02-practice.md#L1-L6",
+        "career/day-049/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -22932,6 +23294,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-048/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-049/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-048/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-049/setup/01-filter-defect.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java#L1-L41"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L1-L77",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/01-filter-defect.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L78-L116",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L1-L77"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java#L1-L57",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L78-L116"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java#L1-L59",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java#L1-L57"
+    },
+    {
+      "to": "career/day-049/setup/verify-commands.py#L1-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java#L1-L59"
+    },
+    {
+      "to": "career/day-049/setup/02-command-walkthrough.sh#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/verify-commands.py#L1-L50"
+    },
+    {
+      "to": "career/day-049/setup/03-batch-conflicts.sh#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/02-command-walkthrough.sh#L1-L13"
+    },
+    {
+      "to": "career/day-049/setup/04-parser-diagnostics.sh#L1-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/03-batch-conflicts.sh#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L1-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/04-parser-diagnostics.sh#L1-L28"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L66-L90",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L1-L65"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L91-L165",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L66-L90"
+    },
+    {
+      "to": "career/day-049/setup/05-command-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L91-L165"
+    },
+    {
+      "to": "career/project/Makefile#L153-L154",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/05-command-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-049/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L153-L154"
+    },
+    {
+      "to": "career/day-049/setup/07-artifact-launch.sh#L1-L97",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-049/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/setup/07-artifact-launch.sh#L1-L97"
+    },
+    {
+      "to": "career/day-049/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -23849,7 +24351,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-048/setup/06-package-regression.sh#L1-L1",
     "career/day-048/setup/07-artifact-launch.sh#L1-L84",
     "career/day-048/02-practice.md#L1-L6",
-    "career/day-048/03-handover.md#L1-L5"
+    "career/day-048/03-handover.md#L1-L5",
+    "career/day-049/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java#L1-L41",
+    "career/day-049/setup/01-filter-defect.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L1-L77",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L78-L116",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java#L1-L57",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java#L1-L59",
+    "career/day-049/setup/verify-commands.py#L1-L50",
+    "career/day-049/setup/02-command-walkthrough.sh#L1-L13",
+    "career/day-049/setup/03-batch-conflicts.sh#L1-L20",
+    "career/day-049/setup/04-parser-diagnostics.sh#L1-L28",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L1-L65",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L66-L90",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L91-L165",
+    "career/day-049/setup/05-command-tests.sh#L1-L2",
+    "career/project/Makefile#L153-L154",
+    "career/day-049/setup/06-package-regression.sh#L1-L1",
+    "career/day-049/setup/07-artifact-launch.sh#L1-L97",
+    "career/day-049/02-practice.md#L1-L6",
+    "career/day-049/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -24084,9 +24606,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 725,
-    "blocks": 915,
-    "steps": 915,
+    "files": 741,
+    "blocks": 935,
+    "steps": 935,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -28664,6 +29186,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 048 · Handover complete audit and prepare bounded decision-command input",
       "startStep": 915,
       "id": "career/day-048/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 049 · Define bounded versioned decision-command grammar and application barrier",
+      "startStep": 916,
+      "id": "career/day-049/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 049 · Construct invalid-row filtering defect fixture",
+      "startStep": 917,
+      "id": "career/project/packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java#L1-L41"
+    },
+    {
+      "title": "Day 049 · Reproduce mixed command file partial acceptance",
+      "startStep": 918,
+      "id": "career/day-049/setup/01-filter-defect.sh#L1-L4"
+    },
+    {
+      "title": "Day 049 · Define typed parsing results and byte-bounded UTF-8 framing",
+      "startStep": 919,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L1-L77"
+    },
+    {
+      "title": "Day 049 · Validate canonical revision scope action actor timestamp and reason",
+      "startStep": 920,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java#L78-L116"
+    },
+    {
+      "title": "Day 049 · Gate session application on complete parse and translate conflict index to physical line",
+      "startStep": 921,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java#L1-L57"
+    },
+    {
+      "title": "Day 049 · Expose CLI outcomes and original immutable session evidence",
+      "startStep": 922,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java#L1-L59"
+    },
+    {
+      "title": "Day 049 · Define independent expected CLI outcome and state trace oracle",
+      "startStep": 923,
+      "id": "career/day-049/setup/verify-commands.py#L1-L50"
+    },
+    {
+      "title": "Day 049 · Verify mixed input rejects all rows and valid file publishes two decisions",
+      "startStep": 924,
+      "id": "career/day-049/setup/02-command-walkthrough.sh#L1-L13"
+    },
+    {
+      "title": "Day 049 · Verify physical-line mapping for stale duplicate foreign omitted and illegal commands",
+      "startStep": 925,
+      "id": "career/day-049/setup/03-batch-conflicts.sh#L1-L20"
+    },
+    {
+      "title": "Day 049 · Verify multiple row errors fatal file diagnostics and header-only no-op",
+      "startStep": 926,
+      "id": "career/day-049/setup/04-parser-diagnostics.sh#L1-L28"
+    },
+    {
+      "title": "Day 049 · Test strict header UTF-8 byte bounds and accepted Unicode fields",
+      "startStep": 927,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L1-L65"
+    },
+    {
+      "title": "Day 049 · Test canonical row fields and immutable diagnostic ordering",
+      "startStep": 928,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L66-L90"
+    },
+    {
+      "title": "Day 049 · Test all-or-nothing application all conflict reasons and maximum input bounds",
+      "startStep": 929,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java#L91-L165"
+    },
+    {
+      "title": "Day 049 · Execute focused decision-file and application assertions",
+      "startStep": 930,
+      "id": "career/day-049/setup/05-command-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 049 · Register decision-command parser and application regression main",
+      "startStep": 931,
+      "id": "career/project/Makefile#L153-L154"
+    },
+    {
+      "title": "Day 049 · Run clean package with decision-command regression included",
+      "startStep": 932,
+      "id": "career/day-049/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 049 · Verify packaged command success and rejection with all prior entry points",
+      "startStep": 933,
+      "id": "career/day-049/setup/07-artifact-launch.sh#L1-L97"
+    },
+    {
+      "title": "Day 049 · Practice physical diagnostics canonical values and typed conflict reasoning",
+      "startStep": 934,
+      "id": "career/day-049/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 049 · Handover bounded decision file and prepare canonical session restoration",
+      "startStep": 935,
+      "id": "career/day-049/03-handover.md#L1-L5"
     }
   ]
 };

@@ -574,5 +574,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 49,
+    "title": "Strict bounded decision-command input and typed revision-aware application",
+    "start": 916,
+    "end": 935,
+    "actions": 20,
+    "questions": 0,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

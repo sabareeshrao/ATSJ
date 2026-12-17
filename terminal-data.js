@@ -26950,5 +26950,2659 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D049-A03": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/commands-probes build/commands"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\tbad\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInvalid line\\n' > build/commands/defect.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -cp build/packaged/main -d build/commands-probes packaged/fixtures/decisioncommands/FilterInvalidCommandsProbe.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main:build/commands-probes FilterInvalidCommandsProbe build/commands/defect.tsv"
+    ],
+    [
+      "output",
+      "skippedInvalid=1\napplied=1\npriorState=OPEN\npublishedState=IN_REVIEW\nDEFECT: invalid command file partially applied"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D049-A09": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/commands/root/changed"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abc > build/commands/root/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abd > build/commands/root/changed/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.ArtifactReceiptFileDemo observe build/commands/root/inventory.zip build/commands/root/good.receipt CREATE"
+    ],
+    [
+      "output",
+      "Receipt=good.receipt; bytes=189"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'artifact\\treceipt\\n../outside.zip\\tgood.receipt\\nchanged/inventory.zip\\tgood.receipt\\nmissing.zip\\tgood.receipt\\ninventory.zip\\tgood.receipt\\n' > build/commands/mixed.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/DecisionCommandFile.java packaged/src/main/java/com/atsj/survey/service/DecisionCommandApplication.java packaged/src/main/java/com/atsj/survey/cli/DecisionCommandDemo.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect, \"source\" తెలుగు 😀\\nREVIEW-49\\t3\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/valid.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/defect.tsv > build/commands/mixed.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/mixed.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=ROWS_REJECTED count=1\ninvalid commandLine=4 code=ITEM_LINE\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py mixed build/commands/mixed.txt"
+    ],
+    [
+      "output",
+      "PASS independent mixed: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/valid.tsv > build/commands/valid.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/valid.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=APPLIED count=2\nafter item=2 state=IN_REVIEW revision=1 status=REJECTED\nafter item=3 state=IN_REVIEW revision=1 status=MISMATCH\nacceptedDecisions=2\ndecision item=2 action=BEGIN_REVIEW actor=qa at=2026-12-17T09:00:00Z reason=Inspect, \"source\" తెలుగు 😀\ndecision item=3 action=BEGIN_REVIEW actor=qa at=2026-12-17T09:01:00Z reason=Inspect mismatch\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py valid build/commands/valid.txt"
+    ],
+    [
+      "output",
+      "PASS independent valid: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D049-A10": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\t3\\t1\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/stale.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/stale.tsv > build/commands/stale.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/stale.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=BATCH_REJECTED commandLine=4 scope=REVIEW-49 item=3 reason=REVISION_CONFLICT\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py stale build/commands/stale.txt"
+    ],
+    [
+      "output",
+      "PASS independent stale: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\n' > build/commands/duplicate.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/duplicate.tsv > build/commands/duplicate.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/duplicate.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=BATCH_REJECTED commandLine=4 scope=REVIEW-49 item=2 reason=DUPLICATE_KEY\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py duplicate build/commands/duplicate.txt"
+    ],
+    [
+      "output",
+      "PASS independent duplicate: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nOTHER\\t3\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/foreign.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/foreign.tsv > build/commands/foreign.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/foreign.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=BATCH_REJECTED commandLine=4 scope=OTHER item=3 reason=FOREIGN_SCOPE\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py foreign build/commands/foreign.txt"
+    ],
+    [
+      "output",
+      "PASS independent foreign: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\t4\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/unknown.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/unknown.tsv > build/commands/unknown.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/unknown.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=BATCH_REJECTED commandLine=4 scope=REVIEW-49 item=4 reason=UNKNOWN_KEY\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py unknown build/commands/unknown.txt"
+    ],
+    [
+      "output",
+      "PASS independent unknown: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\t3\\t0\\tCOMPLETE_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/illegal.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/illegal.tsv > build/commands/illegal.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/illegal.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=BATCH_REJECTED commandLine=4 scope=REVIEW-49 item=3 reason=INVALID_TRANSITION\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py illegal build/commands/illegal.txt"
+    ],
+    [
+      "output",
+      "PASS independent illegal: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D049-A11": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\t3\\t0\\tBAD_ACTION\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\nREVIEW-49\\t3\\t0\\tBEGIN_REVIEW\\tqa\\tbad-time\\tInspect mismatch\\n' > build/commands/diagnostics.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/diagnostics.tsv > build/commands/diagnostics.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/diagnostics.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=ROWS_REJECTED count=2\ninvalid commandLine=4 code=ACTION\ninvalid commandLine=5 code=TIMESTAMP\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py diagnostics build/commands/diagnostics.txt"
+    ],
+    [
+      "output",
+      "PASS independent diagnostics: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/2\\n' > build/commands/version.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/version.tsv > build/commands/version.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/version.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=FILE_REJECTED code=VERSION\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py version build/commands/version.txt"
+    ],
+    [
+      "output",
+      "PASS independent version: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nwrong\\n' > build/commands/header.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/header.tsv > build/commands/header.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/header.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=FILE_REJECTED code=HEADER\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py header build/commands/header.txt"
+    ],
+    [
+      "output",
+      "PASS independent header: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf '\\303\\050' > build/commands/utf8.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/utf8.tsv > build/commands/utf8.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/utf8.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=FILE_REJECTED code=INVALID_UTF8\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py utf8 build/commands/utf8.txt"
+    ],
+    [
+      "output",
+      "PASS independent utf8: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 -c 'from pathlib import Path; Path(\"build/commands/too-large.tsv\").write_bytes(b\"x\"*65537)'"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/too-large.tsv > build/commands/too-large.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/too-large.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=FILE_REJECTED code=TOO_LARGE\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py too-large build/commands/too-large.txt"
+    ],
+    [
+      "output",
+      "PASS independent too-large: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 -c 'from pathlib import Path; Path(\"build/commands/too-many.tsv\").write_bytes((\"ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\n\"+ \"REVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\n\"*257).encode(\"utf-8\"))'"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/too-many.tsv > build/commands/too-many.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/too-many.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=FILE_REJECTED code=TOO_MANY_ROWS\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py too-many build/commands/too-many.txt"
+    ],
+    [
+      "output",
+      "PASS independent too-many: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\n' > build/commands/empty.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/empty.tsv > build/commands/empty.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/empty.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=APPLIED count=0\nafter item=2 state=OPEN revision=0 status=REJECTED\nafter item=3 state=OPEN revision=0 status=MISMATCH\nacceptedDecisions=0\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py empty build/commands/empty.txt"
+    ],
+    [
+      "output",
+      "PASS independent empty: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D049-A15": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -cp build/packaged/main -d build/packaged/test packaged/src/test/java/com/atsj/survey/service/DecisionCommandFileTest.java"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.DecisionCommandFileTest"
+    ],
+    [
+      "output",
+      "PASS Physical command line distinct from item line\nPASS Exact Unicode comma quote reason\nPASS Typed timestamp and action\nPASS CRLF accepted\nPASS No final newline accepted\nPASS Both header-only forms\nPASS Second terminal newline is blank row\nPASS Unknown version rejected\nPASS BOM not part of grammar\nPASS Missing header\nPASS Wrong header\nPASS Malformed UTF-8 rejected\nPASS One byte beyond bound rejected\nPASS Exact byte bound reaches row diagnostics\nPASS Wrong number of columns\nPASS Extra tab rejected\nPASS Reject item line 1\nPASS Reject item line 258\nPASS Reject item line 02\nPASS Reject item line +2\nPASS Reject item line -2\nPASS Reject item line 2147483648\nPASS Reject item line ٢\nPASS Malformed scope\nPASS Reject revision -1\nPASS Reject revision 00\nPASS Reject revision +0\nPASS Reject revision 2147483648\nPASS Reject revision ٠\nPASS Action case sensitive\nPASS Actor validation\nPASS Malformed timestamp\nPASS Noncanonical time rejected\nPASS Reject invalid reason length/padding/control 0\nPASS Reject invalid reason length/padding/control 8\nPASS Reject invalid reason length/padding/control 241\nPASS Reject invalid reason length/padding/control 8\nPASS Reject invalid reason length/padding/control 8\nPASS Maximum typed revision and Unicode reason\nPASS Mixed rows retain all physical lines\nPASS Parsed rows immutable (UnsupportedOperationException)\nPASS Forged noncontiguous row rejected (IllegalArgumentException)\nPASS Any invalid row rejects whole file\nPASS Valid subset not applied\nPASS File diagnostic propagated\nPASS File rejection retains prior\nPASS Both valid rows applied\nPASS Priority order preserved\nPASS Successful new session retains original\nPASS Header only no-op\nPASS Stale revision exact physical line/key/reason\nPASS Stale revision original unchanged\nPASS Duplicate key exact physical line/key/reason\nPASS Duplicate key original unchanged\nPASS Foreign key exact physical line/key/reason\nPASS Foreign key original unchanged\nPASS Unselected key exact physical line/key/reason\nPASS Unselected key original unchanged\nPASS Illegal action exact physical line/key/reason\nPASS Illegal action original unchanged\nPASS Backdated exact physical line/key/reason\nPASS Backdated original unchanged\nPASS Staged update discarded after backdated rejection\nPASS Maximum rows and exact final physical line\nPASS Maximum distinct commands applied\nPASS Maximum original unchanged\nPASS 257 rows rejected\nPASS File read delegates to parser\nPASS Bounded file read rejects extra byte\nPASS Missing file propagates I/O failure (NoSuchFileException)\n70 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D049-A17": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'"
+    ],
+    [
+      "output",
+      "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 111 packaged production sources\nCompiling 38 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== com.atsj.survey.service.SurveyOptionalReviewTest ===\nPASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed\n=== com.atsj.survey.service.SurveyRecordReviewTest ===\nPASS record component accessors\nPASS distinct references with equal record values\nPASS equal records have equal hash\nPASS ID participates in value equality\nPASS images participate in value equality\nPASS bytes participate in value equality\nPASS equal values deduplicate in hash set\nPASS generated display names and values\nPASS domain projection matches direct value\nPASS projection equality deliberately excludes coordinates\nPASS zero bytes are permitted\nPASS null ID rejected\nPASS blank ID rejected\nPASS zero images rejected\nPASS negative images rejected\nPASS negative bytes rejected\nPASS null domain projection rejected\nPASS constructor copies mutable input\nPASS ID projection retains order\nPASS size and first value\nPASS record hash remains stable after source mutation\nPASS report equality follows ordered component list\nPASS reversed order is a different report\nPASS record list accessor immutable\nPASS derived ID list immutable\nPASS null component list rejected\nPASS null element rejected\nPASS empty report is valid\nPASS empty report has no first value\nPASS eligible preferred mapped\nPASS fallback mapped\nPASS empty selection preserved\nPASS invalid fallback still fails\nPASS rule failure does not become absence\nPASS ranking preserves existing deterministic ties\nPASS projection parity with existing ranking\nPASS review reads do not write registry\nPASS old report remains stable after actual registry update\nPASS fresh selection sees explicit registry update\nPASS no matches returns empty report\nPASS null source rejected by existing stream contract\nPASS null rule rejected by existing stream contract\nPASS null order rejected by existing stream contract\nPASS mixed manifest preferred typed value\nPASS mixed manifest fallback typed value\nPASS mixed manifest ranked IDs\nPASS mixed manifest empty report\nPASS real manifest registry unchanged\n48 checks passed\n=== com.atsj.survey.service.SurveyOutcomeReviewTest ===\nPASS instanceof binding obtains typed preferred payload\nPASS fallback carries same value type\nPASS empty outcome preserves both input IDs\nPASS variant equality uses record values\nPASS equal payloads with different variants are distinct\nPASS preferred dispatch extracts nested components\nPASS fallback dispatch extracts nested components\nPASS empty dispatch extracts both IDs\nPASS preferred optional bridge\nPASS fallback optional bridge\nPASS empty optional bridge\nPASS preferred rejects null value\nPASS fallback rejects null value\nPASS empty result rejects null preferred\nPASS empty result rejects blank fallback\nPASS formatter rejects null outcome explicitly\nPASS bridge rejects null outcome\nPASS preferred selected when eligible\nPASS preferred selection does not read or evaluate fallback\nPASS missing preferred uses typed fallback\nPASS missing preferred skips rule and reads fallback once\nPASS ineligible preferred classified as fallback\nPASS ineligible preferred and fallback read once each\nPASS both ineligible produce explicit empty variant\nPASS empty result preserves fallback lookup order\nPASS same eligible ID uses preferred variant\nPASS same selected ID read once\nPASS same absent ID produces empty variant\nPASS same missing ID read once\nPASS ID matching remains case sensitive\nPASS typed selection never writes registry\nPASS missing store rejected\nPASS invalid preferred rejected\nPASS invalid fallback rejected before preferred read\nPASS null rule rejected\nPASS all invalid requests rejected before any store read\nPASS store failure propagates unchanged without fallback\nPASS rule failure propagates unchanged without fallback\nPASS real manifest optional parity at 10\nPASS real manifest typed variant at 10\nPASS real manifest optional parity at 15\nPASS real manifest typed variant at 15\nPASS real manifest optional parity at 21\nPASS real manifest typed variant at 21\nPASS real manifest registry unchanged\nPASS header-only manifest produces explicit empty variant\n46 checks passed\n=== com.atsj.survey.service.SurveyTimestampReviewTest ===\nPASS record equality includes outcome and instant\nPASS different instants remain distinct\nPASS canonical first UTC timestamp\nPASS canonical second UTC timestamp\nPASS ISO instant text round trip\nPASS overlap has identical local date and time\nPASS first overlap offset\nPASS second overlap offset\nPASS first zoned conversion preserves instant\nPASS second zoned conversion preserves instant\nPASS explicit UTC presentation\nPASS timeline order independent of local time\nPASS null outcome rejected\nPASS null timestamp rejected\nPASS null display zone rejected\nPASS null clock rejected\nPASS preferred wrapped without changing outcome\nPASS clock result retained\nPASS one capture after preferred selection\nPASS fallback wrapped\nPASS one capture after fallback selection\nPASS normal no-selection timestamped\nPASS one capture after no selection\nPASS same ID read once and stamped once\nPASS invalid fallback rejected\nPASS invalid request never reads clock or store\nPASS store failure propagates without clock\nPASS rule failure propagates without clock\nPASS clock failure propagates without fallback\nPASS timestamped reviews never write registry\nPASS real manifest outcome parity 10\nPASS clock zone does not alter timestamp 10\nPASS deterministic capture 10\nPASS real manifest outcome parity 15\nPASS clock zone does not alter timestamp 15\nPASS deterministic capture 15\nPASS real manifest outcome parity 21\nPASS clock zone does not alter timestamp 21\nPASS deterministic capture 21\nPASS manifest registry unchanged\nPASS empty manifest yields stamped absence\n41 checks passed\n=== com.atsj.survey.service.SurveyReviewWindowTest ===\nPASS one nanosecond before start excluded\nPASS start included\nPASS last nanosecond included\nPASS end excluded\nPASS after end excluded\nPASS next window owns boundary\nPASS elapsed duration computed from instant endpoints\nPASS equal bounds yield empty window\nPASS fixed 24h lookback distinct from 25h calendar day\nPASS zero duration yields empty lookback\nPASS reversed endpoints rejected\nPASS negative lookback rejected\nPASS null start rejected\nPASS null end rejected\nPASS null point rejected\nPASS null lookback rejected\nPASS null lookback end rejected\nPASS instant underflow propagates\nPASS spring start UTC\nPASS spring end UTC\nPASS spring calendar day 23 hours\nPASS fall endpoints preserve actual offsets\nPASS fall calendar day 25 hours\nPASS UTC calendar day 24 hours\nPASS adjacent calendar windows touch without gaps\nPASS one calendar day reaches next midnight\nPASS 24 elapsed hours do not reach fall next midnight\nPASS calendar month handles shorter February\nPASS skipped civil date has empty window\nPASS null report date rejected\nPASS null calendar zone rejected\nPASS encounter order and equal duplicate entries retained\nPASS filter leaves input unchanged\nPASS filter owns independent immutable snapshot\nPASS result rejects mutation\nPASS empty input produces empty result\nPASS empty window produces empty result\nPASS null list rejected\nPASS null window rejected\nPASS null entry rejected even when no valid matches\nPASS manifest outcomes filtered by time, including absence\nPASS preferred outcome preserved\nPASS fallback outcome preserved\nPASS no eligible outcome preserved\nPASS manifest registry unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyCostEstimatorTest ===\nPASS Normalized rate equality\nPASS Normalized rate hash parity\nPASS Canonical six-place scale\nPASS Zero rates allowed\nPASS Maximum rate precision\nPASS Exact trailing-zero normalization\nPASS COST_RATE_OUT_OF_RANGE\nPASS COST_RATE_OUT_OF_RANGE\nPASS COST_RATE_PRECISION\nPASS COST_RATE_PRECISION\nPASS MISSING_COST_RATE\nPASS MISSING_COST_RATE\nPASS Image multiplication exact\nPASS Decimal GB conversion preserves one byte\nPASS No intermediate rounding\nPASS Round combined total to cents\nPASS Two half-cent lines exact\nPASS Premature rounding regression\nPASS HALF_UP exact midpoint\nPASS Below midpoint rounds down\nPASS Above midpoint rounds up\nPASS Canonical exact total scale\nPASS Aggregate image counts exceed int safely\nPASS Aggregate bytes exceed long safely\nPASS Large totals remain exact\nPASS Input list unchanged\nPASS Duplicate occurrences retained\nPASS Result independent of later list mutation\nPASS Empty estimate is zero with cents scale\nPASS Empty exact total is zero\nPASS Zero rates produce zero cost\nPASS MISSING_COST_SURVEYS\nPASS MISSING_COST_RATES\nPASS MISSING_COST_SURVEY\nPASS NEGATIVE_COST_COMPONENT\nPASS MISSING_COST_COMPONENT\nPASS Cost value canonical equality\nPASS Only four accepted manifest records priced\nPASS 37 accepted images priced exactly\nPASS 370 accepted bytes priced exactly\nPASS Manifest combined estimate exact\nPASS Manifest estimate rounded once\nPASS Manifest registry unchanged\n43 checks passed\n=== com.atsj.survey.service.ProcessingReferenceTest ===\nPASS Named date group parsed\nPASS Named sequence group parsed as integer\nPASS Leading zeros reproduced\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS MISSING_PROCESSING_REFERENCE\nPASS Leap day accepted\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS Minimum year accepted\nPASS Maximum supported date and sequence\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS MISSING_REFERENCE_DATE\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS Round trip PR-20261216-000042\nPASS Round trip PR-00010101-000001\nPASS Round trip PR-99991231-999999\nPASS Round trip PR-20240229-000010\nPASS Fixture confirms Arabic locale changes numeric formatting\nPASS Canonical reference uses ASCII regardless of ambient locale\nPASS Existing Unicode survey ID preserved\nPASS Draft uses accepted snapshot metadata\nPASS Separate structured reference\nPASS UNKNOWN_SURVEY_ID\nPASS UNKNOWN_SURVEY_ID\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_ID\nPASS MISSING_SURVEY_STORE\nPASS MISSING_DRAFT_REFERENCE\nPASS MISSING_DRAFT_SURVEY\nPASS All draft attempts leave registry unchanged\nPASS Explicit later update succeeds\nPASS Existing immutable draft unaffected by later registry update\nPASS New draft sees updated metadata\n50 checks passed\n=== com.atsj.survey.service.SurveyExactInventoryTest ===\nPASS Empty exact identity\nPASS Zero bytes allowed\nPASS MISSING_EXACT_SURVEYS\nPASS MISSING_EXACT_IMAGES\nPASS MISSING_EXACT_BYTES\nPASS NEGATIVE_EXACT_TOTAL\nPASS NEGATIVE_EXACT_TOTAL\nPASS NEGATIVE_EXACT_TOTAL\nPASS INCONSISTENT_EXACT_TOTAL\nPASS INCONSISTENT_EXACT_TOTAL\nPASS INCONSISTENT_EXACT_TOTAL\nPASS INCONSISTENT_EXACT_TOTAL\nPASS INCONSISTENT_EXACT_TOTAL\nPASS MISSING_EXACT_SURVEY\nPASS MISSING_EXACT_TOTAL\nPASS Largest long converts exactly\nPASS Max plus one exact\nPASS Image aggregation crosses int safely\nPASS ArithmeticException\nPASS Operands stay immutable\nPASS Right identity\nPASS Left identity\nPASS Component-wise commutativity\nPASS Component-wise associativity\nPASS Two maximum byte metadata values exact\nPASS Synthetic disjoint-summary composition exceeds long count\nPASS Synthetic image total remains exact\nPASS Synthetic byte total remains exact\nPASS No primitive aggregate ceiling\nPASS Predicate once per occurrence\nPASS Duplicate accepted occurrences retained\nPASS Filtered totals reflect repetitions\nPASS Input list unchanged\nPASS Result independent of later source mutation\nPASS Empty list identity\nPASS Reject-all identity\nPASS MISSING_EXACT_SOURCE\nPASS MISSING_EXACT_RULE\nPASS NullPointerException\nPASS Null source element rejected before predicate\nPASS RULE_FAILED\nPASS Independent partition totals combine exactly\nPASS Ordinary manifest exact totals\nPASS Legacy in-range totals agree\nPASS Ordinary registry unchanged\nPASS Both maximum metadata records accepted\nPASS Large image total exact\nPASS Large manifest byte total exact\nPASS ArithmeticException\nPASS ArithmeticException\nPASS Large registry unchanged\n51 checks passed\n=== com.atsj.survey.service.SurveyInventoryTextReportTest ===\nPASS Exact first report layout\nPASS Second report independent\nPASS No previous report rows\nPASS Earlier returned String unchanged\nPASS Empty report exact layout\nPASS Reject-all report exact layout\nPASS Encounter order preserved\nPASS Duplicate occurrences retained\nPASS Duplicate occurrences included in total\nPASS Canonical LF line endings\nPASS Backslash quote and whitespace escapes\nPASS Escaped whitespace does not add physical lines\nPASS No raw CR or tab in report\nPASS ISO and Unicode control escapes\nPASS No embedded ISO controls\nPASS Control-containing ID remains one row\nPASS Unpaired surrogate escaped\nPASS Telugu and supplementary Unicode preserved\nPASS Literal backslash-n distinguished from newline\nPASS Identifier cannot create an extra TOTAL line\nPASS Actual total unaffected by escaped identifier\nPASS Predicate evaluated once per occurrence\nPASS Excluded row absent\nPASS Filtered total exact\nPASS Input list unchanged\nPASS Returned report independent of later source mutation\nPASS MISSING_TEXT_SOURCE\nPASS MISSING_TEXT_RULE\nPASS NullPointerException\nPASS Null entry rejected before predicate runs\nPASS RULE_FAILED\nPASS Later report unaffected by prior failed render\nPASS Four accepted rows plus header and footer\nPASS Imported Unicode ID retained\nPASS Ordinary manifest totals\nPASS Filtered manifest totals\nPASS Filtered report exact physical lines\nPASS Ordinary registry unchanged\nPASS Maximum row byte values rendered exactly\nPASS BigInteger footer unabridged\nPASS Boundary metadata registry unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyCsvExportTest ===\nPASS Header-only empty CSV\nPASS Header-only reject-all CSV\nPASS Canonical single record\nPASS Encounter order and duplicate rows\nPASS Final CRLF\nPASS No incompatible summary footer\nPASS Zero bytes rendered\nPASS Maximum values exact decimal text\nPASS Comma preserved inside quotes\nPASS Embedded quote doubled\nPASS Literal LF preserved\nPASS Literal CR preserved\nPASS Literal CRLF preserved\nPASS Tab preserved in quoted field\nPASS Spaces and literal backslash preserved\nPASS Telugu and supplementary character preserved\nPASS Exact UTF-8 round trip\nPASS Machine data preserved; not spreadsheet sanitization\nPASS CSV_UNSUPPORTED_ID_CODE_POINT\nPASS CSV_UNSUPPORTED_ID_CODE_POINT\nPASS CSV_UNSUPPORTED_ID_CODE_POINT\nPASS CSV_UNSUPPORTED_ID_CODE_POINT\nPASS Predicate once per occurrence\nPASS Filtered duplicate rows\nPASS Input list unchanged\nPASS Earlier result independent of list mutation\nPASS MISSING_CSV_SOURCE\nPASS MISSING_CSV_RULE\nPASS NullPointerException\nPASS Null input rejected before predicate\nPASS RULE_FAILED\nPASS CSV_UNSUPPORTED_ID_CODE_POINT\nPASS Excluded unsupported ID not serialized\nPASS Later export independent of failure\nPASS Ordinary accepted manifest exact CSV\nPASS Selected manifest exact CSV\nPASS Ordinary registry unchanged\nPASS Boundary metadata exact rows\nPASS Boundary registry unchanged\n39 checks passed\n=== com.atsj.survey.service.CsvFilePublisherTest ===\nPASS Absolute normalized result\nPASS CREATE publishes regular file\nPASS Exact UTF-8 bytes without BOM\nPASS Unicode and CRLF round trip\nPASS CREATE clears temporary name\nPASS CREATE rejects existing file (FileAlreadyExistsException)\nPASS CREATE collision preserves prior bytes\nPASS CREATE collision clears temporary name\nPASS Explicit REPLACE replaces all bytes\nPASS REPLACE clears temporary name\nPASS REPLACE can publish absent target\nPASS Missing parent rejected (NoSuchFileException)\nPASS No implicit directory creation\nPASS CREATE rejects existing directory (FileAlreadyExistsException)\nPASS Directory retained after rejection\nPASS REPLACE cannot overwrite directory with staged file (FileSystemException)\nPASS Directory retained after failed replacement\nPASS Failed publication clears temporary name\nPASS Malformed UTF-16 fails UTF-8 staging (UnmappableCharacterException)\nPASS Encoding failure preserves existing destination\nPASS Encoding failure prevents new publication (UnmappableCharacterException)\nPASS Failed encoding leaves no destination\nPASS Encoding failure clears staging names\nPASS Null path rejected (NullPointerException)\nPASS Null text rejected (NullPointerException)\nPASS Null mode rejected (NullPointerException)\nPASS Root rejected as output filename (IllegalArgumentException)\nPASS Isolated test directory cleaned\n28 checks passed\n=== com.atsj.survey.service.StreamingSurveyCsvTest ===\nPASS Exact legacy parity with multiline Unicode and duplicate\nPASS Predicate once per snapshot occurrence\nPASS Incremental writes not one export-sized write\nPASS Caller owns flush and close\nPASS Filtered header-only output\nPASS Null source rejected (IllegalArgumentException)\nPASS Null predicate rejected (IllegalArgumentException)\nPASS Null writer rejected (NullPointerException)\nPASS Null entry rejected before write (NullPointerException)\nPASS Invalid input produces no writes\nPASS Mid-record I/O failure propagates (IOException)\nPASS Direct writer may contain partial output\nPASS Direct writer remains caller-owned on failure\nPASS Try-with-resources retains primary body failure\nPASS Close failure becomes suppressed\nPASS Flush failure preserved during close\nPASS Nested close failure preserved\nPASS Closed staging file exact UTF-8 bytes\nPASS CREATE collision rejected (FileAlreadyExistsException)\nPASS Collision preserves complete prior export\nPASS Partial staged write failure propagated (IOException)\nPASS Failed staged write preserves previous export\nPASS Malformed UTF-16 fails when owned writer closes (MalformedInputException)\nPASS Close failure prevents replacement\nPASS Predicate failure prevents new output (IllegalStateException)\nPASS No partial file after rejected predicate\nPASS Explicit replacement writes header-only file\nPASS No staging leak after success or failure\nPASS Isolated test directory cleaned\n29 checks passed\n=== com.atsj.survey.service.ZipCsvPublisherTest ===\nPASS Normalized archive path\nPASS Predicate once per occurrence\nPASS Exactly one archive entry\nPASS Fixed entry filename\nPASS DEFLATED compression method\nPASS Uncompressed entry size matches data\nPASS CRC matches decompressed bytes\nPASS Exact decompressed CSV parity including duplicates and multiline Unicode\nPASS CREATE rejects archive collision (FileAlreadyExistsException)\nPASS Collision preserves complete archive bytes\nPASS Exactly one archive entry\nPASS Fixed entry filename\nPASS DEFLATED compression method\nPASS Uncompressed entry size matches data\nPASS CRC matches decompressed bytes\nPASS REPLACE header-only archive\nPASS Failed entry write propagates (IOException)\nPASS Entry failure preserves previous archive\nPASS UTF-8 encoder reports malformed content (MalformedInputException)\nPASS Encoder close failure preserves archive\nPASS Predicate failure propagates (IllegalStateException)\nPASS Failed predicate leaves no new ZIP\nPASS Invalid identifier rejects ZIP content (IllegalArgumentException)\nPASS Invalid content leaves no ZIP\nPASS Temporary staging names cleaned\nPASS Isolated test directory removed\n26 checks passed\n=== com.atsj.survey.service.ArtifactSha256Test ===\nPASS Known empty SHA-256 vector\nPASS Known abc SHA-256 vector\nPASS Canonical 64-character lowercase hex\nPASS Known digest verifies\nPASS Exact buffer-boundary parity: 1\nPASS Read-only digest: 1\nPASS Exact buffer-boundary parity: 8191\nPASS Read-only digest: 8191\nPASS Exact buffer-boundary parity: 8192\nPASS Read-only digest: 8192\nPASS Exact buffer-boundary parity: 8193\nPASS Read-only digest: 8193\nPASS Exact buffer-boundary parity: 16425\nPASS Read-only digest: 16425\nPASS Exact buffer-boundary parity: 1048589\nPASS Read-only digest: 1048589\nPASS Same-length changed fixture\nPASS Same-length mutation detected by digest\nPASS Expected digest retained\nPASS Actual changed digest retained\nPASS Changed digest differs\nPASS Original artifact remains valid\nPASS Verification does not repair or mutate artifact\nPASS Bad expected digest rejected before file open (IllegalArgumentException)\nPASS Uppercase digest rejected (IllegalArgumentException)\nPASS Trailing whitespace rejected (IllegalArgumentException)\nPASS Non-hex digest rejected (IllegalArgumentException)\nPASS Null expected digest rejected (IllegalArgumentException)\nPASS Invalid result digest rejected (IllegalArgumentException)\nPASS Missing artifact I/O error propagated (NoSuchFileException)\nPASS Null path rejected (NullPointerException)\nPASS Verification did not create missing artifact\nPASS Isolated test directory removed\n33 checks passed\n=== com.atsj.survey.service.ArtifactReceiptTest ===\nPASS Exact Unicode basename\nPASS Read byte count\nPASS Known digest from same read\nPASS Injected clock observation Instant\nPASS Explicit local observation provenance\nPASS Receipt value equality and consistent hashCode\nPASS Exact receipt verifies\nPASS Later observation captures coherent count and digest\nPASS Earlier immutable receipt unchanged\nPASS Single-pass measurement parity\nPASS Count includes partial final buffer\nPASS Empty artifact has zero measured bytes\nPASS Identical bytes under different name rejected by policy\nPASS Rename mismatch false\nPASS Same-size mutation isolated to digest mismatch\nPASS Changed bytes rejected\nPASS Verification does not modify file\nPASS Different length exposes size and digest mismatches\nPASS Different length rejected\nPASS Expected value retained\nPASS Reject path traversal-like filename (IllegalArgumentException)\nPASS Reject backslash separator (IllegalArgumentException)\nPASS Reject control characters (IllegalArgumentException)\nPASS Reject blank filename (IllegalArgumentException)\nPASS Reject negative bytes (IllegalArgumentException)\nPASS Reject malformed digest (IllegalArgumentException)\nPASS Reject null observation time (NullPointerException)\nPASS Reject null provenance (NullPointerException)\nPASS Invalid measurement rejected (IllegalArgumentException)\nPASS Invalid measurement digest rejected (IllegalArgumentException)\nPASS Missing artifact fails (NoSuchFileException)\nPASS Reject null clock before opening file (NullPointerException)\nPASS Observation never creates artifact\nPASS Isolated test directory removed\n34 checks passed\n=== com.atsj.survey.service.ArtifactReceiptCodecTest ===\nPASS Exact UTF-8 canonical bytes, LF and equals preservation\nPASS Unicode receipt round trip\nPASS Canonical re-encoding identical\nPASS Long maximum round trip\nPASS Zero count round trip\nPASS Returned byte array does not mutate receipt\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject noncanonical structure (IllegalArgumentException)\nPASS Reject malformed UTF-8 (IllegalArgumentException)\nPASS Reject noncanonical or out-of-range byte count: 03 (IllegalArgumentException)\nPASS Reject noncanonical or out-of-range byte count: +3 (IllegalArgumentException)\nPASS Reject noncanonical or out-of-range byte count: -3 (IllegalArgumentException)\nPASS Reject noncanonical or out-of-range byte count: 3  (IllegalArgumentException)\nPASS Reject noncanonical or out-of-range byte count: 9223372036854775808 (IllegalArgumentException)\nPASS Reject uppercase digest (IllegalArgumentException)\nPASS Reject noncanonical timestamp (IllegalArgumentException)\nPASS Reject unknown provenance (IllegalArgumentException)\nPASS Reject illegal filename (IllegalArgumentException)\nPASS Exactly maximum receipt bytes accepted\nPASS Maximum-sized document round trip\nPASS Encoder rejects oversized receipt (IllegalArgumentException)\nPASS Decoder rejects oversized input (IllegalArgumentException)\nPASS Bounded file reader rejects oversized document (IllegalArgumentException)\nPASS Published v1 receipt decoded\nPASS CREATE collision fails (FileAlreadyExistsException)\nPASS Existing receipt survives collision\nPASS Oversized replacement fails before staging (IllegalArgumentException)\nPASS Encoding failure preserves prior file\nPASS Explicit REPLACE publishes complete new receipt\nPASS No staged names remain\nPASS Isolated test directory removed\n38 checks passed\n=== com.atsj.survey.service.ArtifactReceiptBatchTest ===\nPASS One typed outcome per occurrence\nPASS Original order including duplicate request\nPASS Exact stage-specific mixed statuses and continuation\nPASS Matched typed result\nPASS Mismatch typed result\nPASS Mismatch retains detailed flags\nPASS Invalid receipt error precedes missing artifact error\nPASS Receipt I/O diagnostic retained\nPASS Artifact I/O diagnostic retained\nPASS Two match occurrences\nPASS One MISMATCH occurrence\nPASS One INVALID_RECEIPT occurrence\nPASS One RECEIPT_IO_ERROR occurrence\nPASS One INVALID_ARTIFACT occurrence\nPASS One ARTIFACT_IO_ERROR occurrence\nPASS Counts reconcile to total\nPASS Mixed report not all matched\nPASS Report independent of mutable input\nPASS Outcome list immutable (UnsupportedOperationException)\nPASS Summary map immutable (UnsupportedOperationException)\nPASS Batch never changes artifacts\nPASS No missing artifact created\nPASS All-valid duplicate batch\nPASS Zero category retained\nPASS Empty batch allMatched by vacuous truth\nPASS Empty batch includes all zero counts\nPASS Null batch rejected (NullPointerException)\nPASS Null request rejected before processing (NullPointerException)\nPASS Null artifact path rejected (NullPointerException)\nPASS Null receipt path rejected (NullPointerException)\nPASS Failure cannot claim match (IllegalArgumentException)\nPASS Blank failure diagnostic rejected (IllegalArgumentException)\nPASS Null report entry rejected (NullPointerException)\nPASS Isolated test directory removed\n34 checks passed\n=== com.atsj.survey.service.BatchRequestManifestTest ===\nPASS All physical rows retained\nPASS Rejected and accepted counts reconcile\nPASS First data physical line 2\nPASS Exact Unicode and spaces in relative path\nPASS Equals sign retained\nPASS Last duplicate retains position\nPASS Exact path and structural diagnostic order\nPASS Missing ordinary path retained for batch I/O classification\nPASS Outside file not changed\nPASS Parsed row list immutable\nPASS CRLF supported\nPASS Header only without final LF\nPASS Header only with final LF\nPASS Wrong header rejected (REQUEST_MANIFEST_HEADER)\nPASS BOM rejected (REQUEST_MANIFEST_HEADER)\nPASS Invalid UTF-8 rejected (REQUEST_MANIFEST_INVALID_UTF8)\nPASS Exact row limit accepted\nPASS Extra row rejected globally (REQUEST_MANIFEST_TOO_MANY_ROWS)\nPASS Exact byte bound accepted and invalid row diagnosed\nPASS Oversized document rejected before decoding (REQUEST_MANIFEST_TOO_LARGE)\nPASS Root must be directory (REQUEST_ROOT_NOT_DIRECTORY)\nPASS Isolated test directory removed\n22 checks passed\n=== com.atsj.survey.service.ManifestValidationReportTest ===\nPASS Physical lines preserved including rejection\nPASS Exact order of mixed statuses\nPASS Match flags retained\nPASS Stable rejection code without comparison\nPASS Mismatch keeps true and false flags\nPASS Artifact failure code without raw message\nPASS Stage failure codes\nPASS Duplicate final match retained\nPASS Summary reconciles matches and rejections\nPASS Zero category and exact count vocabulary\nPASS Derived total and aggregate verdict\nPASS Source artifacts unchanged\nPASS Report snapshots caller list\nPASS Rows immutable (UnsupportedOperationException)\nPASS Derived counts immutable (UnsupportedOperationException)\nPASS Nonconsecutive physical lines rejected (IllegalArgumentException)\nPASS Header is not data (IllegalArgumentException)\nPASS Match must have all true flags (IllegalArgumentException)\nPASS Mismatch requires flags (IllegalArgumentException)\nPASS Rejection requires recognized code (IllegalArgumentException)\nPASS Stage code must match status (IllegalArgumentException)\nPASS Failure cannot carry comparison (IllegalArgumentException)\nPASS Empty report counts and verdict\nPASS Exact CSV schema and CRLF\nPASS Comparison false distinct from unavailable field\nPASS Rejection cells not applicable\nPASS Failure uses stable stage code\nPASS Export excludes paths and raw exception messages\nPASS Staged publication returns exact target\nPASS Published bytes match writer\nPASS CREATE refuses existing destination (FileAlreadyExistsException)\nPASS Collision leaves previous report unchanged\nPASS No staged temporary file remains\nPASS Empty export has header only\nPASS Isolated test directory removed\n35 checks passed\n=== com.atsj.survey.service.RemediationReviewTest ===\nPASS Limit and omitted count reconcile\nPASS Late paths displace earlier lower priorities; same priority uses line\nPASS Path policy and symlink share category\nPASS Integrity mismatch counted independent of selection\nPASS Row shape mapped to manifest format\nPASS Receipt invalid and I/O share category\nPASS Artifact invalid and I/O share category\nPASS All category counts reconcile\nPASS Full explicit order and stable physical-line ties\nPASS Bounded review equals complete prefix\nPASS Matching rows excluded\nPASS Original mismatch flags remain accessible\nPASS Tie at cutoff retains earlier physical line\nPASS Original report unchanged\nPASS Selected items immutable (UnsupportedOperationException)\nPASS Category counts immutable (UnsupportedOperationException)\nPASS Match cannot become remediation item (IllegalArgumentException)\nPASS Incorrect category rejected (IllegalArgumentException)\nPASS Zero limit is counts only\nPASS Category counts independent of capacity\nPASS Negative limit rejected (IllegalArgumentException)\nPASS Over-limit rejected (IllegalArgumentException)\nPASS Null report rejected (NullPointerException)\nPASS Empty report yields empty review\nPASS Empty report includes zero categories\nPASS All matched report has no remediation\nPASS Bounded heap equals full-sort oracle at max input and limit 0\nPASS Reconcile max-input counts at limit 0\nPASS Bounded heap equals full-sort oracle at max input and limit 1\nPASS Reconcile max-input counts at limit 1\nPASS Bounded heap equals full-sort oracle at max input and limit 2\nPASS Reconcile max-input counts at limit 2\nPASS Bounded heap equals full-sort oracle at max input and limit 17\nPASS Reconcile max-input counts at limit 17\nPASS Bounded heap equals full-sort oracle at max input and limit 100\nPASS Reconcile max-input counts at limit 100\nPASS Bounded heap equals full-sort oracle at max input and limit 255\nPASS Reconcile max-input counts at limit 255\nPASS Bounded heap equals full-sort oracle at max input and limit 256\nPASS Reconcile max-input counts at limit 256\nPASS Maximum input retained\n41 checks passed\n=== com.atsj.survey.service.RemediationWorkItemTest ===\nPASS Initial snapshot remains open\nPASS Started snapshot preserved\nPASS Deferred snapshot preserved\nPASS Resumed snapshot preserved\nPASS Reviewed disposition complete\nPASS Exact predecessor states\nPASS Exact successor states\nPASS Exact accepted decision order\nPASS Explicit decision time retained\nPASS Actor and reason retained\nPASS Stable scoped key and original issue across snapshots\nPASS Reviewed does not mean repaired\nPASS History exposed immutably (UnsupportedOperationException)\nPASS Same physical line in another review has another key\nPASS Allow OPEN / BEGIN_REVIEW -> IN_REVIEW\nPASS Prior history unchanged for OPEN / BEGIN_REVIEW\nPASS Reject OPEN / DEFER (IllegalStateException)\nPASS Prior history unchanged for OPEN / DEFER\nPASS Reject OPEN / RESUME (IllegalStateException)\nPASS Prior history unchanged for OPEN / RESUME\nPASS Reject OPEN / COMPLETE_REVIEW (IllegalStateException)\nPASS Prior history unchanged for OPEN / COMPLETE_REVIEW\nPASS Reject IN_REVIEW / BEGIN_REVIEW (IllegalStateException)\nPASS Prior history unchanged for IN_REVIEW / BEGIN_REVIEW\nPASS Allow IN_REVIEW / DEFER -> DEFERRED\nPASS Prior history unchanged for IN_REVIEW / DEFER\nPASS Reject IN_REVIEW / RESUME (IllegalStateException)\nPASS Prior history unchanged for IN_REVIEW / RESUME\nPASS Allow IN_REVIEW / COMPLETE_REVIEW -> REVIEWED\nPASS Prior history unchanged for IN_REVIEW / COMPLETE_REVIEW\nPASS Reject DEFERRED / BEGIN_REVIEW (IllegalStateException)\nPASS Prior history unchanged for DEFERRED / BEGIN_REVIEW\nPASS Reject DEFERRED / DEFER (IllegalStateException)\nPASS Prior history unchanged for DEFERRED / DEFER\nPASS Allow DEFERRED / RESUME -> IN_REVIEW\nPASS Prior history unchanged for DEFERRED / RESUME\nPASS Reject DEFERRED / COMPLETE_REVIEW (IllegalStateException)\nPASS Prior history unchanged for DEFERRED / COMPLETE_REVIEW\nPASS Reject REVIEWED / BEGIN_REVIEW (IllegalStateException)\nPASS Prior history unchanged for REVIEWED / BEGIN_REVIEW\nPASS Reject REVIEWED / DEFER (IllegalStateException)\nPASS Prior history unchanged for REVIEWED / DEFER\nPASS Reject REVIEWED / RESUME (IllegalStateException)\nPASS Prior history unchanged for REVIEWED / RESUME\nPASS Reject REVIEWED / COMPLETE_REVIEW (IllegalStateException)\nPASS Prior history unchanged for REVIEWED / COMPLETE_REVIEW\nPASS Backdated decision rejected (IllegalArgumentException)\nPASS Rejected timestamp does not change snapshot\nPASS Equal timestamp accepted\nPASS Null decision rejected (NullPointerException)\nPASS Null issue rejected (NullPointerException)\nPASS Invalid review ID rejected (IllegalArgumentException)\nPASS Header line is not work-item key (IllegalArgumentException)\nPASS Out-of-range line rejected (IllegalArgumentException)\nPASS Maximum physical line accepted\nPASS Malformed actor rejected (IllegalArgumentException)\nPASS Blank actor rejected (IllegalArgumentException)\nPASS Overlength actor rejected (IllegalArgumentException)\nPASS Blank reason rejected (IllegalArgumentException)\nPASS Control characters rejected (IllegalArgumentException)\nPASS Overlength reason rejected (IllegalArgumentException)\nPASS Unpaired surrogate rejected (IllegalArgumentException)\nPASS Unicode reason trimmed without loss\nPASS Reason bound counts Unicode code points\nPASS Null action rejected (NullPointerException)\nPASS Null timestamp rejected (NullPointerException)\nPASS Cannot forge allowed action with incorrect target (IllegalArgumentException)\n67 checks passed\n=== com.atsj.survey.service.RemediationSessionTest ===\nPASS Scope retained\nPASS Total selected and omitted reconcile\nPASS Priority order retained by ordered map\nPASS Exact value-equal key finds selected item\nPASS Same line in other scope not found\nPASS Omitted key not found\nPASS Initial items independently OPEN\nPASS Exposed item list immutable (UnsupportedOperationException)\nPASS Null key rejected (NullPointerException)\nPASS Null prioritized review rejected (NullPointerException)\nPASS Empty session still validates scope (IllegalArgumentException)\nPASS No issues empty session\nPASS Zero limit retains omitted count\nPASS Empty batch is same snapshot no-op\nPASS Two commands publish a new snapshot\nPASS Update order does not reorder priority list\nPASS Both independent decisions applied\nPASS Both revisions increment once\nPASS Old states unchanged\nPASS Old histories unchanged\nPASS Untouched immutable snapshot reused\nPASS Counts immutable across updates\nPASS Further command uses current item revision\nPASS Earlier accepted snapshot retained\nPASS Reviewed is not repaired\nPASS Retry of original command rejected as stale\nPASS Stale revision after valid first command typed rejection\nPASS Stale revision after valid first command exact failure index/key/reason\nPASS Stale revision after valid first command original snapshots unchanged\nPASS Stale revision after valid first command no partial update escaped\nPASS Duplicate command typed rejection\nPASS Duplicate command exact failure index/key/reason\nPASS Duplicate command original snapshots unchanged\nPASS Duplicate command no partial update escaped\nPASS Foreign scope typed rejection\nPASS Foreign scope exact failure index/key/reason\nPASS Foreign scope original snapshots unchanged\nPASS Foreign scope no partial update escaped\nPASS Unselected key typed rejection\nPASS Unselected key exact failure index/key/reason\nPASS Unselected key original snapshots unchanged\nPASS Unselected key no partial update escaped\nPASS Illegal later transition typed rejection\nPASS Illegal later transition exact failure index/key/reason\nPASS Illegal later transition original snapshots unchanged\nPASS Illegal later transition no partial update escaped\nPASS Backdated later decision typed rejection\nPASS Backdated later decision exact failure index/key/reason\nPASS Backdated later decision original snapshots unchanged\nPASS Backdated later decision no partial update escaped\nPASS Backdated rejection retains earlier seed only\nPASS Fail first, revision checked before transition typed rejection\nPASS Fail first, revision checked before transition exact failure index/key/reason\nPASS Fail first, revision checked before transition original snapshots unchanged\nPASS Fail first, revision checked before transition no partial update escaped\nPASS Null batch malformed (NullPointerException)\nPASS Null command rejected before staging (NullPointerException)\nPASS Negative revision rejected (IllegalArgumentException)\nPASS Null command key rejected (NullPointerException)\nPASS Null decision rejected (NullPointerException)\nPASS Impossible applied count rejected (IllegalArgumentException)\nPASS Impossible rejection index rejected (IllegalArgumentException)\nPASS Batch over manifest bound rejected (IllegalArgumentException)\nPASS Maximum 256 distinct commands accepted\nPASS Reverse command order leaves maximum session sorted\nPASS Maximum batch all states and revisions correct\nPASS Maximum original snapshot independent\nPASS Input list modification does not change result\n68 checks passed\n=== com.atsj.survey.service.RemediationAuditTest ===\nPASS Summary retains scope\nPASS Selected plus omitted equals total\nPASS Before snapshot counts\nPASS All state keys included\nPASS Exact four state counters\nPASS State count reconciliation\nPASS Sum revisions counts all four accepted decisions\nPASS Original summary remains immutable\nPASS State map cannot be mutated (UnsupportedOperationException)\nPASS Rejected after valid staged command\nPASS Rejection contributes no accepted decision\nPASS Staged third decision not committed\nPASS Null session rejected (NullPointerException)\nPASS Exact CSV, escaped Unicode reason, ordered revisions and original status\nPASS Identical snapshot is deterministic\nPASS Prior snapshot audit remains header only\nPASS Audit row count reconciles to revisions\nPASS Zero selection header only\nPASS Empty report header only\nPASS Zero selection summary retains omitted\nPASS All empty state counters zero\nPASS Null session rejected by writer (NullPointerException)\nPASS Null writer rejected (NullPointerException)\nPASS Writer failure propagates (IOException)\nPASS Caller owns writer on failure\nPASS Publish returns created path\nPASS UTF-8 file byte parity\nPASS No-clobber collision rejected (FileAlreadyExistsException)\nPASS Existing audit bytes unchanged\nPASS No leaked staging files\nPASS Maximum selected items and 512 accepted revisions\nPASS Maximum audit includes all 512 decisions\nPASS Stable first and last item despite reverse command order\nPASS Original maximum snapshot unchanged\n34 checks passed\n=== com.atsj.survey.service.DecisionCommandFileTest ===\nPASS Physical command line distinct from item line\nPASS Exact Unicode comma quote reason\nPASS Typed timestamp and action\nPASS CRLF accepted\nPASS No final newline accepted\nPASS Both header-only forms\nPASS Second terminal newline is blank row\nPASS Unknown version rejected\nPASS BOM not part of grammar\nPASS Missing header\nPASS Wrong header\nPASS Malformed UTF-8 rejected\nPASS One byte beyond bound rejected\nPASS Exact byte bound reaches row diagnostics\nPASS Wrong number of columns\nPASS Extra tab rejected\nPASS Reject item line 1\nPASS Reject item line 258\nPASS Reject item line 02\nPASS Reject item line +2\nPASS Reject item line -2\nPASS Reject item line 2147483648\nPASS Reject item line ٢\nPASS Malformed scope\nPASS Reject revision -1\nPASS Reject revision 00\nPASS Reject revision +0\nPASS Reject revision 2147483648\nPASS Reject revision ٠\nPASS Action case sensitive\nPASS Actor validation\nPASS Malformed timestamp\nPASS Noncanonical time rejected\nPASS Reject invalid reason length/padding/control 0\nPASS Reject invalid reason length/padding/control 8\nPASS Reject invalid reason length/padding/control 241\nPASS Reject invalid reason length/padding/control 8\nPASS Reject invalid reason length/padding/control 8\nPASS Maximum typed revision and Unicode reason\nPASS Mixed rows retain all physical lines\nPASS Parsed rows immutable (UnsupportedOperationException)\nPASS Forged noncontiguous row rejected (IllegalArgumentException)\nPASS Any invalid row rejects whole file\nPASS Valid subset not applied\nPASS File diagnostic propagated\nPASS File rejection retains prior\nPASS Both valid rows applied\nPASS Priority order preserved\nPASS Successful new session retains original\nPASS Header only no-op\nPASS Stale revision exact physical line/key/reason\nPASS Stale revision original unchanged\nPASS Duplicate key exact physical line/key/reason\nPASS Duplicate key original unchanged\nPASS Foreign key exact physical line/key/reason\nPASS Foreign key original unchanged\nPASS Unselected key exact physical line/key/reason\nPASS Unselected key original unchanged\nPASS Illegal action exact physical line/key/reason\nPASS Illegal action original unchanged\nPASS Backdated exact physical line/key/reason\nPASS Backdated original unchanged\nPASS Staged update discarded after backdated rejection\nPASS Maximum rows and exact final physical line\nPASS Maximum distinct commands applied\nPASS Maximum original unchanged\nPASS 257 rows rejected\nPASS File read delegates to parser\nPASS Bounded file read rejects extra byte\nPASS Missing file propagates I/O failure (NoSuchFileException)\n70 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D049-A18": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Stream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "All Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "SMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv"
+    ],
+    [
+      "output",
+      "Index keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15"
+    ],
+    [
+      "output",
+      "Preferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RecordReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15"
+    ],
+    [
+      "output",
+      "Selected=SurveyReviewValue[id=SUR-1601, images=20, bytes=200]\nRanked IDs=[SUR-1601]\nFirst ranked=SUR-1601\nReport size=1\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OutcomeReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15"
+    ],
+    [
+      "output",
+      "Outcome=FALLBACK id=SUR-1601 images=20 bytes=200\nOptional parity=true\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimestampReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15 2026-11-01T06:30:00Z America/Chicago"
+    ],
+    [
+      "output",
+      "Outcome=FALLBACK id=SUR-1601 images=20 bytes=200\nReviewedAt=2026-11-01T06:30:00Z\nDisplay=2026-11-01T01:30-05:00[America/Chicago]\nInstant round trip=true\nOutcome parity=true\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimeWindowReviewDemo packaged/fixtures/manifest/mixed.tsv 2026-11-01 America/Chicago"
+    ],
+    [
+      "output",
+      "Report date=2026-11-01 zone=America/Chicago\nWindow UTC=[2026-11-01T05:00:00Z, 2026-11-02T06:00:00Z)\nElapsed=PT25H\nFixture reviews=4 matched=2\n2026-11-01T05:00:00Z FALLBACK id=SUR-1601 images=20 bytes=200\n2026-11-02T05:59:59.999999999Z NO_ELIGIBLE preferred=SUR-1602 fallback=SUR-1601\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.CostEstimateDemo packaged/fixtures/manifest/mixed.tsv 0.015 0.125"
+    ],
+    [
+      "output",
+      "Illustrative rates USD/image=0.015000 USD/decimal GB=0.125000\nAccepted surveys=4\nExact image cost=0.555000\nExact storage cost=0.000000046250000\nExact estimate=0.555000046250000\nRounded estimate USD=0.56\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042"
+    ],
+    [
+      "output",
+      "Draft reference=PR-20261216-000042\nReference date=2026-12-16 sequence=42\nSurvey=SUR-తెలుగు images=4 bytes=40\nDraft only; no job scheduled\nRegistry unchanged=true size=4"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ExactInventoryDemo packaged/fixtures/manifest/large-totals.tsv"
+    ],
+    [
+      "output",
+      "Exact surveys=2\nExact images=4294967294\nExact bytes=18446744073709551614\nLegacy exact byte conversion rejected: BigInteger out of long range\nPrior checked-long report rejected: long overflow\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryTextReportDemo packaged/fixtures/manifest/large-totals.tsv 0"
+    ],
+    [
+      "output",
+      "INVENTORY REPORT\nrow id=\"SUR-LARGE-A\" images=2147483647 bytes=9223372036854775807\nrow id=\"SUR-LARGE-B\" images=2147483647 bytes=9223372036854775807\nTOTAL surveys=2 images=4294967294 bytes=18446744073709551614\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/csv-exports"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryCsvExportDemo packaged/fixtures/manifest/large-totals.tsv 0 > build/csv-exports/jar-big.csv"
+    ],
+    [
+      "output",
+      "Registry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-035/setup/verify-csv.py big build/csv-exports/jar-big.csv"
+    ],
+    [
+      "output",
+      "big: 109 UTF-8 bytes; 2 data records; all 3 fields per record\n[\"id\", \"images\", \"bytes\"]\n[\"SUR-LARGE-A\", \"2147483647\", \"9223372036854775807\"]\n[\"SUR-LARGE-B\", \"2147483647\", \"9223372036854775807\"]\nVerified images=4294967294 bytes=18446744073709551614\nPASS independent CSV round trip"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/published"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryCsvFileDemo packaged/fixtures/manifest/mixed.tsv 0 build/published/jar.csv CREATE"
+    ],
+    [
+      "output",
+      "Mode=CREATE; output=jar.csv; bytes=103\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-035/setup/verify-csv.py mixed build/published/jar.csv"
+    ],
+    [
+      "output",
+      "mixed: 103 UTF-8 bytes; 4 data records; all 3 fields per record\n[\"id\", \"images\", \"bytes\"]\n[\"SUR-1602\", \"10\", \"100\"]\n[\"SUR-1601\", \"20\", \"200\"]\n[\"SUR-1603\", \"3\", \"30\"]\n[\"SUR-తెలుగు\", \"4\", \"40\"]\nVerified images=37 bytes=370\nPASS independent CSV round trip"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/streamed"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryStreamingCsvDemo packaged/fixtures/manifest/mixed.tsv 0 build/streamed/jar.csv CREATE"
+    ],
+    [
+      "output",
+      "Mode=CREATE; output=jar.csv; bytes=103\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-035/setup/verify-csv.py mixed build/streamed/jar.csv"
+    ],
+    [
+      "output",
+      "mixed: 103 UTF-8 bytes; 4 data records; all 3 fields per record\n[\"id\", \"images\", \"bytes\"]\n[\"SUR-1602\", \"10\", \"100\"]\n[\"SUR-1601\", \"20\", \"200\"]\n[\"SUR-1603\", \"3\", \"30\"]\n[\"SUR-తెలుగు\", \"4\", \"40\"]\nVerified images=37 bytes=370\nPASS independent CSV round trip"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/zip-exports"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.InventoryZipExportDemo packaged/fixtures/manifest/mixed.tsv 0 build/zip-exports/jar.zip CREATE"
+    ],
+    [
+      "output",
+      "Mode=CREATE; archive=jar.zip; entry=inventory.csv; archive bytes=218\nRegistry unchanged=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-038/setup/verify-zip.py mixed build/zip-exports/jar.zip"
+    ],
+    [
+      "output",
+      "ZIP entries=1; method=DEFLATED; archive=218 bytes; compressed entry=78; uncompressed entry=103\nCRC32=94e2a0c1\n[\"id\", \"images\", \"bytes\"]\n[\"SUR-1602\", \"10\", \"100\"]\n[\"SUR-1601\", \"20\", \"200\"]\n[\"SUR-1603\", \"3\", \"30\"]\n[\"SUR-తెలుగు\", \"4\", \"40\"]\nPASS independent ZIP and CSV verification"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/digests"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactDigestDemo hash build/zip-exports/jar.zip > build/digests/jar.sha256"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-039/setup/verify-digest.py build/zip-exports/jar.zip build/digests/jar.sha256"
+    ],
+    [
+      "output",
+      "Artifact=jar.zip; bytes=218\nJava SHA-256=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nPython SHA-256=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nPASS independent SHA-256 parity"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactDigestDemo verify build/zip-exports/jar.zip \"$(cat build/digests/jar.sha256)\""
+    ],
+    [
+      "output",
+      "Expected=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nActual=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nMatch=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/receipts"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptDemo observe build/zip-exports/jar.zip > build/receipts/jar.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/receipts/jar.txt"
+    ],
+    [
+      "output",
+      "filename=jar.zip\nbytes=218\nsha256=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nobservedAt=2026-12-17T08:43:46.190771121Z\nprovenance=LOCAL_READ_SHA256"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-040/setup/verify-receipt.py build/zip-exports/jar.zip build/receipts/jar.txt"
+    ],
+    [
+      "output",
+      "Independent filename=jar.zip; bytes=218\nIndependent SHA-256=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nPASS independent receipt observation parity"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptDemo verify build/zip-exports/jar.zip \"$(sed -n 's/^filename=//p' build/receipts/jar.txt)\" \"$(sed -n 's/^bytes=//p' build/receipts/jar.txt)\" \"$(sed -n 's/^sha256=//p' build/receipts/jar.txt)\" \"$(sed -n 's/^observedAt=//p' build/receipts/jar.txt)\" \"$(sed -n 's/^provenance=//p' build/receipts/jar.txt)\""
+    ],
+    [
+      "output",
+      "actualFilename=jar.zip\nactualBytes=218\nactualSha256=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nfilenameMatch=true\nsizeMatch=true\ndigestMatch=true\nmatch=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/receipt-v1"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo observe build/zip-exports/jar.zip build/receipt-v1/jar.receipt CREATE"
+    ],
+    [
+      "output",
+      "Receipt=jar.receipt; bytes=185"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-041/setup/verify-receipt-v1.py build/zip-exports/jar.zip build/receipt-v1/jar.receipt"
+    ],
+    [
+      "output",
+      "Version=1; receipt bytes=185; artifact=jar.zip; artifact bytes=218\nSHA-256=4f1e661eba36a575811ae83af6f27c6f554ea22f3e5f16e9bafc76671c34ff14\nPASS independent v1 receipt round trip"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo verify build/zip-exports/jar.zip build/receipt-v1/jar.receipt"
+    ],
+    [
+      "output",
+      "filenameMatch=true\nsizeMatch=true\ndigestMatch=true\nmatch=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/receipt-batch"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ReceiptBatchDemo build/zip-exports/jar.zip build/receipt-v1/jar.receipt build/zip-exports/jar.zip build/receipt-v1/jar.receipt > build/receipt-batch/jar.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/receipt-batch/jar.txt"
+    ],
+    [
+      "output",
+      "item=1 status=MATCH filenameMatch=true sizeMatch=true digestMatch=true\nitem=2 status=MATCH filenameMatch=true sizeMatch=true digestMatch=true\nMATCH=2\nMISMATCH=0\nINVALID_RECEIPT=0\nRECEIPT_IO_ERROR=0\nINVALID_ARTIFACT=0\nARTIFACT_IO_ERROR=0\ntotal=2\nallMatched=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-042/setup/verify-batch.py valid build/receipt-batch/jar.txt"
+    ],
+    [
+      "output",
+      "Outcome order=MATCH,MATCH\nVerified counts=MATCH:2, MISMATCH:0, INVALID_RECEIPT:0, RECEIPT_IO_ERROR:0, INVALID_ARTIFACT:0, ARTIFACT_IO_ERROR:0\nPASS independent batch order and summary verification"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/request-manifest"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'artifact\\treceipt\\nzip-exports/jar.zip\\treceipt-v1/jar.receipt\\nzip-exports/jar.zip\\treceipt-v1/jar.receipt\\n' > build/request-manifest/jar.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ReceiptManifestDemo build build/request-manifest/jar.tsv > build/request-manifest/jar.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/request-manifest/jar.txt"
+    ],
+    [
+      "output",
+      "line=2 status=MATCH filenameMatch=true sizeMatch=true digestMatch=true\nline=3 status=MATCH filenameMatch=true sizeMatch=true digestMatch=true\naccepted=2\nrejected=0\nMATCH=2\nMISMATCH=0\nINVALID_RECEIPT=0\nRECEIPT_IO_ERROR=0\nINVALID_ARTIFACT=0\nARTIFACT_IO_ERROR=0\ntotalRows=2\nallMatched=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-043/setup/verify-manifest-summary.py valid build/request-manifest/jar.txt"
+    ],
+    [
+      "output",
+      "Line order=2:MATCH,3:MATCH\nRows=2; accepted=2; rejected=0\nPASS independent physical-line and batch summary verification"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/validation-report"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ManifestValidationReportDemo build build/request-manifest/jar.tsv build/validation-report/jar.csv > build/validation-report/jar.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/validation-report/jar.csv"
+    ],
+    [
+      "output",
+      "line,status,code,filenameMatch,sizeMatch,digestMatch\n2,MATCH,,true,true,true\n3,MATCH,,true,true,true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/validation-report/jar.txt"
+    ],
+    [
+      "output",
+      "report=/workspace/scratch/ba855da8e2ee/repo/career/project/build/validation-report/jar.csv\ntotalRows=2\nREJECTED=0\nMATCH=2\nMISMATCH=0\nINVALID_RECEIPT=0\nRECEIPT_IO_ERROR=0\nINVALID_ARTIFACT=0\nARTIFACT_IO_ERROR=0\nallMatched=true"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-044/setup/verify-report.py valid build/validation-report/jar.csv build/validation-report/jar.txt"
+    ],
+    [
+      "output",
+      "Physical rows=2:MATCH,3:MATCH\nCounts=REJECTED:0, MATCH:2, MISMATCH:0, INVALID_RECEIPT:0, RECEIPT_IO_ERROR:0, INVALID_ARTIFACT:0, ARTIFACT_IO_ERROR:0\nExact six-column schema; flags and stable codes verified; no raw diagnostic fields\nPASS independent CSV report round trip and summary reconciliation"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/remediation"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RemediationReviewDemo build build/request-manifest/jar.tsv 3 > build/remediation/jar.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/remediation/jar.txt"
+    ],
+    [
+      "output",
+      "totalRows=2\nlimit=3\ntotalIssues=0\nselected=0\nomitted=0\nPATH_REVIEW=0\nINTEGRITY_REVIEW=0\nMANIFEST_FORMAT=0\nRECEIPT_REVIEW=0\nARTIFACT_REVIEW=0"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-045/setup/verify-remediation.py build/validation-report/jar.csv build/remediation/jar.txt 3"
+    ],
+    [
+      "output",
+      "Full-sort oracle lines=\nTotal issues=0; selected=0; omitted=0\nPASS independent full-sort priority oracle and category totals"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/lifecycle"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'artifact\\treceipt\\nmissing.zip\\treceipt-v1/jar.receipt\\nzip-exports/jar.zip\\tmissing.receipt\\n../outside.zip\\treceipt-v1/jar.receipt\\nzip-exports/jar.zip\\treceipt-v1/jar.receipt\\n' > build/lifecycle/jar.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RemediationLifecycleDemo build build/lifecycle/jar.tsv REVIEW-46 walkthrough > build/lifecycle/jar.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/lifecycle/jar.txt"
+    ],
+    [
+      "output",
+      "totalIssues=3\nselected=1\nscope=REVIEW-46 line=4 category=PATH_REVIEW originalStatus=REJECTED\ninitialState=OPEN\nevent=1 from=OPEN action=BEGIN_REVIEW to=IN_REVIEW actor=reviewer01 at=2026-12-17T09:00:00Z reason=Inspect reported issue\nevent=2 from=IN_REVIEW action=DEFER to=DEFERRED actor=reviewer01 at=2026-12-17T09:15:00Z reason=Await additional context\nevent=3 from=DEFERRED action=RESUME to=IN_REVIEW actor=reviewer02 at=2026-12-17T10:00:00Z reason=Review additional context\nevent=4 from=IN_REVIEW action=COMPLETE_REVIEW to=REVIEWED actor=reviewer02 at=2026-12-17T10:30:00Z reason=Document review disposition\npriorState=OPEN\npriorHistory=0\nfinalState=REVIEWED\nfinalHistory=4\noriginalStatus=REJECTED\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-046/setup/verify-lifecycle.py walkthrough build/lifecycle/jar.txt"
+    ],
+    [
+      "output",
+      "Independent state trace=OPEN -> IN_REVIEW -> DEFERRED -> IN_REVIEW -> REVIEWED\nFour timestamped decisions; prior state OPEN; original validation still REJECTED\nPASS independent lifecycle trace and immutable snapshot verification"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/session/root/changed"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abc > build/session/root/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abd > build/session/root/changed/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo observe build/session/root/inventory.zip build/session/root/good.receipt CREATE"
+    ],
+    [
+      "output",
+      "Receipt=good.receipt; bytes=189"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'artifact\\treceipt\\nmissing.zip\\tgood.receipt\\nchanged/inventory.zip\\tgood.receipt\\n../outside.zip\\tgood.receipt\\ninventory.zip\\tgood.receipt\\n' > build/session/mixed.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RemediationSessionDemo build/session/root build/session/mixed.tsv REVIEW-47 2 conflict > build/session/jar-conflict.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/session/jar-conflict.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-47 total=3 selected=2 omitted=1\nbefore line=4 state=OPEN revision=0 status=REJECTED\nbefore line=3 state=OPEN revision=0 status=MISMATCH\nresult=REJECTED index=1 line=3 reason=REVISION_CONFLICT\noriginal line=4 state=OPEN revision=0 status=REJECTED\noriginal line=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-047/setup/verify-session.py conflict build/session/jar-conflict.txt"
+    ],
+    [
+      "output",
+      "PASS independent conflict: selected scope/order/counts, typed batch result, unchanged original snapshots and validation status"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RemediationSessionDemo build/session/root build/session/mixed.tsv REVIEW-47 2 success > build/session/jar-success.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/session/jar-success.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-47 total=3 selected=2 omitted=1\nbefore line=4 state=OPEN revision=0 status=REJECTED\nbefore line=3 state=OPEN revision=0 status=MISMATCH\nresult=APPLIED count=2\nafter line=4 state=IN_REVIEW revision=1 status=REJECTED\nafter line=3 state=IN_REVIEW revision=1 status=MISMATCH\noriginal line=4 state=OPEN revision=0 status=REJECTED\noriginal line=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-047/setup/verify-session.py success build/session/jar-success.txt"
+    ],
+    [
+      "output",
+      "PASS independent success: selected scope/order/counts, typed batch result, unchanged original snapshots and validation status"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/audit/root/changed"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abc > build/audit/root/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abd > build/audit/root/changed/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo observe build/audit/root/inventory.zip build/audit/root/good.receipt CREATE"
+    ],
+    [
+      "output",
+      "Receipt=good.receipt; bytes=189"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'artifact\\treceipt\\nmissing.zip\\tgood.receipt\\nchanged/inventory.zip\\tgood.receipt\\n../outside.zip\\tgood.receipt\\ninventory.zip\\tmissing.receipt\\ninventory.zip\\tgood.receipt\\n' > build/audit/mixed.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RemediationAuditDemo build/audit/root build/audit/mixed.tsv REVIEW-48 3 walkthrough build/audit/jar-audit.csv > build/audit/jar-summary.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/audit/jar-summary.txt build/audit/jar-audit.csv"
+    ],
+    [
+      "output",
+      "audit=jar-audit.csv\nscope=REVIEW-48\ntotalIssues=4\nselected=3\nomitted=1\nOPEN=1\nIN_REVIEW=0\nDEFERRED=1\nREVIEWED=1\nacceptedDecisions=6\npriorAcceptedDecisions=0\nrejectedAttempt=REVISION_CONFLICT index=1\nitem=4 state=REVIEWED revision=4 status=REJECTED\nitem=3 state=DEFERRED revision=2 status=MISMATCH\nitem=5 state=OPEN revision=0 status=RECEIPT_IO_ERROR\nrepairPerformed=false\nreviewId,line,category,originalStatus,revision,fromState,toState,action,actor,reason,at\nREVIEW-48,4,PATH_REVIEW,REJECTED,1,OPEN,IN_REVIEW,BEGIN_REVIEW,reviewer01,\"Inspect, \"\"source\"\" — తెలుగు 😀\",2026-12-17T10:00:00Z\nREVIEW-48,4,PATH_REVIEW,REJECTED,2,IN_REVIEW,DEFERRED,DEFER,reviewer01,\"Await context\",2026-12-17T10:15:00Z\nREVIEW-48,4,PATH_REVIEW,REJECTED,3,DEFERRED,IN_REVIEW,RESUME,reviewer01,\"Context arrived\",2026-12-17T10:30:00Z\nREVIEW-48,4,PATH_REVIEW,REJECTED,4,IN_REVIEW,REVIEWED,COMPLETE_REVIEW,reviewer01,\"Review disposition\",2026-12-17T10:45:00Z\nREVIEW-48,3,INTEGRITY_REVIEW,MISMATCH,1,OPEN,IN_REVIEW,BEGIN_REVIEW,reviewer02,\"Inspect mismatch\",2026-12-17T09:00:00Z\nREVIEW-48,3,INTEGRITY_REVIEW,MISMATCH,2,IN_REVIEW,DEFERRED,DEFER,reviewer02,\"Await receipt\",2026-12-17T09:15:00Z"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-048/setup/verify-audit.py walkthrough build/audit/jar-audit.csv build/audit/jar-summary.txt"
+    ],
+    [
+      "output",
+      "Selected=3; omitted=1; state counts={'REVIEWED': 1, 'DEFERRED': 1, 'OPEN': 1}; accepted decision rows=6\nPASS independent audit: exact CSV fields, UTF-8/CRLF, ordered revisions, state counts, rejected attempt exclusion and original status"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "mkdir -p build/commands/root/changed"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abc > build/commands/root/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf abd > build/commands/root/changed/inventory.zip"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ArtifactReceiptFileDemo observe build/commands/root/inventory.zip build/commands/root/good.receipt CREATE"
+    ],
+    [
+      "output",
+      "Receipt=good.receipt; bytes=189"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'artifact\\treceipt\\n../outside.zip\\tgood.receipt\\nchanged/inventory.zip\\tgood.receipt\\nmissing.zip\\tgood.receipt\\ninventory.zip\\tgood.receipt\\n' > build/commands/mixed.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect, \"source\" తెలుగు 😀\\nREVIEW-49\\t3\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/valid.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "printf 'ATSJ-DECISIONS/1\\nreviewId\\tline\\texpectedRevision\\taction\\tactor\\tat\\treason\\nREVIEW-49\\t2\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:00:00Z\\tInspect\\nREVIEW-49\\tbad\\t0\\tBEGIN_REVIEW\\tqa\\t2026-12-17T09:01:00Z\\tInspect mismatch\\n' > build/commands/defect.tsv"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/valid.tsv > build/commands/valid.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/valid.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=APPLIED count=2\nafter item=2 state=IN_REVIEW revision=1 status=REJECTED\nafter item=3 state=IN_REVIEW revision=1 status=MISMATCH\nacceptedDecisions=2\ndecision item=2 action=BEGIN_REVIEW actor=qa at=2026-12-17T09:00:00Z reason=Inspect, \"source\" తెలుగు 😀\ndecision item=3 action=BEGIN_REVIEW actor=qa at=2026-12-17T09:01:00Z reason=Inspect mismatch\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py valid build/commands/valid.txt"
+    ],
+    [
+      "output",
+      "PASS independent valid: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.DecisionCommandDemo build/commands/root build/commands/mixed.tsv REVIEW-49 2 build/commands/defect.tsv > build/commands/mixed.txt"
+    ],
+    [
+      "output",
+      "(No stdout/stderr)"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "cat build/commands/mixed.txt"
+    ],
+    [
+      "output",
+      "scope=REVIEW-49 total=3 selected=2 omitted=1\nbefore item=2 state=OPEN revision=0 status=REJECTED\nbefore item=3 state=OPEN revision=0 status=MISMATCH\nresult=ROWS_REJECTED count=1\ninvalid commandLine=4 code=ITEM_LINE\noriginal item=2 state=OPEN revision=0 status=REJECTED\noriginal item=3 state=OPEN revision=0 status=MISMATCH\nrepairPerformed=false"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "python3 ../day-049/setup/verify-commands.py mixed build/commands/mixed.txt"
+    ],
+    [
+      "output",
+      "PASS independent mixed: exact scope/item state, physical diagnostics or applied decisions, unchanged prior snapshot"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ],
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 compiler and jar modules / Python 3"
+    ],
+    [
+      "command",
+      "sh ../day-018/setup/11-verify-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 165\nNo extra non-class payload (no Java source or TSV fixture)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

@@ -3020,6 +3020,11 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3045,6 +3050,11 @@
           "day": 43,
           "step": 810,
           "path": "career/day-043/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3145,6 +3155,11 @@
           "day": 45,
           "step": 850,
           "path": "career/day-045/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3270,6 +3285,11 @@
           "day": 47,
           "step": 890,
           "path": "career/day-047/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3295,6 +3315,11 @@
           "day": 48,
           "step": 910,
           "path": "career/day-048/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3315,6 +3340,11 @@
           "day": 48,
           "step": 910,
           "path": "career/day-048/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3335,6 +3365,11 @@
           "day": 48,
           "step": 910,
           "path": "career/day-048/VERIFICATION.md"
+        },
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     },
@@ -3350,6 +3385,21 @@
           "day": 48,
           "step": 910,
           "path": "career/day-048/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0159",
+      "day": 49,
+      "category": "Development",
+      "name": "Gate revision-aware command application on complete typed file validation",
+      "step": 921,
+      "proof": "Reject mixed malformed command files atomically, preserve physical command lines distinct from scoped item keys, and translate typed session batch conflicts to exact command-file diagnostics without publishing partial updates.",
+      "evidence": [
+        {
+          "day": 49,
+          "step": 930,
+          "path": "career/day-049/VERIFICATION.md"
         }
       ]
     }
@@ -4187,6 +4237,28 @@
         "Outlook"
       ],
       "task": "Predict state and revision counts; inspect exact CSV fields, compare repeated readback and verify no accepted rows for a rejected staged command."
+    },
+    {
+      "day": 49,
+      "achievement": "Bounded versioned decision TSV with canonical field validation, typed physical diagnostics, complete parse gate and revision-aware command application.",
+      "next": "Canonical review-session snapshot encoding and validated history restoration",
+      "reference": "70 new assertions, 1483 total; invalid-row filtering defect corrected; 165 production classes and thirty-one JAR entry points",
+      "tech": [
+        "Java",
+        "UTF-8 decoder",
+        "TSV",
+        "Records",
+        "Sealed interfaces",
+        "Instant",
+        "Immutable snapshots",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Compare physical command-line and item-key identity; submit mixed invalid and valid inputs and explain the distinct typed diagnostics and preserved prior state."
     }
   ],
   "technologies": [

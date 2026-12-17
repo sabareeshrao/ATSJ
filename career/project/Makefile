@@ -149,3 +149,6 @@ PACKAGED_TESTS += com.atsj.survey.service.RemediationSessionTest
 
 # Day 048 — immutable review-session summary and decision audit regression.
 PACKAGED_TESTS += com.atsj.survey.service.RemediationAuditTest
+
+# Day 049 — versioned decision-command file and all-or-nothing application regression.
+PACKAGED_TESTS += com.atsj.survey.service.DecisionCommandFileTest

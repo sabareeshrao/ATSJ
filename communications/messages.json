@@ -4639,6 +4639,102 @@
       "body": "Immutable session summary and complete decision audit verified. Next: strict bounded decision-command format and typed revision-aware application.",
       "to": "Engineering team",
       "relatedAction": "Handover complete audit and prepare bounded decision-command input"
+    },
+    {
+      "id": "COM-383",
+      "day": 49,
+      "step": 916,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-049",
+      "body": "Accept strict bounded decision files and apply them to the existing immutable session without partial updates.",
+      "to": "Engineering team",
+      "relatedAction": "Define bounded versioned decision-command grammar and application barrier"
+    },
+    {
+      "id": "COM-384",
+      "day": 49,
+      "step": 916,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Decision command file acceptance requirements",
+      "body": "Exact version and UTF-8 TSV header, canonical scope and typed fields, physical command line diagnostics. Any row failure rejects the complete input; only valid files enter the session batch.",
+      "to": "Engineering team",
+      "relatedAction": "Define bounded versioned decision-command grammar and application barrier"
+    },
+    {
+      "id": "COM-385",
+      "day": 49,
+      "step": 918,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Invalid row filtering defect reproduced",
+      "body": "The naive reader skipped one invalid row and published one valid decision. Probe exits 1; this violates the full-file atomic contract.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce mixed command file partial acceptance"
+    },
+    {
+      "id": "COM-386",
+      "day": 49,
+      "step": 924,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Mixed-file barrier and valid application verified",
+      "body": "The malformed second row produces ITEM_LINE at physical line 4 and both original items remain OPEN. A valid file applies both decisions and preserves exact Unicode metadata.",
+      "to": "Engineering team",
+      "relatedAction": "Verify mixed input rejects all rows and valid file publishes two decisions"
+    },
+    {
+      "id": "COM-387",
+      "day": 49,
+      "step": 926,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Typed diagnostics verified",
+      "body": "File-level malformed/version/limit diagnostics differ from row errors and batch conflicts. Conflicts map to physical command line 4; header-only no-op verified.",
+      "to": "Engineering team",
+      "relatedAction": "Verify multiple row errors fatal file diagnostics and header-only no-op"
+    },
+    {
+      "id": "COM-388",
+      "day": 49,
+      "step": 930,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Command file regression passed",
+      "body": "70 focused checks pass including all six session rejection reasons, malformed fields, maximum byte/row limits and no partial application.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused decision-file and application assertions"
+    },
+    {
+      "id": "COM-389",
+      "day": 49,
+      "step": 932,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1483 passing assertions plus parser probe; earlier packaged entry points retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean package with decision-command regression included"
+    },
+    {
+      "id": "COM-390",
+      "day": 49,
+      "step": 935,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 049 handover — ATSJ-049",
+      "body": "Strict bounded command parser and typed application verified. Next: canonical session snapshot encoding and validated accepted-history restoration.",
+      "to": "Engineering team",
+      "relatedAction": "Handover bounded decision file and prepare canonical session restoration"
     }
   ],
   "defects": [
@@ -5073,6 +5169,14 @@
       "opened": 898,
       "verifiedAt": 904,
       "proof": "LatestOnlyAuditProbe exited 1: acceptedDecisions=2 but exportedRows=1. Corrected CLI produced six expected rows for six accepted decisions, including all four first-item revisions and two second-item revisions. Independent CSV parser verified exact rows, immutable states and rejected-attempt exclusion."
+    },
+    {
+      "id": "BUG-049-A",
+      "title": "Invalid-row filtering allows partial command file application",
+      "day": 49,
+      "opened": 918,
+      "verifiedAt": 924,
+      "proof": "FilterInvalidCommandsProbe exited 1: one invalid row skipped and one valid decision published. Corrected CLI returns ROWS_REJECTED with ITEM_LINE at physical line 4, both original items remain OPEN/revision=0 and no after snapshot exists. Independent verifier confirms valid file still applies two decisions."
     }
   ]
 }
