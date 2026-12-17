@@ -586,7 +586,30 @@ window.TRANSCRIPT_MENTOR_TE={
     "D032-A19": "The clean package gate passes 793 assertions plus the parser probe before creating the executable JAR.",
     "D032-A20": "Run all earlier archive entry points and the new draft CLI. The production archive contains exactly 75 classes, with no tests or fixture payload.",
     "D032-A21": "Predict the search results, exercise fixed-width syntax and date boundaries, and verify independent immutable drafts with another accepted survey.",
-    "D032-A22": "Full-field validation and immutable local drafts are verified. Next, use BigInteger for exact aggregate counts beyond primitive range."
+    "D032-A22": "Full-field validation and immutable local drafts are verified. Next, use BigInteger for exact aggregate counts beyond primitive range.",
+    "D033-A01": "Introduce arbitrary-precision occurrence, image and byte totals alongside the existing checked-long summary. Combining summaries does not deduplicate surveys or change registry contents.",
+    "D033-A02": "Create values beyond Long.MAX_VALUE and compare addition, multiplication, bit length, string round trip and exact versus truncating primitive conversion.",
+    "D033-A03": "Adding one to Long.MAX_VALUE gives 9223372036854775808 exactly. longValue returns a negative long, but longValueExact rejects the out-of-range conversion.",
+    "D033-A04": "An existing exact byte total is corrupted when narrowed with longValue(). The assertion compares the exported value back to the exact integer.",
+    "D033-A05": "Two maximum-long byte values total 18446744073709551614, yet unchecked narrowing returns -2. The isolated assertion exits 1.",
+    "D033-A06": "Require nonnegative BigInteger components, at least one image per survey, and aggregate upper bounds implied by existing per-record limits. The empty identity contains three zeros.",
+    "D033-A07": "Lift each individual accepted record before adding, combine independent summaries component-wise, and require longValueExact at the primitive byte boundary.",
+    "D033-A08": "Snapshot the accepted values, filter once per occurrence, map to exact totals and reduce with the immutable empty identity. Preserve duplicates, order-independent totals and original source data.",
+    "D033-A09": "Verify an individual maximum-long value converts, a combined value stays exact, and the legacy conversion refuses to narrow it.",
+    "D033-A10": "The exact combined total remains 18446744073709551614 and the legacy conversion throws ArithmeticException. The correction probe exits 0.",
+    "D033-A11": "Both rows satisfy existing per-record constraints, but their byte sum exceeds long. The fixture contains metadata only, not physical imagery or real storage consumption.",
+    "D033-A12": "Import a manifest and print exact totals as decimal integers. Compare checked legacy conversion and the prior numeric summary without changing either contract.",
+    "D033-A13": "The ordinary manifest totals 370 bytes in both APIs. The large fixture totals 18446744073709551614 exactly; both legacy long paths reject overflow, and the registry remains unchanged.",
+    "D033-A14": "Exercise null and negative components, impossible aggregate relationships, zero bytes and invalid merge operands.",
+    "D033-A15": "Verify identity, associativity and commutativity, exact conversion at Long.MAX_VALUE, and synthetic summary doubling beyond primitive survey, image and byte counts.",
+    "D033-A16": "Verify the predicate runs once per occurrence, null entries fail before callbacks, duplicates are retained, and partition totals equal the combined report.",
+    "D033-A17": "Compare ordinary checked-long totals with exact values, then confirm the large metadata fixture exceeds long without corrupting totals or changing the registry.",
+    "D033-A18": "Append the new exact inventory test entry point without altering earlier tests or the artifact boundary.",
+    "D033-A19": "All 51 focused checks pass, including invariant rejection, synthetic composition, filtered ownership and legacy compatibility.",
+    "D033-A20": "The clean build passes 844 assertions plus the parser probe before creating the production-only archive.",
+    "D033-A21": "Launch all previous demos and the exact inventory CLI from the regenerated archive. The JAR contains exactly 78 production classes with no test or fixture payload.",
+    "D033-A22": "Predict out-of-range conversions, build independent summaries and test immutable partition merging and prior API behavior with a new metadata fixture.",
+    "D033-A23": "Exact inventory totals now survive aggregate overflow while the legacy long boundary still rejects out-of-range values. Next, use StringBuilder to assemble readable exact-total reports."
   },
   "files": {},
   "briefEnglishDays": [
@@ -597,6 +620,7 @@ window.TRANSCRIPT_MENTOR_TE={
     29,
     30,
     31,
-    32
+    32,
+    33
   ]
 };

@@ -3091,6 +3091,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Structured reference validation and local draft projection verified. Next: BigInteger and exact aggregate counts.",
       "to": "Engineering team",
       "relatedAction": "Handover structured references and prepare unbounded integer totals"
+    },
+    {
+      "id": "COM-254",
+      "day": 33,
+      "step": 587,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-033",
+      "body": "Add a separate exact inventory report. Keep per-record constraints and the prior checked-long numeric summary unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Define exact aggregate totals and checked legacy compatibility"
+    },
+    {
+      "id": "COM-255",
+      "day": 33,
+      "step": 587,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Exact inventory contract",
+      "body": "Aggregate occurrences, images and bytes using BigInteger. Do not deduplicate or narrow silently; independent summaries should merge without reading their original records.",
+      "to": "Engineering team",
+      "relatedAction": "Define exact aggregate totals and checked legacy compatibility"
+    },
+    {
+      "id": "COM-256",
+      "day": 33,
+      "step": 591,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Unchecked narrowing reproduced",
+      "body": "The exact total 18446744073709551614 becomes -2 through longValue. The isolated assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce silent truncation when exporting combined byte totals"
+    },
+    {
+      "id": "COM-257",
+      "day": 33,
+      "step": 596,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Exact primitive boundary verified",
+      "body": "A single maximum long converts exactly, while an out-of-range aggregate keeps its BigInteger value and rejects the primitive conversion.",
+      "to": "Engineering team",
+      "relatedAction": "Verify checked conversion and close silent narrowing corruption"
+    },
+    {
+      "id": "COM-258",
+      "day": 33,
+      "step": 599,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Ordinary and boundary manifest verification",
+      "body": "Ordinary totals agree with the existing API. Both maximum metadata rows are accepted; the exact byte total exceeds long and both checked legacy paths reject it. Registry unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Run ordinary manifest parity and overflow-boundary inventory reports"
+    },
+    {
+      "id": "COM-259",
+      "day": 33,
+      "step": 605,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Exact summary contract verified",
+      "body": "51 focused assertions passed including compositional identity, synthetic large totals, duplicate retention and legacy parity.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused exact inventory regression assertions"
+    },
+    {
+      "id": "COM-260",
+      "day": 33,
+      "step": 606,
+      "time": "16:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "844 assertions plus the parser probe passed before packaging. Retain all prior entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run the complete regression suite and package the exact inventory implementation"
+    },
+    {
+      "id": "COM-261",
+      "day": 33,
+      "step": 609,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 033 handover — ATSJ-033",
+      "body": "Exact aggregate totals and checked legacy export verified. Next: StringBuilder and safe text report assembly.",
+      "to": "Engineering team",
+      "relatedAction": "Handover exact aggregate inventory and prepare safe text assembly"
     }
   ],
   "defects": [
@@ -3389,6 +3485,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 569,
       "verifiedAt": 573,
       "proof": "SubstringValidationProbe exited 1: contaminated input accepted by find(). FullReferenceValidationProbe exited 0: INVALID_REFERENCE_SHAPE for contaminated input, canonical reference accepted."
+    },
+    {
+      "id": "BUG-033-A",
+      "title": "Unchecked BigInteger narrowing corrupts aggregate byte count",
+      "day": 33,
+      "opened": 591,
+      "verifiedAt": 596,
+      "proof": "NarrowingDefectProbe exited 1: exact 18446744073709551614 became -2. ExactNarrowingProbe exited 0: exact total preserved and longValueExact rejected narrowing."
     }
   ]
 };

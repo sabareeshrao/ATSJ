@@ -17273,10 +17273,10 @@
   },
   {
     "id": 2160,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 33,
+    "step": 589,
+    "evidence": "career/day-033/setup/01-integer-probe.sh",
     "learner_verified": false
   },
   {

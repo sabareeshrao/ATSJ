@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-032",
+  "revision": "atsj-career-033",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -146,7 +146,12 @@ window.DEEPRESEARCH_DATA={
     "Regex diagnostics": "#e0ab8b",
     "Reference implementation": "#9ec5eb",
     "Reference integration": "#bba8dc",
-    "Reference verification": "#b7d99e"
+    "Reference verification": "#b7d99e",
+    "Exact inventory design": "#84c1b5",
+    "Integer diagnostics": "#e0ab8b",
+    "Exact inventory implementation": "#9ec5eb",
+    "Exact inventory integration": "#bba8dc",
+    "Exact inventory verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -294,7 +299,12 @@ window.DEEPRESEARCH_DATA={
     "Regex diagnostics": "Matcher semantics and invalid substring acceptance",
     "Reference implementation": "Validated structured references and canonical formatting",
     "Reference integration": "Local draft integration with existing accepted survey values",
-    "Reference verification": "Shape, calendar, locale and registry parity"
+    "Reference verification": "Shape, calendar, locale and registry parity",
+    "Exact inventory design": "Exact aggregate occurrence count requirements",
+    "Integer diagnostics": "BigInteger arithmetic and unsafe narrowing",
+    "Exact inventory implementation": "Validated composable exact totals and inventory reduction",
+    "Exact inventory integration": "Ordinary and boundary manifest metadata integration",
+    "Exact inventory verification": "Invariant, composition, conversion and registry parity checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4635,6 +4645,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 032 · 15:20",
           "status": "Development action",
           "lessonId": "D032-A17"
+        },
+        {
+          "start": 105,
+          "end": 106,
+          "name": "Register exact inventory assertions in the package regression gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register exact inventory assertions in the package regression gate",
+          "anchor": "Day 033 · 15:20",
+          "status": "Development action",
+          "lessonId": "D033-A18"
         }
       ]
     },
@@ -9584,6 +9605,356 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D032-A22"
         }
       ]
+    },
+    "career/day-033/01-contract.md": {
+      "primary": "Exact inventory design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define exact aggregate totals and checked legacy compatibility",
+          "domain": "Exact inventory design",
+          "kind": "declaration",
+          "comment": "Define exact aggregate totals and checked legacy compatibility",
+          "anchor": "Day 033 · 09:00",
+          "status": "Development action",
+          "lessonId": "D033-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/integer/BigIntegerProbe.java": {
+      "primary": "Integer diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Explore immutable BigInteger arithmetic and exact conversion",
+          "domain": "Integer diagnostics",
+          "kind": "declaration",
+          "comment": "Explore immutable BigInteger arithmetic and exact conversion",
+          "anchor": "Day 033 · 09:20",
+          "status": "Development action",
+          "lessonId": "D033-A02"
+        }
+      ]
+    },
+    "career/day-033/setup/01-integer-probe.sh": {
+      "primary": "Integer diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute BigInteger arithmetic and primitive conversion comparison",
+          "domain": "Integer diagnostics",
+          "kind": "declaration",
+          "comment": "Execute BigInteger arithmetic and primitive conversion comparison",
+          "anchor": "Day 033 · 09:40",
+          "status": "Development action",
+          "lessonId": "D033-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java": {
+      "primary": "Integer diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Construct the unsafe exact-total export defect",
+          "domain": "Integer diagnostics",
+          "kind": "declaration",
+          "comment": "Construct the unsafe exact-total export defect",
+          "anchor": "Day 033 · 10:00",
+          "status": "Development action",
+          "lessonId": "D033-A04"
+        }
+      ]
+    },
+    "career/day-033/setup/02-narrowing-defect.sh": {
+      "primary": "Integer diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce silent truncation when exporting combined byte totals",
+          "domain": "Integer diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce silent truncation when exporting combined byte totals",
+          "anchor": "Day 033 · 10:20",
+          "status": "Development action",
+          "lessonId": "D033-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java": {
+      "primary": "Exact inventory implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Model exact summary value invariants and empty identity",
+          "domain": "Exact inventory implementation",
+          "kind": "declaration",
+          "comment": "Model exact summary value invariants and empty identity",
+          "anchor": "Day 033 · 10:40",
+          "status": "Development action",
+          "lessonId": "D033-A06"
+        },
+        {
+          "start": 26,
+          "end": 44,
+          "name": "Add exact summary factories composition and checked legacy byte conversion",
+          "domain": "Exact inventory implementation",
+          "kind": "declaration",
+          "comment": "Add exact summary factories composition and checked legacy byte conversion",
+          "anchor": "Day 033 · 11:00",
+          "status": "Development action",
+          "lessonId": "D033-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java": {
+      "primary": "Exact inventory implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Implement a snapshot-based BigInteger report reduction",
+          "domain": "Exact inventory implementation",
+          "kind": "declaration",
+          "comment": "Implement a snapshot-based BigInteger report reduction",
+          "anchor": "Day 033 · 11:20",
+          "status": "Development action",
+          "lessonId": "D033-A08"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java": {
+      "primary": "Integer diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Exercise the production exact export boundary with maximum metadata",
+          "domain": "Integer diagnostics",
+          "kind": "declaration",
+          "comment": "Exercise the production exact export boundary with maximum metadata",
+          "anchor": "Day 033 · 11:40",
+          "status": "Development action",
+          "lessonId": "D033-A09"
+        }
+      ]
+    },
+    "career/day-033/setup/03-exact-narrowing.sh": {
+      "primary": "Integer diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify checked conversion and close silent narrowing corruption",
+          "domain": "Integer diagnostics",
+          "kind": "declaration",
+          "comment": "Verify checked conversion and close silent narrowing corruption",
+          "anchor": "Day 033 · 12:00",
+          "status": "Development action",
+          "lessonId": "D033-A10"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/manifest/large-totals.tsv": {
+      "primary": "Exact inventory integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Create accepted boundary metadata fixture for two maximum-long byte values",
+          "domain": "Exact inventory integration",
+          "kind": "declaration",
+          "comment": "Create accepted boundary metadata fixture for two maximum-long byte values",
+          "anchor": "Day 033 · 13:00",
+          "status": "Development action",
+          "lessonId": "D033-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java": {
+      "primary": "Exact inventory integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 35,
+          "name": "Integrate exact totals with ordinary and large manifest inventory reports",
+          "domain": "Exact inventory integration",
+          "kind": "declaration",
+          "comment": "Integrate exact totals with ordinary and large manifest inventory reports",
+          "anchor": "Day 033 · 13:20",
+          "status": "Development action",
+          "lessonId": "D033-A12"
+        }
+      ]
+    },
+    "career/day-033/setup/04-inventory-demo.sh": {
+      "primary": "Exact inventory verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Run ordinary manifest parity and overflow-boundary inventory reports",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Run ordinary manifest parity and overflow-boundary inventory reports",
+          "anchor": "Day 033 · 13:40",
+          "status": "Development action",
+          "lessonId": "D033-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java": {
+      "primary": "Exact inventory verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 50,
+          "name": "Test zero identity and invalid exact summary invariants",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Test zero identity and invalid exact summary invariants",
+          "anchor": "Day 033 · 14:00",
+          "status": "Development action",
+          "lessonId": "D033-A14"
+        },
+        {
+          "start": 52,
+          "end": 73,
+          "name": "Test immutable composition beyond primitive limits and narrowing rejection",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Test immutable composition beyond primitive limits and narrowing rejection",
+          "anchor": "Day 033 · 14:20",
+          "status": "Development action",
+          "lessonId": "D033-A15"
+        },
+        {
+          "start": 75,
+          "end": 97,
+          "name": "Test filtering ownership duplicate counts and partition composition",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Test filtering ownership duplicate counts and partition composition",
+          "anchor": "Day 033 · 14:40",
+          "status": "Development action",
+          "lessonId": "D033-A16"
+        },
+        {
+          "start": 99,
+          "end": 128,
+          "name": "Test ordinary and maximum metadata manifest totals against legacy behavior",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Test ordinary and maximum metadata manifest totals against legacy behavior",
+          "anchor": "Day 033 · 15:00",
+          "status": "Development action",
+          "lessonId": "D033-A17"
+        }
+      ]
+    },
+    "career/day-033/setup/05-inventory-tests.sh": {
+      "primary": "Exact inventory verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused exact inventory regression assertions",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Execute focused exact inventory regression assertions",
+          "anchor": "Day 033 · 15:40",
+          "status": "Development action",
+          "lessonId": "D033-A19"
+        }
+      ]
+    },
+    "career/day-033/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run the complete regression suite and package the exact inventory implementation",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run the complete regression suite and package the exact inventory implementation",
+          "anchor": "Day 033 · 16:00",
+          "status": "Development action",
+          "lessonId": "D033-A20"
+        }
+      ]
+    },
+    "career/day-033/setup/07-artifact-launch.sh": {
+      "primary": "Exact inventory verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Verify fifteen archive entry points and exact production class membership",
+          "domain": "Exact inventory verification",
+          "kind": "declaration",
+          "comment": "Verify fifteen archive entry points and exact production class membership",
+          "anchor": "Day 033 · 16:20",
+          "status": "Development action",
+          "lessonId": "D033-A21"
+        }
+      ]
+    },
+    "career/day-033/02-practice.md": {
+      "primary": "Exact inventory design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice exact integer arithmetic composition and conversion independently",
+          "domain": "Exact inventory design",
+          "kind": "declaration",
+          "comment": "Practice exact integer arithmetic composition and conversion independently",
+          "anchor": "Day 033 · 16:40",
+          "status": "Development action",
+          "lessonId": "D033-A22"
+        }
+      ]
+    },
+    "career/day-033/03-handover.md": {
+      "primary": "Exact inventory design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover exact aggregate inventory and prepare safe text assembly",
+          "domain": "Exact inventory design",
+          "kind": "declaration",
+          "comment": "Handover exact aggregate inventory and prepare safe text assembly",
+          "anchor": "Day 033 · 17:00",
+          "status": "Development action",
+          "lessonId": "D033-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -9903,6 +10274,17 @@ window.DEEPRESEARCH_DATA={
         "Reference implementation",
         "Reference integration",
         "Reference verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 033",
+      [
+        "Exact inventory design",
+        "Integer diagnostics",
+        "Exact inventory implementation",
+        "Exact inventory integration",
+        "Exact inventory verification",
         "Build integration"
       ]
     ]
@@ -10652,6 +11034,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-032/setup/07-artifact-launch.sh#L1-L15",
         "career/day-032/02-practice.md#L1-L5",
         "career/day-032/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 033 · BigInteger and exact aggregate survey counts",
+      "ids": [
+        "career/day-033/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/integer/BigIntegerProbe.java#L1-L24",
+        "career/day-033/setup/01-integer-probe.sh#L1-L3",
+        "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java#L1-L13",
+        "career/day-033/setup/02-narrowing-defect.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L1-L24",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L26-L44",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java#L1-L19",
+        "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java#L1-L24",
+        "career/day-033/setup/03-exact-narrowing.sh#L1-L3",
+        "career/project/packaged/fixtures/manifest/large-totals.tsv#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java#L1-L35",
+        "career/day-033/setup/04-inventory-demo.sh#L1-L3",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L1-L50",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L52-L73",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L75-L97",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L99-L128",
+        "career/project/Makefile#L105-L106",
+        "career/day-033/setup/05-inventory-tests.sh#L1-L2",
+        "career/day-033/setup/06-package-regression.sh#L1-L1",
+        "career/day-033/setup/07-artifact-launch.sh#L1-L16",
+        "career/day-033/02-practice.md#L1-L5",
+        "career/day-033/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -14750,6 +15160,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-032/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-033/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/integer/BigIntegerProbe.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-033/setup/01-integer-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/integer/BigIntegerProbe.java#L1-L24"
+    },
+    {
+      "to": "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/01-integer-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/day-033/setup/02-narrowing-defect.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/02-narrowing-defect.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L26-L44",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L1-L24"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L26-L44"
+    },
+    {
+      "to": "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java#L1-L19"
+    },
+    {
+      "to": "career/day-033/setup/03-exact-narrowing.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java#L1-L24"
+    },
+    {
+      "to": "career/project/packaged/fixtures/manifest/large-totals.tsv#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/03-exact-narrowing.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java#L1-L35",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/manifest/large-totals.tsv#L1-L3"
+    },
+    {
+      "to": "career/day-033/setup/04-inventory-demo.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java#L1-L35"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L1-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/04-inventory-demo.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L52-L73",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L1-L50"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L75-L97",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L52-L73"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L99-L128",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L75-L97"
+    },
+    {
+      "to": "career/project/Makefile#L105-L106",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L99-L128"
+    },
+    {
+      "to": "career/day-033/setup/05-inventory-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L105-L106"
+    },
+    {
+      "to": "career/day-033/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/05-inventory-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-033/setup/07-artifact-launch.sh#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-033/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/setup/07-artifact-launch.sh#L1-L16"
+    },
+    {
+      "to": "career/day-033/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -15338,7 +15909,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-032/setup/06-package-regression.sh#L1-L1",
     "career/day-032/setup/07-artifact-launch.sh#L1-L15",
     "career/day-032/02-practice.md#L1-L5",
-    "career/day-032/03-handover.md#L1-L5"
+    "career/day-032/03-handover.md#L1-L5",
+    "career/day-033/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/integer/BigIntegerProbe.java#L1-L24",
+    "career/day-033/setup/01-integer-probe.sh#L1-L3",
+    "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java#L1-L13",
+    "career/day-033/setup/02-narrowing-defect.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L1-L24",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L26-L44",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java#L1-L19",
+    "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java#L1-L24",
+    "career/day-033/setup/03-exact-narrowing.sh#L1-L3",
+    "career/project/packaged/fixtures/manifest/large-totals.tsv#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java#L1-L35",
+    "career/day-033/setup/04-inventory-demo.sh#L1-L3",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L1-L50",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L52-L73",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L75-L97",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L99-L128",
+    "career/project/Makefile#L105-L106",
+    "career/day-033/setup/05-inventory-tests.sh#L1-L2",
+    "career/day-033/setup/06-package-regression.sh#L1-L1",
+    "career/day-033/setup/07-artifact-launch.sh#L1-L16",
+    "career/day-033/02-practice.md#L1-L5",
+    "career/day-033/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -15573,9 +16167,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 472,
-    "blocks": 586,
-    "steps": 586,
+    "files": 490,
+    "blocks": 609,
+    "steps": 609,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -18508,6 +19102,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 032 · Handover structured references and prepare unbounded integer totals",
       "startStep": 586,
       "id": "career/day-032/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 033 · Define exact aggregate totals and checked legacy compatibility",
+      "startStep": 587,
+      "id": "career/day-033/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 033 · Explore immutable BigInteger arithmetic and exact conversion",
+      "startStep": 588,
+      "id": "career/project/packaged/fixtures/integer/BigIntegerProbe.java#L1-L24"
+    },
+    {
+      "title": "Day 033 · Execute BigInteger arithmetic and primitive conversion comparison",
+      "startStep": 589,
+      "id": "career/day-033/setup/01-integer-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 033 · Construct the unsafe exact-total export defect",
+      "startStep": 590,
+      "id": "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java#L1-L13"
+    },
+    {
+      "title": "Day 033 · Reproduce silent truncation when exporting combined byte totals",
+      "startStep": 591,
+      "id": "career/day-033/setup/02-narrowing-defect.sh#L1-L2"
+    },
+    {
+      "title": "Day 033 · Model exact summary value invariants and empty identity",
+      "startStep": 592,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L1-L24"
+    },
+    {
+      "title": "Day 033 · Add exact summary factories composition and checked legacy byte conversion",
+      "startStep": 593,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java#L26-L44"
+    },
+    {
+      "title": "Day 033 · Implement a snapshot-based BigInteger report reduction",
+      "startStep": 594,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java#L1-L19"
+    },
+    {
+      "title": "Day 033 · Exercise the production exact export boundary with maximum metadata",
+      "startStep": 595,
+      "id": "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java#L1-L24"
+    },
+    {
+      "title": "Day 033 · Verify checked conversion and close silent narrowing corruption",
+      "startStep": 596,
+      "id": "career/day-033/setup/03-exact-narrowing.sh#L1-L3"
+    },
+    {
+      "title": "Day 033 · Create accepted boundary metadata fixture for two maximum-long byte values",
+      "startStep": 597,
+      "id": "career/project/packaged/fixtures/manifest/large-totals.tsv#L1-L3"
+    },
+    {
+      "title": "Day 033 · Integrate exact totals with ordinary and large manifest inventory reports",
+      "startStep": 598,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java#L1-L35"
+    },
+    {
+      "title": "Day 033 · Run ordinary manifest parity and overflow-boundary inventory reports",
+      "startStep": 599,
+      "id": "career/day-033/setup/04-inventory-demo.sh#L1-L3"
+    },
+    {
+      "title": "Day 033 · Test zero identity and invalid exact summary invariants",
+      "startStep": 600,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L1-L50"
+    },
+    {
+      "title": "Day 033 · Test immutable composition beyond primitive limits and narrowing rejection",
+      "startStep": 601,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L52-L73"
+    },
+    {
+      "title": "Day 033 · Test filtering ownership duplicate counts and partition composition",
+      "startStep": 602,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L75-L97"
+    },
+    {
+      "title": "Day 033 · Test ordinary and maximum metadata manifest totals against legacy behavior",
+      "startStep": 603,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java#L99-L128"
+    },
+    {
+      "title": "Day 033 · Register exact inventory assertions in the package regression gate",
+      "startStep": 604,
+      "id": "career/project/Makefile#L105-L106"
+    },
+    {
+      "title": "Day 033 · Execute focused exact inventory regression assertions",
+      "startStep": 605,
+      "id": "career/day-033/setup/05-inventory-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 033 · Run the complete regression suite and package the exact inventory implementation",
+      "startStep": 606,
+      "id": "career/day-033/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 033 · Verify fifteen archive entry points and exact production class membership",
+      "startStep": 607,
+      "id": "career/day-033/setup/07-artifact-launch.sh#L1-L16"
+    },
+    {
+      "title": "Day 033 · Practice exact integer arithmetic composition and conversion independently",
+      "startStep": 608,
+      "id": "career/day-033/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 033 · Handover exact aggregate inventory and prepare safe text assembly",
+      "startStep": 609,
+      "id": "career/day-033/03-handover.md#L1-L5"
     }
   ]
 };

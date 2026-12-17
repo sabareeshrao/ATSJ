@@ -4686,5 +4686,189 @@
     "path": "career/day-032/03-handover.md",
     "day": 32,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define exact aggregate totals and checked legacy compatibility",
+    "step": 587,
+    "path": "career/day-033/01-contract.md",
+    "day": 33,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Explore immutable BigInteger arithmetic and exact conversion",
+    "step": 588,
+    "path": "career/project/packaged/fixtures/integer/BigIntegerProbe.java",
+    "day": 33,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute BigInteger arithmetic and primitive conversion comparison",
+    "step": 589,
+    "path": "career/day-033/setup/01-integer-probe.sh",
+    "day": 33,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct the unsafe exact-total export defect",
+    "step": 590,
+    "path": "career/project/packaged/fixtures/integer/NarrowingDefectProbe.java",
+    "day": 33,
+    "time": "10:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce silent truncation when exporting combined byte totals",
+    "step": 591,
+    "path": "career/day-033/setup/02-narrowing-defect.sh",
+    "day": 33,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Model exact summary value invariants and empty identity",
+    "step": 592,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java",
+    "day": 33,
+    "time": "10:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add exact summary factories composition and checked legacy byte conversion",
+    "step": 593,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactTotals.java",
+    "day": 33,
+    "time": "11:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement a snapshot-based BigInteger report reduction",
+    "step": 594,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyExactInventory.java",
+    "day": 33,
+    "time": "11:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise the production exact export boundary with maximum metadata",
+    "step": 595,
+    "path": "career/project/packaged/fixtures/integer/ExactNarrowingProbe.java",
+    "day": 33,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify checked conversion and close silent narrowing corruption",
+    "step": 596,
+    "path": "career/day-033/setup/03-exact-narrowing.sh",
+    "day": 33,
+    "time": "12:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create accepted boundary metadata fixture for two maximum-long byte values",
+    "step": 597,
+    "path": "career/project/packaged/fixtures/manifest/large-totals.tsv",
+    "day": 33,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate exact totals with ordinary and large manifest inventory reports",
+    "step": 598,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ExactInventoryDemo.java",
+    "day": 33,
+    "time": "13:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Run ordinary manifest parity and overflow-boundary inventory reports",
+    "step": 599,
+    "path": "career/day-033/setup/04-inventory-demo.sh",
+    "day": 33,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test zero identity and invalid exact summary invariants",
+    "step": 600,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java",
+    "day": 33,
+    "time": "14:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test immutable composition beyond primitive limits and narrowing rejection",
+    "step": 601,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java",
+    "day": 33,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test filtering ownership duplicate counts and partition composition",
+    "step": 602,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java",
+    "day": 33,
+    "time": "14:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test ordinary and maximum metadata manifest totals against legacy behavior",
+    "step": 603,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyExactInventoryTest.java",
+    "day": 33,
+    "time": "15:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register exact inventory assertions in the package regression gate",
+    "step": 604,
+    "path": "career/project/Makefile",
+    "day": 33,
+    "time": "15:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused exact inventory regression assertions",
+    "step": 605,
+    "path": "career/day-033/setup/05-inventory-tests.sh",
+    "day": 33,
+    "time": "15:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the complete regression suite and package the exact inventory implementation",
+    "step": 606,
+    "path": "career/day-033/setup/06-package-regression.sh",
+    "day": 33,
+    "time": "16:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify fifteen archive entry points and exact production class membership",
+    "step": 607,
+    "path": "career/day-033/setup/07-artifact-launch.sh",
+    "day": 33,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice exact integer arithmetic composition and conversion independently",
+    "step": 608,
+    "path": "career/day-033/02-practice.md",
+    "day": 33,
+    "time": "16:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover exact aggregate inventory and prepare safe text assembly",
+    "step": 609,
+    "path": "career/day-033/03-handover.md",
+    "day": 33,
+    "time": "17:00"
   }
 ]

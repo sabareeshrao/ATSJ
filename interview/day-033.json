@@ -1,0 +1,13 @@
+[
+  {
+    "id": 2160,
+    "code": "Q2160",
+    "question": "When would you use BigInteger?",
+    "answer": "Use BigInteger for exact whole-number arithmetic beyond the int or long range, or when an aggregate cannot be bounded safely in advance. It is immutable and supports arbitrary-precision integer operations subject to memory and implementation limits. Construct it from decimal text or valueOf(long), then call add, multiply, compareTo, etc. rather than primitive operators. The probe adds one to Long.MAX_VALUE and obtains 9223372036854775808 exactly; two maximum-long byte values total 18446744073709551614. longValue() discards high bits when out of range (twice the maximum becomes -2), whereas longValueExact() throws ArithmeticException. Lift bounded per-record values before performing arithmetic; never try to recover an already-overflowed primitive. BigDecimal is for exact decimal values, not a substitute for integer aggregation.",
+    "day": 33,
+    "step": 589,
+    "action": "D033-A03",
+    "status": "introduced",
+    "evidence": "career/day-033/setup/01-integer-probe.sh"
+  }
+]

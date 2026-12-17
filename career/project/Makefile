@@ -101,3 +101,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyCostEstimatorTest
 
 # Day 032 — structured processing references and draft compatibility.
 PACKAGED_TESTS += com.atsj.survey.service.ProcessingReferenceTest
+
+# Day 033 — exact composable inventory totals and checked legacy conversion.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyExactInventoryTest
