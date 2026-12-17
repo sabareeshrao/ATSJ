@@ -1177,7 +1177,32 @@ window.TRANSCRIPT_MENTOR_TE={
     "D061-A19": "The second clean verify passes all 48 JUnit cases and matches the first artifact digest and bytes for the observed toolchain.",
     "D061-A20": "M08 through M10 deepen and M11 remains verified. The local adapter is thread-safe per instance, but there is no transaction across separate calls, cross-process guarantee or stale-intention check.",
     "D061-A21": "Reproduce the original concurrent-use limitation in a disposable worktree, explain the lock boundary and test same-ID legacy competition independently.",
-    "D061-A22": "Next address stale read-modify-write intentions through a versioned snapshot and conditional batch publication contract. Retain the same monitor and failure semantics."
+    "D061-A22": "Next address stale read-modify-write intentions through a versioned snapshot and conditional batch publication contract. Retain the same monitor and failure semantics.",
+    "D062-A01": "An individually atomic write can still be based on an outdated prior read. Add a version token and conditional publication while retaining the old unconditional contract.",
+    "D062-A02": "Two callers both read count 1 and calculate count 2. Even sequential submission accepts both stale intentions, losing one logical increment.",
+    "D062-A03": "The strict baseline fixture exits 1: both unconditional writes apply, count remains 2 instead of the intended 3. This is a limitation outside the previous contract.",
+    "D062-A04": "Advance exactly once per accepted nonempty write event, including equal replacements. A stale expected version takes precedence over contained command validation; no wraparound.",
+    "D062-A05": "Capture an immutable list and its version. A matched result carries the business outcome and version, while stale reports expected and actual.",
+    "D062-A06": "Under the existing private monitor, calculate the next version before accepted mutation. Duplicates and absent updates do not advance it.",
+    "D062-A07": "Hold the same monitor for checking the expected version and staging the whole operation. A stale request returns immediately instead of validating or publishing its commands.",
+    "D062-A08": "Compute the checked next version before assigning the staged delegate. Empty and rejected batches leave state and version unchanged.",
+    "D062-A09": "Keep existing write callers compatible. The extension exposes coherent snapshots and conditional outcomes without depending on concrete store types.",
+    "D062-A10": "Map matched and stale results into application-owned types and reuse translation for unconditional commands. Do not leak store implementation types.",
+    "D062-A11": "Check initial version, all accepted and rejected paths, immutable snapshot ownership, stale/empty/malformed commands, and ordered mixed batches.",
+    "D062-A12": "Use bounded worker coordination across 64 competitions. Require one winner, one stale result, no partial publication, and a fresh calculation that reaches count 3.",
+    "D062-A13": "Observe 256 paired commits and 512 reader snapshots. Assert both values match their generation and the retained snapshot remains unchanged.",
+    "D062-A14": "An isolated test sets the private generation to its maximum. Accepted operations must fail before changing state; rejected and empty operations remain safe.",
+    "D062-A15": "Check legacy compatibility, coherent snapshots, translated stale and matched outcomes, and exact business rejection.",
+    "D062-A16": "All 39 named checks pass. Same-version competition rejects the loser; a new snapshot and recomputation safely reaches count 3 at version 3.",
+    "D062-A17": "The two test inventories must both include the new regression; otherwise one build could miss the version boundary.",
+    "D062-A18": "47 packaged regression mains and eight historical Make entries agree with the established inventory.",
+    "D062-A19": "55 Make mains produce 1,813 named checks; all 49 JUnit cases pass. The local compiler fallback uses source/target 21 rather than release metadata.",
+    "D062-A20": "The archive contains exactly 229 production classes; actual CLI reports 11 attempts, four accepted and seven rejected.",
+    "D062-A21": "Hosted full JDK 21 strict Make and Maven clean verify pass 49 JUnit cases, exact archive and actual CLI validation.",
+    "D062-A22": "The clean offline repeat passes 49 tests and produces the same SHA-256 and bytes under the observed toolchain.",
+    "D062-A23": "M08 through M11 remain verified. The new protection applies only to a single in-process store lifetime; separate processes or databases require their own concurrency contract.",
+    "D062-A24": "Run the negative and corrected fixtures independently, explain the generation policy and plan a safe recomputation rather than blindly retrying a stale intent.",
+    "D062-A25": "Next integrate the optional capability into parallel manifest intake. Preserve ordered validation and forbid worker publication."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1217,6 +1242,7 @@ window.TRANSCRIPT_MENTOR_TE={
     58,
     59,
     60,
-    61
+    61,
+    62
   ]
 };

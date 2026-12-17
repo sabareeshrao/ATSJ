@@ -131,3 +131,5 @@ Compress calendar allocation, not acceptance criteria: integrate related changes
 ## Maintenance
 
 `roadmap/plan.json` is the canonical provisional schedule and milestone registry. The interactive page calculates published day counts, step/question counts and phase progress from the live repository registries. Change milestone status only on concrete acceptance evidence, and synchronize this written view. Do not count a day as completed product functionality or mark learner mastery from reference execution. Revise future ranges when prerequisites or scope change; preserve milestone IDs and historical evidence. The 365-day estimate is not a quota.
+
+[Day 62 acceptance](career/day-062/05-acceptance.md) reinforces M08–M11: versioned snapshots, conditional batch publication, compatible optional application port, full strict regression and reproducible hosted build. No additional milestone is claimed.

@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 324 introduced, 1984 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 329 introduced, 1979 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -637,3 +637,12 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0705 — How does the Java Memory Model affect visibility and atomicity guarantees in a multithreaded environment? [Step 1165](https://sabareeshrao.github.io/ATSJ/#step=1165&rv=5).
 - Q0659 — What are the limitations of using the synchronized keyword? [Step 1175](https://sabareeshrao.github.io/ATSJ/#step=1175&rv=5).
 [Day mapping](day-061.json).
+
+## Day 062
+
+- Q0609 — Why are immutable objects useful for concurrent programming? [Step 1184](https://sabareeshrao.github.io/ATSJ/#step=1184&rv=5).
+- Q0692 — What's the difference between making variables atomic and making a method synchronized? [Step 1185](https://sabareeshrao.github.io/ATSJ/#step=1185&rv=5).
+- Q1079 — What is Optimistic Locking and Pessimistic Locking? [Step 1189](https://sabareeshrao.github.io/ATSJ/#step=1189&rv=5).
+- Q1085 — Do you know the difference between optimistic and pessimistic locking? [Step 1189](https://sabareeshrao.github.io/ATSJ/#step=1189&rv=5).
+- Q1086 — Can you provide a real-world scenario where optimistic locking might fail? [Step 1189](https://sabareeshrao.github.io/ATSJ/#step=1189&rv=5).
+[Day mapping](day-062.json).

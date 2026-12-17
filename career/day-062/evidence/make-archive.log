@@ -1,0 +1,18 @@
+Artifact exists and is nonempty
+com/atsj/survey/cli/ManifestImportDemo.class
+Main-Class: com.atsj.survey.cli.ManifestImportDemo
+Exact production class set: 229
+No extra non-class payload (no Java source or TSV fixture)
+Line 2: ACCEPTED
+Line 3: ACCEPTED
+Line 4: DUPLICATE_ID
+Line 5: INVALID_NUMERIC_FIELD
+Line 6: INVALID_NUMERIC_FIELD
+Line 7: INVALID_COLUMN_COUNT
+Line 8: INVALID_COUNT
+Line 9: INVALID_LATITUDE
+Line 10: INVALID_COLUMN_COUNT
+Line 11: ACCEPTED
+Line 12: ACCEPTED
+Attempted=11 Accepted=4 Rejected=7
+Registry size=4 Total images=37

@@ -10591,5 +10591,230 @@
     "day": 61,
     "time": "16:50",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define stale-intention protection without breaking unconditional writes",
+    "step": 1178,
+    "path": "career/day-062/01-contract.md",
+    "day": 62,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct two read-modify-write intentions from the same count",
+    "step": 1179,
+    "path": "career/day-062/fixture/StaleIntentProbe.java",
+    "day": 62,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce stale-intention acceptance against Day 61",
+    "step": 1180,
+    "path": "career/day-062/setup/focused-regression.sh",
+    "day": 62,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Agree store-wide generation and rejected/no-op policy",
+    "step": 1181,
+    "path": "career/day-062/02-version-policy.md",
+    "day": 62,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Introduce immutable snapshot and typed conditional results",
+    "step": 1182,
+    "path": "career/day-062/versioned-store.patch",
+    "day": 62,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate checked generation into existing register and update",
+    "step": 1183,
+    "path": "career/day-062/versioned-store.patch",
+    "day": 62,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Capture coherent snapshots and guard conditional publication",
+    "step": 1184,
+    "path": "career/day-062/versioned-store.patch",
+    "day": 62,
+    "time": "11:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Advance once at successful batch publication",
+    "step": 1185,
+    "path": "career/day-062/versioned-store.patch",
+    "day": 62,
+    "time": "11:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define an optional application-owned versioned port",
+    "step": 1186,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java",
+    "day": 62,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Translate versioned snapshots and conditional outcomes in the local adapter",
+    "step": 1187,
+    "path": "career/day-062/versioned-adapter.patch",
+    "day": 62,
+    "time": "12:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify generation rules and stale-precondition precedence",
+    "step": 1188,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "day": 62,
+    "time": "12:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Race same-version callers and explicitly recompute rejected intention",
+    "step": 1189,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "day": 62,
+    "time": "13:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise coherent version and payload reads during paired writes",
+    "step": 1190,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "day": 62,
+    "time": "13:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test checked overflow at Long.MAX_VALUE before mutation",
+    "step": 1191,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "day": 62,
+    "time": "14:10",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify the optional capability through the public application ports",
+    "step": 1192,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "day": 62,
+    "time": "14:30",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute corrected focused regression and close the stale-intent defect",
+    "step": 1193,
+    "path": "career/day-062/evidence/fixed.log",
+    "day": 62,
+    "time": "14:50",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the new test main in Make and Maven bridge",
+    "step": 1194,
+    "path": "career/day-062/regression-registration.patch",
+    "day": 62,
+    "time": "15:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify registry parity",
+    "step": 1195,
+    "path": "career/day-062/evidence/parity.log",
+    "day": 62,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete strict local regression and independent JUnit",
+    "step": 1196,
+    "path": "career/day-062/evidence/local-strict-summary.log",
+    "day": 62,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect exact Make archive and execute the real CLI",
+    "step": 1197,
+    "path": "career/day-062/evidence/make-archive.log",
+    "day": 62,
+    "time": "15:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm hosted full JDK and pinned Maven verification",
+    "step": 1198,
+    "path": "career/day-062/evidence/ci-build.log",
+    "day": 62,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm offline rebuild and byte-identical artifact",
+    "step": 1199,
+    "path": "career/day-062/evidence/ci-repeat.log",
+    "day": 62,
+    "time": "16:15",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile acceptance, compatibility and local-store scope",
+    "step": 1200,
+    "path": "career/day-062/05-acceptance.md",
+    "day": 62,
+    "time": "16:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice stale conflict and explicit reread reasoning",
+    "step": 1201,
+    "path": "career/day-062/03-practice.md",
+    "day": 62,
+    "time": "16:45",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over conditional publication for bounded parallel intake",
+    "step": 1202,
+    "path": "career/day-062/04-handover.md",
+    "day": 62,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

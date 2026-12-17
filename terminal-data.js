@@ -37656,5 +37656,131 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D062-A03": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-062/setup/focused-regression.sh baseline (original Day 61 source)"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nCaller A reads 1; caller B reads 1\nA unconditional result: Applied[inserted=0, replaced=1, total=1]\nB unconditional result: Applied[inserted=0, replaced=1, total=1]\nFinal count=2; intended count=3\nException in thread \"main\" java.lang.AssertionError: STALE_INTENTION_ACCEPTED: both commands accepted from count 1\n\tat StaleIntentProbe.main(StaleIntentProbe.java:24)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D062-A16": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-062/setup/focused-regression.sh fixed (corrected source)"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nPASS empty registry starts at version 0\nPASS legacy register advances version once\nPASS duplicate insert and absent update do not advance version\nPASS accepted equal replacement advances write-event generation\nPASS mixed nonempty batch advances generation once, not per command\nPASS mixed batch preserves insertion order\nPASS late typed rejection publishes neither prefix nor version\nPASS unconditional empty batch leaves generation unchanged\nPASS retained snapshot preserves prior generation and values\nPASS snapshot values are unmodifiable\nPASS record constructor defensively owns caller list\nPASS negative expected version rejected\nPASS null conditional commands rejected\nPASS legacy insert invalidates the older conditional token\nPASS legacy update invalidates the older conditional token\nPASS unconditional batch invalidates the older conditional token\nPASS stale version wins over contained command validation\nPASS stale empty batch also rejects\nPASS matched empty batch returns same version\nPASS matched malformed command preserves exact rejection and version\nPASS matched missing replacement remains a business rejection\nPASS matched mixed batch publishes one new generation\nPASS version and committed ordered values agree\nPASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\nPASS stale batch publishes no prefix and winner snapshot is coherent\nPASS explicit reread and recomputation restores intended count 3 at version 3\nPASS competing-intention executor terminated\nPASS 256 paired commits and 512 coherent version/payload reader snapshots\nPASS final version and paired values equal 257\nPASS legacy insert overflow fails before mutation\nPASS legacy update overflow fails before mutation\nPASS batch overflow fails before publication\nPASS no-op and rejected legacy operations still work at max version\nPASS legacy application port remains compatible\nPASS application-owned coherent versioned snapshot\nPASS adapter translates matched outcome without concrete store types\nPASS adapter translates stale expected/actual outcome\nPASS adapter preserves matched business rejection and version\nPASS port prior snapshot remains unchanged\n39 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D062-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh packaged/verify-registry.sh"
+    ],
+    [
+      "output",
+      "Packaged regression registry parity: 47 entry points\nHistorical Make entry points: 8"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D062-A19": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar"
+    ],
+    [
+      "output",
+      "Compiling 126 packaged production sources\nCompiling 47 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=55; assertion-reporting mains=54; checks=1813\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1267 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        49 tests found           ]\n[         0 tests skipped         ]\n[        49 tests started         ]\n[         0 tests aborted         ]\n[        49 tests successful      ]\n[         0 tests failed          ]"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D062-A20": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/verify-make-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 229\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D062-A21": [
+    [
+      "note",
+      "Verified GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9"
+    ],
+    [
+      "command",
+      "GitHub Actions job 154686513034: strict Make, pinned Maven clean verify and archive CLI (selected actual lines)"
+    ],
+    [
+      "output",
+      "2026-12-17T21:28:34.2413711Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:34.2415911Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1430795Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:35.1431549Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1472807Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:28:35.2068399Z Packaged regression registry parity: 47 entry points\n2026-12-17T21:28:35.2105314Z Historical Make entry points: 8\n2026-12-17T21:28:35.2134363Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:28:35.2240585Z Compiling 126 packaged production sources\n2026-12-17T21:28:37.6774442Z Compiling 47 packaged test sources\n2026-12-17T21:28:39.7170151Z Compiling 45 historical sources\n2026-12-17T21:28:42.1863861Z 39 checks passed\n2026-12-17T21:28:44.2418489Z 39 checks passed\n2026-12-17T21:28:44.6889713Z 39 checks passed\n2026-12-17T21:28:44.9265549Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:44.9266624Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:44.9267530Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:44.9301562Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:44.9302331Z PASS final version and paired values equal 257\n2026-12-17T21:28:44.9650187Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:44.9650804Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:44.9651260Z PASS batch overflow fails before publication\n2026-12-17T21:28:44.9826753Z 39 checks passed\n2026-12-17T21:28:45.2631537Z All configured test entry points completed successfully.\n2026-12-17T21:28:45.4138355Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:28:45.4167909Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:28:46.7972976Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:48.3793481Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:50.1752691Z 39 checks passed\n2026-12-17T21:28:50.5033817Z 39 checks passed\n2026-12-17T21:28:50.5534892Z 39 checks passed\n2026-12-17T21:28:50.6059340Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:50.6059946Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:50.6060544Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:50.6061647Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:50.6062185Z PASS final version and paired values equal 257\n2026-12-17T21:28:50.6062623Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:50.6063086Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:50.6063528Z PASS batch overflow fails before publication\n2026-12-17T21:28:50.6074988Z 39 checks passed\n2026-12-17T21:28:50.6505848Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:50.6525371Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:50.6652788Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:50.9735947Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:51.0309712Z Exact Maven production class set: 229\n2026-12-17T21:28:51.0310161Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:28:51.0310485Z Executable manifest Main-Class verified\n2026-12-17T21:28:51.0889966Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:28:51.0935727Z Registry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D062-A22": [
+    [
+      "note",
+      "Verified GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9"
+    ],
+    [
+      "command",
+      "GitHub Actions job 154686513034: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected actual lines)"
+    ],
+    [
+      "output",
+      "2026-12-17T21:28:51.1092642Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:28:52.3322304Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:53.8905000Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:55.7397188Z 39 checks passed\n2026-12-17T21:28:56.0555448Z 39 checks passed\n2026-12-17T21:28:56.1247523Z 39 checks passed\n2026-12-17T21:28:56.1866296Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:56.1867021Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:56.1867672Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:56.1868819Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:56.1869396Z PASS final version and paired values equal 257\n2026-12-17T21:28:56.1869868Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:56.1870386Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:56.1870849Z PASS batch overflow fails before publication\n2026-12-17T21:28:56.1875328Z 39 checks passed\n2026-12-17T21:28:56.2125877Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.714 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:56.2156238Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:56.2311621Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:56.4605682Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:56.4923592Z First build SHA-256:  05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4924131Z Second build SHA-256: 05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4930678Z Byte-identical archives from two clean builds (same toolchain)"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

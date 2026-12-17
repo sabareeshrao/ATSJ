@@ -264,5 +264,13 @@
       679
     ],
     "reason": "Equivalent synchronization/volatile questions share the demonstrated explanation while original IDs and wording remain searchable."
+  },
+  {
+    "canonical": 1079,
+    "ids": [
+      1079,
+      1085
+    ],
+    "reason": "Equivalent optimistic/pessimistic locking questions share the demonstrated explanation while original IDs and wording remain searchable."
   }
 ]

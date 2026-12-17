@@ -227,6 +227,11 @@
           "day": 23,
           "step": 382,
           "path": "career/day-023/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1191,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -345,6 +350,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -1220,6 +1230,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -3575,6 +3590,11 @@
           "day": 53,
           "step": 1015,
           "path": "career/day-053/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -3820,6 +3840,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -3850,6 +3875,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -3935,6 +3965,11 @@
           "day": 61,
           "step": 1173,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1198,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -3960,6 +3995,11 @@
           "day": 61,
           "step": 1170,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1195,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -3980,6 +4020,11 @@
           "day": 61,
           "step": 1171,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1196,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -4015,6 +4060,11 @@
           "day": 61,
           "step": 1174,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1199,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -4030,6 +4080,11 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     },
@@ -4045,6 +4100,26 @@
           "day": 61,
           "step": 1168,
           "path": "career/day-061/VERIFICATION.md"
+        },
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0178",
+      "day": 62,
+      "category": "Development",
+      "name": "Maintain a checked monotonic store-wide commit generation and capture it with coherent snapshots",
+      "step": 1193,
+      "proof": "All accepted write paths invalidate older tokens; no-op and rejection retain the version; overflow fails before mutation; 256 paired commits and 512 coherent reader snapshots.",
+      "evidence": [
+        {
+          "day": 62,
+          "step": 1193,
+          "path": "career/day-062/VERIFICATION.md"
         }
       ]
     }
@@ -5146,6 +5221,24 @@
         "Outlook"
       ],
       "task": "Reproduce the original lost batch in a disposable worktree, test the fixed store and reason about stale separate-call read-modify-write."
+    },
+    {
+      "day": 62,
+      "achievement": "Versioned snapshots, checked generation, atomic conditional publication, typed stale conflict and compatible application-owned extension.",
+      "next": "Day 63 — Conditional bounded parallel manifest intake",
+      "reference": "39 new named focused checks; 55 Make mains and 1,813 named checks; 49 hosted JUnit cases; 229 production classes; two byte-identical Maven clean builds.",
+      "tech": [
+        "Optimistic concurrency",
+        "Version tokens",
+        "Immutable snapshots",
+        "Math.incrementExact",
+        "Java monitors",
+        "Sealed results",
+        "Application ports",
+        "JUnit",
+        "Maven"
+      ],
+      "task": "Reproduce stale intentions and then explicitly reread and recompute after a conditional conflict."
     }
   ],
   "technologies": [

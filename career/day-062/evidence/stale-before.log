@@ -1,0 +1,7 @@
+Focused strict compilation: exit 0
+Caller A reads 1; caller B reads 1
+A unconditional result: Applied[inserted=0, replaced=1, total=1]
+B unconditional result: Applied[inserted=0, replaced=1, total=1]
+Final count=2; intended count=3
+Exception in thread "main" java.lang.AssertionError: STALE_INTENTION_ACCEPTED: both commands accepted from count 1
+	at StaleIntentProbe.main(StaleIntentProbe.java:24)

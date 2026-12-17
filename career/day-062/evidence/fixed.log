@@ -1,0 +1,41 @@
+Focused strict compilation: exit 0
+PASS empty registry starts at version 0
+PASS legacy register advances version once
+PASS duplicate insert and absent update do not advance version
+PASS accepted equal replacement advances write-event generation
+PASS mixed nonempty batch advances generation once, not per command
+PASS mixed batch preserves insertion order
+PASS late typed rejection publishes neither prefix nor version
+PASS unconditional empty batch leaves generation unchanged
+PASS retained snapshot preserves prior generation and values
+PASS snapshot values are unmodifiable
+PASS record constructor defensively owns caller list
+PASS negative expected version rejected
+PASS null conditional commands rejected
+PASS legacy insert invalidates the older conditional token
+PASS legacy update invalidates the older conditional token
+PASS unconditional batch invalidates the older conditional token
+PASS stale version wins over contained command validation
+PASS stale empty batch also rejects
+PASS matched empty batch returns same version
+PASS matched malformed command preserves exact rejection and version
+PASS matched missing replacement remains a business rejection
+PASS matched mixed batch publishes one new generation
+PASS version and committed ordered values agree
+PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome
+PASS stale batch publishes no prefix and winner snapshot is coherent
+PASS explicit reread and recomputation restores intended count 3 at version 3
+PASS competing-intention executor terminated
+PASS 256 paired commits and 512 coherent version/payload reader snapshots
+PASS final version and paired values equal 257
+PASS legacy insert overflow fails before mutation
+PASS legacy update overflow fails before mutation
+PASS batch overflow fails before publication
+PASS no-op and rejected legacy operations still work at max version
+PASS legacy application port remains compatible
+PASS application-owned coherent versioned snapshot
+PASS adapter translates matched outcome without concrete store types
+PASS adapter translates stale expected/actual outcome
+PASS adapter preserves matched business rejection and version
+PASS port prior snapshot remains unchanged
+39 checks passed

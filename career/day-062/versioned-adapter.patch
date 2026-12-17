@@ -1,0 +1,54 @@
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java b/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java
+index b5a0030..b4e125f 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java
+@@ -3,8 +3,8 @@ package com.atsj.survey.service;
+ import java.util.List;
+ import java.util.Objects;
+ 
+-/** Outbound adapter. Existing store and its original public API stay unchanged. */
+-public final class LocalSurveyBatchAdapter implements SurveyBatchWritePort {
++/** Outbound adapter. Exposes the optional versioned capability without changing the original write API. */
++public final class LocalSurveyBatchAdapter implements VersionedSurveyBatchPort {
+     private final BatchSurveyStore store;
+ 
+     public LocalSurveyBatchAdapter(BatchSurveyStore store) {
+@@ -13,15 +13,36 @@ public final class LocalSurveyBatchAdapter implements SurveyBatchWritePort {
+ 
+     @Override
+     public Result submit(List<Change> changes) {
++        return translateResult(store.apply(translateChanges(changes)));
++    }
++
++    @Override
++    public VersionedSnapshot versionedSnapshot() {
++        var snapshot = store.versionedSnapshot();
++        return new VersionedSnapshot(snapshot.version(), snapshot.surveys());
++    }
++
++    @Override
++    public ConditionalResult submitIfVersion(long expectedVersion, List<Change> changes) {
++        return switch (store.applyIfVersion(expectedVersion, translateChanges(changes))) {
++            case BatchSurveyStore.VersionMatched m -> new VersionMatched(translateResult(m.result()), m.version());
++            case BatchSurveyStore.StaleVersion stale -> new StaleVersion(stale.expected(), stale.actual());
++        };
++    }
++
++    private static List<BatchSurveyStore.Change> translateChanges(List<Change> changes) {
+         // The boundary carries non-null commands. Store-specific types are created only here.
+-        List<BatchSurveyStore.Change> translated = List.copyOf(changes).stream()
++        return List.copyOf(changes).stream()
+                 .map(change -> new BatchSurveyStore.Change(
+                         switch (change.operation()) {
+                             case INSERT -> BatchSurveyStore.Operation.INSERT;
+                             case REPLACE -> BatchSurveyStore.Operation.REPLACE;
+                         }, change.survey()))
+                 .toList();
+-        return switch (store.apply(translated)) {
++    }
++
++    private static Result translateResult(BatchSurveyStore.Result result) {
++        return switch (result) {
+             case BatchSurveyStore.Applied a -> new Applied(a.inserted(), a.replaced(), a.total());
+             case BatchSurveyStore.Rejected r -> new Rejected(r.index(), r.id(),
+                     switch (r.reason()) {

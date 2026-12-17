@@ -1,0 +1,20 @@
+diff --git a/career/project/Makefile b/career/project/Makefile
+index 3081b9a..33e031b 100644
+--- a/career/project/Makefile
++++ b/career/project/Makefile
+@@ -183,3 +183,6 @@ list-historical-tests:
+ 
+ # Day 061 — bounded competing writers and consistent immutable snapshots.
+ PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
++
++# Day 062 — versioned snapshots and conditional publication regressions.
++PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest
+diff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt
+index fdb0ed9..0d0017c 100644
+--- a/career/project/packaged/regression-mains.txt
++++ b/career/project/packaged/regression-mains.txt
+@@ -44,3 +44,4 @@ com.atsj.survey.service.BatchSurveyStoreTest
+ com.atsj.survey.service.SurveyBatchIntakeTest
+ com.atsj.survey.service.ParallelManifestIntakeTest
+ com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
++com.atsj.survey.service.VersionedBatchSurveyStoreTest

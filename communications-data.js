@@ -5923,6 +5923,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Concurrent publication verified for one in-process store. Next add explicit versioned snapshot and conditional publication to protect stale read-modify-write intentions.",
       "to": "Engineering team",
       "relatedAction": "Hand over the synchronized registry and plan stale-version protection"
+    },
+    {
+      "id": "COM-490",
+      "day": 62,
+      "step": 1178,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Protect caller intentions",
+      "body": "Preserve the existing unconditional APIs. Add the optional versioned capability with a typed stale result and immutable coherent snapshot.",
+      "to": "Engineering team",
+      "relatedAction": "Define stale-intention protection without breaking unconditional writes"
+    },
+    {
+      "id": "COM-491",
+      "day": 62,
+      "step": 1180,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Stale intentions reproduced",
+      "body": "Two callers read count 1 and both unconditional updates succeed, but final count 2 is below intended count 3. This is a limitation of the old unconditional contract.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce stale-intention acceptance against Day 61"
+    },
+    {
+      "id": "COM-492",
+      "day": 62,
+      "step": 1181,
+      "time": "10:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Generation rules agreed",
+      "body": "Every successful nonempty write advances the store-wide token once; rejected and empty operations do not. Stale takes precedence over contained validation.",
+      "to": "Engineering team",
+      "relatedAction": "Agree store-wide generation and rejected/no-op policy"
+    },
+    {
+      "id": "COM-493",
+      "day": 62,
+      "step": 1187,
+      "time": "12:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Keep application-owned boundary",
+      "body": "Retain the original port and translate versioned snapshot and conditional results in the local adapter.",
+      "to": "Engineering team",
+      "relatedAction": "Translate versioned snapshots and conditional outcomes in the local adapter"
+    },
+    {
+      "id": "COM-494",
+      "day": 62,
+      "step": 1193,
+      "time": "14:50",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused regression green",
+      "body": "39 named checks pass: 64 same-token races, 256 paired writes, 512 reader snapshots, explicit recomputation and overflow before mutation.",
+      "to": "Engineering team",
+      "relatedAction": "Execute corrected focused regression and close the stale-intent defect"
+    },
+    {
+      "id": "COM-495",
+      "day": 62,
+      "step": 1195,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Test inventory parity",
+      "body": "47 packaged mains and eight historical mains with the new regression included in both independent test lanes.",
+      "to": "Engineering team",
+      "relatedAction": "Verify registry parity"
+    },
+    {
+      "id": "COM-496",
+      "day": 62,
+      "step": 1199,
+      "time": "16:15",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Hosted quality gates green",
+      "body": "Hosted full JDK 21 and Maven 3.9.9 pass 49 JUnit cases, exact CLI archive validation, and byte-identical clean rebuild.",
+      "to": "Engineering team",
+      "relatedAction": "Confirm offline rebuild and byte-identical artifact"
+    },
+    {
+      "id": "COM-497",
+      "day": 62,
+      "step": 1202,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 062 handover",
+      "body": "Versioned local registry verified. Next integrate conditional publication into bounded parallel manifest intake with explicit expected version and no worker publishing.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over conditional publication for bounded parallel intake"
     }
   ],
   "defects": [
@@ -6477,6 +6573,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1159,
       "verifiedAt": 1168,
       "proof": "Baseline strict focused regression exits 1: both batches Applied total 130, expected final size 132, actual 130. Guard every access plus entire staged publication with one private monitor; corrected focused suite exits 0 with 15 named checks. Hosted quality builds also pass."
+    },
+    {
+      "id": "BUG-062-A",
+      "title": "Two stale read-modify-write intentions both accepted by the unconditional API",
+      "day": 62,
+      "opened": 1180,
+      "verifiedAt": 1193,
+      "proof": "Original probe exits 1: both read count 1 and apply count 2; intended count 3. Optional conditional publication accepts one same-version winner and rejects the stale loser, then explicit reread/recomputation reaches count 3. Corrected focused suite passes 39 named checks. Original unconditional API intentionally unchanged."
     }
   ]
 };

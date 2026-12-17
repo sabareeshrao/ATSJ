@@ -1,0 +1,57 @@
+[
+  {
+    "id": 609,
+    "code": "Q0609",
+    "question": "Why are immutable objects useful for concurrent programming?",
+    "answer": "Immutable objects cannot change after construction, so once safely published, readers need no lock to protect their fields from modification. ATSJ captures the version and immutable list of immutable survey values under one monitor; a retained snapshot remains stable when later writes publish new state. An unmodifiable list alone would not protect mutable elements.",
+    "day": 62,
+    "step": 1184,
+    "action": "D062-A07",
+    "status": "introduced",
+    "evidence": "career/day-062/VERIFICATION.md"
+  },
+  {
+    "id": 692,
+    "code": "Q0692",
+    "question": "What's the difference between making variables atomic and making a method synchronized?",
+    "answer": "An atomic variable provides atomic operations on that value, but independent atomic operations do not necessarily preserve invariants tying multiple values together. Synchronization protects the whole critical section. ATSJ updates the delegate and its version under one private monitor so checking, staging and publishing cannot interleave. A standalone atomic version counter is insufficient.",
+    "day": 62,
+    "step": 1185,
+    "action": "D062-A08",
+    "status": "introduced",
+    "evidence": "career/day-062/VERIFICATION.md"
+  },
+  {
+    "id": 1079,
+    "code": "Q1079",
+    "question": "What is Optimistic Locking and Pessimistic Locking?",
+    "answer": "Optimistic concurrency checks at publication that the version observed earlier still matches; if not, it reports a conflict. Pessimistic locking holds a lock across the protected read and decision, preventing conflicting changes until release. ATSJ uses an optimistic caller token plus an intrinsic monitor during the actual conditional commit, not a database lock or transaction across caller decisions.",
+    "day": 62,
+    "step": 1189,
+    "action": "D062-A12",
+    "status": "introduced",
+    "evidence": "career/day-062/VERIFICATION.md"
+  },
+  {
+    "id": 1085,
+    "code": "Q1085",
+    "question": "Do you know the difference between optimistic and pessimistic locking?",
+    "answer": "Optimistic concurrency checks at publication that the version observed earlier still matches; if not, it reports a conflict. Pessimistic locking holds a lock across the protected read and decision, preventing conflicting changes until release. ATSJ uses an optimistic caller token plus an intrinsic monitor during the actual conditional commit, not a database lock or transaction across caller decisions.",
+    "day": 62,
+    "step": 1189,
+    "action": "D062-A12",
+    "status": "introduced",
+    "evidence": "career/day-062/VERIFICATION.md"
+  },
+  {
+    "id": 1086,
+    "code": "Q1086",
+    "question": "Can you provide a real-world scenario where optimistic locking might fail?",
+    "answer": "Two users read count 1 and each plans to increment it to 2. Unconditional writes both succeed, but the final count is 2, not 3. With the expected-version check only one conditional request succeeds, the other sees a stale token. Reread count 2, recompute and submit with the new version to reach count 3. Do not blindly resubmit stale commands.",
+    "day": 62,
+    "step": 1189,
+    "action": "D062-A12",
+    "status": "introduced",
+    "evidence": "career/day-062/VERIFICATION.md"
+  }
+]

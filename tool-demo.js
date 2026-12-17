@@ -41051,6 +41051,550 @@ window.ATSJ_DEMO={
     "day": 61,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D062-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Versioned publication",
+    "path": "career/day-062/01-contract.md",
+    "title": "Define stale-intention protection without breaking unconditional writes",
+    "body": "# Day 062 — Versioned snapshot and conditional publication contract\n\nDay 61 serialized each operation, not a caller's read followed later by a write. Two callers may read count 1, independently compute count 2 and submit legal unconditional replacements. Both can be accepted while one intended increment disappears.\n\nExpose an immutable snapshot pairing ordered accepted values with the current per-instance generation under the same monitor. Generation begins at zero; increment once per successful register, update or non-empty batch (including an equal-value replacement, an accepted write event). Duplicate/missing legacy writes, rejected batches and empty batches do not advance it. A failed overflow check must occur before mutation; never wrap and reuse a token.\n\nAdd conditional publication by expected generation. Compare inside the same monitor as staging and publication. If stale, return distinct expected/actual version evidence without validating commands against or changing the registry. If matched, preserve original typed Applied or Rejected and return the version observed at the outcome. Empty conditional batch still checks its precondition. Malformed outer arguments are rejected; caller-owned lists must not change during copying. Existing unconditional APIs and existing application write port remain compatible.\n\nThe optional application-owned versioned capability must not expose store-specific types. A version is scoped to one store instance/lifetime, not a durable global identifier or authorisation token. Conflict is not an automatic retry instruction: callers must reread, recompute and decide whether to resubmit. No database optimistic locking, distributed consistency or persistence claim.",
+    "te": "An individually atomic write can still be based on an outdated prior read. Add a version token and conditional publication while retaining the old unconditional contract.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1178,
+    "day": 62,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D062-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned regression",
+    "path": "career/day-062/fixture/StaleIntentProbe.java",
+    "title": "Construct two read-modify-write intentions from the same count",
+    "body": "import com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\nimport com.atsj.survey.service.BatchSurveyStore;\nimport com.atsj.survey.service.BatchSurveyStore.Change;\nimport com.atsj.survey.service.BatchSurveyStore.Operation;\nimport java.util.List;\n\npublic final class StaleIntentProbe {\n    private static AcceptedSurvey survey(int count) {\n        return AcceptedSurvey.from(new SurveyRecord(\"PAIR\", count, count * 10L, 0, 0));\n    }\n    public static void main(String[] args) {\n        BatchSurveyStore store = new BatchSurveyStore();\n        store.register(survey(1));\n        int firstRead = store.snapshot().getFirst().getCount();\n        int secondRead = store.snapshot().getFirst().getCount();\n        System.out.println(\"Caller A reads \" + firstRead + \"; caller B reads \" + secondRead);\n        var a = store.apply(List.of(new Change(Operation.REPLACE, survey(firstRead + 1))));\n        var b = store.apply(List.of(new Change(Operation.REPLACE, survey(secondRead + 1))));\n        System.out.println(\"A unconditional result: \" + a);\n        System.out.println(\"B unconditional result: \" + b);\n        int actual = store.find(\"PAIR\").getCount();\n        System.out.println(\"Final count=\" + actual + \"; intended count=3\");\n        if (actual != 3) throw new AssertionError(\"STALE_INTENTION_ACCEPTED: both commands accepted from count 1\");\n    }\n}",
+    "te": "Two callers both read count 1 and calculate count 2. Even sequential submission accepts both stale intentions, losing one logical increment.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1179,
+    "day": 62,
+    "screen": "IntelliJ IDEA / StaleIntentProbe.java",
+    "questions": []
+  },
+  "D062-A03": {
+    "time": "09:40",
+    "app": "Bash",
+    "domain": "Versioned regression",
+    "path": "career/day-062/setup/focused-regression.sh",
+    "title": "Reproduce stale-intention acceptance against Day 61",
+    "body": "#!/bin/sh\n# From career/project; use the actual trimmed compiler fallback only when javac is absent.\nset -eu\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\nfind packaged/src/main/java -name '*.java' | sort > \"$work/sources\"\ncase \"${1:-fixed}\" in\n  baseline)\n    printf '%s\\n' ../day-062/fixture/StaleIntentProbe.java >> \"$work/sources\"\n    main=StaleIntentProbe ;;\n  fixed)\n    printf '%s\\n' packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java >> \"$work/sources\"\n    main=com.atsj.survey.service.VersionedBatchSurveyStoreTest ;;\n  *) echo \"Use baseline or fixed\" >&2; exit 2 ;;\nesac\nif command -v javac >/dev/null 2>&1; then\n    javac --release 21 -encoding UTF-8 -Xlint:all -Werror -d \"$work\" @\"$work/sources\"\nelse\n    java -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 -encoding UTF-8 \\\n        -Xlint:all -Werror -d \"$work\" @\"$work/sources\"\nfi\necho \"Focused strict compilation: exit 0\"\njava -cp \"$work\" \"$main\"",
+    "te": "The strict baseline fixture exits 1: both unconditional writes apply, count remains 2 instead of the intended 3. This is a limitation outside the previous contract.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-062/setup/focused-regression.sh baseline (original Day 61 source)\nFocused strict compilation: exit 0\nCaller A reads 1; caller B reads 1\nA unconditional result: Applied[inserted=0, replaced=1, total=1]\nB unconditional result: Applied[inserted=0, replaced=1, total=1]\nFinal count=2; intended count=3\nException in thread \"main\" java.lang.AssertionError: STALE_INTENTION_ACCEPTED: both commands accepted from count 1\n\tat StaleIntentProbe.main(StaleIntentProbe.java:24)\nExit code: 1",
+    "verified": true,
+    "step": 1180,
+    "day": 62,
+    "screen": "Bash / focused-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-062/setup/focused-regression.sh baseline (original Day 61 source)",
+        "output": "Focused strict compilation: exit 0\nCaller A reads 1; caller B reads 1\nA unconditional result: Applied[inserted=0, replaced=1, total=1]\nB unconditional result: Applied[inserted=0, replaced=1, total=1]\nFinal count=2; intended count=3\nException in thread \"main\" java.lang.AssertionError: STALE_INTENTION_ACCEPTED: both commands accepted from count 1\n\tat StaleIntentProbe.main(StaleIntentProbe.java:24)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A04": {
+    "time": "10:00",
+    "app": "Workspace",
+    "domain": "Versioned publication",
+    "path": "career/day-062/02-version-policy.md",
+    "title": "Agree store-wide generation and rejected/no-op policy",
+    "body": "# Version policy and conflict handling\n\nOne store-wide commit generation is intentionally conservative: even an unrelated accepted write invalidates a previously observed snapshot. This protects decisions based on the complete ordered view. A successful nonempty batch advances once, while a duplicate, absent target, malformed contained command, stale token or empty batch does not. Even equal-value accepted replacement advances because this is a write-event generation, not a hash of content.\n\nAlways snapshot data and version together. Checking a version outside the monitor and later calling unconditional apply would reopen a time-of-check/time-of-use gap; compare and publish under the existing monitor instead. Store-level stale checks precede validation of contained commands; the adapter continues to require valid non-null application command objects, and both paths reject malformed outer arguments. A matched outcome can be Applied or Rejected, so \"matched\" is not synonymous with mutation.\n\nNever wrap a long generation. Calculate the next version with Math.incrementExact before touching published state. The overflow test uses reflection only on an isolated test instance to simulate Long.MAX_VALUE; production clients must not modify store internals.\n\nA caller receiving stale must reread and decide whether to recompute, abandon or request clarification. Do not just retry the old replacement with the current version. This is optimistic conflict detection for one in-process registry, implemented using the existing monitor; it is not a lock-free CAS algorithm, database version column or distributed transaction. Separate store instances may reuse a numeric version. Do not transfer tokens between instances or after restart.",
+    "te": "Advance exactly once per accepted nonempty write event, including equal replacements. A stale expected version takes precedence over contained command validation; no wraparound.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1181,
+    "day": 62,
+    "screen": "Workspace / 02-version-policy.md",
+    "questions": []
+  },
+  "D062-A05": {
+    "time": "10:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned publication",
+    "path": "career/day-062/versioned-store.patch",
+    "title": "Introduce immutable snapshot and typed conditional results",
+    "body": "+    public record VersionedSnapshot(long version, List<AcceptedSurvey> surveys) {\n+        public VersionedSnapshot {\n+            if (version < 0) throw new IllegalArgumentException(\"INVALID_VERSION\");\n+            surveys = List.copyOf(surveys);\n+        }\n+    }\n+\n+    public sealed interface ConditionalResult permits VersionMatched, StaleVersion {}\n+    public record VersionMatched(Result result, long version) implements ConditionalResult {}\n+    public record StaleVersion(long expected, long actual) implements ConditionalResult {}\n+\n+    // All accesses to current, its mutable contents and version use this private monitor.\n     private final Object monitor = new Object();\n     private SurveyRegistry current = new SurveyRegistry();\n+    private long version;\n+\n+    // Advance before mutation so overflow cannot publish or reuse a version.\n+    private long nextVersionLocked() { return Math.incrementExact(version); }",
+    "te": "Capture an immutable list and its version. A matched result carries the business outcome and version, while stale reports expected and actual.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1182,
+    "day": 62,
+    "screen": "IntelliJ IDEA / versioned-store.patch",
+    "questions": []
+  },
+  "D062-A06": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned publication",
+    "path": "career/day-062/versioned-store.patch",
+    "title": "Integrate checked generation into existing register and update",
+    "body": "     @Override public boolean register(AcceptedSurvey survey) {\n-        synchronized (monitor) { return current.register(survey); }\n+        synchronized (monitor) {\n+            if (survey == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n+            if (current.find(survey.getId()) != null) return false;\n+            long next = nextVersionLocked();\n+            if (!current.register(survey)) throw new IllegalStateException(\"BROKEN_REGISTRY_INSERT\");\n+            version = next;\n+            return true;\n+        }\n     }\n     @Override public boolean update(AcceptedSurvey replacement) {\n-        synchronized (monitor) { return current.update(replacement); }\n+        synchronized (monitor) {\n+            if (replacement == null) throw new IllegalArgumentException(\"MISSING_ACCEPTED_SURVEY\");\n+            if (current.find(replacement.getId()) == null) return false;\n+            long next = nextVersionLocked();\n+            if (!current.update(replacement)) throw new IllegalStateException(\"BROKEN_REGISTRY_REPLACE\");\n+            version = next;\n+            return true;\n+        }\n     }",
+    "te": "Under the existing private monitor, calculate the next version before accepted mutation. Duplicates and absent updates do not advance it.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1183,
+    "day": 62,
+    "screen": "IntelliJ IDEA / versioned-store.patch",
+    "questions": []
+  },
+  "D062-A07": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned snapshots",
+    "path": "career/day-062/versioned-store.patch",
+    "title": "Capture coherent snapshots and guard conditional publication",
+    "body": "+    public VersionedSnapshot versionedSnapshot() {\n+        synchronized (monitor) { return new VersionedSnapshot(version, current.snapshot()); }\n+    }\n+\n+    /** Compare the caller's same-instance observation and publish under one monitor. */\n+    public ConditionalResult applyIfVersion(long expectedVersion, List<Change> changes) {\n+        if (expectedVersion < 0) throw new IllegalArgumentException(\"INVALID_EXPECTED_VERSION\");\n+        if (changes == null) throw new IllegalArgumentException(\"MISSING_CHANGES\");\n+        List<Change> commands = new ArrayList<>(changes);\n+        synchronized (monitor) {\n+            if (expectedVersion != version) return new StaleVersion(expectedVersion, version);\n+            Result result = applyLocked(commands);\n+            return new VersionMatched(result, version);\n+        }\n+    }",
+    "te": "Hold the same monitor for checking the expected version and staging the whole operation. A stale request returns immediately instead of validating or publishing its commands.",
+    "qs": [
+      [
+        609,
+        "Immutable objects cannot change after construction, so once safely published, readers need no lock to protect their fields from modification. ATSJ captures the version and immutable list of immutable survey values under one monitor; a retained snapshot remains stable when later writes publish new state. An unmodifiable list alone would not protect mutable elements."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1184,
+    "day": 62,
+    "screen": "IntelliJ IDEA / versioned-store.patch",
+    "questions": [
+      {
+        "id": 609,
+        "code": "Q0609",
+        "question": "Why are immutable objects useful for concurrent programming?",
+        "answer": "Immutable objects cannot change after construction, so once safely published, readers need no lock to protect their fields from modification. ATSJ captures the version and immutable list of immutable survey values under one monitor; a retained snapshot remains stable when later writes publish new state. An unmodifiable list alone would not protect mutable elements.",
+        "day": 62,
+        "step": 1184,
+        "action": "D062-A07",
+        "status": "introduced",
+        "evidence": "career/day-062/VERIFICATION.md"
+      }
+    ]
+  },
+  "D062-A08": {
+    "time": "11:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned publication",
+    "path": "career/day-062/versioned-store.patch",
+    "title": "Advance once at successful batch publication",
+    "body": "@@ -87,7 +132,9 @@ public final class BatchSurveyStore implements SurveyStore {\n         }\n \n         // Publish exactly once while holding the same monitor used by every reader/writer.\n+        long next = nextVersionLocked();\n         current = staged;\n+        version = next;\n         return new Applied(inserted, replaced, current.size());\n     }\n }",
+    "te": "Compute the checked next version before assigning the staged delegate. Empty and rejected batches leave state and version unchanged.",
+    "qs": [
+      [
+        692,
+        "An atomic variable provides atomic operations on that value, but independent atomic operations do not necessarily preserve invariants tying multiple values together. Synchronization protects the whole critical section. ATSJ updates the delegate and its version under one private monitor so checking, staging and publishing cannot interleave. A standalone atomic version counter is insufficient."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1185,
+    "day": 62,
+    "screen": "IntelliJ IDEA / versioned-store.patch",
+    "questions": [
+      {
+        "id": 692,
+        "code": "Q0692",
+        "question": "What's the difference between making variables atomic and making a method synchronized?",
+        "answer": "An atomic variable provides atomic operations on that value, but independent atomic operations do not necessarily preserve invariants tying multiple values together. Synchronization protects the whole critical section. ATSJ updates the delegate and its version under one private monitor so checking, staging and publishing cannot interleave. A standalone atomic version counter is insufficient.",
+        "day": 62,
+        "step": 1185,
+        "action": "D062-A08",
+        "status": "introduced",
+        "evidence": "career/day-062/VERIFICATION.md"
+      }
+    ]
+  },
+  "D062-A09": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned publication",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java",
+    "title": "Define an optional application-owned versioned port",
+    "body": "package com.atsj.survey.service;\n\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport java.util.List;\n\n/**\n * Optional application-owned conditional capability.\n * Versions are opaque to callers except equality; use with the same store lifetime.\n * A stale result requires a new business decision, not an automatic retry.\n */\npublic interface VersionedSurveyBatchPort extends SurveyBatchWritePort {\n    record VersionedSnapshot(long version, List<AcceptedSurvey> surveys) {\n        public VersionedSnapshot {\n            if (version < 0) throw new IllegalArgumentException(\"INVALID_VERSION\");\n            surveys = List.copyOf(surveys);\n        }\n    }\n    sealed interface ConditionalResult permits VersionMatched, StaleVersion {}\n    record VersionMatched(Result result, long version) implements ConditionalResult {}\n    record StaleVersion(long expected, long actual) implements ConditionalResult {}\n\n    /** Obtain one coherent ordered view, not separate reads of data and version. */\n    VersionedSnapshot versionedSnapshot();\n\n    /** Compare and submit atomically; matched may still contain a typed business rejection. */\n    ConditionalResult submitIfVersion(long expectedVersion, List<Change> changes) throws WriteFailure;\n}",
+    "te": "Keep existing write callers compatible. The extension exposes coherent snapshots and conditional outcomes without depending on concrete store types.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1186,
+    "day": 62,
+    "screen": "IntelliJ IDEA / VersionedSurveyBatchPort.java",
+    "questions": []
+  },
+  "D062-A10": {
+    "time": "12:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned publication",
+    "path": "career/day-062/versioned-adapter.patch",
+    "title": "Translate versioned snapshots and conditional outcomes in the local adapter",
+    "body": "diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java b/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java\nindex b5a0030..b4e125f 100644\n--- a/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java\n+++ b/career/project/packaged/src/main/java/com/atsj/survey/service/LocalSurveyBatchAdapter.java\n@@ -3,8 +3,8 @@ package com.atsj.survey.service;\n import java.util.List;\n import java.util.Objects;\n \n-/** Outbound adapter. Existing store and its original public API stay unchanged. */\n-public final class LocalSurveyBatchAdapter implements SurveyBatchWritePort {\n+/** Outbound adapter. Exposes the optional versioned capability without changing the original write API. */\n+public final class LocalSurveyBatchAdapter implements VersionedSurveyBatchPort {\n     private final BatchSurveyStore store;\n \n     public LocalSurveyBatchAdapter(BatchSurveyStore store) {\n@@ -13,15 +13,36 @@ public final class LocalSurveyBatchAdapter implements SurveyBatchWritePort {\n \n     @Override\n     public Result submit(List<Change> changes) {\n+        return translateResult(store.apply(translateChanges(changes)));\n+    }\n+\n+    @Override\n+    public VersionedSnapshot versionedSnapshot() {\n+        var snapshot = store.versionedSnapshot();\n+        return new VersionedSnapshot(snapshot.version(), snapshot.surveys());\n+    }\n+\n+    @Override\n+    public ConditionalResult submitIfVersion(long expectedVersion, List<Change> changes) {\n+        return switch (store.applyIfVersion(expectedVersion, translateChanges(changes))) {\n+            case BatchSurveyStore.VersionMatched m -> new VersionMatched(translateResult(m.result()), m.version());\n+            case BatchSurveyStore.StaleVersion stale -> new StaleVersion(stale.expected(), stale.actual());\n+        };\n+    }\n+\n+    private static List<BatchSurveyStore.Change> translateChanges(List<Change> changes) {\n         // The boundary carries non-null commands. Store-specific types are created only here.\n-        List<BatchSurveyStore.Change> translated = List.copyOf(changes).stream()\n+        return List.copyOf(changes).stream()\n                 .map(change -> new BatchSurveyStore.Change(\n                         switch (change.operation()) {\n                             case INSERT -> BatchSurveyStore.Operation.INSERT;\n                             case REPLACE -> BatchSurveyStore.Operation.REPLACE;\n                         }, change.survey()))\n                 .toList();\n-        return switch (store.apply(translated)) {\n+    }\n+\n+    private static Result translateResult(BatchSurveyStore.Result result) {\n+        return switch (result) {\n             case BatchSurveyStore.Applied a -> new Applied(a.inserted(), a.replaced(), a.total());\n             case BatchSurveyStore.Rejected r -> new Rejected(r.index(), r.id(),\n                     switch (r.reason()) {",
+    "te": "Map matched and stale results into application-owned types and reuse translation for unconditional commands. Do not leak store implementation types.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1187,
+    "day": 62,
+    "screen": "IntelliJ IDEA / versioned-adapter.patch",
+    "questions": []
+  },
+  "D062-A11": {
+    "time": "12:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "title": "Verify generation rules and stale-precondition precedence",
+    "body": "    private static void generationRules() {\n        BatchSurveyStore store = new BatchSurveyStore();\n        check(store.versionedSnapshot().equals(new VersionedSnapshot(0, List.of())), \"empty registry starts at version 0\");\n        var a = survey(\"A\", 1);\n        check(store.register(a) && version(store) == 1, \"legacy register advances version once\");\n        var first = store.versionedSnapshot();\n        check(!store.register(a) && !store.update(survey(\"MISSING\", 1)) && version(store) == 1,\n                \"duplicate insert and absent update do not advance version\");\n        check(store.update(a) && version(store) == 2, \"accepted equal replacement advances write-event generation\");\n        check(store.apply(List.of(replace(\"A\", 3), insert(\"B\", 2))).equals(new Applied(1, 1, 2))\n                && version(store) == 3, \"mixed nonempty batch advances generation once, not per command\");\n        check(store.snapshot().equals(List.of(survey(\"A\", 3), survey(\"B\", 2))), \"mixed batch preserves insertion order\");\n        var committed = store.versionedSnapshot();\n        check(store.apply(List.of(insert(\"C\", 2), insert(\"A\", 8))).equals(new Rejected(1, \"A\", Reason.ALREADY_REGISTERED))\n                && store.versionedSnapshot().equals(committed), \"late typed rejection publishes neither prefix nor version\");\n        check(store.apply(List.of()).equals(new Applied(0, 0, 2)) && version(store) == 3,\n                \"unconditional empty batch leaves generation unchanged\");\n        check(first.equals(new VersionedSnapshot(1, List.of(a))), \"retained snapshot preserves prior generation and values\");\n        try { first.surveys().clear(); throw new AssertionError(\"mutable snapshot\"); }\n        catch (UnsupportedOperationException expected) { check(true, \"snapshot values are unmodifiable\"); }\n        var owned = new ArrayList<>(List.of(a));\n        var independent = new VersionedSnapshot(8, owned);\n        owned.clear();\n        check(independent.surveys().equals(List.of(a)), \"record constructor defensively owns caller list\");\n        try { store.applyIfVersion(-1, List.of()); throw new AssertionError(\"negative version accepted\"); }\n        catch (IllegalArgumentException expected) { check(\"INVALID_EXPECTED_VERSION\".equals(expected.getMessage()), \"negative expected version rejected\"); }\n        try { store.applyIfVersion(3, null); throw new AssertionError(\"null list accepted\"); }\n        catch (IllegalArgumentException expected) { check(\"MISSING_CHANGES\".equals(expected.getMessage()), \"null conditional commands rejected\"); }\n        check(store.register(survey(\"C\", 1)) && store.applyIfVersion(3, List.of(replace(\"A\", 8)))\n                .equals(new StaleVersion(3, 4)), \"legacy insert invalidates the older conditional token\");\n        check(store.update(survey(\"C\", 2)) && store.applyIfVersion(4, List.of(replace(\"A\", 8)))\n                .equals(new StaleVersion(4, 5)), \"legacy update invalidates the older conditional token\");\n        check(store.apply(List.of(replace(\"C\", 3))).equals(new Applied(0, 1, 3))\n                && store.applyIfVersion(5, List.of(replace(\"A\", 8))).equals(new StaleVersion(5, 6)),\n                \"unconditional batch invalidates the older conditional token\");\n    }\n\n    private static void preconditionRules() {\n        var store = new BatchSurveyStore();\n        store.register(survey(\"A\", 1));\n        check(store.applyIfVersion(0, Arrays.asList(insert(\"X\", 1), null)).equals(new StaleVersion(0, 1))\n                && store.find(\"X\") == null && version(store) == 1, \"stale version wins over contained command validation\");\n        check(store.applyIfVersion(0, List.of()).equals(new StaleVersion(0, 1)), \"stale empty batch also rejects\");\n        check(store.applyIfVersion(1, List.of()).equals(new VersionMatched(new Applied(0, 0, 1), 1)),\n                \"matched empty batch returns same version\");\n        check(store.applyIfVersion(1, Arrays.asList(insert(\"X\", 1), null))\n                .equals(new VersionMatched(new Rejected(1, null, Reason.NULL_CHANGE), 1))\n                && store.find(\"X\") == null, \"matched malformed command preserves exact rejection and version\");\n        check(store.applyIfVersion(1, List.of(replace(\"MISSING\", 1)))\n                .equals(new VersionMatched(new Rejected(0, \"MISSING\", Reason.NOT_REGISTERED), 1)),\n                \"matched missing replacement remains a business rejection\");\n        check(store.applyIfVersion(1, List.of(replace(\"A\", 2), insert(\"B\", 3)))\n                .equals(new VersionMatched(new Applied(1, 1, 2), 2)), \"matched mixed batch publishes one new generation\");\n        check(version(store) == 2 && store.snapshot().equals(List.of(survey(\"A\", 2), survey(\"B\", 3))),\n                \"version and committed ordered values agree\");\n    }",
+    "te": "Check initial version, all accepted and rejected paths, immutable snapshot ownership, stale/empty/malformed commands, and ordered mixed batches.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1188,
+    "day": 62,
+    "screen": "IntelliJ IDEA / VersionedBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D062-A12": {
+    "time": "13:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "title": "Race same-version callers and explicitly recompute rejected intention",
+    "body": "    private static void competingIntents() throws Exception {\n        var pool = Executors.newFixedThreadPool(2);\n        try {\n            for (int round = 0; round < 64; round++) {\n                var store = new BatchSurveyStore();\n                store.register(survey(\"PAIR\", 1));\n                var left = store.versionedSnapshot();\n                var right = store.versionedSnapshot();\n                var ready = new CountDownLatch(2);\n                var go = new CountDownLatch(1);\n                var a = pool.submit(() -> {\n                    ready.countDown();\n                    require(go.await(10, TimeUnit.SECONDS), \"start timeout\");\n                    return store.applyIfVersion(left.version(), List.of(insert(\"LEFT\", 1),\n                            replace(\"PAIR\", left.surveys().getFirst().getCount() + 1)));\n                });\n                var b = pool.submit(() -> {\n                    ready.countDown();\n                    require(go.await(10, TimeUnit.SECONDS), \"start timeout\");\n                    return store.applyIfVersion(right.version(), List.of(insert(\"RIGHT\", 1),\n                            replace(\"PAIR\", right.surveys().getFirst().getCount() + 1)));\n                });\n                try {\n                    require(ready.await(10, TimeUnit.SECONDS), \"workers ready\");\n                    go.countDown();\n                    ConditionalResult ra = a.get(10, TimeUnit.SECONDS);\n                    ConditionalResult rb = b.get(10, TimeUnit.SECONDS);\n                    boolean aWon = ra instanceof VersionMatched;\n                    require(aWon != (rb instanceof VersionMatched), \"one matched and one stale\");\n                    require((aWon ? ra : rb).equals(new VersionMatched(new Applied(1, 1, 2), 2)), \"winner exact outcome\");\n                    require((aWon ? rb : ra).equals(new StaleVersion(1, 2)), \"loser exact expected and actual version\");\n                    require(store.find(aWon ? \"RIGHT\" : \"LEFT\") == null, \"stale entire batch publishes no prefix\");\n                    require(store.versionedSnapshot().equals(new VersionedSnapshot(2,\n                            List.of(survey(\"PAIR\", 2), survey(aWon ? \"LEFT\" : \"RIGHT\", 1)))), \"coherent winner snapshot\");\n                    var fresh = store.versionedSnapshot();\n                    var recomputed = replace(\"PAIR\", fresh.surveys().getFirst().getCount() + 1);\n                    require(store.applyIfVersion(fresh.version(), List.of(recomputed))\n                            .equals(new VersionMatched(new Applied(0, 1, 2), 3)), \"explicit reread and recompute\");\n                    require(store.find(\"PAIR\").getCount() == 3 && version(store) == 3, \"both intended increments retained\");\n                } finally {\n                    go.countDown();\n                    if (!a.isDone()) a.cancel(true);\n                    if (!b.isDone()) b.cancel(true);\n                }\n            }\n        } finally {\n            pool.shutdownNow();\n            require(pool.awaitTermination(10, TimeUnit.SECONDS), \"executor termination\");\n        }\n        check(true, \"64 same-version competitions have one matched outcome and one stale 1/2 outcome\");\n        check(true, \"stale batch publishes no prefix and winner snapshot is coherent\");\n        check(true, \"explicit reread and recomputation restores intended count 3 at version 3\");\n        check(pool.isTerminated(), \"competing-intention executor terminated\");\n    }",
+    "te": "Use bounded worker coordination across 64 competitions. Require one winner, one stale result, no partial publication, and a fresh calculation that reaches count 3.",
+    "qs": [
+      [
+        1079,
+        "Optimistic concurrency checks at publication that the version observed earlier still matches; if not, it reports a conflict. Pessimistic locking holds a lock across the protected read and decision, preventing conflicting changes until release. ATSJ uses an optimistic caller token plus an intrinsic monitor during the actual conditional commit, not a database lock or transaction across caller decisions."
+      ],
+      [
+        1085,
+        "Optimistic concurrency checks at publication that the version observed earlier still matches; if not, it reports a conflict. Pessimistic locking holds a lock across the protected read and decision, preventing conflicting changes until release. ATSJ uses an optimistic caller token plus an intrinsic monitor during the actual conditional commit, not a database lock or transaction across caller decisions."
+      ],
+      [
+        1086,
+        "Two users read count 1 and each plans to increment it to 2. Unconditional writes both succeed, but the final count is 2, not 3. With the expected-version check only one conditional request succeeds, the other sees a stale token. Reread count 2, recompute and submit with the new version to reach count 3. Do not blindly resubmit stale commands."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1189,
+    "day": 62,
+    "screen": "IntelliJ IDEA / VersionedBatchSurveyStoreTest.java",
+    "questions": [
+      {
+        "id": 1079,
+        "code": "Q1079",
+        "question": "What is Optimistic Locking and Pessimistic Locking?",
+        "answer": "Optimistic concurrency checks at publication that the version observed earlier still matches; if not, it reports a conflict. Pessimistic locking holds a lock across the protected read and decision, preventing conflicting changes until release. ATSJ uses an optimistic caller token plus an intrinsic monitor during the actual conditional commit, not a database lock or transaction across caller decisions.",
+        "day": 62,
+        "step": 1189,
+        "action": "D062-A12",
+        "status": "introduced",
+        "evidence": "career/day-062/VERIFICATION.md"
+      },
+      {
+        "id": 1085,
+        "code": "Q1085",
+        "question": "Do you know the difference between optimistic and pessimistic locking?",
+        "answer": "Optimistic concurrency checks at publication that the version observed earlier still matches; if not, it reports a conflict. Pessimistic locking holds a lock across the protected read and decision, preventing conflicting changes until release. ATSJ uses an optimistic caller token plus an intrinsic monitor during the actual conditional commit, not a database lock or transaction across caller decisions.",
+        "day": 62,
+        "step": 1189,
+        "action": "D062-A12",
+        "status": "introduced",
+        "evidence": "career/day-062/VERIFICATION.md"
+      },
+      {
+        "id": 1086,
+        "code": "Q1086",
+        "question": "Can you provide a real-world scenario where optimistic locking might fail?",
+        "answer": "Two users read count 1 and each plans to increment it to 2. Unconditional writes both succeed, but the final count is 2, not 3. With the expected-version check only one conditional request succeeds, the other sees a stale token. Reread count 2, recompute and submit with the new version to reach count 3. Do not blindly resubmit stale commands.",
+        "day": 62,
+        "step": 1189,
+        "action": "D062-A12",
+        "status": "introduced",
+        "evidence": "career/day-062/VERIFICATION.md"
+      }
+    ]
+  },
+  "D062-A13": {
+    "time": "13:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned snapshots",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "title": "Exercise coherent version and payload reads during paired writes",
+    "body": "    private static void coherentVersionedReaders() throws Exception {\n        var store = new BatchSurveyStore();\n        store.apply(List.of(insert(\"A\", 1), insert(\"B\", 1)));\n        var pool = Executors.newFixedThreadPool(2);\n        var firstCommit = new CountDownLatch(1);\n        var firstRead = new CountDownLatch(1);\n        try {\n            var writer = pool.submit(() -> {\n                for (int count = 2; count <= 257; count++) {\n                    require(store.apply(List.of(replace(\"A\", count), replace(\"B\", count)))\n                            .equals(new Applied(0, 2, 2)), \"paired write\");\n                    if (count == 2) {\n                        firstCommit.countDown();\n                        require(firstRead.await(10, TimeUnit.SECONDS), \"reader handshake timeout\");\n                    }\n                }\n                return 256;\n            });\n            var reader = pool.submit(() -> {\n                require(firstCommit.await(10, TimeUnit.SECONDS), \"first commit timeout\");\n                require(store.versionedSnapshot().version() == 2, \"observe first committed generation\");\n                firstRead.countDown();\n                for (int n = 0; n < 512; n++) {\n                    var snap = store.versionedSnapshot();\n                    require(snap.surveys().size() == 2\n                            && snap.surveys().get(0).getId().equals(\"A\") && snap.surveys().get(1).getId().equals(\"B\")\n                            && snap.surveys().stream().allMatch(v -> v.getCount() == snap.version()),\n                            \"version and both payloads must be from one committed generation\");\n                }\n                return 512;\n            });\n            try {\n                check(writer.get(10, TimeUnit.SECONDS) == 256 && reader.get(10, TimeUnit.SECONDS) == 512,\n                        \"256 paired commits and 512 coherent version/payload reader snapshots\");\n            } finally {\n                if (!writer.isDone()) writer.cancel(true);\n                if (!reader.isDone()) reader.cancel(true);\n            }\n        } finally {\n            pool.shutdownNow();\n            require(pool.awaitTermination(10, TimeUnit.SECONDS), \"reader executor termination\");\n        }\n        check(store.versionedSnapshot().equals(new VersionedSnapshot(257, List.of(survey(\"A\", 257), survey(\"B\", 257)))),\n                \"final version and paired values equal 257\");\n    }",
+    "te": "Observe 256 paired commits and 512 reader snapshots. Assert both values match their generation and the retained snapshot remains unchanged.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1190,
+    "day": 62,
+    "screen": "IntelliJ IDEA / VersionedBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D062-A14": {
+    "time": "14:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "title": "Test checked overflow at Long.MAX_VALUE before mutation",
+    "body": "    private static void overflowBoundary() throws Exception {\n        var store = new BatchSurveyStore();\n        store.register(survey(\"A\", 1));\n        // Isolated non-concurrent test fixture only: simulate an infeasible number of prior writes.\n        var field = BatchSurveyStore.class.getDeclaredField(\"version\");\n        field.setAccessible(true);\n        field.setLong(store, Long.MAX_VALUE);\n        var before = store.versionedSnapshot();\n        try { store.register(survey(\"B\", 2)); throw new AssertionError(\"version wrapped\"); }\n        catch (ArithmeticException expected) { check(store.versionedSnapshot().equals(before), \"legacy insert overflow fails before mutation\"); }\n        try { store.update(survey(\"A\", 2)); throw new AssertionError(\"version wrapped\"); }\n        catch (ArithmeticException expected) { check(store.versionedSnapshot().equals(before), \"legacy update overflow fails before mutation\"); }\n        try { store.applyIfVersion(Long.MAX_VALUE, List.of(replace(\"A\", 2), insert(\"B\", 2))); throw new AssertionError(\"version wrapped\"); }\n        catch (ArithmeticException expected) { check(store.versionedSnapshot().equals(before), \"batch overflow fails before publication\"); }\n        check(store.applyIfVersion(Long.MAX_VALUE, List.of()).equals(new VersionMatched(new Applied(0, 0, 1), Long.MAX_VALUE))\n                && !store.register(survey(\"A\", 1)) && !store.update(survey(\"MISSING\", 2))\n                && store.versionedSnapshot().equals(before), \"no-op and rejected legacy operations still work at max version\");\n    }",
+    "te": "An isolated test sets the private generation to its maximum. Accepted operations must fail before changing state; rejected and empty operations remain safe.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1191,
+    "day": 62,
+    "screen": "IntelliJ IDEA / VersionedBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D062-A15": {
+    "time": "14:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Versioned regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java",
+    "title": "Verify the optional capability through the public application ports",
+    "body": "    private static void portCompatibility() throws Exception {\n        var store = new BatchSurveyStore();\n        VersionedSurveyBatchPort port = new LocalSurveyBatchAdapter(store);\n        SurveyBatchWritePort legacy = port;\n        var a = new SurveyBatchWritePort.Change(SurveyBatchWritePort.Operation.INSERT, survey(\"A\", 1));\n        var replacement = new SurveyBatchWritePort.Change(SurveyBatchWritePort.Operation.REPLACE, survey(\"A\", 2));\n        check(legacy.submit(List.of(a)).equals(new SurveyBatchWritePort.Applied(1, 0, 1)), \"legacy application port remains compatible\");\n        var snapshot = port.versionedSnapshot();\n        check(snapshot.equals(new VersionedSurveyBatchPort.VersionedSnapshot(1, List.of(survey(\"A\", 1)))),\n                \"application-owned coherent versioned snapshot\");\n        check(port.submitIfVersion(snapshot.version(), List.of(replacement))\n                .equals(new VersionedSurveyBatchPort.VersionMatched(new SurveyBatchWritePort.Applied(0, 1, 1), 2)),\n                \"adapter translates matched outcome without concrete store types\");\n        check(port.submitIfVersion(snapshot.version(), List.of(replacement)).equals(new VersionedSurveyBatchPort.StaleVersion(1, 2)),\n                \"adapter translates stale expected/actual outcome\");\n        check(port.submitIfVersion(2, List.of(a)).equals(new VersionedSurveyBatchPort.VersionMatched(\n                new SurveyBatchWritePort.Rejected(0, \"A\", SurveyBatchWritePort.Reason.ALREADY_REGISTERED), 2)),\n                \"adapter preserves matched business rejection and version\");\n        check(snapshot.surveys().getFirst().getCount() == 1 && port.versionedSnapshot().surveys().getFirst().getCount() == 2,\n                \"port prior snapshot remains unchanged\");\n    }",
+    "te": "Check legacy compatibility, coherent snapshots, translated stale and matched outcomes, and exact business rejection.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1192,
+    "day": 62,
+    "screen": "IntelliJ IDEA / VersionedBatchSurveyStoreTest.java",
+    "questions": []
+  },
+  "D062-A16": {
+    "time": "14:50",
+    "app": "Bash",
+    "domain": "Versioned regression",
+    "path": "career/day-062/evidence/fixed.log",
+    "title": "Execute corrected focused regression and close the stale-intent defect",
+    "body": "Focused strict compilation: exit 0\nPASS empty registry starts at version 0\nPASS legacy register advances version once\nPASS duplicate insert and absent update do not advance version\nPASS accepted equal replacement advances write-event generation\nPASS mixed nonempty batch advances generation once, not per command\nPASS mixed batch preserves insertion order\nPASS late typed rejection publishes neither prefix nor version\nPASS unconditional empty batch leaves generation unchanged\nPASS retained snapshot preserves prior generation and values\nPASS snapshot values are unmodifiable\nPASS record constructor defensively owns caller list\nPASS negative expected version rejected\nPASS null conditional commands rejected\nPASS legacy insert invalidates the older conditional token\nPASS legacy update invalidates the older conditional token\nPASS unconditional batch invalidates the older conditional token\nPASS stale version wins over contained command validation\nPASS stale empty batch also rejects\nPASS matched empty batch returns same version\nPASS matched malformed command preserves exact rejection and version\nPASS matched missing replacement remains a business rejection\nPASS matched mixed batch publishes one new generation\nPASS version and committed ordered values agree\nPASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\nPASS stale batch publishes no prefix and winner snapshot is coherent\nPASS explicit reread and recomputation restores intended count 3 at version 3\nPASS competing-intention executor terminated\nPASS 256 paired commits and 512 coherent version/payload reader snapshots\nPASS final version and paired values equal 257\nPASS legacy insert overflow fails before mutation\nPASS legacy update overflow fails before mutation\nPASS batch overflow fails before publication\nPASS no-op and rejected legacy operations still work at max version\nPASS legacy application port remains compatible\nPASS application-owned coherent versioned snapshot\nPASS adapter translates matched outcome without concrete store types\nPASS adapter translates stale expected/actual outcome\nPASS adapter preserves matched business rejection and version\nPASS port prior snapshot remains unchanged\n39 checks passed",
+    "te": "All 39 named checks pass. Same-version competition rejects the loser; a new snapshot and recomputation safely reaches count 3 at version 3.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-062/setup/focused-regression.sh fixed (corrected source)\nFocused strict compilation: exit 0\nPASS empty registry starts at version 0\nPASS legacy register advances version once\nPASS duplicate insert and absent update do not advance version\nPASS accepted equal replacement advances write-event generation\nPASS mixed nonempty batch advances generation once, not per command\nPASS mixed batch preserves insertion order\nPASS late typed rejection publishes neither prefix nor version\nPASS unconditional empty batch leaves generation unchanged\nPASS retained snapshot preserves prior generation and values\nPASS snapshot values are unmodifiable\nPASS record constructor defensively owns caller list\nPASS negative expected version rejected\nPASS null conditional commands rejected\nPASS legacy insert invalidates the older conditional token\nPASS legacy update invalidates the older conditional token\nPASS unconditional batch invalidates the older conditional token\nPASS stale version wins over contained command validation\nPASS stale empty batch also rejects\nPASS matched empty batch returns same version\nPASS matched malformed command preserves exact rejection and version\nPASS matched missing replacement remains a business rejection\nPASS matched mixed batch publishes one new generation\nPASS version and committed ordered values agree\nPASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\nPASS stale batch publishes no prefix and winner snapshot is coherent\nPASS explicit reread and recomputation restores intended count 3 at version 3\nPASS competing-intention executor terminated\nPASS 256 paired commits and 512 coherent version/payload reader snapshots\nPASS final version and paired values equal 257\nPASS legacy insert overflow fails before mutation\nPASS legacy update overflow fails before mutation\nPASS batch overflow fails before publication\nPASS no-op and rejected legacy operations still work at max version\nPASS legacy application port remains compatible\nPASS application-owned coherent versioned snapshot\nPASS adapter translates matched outcome without concrete store types\nPASS adapter translates stale expected/actual outcome\nPASS adapter preserves matched business rejection and version\nPASS port prior snapshot remains unchanged\n39 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 1193,
+    "day": 62,
+    "screen": "Bash / fixed.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-062/setup/focused-regression.sh fixed (corrected source)",
+        "output": "Focused strict compilation: exit 0\nPASS empty registry starts at version 0\nPASS legacy register advances version once\nPASS duplicate insert and absent update do not advance version\nPASS accepted equal replacement advances write-event generation\nPASS mixed nonempty batch advances generation once, not per command\nPASS mixed batch preserves insertion order\nPASS late typed rejection publishes neither prefix nor version\nPASS unconditional empty batch leaves generation unchanged\nPASS retained snapshot preserves prior generation and values\nPASS snapshot values are unmodifiable\nPASS record constructor defensively owns caller list\nPASS negative expected version rejected\nPASS null conditional commands rejected\nPASS legacy insert invalidates the older conditional token\nPASS legacy update invalidates the older conditional token\nPASS unconditional batch invalidates the older conditional token\nPASS stale version wins over contained command validation\nPASS stale empty batch also rejects\nPASS matched empty batch returns same version\nPASS matched malformed command preserves exact rejection and version\nPASS matched missing replacement remains a business rejection\nPASS matched mixed batch publishes one new generation\nPASS version and committed ordered values agree\nPASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\nPASS stale batch publishes no prefix and winner snapshot is coherent\nPASS explicit reread and recomputation restores intended count 3 at version 3\nPASS competing-intention executor terminated\nPASS 256 paired commits and 512 coherent version/payload reader snapshots\nPASS final version and paired values equal 257\nPASS legacy insert overflow fails before mutation\nPASS legacy update overflow fails before mutation\nPASS batch overflow fails before publication\nPASS no-op and rejected legacy operations still work at max version\nPASS legacy application port remains compatible\nPASS application-owned coherent versioned snapshot\nPASS adapter translates matched outcome without concrete store types\nPASS adapter translates stale expected/actual outcome\nPASS adapter preserves matched business rejection and version\nPASS port prior snapshot remains unchanged\n39 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A17": {
+    "time": "15:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Build automation",
+    "path": "career/day-062/regression-registration.patch",
+    "title": "Register the new test main in Make and Maven bridge",
+    "body": "diff --git a/career/project/Makefile b/career/project/Makefile\nindex 3081b9a..33e031b 100644\n--- a/career/project/Makefile\n+++ b/career/project/Makefile\n@@ -183,3 +183,6 @@ list-historical-tests:\n \n # Day 061 — bounded competing writers and consistent immutable snapshots.\n PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest\n+\n+# Day 062 — versioned snapshots and conditional publication regressions.\n+PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest\ndiff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt\nindex fdb0ed9..0d0017c 100644\n--- a/career/project/packaged/regression-mains.txt\n+++ b/career/project/packaged/regression-mains.txt\n@@ -44,3 +44,4 @@ com.atsj.survey.service.BatchSurveyStoreTest\n com.atsj.survey.service.SurveyBatchIntakeTest\n com.atsj.survey.service.ParallelManifestIntakeTest\n com.atsj.survey.service.ConcurrentBatchSurveyStoreTest\n+com.atsj.survey.service.VersionedBatchSurveyStoreTest",
+    "te": "The two test inventories must both include the new regression; otherwise one build could miss the version boundary.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1194,
+    "day": 62,
+    "screen": "IntelliJ IDEA / regression-registration.patch",
+    "questions": []
+  },
+  "D062-A18": {
+    "time": "15:20",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-062/evidence/parity.log",
+    "title": "Verify registry parity",
+    "body": "Packaged regression registry parity: 47 entry points\nHistorical Make entry points: 8",
+    "te": "47 packaged regression mains and eight historical Make entries agree with the established inventory.",
+    "qs": [],
+    "result": "[Verified reference]\nsh packaged/verify-registry.sh\nPackaged regression registry parity: 47 entry points\nHistorical Make entry points: 8\nExit code: 0",
+    "verified": true,
+    "step": 1195,
+    "day": 62,
+    "screen": "Bash / parity.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh packaged/verify-registry.sh",
+        "output": "Packaged regression registry parity: 47 entry points\nHistorical Make entry points: 8",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A19": {
+    "time": "15:30",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-062/evidence/local-strict-summary.log",
+    "title": "Run complete strict local regression and independent JUnit",
+    "body": "Compiling 126 packaged production sources\nCompiling 47 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=55; assertion-reporting mains=54; checks=1813\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1267 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        49 tests found           ]\n[         0 tests skipped         ]\n[        49 tests started         ]\n[         0 tests aborted         ]\n[        49 tests successful      ]\n[         0 tests failed          ]",
+    "te": "55 Make mains produce 1,813 named checks; all 49 JUnit cases pass. The local compiler fallback uses source/target 21 rather than release metadata.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\nCompiling 126 packaged production sources\nCompiling 47 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=55; assertion-reporting mains=54; checks=1813\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1267 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        49 tests found           ]\n[         0 tests skipped         ]\n[        49 tests started         ]\n[         0 tests aborted         ]\n[        49 tests successful      ]\n[         0 tests failed          ]\nExit code: 0",
+    "verified": true,
+    "step": 1196,
+    "day": 62,
+    "screen": "Bash / local-strict-summary.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar",
+        "output": "Compiling 126 packaged production sources\nCompiling 47 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=55; assertion-reporting mains=54; checks=1813\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[Selected JUnit summary; full assertion trace in local-strict.log]\nTest run finished after 1267 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        49 tests found           ]\n[         0 tests skipped         ]\n[        49 tests started         ]\n[         0 tests aborted         ]\n[        49 tests successful      ]\n[         0 tests failed          ]",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A20": {
+    "time": "15:45",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-062/evidence/make-archive.log",
+    "title": "Inspect exact Make archive and execute the real CLI",
+    "body": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 229\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+    "te": "The archive contains exactly 229 production classes; actual CLI reports 11 attempts, four accepted and seven rejected.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/verify-make-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 229\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1197,
+    "day": 62,
+    "screen": "Bash / make-archive.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/verify-make-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 229\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A21": {
+    "time": "16:00",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-062/evidence/ci-build.log",
+    "title": "Confirm hosted full JDK and pinned Maven verification",
+    "body": "2026-12-17T21:28:34.2413711Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:34.2415911Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1430795Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:35.1431549Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1472807Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:28:35.2068399Z Packaged regression registry parity: 47 entry points\n2026-12-17T21:28:35.2105314Z Historical Make entry points: 8\n2026-12-17T21:28:35.2134363Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:28:35.2240585Z Compiling 126 packaged production sources\n2026-12-17T21:28:37.6774442Z Compiling 47 packaged test sources\n2026-12-17T21:28:39.7170151Z Compiling 45 historical sources\n2026-12-17T21:28:42.1863861Z 39 checks passed\n2026-12-17T21:28:44.2418489Z 39 checks passed\n2026-12-17T21:28:44.6889713Z 39 checks passed\n2026-12-17T21:28:44.9265549Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:44.9266624Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:44.9267530Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:44.9301562Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:44.9302331Z PASS final version and paired values equal 257\n2026-12-17T21:28:44.9650187Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:44.9650804Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:44.9651260Z PASS batch overflow fails before publication\n2026-12-17T21:28:44.9826753Z 39 checks passed\n2026-12-17T21:28:45.2631537Z All configured test entry points completed successfully.\n2026-12-17T21:28:45.4138355Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:28:45.4167909Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:28:46.7972976Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:48.3793481Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:50.1752691Z 39 checks passed\n2026-12-17T21:28:50.5033817Z 39 checks passed\n2026-12-17T21:28:50.5534892Z 39 checks passed\n2026-12-17T21:28:50.6059340Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:50.6059946Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:50.6060544Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:50.6061647Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:50.6062185Z PASS final version and paired values equal 257\n2026-12-17T21:28:50.6062623Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:50.6063086Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:50.6063528Z PASS batch overflow fails before publication\n2026-12-17T21:28:50.6074988Z 39 checks passed\n2026-12-17T21:28:50.6505848Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:50.6525371Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:50.6652788Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:50.9735947Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:51.0309712Z Exact Maven production class set: 229\n2026-12-17T21:28:51.0310161Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:28:51.0310485Z Executable manifest Main-Class verified\n2026-12-17T21:28:51.0889966Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:28:51.0935727Z Registry size=4 Total images=37",
+    "te": "Hosted full JDK 21 strict Make and Maven clean verify pass 49 JUnit cases, exact archive and actual CLI validation.",
+    "qs": [],
+    "result": "[Verified reference]\nGitHub Actions job 154686513034: strict Make, pinned Maven clean verify and archive CLI (selected actual lines)\n2026-12-17T21:28:34.2413711Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:34.2415911Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1430795Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:35.1431549Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1472807Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:28:35.2068399Z Packaged regression registry parity: 47 entry points\n2026-12-17T21:28:35.2105314Z Historical Make entry points: 8\n2026-12-17T21:28:35.2134363Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:28:35.2240585Z Compiling 126 packaged production sources\n2026-12-17T21:28:37.6774442Z Compiling 47 packaged test sources\n2026-12-17T21:28:39.7170151Z Compiling 45 historical sources\n2026-12-17T21:28:42.1863861Z 39 checks passed\n2026-12-17T21:28:44.2418489Z 39 checks passed\n2026-12-17T21:28:44.6889713Z 39 checks passed\n2026-12-17T21:28:44.9265549Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:44.9266624Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:44.9267530Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:44.9301562Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:44.9302331Z PASS final version and paired values equal 257\n2026-12-17T21:28:44.9650187Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:44.9650804Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:44.9651260Z PASS batch overflow fails before publication\n2026-12-17T21:28:44.9826753Z 39 checks passed\n2026-12-17T21:28:45.2631537Z All configured test entry points completed successfully.\n2026-12-17T21:28:45.4138355Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:28:45.4167909Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:28:46.7972976Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:48.3793481Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:50.1752691Z 39 checks passed\n2026-12-17T21:28:50.5033817Z 39 checks passed\n2026-12-17T21:28:50.5534892Z 39 checks passed\n2026-12-17T21:28:50.6059340Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:50.6059946Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:50.6060544Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:50.6061647Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:50.6062185Z PASS final version and paired values equal 257\n2026-12-17T21:28:50.6062623Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:50.6063086Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:50.6063528Z PASS batch overflow fails before publication\n2026-12-17T21:28:50.6074988Z 39 checks passed\n2026-12-17T21:28:50.6505848Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:50.6525371Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:50.6652788Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:50.9735947Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:51.0309712Z Exact Maven production class set: 229\n2026-12-17T21:28:51.0310161Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:28:51.0310485Z Executable manifest Main-Class verified\n2026-12-17T21:28:51.0889966Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:28:51.0935727Z Registry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1198,
+    "day": 62,
+    "screen": "Bash / ci-build.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154686513034: strict Make, pinned Maven clean verify and archive CLI (selected actual lines)",
+        "output": "2026-12-17T21:28:34.2413711Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:34.2415911Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1430795Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:28:35.1431549Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:28:35.1472807Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:28:35.2068399Z Packaged regression registry parity: 47 entry points\n2026-12-17T21:28:35.2105314Z Historical Make entry points: 8\n2026-12-17T21:28:35.2134363Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:28:35.2240585Z Compiling 126 packaged production sources\n2026-12-17T21:28:37.6774442Z Compiling 47 packaged test sources\n2026-12-17T21:28:39.7170151Z Compiling 45 historical sources\n2026-12-17T21:28:42.1863861Z 39 checks passed\n2026-12-17T21:28:44.2418489Z 39 checks passed\n2026-12-17T21:28:44.6889713Z 39 checks passed\n2026-12-17T21:28:44.9265549Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:44.9266624Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:44.9267530Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:44.9301562Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:44.9302331Z PASS final version and paired values equal 257\n2026-12-17T21:28:44.9650187Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:44.9650804Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:44.9651260Z PASS batch overflow fails before publication\n2026-12-17T21:28:44.9826753Z 39 checks passed\n2026-12-17T21:28:45.2631537Z All configured test entry points completed successfully.\n2026-12-17T21:28:45.4138355Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:28:45.4167909Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:28:46.7972976Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:48.3793481Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:50.1752691Z 39 checks passed\n2026-12-17T21:28:50.5033817Z 39 checks passed\n2026-12-17T21:28:50.5534892Z 39 checks passed\n2026-12-17T21:28:50.6059340Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:50.6059946Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:50.6060544Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:50.6061647Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:50.6062185Z PASS final version and paired values equal 257\n2026-12-17T21:28:50.6062623Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:50.6063086Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:50.6063528Z PASS batch overflow fails before publication\n2026-12-17T21:28:50.6074988Z 39 checks passed\n2026-12-17T21:28:50.6505848Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:50.6525371Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:50.6652788Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:50.9735947Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:51.0309712Z Exact Maven production class set: 229\n2026-12-17T21:28:51.0310161Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:28:51.0310485Z Executable manifest Main-Class verified\n2026-12-17T21:28:51.0889966Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:28:51.0935727Z Registry size=4 Total images=37",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A22": {
+    "time": "16:15",
+    "app": "Bash",
+    "domain": "Build reproducibility",
+    "path": "career/day-062/evidence/ci-repeat.log",
+    "title": "Confirm offline rebuild and byte-identical artifact",
+    "body": "2026-12-17T21:28:51.1092642Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:28:52.3322304Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:53.8905000Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:55.7397188Z 39 checks passed\n2026-12-17T21:28:56.0555448Z 39 checks passed\n2026-12-17T21:28:56.1247523Z 39 checks passed\n2026-12-17T21:28:56.1866296Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:56.1867021Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:56.1867672Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:56.1868819Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:56.1869396Z PASS final version and paired values equal 257\n2026-12-17T21:28:56.1869868Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:56.1870386Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:56.1870849Z PASS batch overflow fails before publication\n2026-12-17T21:28:56.1875328Z 39 checks passed\n2026-12-17T21:28:56.2125877Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.714 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:56.2156238Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:56.2311621Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:56.4605682Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:56.4923592Z First build SHA-256:  05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4924131Z Second build SHA-256: 05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4930678Z Byte-identical archives from two clean builds (same toolchain)",
+    "te": "The clean offline repeat passes 49 tests and produces the same SHA-256 and bytes under the observed toolchain.",
+    "qs": [],
+    "result": "[Verified reference]\nGitHub Actions job 154686513034: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected actual lines)\n2026-12-17T21:28:51.1092642Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:28:52.3322304Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:53.8905000Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:55.7397188Z 39 checks passed\n2026-12-17T21:28:56.0555448Z 39 checks passed\n2026-12-17T21:28:56.1247523Z 39 checks passed\n2026-12-17T21:28:56.1866296Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:56.1867021Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:56.1867672Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:56.1868819Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:56.1869396Z PASS final version and paired values equal 257\n2026-12-17T21:28:56.1869868Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:56.1870386Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:56.1870849Z PASS batch overflow fails before publication\n2026-12-17T21:28:56.1875328Z 39 checks passed\n2026-12-17T21:28:56.2125877Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.714 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:56.2156238Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:56.2311621Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:56.4605682Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:56.4923592Z First build SHA-256:  05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4924131Z Second build SHA-256: 05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4930678Z Byte-identical archives from two clean builds (same toolchain)\nExit code: 0",
+    "verified": true,
+    "step": 1199,
+    "day": 62,
+    "screen": "Bash / ci-repeat.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154686513034: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected actual lines)",
+        "output": "2026-12-17T21:28:51.1092642Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:28:52.3322304Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes\n2026-12-17T21:28:53.8905000Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:28:55.7397188Z 39 checks passed\n2026-12-17T21:28:56.0555448Z 39 checks passed\n2026-12-17T21:28:56.1247523Z 39 checks passed\n2026-12-17T21:28:56.1866296Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome\n2026-12-17T21:28:56.1867021Z PASS stale batch publishes no prefix and winner snapshot is coherent\n2026-12-17T21:28:56.1867672Z PASS explicit reread and recomputation restores intended count 3 at version 3\n2026-12-17T21:28:56.1868819Z PASS 256 paired commits and 512 coherent version/payload reader snapshots\n2026-12-17T21:28:56.1869396Z PASS final version and paired values equal 257\n2026-12-17T21:28:56.1869868Z PASS legacy insert overflow fails before mutation\n2026-12-17T21:28:56.1870386Z PASS legacy update overflow fails before mutation\n2026-12-17T21:28:56.1870849Z PASS batch overflow fails before publication\n2026-12-17T21:28:56.1875328Z 39 checks passed\n2026-12-17T21:28:56.2125877Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.714 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:28:56.2156238Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:28:56.2311621Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:28:56.4605682Z [INFO] BUILD SUCCESS\n2026-12-17T21:28:56.4923592Z First build SHA-256:  05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4924131Z Second build SHA-256: 05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6\n2026-12-17T21:28:56.4930678Z Byte-identical archives from two clean builds (same toolchain)",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven 3.9.9",
+        "verified": true
+      }
+    ]
+  },
+  "D062-A23": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Versioned publication",
+    "path": "career/day-062/05-acceptance.md",
+    "title": "Reconcile acceptance, compatibility and local-store scope",
+    "body": "# Day 062 acceptance\n\n| Gate | Result | Evidence |\n|---|---|---|\n| Stale intent reproduced | Verified negative baseline, count 2 rather than 3 | [Actual output](evidence/stale-before.log) |\n| Version contract | Accepted writes advance once; no-op and rejection unchanged; checked overflow before mutation | [39 focused checks](evidence/fixed.log) |\n| Conditional publication | One winner, one stale 1/2 result in 64 competitions; zero stale prefix; explicit reread reaches count 3 | [Focused checks](evidence/fixed.log) |\n| Snapshot coherence | 256 paired commits and 512 reader snapshots; retained snapshot immutable | [Focused checks](evidence/fixed.log) |\n| Application boundary | Optional app-owned port, old write port unchanged; translated outcomes | [Focused checks](evidence/fixed.log) |\n| Builds | 55 Make mains, 1,813 named checks; 49 hosted JUnit cases; exact 229 production classes | [Hosted build](evidence/ci-build.log) |\n| Reproducibility | First and second clean builds byte-identical | [Hosted repeat](evidence/ci-repeat.log) |\n\nM08–M11 reinforced; no additional milestone is claimed. One in-process instance and lifetime only, not durable, cross-node or database isolation. Concurrent testing does not prove every possible schedule. Explicitly refresh and recompute stale intentions rather than automatically retry. Learner mastery not measured.",
+    "te": "M08 through M11 remain verified. The new protection applies only to a single in-process store lifetime; separate processes or databases require their own concurrency contract.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1200,
+    "day": 62,
+    "screen": "Workspace / 05-acceptance.md",
+    "questions": []
+  },
+  "D062-A24": {
+    "time": "16:45",
+    "app": "Workspace",
+    "domain": "Versioned regression",
+    "path": "career/day-062/03-practice.md",
+    "title": "Practice stale conflict and explicit reread reasoning",
+    "body": "# Independent practice\n\n1. Run the baseline fixture from career/project with the Day 61 code (or today's unchanged unconditional API): sh ../day-062/setup/focused-regression.sh baseline. Explain why both legal operations return Applied yet a logical increment is missing.\n2. Run the fixed focused test. Predict the exact matched and stale outcomes of two callers observing version 1; verify the losing prefix is absent. Reread and recompute, rather than resubmitting the old command with a new token.\n3. Extend the fixture in a disposable branch: a user reads version 4, an unrelated accepted update advances to 5, then the original caller tries to submit. Explain why the global token intentionally rejects the intention.\n4. Explain why generation and values must be captured under one monitor, why a rejected/empty batch cannot advance the token, and why overflow is checked before mutation.\n5. Exercise the optional application-owned versioned port without accessing concrete store types. Run the independent build gates and record actual responses before self-assessing mastery.",
+    "te": "Run the negative and corrected fixtures independently, explain the generation policy and plan a safe recomputation rather than blindly retrying a stale intent.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1201,
+    "day": 62,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D062-A25": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Versioned publication",
+    "path": "career/day-062/04-handover.md",
+    "title": "Hand over conditional publication for bounded parallel intake",
+    "body": "# Day 062 handover\n\nThe in-process registry has one coherent monotonically advancing generation, atomic conditional publication with typed stale conflicts and a compatible optional application-owned port. All write paths invalidate older intentions; rejected/no-op operations do not. Existing unconditional contracts remain intentionally unconditional. Token scope is one store lifetime, with no durable or cross-process guarantee.\n\nDay 63: integrate conditional publication into bounded parallel manifest intake. Reuse the existing parser, bounded worker validation, cancellation and input-order reconciliation. Expose an explicit expected-version import path using the application-owned conditional port; no worker may publish. Demonstrate a competing commit during parsing, stale result with zero partial writes, physical-line validation preservation, header-only policy and backward-compatible unconditional import. Do not automatically retry stale input without a new caller decision.",
+    "te": "Next integrate the optional capability into parallel manifest intake. Preserve ordered validation and forbid worker publication.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1202,
+    "day": 62,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

@@ -1,0 +1,22 @@
+2026-12-17T21:28:51.1092642Z ##[group]Run sh tooling/verify-reproducible.sh "$(command -v mvn)"
+2026-12-17T21:28:52.3322304Z [INFO] Compiling 126 source files with javac [debug release 21] to target/classes
+2026-12-17T21:28:53.8905000Z [INFO] Compiling 49 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:28:55.7397188Z 39 checks passed
+2026-12-17T21:28:56.0555448Z 39 checks passed
+2026-12-17T21:28:56.1247523Z 39 checks passed
+2026-12-17T21:28:56.1866296Z PASS 64 same-version competitions have one matched outcome and one stale 1/2 outcome
+2026-12-17T21:28:56.1867021Z PASS stale batch publishes no prefix and winner snapshot is coherent
+2026-12-17T21:28:56.1867672Z PASS explicit reread and recomputation restores intended count 3 at version 3
+2026-12-17T21:28:56.1868819Z PASS 256 paired commits and 512 coherent version/payload reader snapshots
+2026-12-17T21:28:56.1869396Z PASS final version and paired values equal 257
+2026-12-17T21:28:56.1869868Z PASS legacy insert overflow fails before mutation
+2026-12-17T21:28:56.1870386Z PASS legacy update overflow fails before mutation
+2026-12-17T21:28:56.1870849Z PASS batch overflow fails before publication
+2026-12-17T21:28:56.1875328Z 39 checks passed
+2026-12-17T21:28:56.2125877Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.714 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:28:56.2156238Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:28:56.2311621Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:28:56.4605682Z [INFO] BUILD SUCCESS
+2026-12-17T21:28:56.4923592Z First build SHA-256:  05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6
+2026-12-17T21:28:56.4924131Z Second build SHA-256: 05c3389fbe72b5ebdce12bf3656285ec18bdeb349b240b58fa7f4dea9d8c10b6
+2026-12-17T21:28:56.4930678Z Byte-identical archives from two clean builds (same toolchain)

@@ -743,5 +743,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 62,
+    "title": "Versioned snapshots and conditional batch publication",
+    "start": 1178,
+    "end": 1202,
+    "actions": 25,
+    "questions": 5,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

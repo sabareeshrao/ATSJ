@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-061",
+  "revision": "atsj-career-062",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -275,7 +275,10 @@ window.DEEPRESEARCH_DATA={
     "Build reproducibility": "#c7b5dc",
     "Concurrent registry": "#a5c6eb",
     "Concurrency regression": "#f0b88d",
-    "Snapshot consistency": "#8ecfb9"
+    "Snapshot consistency": "#8ecfb9",
+    "Versioned publication": "#a5c6eb",
+    "Versioned regression": "#f0b88d",
+    "Versioned snapshots": "#8ecfb9"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -552,7 +555,10 @@ window.DEEPRESEARCH_DATA={
     "Build reproducibility": "Repeated clean archive byte identity",
     "Concurrent registry": "Shared private monitor and ordered publication",
     "Concurrency regression": "Bounded races and observable invariants",
-    "Snapshot consistency": "Committed generation and independent snapshot ownership"
+    "Snapshot consistency": "Committed generation and independent snapshot ownership",
+    "Versioned publication": "Generation and atomic conditional publication",
+    "Versioned regression": "Stale-intent and boundary regressions",
+    "Versioned snapshots": "Immutable coherent generation and state"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -19007,6 +19013,389 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D061-A22"
         }
       ]
+    },
+    "career/day-062/01-contract.md": {
+      "primary": "Versioned publication",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Define stale-intention protection without breaking unconditional writes",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Define stale-intention protection without breaking unconditional writes",
+          "anchor": "Day 062 · 09:00",
+          "status": "Development action",
+          "lessonId": "D062-A01"
+        }
+      ]
+    },
+    "career/day-062/fixture/StaleIntentProbe.java": {
+      "primary": "Versioned regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Construct two read-modify-write intentions from the same count",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Construct two read-modify-write intentions from the same count",
+          "anchor": "Day 062 · 09:20",
+          "status": "Development action",
+          "lessonId": "D062-A02"
+        }
+      ]
+    },
+    "career/day-062/setup/focused-regression.sh": {
+      "primary": "Versioned regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Reproduce stale-intention acceptance against Day 61",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Reproduce stale-intention acceptance against Day 61",
+          "anchor": "Day 062 · 09:40",
+          "status": "Development action",
+          "lessonId": "D062-A03"
+        }
+      ]
+    },
+    "career/day-062/02-version-policy.md": {
+      "primary": "Versioned publication",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Agree store-wide generation and rejected/no-op policy",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Agree store-wide generation and rejected/no-op policy",
+          "anchor": "Day 062 · 10:00",
+          "status": "Development action",
+          "lessonId": "D062-A04"
+        }
+      ]
+    },
+    "career/day-062/versioned-store.patch": {
+      "primary": "Versioned publication",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 10,
+          "end": 27,
+          "name": "Introduce immutable snapshot and typed conditional results",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Introduce immutable snapshot and typed conditional results",
+          "anchor": "Day 062 · 10:20",
+          "status": "Development action",
+          "lessonId": "D062-A05"
+        },
+        {
+          "start": 29,
+          "end": 50,
+          "name": "Integrate checked generation into existing register and update",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Integrate checked generation into existing register and update",
+          "anchor": "Day 062 · 10:45",
+          "status": "Development action",
+          "lessonId": "D062-A06"
+        },
+        {
+          "start": 57,
+          "end": 71,
+          "name": "Capture coherent snapshots and guard conditional publication",
+          "domain": "Versioned snapshots",
+          "kind": "declaration",
+          "comment": "Capture coherent snapshots and guard conditional publication",
+          "anchor": "Day 062 · 11:10",
+          "status": "Development action",
+          "lessonId": "D062-A07"
+        },
+        {
+          "start": 76,
+          "end": 85,
+          "name": "Advance once at successful batch publication",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Advance once at successful batch publication",
+          "anchor": "Day 062 · 11:35",
+          "status": "Development action",
+          "lessonId": "D062-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java": {
+      "primary": "Versioned publication",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Define an optional application-owned versioned port",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Define an optional application-owned versioned port",
+          "anchor": "Day 062 · 12:00",
+          "status": "Development action",
+          "lessonId": "D062-A09"
+        }
+      ]
+    },
+    "career/day-062/versioned-adapter.patch": {
+      "primary": "Versioned publication",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 54,
+          "name": "Translate versioned snapshots and conditional outcomes in the local adapter",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Translate versioned snapshots and conditional outcomes in the local adapter",
+          "anchor": "Day 062 · 12:20",
+          "status": "Development action",
+          "lessonId": "D062-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java": {
+      "primary": "Versioned regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 30,
+          "end": 85,
+          "name": "Verify generation rules and stale-precondition precedence",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Verify generation rules and stale-precondition precedence",
+          "anchor": "Day 062 · 12:45",
+          "status": "Development action",
+          "lessonId": "D062-A11"
+        },
+        {
+          "start": 87,
+          "end": 140,
+          "name": "Race same-version callers and explicitly recompute rejected intention",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Race same-version callers and explicitly recompute rejected intention",
+          "anchor": "Day 062 · 13:15",
+          "status": "Development action",
+          "lessonId": "D062-A12"
+        },
+        {
+          "start": 142,
+          "end": 186,
+          "name": "Exercise coherent version and payload reads during paired writes",
+          "domain": "Versioned snapshots",
+          "kind": "declaration",
+          "comment": "Exercise coherent version and payload reads during paired writes",
+          "anchor": "Day 062 · 13:45",
+          "status": "Development action",
+          "lessonId": "D062-A13"
+        },
+        {
+          "start": 188,
+          "end": 205,
+          "name": "Test checked overflow at Long.MAX_VALUE before mutation",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Test checked overflow at Long.MAX_VALUE before mutation",
+          "anchor": "Day 062 · 14:10",
+          "status": "Development action",
+          "lessonId": "D062-A14"
+        },
+        {
+          "start": 207,
+          "end": 227,
+          "name": "Verify the optional capability through the public application ports",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Verify the optional capability through the public application ports",
+          "anchor": "Day 062 · 14:30",
+          "status": "Development action",
+          "lessonId": "D062-A15"
+        }
+      ]
+    },
+    "career/day-062/evidence/fixed.log": {
+      "primary": "Versioned regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Execute corrected focused regression and close the stale-intent defect",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Execute corrected focused regression and close the stale-intent defect",
+          "anchor": "Day 062 · 14:50",
+          "status": "Development action",
+          "lessonId": "D062-A16"
+        }
+      ]
+    },
+    "career/day-062/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Register the new test main in Make and Maven bridge",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Register the new test main in Make and Maven bridge",
+          "anchor": "Day 062 · 15:10",
+          "status": "Development action",
+          "lessonId": "D062-A17"
+        }
+      ]
+    },
+    "career/day-062/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify registry parity",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify registry parity",
+          "anchor": "Day 062 · 15:20",
+          "status": "Development action",
+          "lessonId": "D062-A18"
+        }
+      ]
+    },
+    "career/day-062/evidence/local-strict-summary.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Run complete strict local regression and independent JUnit",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Run complete strict local regression and independent JUnit",
+          "anchor": "Day 062 · 15:30",
+          "status": "Development action",
+          "lessonId": "D062-A19"
+        }
+      ]
+    },
+    "career/day-062/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Inspect exact Make archive and execute the real CLI",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Inspect exact Make archive and execute the real CLI",
+          "anchor": "Day 062 · 15:45",
+          "status": "Development action",
+          "lessonId": "D062-A20"
+        }
+      ]
+    },
+    "career/day-062/evidence/ci-build.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 49,
+          "name": "Confirm hosted full JDK and pinned Maven verification",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Confirm hosted full JDK and pinned Maven verification",
+          "anchor": "Day 062 · 16:00",
+          "status": "Development action",
+          "lessonId": "D062-A21"
+        }
+      ]
+    },
+    "career/day-062/evidence/ci-repeat.log": {
+      "primary": "Build reproducibility",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 22,
+          "name": "Confirm offline rebuild and byte-identical artifact",
+          "domain": "Build reproducibility",
+          "kind": "declaration",
+          "comment": "Confirm offline rebuild and byte-identical artifact",
+          "anchor": "Day 062 · 16:15",
+          "status": "Development action",
+          "lessonId": "D062-A22"
+        }
+      ]
+    },
+    "career/day-062/05-acceptance.md": {
+      "primary": "Versioned publication",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Reconcile acceptance, compatibility and local-store scope",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Reconcile acceptance, compatibility and local-store scope",
+          "anchor": "Day 062 · 16:30",
+          "status": "Development action",
+          "lessonId": "D062-A23"
+        }
+      ]
+    },
+    "career/day-062/03-practice.md": {
+      "primary": "Versioned regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Practice stale conflict and explicit reread reasoning",
+          "domain": "Versioned regression",
+          "kind": "declaration",
+          "comment": "Practice stale conflict and explicit reread reasoning",
+          "anchor": "Day 062 · 16:45",
+          "status": "Development action",
+          "lessonId": "D062-A24"
+        }
+      ]
+    },
+    "career/day-062/04-handover.md": {
+      "primary": "Versioned publication",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over conditional publication for bounded parallel intake",
+          "domain": "Versioned publication",
+          "kind": "declaration",
+          "comment": "Hand over conditional publication for bounded parallel intake",
+          "anchor": "Day 062 · 17:00",
+          "status": "Development action",
+          "lessonId": "D062-A25"
+        }
+      ]
     }
   },
   "sections": [
@@ -19637,6 +20026,16 @@ window.DEEPRESEARCH_DATA={
         "Concurrent registry",
         "Concurrency regression",
         "Snapshot consistency",
+        "Build automation",
+        "Build reproducibility"
+      ]
+    ],
+    [
+      "Day 062",
+      [
+        "Versioned publication",
+        "Versioned regression",
+        "Versioned snapshots",
         "Build automation",
         "Build reproducibility"
       ]
@@ -21123,6 +21522,36 @@ window.DEEPRESEARCH_DATA={
         "career/day-061/05-acceptance.md#L1-L15",
         "career/day-061/03-practice.md#L1-L7",
         "career/day-061/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 062 · Versioned snapshots and conditional batch publication",
+      "ids": [
+        "career/day-062/01-contract.md#L1-L9",
+        "career/day-062/fixture/StaleIntentProbe.java#L1-L26",
+        "career/day-062/setup/focused-regression.sh#L1-L23",
+        "career/day-062/02-version-policy.md#L1-L9",
+        "career/day-062/versioned-store.patch#L10-L27",
+        "career/day-062/versioned-store.patch#L29-L50",
+        "career/day-062/versioned-store.patch#L57-L71",
+        "career/day-062/versioned-store.patch#L76-L85",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java#L1-L27",
+        "career/day-062/versioned-adapter.patch#L1-L54",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L30-L85",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L87-L140",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L142-L186",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L188-L205",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L207-L227",
+        "career/day-062/evidence/fixed.log#L1-L41",
+        "career/day-062/regression-registration.patch#L1-L20",
+        "career/day-062/evidence/parity.log#L1-L2",
+        "career/day-062/evidence/local-strict-summary.log#L1-L22",
+        "career/day-062/evidence/make-archive.log#L1-L18",
+        "career/day-062/evidence/ci-build.log#L1-L49",
+        "career/day-062/evidence/ci-repeat.log#L1-L22",
+        "career/day-062/05-acceptance.md#L1-L13",
+        "career/day-062/03-practice.md#L1-L7",
+        "career/day-062/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -29358,6 +29787,181 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-061/03-practice.md#L1-L7"
+    },
+    {
+      "to": "career/day-062/01-contract.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-061/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-062/fixture/StaleIntentProbe.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/01-contract.md#L1-L9"
+    },
+    {
+      "to": "career/day-062/setup/focused-regression.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/fixture/StaleIntentProbe.java#L1-L26"
+    },
+    {
+      "to": "career/day-062/02-version-policy.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/setup/focused-regression.sh#L1-L23"
+    },
+    {
+      "to": "career/day-062/versioned-store.patch#L10-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/02-version-policy.md#L1-L9"
+    },
+    {
+      "to": "career/day-062/versioned-store.patch#L29-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/versioned-store.patch#L10-L27"
+    },
+    {
+      "to": "career/day-062/versioned-store.patch#L57-L71",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/versioned-store.patch#L29-L50"
+    },
+    {
+      "to": "career/day-062/versioned-store.patch#L76-L85",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/versioned-store.patch#L57-L71"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/versioned-store.patch#L76-L85"
+    },
+    {
+      "to": "career/day-062/versioned-adapter.patch#L1-L54",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L30-L85",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/versioned-adapter.patch#L1-L54"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L87-L140",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L30-L85"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L142-L186",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L87-L140"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L188-L205",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L142-L186"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L207-L227",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L188-L205"
+    },
+    {
+      "to": "career/day-062/evidence/fixed.log#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L207-L227"
+    },
+    {
+      "to": "career/day-062/regression-registration.patch#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/evidence/fixed.log#L1-L41"
+    },
+    {
+      "to": "career/day-062/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/regression-registration.patch#L1-L20"
+    },
+    {
+      "to": "career/day-062/evidence/local-strict-summary.log#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-062/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/evidence/local-strict-summary.log#L1-L22"
+    },
+    {
+      "to": "career/day-062/evidence/ci-build.log#L1-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-062/evidence/ci-repeat.log#L1-L22",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/evidence/ci-build.log#L1-L49"
+    },
+    {
+      "to": "career/day-062/05-acceptance.md#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/evidence/ci-repeat.log#L1-L22"
+    },
+    {
+      "to": "career/day-062/03-practice.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/05-acceptance.md#L1-L13"
+    },
+    {
+      "to": "career/day-062/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-062/03-practice.md#L1-L7"
     }
   ],
   "events": [
@@ -30537,7 +31141,32 @@ window.DEEPRESEARCH_DATA={
     "career/day-061/evidence/ci-repeat.log#L1-L20",
     "career/day-061/05-acceptance.md#L1-L15",
     "career/day-061/03-practice.md#L1-L7",
-    "career/day-061/04-handover.md#L1-L5"
+    "career/day-061/04-handover.md#L1-L5",
+    "career/day-062/01-contract.md#L1-L9",
+    "career/day-062/fixture/StaleIntentProbe.java#L1-L26",
+    "career/day-062/setup/focused-regression.sh#L1-L23",
+    "career/day-062/02-version-policy.md#L1-L9",
+    "career/day-062/versioned-store.patch#L10-L27",
+    "career/day-062/versioned-store.patch#L29-L50",
+    "career/day-062/versioned-store.patch#L57-L71",
+    "career/day-062/versioned-store.patch#L76-L85",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java#L1-L27",
+    "career/day-062/versioned-adapter.patch#L1-L54",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L30-L85",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L87-L140",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L142-L186",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L188-L205",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L207-L227",
+    "career/day-062/evidence/fixed.log#L1-L41",
+    "career/day-062/regression-registration.patch#L1-L20",
+    "career/day-062/evidence/parity.log#L1-L2",
+    "career/day-062/evidence/local-strict-summary.log#L1-L22",
+    "career/day-062/evidence/make-archive.log#L1-L18",
+    "career/day-062/evidence/ci-build.log#L1-L49",
+    "career/day-062/evidence/ci-repeat.log#L1-L22",
+    "career/day-062/05-acceptance.md#L1-L13",
+    "career/day-062/03-practice.md#L1-L7",
+    "career/day-062/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -30772,9 +31401,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 916,
-    "blocks": 1177,
-    "steps": 1177,
+    "files": 934,
+    "blocks": 1202,
+    "steps": 1202,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -36662,6 +37291,131 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 061 · Hand over the synchronized registry and plan stale-version protection",
       "startStep": 1177,
       "id": "career/day-061/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 062 · Define stale-intention protection without breaking unconditional writes",
+      "startStep": 1178,
+      "id": "career/day-062/01-contract.md#L1-L9"
+    },
+    {
+      "title": "Day 062 · Construct two read-modify-write intentions from the same count",
+      "startStep": 1179,
+      "id": "career/day-062/fixture/StaleIntentProbe.java#L1-L26"
+    },
+    {
+      "title": "Day 062 · Reproduce stale-intention acceptance against Day 61",
+      "startStep": 1180,
+      "id": "career/day-062/setup/focused-regression.sh#L1-L23"
+    },
+    {
+      "title": "Day 062 · Agree store-wide generation and rejected/no-op policy",
+      "startStep": 1181,
+      "id": "career/day-062/02-version-policy.md#L1-L9"
+    },
+    {
+      "title": "Day 062 · Introduce immutable snapshot and typed conditional results",
+      "startStep": 1182,
+      "id": "career/day-062/versioned-store.patch#L10-L27"
+    },
+    {
+      "title": "Day 062 · Integrate checked generation into existing register and update",
+      "startStep": 1183,
+      "id": "career/day-062/versioned-store.patch#L29-L50"
+    },
+    {
+      "title": "Day 062 · Capture coherent snapshots and guard conditional publication",
+      "startStep": 1184,
+      "id": "career/day-062/versioned-store.patch#L57-L71"
+    },
+    {
+      "title": "Day 062 · Advance once at successful batch publication",
+      "startStep": 1185,
+      "id": "career/day-062/versioned-store.patch#L76-L85"
+    },
+    {
+      "title": "Day 062 · Define an optional application-owned versioned port",
+      "startStep": 1186,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/VersionedSurveyBatchPort.java#L1-L27"
+    },
+    {
+      "title": "Day 062 · Translate versioned snapshots and conditional outcomes in the local adapter",
+      "startStep": 1187,
+      "id": "career/day-062/versioned-adapter.patch#L1-L54"
+    },
+    {
+      "title": "Day 062 · Verify generation rules and stale-precondition precedence",
+      "startStep": 1188,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L30-L85"
+    },
+    {
+      "title": "Day 062 · Race same-version callers and explicitly recompute rejected intention",
+      "startStep": 1189,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L87-L140"
+    },
+    {
+      "title": "Day 062 · Exercise coherent version and payload reads during paired writes",
+      "startStep": 1190,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L142-L186"
+    },
+    {
+      "title": "Day 062 · Test checked overflow at Long.MAX_VALUE before mutation",
+      "startStep": 1191,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L188-L205"
+    },
+    {
+      "title": "Day 062 · Verify the optional capability through the public application ports",
+      "startStep": 1192,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/VersionedBatchSurveyStoreTest.java#L207-L227"
+    },
+    {
+      "title": "Day 062 · Execute corrected focused regression and close the stale-intent defect",
+      "startStep": 1193,
+      "id": "career/day-062/evidence/fixed.log#L1-L41"
+    },
+    {
+      "title": "Day 062 · Register the new test main in Make and Maven bridge",
+      "startStep": 1194,
+      "id": "career/day-062/regression-registration.patch#L1-L20"
+    },
+    {
+      "title": "Day 062 · Verify registry parity",
+      "startStep": 1195,
+      "id": "career/day-062/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 062 · Run complete strict local regression and independent JUnit",
+      "startStep": 1196,
+      "id": "career/day-062/evidence/local-strict-summary.log#L1-L22"
+    },
+    {
+      "title": "Day 062 · Inspect exact Make archive and execute the real CLI",
+      "startStep": 1197,
+      "id": "career/day-062/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 062 · Confirm hosted full JDK and pinned Maven verification",
+      "startStep": 1198,
+      "id": "career/day-062/evidence/ci-build.log#L1-L49"
+    },
+    {
+      "title": "Day 062 · Confirm offline rebuild and byte-identical artifact",
+      "startStep": 1199,
+      "id": "career/day-062/evidence/ci-repeat.log#L1-L22"
+    },
+    {
+      "title": "Day 062 · Reconcile acceptance, compatibility and local-store scope",
+      "startStep": 1200,
+      "id": "career/day-062/05-acceptance.md#L1-L13"
+    },
+    {
+      "title": "Day 062 · Practice stale conflict and explicit reread reasoning",
+      "startStep": 1201,
+      "id": "career/day-062/03-practice.md#L1-L7"
+    },
+    {
+      "title": "Day 062 · Hand over conditional publication for bounded parallel intake",
+      "startStep": 1202,
+      "id": "career/day-062/04-handover.md#L1-L5"
     }
   ]
 };
