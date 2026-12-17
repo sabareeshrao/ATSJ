@@ -137,3 +137,6 @@ PACKAGED_TESTS += com.atsj.survey.service.BatchRequestManifestTest
 
 # Day 044 — immutable validation report and structured CSV regression.
 PACKAGED_TESTS += com.atsj.survey.service.ManifestValidationReportTest
+
+# Day 045 — bounded prioritized remediation review regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationReviewTest

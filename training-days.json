@@ -522,5 +522,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 45,
+    "title": "Diagnostic category aggregation and bounded remediation review",
+    "start": 836,
+    "end": 855,
+    "actions": 20,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

@@ -4255,6 +4255,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Structured report export verified. Next: diagnostic-category aggregation and bounded remediation review.",
       "to": "Engineering team",
       "relatedAction": "Handover reusable validation report and prepare remediation review"
+    },
+    {
+      "id": "COM-351",
+      "day": 45,
+      "step": 836,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-045",
+      "body": "Add a bounded remediation review derived from validation reports. Prioritize before applying the requested item limit.",
+      "to": "Engineering team",
+      "relatedAction": "Define exclusive remediation categories and bounded priority contract"
+    },
+    {
+      "id": "COM-352",
+      "day": 45,
+      "step": 836,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Remediation review requirements",
+      "body": "Use explicit category priority and ascending physical-line ties. Count all issues even when the selected limit is zero or truncates a category. The review is not automatic remediation.",
+      "to": "Engineering team",
+      "relatedAction": "Define exclusive remediation categories and bounded priority contract"
+    },
+    {
+      "id": "COM-353",
+      "day": 45,
+      "step": 838,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Premature cutoff defect reproduced",
+      "body": "First-three selection takes lines 2, 3 and 4, omitting the later higher-priority path-review rows 7 and 9. Probe exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce priority loss from naive early cutoff"
+    },
+    {
+      "id": "COM-354",
+      "day": 45,
+      "step": 844,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Bounded priority correction verified",
+      "body": "The top-three result is lines 7, 9 and 4. All eight issues remain counted, five omitted from the selected view. Independent full-sort oracle agrees.",
+      "to": "Engineering team",
+      "relatedAction": "Verify later priority rows displace earlier low-priority issues"
+    },
+    {
+      "id": "COM-355",
+      "day": 45,
+      "step": 846,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Boundary behavior verified",
+      "body": "Zero capacity retains all totals; full capacity returns all issues; empty and all-match input have zero issues. Invalid limits fail before manifest access.",
+      "to": "Engineering team",
+      "relatedAction": "Verify empty all-matched and malformed limit behavior"
+    },
+    {
+      "id": "COM-356",
+      "day": 45,
+      "step": 850,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Remediation tests passed",
+      "body": "41 focused assertions pass including maximum input and full-sort parity for seven limits.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused remediation review regression assertions"
+    },
+    {
+      "id": "COM-357",
+      "day": 45,
+      "step": 852,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1244 passing assertions plus parser probe; earlier packaged entry points remain available.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean package and regression gate"
+    },
+    {
+      "id": "COM-358",
+      "day": 45,
+      "step": 855,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 045 handover — ATSJ-045",
+      "body": "Prioritized bounded review verified. Next: explicit remediation work-item lifecycle and immutable review decisions.",
+      "to": "Engineering team",
+      "relatedAction": "Handover prioritized review and prepare remediation lifecycle"
     }
   ],
   "defects": [
@@ -4657,6 +4753,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 818,
       "verifiedAt": 824,
       "proof": "AcceptedOnlyReportProbe exited 1: seven physical rows versus six accepted batch outcomes. Corrected ManifestValidationReportDemo exported all seven CSV rows and independent readback matched exact status order and summaries (mixed exit 2)."
+    },
+    {
+      "id": "BUG-045-A",
+      "title": "Premature first-k selection omits higher-priority later issues",
+      "day": 45,
+      "opened": 838,
+      "verifiedAt": 844,
+      "proof": "FirstKReviewProbe exited 1: naive lines 2, 3 and 4 omit high-priority path-review lines 7 and 9. Corrected RemediationReviewDemo returns lines 7, 9 and 4, reconciles 8 total issues, 3 selected and 5 omitted, and independent full-sort oracle passes."
     }
   ]
 };

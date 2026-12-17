@@ -1,0 +1,13 @@
+[
+  {
+    "id": 413,
+    "code": "Q0413",
+    "question": "Describe a scenario where you would use a PriorityQueue, and explain why you would choose it over other types of Queues.",
+    "answer": "A PriorityQueue is a heap-backed queue whose head follows natural order or a supplied Comparator, unlike FIFO. For a bounded remediation review of the best k issues, use a reversed priority-and-line comparator so the worst retained item is the head. After filling k slots, compare each new issue with that head and replace it only when the new issue ranks better. Each insertion/removal is logarithmic in the retained size; the selection needs at most k candidates, not an unbounded queue. Count every issue independently and sort the retained items with the original comparator before presenting them because iteration over a PriorityQueue is not sorted. A physical-line tie-break removes ambiguity at the cutoff. This is appropriate for selection from a report; FIFO is appropriate when processing arrival order is the requirement.",
+    "day": 45,
+    "step": 841,
+    "action": "D045-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java"
+  }
+]

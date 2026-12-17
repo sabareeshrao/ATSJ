@@ -2203,6 +2203,11 @@
           "day": 33,
           "step": 605,
           "path": "career/day-033/VERIFICATION.md"
+        },
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
         }
       ]
     },
@@ -3023,6 +3028,11 @@
           "day": 44,
           "step": 830,
           "path": "career/day-044/VERIFICATION.md"
+        },
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
         }
       ]
     },
@@ -3048,6 +3058,11 @@
           "day": 44,
           "step": 830,
           "path": "career/day-044/VERIFICATION.md"
+        },
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
         }
       ]
     },
@@ -3068,6 +3083,11 @@
           "day": 44,
           "step": 830,
           "path": "career/day-044/VERIFICATION.md"
+        },
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
         }
       ]
     },
@@ -3103,6 +3123,11 @@
           "day": 44,
           "step": 830,
           "path": "career/day-044/VERIFICATION.md"
+        },
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
         }
       ]
     },
@@ -3118,6 +3143,41 @@
           "day": 44,
           "step": 830,
           "path": "career/day-044/VERIFICATION.md"
+        },
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0152",
+      "day": 45,
+      "category": "Core Java",
+      "name": "Define exclusive remediation categories and explicit priority policy",
+      "step": 839,
+      "proof": "Map every non-match to one category, retain original immutable row, count all issues including zero categories and impose deterministic category/line order.",
+      "evidence": [
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0153",
+      "day": 45,
+      "category": "Development",
+      "name": "Select global top-k with a bounded worst-first PriorityQueue",
+      "step": 841,
+      "proof": "Retain at most the specified capacity using reversed comparator and replace the worst retained item; sort selected items and verify independently against a full-sort oracle.",
+      "evidence": [
+        {
+          "day": 45,
+          "step": 850,
+          "path": "career/day-045/VERIFICATION.md"
         }
       ]
     }
@@ -3870,6 +3930,26 @@
         "Outlook"
       ],
       "task": "Reconcile all physical rows and status totals; explain blank versus false, separate report and serializer responsibilities, and verify no-clobber publication."
+    },
+    {
+      "day": 45,
+      "achievement": "Exclusive diagnostic categories, zero-inclusive counts, bounded worst-first priority queue, stable physical-line ties and independent full-sort parity.",
+      "next": "Explicit remediation work-item lifecycle and immutable review decisions",
+      "reference": "41 new assertions, 1244 total; premature cutoff defect corrected; 132 production classes and twenty-seven JAR entry points",
+      "tech": [
+        "Java",
+        "PriorityQueue",
+        "Comparator",
+        "EnumMap",
+        "Records",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Trace heap replacement and compare selected prefixes against full-sort oracle; reconcile all categories and omitted counts without automatically remediating issues."
     }
   ],
   "technologies": [

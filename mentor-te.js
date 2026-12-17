@@ -835,7 +835,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D044-A17": "The clean package runs 1203 passing assertions plus the parser probe and rebuilds the production archive.",
     "D044-A18": "Run all earlier packaged entry points and the new report CLI. Independent CSV verification passes and the archive contains exactly 127 production classes.",
     "D044-A19": "Review the Python oracle used throughout the day: it verifies exact six columns, CRLF, every physical line and expected value, and reconciles derived counts with the CLI summary. Use the independent practice notes to extend the checks.",
-    "D044-A20": "Immutable structured validation reports and independent round-trip export are verified. Next, aggregate diagnostic categories and create a bounded ordered remediation review."
+    "D044-A20": "Immutable structured validation reports and independent round-trip export are verified. Next, aggregate diagnostic categories and create a bounded ordered remediation review.",
+    "D045-A01": "Map each non-match to one category, count every issue, and select no more than the explicit limit. Order by configured review priority and physical line; zero is counts only, and review does not perform repairs.",
+    "D045-A02": "Take the first three issues from a mixed report and check whether later path-related issues are omitted despite their higher review priority.",
+    "D045-A03": "The actual first-three result selects lines 2, 3 and 4; path-review issues at lines 7 and 9 are omitted. The defect probe exits 1 after a valid mixed CSV report is generated.",
+    "D045-A04": "Assign a numeric review priority to each exclusive category and map stable status or rejection codes to that category. Matching rows cannot become remediation items.",
+    "D045-A05": "Compare by category priority then physical line. Snapshot selected items, zero-inclusive category counts, limit and total; derive omitted count and validate the bound.",
+    "D045-A06": "Aggregate all non-matches while retaining at most k items. Replace the current worst only if the candidate ranks earlier, then sort retained items because heap iteration is not sorted.",
+    "D045-A07": "Parse and validate the limit before opening the manifest. Print total issues, selected, omitted and exact ranking; exit 0 means review creation succeeded, not all artifacts matched.",
+    "D045-A08": "Read the actual Day 44 CSV, independently map statuses to categories and sort all issues by numeric priority and physical line. Compare the expected prefix and counts against CLI output.",
+    "D045-A09": "Top-three review selects physical lines 7, 9 and 4; eight issues remain counted and five are omitted from the bounded view. Independent full-sort oracle agrees.",
+    "D045-A10": "Limit 256 includes all eight issues; limit 0 returns counts only; limit 1 selects earliest path-review line 7. Independent oracle confirms each ordered prefix and unchanged category totals.",
+    "D045-A11": "All-matched and header-only reports produce zero issues. Negative, excessive and nonnumeric limits fail before opening a deliberately nonexistent manifest.",
+    "D045-A12": "Build typed rows for all diagnostic categories including both receipt and artifact failure types. Assert stable ordering, full counts, original flags, unchanged report and immutable results.",
+    "D045-A13": "Check counts-only limit, negative and excessive bound rejection, null report, all-match and empty category summaries.",
+    "D045-A14": "Create 256 physical rows and compare selection against a full-sort oracle for seven different limits. Reconcile retained and omitted counts under every capacity.",
+    "D045-A15": "All 41 focused assertions pass for category coverage, bounded heap parity, tie ordering, immutable results and boundary behavior.",
+    "D045-A16": "Append the new regression to the package suite without replacing earlier report, parser or domain tests.",
+    "D045-A17": "The clean package passes 1244 assertions plus the parser probe and rebuilds the production archive.",
+    "D045-A18": "Run all previous entry points plus the new remediation CLI. Independent full-sort oracle confirms the all-match packaged report and the archive contains exactly 132 production classes.",
+    "D045-A19": "Trace worst-first replacement, explain why heap iteration is not sorted and compare limits against the full-sort oracle. Distinguish decision support from automatic repair.",
+    "D045-A20": "Bounded prioritized review and independent category counts are verified. Next, model explicit work-item lifecycle transitions and immutable review decisions."
   },
   "files": {},
   "briefEnglishDays": [
@@ -858,6 +878,7 @@ window.TRANSCRIPT_MENTOR_TE={
     41,
     42,
     43,
-    44
+    44,
+    45
   ]
 };

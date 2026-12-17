@@ -6678,5 +6678,165 @@
     "path": "career/day-044/03-handover.md",
     "day": 44,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define exclusive remediation categories and bounded priority contract",
+    "step": 836,
+    "path": "career/day-045/01-contract.md",
+    "day": 45,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct first-k selection defect probe",
+    "step": 837,
+    "path": "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java",
+    "day": 45,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce priority loss from naive early cutoff",
+    "step": 838,
+    "path": "career/day-045/setup/01-cutoff-defect.sh",
+    "day": 45,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define explicit priorities and classify immutable report rows",
+    "step": 839,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java",
+    "day": 45,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compose total priority ordering and immutable bounded review summary",
+    "step": 840,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java",
+    "day": 45,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Select global top-k with a bounded worst-first priority queue",
+    "step": 841,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java",
+    "day": 45,
+    "time": "10:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose category totals and ranked physical lines through CLI",
+    "step": 842,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java",
+    "day": 45,
+    "time": "11:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Implement independent full-sort priority oracle",
+    "step": 843,
+    "path": "career/day-045/setup/verify-remediation.py",
+    "day": 45,
+    "time": "11:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify later priority rows displace earlier low-priority issues",
+    "step": 844,
+    "path": "career/day-045/setup/02-ranked-review.sh",
+    "day": 45,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify full review zero capacity and priority tie at cutoff",
+    "step": 845,
+    "path": "career/day-045/setup/03-full-and-zero.sh",
+    "day": 45,
+    "time": "12:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify empty all-matched and malformed limit behavior",
+    "step": 846,
+    "path": "career/day-045/setup/04-empty-invalid.sh",
+    "day": 45,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test every category and complete priority/line ordering",
+    "step": 847,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java",
+    "day": 45,
+    "time": "13:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify explicit capacity boundaries and empty inputs",
+    "step": 848,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java",
+    "day": 45,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compare bounded heap against independent Java full-sort oracle at maximum input",
+    "step": 849,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java",
+    "day": 45,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused remediation review regression assertions",
+    "step": 850,
+    "path": "career/day-045/setup/05-remediation-tests.sh",
+    "day": 45,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register bounded remediation review regression main",
+    "step": 851,
+    "path": "career/project/Makefile",
+    "day": 45,
+    "time": "14:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean package and regression gate",
+    "step": 852,
+    "path": "career/day-045/setup/06-package-regression.sh",
+    "day": 45,
+    "time": "15:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twenty-seven packaged entry points and remediation integration",
+    "step": 853,
+    "path": "career/day-045/setup/07-artifact-launch.sh",
+    "day": 45,
+    "time": "15:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice priority queue replacement and reconcile issue totals",
+    "step": 854,
+    "path": "career/day-045/02-practice.md",
+    "day": 45,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover prioritized review and prepare remediation lifecycle",
+    "step": 855,
+    "path": "career/day-045/03-handover.md",
+    "day": 45,
+    "time": "17:00"
   }
 ]

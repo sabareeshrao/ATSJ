@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 280 introduced, 2028 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 281 introduced, 2027 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -523,3 +523,9 @@ No original interview questions introduced. The inventory has Java collection ha
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q0809 | Can you explain the Single Responsibility Principle? | 822 | Introduced; practice pending |
+
+## Day 045
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0413 | Describe a scenario where you would use a PriorityQueue, and explain why you would choose it over other types of Queues. | 841 | Introduced; practice pending |

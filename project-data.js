@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-044",
+  "revision": "atsj-career-045",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -204,7 +204,12 @@ window.DEEPRESEARCH_DATA={
     "Report diagnostics": "#e0ab8b",
     "Report implementation": "#9ec5eb",
     "Report export": "#bba8dc",
-    "Report verification": "#b7d99e"
+    "Report verification": "#b7d99e",
+    "Remediation design": "#84c1b5",
+    "Remediation diagnostics": "#e0ab8b",
+    "Remediation implementation": "#9ec5eb",
+    "Remediation integration": "#bba8dc",
+    "Remediation verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -410,7 +415,12 @@ window.DEEPRESEARCH_DATA={
     "Report diagnostics": "Accepted-only report loss and corrected physical rows",
     "Report implementation": "Typed stable diagnoses, immutable report and ordering",
     "Report export": "Fixed CSV schema and explicit no-clobber publication",
-    "Report verification": "Independent CSV readback and report invariants"
+    "Report verification": "Independent CSV readback and report invariants",
+    "Remediation design": "Category and bounded review policy",
+    "Remediation diagnostics": "Premature cutoff defect and global priority correction",
+    "Remediation implementation": "Exclusive categories and bounded worst-first heap",
+    "Remediation integration": "Ranked CLI output and explicit capacity checks",
+    "Remediation verification": "Independent full-sort oracle and boundary checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4883,6 +4893,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 044 · 14:40",
           "status": "Development action",
           "lessonId": "D044-A16"
+        },
+        {
+          "start": 141,
+          "end": 142,
+          "name": "Register bounded remediation review regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register bounded remediation review regression main",
+          "anchor": "Day 045 · 14:40",
+          "status": "Development action",
+          "lessonId": "D045-A16"
         }
       ]
     },
@@ -13591,6 +13612,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D044-A20"
         }
       ]
+    },
+    "career/day-045/01-contract.md": {
+      "primary": "Remediation design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define exclusive remediation categories and bounded priority contract",
+          "domain": "Remediation design",
+          "kind": "declaration",
+          "comment": "Define exclusive remediation categories and bounded priority contract",
+          "anchor": "Day 045 · 09:00",
+          "status": "Development action",
+          "lessonId": "D045-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java": {
+      "primary": "Remediation diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Construct first-k selection defect probe",
+          "domain": "Remediation diagnostics",
+          "kind": "declaration",
+          "comment": "Construct first-k selection defect probe",
+          "anchor": "Day 045 · 09:20",
+          "status": "Development action",
+          "lessonId": "D045-A02"
+        }
+      ]
+    },
+    "career/day-045/setup/01-cutoff-defect.sh": {
+      "primary": "Remediation diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Reproduce priority loss from naive early cutoff",
+          "domain": "Remediation diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce priority loss from naive early cutoff",
+          "anchor": "Day 045 · 09:40",
+          "status": "Development action",
+          "lessonId": "D045-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java": {
+      "primary": "Remediation implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Define explicit priorities and classify immutable report rows",
+          "domain": "Remediation implementation",
+          "kind": "declaration",
+          "comment": "Define explicit priorities and classify immutable report rows",
+          "anchor": "Day 045 · 10:00",
+          "status": "Development action",
+          "lessonId": "D045-A04"
+        },
+        {
+          "start": 43,
+          "end": 68,
+          "name": "Compose total priority ordering and immutable bounded review summary",
+          "domain": "Remediation implementation",
+          "kind": "declaration",
+          "comment": "Compose total priority ordering and immutable bounded review summary",
+          "anchor": "Day 045 · 10:20",
+          "status": "Development action",
+          "lessonId": "D045-A05"
+        },
+        {
+          "start": 70,
+          "end": 95,
+          "name": "Select global top-k with a bounded worst-first priority queue",
+          "domain": "Remediation implementation",
+          "kind": "declaration",
+          "comment": "Select global top-k with a bounded worst-first priority queue",
+          "anchor": "Day 045 · 10:40",
+          "status": "Development action",
+          "lessonId": "D045-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java": {
+      "primary": "Remediation integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Expose category totals and ranked physical lines through CLI",
+          "domain": "Remediation integration",
+          "kind": "declaration",
+          "comment": "Expose category totals and ranked physical lines through CLI",
+          "anchor": "Day 045 · 11:00",
+          "status": "Development action",
+          "lessonId": "D045-A07"
+        }
+      ]
+    },
+    "career/day-045/setup/verify-remediation.py": {
+      "primary": "Remediation verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 45,
+          "name": "Implement independent full-sort priority oracle",
+          "domain": "Remediation verification",
+          "kind": "declaration",
+          "comment": "Implement independent full-sort priority oracle",
+          "anchor": "Day 045 · 11:20",
+          "status": "Development action",
+          "lessonId": "D045-A08"
+        }
+      ]
+    },
+    "career/day-045/setup/02-ranked-review.sh": {
+      "primary": "Remediation diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify later priority rows displace earlier low-priority issues",
+          "domain": "Remediation diagnostics",
+          "kind": "declaration",
+          "comment": "Verify later priority rows displace earlier low-priority issues",
+          "anchor": "Day 045 · 11:40",
+          "status": "Development action",
+          "lessonId": "D045-A09"
+        }
+      ]
+    },
+    "career/day-045/setup/03-full-and-zero.sh": {
+      "primary": "Remediation integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Verify full review zero capacity and priority tie at cutoff",
+          "domain": "Remediation integration",
+          "kind": "declaration",
+          "comment": "Verify full review zero capacity and priority tie at cutoff",
+          "anchor": "Day 045 · 12:00",
+          "status": "Development action",
+          "lessonId": "D045-A10"
+        }
+      ]
+    },
+    "career/day-045/setup/04-empty-invalid.sh": {
+      "primary": "Remediation integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Verify empty all-matched and malformed limit behavior",
+          "domain": "Remediation integration",
+          "kind": "declaration",
+          "comment": "Verify empty all-matched and malformed limit behavior",
+          "anchor": "Day 045 · 13:00",
+          "status": "Development action",
+          "lessonId": "D045-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java": {
+      "primary": "Remediation verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 75,
+          "name": "Test every category and complete priority/line ordering",
+          "domain": "Remediation verification",
+          "kind": "declaration",
+          "comment": "Test every category and complete priority/line ordering",
+          "anchor": "Day 045 · 13:20",
+          "status": "Development action",
+          "lessonId": "D045-A12"
+        },
+        {
+          "start": 77,
+          "end": 90,
+          "name": "Verify explicit capacity boundaries and empty inputs",
+          "domain": "Remediation verification",
+          "kind": "declaration",
+          "comment": "Verify explicit capacity boundaries and empty inputs",
+          "anchor": "Day 045 · 13:40",
+          "status": "Development action",
+          "lessonId": "D045-A13"
+        },
+        {
+          "start": 92,
+          "end": 132,
+          "name": "Compare bounded heap against independent Java full-sort oracle at maximum input",
+          "domain": "Remediation verification",
+          "kind": "declaration",
+          "comment": "Compare bounded heap against independent Java full-sort oracle at maximum input",
+          "anchor": "Day 045 · 14:00",
+          "status": "Development action",
+          "lessonId": "D045-A14"
+        }
+      ]
+    },
+    "career/day-045/setup/05-remediation-tests.sh": {
+      "primary": "Remediation verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused remediation review regression assertions",
+          "domain": "Remediation verification",
+          "kind": "declaration",
+          "comment": "Execute focused remediation review regression assertions",
+          "anchor": "Day 045 · 14:20",
+          "status": "Development action",
+          "lessonId": "D045-A15"
+        }
+      ]
+    },
+    "career/day-045/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean package and regression gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean package and regression gate",
+          "anchor": "Day 045 · 15:00",
+          "status": "Development action",
+          "lessonId": "D045-A17"
+        }
+      ]
+    },
+    "career/day-045/setup/07-artifact-launch.sh": {
+      "primary": "Remediation verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 60,
+          "name": "Verify twenty-seven packaged entry points and remediation integration",
+          "domain": "Remediation verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-seven packaged entry points and remediation integration",
+          "anchor": "Day 045 · 15:40",
+          "status": "Development action",
+          "lessonId": "D045-A18"
+        }
+      ]
+    },
+    "career/day-045/02-practice.md": {
+      "primary": "Remediation design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice priority queue replacement and reconcile issue totals",
+          "domain": "Remediation design",
+          "kind": "declaration",
+          "comment": "Practice priority queue replacement and reconcile issue totals",
+          "anchor": "Day 045 · 16:20",
+          "status": "Development action",
+          "lessonId": "D045-A19"
+        }
+      ]
+    },
+    "career/day-045/03-handover.md": {
+      "primary": "Remediation design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover prioritized review and prepare remediation lifecycle",
+          "domain": "Remediation design",
+          "kind": "declaration",
+          "comment": "Handover prioritized review and prepare remediation lifecycle",
+          "anchor": "Day 045 · 17:00",
+          "status": "Development action",
+          "lessonId": "D045-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -14043,6 +14363,17 @@ window.DEEPRESEARCH_DATA={
         "Report implementation",
         "Report export",
         "Report verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 045",
+      [
+        "Remediation design",
+        "Remediation diagnostics",
+        "Remediation implementation",
+        "Remediation integration",
+        "Remediation verification",
         "Build integration"
       ]
     ]
@@ -15101,6 +15432,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-044/setup/07-artifact-launch.sh#L1-L56",
         "career/day-044/setup/verify-report.py#L1-L33",
         "career/day-044/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 045 · Diagnostic category aggregation and bounded remediation review",
+      "ids": [
+        "career/day-045/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java#L1-L17",
+        "career/day-045/setup/01-cutoff-defect.sh#L1-L10",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L1-L41",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L43-L68",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L70-L95",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java#L1-L30",
+        "career/day-045/setup/verify-remediation.py#L1-L45",
+        "career/day-045/setup/02-ranked-review.sh#L1-L4",
+        "career/day-045/setup/03-full-and-zero.sh#L1-L9",
+        "career/day-045/setup/04-empty-invalid.sh#L1-L13",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L1-L75",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L77-L90",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L92-L132",
+        "career/day-045/setup/05-remediation-tests.sh#L1-L2",
+        "career/project/Makefile#L141-L142",
+        "career/day-045/setup/06-package-regression.sh#L1-L1",
+        "career/day-045/setup/07-artifact-launch.sh#L1-L60",
+        "career/day-045/02-practice.md#L1-L6",
+        "career/day-045/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -20942,6 +21298,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-044/setup/verify-report.py#L1-L33"
+    },
+    {
+      "to": "career/day-045/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-044/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-045/setup/01-cutoff-defect.sh#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java#L1-L17"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/01-cutoff-defect.sh#L1-L10"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L43-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L1-L41"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L70-L95",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L43-L68"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L70-L95"
+    },
+    {
+      "to": "career/day-045/setup/verify-remediation.py#L1-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java#L1-L30"
+    },
+    {
+      "to": "career/day-045/setup/02-ranked-review.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/verify-remediation.py#L1-L45"
+    },
+    {
+      "to": "career/day-045/setup/03-full-and-zero.sh#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/02-ranked-review.sh#L1-L4"
+    },
+    {
+      "to": "career/day-045/setup/04-empty-invalid.sh#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/03-full-and-zero.sh#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L1-L75",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/04-empty-invalid.sh#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L77-L90",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L1-L75"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L92-L132",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L77-L90"
+    },
+    {
+      "to": "career/day-045/setup/05-remediation-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L92-L132"
+    },
+    {
+      "to": "career/project/Makefile#L141-L142",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/05-remediation-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-045/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L141-L142"
+    },
+    {
+      "to": "career/day-045/setup/07-artifact-launch.sh#L1-L60",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-045/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/setup/07-artifact-launch.sh#L1-L60"
+    },
+    {
+      "to": "career/day-045/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-045/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -21779,7 +22275,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-044/setup/06-package-regression.sh#L1-L1",
     "career/day-044/setup/07-artifact-launch.sh#L1-L56",
     "career/day-044/setup/verify-report.py#L1-L33",
-    "career/day-044/03-handover.md#L1-L5"
+    "career/day-044/03-handover.md#L1-L5",
+    "career/day-045/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java#L1-L17",
+    "career/day-045/setup/01-cutoff-defect.sh#L1-L10",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L1-L41",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L43-L68",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L70-L95",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java#L1-L30",
+    "career/day-045/setup/verify-remediation.py#L1-L45",
+    "career/day-045/setup/02-ranked-review.sh#L1-L4",
+    "career/day-045/setup/03-full-and-zero.sh#L1-L9",
+    "career/day-045/setup/04-empty-invalid.sh#L1-L13",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L1-L75",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L77-L90",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L92-L132",
+    "career/day-045/setup/05-remediation-tests.sh#L1-L2",
+    "career/project/Makefile#L141-L142",
+    "career/day-045/setup/06-package-regression.sh#L1-L1",
+    "career/day-045/setup/07-artifact-launch.sh#L1-L60",
+    "career/day-045/02-practice.md#L1-L6",
+    "career/day-045/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -22014,9 +22530,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 664,
-    "blocks": 835,
-    "steps": 835,
+    "files": 679,
+    "blocks": 855,
+    "steps": 855,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -26194,6 +26710,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 044 · Handover reusable validation report and prepare remediation review",
       "startStep": 835,
       "id": "career/day-044/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 045 · Define exclusive remediation categories and bounded priority contract",
+      "startStep": 836,
+      "id": "career/day-045/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 045 · Construct first-k selection defect probe",
+      "startStep": 837,
+      "id": "career/project/packaged/fixtures/remediation/FirstKReviewProbe.java#L1-L17"
+    },
+    {
+      "title": "Day 045 · Reproduce priority loss from naive early cutoff",
+      "startStep": 838,
+      "id": "career/day-045/setup/01-cutoff-defect.sh#L1-L10"
+    },
+    {
+      "title": "Day 045 · Define explicit priorities and classify immutable report rows",
+      "startStep": 839,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L1-L41"
+    },
+    {
+      "title": "Day 045 · Compose total priority ordering and immutable bounded review summary",
+      "startStep": 840,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L43-L68"
+    },
+    {
+      "title": "Day 045 · Select global top-k with a bounded worst-first priority queue",
+      "startStep": 841,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationReview.java#L70-L95"
+    },
+    {
+      "title": "Day 045 · Expose category totals and ranked physical lines through CLI",
+      "startStep": 842,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationReviewDemo.java#L1-L30"
+    },
+    {
+      "title": "Day 045 · Implement independent full-sort priority oracle",
+      "startStep": 843,
+      "id": "career/day-045/setup/verify-remediation.py#L1-L45"
+    },
+    {
+      "title": "Day 045 · Verify later priority rows displace earlier low-priority issues",
+      "startStep": 844,
+      "id": "career/day-045/setup/02-ranked-review.sh#L1-L4"
+    },
+    {
+      "title": "Day 045 · Verify full review zero capacity and priority tie at cutoff",
+      "startStep": 845,
+      "id": "career/day-045/setup/03-full-and-zero.sh#L1-L9"
+    },
+    {
+      "title": "Day 045 · Verify empty all-matched and malformed limit behavior",
+      "startStep": 846,
+      "id": "career/day-045/setup/04-empty-invalid.sh#L1-L13"
+    },
+    {
+      "title": "Day 045 · Test every category and complete priority/line ordering",
+      "startStep": 847,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L1-L75"
+    },
+    {
+      "title": "Day 045 · Verify explicit capacity boundaries and empty inputs",
+      "startStep": 848,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L77-L90"
+    },
+    {
+      "title": "Day 045 · Compare bounded heap against independent Java full-sort oracle at maximum input",
+      "startStep": 849,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationReviewTest.java#L92-L132"
+    },
+    {
+      "title": "Day 045 · Execute focused remediation review regression assertions",
+      "startStep": 850,
+      "id": "career/day-045/setup/05-remediation-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 045 · Register bounded remediation review regression main",
+      "startStep": 851,
+      "id": "career/project/Makefile#L141-L142"
+    },
+    {
+      "title": "Day 045 · Run complete clean package and regression gate",
+      "startStep": 852,
+      "id": "career/day-045/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 045 · Verify twenty-seven packaged entry points and remediation integration",
+      "startStep": 853,
+      "id": "career/day-045/setup/07-artifact-launch.sh#L1-L60"
+    },
+    {
+      "title": "Day 045 · Practice priority queue replacement and reconcile issue totals",
+      "startStep": 854,
+      "id": "career/day-045/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 045 · Handover prioritized review and prepare remediation lifecycle",
+      "startStep": 855,
+      "id": "career/day-045/03-handover.md#L1-L5"
     }
   ]
 };

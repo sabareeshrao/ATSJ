@@ -1,0 +1,6 @@
+# Day 045 release audit
+- Reviewed main a1dcc0c700e2b7bd79093836a52b30b522f20109, rules, release checklist, Day44 handover, roadmap, skills and original interview inventory. 41 baseline registry, replay and Day44 blob hashes matched remote. Clean package re-executed: 1203 assertions plus parser probe, twenty-six JAR entry points, exact 127 production classes.
+- 20 meaningful actions (836–855), 1 original interview question, two new competencies, eight exact-step communications. Prior source, replay IDs and mentor narration preserved; only new review code and Makefile registration added.
+- 99 observed Linux command responses; premature cutoff defect reproduced and corrected. 41 new and 1203 existing assertions (1244 total), plus parser probe. Independent full-sort oracle for mixed, bounded, complete, zero and no-issue reviews; twenty-seven JAR entry points, exact 132 production classes verified.
+- M07 deepened; milestone count unchanged. Local priority policy is not absolute incident severity or authorization to change files. Stable trusted root assumed by manifest parser. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.
