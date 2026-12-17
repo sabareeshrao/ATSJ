@@ -139,3 +139,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 037
 
 47 observed Linux command responses. Premature buffered visibility reproduced and corrected; independent parser and byte parity verified. 29 new checks (981 total), nineteen JAR launches, exact 90 production classes. [Actual outputs](../career/day-037/VERIFICATION.md).
+
+## Day 038
+
+49 observed Linux command responses. Unfinished central directory defect reproduced and corrected; independent ZIP structure, CRC and CSV parity verified. 26 new checks (1007 total), twenty JAR launches, exact 94 production classes. [Actual outputs](../career/day-038/VERIFICATION.md).

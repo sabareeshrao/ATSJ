@@ -1306,6 +1306,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     },
@@ -1451,6 +1456,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     },
@@ -1621,6 +1631,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     },
@@ -2606,6 +2621,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     },
@@ -2646,6 +2666,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     },
@@ -2661,6 +2686,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     },
@@ -2676,6 +2706,41 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0138",
+      "day": 38,
+      "category": "Core Java",
+      "name": "Layer character encoding and buffered byte streams with explicit ownership",
+      "step": 699,
+      "proof": "Forward encoder bytes via a non-closing adapter, close the writer, close the ZIP entry and finish the archive before closing outer streams.",
+      "evidence": [
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0139",
+      "day": 38,
+      "category": "Development",
+      "name": "Publish and independently verify compressed ZIP artifacts",
+      "step": 702,
+      "proof": "Validate fixed entry names, DEFLATED method, CRC and decompressed data parity, preserving prior archive bytes on failure.",
+      "evidence": [
+        {
+          "day": 38,
+          "step": 710,
+          "path": "career/day-038/VERIFICATION.md"
         }
       ]
     }
@@ -3282,6 +3347,27 @@
         "Outlook"
       ],
       "task": "Compare incremental and legacy bytes, exercise caller ownership and close-time failure, and explain limits of streaming memory usage."
+    },
+    {
+      "day": 38,
+      "achievement": "Layered byte output, fixed ZIP entry, reporting UTF-8 encoding, central directory completion, CRC validation, decompressed parity and failure isolation.",
+      "next": "SHA-256 artifact integrity and streaming digest verification",
+      "reference": "26 new assertions, 1007 total; unfinished ZIP defect corrected; 94 production classes and twenty JAR launches",
+      "tech": [
+        "Java",
+        "ZipOutputStream",
+        "ZipFile",
+        "OutputStreamWriter",
+        "BufferedOutputStream",
+        "CRC32",
+        "Python zipfile",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Produce a ZIP, verify entry metadata, independent CRC and payload bytes, and demonstrate that incomplete/failed archive generation cannot replace the prior export."
     }
   ],
   "technologies": [

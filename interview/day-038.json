@@ -1,0 +1,24 @@
+[
+  {
+    "id": 2109,
+    "code": "Q2109",
+    "question": "In what order are multiple resources closed by try-with-resources?",
+    "answer": "Try-with-resources closes resources in reverse order of their declaration, including when the body throws. In ZipCsvPublisher the nested BufferedWriter closes first; then the outer block closes ZipOutputStream, BufferedOutputStream and the file OutputStream in reverse declaration order. The non-closing adapter lets encoder closure finish text without prematurely closing the ZIP; closeEntry and finish occur before outer closure.",
+    "day": 38,
+    "step": 701,
+    "action": "D038-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java"
+  },
+  {
+    "id": 2102,
+    "code": "Q2102",
+    "question": "What is the purpose of BufferedInputStream and BufferedOutputStream?",
+    "answer": "BufferedInputStream and BufferedOutputStream are byte-stream wrappers that buffer reads or writes to reduce calls to the underlying stream. They do not encode characters or compress data themselves. ZipCsvPublisher buffers file output beneath ZipOutputStream; the Java archive inspector wraps the entry input in BufferedInputStream. Output must be flushed or closed and the ZIP separately finalized before publication.",
+    "day": 38,
+    "step": 707,
+    "action": "D038-A12",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java"
+  }
+]

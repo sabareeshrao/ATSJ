@@ -116,3 +116,6 @@ PACKAGED_TESTS += com.atsj.survey.service.CsvFilePublisherTest
 
 # Day 037 — streaming Writer and shared staged publication regression.
 PACKAGED_TESTS += com.atsj.survey.service.StreamingSurveyCsvTest
+
+# Day 038 — layered ZIP export and archive verification regression.
+PACKAGED_TESTS += com.atsj.survey.service.ZipCsvPublisherTest

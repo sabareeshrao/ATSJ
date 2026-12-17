@@ -5558,5 +5558,165 @@
     "path": "career/day-037/04-handover.md",
     "day": 37,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define one-entry compressed machine CSV artifact contract",
+    "step": 696,
+    "path": "career/day-038/01-contract.md",
+    "day": 38,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct unfinished central directory defect fixture",
+    "step": 697,
+    "path": "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java",
+    "day": 38,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce missing ZIP end header before archive closure",
+    "step": 698,
+    "path": "career/day-038/setup/01-unfinished-zip.sh",
+    "day": 38,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build non-closing byte adapter and checked Writer callback",
+    "step": 699,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java",
+    "day": 38,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Open staged file byte buffer and ZIP stream with fixed entry",
+    "step": 700,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java",
+    "day": 38,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Encode CSV close Writer finish ZIP then publish",
+    "step": 701,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java",
+    "day": 38,
+    "time": "10:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Implement independent archive structure CRC and CSV field verification",
+    "step": 702,
+    "path": "career/day-038/setup/verify-zip.py",
+    "day": 38,
+    "time": "11:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify completed archive central directory and independent CSV entry",
+    "step": 703,
+    "path": "career/day-038/setup/02-finished-zip.sh",
+    "day": 38,
+    "time": "11:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate compressed artifact into manifest CLI",
+    "step": 704,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java",
+    "day": 38,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Create ordinary and large-metadata archives and compare decompressed bytes",
+    "step": 705,
+    "path": "career/day-038/setup/03-export-archives.sh",
+    "day": 38,
+    "time": "12:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify explicit replacement and header-only archive",
+    "step": 706,
+    "path": "career/day-038/setup/04-replace-archives.sh",
+    "day": 38,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement Java archive inspector using buffered input and CRC32",
+    "step": 707,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java",
+    "day": 38,
+    "time": "13:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test duplicate multiline Unicode byte parity and archive overwrite policy",
+    "step": 708,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java",
+    "day": 38,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test failed entry encoding predicate and staging cleanup",
+    "step": 709,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java",
+    "day": 38,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused compressed archive assertions",
+    "step": 710,
+    "path": "career/day-038/setup/05-zip-tests.sh",
+    "day": 38,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register compressed archive regression main",
+    "step": 711,
+    "path": "career/project/Makefile",
+    "day": 38,
+    "time": "14:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean regression and rebuild archive",
+    "step": 712,
+    "path": "career/day-038/setup/06-package-regression.sh",
+    "day": 38,
+    "time": "15:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twenty JAR entry points and compressed export from package",
+    "step": 713,
+    "path": "career/day-038/setup/07-artifact-launch.sh",
+    "day": 38,
+    "time": "15:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice layered streams archive completion CRC and failure isolation",
+    "step": 714,
+    "path": "career/day-038/02-practice.md",
+    "day": 38,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover compressed export and prepare artifact integrity verification",
+    "step": 715,
+    "path": "career/day-038/03-handover.md",
+    "day": 38,
+    "time": "17:00"
   }
 ]

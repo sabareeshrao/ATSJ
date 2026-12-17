@@ -1,0 +1,6 @@
+# Day 038 release audit
+- Reviewed main 9f39eb6f94f2a6261b1e048c692dd7834e7d5af0, rules, release checklist, Day37 handover, roadmap, skills and question inventory. 45 baseline registry, replay and Day37 blob hashes matched remote. Clean package re-executed: 981 assertions plus parser probe, nineteen JAR launches, exact 90 production classes.
+- 20 meaningful actions (696–715), 2 original interview questions, two new competencies, eight exact-step communications. Prior replay IDs, source snapshots and mentor narration preserved; only new ZIP code and Makefile registration added.
+- 49 observed Linux command responses; unfinished central-directory defect reproduced and corrected. 26 new and 981 existing assertions (1007 total), plus parser probe. Independent ZIP structure, CRC and CSV parity verified; twenty archive entry points, exact 94 production classes verified.
+- M07 deepened; milestone count unchanged. Compression is not encryption; incremental output retains input snapshot and per-field memory. Provider restrictions from Day36 remain. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

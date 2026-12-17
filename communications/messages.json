@@ -3583,6 +3583,102 @@
       "body": "Incremental CSV and successful writer closure before publication verified. Next: compressed ZIP artifact with owned byte streams and independently verified entries.",
       "to": "Engineering team",
       "relatedAction": "Handover incremental CSV and prepare compressed archive export"
+    },
+    {
+      "id": "COM-295",
+      "day": 38,
+      "step": 696,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-038",
+      "body": "Add compressed inventory ZIP export while retaining all prior uncompressed CSV entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Define one-entry compressed machine CSV artifact contract"
+    },
+    {
+      "id": "COM-296",
+      "day": 38,
+      "step": 696,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Archive acceptance requirements",
+      "body": "Exactly one DEFLATED inventory.csv entry with the existing UTF-8 payload; finish and close the complete archive before staged publication. CRC and exact field validation required.",
+      "to": "Engineering team",
+      "relatedAction": "Define one-entry compressed machine CSV artifact contract"
+    },
+    {
+      "id": "COM-297",
+      "day": 38,
+      "step": 698,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Unfinished ZIP defect reproduced",
+      "body": "Closing and flushing only the entry leaves a ZIP without its central directory. ZipFile reports zip END header not found and the probe exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce missing ZIP end header before archive closure"
+    },
+    {
+      "id": "COM-298",
+      "day": 38,
+      "step": 703,
+      "time": "11:20",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Archive closure correction verified",
+      "body": "The completed staged ZIP has one entry, 17 uncompressed bytes and an independently verified CRC and CSV header.",
+      "to": "Engineering team",
+      "relatedAction": "Verify completed archive central directory and independent CSV entry"
+    },
+    {
+      "id": "COM-299",
+      "day": 38,
+      "step": 706,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Archive payload parity verified",
+      "body": "Ordinary decompressed payload is byte-identical to legacy CSV; boundary, filtered and header-only archive variants independently parse.",
+      "to": "Engineering team",
+      "relatedAction": "Verify explicit replacement and header-only archive"
+    },
+    {
+      "id": "COM-300",
+      "day": 38,
+      "step": 710,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "ZIP fault isolation and parity passed",
+      "body": "26 focused assertions passed, including malformed encoding, failed predicate, collision preservation and staging cleanup.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused compressed archive assertions"
+    },
+    {
+      "id": "COM-301",
+      "day": 38,
+      "step": 712,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1007 assertions plus the parser probe passed. Prior streaming and uncompressed export behaviors are unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean regression and rebuild archive"
+    },
+    {
+      "id": "COM-302",
+      "day": 38,
+      "step": 715,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 038 handover — ATSJ-038",
+      "body": "Compressed ZIP export independently verified. Next: streaming SHA-256 integrity checks with an independently trusted expected digest.",
+      "to": "Engineering team",
+      "relatedAction": "Handover compressed export and prepare artifact integrity verification"
     }
   ],
   "defects": [
@@ -3929,6 +4025,14 @@
       "opened": 678,
       "verifiedAt": 683,
       "proof": "UnclosedBufferProbe exited 1: zero bytes before close, 17 afterward. ClosedBufferProbe exited 0: 17 complete bytes after staged writer closure; independent parser passed."
+    },
+    {
+      "id": "BUG-038-A",
+      "title": "ZIP entry closed without completing central directory",
+      "day": 38,
+      "opened": 698,
+      "verifiedAt": 703,
+      "proof": "UnfinishedZipProbe exited 1 with zip END header not found after closing the entry. FinishedZipProbe exited 0: one complete 17-byte CSV entry; independent ZIP and CSV validation passed."
     }
   ]
 }

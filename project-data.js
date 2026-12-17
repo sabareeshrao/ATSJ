@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-037",
+  "revision": "atsj-career-038",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -172,7 +172,11 @@ window.DEEPRESEARCH_DATA={
     "Writer implementation": "#9ec5eb",
     "Streaming publication": "#bba8dc",
     "Streaming integration": "#aed0ea",
-    "Writer verification": "#b7d99e"
+    "Writer verification": "#b7d99e",
+    "ZIP export design": "#84c1b5",
+    "ZIP diagnostics": "#e0ab8b",
+    "Layered stream implementation": "#9ec5eb",
+    "ZIP integration": "#bba8dc"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -346,7 +350,11 @@ window.DEEPRESEARCH_DATA={
     "Writer implementation": "Incremental character writing",
     "Streaming publication": "Shared staged publication and owned UTF-8 buffer",
     "Streaming integration": "Manifest integration and independent CSV parity",
-    "Writer verification": "Incremental behavior, exception suppression and failure isolation"
+    "Writer verification": "Incremental behavior, exception suppression and failure isolation",
+    "ZIP export design": "One-entry ZIP export contract",
+    "ZIP diagnostics": "Central-directory completion defect",
+    "Layered stream implementation": "Character encoder, byte buffer and ZIP lifecycle",
+    "ZIP integration": "Manifest ZIP artifact integration"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4742,6 +4750,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 037 · 14:40",
           "status": "Development action",
           "lessonId": "D037-A16"
+        },
+        {
+          "start": 120,
+          "end": 121,
+          "name": "Register compressed archive regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register compressed archive regression main",
+          "anchor": "Day 038 · 14:40",
+          "status": "Development action",
+          "lessonId": "D038-A16"
         }
       ]
     },
@@ -11345,6 +11364,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D037-A20"
         }
       ]
+    },
+    "career/day-038/01-contract.md": {
+      "primary": "ZIP export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define one-entry compressed machine CSV artifact contract",
+          "domain": "ZIP export design",
+          "kind": "declaration",
+          "comment": "Define one-entry compressed machine CSV artifact contract",
+          "anchor": "Day 038 · 09:00",
+          "status": "Development action",
+          "lessonId": "D038-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java": {
+      "primary": "ZIP diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 29,
+          "name": "Construct unfinished central directory defect fixture",
+          "domain": "ZIP diagnostics",
+          "kind": "declaration",
+          "comment": "Construct unfinished central directory defect fixture",
+          "anchor": "Day 038 · 09:20",
+          "status": "Development action",
+          "lessonId": "D038-A02"
+        }
+      ]
+    },
+    "career/day-038/setup/01-unfinished-zip.sh": {
+      "primary": "ZIP diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce missing ZIP end header before archive closure",
+          "domain": "ZIP diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce missing ZIP end header before archive closure",
+          "anchor": "Day 038 · 09:40",
+          "status": "Development action",
+          "lessonId": "D038-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java": {
+      "primary": "Layered stream implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Build non-closing byte adapter and checked Writer callback",
+          "domain": "Layered stream implementation",
+          "kind": "declaration",
+          "comment": "Build non-closing byte adapter and checked Writer callback",
+          "anchor": "Day 038 · 10:00",
+          "status": "Development action",
+          "lessonId": "D038-A04"
+        },
+        {
+          "start": 43,
+          "end": 52,
+          "name": "Open staged file byte buffer and ZIP stream with fixed entry",
+          "domain": "Layered stream implementation",
+          "kind": "declaration",
+          "comment": "Open staged file byte buffer and ZIP stream with fixed entry",
+          "anchor": "Day 038 · 10:20",
+          "status": "Development action",
+          "lessonId": "D038-A05"
+        },
+        {
+          "start": 53,
+          "end": 68,
+          "name": "Encode CSV close Writer finish ZIP then publish",
+          "domain": "Layered stream implementation",
+          "kind": "declaration",
+          "comment": "Encode CSV close Writer finish ZIP then publish",
+          "anchor": "Day 038 · 10:40",
+          "status": "Development action",
+          "lessonId": "D038-A06"
+        }
+      ]
+    },
+    "career/day-038/setup/verify-zip.py": {
+      "primary": "Archive verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Implement independent archive structure CRC and CSV field verification",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Implement independent archive structure CRC and CSV field verification",
+          "anchor": "Day 038 · 11:00",
+          "status": "Development action",
+          "lessonId": "D038-A07"
+        }
+      ]
+    },
+    "career/day-038/setup/02-finished-zip.sh": {
+      "primary": "ZIP diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify completed archive central directory and independent CSV entry",
+          "domain": "ZIP diagnostics",
+          "kind": "declaration",
+          "comment": "Verify completed archive central directory and independent CSV entry",
+          "anchor": "Day 038 · 11:20",
+          "status": "Development action",
+          "lessonId": "D038-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java": {
+      "primary": "ZIP integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Integrate compressed artifact into manifest CLI",
+          "domain": "ZIP integration",
+          "kind": "declaration",
+          "comment": "Integrate compressed artifact into manifest CLI",
+          "anchor": "Day 038 · 11:40",
+          "status": "Development action",
+          "lessonId": "D038-A09"
+        }
+      ]
+    },
+    "career/day-038/setup/03-export-archives.sh": {
+      "primary": "ZIP integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Create ordinary and large-metadata archives and compare decompressed bytes",
+          "domain": "ZIP integration",
+          "kind": "declaration",
+          "comment": "Create ordinary and large-metadata archives and compare decompressed bytes",
+          "anchor": "Day 038 · 12:00",
+          "status": "Development action",
+          "lessonId": "D038-A10"
+        }
+      ]
+    },
+    "career/day-038/setup/04-replace-archives.sh": {
+      "primary": "ZIP integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify explicit replacement and header-only archive",
+          "domain": "ZIP integration",
+          "kind": "declaration",
+          "comment": "Verify explicit replacement and header-only archive",
+          "anchor": "Day 038 · 13:00",
+          "status": "Development action",
+          "lessonId": "D038-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java": {
+      "primary": "Archive verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 51,
+          "name": "Implement Java archive inspector using buffered input and CRC32",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Implement Java archive inspector using buffered input and CRC32",
+          "anchor": "Day 038 · 13:20",
+          "status": "Development action",
+          "lessonId": "D038-A12"
+        },
+        {
+          "start": 53,
+          "end": 71,
+          "name": "Test duplicate multiline Unicode byte parity and archive overwrite policy",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Test duplicate multiline Unicode byte parity and archive overwrite policy",
+          "anchor": "Day 038 · 13:40",
+          "status": "Development action",
+          "lessonId": "D038-A13"
+        },
+        {
+          "start": 73,
+          "end": 106,
+          "name": "Test failed entry encoding predicate and staging cleanup",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Test failed entry encoding predicate and staging cleanup",
+          "anchor": "Day 038 · 14:00",
+          "status": "Development action",
+          "lessonId": "D038-A14"
+        }
+      ]
+    },
+    "career/day-038/setup/05-zip-tests.sh": {
+      "primary": "Archive verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused compressed archive assertions",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Execute focused compressed archive assertions",
+          "anchor": "Day 038 · 14:20",
+          "status": "Development action",
+          "lessonId": "D038-A15"
+        }
+      ]
+    },
+    "career/day-038/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean regression and rebuild archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean regression and rebuild archive",
+          "anchor": "Day 038 · 15:00",
+          "status": "Development action",
+          "lessonId": "D038-A17"
+        }
+      ]
+    },
+    "career/day-038/setup/07-artifact-launch.sh": {
+      "primary": "Archive verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 29,
+          "name": "Verify twenty JAR entry points and compressed export from package",
+          "domain": "Archive verification",
+          "kind": "declaration",
+          "comment": "Verify twenty JAR entry points and compressed export from package",
+          "anchor": "Day 038 · 15:40",
+          "status": "Development action",
+          "lessonId": "D038-A18"
+        }
+      ]
+    },
+    "career/day-038/02-practice.md": {
+      "primary": "ZIP export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice layered streams archive completion CRC and failure isolation",
+          "domain": "ZIP export design",
+          "kind": "declaration",
+          "comment": "Practice layered streams archive completion CRC and failure isolation",
+          "anchor": "Day 038 · 16:20",
+          "status": "Development action",
+          "lessonId": "D038-A19"
+        }
+      ]
+    },
+    "career/day-038/03-handover.md": {
+      "primary": "ZIP export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover compressed export and prepare artifact integrity verification",
+          "domain": "ZIP export design",
+          "kind": "declaration",
+          "comment": "Handover compressed export and prepare artifact integrity verification",
+          "anchor": "Day 038 · 17:00",
+          "status": "Development action",
+          "lessonId": "D038-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -11720,6 +12038,17 @@ window.DEEPRESEARCH_DATA={
         "Streaming publication",
         "Streaming integration",
         "Writer verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 038",
+      [
+        "ZIP export design",
+        "ZIP diagnostics",
+        "Layered stream implementation",
+        "Archive verification",
+        "ZIP integration",
         "Build integration"
       ]
     ]
@@ -12603,6 +12932,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-037/setup/07-artifact-launch.sh#L1-L26",
         "career/day-037/03-practice.md#L1-L5",
         "career/day-037/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 038 · Compressed ZIP export and layered byte stream ownership",
+      "ids": [
+        "career/day-038/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java#L1-L29",
+        "career/day-038/setup/01-unfinished-zip.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L1-L41",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L43-L52",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L53-L68",
+        "career/day-038/setup/verify-zip.py#L1-L33",
+        "career/day-038/setup/02-finished-zip.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java#L1-L26",
+        "career/day-038/setup/03-export-archives.sh#L1-L6",
+        "career/day-038/setup/04-replace-archives.sh#L1-L4",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L1-L51",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L53-L71",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L73-L106",
+        "career/day-038/setup/05-zip-tests.sh#L1-L2",
+        "career/project/Makefile#L120-L121",
+        "career/day-038/setup/06-package-regression.sh#L1-L1",
+        "career/day-038/setup/07-artifact-launch.sh#L1-L29",
+        "career/day-038/02-practice.md#L1-L5",
+        "career/day-038/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -17464,6 +17818,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-037/03-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-038/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java#L1-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-038/setup/01-unfinished-zip.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java#L1-L29"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/01-unfinished-zip.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L43-L52",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L1-L41"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L53-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L43-L52"
+    },
+    {
+      "to": "career/day-038/setup/verify-zip.py#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L53-L68"
+    },
+    {
+      "to": "career/day-038/setup/02-finished-zip.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/verify-zip.py#L1-L33"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/02-finished-zip.sh#L1-L4"
+    },
+    {
+      "to": "career/day-038/setup/03-export-archives.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java#L1-L26"
+    },
+    {
+      "to": "career/day-038/setup/04-replace-archives.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/03-export-archives.sh#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L1-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/04-replace-archives.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L53-L71",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L1-L51"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L73-L106",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L53-L71"
+    },
+    {
+      "to": "career/day-038/setup/05-zip-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L73-L106"
+    },
+    {
+      "to": "career/project/Makefile#L120-L121",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/05-zip-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-038/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L120-L121"
+    },
+    {
+      "to": "career/day-038/setup/07-artifact-launch.sh#L1-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-038/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/setup/07-artifact-launch.sh#L1-L29"
+    },
+    {
+      "to": "career/day-038/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -18161,7 +18655,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-037/setup/06-package-regression.sh#L1-L1",
     "career/day-037/setup/07-artifact-launch.sh#L1-L26",
     "career/day-037/03-practice.md#L1-L5",
-    "career/day-037/04-handover.md#L1-L5"
+    "career/day-037/04-handover.md#L1-L5",
+    "career/day-038/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java#L1-L29",
+    "career/day-038/setup/01-unfinished-zip.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L1-L41",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L43-L52",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L53-L68",
+    "career/day-038/setup/verify-zip.py#L1-L33",
+    "career/day-038/setup/02-finished-zip.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java#L1-L26",
+    "career/day-038/setup/03-export-archives.sh#L1-L6",
+    "career/day-038/setup/04-replace-archives.sh#L1-L4",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L1-L51",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L53-L71",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L73-L106",
+    "career/day-038/setup/05-zip-tests.sh#L1-L2",
+    "career/project/Makefile#L120-L121",
+    "career/day-038/setup/06-package-regression.sh#L1-L1",
+    "career/day-038/setup/07-artifact-launch.sh#L1-L29",
+    "career/day-038/02-practice.md#L1-L5",
+    "career/day-038/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -18396,9 +18910,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 557,
-    "blocks": 695,
-    "steps": 695,
+    "files": 572,
+    "blocks": 715,
+    "steps": 715,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -21876,6 +22390,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 037 · Handover incremental CSV and prepare compressed archive export",
       "startStep": 695,
       "id": "career/day-037/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 038 · Define one-entry compressed machine CSV artifact contract",
+      "startStep": 696,
+      "id": "career/day-038/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 038 · Construct unfinished central directory defect fixture",
+      "startStep": 697,
+      "id": "career/project/packaged/fixtures/zipcsv/UnfinishedZipProbe.java#L1-L29"
+    },
+    {
+      "title": "Day 038 · Reproduce missing ZIP end header before archive closure",
+      "startStep": 698,
+      "id": "career/day-038/setup/01-unfinished-zip.sh#L1-L3"
+    },
+    {
+      "title": "Day 038 · Build non-closing byte adapter and checked Writer callback",
+      "startStep": 699,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L1-L41"
+    },
+    {
+      "title": "Day 038 · Open staged file byte buffer and ZIP stream with fixed entry",
+      "startStep": 700,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L43-L52"
+    },
+    {
+      "title": "Day 038 · Encode CSV close Writer finish ZIP then publish",
+      "startStep": 701,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java#L53-L68"
+    },
+    {
+      "title": "Day 038 · Implement independent archive structure CRC and CSV field verification",
+      "startStep": 702,
+      "id": "career/day-038/setup/verify-zip.py#L1-L33"
+    },
+    {
+      "title": "Day 038 · Verify completed archive central directory and independent CSV entry",
+      "startStep": 703,
+      "id": "career/day-038/setup/02-finished-zip.sh#L1-L4"
+    },
+    {
+      "title": "Day 038 · Integrate compressed artifact into manifest CLI",
+      "startStep": 704,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryZipExportDemo.java#L1-L26"
+    },
+    {
+      "title": "Day 038 · Create ordinary and large-metadata archives and compare decompressed bytes",
+      "startStep": 705,
+      "id": "career/day-038/setup/03-export-archives.sh#L1-L6"
+    },
+    {
+      "title": "Day 038 · Verify explicit replacement and header-only archive",
+      "startStep": 706,
+      "id": "career/day-038/setup/04-replace-archives.sh#L1-L4"
+    },
+    {
+      "title": "Day 038 · Implement Java archive inspector using buffered input and CRC32",
+      "startStep": 707,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L1-L51"
+    },
+    {
+      "title": "Day 038 · Test duplicate multiline Unicode byte parity and archive overwrite policy",
+      "startStep": 708,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L53-L71"
+    },
+    {
+      "title": "Day 038 · Test failed entry encoding predicate and staging cleanup",
+      "startStep": 709,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java#L73-L106"
+    },
+    {
+      "title": "Day 038 · Execute focused compressed archive assertions",
+      "startStep": 710,
+      "id": "career/day-038/setup/05-zip-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 038 · Register compressed archive regression main",
+      "startStep": 711,
+      "id": "career/project/Makefile#L120-L121"
+    },
+    {
+      "title": "Day 038 · Run complete clean regression and rebuild archive",
+      "startStep": 712,
+      "id": "career/day-038/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 038 · Verify twenty JAR entry points and compressed export from package",
+      "startStep": 713,
+      "id": "career/day-038/setup/07-artifact-launch.sh#L1-L29"
+    },
+    {
+      "title": "Day 038 · Practice layered streams archive completion CRC and failure isolation",
+      "startStep": 714,
+      "id": "career/day-038/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 038 · Handover compressed export and prepare artifact integrity verification",
+      "startStep": 715,
+      "id": "career/day-038/03-handover.md#L1-L5"
     }
   ]
 };

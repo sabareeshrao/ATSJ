@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 273 introduced, 2035 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 275 introduced, 2033 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -482,3 +482,10 @@ Shared answer: Q2099/Q2100.
 |---|---|---:|---|
 | Q2101 | What is the difference between OutputStream and Writer? | 679 | Introduced; practice pending |
 | Q2110 | What happens to exceptions thrown while closing resources in try-with-resources? | 690 | Introduced; practice pending |
+
+## Day 038
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2109 | In what order are multiple resources closed by try-with-resources? | 701 | Introduced; practice pending |
+| Q2102 | What is the purpose of BufferedInputStream and BufferedOutputStream? | 707 | Introduced; practice pending |

@@ -695,7 +695,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D037-A17": "The clean package gate passes 981 assertions plus the parser probe, including all previous publication tests after the shared-policy refactor.",
     "D037-A18": "Run all previous archive demos and the new streaming CLI. The independent parser confirms the file and archive verification confirms exactly 90 production classes.",
     "D037-A19": "Reproduce buffering, compare byte-for-byte exports and examine the suppressed exception chain. Explain why incremental CSV is not yet bounded-memory ingestion.",
-    "D037-A20": "The project now supports incremental buffered CSV with safe visibility after closure. Next, layer byte streams and a compressed ZIP artifact with independently verified contents."
+    "D037-A20": "The project now supports incremental buffered CSV with safe visibility after closure. Next, layer byte streams and a compressed ZIP artifact with independently verified contents.",
+    "D038-A01": "Publish one DEFLATED inventory.csv ZIP entry with exactly the existing CSV bytes. Use staged publication and require successful finalization; compression is not encryption.",
+    "D038-A02": "Close and flush a ZIP entry but inspect the archive before ZipOutputStream closes. ZipFile requires the completed central directory, not merely the entry data.",
+    "D038-A03": "ZipFile reports zip END header not found while the archive is unfinished. The assertion exits 1; after resource closure one entry is readable.",
+    "D038-A04": "The adapter forwards single and bulk bytes and flushes on close without closing the ZIP stream. This lets the encoder finish while the outer archive retains ownership.",
+    "D038-A05": "Layer Files.newOutputStream, BufferedOutputStream and ZipOutputStream in try-with-resources. Open exactly one fixed inventory.csv entry and keep the shared publication mode.",
+    "D038-A06": "Use a reporting UTF-8 encoder, close the buffered writer through the non-closing adapter, close the entry and finish the archive. Outer resources close before the shared publisher exposes the destination.",
+    "D038-A07": "Python zipfile checks the exact entry list, DEFLATED method, CRC and decompressed size. The CSV parser checks exact fields and optional byte parity against a reference file.",
+    "D038-A08": "The finished archive contains one inventory.csv entry with 17 uncompressed bytes. The independent verification confirms DEFLATED compression, CRC and exact header; the defect is corrected.",
+    "D038-A09": "Import accepted survey metadata, stream selected records into the ZIP publisher and report archive filename, bytes, fixed entry and unchanged registry.",
+    "D038-A10": "Create both ZIP exports; independent parser verifies ordinary and boundary records. The ordinary entry is byte-identical to the legacy uncompressed CSV.",
+    "D038-A11": "Replace the ordinary ZIP with the filtered two-row entry and create a separate header-only archive. Independent verification confirms both complete archives and their CRC.",
+    "D038-A12": "Open the archive, check one fixed DEFLATED entry, read its decompressed bytes through BufferedInputStream, and compare entry size and calculated CRC32.",
+    "D038-A13": "Check predicate invocation, normalized output path, exact CSV payload and CREATE collision preservation. Explicit REPLACE changes the complete archive to header-only content.",
+    "D038-A14": "Verify partial entry failure and malformed UTF-16 cannot replace prior archive, while predicate and invalid ID failures create no ZIP. Test-owned temporary directory is cleaned.",
+    "D038-A15": "All 26 focused assertions pass for fixed entry structure, CRC, byte parity, overwrite control and failure isolation.",
+    "D038-A16": "Append the ZIP publisher test to the existing suite while preserving all prior tests and package targets.",
+    "D038-A17": "The clean package gate passes 1007 assertions plus the parser probe, including all previous export behavior.",
+    "D038-A18": "Run all previous archive demos and the new ZIP CLI. Independently verify the ZIP payload and confirm exactly 94 production classes in the JAR.",
+    "D038-A19": "Reproduce the unfinished archive defect, trace ownership through stream layers, compare compressed and uncompressed payloads, and distinguish compression from encryption.",
+    "D038-A20": "The project produces verified compressed CSV archives without assembling the entire CSV String. Next, calculate and independently verify SHA-256 artifact digests."
   },
   "files": {},
   "briefEnglishDays": [
@@ -711,6 +731,7 @@ window.TRANSCRIPT_MENTOR_TE={
     34,
     35,
     36,
-    37
+    37,
+    38
   ]
 };

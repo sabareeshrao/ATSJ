@@ -16809,10 +16809,10 @@
   },
   {
     "id": 2102,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 38,
+    "step": 707,
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ZipCsvPublisherTest.java",
     "learner_verified": false
   },
   {
@@ -16865,10 +16865,10 @@
   },
   {
     "id": 2109,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 38,
+    "step": 701,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ZipCsvPublisher.java",
     "learner_verified": false
   },
   {

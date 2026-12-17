@@ -431,5 +431,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 38,
+    "title": "Compressed ZIP export and layered byte stream ownership",
+    "start": 696,
+    "end": 715,
+    "actions": 20,
+    "questions": 2,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]
