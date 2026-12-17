@@ -4,7 +4,7 @@ JAVA ?= java
 JAVAC ?= javac
 JAVAC_FLAGS := -source 21 -target 21 -encoding UTF-8
 MAIN_SOURCES := $(sort $(wildcard packaged/src/main/java/com/atsj/survey/*/*.java))
-TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java))
+TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java packaged/src/test/java/com/atsj/survey/cli/*.java))
 HISTORICAL_SOURCES := $(sort $(wildcard src/*.java))
 PACKAGED_CP := build/packaged/main:build/packaged/test
 PACKAGED_TESTS := com.atsj.survey.service.ManifestImportTest \
@@ -188,3 +188,5 @@ PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
 PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest
 PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest
 PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest
+
+PACKAGED_TESTS += com.atsj.survey.cli.VersionedManifestOperatorTest

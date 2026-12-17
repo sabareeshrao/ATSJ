@@ -247,3 +247,7 @@ Original stale-intake gap, 35 corrected focused checks, strict Make and JUnit re
 ## Day 064
 
 Original unsafe lost-acknowledgement consumer, 52 corrected focused checks with exact receipt output, strict Make and JUnit regression, archive CLI and hosted full Maven/offline repeat with byte-identical artifacts. [Actual outputs](../career/day-064/VERIFICATION.md).
+
+## Day 065
+
+Focused source/fixture failure and correction, initial Make test discovery failure, 27 focused checks, local strict Make and independent JUnit, exact archive compatibility and twelve isolated packaged CLI executions. [Actual outputs](../career/day-065/VERIFICATION.md).

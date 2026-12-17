@@ -1257,7 +1257,32 @@ window.TRANSCRIPT_MENTOR_TE={
     "D064-A26": "The repeated clean build passes the same tests and produces identical archive bytes and digest for the observed toolchain.",
     "D064-A27": "The facade preserves original APIs and deepens M08–M11, but does not provide durable commit evidence or actual recovery from an unknown outcome.",
     "D064-A28": "Reproduce the unsafe lost-acknowledgement consumer, verify the corrected receipt and independently test a later duplicate with escaped text.",
-    "D064-A29": "Next compose the receipt boundary into a separate operator CLI, test actual commands and exit codes, and preserve the original executable entry point."
+    "D064-A29": "Next compose the receipt boundary into a separate operator CLI, test actual commands and exit codes, and preserve the original executable entry point.",
+    "D065-A01": "The two manifest operations share one fresh local store, but are independently atomic. The token must never imply persistence across JVMs.",
+    "D065-A02": "Use separate process codes for usage, rejection, stale, infrastructure, uncertain acknowledgement and interruption; successful empty is distinct from stale.",
+    "D065-A03": "Keep the old JAR main intact. Delegate to a return-code method so tests do not terminate their own JVM; main alone calls System.exit for nonzero status.",
+    "D065-A04": "Accept exactly three arguments, validate both nonblank paths and canonical signed-long-range decimal token. Reject overflow and invalid path syntax before a seed write.",
+    "D065-A05": "Construct the local store per run and reuse the bounded two-worker service. Seed against version zero; only an applied or empty seed permits the conditional second action.",
+    "D065-A06": "Restore the interrupt flag and report 130 separately. The narrow usage catch covers argument parsing; unchecked faults in the application remain visible.",
+    "D065-A07": "Keep original receipt fields unchanged; show snapshot as a separate observed LOCAL state. Unknown write effect never produces an inferred state line.",
+    "D065-A08": "An exhaustive pattern switch maps the sealed result to exit status. Stale and unknown acknowledgement require distinct operator decisions, not a blind retry.",
+    "D065-A09": "Capture stdout/stderr and integer status without calling main, own temporary TSV fixtures and exercise the real local port.",
+    "D065-A10": "Compare exact receipt lines, state versions and totals; a late duplicate cannot publish a prefix and invalid physical data wins before stale.",
+    "D065-A11": "Missing input leaves a successful seed in local state. A rejected seed never attempts intake; empty seed allows expected version zero.",
+    "D065-A12": "Check canonical token rules including overflow, wrong arity and invalid path without publication; interrupted caller returns 130 and retains the flag.",
+    "D065-A13": "A test port commits the second import then throws a checked failure. The CLI must return 6, omit its inferred snapshot, and make no extra write attempt.",
+    "D065-A14": "The compiler rejected access to a package-private header and incorrect checked exception constructor signatures. Use the documented TSV schema and actual exception contracts; the initial header correction then failed the first applied assertion.",
+    "D065-A15": "After using the exact public file format and exception constructors, strict compilation and all 27 checks pass, including unknown effect without retry.",
+    "D065-A16": "The initial Make run reached the registered CLI test but could not load its class because the source wildcard only compiled service tests. Inventory parity alone is insufficient.",
+    "D065-A17": "Include CLI test sources in Make and allow the CLI package in the JUnit bridge registry guard. Preserve service and historical tests.",
+    "D065-A18": "The registry contains 50 packaged entry points and eight historical Make mains; compile-and-run verification is still required.",
+    "D065-A19": "All 58 Make mains execute, reporting 1,927 named checks, and all 52 JUnit cases pass. The newly registered CLI tests actually executed.",
+    "D065-A20": "The archive has exactly 249 production classes, no test payload or source; legacy main still reports 11 attempts, four accepted and 37 images.",
+    "D065-A21": "Build controlled temporary files; invoke the actual class from the same JAR, capture both streams, check status and snapshot, and remove the work directory.",
+    "D065-A22": "Applied, stale, empty, duplicate, invalid row, invalid header, missing file, failed seed, overflow and fresh sessions produce the recorded status and coherent state.",
+    "D065-A23": "The tested slice reinforces M08–M11 without a new milestone. Seed and intake are separate operations; durable recovery and hosted build verification are outside the local evidence.",
+    "D065-A24": "Predict and verify matching and stale tokens, header-only no-op, late duplicate and process-local reset, then reproduce the test inventory problem independently.",
+    "D065-A25": "The local adapter works end to end. Next make application configuration and composition explicit for reusable service integration without silently changing session scope."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1300,6 +1325,7 @@ window.TRANSCRIPT_MENTOR_TE={
     61,
     62,
     63,
-    64
+    64,
+    65
   ]
 };

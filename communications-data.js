@@ -6211,6 +6211,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Typed receipt boundary verified for the local reference. Next build a separate version-aware operator CLI with actual exit and state evidence.",
       "to": "Engineering team",
       "relatedAction": "Hand over the receipt service for a runnable operator entry point"
+    },
+    {
+      "id": "COM-514",
+      "day": 65,
+      "step": 1258,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Local operator scope",
+      "body": "Compose the existing typed receipt service in a separate CLI. Seed and conditional intake share one local session; preserve the legacy entry point and do not present the token as durable.",
+      "to": "Engineering team",
+      "relatedAction": "Define a single-session operator and explicit version scope"
+    },
+    {
+      "id": "COM-515",
+      "day": 65,
+      "step": 1259,
+      "time": "09:20",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Outcome policy accepted",
+      "body": "Exit 0 for applied/empty, 2 usage, 3 rejected, 4 stale, 5 infrastructure, 6 unknown write acknowledgement, 130 interrupted. A failed seed stops the workflow.",
+      "to": "Engineering team",
+      "relatedAction": "Agree typed outcomes and process exit contract"
+    },
+    {
+      "id": "COM-516",
+      "day": 65,
+      "step": 1271,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused fixture rejected by compiler",
+      "body": "The initial test tried a package-private header and incorrect exception overloads. The next run exposed a wrong fixture header; use the actual public TSV schema and constructor signatures.",
+      "to": "Engineering team",
+      "relatedAction": "Investigate the initial focused compilation failure"
+    },
+    {
+      "id": "COM-517",
+      "day": 65,
+      "step": 1272,
+      "time": "14:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused CLI regression green",
+      "body": "Strict compilation and all 27 checks pass, including an actual commit followed by a lost acknowledgement: unknown status and no retry.",
+      "to": "Engineering team",
+      "relatedAction": "Verify the corrected focused operator test suite"
+    },
+    {
+      "id": "COM-518",
+      "day": 65,
+      "step": 1273,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Test discovery gap in Make",
+      "body": "Registry parity passed, but Make did not compile CLI package tests; the new main was not loadable. Fix the source wildcard and JUnit bridge guard as well as the registry.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce a test inventory versus compilation-scope mismatch"
+    },
+    {
+      "id": "COM-519",
+      "day": 65,
+      "step": 1276,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Full regression confirms test discovery",
+      "body": "58 Make mains, 1927 named checks, and 52 passing independently executed JUnit cases confirm both lanes include the CLI test.",
+      "to": "Engineering team",
+      "relatedAction": "Run strict regression and independent JUnit after discovery fix"
+    },
+    {
+      "id": "COM-520",
+      "day": 65,
+      "step": 1279,
+      "time": "16:20",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Twelve isolated process cases verified",
+      "body": "The JAR CLI emits the recorded seed and intake state with distinct exit codes; repeated fresh launches do not share state.",
+      "to": "Engineering team",
+      "relatedAction": "Run twelve separate JVM invocations and compare actual exit codes"
+    },
+    {
+      "id": "COM-521",
+      "day": 65,
+      "step": 1282,
+      "time": "17:35",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 065 handover",
+      "body": "The separate CLI reference is locally verified and the legacy JAR entry point retained. Next introduce validated application settings and a reusable composition boundary.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over the operator and plan a validated composition boundary"
     }
   ],
   "defects": [
@@ -6789,6 +6885,22 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1231,
       "verifiedAt": 1248,
       "proof": "Actual baseline exits 1: adapter applies one row then ACK_LOST; unsafe consumer reports 0 while registry size is 1. Corrected opt-in receipt returns UNKNOWN effect and counts, preserves exact WriteFailure, and does not retry. 52 focused checks pass. Existing checked exception contract intentionally unchanged."
+    },
+    {
+      "id": "BUG-065-A",
+      "title": "CLI regression fixture used inaccessible header, wrong checked exception overloads and wrong TSV schema",
+      "day": 65,
+      "opened": 1271,
+      "verifiedAt": 1272,
+      "proof": "Actual compilation exits 1 with access and constructor errors; first corrected compile exits 1 on applied assertion; correct documented TSV schema and constructors produce strict compile and 27 passing checks."
+    },
+    {
+      "id": "BUG-065-B",
+      "title": "Registered CLI regression excluded by Make source wildcard",
+      "day": 65,
+      "opened": 1273,
+      "verifiedAt": 1276,
+      "proof": "Full Make exits 2 with ClassNotFoundException for VersionedManifestOperatorTest despite registry parity. Include CLI tests in compilation and bridge guard; 58 Make mains and 52 JUnit cases pass."
     }
   ]
 };

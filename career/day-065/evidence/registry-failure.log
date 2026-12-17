@@ -1,0 +1,7 @@
+PASS equal versions cannot be stale
+PASS temporary manifest removed
+52 checks passed
+=== com.atsj.survey.cli.VersionedManifestOperatorTest ===
+Error: Could not find or load main class com.atsj.survey.cli.VersionedManifestOperatorTest
+Caused by: java.lang.ClassNotFoundException: com.atsj.survey.cli.VersionedManifestOperatorTest
+make: *** [Makefile:34: test-packaged] Error 1

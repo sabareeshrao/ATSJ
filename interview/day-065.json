@@ -1,0 +1,35 @@
+[
+  {
+    "id": 33,
+    "code": "Q0033",
+    "question": "Do you know about System.exit() in Java?",
+    "answer": "System.exit(int status) requests JVM termination and supplies a status to the invoking process. Zero conventionally means success; nonzero values distinguish failures. In the ATSJ CLI, only main invokes System.exit for a nonzero status; the testable run method returns a code instead.",
+    "day": 65,
+    "step": 1260,
+    "action": "D065-A03",
+    "status": "introduced",
+    "evidence": "career/day-065/VERIFICATION.md"
+  },
+  {
+    "id": 34,
+    "code": "Q0034",
+    "question": "What happens internally when System.exit() is called?",
+    "answer": "System.exit calls Runtime.getRuntime().exit(status), initiating JVM shutdown: registered shutdown hooks run concurrently in unspecified order, and the JVM terminates after the shutdown sequence. A shutdown hook can block shutdown; normal stack unwinding and finally blocks are not guaranteed by termination. Do not call it inside reusable service logic or a test runner; return a status from the boundary instead.",
+    "day": 65,
+    "step": 1260,
+    "action": "D065-A03",
+    "status": "introduced",
+    "evidence": "career/day-065/VERIFICATION.md"
+  },
+  {
+    "id": 35,
+    "code": "Q0035",
+    "question": "Did you get a chance to use System.exit() in your project?",
+    "answer": "In the ATSJ reference project, VersionedManifestOperator.main calls System.exit for a nonzero mapped result. An independently tested run method returns the result and writes to supplied streams, keeping tests in-process. Actual packaged subprocess checks demonstrate exit 0 for applied/empty, 2 usage, 3 rejection, 4 stale and 5 read failure; injected tests verify 6 uncertain and 130 interruption. This is project work, not claimed employment experience.",
+    "day": 65,
+    "step": 1279,
+    "action": "D065-A22",
+    "status": "introduced",
+    "evidence": "career/day-065/VERIFICATION.md"
+  }
+]

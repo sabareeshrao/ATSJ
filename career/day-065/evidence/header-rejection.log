@@ -1,0 +1,5 @@
+Focused strict compilation: exit 0
+Exception in thread "main" java.lang.AssertionError: applied returns 0 and no stderr
+	at com.atsj.survey.cli.VersionedManifestOperatorTest.check(VersionedManifestOperatorTest.java:21)
+	at com.atsj.survey.cli.VersionedManifestOperatorTest.localCases(VersionedManifestOperatorTest.java:45)
+	at com.atsj.survey.cli.VersionedManifestOperatorTest.main(VersionedManifestOperatorTest.java:134)

@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-064",
+  "revision": "atsj-career-065",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -283,7 +283,9 @@ window.DEEPRESEARCH_DATA={
     "Intake regression": "#f0b88d",
     "Intake receipts": "#a5c6eb",
     "Receipt formatting": "#8ecfb9",
-    "Receipt regression": "#f0b88d"
+    "Receipt regression": "#f0b88d",
+    "Operator CLI": "#a5c6eb",
+    "Operator regression": "#f0b88d"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -568,7 +570,9 @@ window.DEEPRESEARCH_DATA={
     "Intake regression": "Bounded integration and failure-path checks",
     "Intake receipts": "Typed receipts and explicit publication knowledge",
     "Receipt formatting": "Deterministic operator diagnostics",
-    "Receipt regression": "Real outcomes, uncertainty and receipt correctness"
+    "Receipt regression": "Real outcomes, uncertainty and receipt correctness",
+    "Operator CLI": "Version-aware process boundary and local state",
+    "Operator regression": "Exact process status and same-session state"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -20215,6 +20219,377 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D064-A29"
         }
       ]
+    },
+    "career/day-065/01-contract.md": {
+      "primary": "Operator CLI",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Define a single-session operator and explicit version scope",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Define a single-session operator and explicit version scope",
+          "anchor": "Day 065 · 09:00",
+          "status": "Development action",
+          "lessonId": "D065-A01"
+        }
+      ]
+    },
+    "career/day-065/02-exit-policy.md": {
+      "primary": "Operator CLI",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Agree typed outcomes and process exit contract",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Agree typed outcomes and process exit contract",
+          "anchor": "Day 065 · 09:20",
+          "status": "Development action",
+          "lessonId": "D065-A02"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java": {
+      "primary": "Operator CLI",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 15,
+          "end": 24,
+          "name": "Create a separate main entry point and process exit boundary",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Create a separate main entry point and process exit boundary",
+          "anchor": "Day 065 · 09:40",
+          "status": "Development action",
+          "lessonId": "D065-A03"
+        },
+        {
+          "start": 26,
+          "end": 34,
+          "name": "Validate invocation and bounded canonical version before file access",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Validate invocation and bounded canonical version before file access",
+          "anchor": "Day 065 · 10:00",
+          "status": "Development action",
+          "lessonId": "D065-A04"
+        },
+        {
+          "start": 36,
+          "end": 59,
+          "name": "Compose the local adapter, receipt service and seed gate",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Compose the local adapter, receipt service and seed gate",
+          "anchor": "Day 065 · 10:25",
+          "status": "Development action",
+          "lessonId": "D065-A05"
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "name": "Preserve interruption and avoid misclassifying programming errors",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Preserve interruption and avoid misclassifying programming errors",
+          "anchor": "Day 065 · 10:50",
+          "status": "Development action",
+          "lessonId": "D065-A06"
+        },
+        {
+          "start": 67,
+          "end": 74,
+          "name": "Render phase-specific receipts and coherent local snapshots",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Render phase-specific receipts and coherent local snapshots",
+          "anchor": "Day 065 · 11:10",
+          "status": "Development action",
+          "lessonId": "D065-A07"
+        },
+        {
+          "start": 76,
+          "end": 89,
+          "name": "Map every receipt variant to a stable process code",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Map every receipt variant to a stable process code",
+          "anchor": "Day 065 · 11:30",
+          "status": "Development action",
+          "lessonId": "D065-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java": {
+      "primary": "Operator regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 18,
+          "end": 40,
+          "name": "Build a direct test harness with isolated streams and fixtures",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Build a direct test harness with isolated streams and fixtures",
+          "anchor": "Day 065 · 12:00",
+          "status": "Development action",
+          "lessonId": "D065-A09"
+        },
+        {
+          "start": 41,
+          "end": 69,
+          "name": "Assert same-session applied, stale, empty, and rejected outcomes",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Assert same-session applied, stale, empty, and rejected outcomes",
+          "anchor": "Day 065 · 12:20",
+          "status": "Development action",
+          "lessonId": "D065-A10"
+        },
+        {
+          "start": 70,
+          "end": 83,
+          "name": "Test read errors, seed short-circuit, and empty seed behavior",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Test read errors, seed short-circuit, and empty seed behavior",
+          "anchor": "Day 065 · 12:40",
+          "status": "Development action",
+          "lessonId": "D065-A11"
+        },
+        {
+          "start": 84,
+          "end": 103,
+          "name": "Exercise CLI usage boundaries and preserve interruption",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Exercise CLI usage boundaries and preserve interruption",
+          "anchor": "Day 065 · 13:00",
+          "status": "Development action",
+          "lessonId": "D065-A12"
+        },
+        {
+          "start": 104,
+          "end": 129,
+          "name": "Inject a lost acknowledgement after an actual write",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Inject a lost acknowledgement after an actual write",
+          "anchor": "Day 065 · 13:20",
+          "status": "Development action",
+          "lessonId": "D065-A13"
+        }
+      ]
+    },
+    "career/day-065/evidence/compile-rejection.log": {
+      "primary": "Operator regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Investigate the initial focused compilation failure",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Investigate the initial focused compilation failure",
+          "anchor": "Day 065 · 13:40",
+          "status": "Development action",
+          "lessonId": "D065-A14"
+        }
+      ]
+    },
+    "career/day-065/evidence/focused.log": {
+      "primary": "Operator regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 29,
+          "name": "Verify the corrected focused operator test suite",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Verify the corrected focused operator test suite",
+          "anchor": "Day 065 · 14:00",
+          "status": "Development action",
+          "lessonId": "D065-A15"
+        }
+      ]
+    },
+    "career/day-065/evidence/registry-failure.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reproduce a test inventory versus compilation-scope mismatch",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Reproduce a test inventory versus compilation-scope mismatch",
+          "anchor": "Day 065 · 14:20",
+          "status": "Development action",
+          "lessonId": "D065-A16"
+        }
+      ]
+    },
+    "career/day-065/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Align test discovery, compilation scope and both test inventories",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Align test discovery, compilation scope and both test inventories",
+          "anchor": "Day 065 · 14:40",
+          "status": "Development action",
+          "lessonId": "D065-A17"
+        }
+      ]
+    },
+    "career/day-065/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Verify the independent test inventory parity",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify the independent test inventory parity",
+          "anchor": "Day 065 · 15:00",
+          "status": "Development action",
+          "lessonId": "D065-A18"
+        }
+      ]
+    },
+    "career/day-065/evidence/local-strict-brief.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Run strict regression and independent JUnit after discovery fix",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Run strict regression and independent JUnit after discovery fix",
+          "anchor": "Day 065 · 15:20",
+          "status": "Development action",
+          "lessonId": "D065-A19"
+        }
+      ]
+    },
+    "career/day-065/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Verify production archive and unchanged legacy executable entry point",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify production archive and unchanged legacy executable entry point",
+          "anchor": "Day 065 · 15:45",
+          "status": "Development action",
+          "lessonId": "D065-A20"
+        }
+      ]
+    },
+    "career/day-065/setup/operator-acceptance.sh": {
+      "primary": "Operator regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 47,
+          "name": "Construct isolated packaged-process acceptance cases",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Construct isolated packaged-process acceptance cases",
+          "anchor": "Day 065 · 16:00",
+          "status": "Development action",
+          "lessonId": "D065-A21"
+        }
+      ]
+    },
+    "career/day-065/evidence/operator-process.log": {
+      "primary": "Operator regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 89,
+          "name": "Run twelve separate JVM invocations and compare actual exit codes",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Run twelve separate JVM invocations and compare actual exit codes",
+          "anchor": "Day 065 · 16:20",
+          "status": "Development action",
+          "lessonId": "D065-A22"
+        }
+      ]
+    },
+    "career/day-065/05-acceptance.md": {
+      "primary": "Operator CLI",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reconcile the end-to-end acceptance and local-only limitations",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Reconcile the end-to-end acceptance and local-only limitations",
+          "anchor": "Day 065 · 16:45",
+          "status": "Development action",
+          "lessonId": "D065-A23"
+        }
+      ]
+    },
+    "career/day-065/03-practice.md": {
+      "primary": "Operator regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Practice versioned process outcomes and independent defect diagnosis",
+          "domain": "Operator regression",
+          "kind": "declaration",
+          "comment": "Practice versioned process outcomes and independent defect diagnosis",
+          "anchor": "Day 065 · 17:10",
+          "status": "Development action",
+          "lessonId": "D065-A24"
+        }
+      ]
+    },
+    "career/day-065/04-handover.md": {
+      "primary": "Operator CLI",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over the operator and plan a validated composition boundary",
+          "domain": "Operator CLI",
+          "kind": "declaration",
+          "comment": "Hand over the operator and plan a validated composition boundary",
+          "anchor": "Day 065 · 17:35",
+          "status": "Development action",
+          "lessonId": "D065-A25"
+        }
+      ]
     }
   },
   "sections": [
@@ -20876,6 +21251,14 @@ window.DEEPRESEARCH_DATA={
         "Receipt regression",
         "Build automation",
         "Build reproducibility"
+      ]
+    ],
+    [
+      "Day 065",
+      [
+        "Operator CLI",
+        "Operator regression",
+        "Build automation"
       ]
     ]
   ],
@@ -22455,6 +22838,36 @@ window.DEEPRESEARCH_DATA={
         "career/day-064/05-acceptance.md#L1-L13",
         "career/day-064/03-practice.md#L1-L6",
         "career/day-064/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 065 · Version-aware manifest intake operator CLI and end-to-end acceptance",
+      "ids": [
+        "career/day-065/01-contract.md#L1-L7",
+        "career/day-065/02-exit-policy.md#L1-L13",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L15-L24",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L26-L34",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L36-L59",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L60-L65",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L67-L74",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L76-L89",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L18-L40",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L41-L69",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L70-L83",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L84-L103",
+        "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L104-L129",
+        "career/day-065/evidence/compile-rejection.log#L1-L14",
+        "career/day-065/evidence/focused.log#L1-L29",
+        "career/day-065/evidence/registry-failure.log#L1-L7",
+        "career/day-065/regression-registration.patch#L1-L41",
+        "career/day-065/evidence/parity.log#L1-L2",
+        "career/day-065/evidence/local-strict-brief.log#L1-L10",
+        "career/day-065/evidence/make-archive.log#L1-L18",
+        "career/day-065/setup/operator-acceptance.sh#L1-L47",
+        "career/day-065/evidence/operator-process.log#L1-L89",
+        "career/day-065/05-acceptance.md#L1-L7",
+        "career/day-065/03-practice.md#L1-L10",
+        "career/day-065/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -31250,6 +31663,181 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-064/03-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-065/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-065/02-exit-policy.md#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L15-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/02-exit-policy.md#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L26-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L15-L24"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L36-L59",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L26-L34"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L60-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L36-L59"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L67-L74",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L60-L65"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L76-L89",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L67-L74"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L18-L40",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L76-L89"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L41-L69",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L18-L40"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L70-L83",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L41-L69"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L84-L103",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L70-L83"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L104-L129",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L84-L103"
+    },
+    {
+      "to": "career/day-065/evidence/compile-rejection.log#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L104-L129"
+    },
+    {
+      "to": "career/day-065/evidence/focused.log#L1-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/compile-rejection.log#L1-L14"
+    },
+    {
+      "to": "career/day-065/evidence/registry-failure.log#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/focused.log#L1-L29"
+    },
+    {
+      "to": "career/day-065/regression-registration.patch#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/registry-failure.log#L1-L7"
+    },
+    {
+      "to": "career/day-065/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/regression-registration.patch#L1-L41"
+    },
+    {
+      "to": "career/day-065/evidence/local-strict-brief.log#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-065/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/local-strict-brief.log#L1-L10"
+    },
+    {
+      "to": "career/day-065/setup/operator-acceptance.sh#L1-L47",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-065/evidence/operator-process.log#L1-L89",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/setup/operator-acceptance.sh#L1-L47"
+    },
+    {
+      "to": "career/day-065/05-acceptance.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/evidence/operator-process.log#L1-L89"
+    },
+    {
+      "to": "career/day-065/03-practice.md#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/05-acceptance.md#L1-L7"
+    },
+    {
+      "to": "career/day-065/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-065/03-practice.md#L1-L10"
     }
   ],
   "events": [
@@ -32509,7 +33097,32 @@ window.DEEPRESEARCH_DATA={
     "career/day-064/evidence/ci-repeat.log#L1-L30",
     "career/day-064/05-acceptance.md#L1-L13",
     "career/day-064/03-practice.md#L1-L6",
-    "career/day-064/04-handover.md#L1-L5"
+    "career/day-064/04-handover.md#L1-L5",
+    "career/day-065/01-contract.md#L1-L7",
+    "career/day-065/02-exit-policy.md#L1-L13",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L15-L24",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L26-L34",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L36-L59",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L60-L65",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L67-L74",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L76-L89",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L18-L40",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L41-L69",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L70-L83",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L84-L103",
+    "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L104-L129",
+    "career/day-065/evidence/compile-rejection.log#L1-L14",
+    "career/day-065/evidence/focused.log#L1-L29",
+    "career/day-065/evidence/registry-failure.log#L1-L7",
+    "career/day-065/regression-registration.patch#L1-L41",
+    "career/day-065/evidence/parity.log#L1-L2",
+    "career/day-065/evidence/local-strict-brief.log#L1-L10",
+    "career/day-065/evidence/make-archive.log#L1-L18",
+    "career/day-065/setup/operator-acceptance.sh#L1-L47",
+    "career/day-065/evidence/operator-process.log#L1-L89",
+    "career/day-065/05-acceptance.md#L1-L7",
+    "career/day-065/03-practice.md#L1-L10",
+    "career/day-065/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -32744,9 +33357,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 968,
-    "blocks": 1257,
-    "steps": 1257,
+    "files": 984,
+    "blocks": 1282,
+    "steps": 1282,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -39034,6 +39647,131 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 064 · Hand over the receipt service for a runnable operator entry point",
       "startStep": 1257,
       "id": "career/day-064/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 065 · Define a single-session operator and explicit version scope",
+      "startStep": 1258,
+      "id": "career/day-065/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 065 · Agree typed outcomes and process exit contract",
+      "startStep": 1259,
+      "id": "career/day-065/02-exit-policy.md#L1-L13"
+    },
+    {
+      "title": "Day 065 · Create a separate main entry point and process exit boundary",
+      "startStep": 1260,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L15-L24"
+    },
+    {
+      "title": "Day 065 · Validate invocation and bounded canonical version before file access",
+      "startStep": 1261,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L26-L34"
+    },
+    {
+      "title": "Day 065 · Compose the local adapter, receipt service and seed gate",
+      "startStep": 1262,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L36-L59"
+    },
+    {
+      "title": "Day 065 · Preserve interruption and avoid misclassifying programming errors",
+      "startStep": 1263,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L60-L65"
+    },
+    {
+      "title": "Day 065 · Render phase-specific receipts and coherent local snapshots",
+      "startStep": 1264,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L67-L74"
+    },
+    {
+      "title": "Day 065 · Map every receipt variant to a stable process code",
+      "startStep": 1265,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java#L76-L89"
+    },
+    {
+      "title": "Day 065 · Build a direct test harness with isolated streams and fixtures",
+      "startStep": 1266,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L18-L40"
+    },
+    {
+      "title": "Day 065 · Assert same-session applied, stale, empty, and rejected outcomes",
+      "startStep": 1267,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L41-L69"
+    },
+    {
+      "title": "Day 065 · Test read errors, seed short-circuit, and empty seed behavior",
+      "startStep": 1268,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L70-L83"
+    },
+    {
+      "title": "Day 065 · Exercise CLI usage boundaries and preserve interruption",
+      "startStep": 1269,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L84-L103"
+    },
+    {
+      "title": "Day 065 · Inject a lost acknowledgement after an actual write",
+      "startStep": 1270,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java#L104-L129"
+    },
+    {
+      "title": "Day 065 · Investigate the initial focused compilation failure",
+      "startStep": 1271,
+      "id": "career/day-065/evidence/compile-rejection.log#L1-L14"
+    },
+    {
+      "title": "Day 065 · Verify the corrected focused operator test suite",
+      "startStep": 1272,
+      "id": "career/day-065/evidence/focused.log#L1-L29"
+    },
+    {
+      "title": "Day 065 · Reproduce a test inventory versus compilation-scope mismatch",
+      "startStep": 1273,
+      "id": "career/day-065/evidence/registry-failure.log#L1-L7"
+    },
+    {
+      "title": "Day 065 · Align test discovery, compilation scope and both test inventories",
+      "startStep": 1274,
+      "id": "career/day-065/regression-registration.patch#L1-L41"
+    },
+    {
+      "title": "Day 065 · Verify the independent test inventory parity",
+      "startStep": 1275,
+      "id": "career/day-065/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 065 · Run strict regression and independent JUnit after discovery fix",
+      "startStep": 1276,
+      "id": "career/day-065/evidence/local-strict-brief.log#L1-L10"
+    },
+    {
+      "title": "Day 065 · Verify production archive and unchanged legacy executable entry point",
+      "startStep": 1277,
+      "id": "career/day-065/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 065 · Construct isolated packaged-process acceptance cases",
+      "startStep": 1278,
+      "id": "career/day-065/setup/operator-acceptance.sh#L1-L47"
+    },
+    {
+      "title": "Day 065 · Run twelve separate JVM invocations and compare actual exit codes",
+      "startStep": 1279,
+      "id": "career/day-065/evidence/operator-process.log#L1-L89"
+    },
+    {
+      "title": "Day 065 · Reconcile the end-to-end acceptance and local-only limitations",
+      "startStep": 1280,
+      "id": "career/day-065/05-acceptance.md#L1-L7"
+    },
+    {
+      "title": "Day 065 · Practice versioned process outcomes and independent defect diagnosis",
+      "startStep": 1281,
+      "id": "career/day-065/03-practice.md#L1-L10"
+    },
+    {
+      "title": "Day 065 · Hand over the operator and plan a validated composition boundary",
+      "startStep": 1282,
+      "id": "career/day-065/04-handover.md#L1-L5"
     }
   ]
 };

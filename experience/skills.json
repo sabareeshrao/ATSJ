@@ -3800,6 +3800,11 @@
           "day": 63,
           "step": 1219,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1279,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -3830,6 +3835,11 @@
           "day": 59,
           "step": 1135,
           "path": "career/day-059/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1280,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -3935,6 +3945,11 @@
           "day": 64,
           "step": 1245,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1262,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -4050,6 +4065,11 @@
           "day": 64,
           "step": 1253,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1276,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -4090,6 +4110,11 @@
           "day": 64,
           "step": 1250,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1275,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -4125,6 +4150,11 @@
           "day": 64,
           "step": 1251,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1276,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -4245,6 +4275,11 @@
           "day": 64,
           "step": 1243,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1279,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     },
@@ -4260,6 +4295,26 @@
           "day": 64,
           "step": 1248,
           "path": "career/day-064/VERIFICATION.md"
+        },
+        {
+          "day": 65,
+          "step": 1272,
+          "path": "career/day-065/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0180",
+      "day": 65,
+      "category": "Development",
+      "name": "Map typed operator outcomes to tested process exit codes and verify isolated JVM session state",
+      "step": 1279,
+      "proof": "Twelve isolated packaged JVM invocations preserve the legacy entry point; explicit status codes distinguish outcomes and unknown effect tested with injected adapter.",
+      "evidence": [
+        {
+          "day": 65,
+          "step": 1279,
+          "path": "career/day-065/VERIFICATION.md"
         }
       ]
     }
@@ -5416,6 +5471,23 @@
         "Maven"
       ],
       "task": "Reproduce lost acknowledgement and test actual publication state; independently verify line-number projection and single-line diagnostic escaping."
+    },
+    {
+      "day": 65,
+      "achievement": "Separate version-aware CLI, explicit exit policy, validated arguments, coherent local session diagnostics and actual isolated process acceptance.",
+      "next": "Day 66 — Application configuration and composition boundary for manifest intake",
+      "reference": "27 new named checks; 58 Make mains and 1,927 named checks; 52 local JUnit cases; 249 production classes; 12 actual isolated JVM invocations.",
+      "tech": [
+        "System.exit",
+        "Process exit codes",
+        "Canonical argument parsing",
+        "PrintStream test capture",
+        "Conditional publication",
+        "Operator composition",
+        "Regression discovery",
+        "Packaged process acceptance"
+      ],
+      "task": "Predict matching and stale versions, verify late duplicate state, explain unknown acknowledgement and independently reproduce the test discovery gap."
     }
   ],
   "technologies": [

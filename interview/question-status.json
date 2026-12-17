@@ -257,26 +257,26 @@
   },
   {
     "id": 33,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 65,
+    "step": 1260,
+    "evidence": "career/day-065/VERIFICATION.md",
     "learner_verified": false
   },
   {
     "id": 34,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 65,
+    "step": 1260,
+    "evidence": "career/day-065/VERIFICATION.md",
     "learner_verified": false
   },
   {
     "id": 35,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 65,
+    "step": 1279,
+    "evidence": "career/day-065/VERIFICATION.md",
     "learner_verified": false
   },
   {

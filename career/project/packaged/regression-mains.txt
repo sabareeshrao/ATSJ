@@ -47,3 +47,4 @@ com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
 com.atsj.survey.service.VersionedBatchSurveyStoreTest
 com.atsj.survey.service.ConditionalParallelManifestIntakeTest
 com.atsj.survey.service.ManifestIntakeReceiptTest
+com.atsj.survey.cli.VersionedManifestOperatorTest

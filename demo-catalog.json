@@ -10054,5 +10054,205 @@
     "path": "career/day-064/04-handover.md",
     "day": 64,
     "time": "17:45"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define a single-session operator and explicit version scope",
+    "step": 1258,
+    "path": "career/day-065/01-contract.md",
+    "day": 65,
+    "time": "09:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Agree typed outcomes and process exit contract",
+    "step": 1259,
+    "path": "career/day-065/02-exit-policy.md",
+    "day": 65,
+    "time": "09:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Create a separate main entry point and process exit boundary",
+    "step": 1260,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "day": 65,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate invocation and bounded canonical version before file access",
+    "step": 1261,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "day": 65,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compose the local adapter, receipt service and seed gate",
+    "step": 1262,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "day": 65,
+    "time": "10:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Preserve interruption and avoid misclassifying programming errors",
+    "step": 1263,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "day": 65,
+    "time": "10:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Render phase-specific receipts and coherent local snapshots",
+    "step": 1264,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "day": 65,
+    "time": "11:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Map every receipt variant to a stable process code",
+    "step": 1265,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "day": 65,
+    "time": "11:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a direct test harness with isolated streams and fixtures",
+    "step": 1266,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "day": 65,
+    "time": "12:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Assert same-session applied, stale, empty, and rejected outcomes",
+    "step": 1267,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "day": 65,
+    "time": "12:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test read errors, seed short-circuit, and empty seed behavior",
+    "step": 1268,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "day": 65,
+    "time": "12:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise CLI usage boundaries and preserve interruption",
+    "step": 1269,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "day": 65,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Inject a lost acknowledgement after an actual write",
+    "step": 1270,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "day": 65,
+    "time": "13:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Investigate the initial focused compilation failure",
+    "step": 1271,
+    "path": "career/day-065/evidence/compile-rejection.log",
+    "day": 65,
+    "time": "13:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify the corrected focused operator test suite",
+    "step": 1272,
+    "path": "career/day-065/evidence/focused.log",
+    "day": 65,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce a test inventory versus compilation-scope mismatch",
+    "step": 1273,
+    "path": "career/day-065/evidence/registry-failure.log",
+    "day": 65,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Align test discovery, compilation scope and both test inventories",
+    "step": 1274,
+    "path": "career/day-065/regression-registration.patch",
+    "day": 65,
+    "time": "14:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify the independent test inventory parity",
+    "step": 1275,
+    "path": "career/day-065/evidence/parity.log",
+    "day": 65,
+    "time": "15:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Run strict regression and independent JUnit after discovery fix",
+    "step": 1276,
+    "path": "career/day-065/evidence/local-strict-brief.log",
+    "day": 65,
+    "time": "15:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify production archive and unchanged legacy executable entry point",
+    "step": 1277,
+    "path": "career/day-065/evidence/make-archive.log",
+    "day": 65,
+    "time": "15:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct isolated packaged-process acceptance cases",
+    "step": 1278,
+    "path": "career/day-065/setup/operator-acceptance.sh",
+    "day": 65,
+    "time": "16:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Run twelve separate JVM invocations and compare actual exit codes",
+    "step": 1279,
+    "path": "career/day-065/evidence/operator-process.log",
+    "day": 65,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile the end-to-end acceptance and local-only limitations",
+    "step": 1280,
+    "path": "career/day-065/05-acceptance.md",
+    "day": 65,
+    "time": "16:45"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice versioned process outcomes and independent defect diagnosis",
+    "step": 1281,
+    "path": "career/day-065/03-practice.md",
+    "day": 65,
+    "time": "17:10"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over the operator and plan a validated composition boundary",
+    "step": 1282,
+    "path": "career/day-065/04-handover.md",
+    "day": 65,
+    "time": "17:35"
   }
 ]

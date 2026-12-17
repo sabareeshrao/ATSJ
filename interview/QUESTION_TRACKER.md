@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 338 introduced, 1970 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 341 introduced, 1967 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -663,3 +663,10 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0290 — What were your basic approaches to error handling and what were the basic things that you were doing in error handling? [Step 1245](https://sabareeshrao.github.io/ATSJ/#step=1245&rv=5).
 - Q0291 — Can you tell me how you guys are maintaining or handling exceptions? [Step 1245](https://sabareeshrao.github.io/ATSJ/#step=1245&rv=5).
 [Day mapping](day-064.json).
+
+## Day 065
+
+- Q0033 — Do you know about System.exit() in Java? [Step 1260](https://sabareeshrao.github.io/ATSJ/#step=1260&rv=5).
+- Q0034 — What happens internally when System.exit() is called? [Step 1260](https://sabareeshrao.github.io/ATSJ/#step=1260&rv=5).
+- Q0035 — Did you get a chance to use System.exit() in your project? [Step 1279](https://sabareeshrao.github.io/ATSJ/#step=1279&rv=5).
+[Day mapping](day-065.json).

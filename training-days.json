@@ -782,5 +782,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 65,
+    "title": "Version-aware manifest intake operator CLI and end-to-end acceptance",
+    "start": 1258,
+    "end": 1282,
+    "actions": 25,
+    "questions": 3,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

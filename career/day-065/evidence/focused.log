@@ -1,0 +1,29 @@
+Focused strict compilation: exit 0
+PASS applied returns 0 and no stderr
+PASS exact same-session applied receipts and coherent state
+PASS stale exits 4 without publication
+PASS matched empty returns 0 without advancing token
+PASS empty conditional file still checks stale token
+PASS late duplicate rejects all rows
+PASS invalid physical row precedes stale
+PASS file rejection returns 3
+PASS read failure returns 5; seed remains local
+PASS failed seed short-circuits intake
+PASS empty seed leaves initial version zero
+PASS maximum signed long accepted as token
+PASS invalid version rejected before seed: [-1]
+PASS invalid version rejected before seed: [+1]
+PASS invalid version rejected before seed: [01]
+PASS invalid version rejected before seed: [ 1]
+PASS invalid version rejected before seed: [1.0]
+PASS invalid version rejected before seed: [9223372036854775808]
+PASS invalid version rejected before seed: []
+PASS wrong arity returns usage
+PASS invalid path rejected before seed
+PASS usage failures never publish
+PASS interruption retains flag and exits 130 without publishing
+PASS uncertain exit 6 suppresses inferred state
+PASS lost acknowledgement after real commit is never retried
+PASS worker failure maps to infrastructure exit 5
+PASS file rejection maps to validation exit 3
+27 checks passed

@@ -1,0 +1,41 @@
+diff --git a/career/project/Makefile b/career/project/Makefile
+index a71035a..14d4d20 100644
+--- a/career/project/Makefile
++++ b/career/project/Makefile
+@@ -4,7 +4,7 @@ JAVA ?= java
+ JAVAC ?= javac
+ JAVAC_FLAGS := -source 21 -target 21 -encoding UTF-8
+ MAIN_SOURCES := $(sort $(wildcard packaged/src/main/java/com/atsj/survey/*/*.java))
+-TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java))
++TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java packaged/src/test/java/com/atsj/survey/cli/*.java))
+ HISTORICAL_SOURCES := $(sort $(wildcard src/*.java))
+ PACKAGED_CP := build/packaged/main:build/packaged/test
+ PACKAGED_TESTS := com.atsj.survey.service.ManifestImportTest \
+@@ -188,3 +188,5 @@ PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
+ PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest
+ PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest
+ PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest
++
++PACKAGED_TESTS += com.atsj.survey.cli.VersionedManifestOperatorTest
+diff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt
+index 24a000f..e2074bb 100644
+--- a/career/project/packaged/regression-mains.txt
++++ b/career/project/packaged/regression-mains.txt
+@@ -47,3 +47,4 @@ com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
+ com.atsj.survey.service.VersionedBatchSurveyStoreTest
+ com.atsj.survey.service.ConditionalParallelManifestIntakeTest
+ com.atsj.survey.service.ManifestIntakeReceiptTest
++com.atsj.survey.cli.VersionedManifestOperatorTest
+diff --git a/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java b/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java
+index 6c8a301..90d7962 100644
+--- a/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java
++++ b/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java
+@@ -21,7 +21,7 @@ final class PackagedRegressionTest {
+     }
+ 
+     private static void runMain(String name) throws Throwable {
+-        assertTrue(name.matches("com\\.atsj\\.survey\\.service\\.[A-Za-z][A-Za-z0-9]*"),
++        assertTrue(name.matches("com\\.atsj\\.survey\\.(?:service|cli)\\.[A-Za-z][A-Za-z0-9]*"),
+                 "Unexpected regression class: " + name);
+         try {
+             Class.forName(name).getMethod("main", String[].class)

@@ -38034,5 +38034,147 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D065-A14": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-065/setup/focused-regression.sh (initial test source)"
+    ],
+    [
+      "output",
+      "packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:37: error: HEADER is not public in ManifestImporter; cannot be accessed from outside package\n        Files.writeString(file, ManifestImporter.HEADER + \"\\n\" + String.join(\"\\n\", rows));\n                                                ^\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:117: error: constructor WriteFailure in class WriteFailure cannot be applied to given types;\n                if (calls[0] == 2) throw new WriteFailure(\"ACK_LOST\");\n                                         ^\n  required: String,Throwable\n  found:    String\n  reason: actual and formal argument lists differ in length\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:128: error: incompatible types: String cannot be converted to Throwable\n        check(VersionedManifestOperator.exitCode(new FileRejected(new SurveyInputException(\"BAD\", \"bad\"))) == 3,\n                                                                                                  ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-065/setup/focused-regression.sh (first fixture-header correction)"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nException in thread \"main\" java.lang.AssertionError: applied returns 0 and no stderr\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.check(VersionedManifestOperatorTest.java:21)\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.localCases(VersionedManifestOperatorTest.java:45)\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.main(VersionedManifestOperatorTest.java:134)"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D065-A15": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-065/setup/focused-regression.sh (corrected source)"
+    ],
+    [
+      "output",
+      "Focused strict compilation: exit 0\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D065-A16": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (initial registry; final lines)"
+    ],
+    [
+      "output",
+      "PASS equal versions cannot be stale\nPASS temporary manifest removed\n52 checks passed\n=== com.atsj.survey.cli.VersionedManifestOperatorTest ===\nError: Could not find or load main class com.atsj.survey.cli.VersionedManifestOperatorTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.cli.VersionedManifestOperatorTest\nmake: *** [Makefile:34: test-packaged] Error 1"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ]
+  ],
+  "D065-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh packaged/verify-registry.sh"
+    ],
+    [
+      "output",
+      "Packaged regression registry parity: 50 entry points\nHistorical Make entry points: 8"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D065-A19": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (selected summary; full log archived)"
+    ],
+    [
+      "output",
+      "Compiling 130 packaged production sources\nCompiling 50 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=58; assertion-reporting mains=57; checks=1927\nStrict JUnit test compilation: exit 0 (no warnings)\n[        52 tests found           ]\n[        52 tests successful      ]\n[         0 tests failed          ]"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D065-A20": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/verify-make-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 249\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D065-A22": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-065/setup/operator-acceptance.sh"
+    ],
+    [
+      "output",
+      "\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks."
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

@@ -20,3 +20,14 @@ The initial local execution environment has no direct Maven Central resolution a
 ## Day 60 — strict quality build
 
 The historical local limitation above is retained for provenance. Use the [Day 60 pinned build guide](../day-060/quality-build.md) for current full-JDK setup, strict compiler checking, independent Make regression, Maven archive validation and two-clean-build byte comparison. Consult the actual [Day 60 evidence](../day-060/VERIFICATION.md) for the status of the hosted full build.
+
+## Day 65 — separate version-aware manifest operator
+
+After packaging, launch from the same production archive without changing the legacy manifest entry point:
+
+```sh
+java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv
+sh ../day-065/setup/operator-acceptance.sh
+```
+
+This creates a fresh local store for the seed and conditional intake, not a durable registry. See [operator contract](../day-065/01-contract.md) and [exit policy](../day-065/02-exit-policy.md) for status codes, snapshot scope and uncertainty.

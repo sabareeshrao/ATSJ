@@ -21,7 +21,7 @@ final class PackagedRegressionTest {
     }
 
     private static void runMain(String name) throws Throwable {
-        assertTrue(name.matches("com\\.atsj\\.survey\\.service\\.[A-Za-z][A-Za-z0-9]*"),
+        assertTrue(name.matches("com\\.atsj\\.survey\\.(?:service|cli)\\.[A-Za-z][A-Za-z0-9]*"),
                 "Unexpected regression class: " + name);
         try {
             Class.forName(name).getMethod("main", String[].class)

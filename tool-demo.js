@@ -42748,6 +42748,525 @@ window.ATSJ_DEMO={
     "day": 64,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D065-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Operator CLI",
+    "path": "career/day-065/01-contract.md",
+    "title": "Define a single-session operator and explicit version scope",
+    "body": "# Operator contract — version-aware local manifest intake\n\nUse the separate `com.atsj.survey.cli.VersionedManifestOperator` class from the packaged production JAR. Exactly three arguments: seed TSV, explicit expected version, subsequent TSV. The seed runs conditionally against version zero; a successful nonempty seed advances the same store to version one. An empty seed leaves it at zero. A failed seed ends the session without attempting intake. Neither path retries.\n\nOne fresh in-memory store per invocation. A printed version is only meaningful for that instance; no durable database, cross-process continuation, or global atomicity across the two files is promised. Each file is independently all-or-nothing. The seed can remain committed in the session even when the second file is rejected.\n\nValidate arity, both path syntaxes and canonical unsigned decimal token (0 or no leading zero, up to Long.MAX_VALUE) before importing. Treat the token as an expected version, not a row count. Reuse bounded parse, validation, parallel work, conditional write, and existing receipt formatting.",
+    "te": "The two manifest operations share one fresh local store, but are independently atomic. The token must never imply persistence across JVMs.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1258,
+    "day": 65,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D065-A02": {
+    "time": "09:20",
+    "app": "Workspace",
+    "domain": "Operator CLI",
+    "path": "career/day-065/02-exit-policy.md",
+    "title": "Agree typed outcomes and process exit contract",
+    "body": "# Exit and output policy\n\n| Code | Meaning |\n|---:|---|\n| 0 | Applied or checked empty |\n| 2 | Invalid CLI shape/path syntax/version; stderr usage; no seed |\n| 3 | Row, file or business rejection |\n| 4 | Stale token — refresh and decide, never retry automatically |\n| 5 | Read or worker infrastructure failure |\n| 6 | Unknown write acknowledgement — reconcile before retry |\n| 130 | Caller interruption; interrupt flag restored |\n\nReceipt lines retain exact Day 64 semantics and are tagged SEED or INTAKE. A separately labelled LOCAL snapshot records the observed coherent state on known outcomes only; it never fills unknown values in the receipt. Unknown publication prints no snapshot for that phase. Unexpected programming/capability faults propagate, not converted to false validation failures. No raw file paths or exception messages are emitted by expected application failure handling.",
+    "te": "Use separate process codes for usage, rejection, stale, infrastructure, uncertain acknowledgement and interruption; successful empty is distinct from stale.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1259,
+    "day": 65,
+    "screen": "Workspace / 02-exit-policy.md",
+    "questions": []
+  },
+  "D065-A03": {
+    "time": "09:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator CLI",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "title": "Create a separate main entry point and process exit boundary",
+    "body": "/** Separate, process-local operator entry point; the legacy executable JAR main is unchanged. */\npublic final class VersionedManifestOperator {\n    private static final Pattern VERSION = Pattern.compile(\"0|[1-9][0-9]{0,18}\");\n    private static final String USAGE = \"usage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\";\n    private VersionedManifestOperator() {}\n\n    public static void main(String[] args) {\n        int status = run(args, System.out, System.err);\n        if (status != 0) System.exit(status);\n    }",
+    "te": "Keep the old JAR main intact. Delegate to a return-code method so tests do not terminate their own JVM; main alone calls System.exit for nonzero status.",
+    "qs": [
+      [
+        33,
+        "System.exit(int status) requests JVM termination and supplies a status to the invoking process. Zero conventionally means success; nonzero values distinguish failures. In the ATSJ CLI, only main invokes System.exit for a nonzero status; the testable run method returns a code instead."
+      ],
+      [
+        34,
+        "System.exit calls Runtime.getRuntime().exit(status), initiating JVM shutdown: registered shutdown hooks run concurrently in unspecified order, and the JVM terminates after the shutdown sequence. A shutdown hook can block shutdown; normal stack unwinding and finally blocks are not guaranteed by termination. Do not call it inside reusable service logic or a test runner; return a status from the boundary instead."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1260,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperator.java",
+    "questions": [
+      {
+        "id": 33,
+        "code": "Q0033",
+        "question": "Do you know about System.exit() in Java?",
+        "answer": "System.exit(int status) requests JVM termination and supplies a status to the invoking process. Zero conventionally means success; nonzero values distinguish failures. In the ATSJ CLI, only main invokes System.exit for a nonzero status; the testable run method returns a code instead.",
+        "day": 65,
+        "step": 1260,
+        "action": "D065-A03",
+        "status": "introduced",
+        "evidence": "career/day-065/VERIFICATION.md"
+      },
+      {
+        "id": 34,
+        "code": "Q0034",
+        "question": "What happens internally when System.exit() is called?",
+        "answer": "System.exit calls Runtime.getRuntime().exit(status), initiating JVM shutdown: registered shutdown hooks run concurrently in unspecified order, and the JVM terminates after the shutdown sequence. A shutdown hook can block shutdown; normal stack unwinding and finally blocks are not guaranteed by termination. Do not call it inside reusable service logic or a test runner; return a status from the boundary instead.",
+        "day": 65,
+        "step": 1260,
+        "action": "D065-A03",
+        "status": "introduced",
+        "evidence": "career/day-065/VERIFICATION.md"
+      }
+    ]
+  },
+  "D065-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator CLI",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "title": "Validate invocation and bounded canonical version before file access",
+    "body": "    private record Request(Path seed, long expected, Path intake) {}\n\n    private static Request parse(String[] args) {\n        if (args.length != 3 || args[0].isBlank() || args[2].isBlank()\n                || !VERSION.matcher(args[1]).matches())\n            throw new IllegalArgumentException(\"OPERATOR_USAGE\");\n        long expected = Long.parseLong(args[1]); // Also rejects overflow above Long.MAX_VALUE.\n        return new Request(Path.of(args[0]), expected, Path.of(args[2]));\n    }",
+    "te": "Accept exactly three arguments, validate both nonblank paths and canonical signed-long-range decimal token. Reject overflow and invalid path syntax before a seed write.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1261,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperator.java",
+    "questions": []
+  },
+  "D065-A05": {
+    "time": "10:25",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator CLI",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "title": "Compose the local adapter, receipt service and seed gate",
+    "body": "    public static int run(String[] args, PrintStream out, PrintStream err) {\n        return run(args, out, err, new LocalSurveyBatchAdapter(new BatchSurveyStore()));\n    }\n\n    // Package scope permits deterministic adapter failure tests without a JVM exit.\n    static int run(String[] args, PrintStream out, PrintStream err, VersionedSurveyBatchPort port) {\n        final Request request;\n        try {\n            request = parse(args);\n        } catch (IllegalArgumentException invalid) {\n            err.println(\"status=USAGE_ERROR\");\n            err.println(USAGE);\n            return 2;\n        }\n        var service = new ManifestIntakeService(new ParallelManifestIntake(port, 2));\n        try {\n            if (Thread.interrupted()) throw new InterruptedException(\"OPERATOR_INTERRUPTED\");\n            ManifestIntakeReceipt seed = service.importFileIfVersion(request.seed(), 0);\n            render(\"SEED\", seed, port, out);\n            int status = exitCode(seed);\n            if (status != 0) return status; // Never attempt intake after a failed seed.\n            ManifestIntakeReceipt intake = service.importFileIfVersion(request.intake(), request.expected());\n            render(\"INTAKE\", intake, port, out);\n            return exitCode(intake);",
+    "te": "Construct the local store per run and reuse the bounded two-worker service. Seed against version zero; only an applied or empty seed permits the conditional second action.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1262,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperator.java",
+    "questions": []
+  },
+  "D065-A06": {
+    "time": "10:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator CLI",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "title": "Preserve interruption and avoid misclassifying programming errors",
+    "body": "        } catch (InterruptedException interrupted) {\n            Thread.currentThread().interrupt();\n            err.println(\"status=INTERRUPTED action=INSPECT_SESSION\");\n            return 130;\n        }\n    }",
+    "te": "Restore the interrupt flag and report 130 separately. The narrow usage catch covers argument parsing; unchecked faults in the application remain visible.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1263,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperator.java",
+    "questions": []
+  },
+  "D065-A07": {
+    "time": "11:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator CLI",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "title": "Render phase-specific receipts and coherent local snapshots",
+    "body": "    private static void render(String phase, ManifestIntakeReceipt receipt,\n            VersionedSurveyBatchPort port, PrintStream out) {\n        out.println(\"phase=\" + phase + \" \" + ManifestIntakeReceiptText.format(receipt));\n        if (receipt.publication() == Publication.UNKNOWN) return; // No inferred state or retry.\n        var snapshot = port.versionedSnapshot();\n        out.println(\"session=LOCAL phase=\" + phase + \" version=\" + snapshot.version()\n                + \" total=\" + snapshot.surveys().size());\n    }",
+    "te": "Keep original receipt fields unchanged; show snapshot as a separate observed LOCAL state. Unknown write effect never produces an inferred state line.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1264,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperator.java",
+    "questions": []
+  },
+  "D065-A08": {
+    "time": "11:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator CLI",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/VersionedManifestOperator.java",
+    "title": "Map every receipt variant to a stable process code",
+    "body": "    static int exitCode(ManifestIntakeReceipt receipt) {\n        return switch (receipt) {\n            case Published ignored -> 0;\n            case Empty ignored -> 0;\n            case RowRejected ignored -> 3;\n            case BusinessRejected ignored -> 3;\n            case FileRejected ignored -> 3;\n            case Stale ignored -> 4;\n            case ReadFailure ignored -> 5;\n            case WorkerFailure ignored -> 5;\n            case WriteUncertain ignored -> 6;\n        };\n    }\n}",
+    "te": "An exhaustive pattern switch maps the sealed result to exit status. Stale and unknown acknowledgement require distinct operator decisions, not a blind retry.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1265,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperator.java",
+    "questions": []
+  },
+  "D065-A09": {
+    "time": "12:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "title": "Build a direct test harness with isolated streams and fixtures",
+    "body": "    private static int passed;\n    private record Run(int status, String out, String err) {}\n    private static void check(boolean ok, String label) {\n        if (!ok) throw new AssertionError(label);\n        passed++;\n        System.out.println(\"PASS \" + label);\n    }\n    private static Run run(VersionedSurveyBatchPort port, String... args) {\n        var stdout = new ByteArrayOutputStream();\n        var stderr = new ByteArrayOutputStream();\n        try (var out = new PrintStream(stdout, true, StandardCharsets.UTF_8);\n             var err = new PrintStream(stderr, true, StandardCharsets.UTF_8)) {\n            int status = VersionedManifestOperator.run(args, out, err, port);\n            return new Run(status, stdout.toString(StandardCharsets.UTF_8), stderr.toString(StandardCharsets.UTF_8));\n        }\n    }\n    private static String row(String id, int count) { return id + \"\\t\" + count + \"\\t100\\t30\\t-97\"; }\n    private static void put(Path file, String... rows) throws IOException {\n        Files.writeString(file, \"id\\tcount\\tbytes\\tlatitude\\tlongitude\" + \"\\n\" + String.join(\"\\n\", rows));\n    }\n    private static Run fresh(Path seed, String version, Path intake) {\n        return run(new LocalSurveyBatchAdapter(new BatchSurveyStore()), seed.toString(), version, intake.toString());\n    }",
+    "te": "Capture stdout/stderr and integer status without calling main, own temporary TSV fixtures and exercise the real local port.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1266,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperatorTest.java",
+    "questions": []
+  },
+  "D065-A10": {
+    "time": "12:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "title": "Assert same-session applied, stale, empty, and rejected outcomes",
+    "body": "    private static void localCases(Path seed, Path input) throws Exception {\n        put(seed, row(\"SUR-A\", 2));\n        put(input, row(\"SUR-B\", 3), row(\"SUR-C\", 4));\n        var success = fresh(seed, \"1\", input);\n        check(success.status() == 0 && success.err().isEmpty(), \"applied returns 0 and no stderr\");\n        check(success.out().equals(\"\"\"\n                phase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\n                session=LOCAL phase=SEED version=1 total=1\n                phase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\n                session=LOCAL phase=INTAKE version=2 total=3\n                \"\"\"), \"exact same-session applied receipts and coherent state\");\n        var stale = fresh(seed, \"0\", input);\n        check(stale.status() == 4 && stale.out().contains(\"expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\")\n                && stale.out().endsWith(\"session=LOCAL phase=INTAKE version=1 total=1\\n\"), \"stale exits 4 without publication\");\n        put(input);\n        var empty = fresh(seed, \"1\", input);\n        check(empty.status() == 0 && empty.out().contains(\"phase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\")\n                && empty.out().endsWith(\"session=LOCAL phase=INTAKE version=1 total=1\\n\"), \"matched empty returns 0 without advancing token\");\n        check(fresh(seed, \"0\", input).status() == 4, \"empty conditional file still checks stale token\");\n        put(input, row(\"SUR-B\", 1), row(\"SUR-A\", 1));\n        var rejected = fresh(seed, \"1\", input);\n        check(rejected.status() == 3 && rejected.out().contains(\"line=3 reason=ALREADY_REGISTERED\")\n                && rejected.out().endsWith(\"session=LOCAL phase=INTAKE version=1 total=1\\n\"), \"late duplicate rejects all rows\");\n        put(input, row(\"SUR-B\", 1), row(\"SUR-BAD\", 0));\n        var rowBad = fresh(seed, \"0\", input);\n        check(rowBad.status() == 3 && rowBad.out().contains(\"status=ROW_REJECTED\")\n                && rowBad.out().contains(\"line=3 code=\\\"INVALID_COUNT\\\"\"), \"invalid physical row precedes stale\");\n        Files.writeString(input, \"not a header\\n\");\n        check(fresh(seed, \"1\", input).status() == 3, \"file rejection returns 3\");",
+    "te": "Compare exact receipt lines, state versions and totals; a late duplicate cannot publish a prefix and invalid physical data wins before stale.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1267,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperatorTest.java",
+    "questions": []
+  },
+  "D065-A11": {
+    "time": "12:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "title": "Test read errors, seed short-circuit, and empty seed behavior",
+    "body": "        Files.delete(input);\n        var missing = fresh(seed, \"1\", input);\n        check(missing.status() == 5 && missing.out().contains(\"phase=INTAKE status=READ_FAILURE\")\n                && missing.out().endsWith(\"session=LOCAL phase=INTAKE version=1 total=1\\n\"), \"read failure returns 5; seed remains local\");\n        Files.writeString(seed, \"bad header\\n\");\n        var seedBad = fresh(seed, \"1\", input);\n        check(seedBad.status() == 3 && !seedBad.out().contains(\"phase=INTAKE\"), \"failed seed short-circuits intake\");\n        put(seed);\n        put(input, row(\"SUR-B\", 1));\n        var emptySeed = fresh(seed, \"0\", input);\n        check(emptySeed.status() == 0 && emptySeed.out().contains(\"phase=SEED status=EMPTY\")\n                && emptySeed.out().endsWith(\"session=LOCAL phase=INTAKE version=1 total=1\\n\"), \"empty seed leaves initial version zero\");\n        check(fresh(seed, \"9223372036854775807\", input).status() == 4, \"maximum signed long accepted as token\");\n    }",
+    "te": "Missing input leaves a successful seed in local state. A rejected seed never attempts intake; empty seed allows expected version zero.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1268,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperatorTest.java",
+    "questions": []
+  },
+  "D065-A12": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "title": "Exercise CLI usage boundaries and preserve interruption",
+    "body": "    private static void usageAndInterruption(Path seed, Path input) {\n        var store = new BatchSurveyStore();\n        var port = new LocalSurveyBatchAdapter(store);\n        for (String bad : List.of(\"-1\", \"+1\", \"01\", \" 1\", \"1.0\", \"9223372036854775808\", \"\")) {\n            var result = run(port, seed.toString(), bad, input.toString());\n            check(result.status() == 2 && result.out().isEmpty() && result.err().startsWith(\"status=USAGE_ERROR\\n\"),\n                    \"invalid version rejected before seed: [\" + bad + \"]\");\n        }\n        check(run(port, seed.toString()).status() == 2, \"wrong arity returns usage\");\n        check(run(port, seed.toString(), \"0\", \"bad\\0path\").status() == 2, \"invalid path rejected before seed\");\n        check(store.size() == 0, \"usage failures never publish\");\n        Thread.currentThread().interrupt();\n        try {\n            var result = run(port, seed.toString(), \"0\", input.toString());\n            check(result.status() == 130 && Thread.currentThread().isInterrupted()\n                    && result.out().isEmpty() && store.size() == 0, \"interruption retains flag and exits 130 without publishing\");\n        } finally {\n            Thread.interrupted();\n        }\n    }",
+    "te": "Check canonical token rules including overflow, wrong arity and invalid path without publication; interrupted caller returns 130 and retains the flag.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1269,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperatorTest.java",
+    "questions": []
+  },
+  "D065-A13": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator regression",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java",
+    "title": "Inject a lost acknowledgement after an actual write",
+    "body": "    private static void uncertainAndInfrastructure(Path seed, Path input) throws Exception {\n        put(seed, row(\"SUR-A\", 2));\n        put(input, row(\"SUR-B\", 1));\n        var store = new BatchSurveyStore();\n        var real = new LocalSurveyBatchAdapter(store);\n        int[] calls = {0};\n        VersionedSurveyBatchPort lost = new VersionedSurveyBatchPort() {\n            public Result submit(List<Change> changes) { throw new AssertionError(\"unconditional write\"); }\n            public VersionedSnapshot versionedSnapshot() { return real.versionedSnapshot(); }\n            public ConditionalResult submitIfVersion(long expected, List<Change> changes) throws WriteFailure {\n                calls[0]++;\n                var result = real.submitIfVersion(expected, changes);\n                if (calls[0] == 2) throw new WriteFailure(\"ACK_LOST\", new IOException(\"lost acknowledgement\"));\n                return result;\n            }\n        };\n        var unknown = run(lost, seed.toString(), \"1\", input.toString());\n        check(unknown.status() == 6 && unknown.out().contains(\"phase=INTAKE status=WRITE_UNCERTAIN publication=UNKNOWN committedInserts=UNKNOWN registryTotal=UNKNOWN\")\n                && !unknown.out().contains(\"session=LOCAL phase=INTAKE\"), \"uncertain exit 6 suppresses inferred state\");\n        check(calls[0] == 2 && store.size() == 2 && store.versionedSnapshot().version() == 2,\n                \"lost acknowledgement after real commit is never retried\");\n        check(VersionedManifestOperator.exitCode(new WorkerFailure(new ExecutionException(new IOException()))) == 5,\n                \"worker failure maps to infrastructure exit 5\");\n        check(VersionedManifestOperator.exitCode(new FileRejected(new SurveyInputException(\"BAD\"))) == 3,\n                \"file rejection maps to validation exit 3\");\n    }",
+    "te": "A test port commits the second import then throws a checked failure. The CLI must return 6, omit its inferred snapshot, and make no extra write attempt.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1270,
+    "day": 65,
+    "screen": "IntelliJ IDEA / VersionedManifestOperatorTest.java",
+    "questions": []
+  },
+  "D065-A14": {
+    "time": "13:40",
+    "app": "Bash",
+    "domain": "Operator regression",
+    "path": "career/day-065/evidence/compile-rejection.log",
+    "title": "Investigate the initial focused compilation failure",
+    "body": "packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:37: error: HEADER is not public in ManifestImporter; cannot be accessed from outside package\n        Files.writeString(file, ManifestImporter.HEADER + \"\\n\" + String.join(\"\\n\", rows));\n                                                ^\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:117: error: constructor WriteFailure in class WriteFailure cannot be applied to given types;\n                if (calls[0] == 2) throw new WriteFailure(\"ACK_LOST\");\n                                         ^\n  required: String,Throwable\n  found:    String\n  reason: actual and formal argument lists differ in length\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:128: error: incompatible types: String cannot be converted to Throwable\n        check(VersionedManifestOperator.exitCode(new FileRejected(new SurveyInputException(\"BAD\", \"bad\"))) == 3,\n                                                                                                  ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors",
+    "te": "The compiler rejected access to a package-private header and incorrect checked exception constructor signatures. Use the documented TSV schema and actual exception contracts; the initial header correction then failed the first applied assertion.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-065/setup/focused-regression.sh (initial test source)\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:37: error: HEADER is not public in ManifestImporter; cannot be accessed from outside package\n        Files.writeString(file, ManifestImporter.HEADER + \"\\n\" + String.join(\"\\n\", rows));\n                                                ^\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:117: error: constructor WriteFailure in class WriteFailure cannot be applied to given types;\n                if (calls[0] == 2) throw new WriteFailure(\"ACK_LOST\");\n                                         ^\n  required: String,Throwable\n  found:    String\n  reason: actual and formal argument lists differ in length\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:128: error: incompatible types: String cannot be converted to Throwable\n        check(VersionedManifestOperator.exitCode(new FileRejected(new SurveyInputException(\"BAD\", \"bad\"))) == 3,\n                                                                                                  ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors\nExit code: 1\n\n[Verified reference]\nsh ../day-065/setup/focused-regression.sh (first fixture-header correction)\nFocused strict compilation: exit 0\nException in thread \"main\" java.lang.AssertionError: applied returns 0 and no stderr\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.check(VersionedManifestOperatorTest.java:21)\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.localCases(VersionedManifestOperatorTest.java:45)\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.main(VersionedManifestOperatorTest.java:134)\nExit code: 1",
+    "verified": true,
+    "step": 1271,
+    "day": 65,
+    "screen": "Bash / compile-rejection.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-065/setup/focused-regression.sh (initial test source)",
+        "output": "packaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:37: error: HEADER is not public in ManifestImporter; cannot be accessed from outside package\n        Files.writeString(file, ManifestImporter.HEADER + \"\\n\" + String.join(\"\\n\", rows));\n                                                ^\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:117: error: constructor WriteFailure in class WriteFailure cannot be applied to given types;\n                if (calls[0] == 2) throw new WriteFailure(\"ACK_LOST\");\n                                         ^\n  required: String,Throwable\n  found:    String\n  reason: actual and formal argument lists differ in length\npackaged/src/test/java/com/atsj/survey/cli/VersionedManifestOperatorTest.java:128: error: incompatible types: String cannot be converted to Throwable\n        check(VersionedManifestOperator.exitCode(new FileRejected(new SurveyInputException(\"BAD\", \"bad\"))) == 3,\n                                                                                                  ^\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-065/setup/focused-regression.sh (first fixture-header correction)",
+        "output": "Focused strict compilation: exit 0\nException in thread \"main\" java.lang.AssertionError: applied returns 0 and no stderr\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.check(VersionedManifestOperatorTest.java:21)\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.localCases(VersionedManifestOperatorTest.java:45)\n\tat com.atsj.survey.cli.VersionedManifestOperatorTest.main(VersionedManifestOperatorTest.java:134)",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A15": {
+    "time": "14:00",
+    "app": "Bash",
+    "domain": "Operator regression",
+    "path": "career/day-065/evidence/focused.log",
+    "title": "Verify the corrected focused operator test suite",
+    "body": "Focused strict compilation: exit 0\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed",
+    "te": "After using the exact public file format and exception constructors, strict compilation and all 27 checks pass, including unknown effect without retry.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-065/setup/focused-regression.sh (corrected source)\nFocused strict compilation: exit 0\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 1272,
+    "day": 65,
+    "screen": "Bash / focused.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-065/setup/focused-regression.sh (corrected source)",
+        "output": "Focused strict compilation: exit 0\nPASS applied returns 0 and no stderr\nPASS exact same-session applied receipts and coherent state\nPASS stale exits 4 without publication\nPASS matched empty returns 0 without advancing token\nPASS empty conditional file still checks stale token\nPASS late duplicate rejects all rows\nPASS invalid physical row precedes stale\nPASS file rejection returns 3\nPASS read failure returns 5; seed remains local\nPASS failed seed short-circuits intake\nPASS empty seed leaves initial version zero\nPASS maximum signed long accepted as token\nPASS invalid version rejected before seed: [-1]\nPASS invalid version rejected before seed: [+1]\nPASS invalid version rejected before seed: [01]\nPASS invalid version rejected before seed: [ 1]\nPASS invalid version rejected before seed: [1.0]\nPASS invalid version rejected before seed: [9223372036854775808]\nPASS invalid version rejected before seed: []\nPASS wrong arity returns usage\nPASS invalid path rejected before seed\nPASS usage failures never publish\nPASS interruption retains flag and exits 130 without publishing\nPASS uncertain exit 6 suppresses inferred state\nPASS lost acknowledgement after real commit is never retried\nPASS worker failure maps to infrastructure exit 5\nPASS file rejection maps to validation exit 3\n27 checks passed",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A16": {
+    "time": "14:20",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-065/evidence/registry-failure.log",
+    "title": "Reproduce a test inventory versus compilation-scope mismatch",
+    "body": "PASS equal versions cannot be stale\nPASS temporary manifest removed\n52 checks passed\n=== com.atsj.survey.cli.VersionedManifestOperatorTest ===\nError: Could not find or load main class com.atsj.survey.cli.VersionedManifestOperatorTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.cli.VersionedManifestOperatorTest\nmake: *** [Makefile:34: test-packaged] Error 1",
+    "te": "The initial Make run reached the registered CLI test but could not load its class because the source wildcard only compiled service tests. Inventory parity alone is insufficient.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (initial registry; final lines)\nPASS equal versions cannot be stale\nPASS temporary manifest removed\n52 checks passed\n=== com.atsj.survey.cli.VersionedManifestOperatorTest ===\nError: Could not find or load main class com.atsj.survey.cli.VersionedManifestOperatorTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.cli.VersionedManifestOperatorTest\nmake: *** [Makefile:34: test-packaged] Error 1\nExit code: 2",
+    "verified": true,
+    "step": 1273,
+    "day": 65,
+    "screen": "Bash / registry-failure.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (initial registry; final lines)",
+        "output": "PASS equal versions cannot be stale\nPASS temporary manifest removed\n52 checks passed\n=== com.atsj.survey.cli.VersionedManifestOperatorTest ===\nError: Could not find or load main class com.atsj.survey.cli.VersionedManifestOperatorTest\nCaused by: java.lang.ClassNotFoundException: com.atsj.survey.cli.VersionedManifestOperatorTest\nmake: *** [Makefile:34: test-packaged] Error 1",
+        "exit": 2,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A17": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Build automation",
+    "path": "career/day-065/regression-registration.patch",
+    "title": "Align test discovery, compilation scope and both test inventories",
+    "body": "diff --git a/career/project/Makefile b/career/project/Makefile\nindex a71035a..14d4d20 100644\n--- a/career/project/Makefile\n+++ b/career/project/Makefile\n@@ -4,7 +4,7 @@ JAVA ?= java\n JAVAC ?= javac\n JAVAC_FLAGS := -source 21 -target 21 -encoding UTF-8\n MAIN_SOURCES := $(sort $(wildcard packaged/src/main/java/com/atsj/survey/*/*.java))\n-TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java))\n+TEST_SOURCES := $(sort $(wildcard packaged/src/test/java/com/atsj/survey/service/*.java packaged/src/test/java/com/atsj/survey/cli/*.java))\n HISTORICAL_SOURCES := $(sort $(wildcard src/*.java))\n PACKAGED_CP := build/packaged/main:build/packaged/test\n PACKAGED_TESTS := com.atsj.survey.service.ManifestImportTest \\\n@@ -188,3 +188,5 @@ PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest\n PACKAGED_TESTS += com.atsj.survey.service.VersionedBatchSurveyStoreTest\n PACKAGED_TESTS += com.atsj.survey.service.ConditionalParallelManifestIntakeTest\n PACKAGED_TESTS += com.atsj.survey.service.ManifestIntakeReceiptTest\n+\n+PACKAGED_TESTS += com.atsj.survey.cli.VersionedManifestOperatorTest\ndiff --git a/career/project/packaged/regression-mains.txt b/career/project/packaged/regression-mains.txt\nindex 24a000f..e2074bb 100644\n--- a/career/project/packaged/regression-mains.txt\n+++ b/career/project/packaged/regression-mains.txt\n@@ -47,3 +47,4 @@ com.atsj.survey.service.ConcurrentBatchSurveyStoreTest\n com.atsj.survey.service.VersionedBatchSurveyStoreTest\n com.atsj.survey.service.ConditionalParallelManifestIntakeTest\n com.atsj.survey.service.ManifestIntakeReceiptTest\n+com.atsj.survey.cli.VersionedManifestOperatorTest\ndiff --git a/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java b/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java\nindex 6c8a301..90d7962 100644\n--- a/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java\n+++ b/career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java\n@@ -21,7 +21,7 @@ final class PackagedRegressionTest {\n     }\n \n     private static void runMain(String name) throws Throwable {\n-        assertTrue(name.matches(\"com\\\\.atsj\\\\.survey\\\\.service\\\\.[A-Za-z][A-Za-z0-9]*\"),\n+        assertTrue(name.matches(\"com\\\\.atsj\\\\.survey\\\\.(?:service|cli)\\\\.[A-Za-z][A-Za-z0-9]*\"),\n                 \"Unexpected regression class: \" + name);\n         try {\n             Class.forName(name).getMethod(\"main\", String[].class)",
+    "te": "Include CLI test sources in Make and allow the CLI package in the JUnit bridge registry guard. Preserve service and historical tests.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1274,
+    "day": 65,
+    "screen": "IntelliJ IDEA / regression-registration.patch",
+    "questions": []
+  },
+  "D065-A18": {
+    "time": "15:00",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-065/evidence/parity.log",
+    "title": "Verify the independent test inventory parity",
+    "body": "Packaged regression registry parity: 50 entry points\nHistorical Make entry points: 8",
+    "te": "The registry contains 50 packaged entry points and eight historical Make mains; compile-and-run verification is still required.",
+    "qs": [],
+    "result": "[Verified reference]\nsh packaged/verify-registry.sh\nPackaged regression registry parity: 50 entry points\nHistorical Make entry points: 8\nExit code: 0",
+    "verified": true,
+    "step": 1275,
+    "day": 65,
+    "screen": "Bash / parity.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh packaged/verify-registry.sh",
+        "output": "Packaged regression registry parity: 50 entry points\nHistorical Make entry points: 8",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A19": {
+    "time": "15:20",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-065/evidence/local-strict-brief.log",
+    "title": "Run strict regression and independent JUnit after discovery fix",
+    "body": "Compiling 130 packaged production sources\nCompiling 50 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=58; assertion-reporting mains=57; checks=1927\nStrict JUnit test compilation: exit 0 (no warnings)\n[        52 tests found           ]\n[        52 tests successful      ]\n[         0 tests failed          ]",
+    "te": "All 58 Make mains execute, reporting 1,927 named checks, and all 52 JUnit cases pass. The newly registered CLI tests actually executed.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (selected summary; full log archived)\nCompiling 130 packaged production sources\nCompiling 50 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=58; assertion-reporting mains=57; checks=1927\nStrict JUnit test compilation: exit 0 (no warnings)\n[        52 tests found           ]\n[        52 tests successful      ]\n[         0 tests failed          ]\nExit code: 0",
+    "verified": true,
+    "step": 1276,
+    "day": 65,
+    "screen": "Bash / local-strict-brief.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar (selected summary; full log archived)",
+        "output": "Compiling 130 packaged production sources\nCompiling 50 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=58; assertion-reporting mains=57; checks=1927\nStrict JUnit test compilation: exit 0 (no warnings)\n[        52 tests found           ]\n[        52 tests successful      ]\n[         0 tests failed          ]",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A20": {
+    "time": "15:45",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-065/evidence/make-archive.log",
+    "title": "Verify production archive and unchanged legacy executable entry point",
+    "body": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 249\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+    "te": "The archive has exactly 249 production classes, no test payload or source; legacy main still reports 11 attempts, four accepted and 37 images.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/verify-make-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 249\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1277,
+    "day": 65,
+    "screen": "Bash / make-archive.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/verify-make-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 249\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A21": {
+    "time": "16:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Operator regression",
+    "path": "career/day-065/setup/operator-acceptance.sh",
+    "title": "Construct isolated packaged-process acceptance cases",
+    "body": "#!/bin/sh\n# Run from career/project after make package. Every JVM gets a fresh local store.\nset -eu\njar=\"$(pwd)/build/dist/atsj-manifest.jar\"\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\ncd \"$work\"\nheader='id\\tcount\\tbytes\\tlatitude\\tlongitude'\nprintf '%b\\nSUR-A\\t2\\t100\\t30\\t-97\\n' \"$header\" > seed.tsv\nprintf '%b\\nSUR-B\\t3\\t100\\t30\\t-97\\nSUR-C\\t4\\t100\\t30\\t-97\\n' \"$header\" > intake.tsv\nprintf '%b\\n' \"$header\" > empty.tsv\nprintf '%b\\nSUR-B\\t1\\t100\\t30\\t-97\\nSUR-A\\t1\\t100\\t30\\t-97\\n' \"$header\" > duplicate.tsv\nprintf '%b\\nSUR-B\\t1\\t100\\t30\\t-97\\nSUR-BAD\\t0\\t100\\t30\\t-97\\n' \"$header\" > invalid.tsv\nprintf 'wrong header\\n' > bad.tsv\nrun() {\n    expected=$1; shift\n    printf '\\n$ java -cp %s com.atsj.survey.cli.VersionedManifestOperator' \"$jar\"\n    printf ' %s' \"$@\"; printf '\\n'\n    code=0\n    java -cp \"$jar\" com.atsj.survey.cli.VersionedManifestOperator \"$@\" > out.log 2> err.log || code=$?\n    cat out.log\n    if [ -s err.log ]; then echo '[stderr]'; cat err.log; fi\n    printf 'Exit code: %s\\n' \"$code\"\n    test \"$code\" -eq \"$expected\"\n}\nrun 0 seed.tsv 1 intake.tsv\ngrep -Fx 'session=LOCAL phase=INTAKE version=2 total=3' out.log\nrun 4 seed.tsv 0 intake.tsv\ngrep -Fx 'session=LOCAL phase=INTAKE version=1 total=1' out.log\nrun 0 seed.tsv 1 empty.tsv\ngrep -Fx 'session=LOCAL phase=INTAKE version=1 total=1' out.log\nrun 4 seed.tsv 0 empty.tsv\nrun 3 seed.tsv 1 duplicate.tsv\ngrep -Fx 'session=LOCAL phase=INTAKE version=1 total=1' out.log\nrun 3 seed.tsv 0 invalid.tsv\ngrep -F 'line=3 code=\"INVALID_COUNT\"' out.log\nrun 3 seed.tsv 1 bad.tsv\nrun 5 seed.tsv 1 absent.tsv\nrun 3 bad.tsv 1 intake.tsv\n! grep -q 'phase=INTAKE' out.log\nrun 2 seed.tsv 9223372036854775808 intake.tsv\ntest ! -s out.log\nrun 0 empty.tsv 0 intake.tsv\ngrep -Fx 'session=LOCAL phase=INTAKE version=1 total=2' out.log\nrun 0 seed.tsv 1 intake.tsv\ngrep -Fx 'session=LOCAL phase=INTAKE version=2 total=3' out.log\necho 'All 12 isolated JVM invocations passed exit-code and state checks.'",
+    "te": "Build controlled temporary files; invoke the actual class from the same JAR, capture both streams, check status and snapshot, and remove the work directory.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1278,
+    "day": 65,
+    "screen": "IntelliJ IDEA / operator-acceptance.sh",
+    "questions": []
+  },
+  "D065-A22": {
+    "time": "16:20",
+    "app": "Bash",
+    "domain": "Operator regression",
+    "path": "career/day-065/evidence/operator-process.log",
+    "title": "Run twelve separate JVM invocations and compare actual exit codes",
+    "body": "\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks.",
+    "te": "Applied, stale, empty, duplicate, invalid row, invalid header, missing file, failed seed, overflow and fresh sessions produce the recorded status and coherent state.",
+    "qs": [
+      [
+        35,
+        "In the ATSJ reference project, VersionedManifestOperator.main calls System.exit for a nonzero mapped result. An independently tested run method returns the result and writes to supplied streams, keeping tests in-process. Actual packaged subprocess checks demonstrate exit 0 for applied/empty, 2 usage, 3 rejection, 4 stale and 5 read failure; injected tests verify 6 uncertain and 130 interruption. This is project work, not claimed employment experience."
+      ]
+    ],
+    "result": "[Verified reference]\nsh ../day-065/setup/operator-acceptance.sh\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks.\nExit code: 0",
+    "verified": true,
+    "step": 1279,
+    "day": 65,
+    "screen": "Bash / operator-process.log",
+    "questions": [
+      {
+        "id": 35,
+        "code": "Q0035",
+        "question": "Did you get a chance to use System.exit() in your project?",
+        "answer": "In the ATSJ reference project, VersionedManifestOperator.main calls System.exit for a nonzero mapped result. An independently tested run method returns the result and writes to supplied streams, keeping tests in-process. Actual packaged subprocess checks demonstrate exit 0 for applied/empty, 2 usage, 3 rejection, 4 stale and 5 read failure; injected tests verify 6 uncertain and 130 interruption. This is project work, not claimed employment experience.",
+        "day": 65,
+        "step": 1279,
+        "action": "D065-A22",
+        "status": "introduced",
+        "evidence": "career/day-065/VERIFICATION.md"
+      }
+    ],
+    "responses": [
+      {
+        "command": "sh ../day-065/setup/operator-acceptance.sh",
+        "output": "\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=1 version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 empty.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=0 actualVersion=1 action=REFRESH_AND_DECIDE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 4\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 duplicate.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id=\"SUR-A\" version=1\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nsession=LOCAL phase=INTAKE version=1 total=1\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 0 invalid.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\nphase=INTAKE status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code=\"INVALID_COUNT\"\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 bad.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 absent.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE\nsession=LOCAL phase=INTAKE version=1 total=1\nExit code: 5\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator bad.tsv 1 intake.tsv\nphase=SEED status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=\"INVALID_MANIFEST_HEADER\"\nsession=LOCAL phase=SEED version=0 total=0\nExit code: 3\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 9223372036854775808 intake.tsv\n[stderr]\nstatus=USAGE_ERROR\nusage: VersionedManifestOperator <seed-file> <expected-version> <intake-file>\nExit code: 2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator empty.tsv 0 intake.tsv\nphase=SEED status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0\nsession=LOCAL phase=SEED version=0 total=0\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1\nsession=LOCAL phase=INTAKE version=1 total=2\nExit code: 0\nsession=LOCAL phase=INTAKE version=1 total=2\n\n$ java -cp /workspace/scratch/aeeea8ee3c4c/ATSJ/career/project/build/dist/atsj-manifest.jar com.atsj.survey.cli.VersionedManifestOperator seed.tsv 1 intake.tsv\nphase=SEED status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=1 version=1\nsession=LOCAL phase=SEED version=1 total=1\nphase=INTAKE status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=3 version=2\nsession=LOCAL phase=INTAKE version=2 total=3\nExit code: 0\nsession=LOCAL phase=INTAKE version=2 total=3\nAll 12 isolated JVM invocations passed exit-code and state checks.",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D065-A23": {
+    "time": "16:45",
+    "app": "Workspace",
+    "domain": "Operator CLI",
+    "path": "career/day-065/05-acceptance.md",
+    "title": "Reconcile the end-to-end acceptance and local-only limitations",
+    "body": "# Day 065 acceptance\n\n- CLI composes the existing conditional receipt service and adapter with one process-local store. Strict invocation validates both paths and expected token before publication.\n- Explicit exits distinguish applied/empty, usage, rejection, stale, infrastructure, unknown publication, and interruption. Test doubles exercise uncertain acknowledgement after an actual write and worker classification; these are not external infrastructure outages.\n- The seed and intake are separate atomic operations. No prefix from a rejected second file; a valid seed remains in the local state. Fresh launches start from zero, not shared storage.\n- Focused checks and isolated packaged process commands are linked in [execution evidence](VERIFICATION.md). Build registry and strict compile parity are checked; existing JAR entry point remains unchanged.\n- M08–M11 reinforced, no new milestone claimed. No durable recovery or learner mastery claimed.",
+    "te": "The tested slice reinforces M08–M11 without a new milestone. Seed and intake are separate operations; durable recovery and hosted build verification are outside the local evidence.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1280,
+    "day": 65,
+    "screen": "Workspace / 05-acceptance.md",
+    "questions": []
+  },
+  "D065-A24": {
+    "time": "17:10",
+    "app": "Workspace",
+    "domain": "Operator regression",
+    "path": "career/day-065/03-practice.md",
+    "title": "Practice versioned process outcomes and independent defect diagnosis",
+    "body": "# Independent practice — CLI session\n\n1. Create a valid seed TSV with a unique survey and another TSV with two unique IDs. Predict the two receipt lines, local versions, and exit status for expected tokens 0 and 1. Run against the packaged JAR and compare.\n2. Make the subsequent file header-only. Predict the difference between a matching and stale token. Verify the seed state is unchanged.\n3. Modify a late row to repeat the seed ID. Verify exit 3, physical line diagnostic, and no accepted prefix.\n4. Run twice with the same arguments. Explain why the same version numbers do not indicate shared durable state.\n5. Reproduce invalid token overflow before seed, then use the injected lost-acknowledgement test to explain why exit 6 must not trigger a blind retry.\n6. Register a new executable regression while keeping compilation scope and independent test inventories aligned; prove it executes, not just that the lists match.\n\nEvidence is your own command/output and explanation; do not mark competency mastered solely from replay.",
+    "te": "Predict and verify matching and stale tokens, header-only no-op, late duplicate and process-local reset, then reproduce the test inventory problem independently.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1281,
+    "day": 65,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D065-A25": {
+    "time": "17:35",
+    "app": "Workspace",
+    "domain": "Operator CLI",
+    "path": "career/day-065/04-handover.md",
+    "title": "Hand over the operator and plan a validated composition boundary",
+    "body": "# Day 065 handover\n\nThe tested separate operator entry point composes the Day 64 receipt facade and local versioned adapter with strict arguments, explicit process status policy, coherent snapshot diagnostics, and early stopping on failed seed. Legacy executable JAR main and original APIs are preserved. There is no durable store, cross-process session, or automatic uncertain-write recovery.\n\nDay 66 — Application configuration and composition boundary for manifest intake. Extract a validated immutable settings model for bounded worker count and operator startup configuration; establish a composition root reusable by future service adapters. Keep explicit local store ownership, preserve existing operator behavior and validate malformed configuration before file or write side effects. Map to M09–M11 and the upcoming Spring Boot integration prerequisites.",
+    "te": "The local adapter works end to end. Next make application configuration and composition explicit for reusable service integration without silently changing session scope.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1282,
+    "day": 65,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.
