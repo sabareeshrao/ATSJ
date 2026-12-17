@@ -1301,6 +1301,11 @@
           "day": 36,
           "step": 670,
           "path": "career/day-036/VERIFICATION.md"
+        },
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
         }
       ]
     },
@@ -1441,6 +1446,11 @@
           "day": 36,
           "step": 670,
           "path": "career/day-036/VERIFICATION.md"
+        },
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
         }
       ]
     },
@@ -1606,6 +1616,11 @@
           "day": 36,
           "step": 670,
           "path": "career/day-036/VERIFICATION.md"
+        },
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
         }
       ]
     },
@@ -2586,6 +2601,11 @@
           "day": 36,
           "step": 666,
           "path": "career/day-036/VERIFICATION.md"
+        },
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
         }
       ]
     },
@@ -2601,6 +2621,11 @@
           "day": 36,
           "step": 670,
           "path": "career/day-036/VERIFICATION.md"
+        },
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
         }
       ]
     },
@@ -2616,6 +2641,41 @@
           "day": 36,
           "step": 670,
           "path": "career/day-036/VERIFICATION.md"
+        },
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0136",
+      "day": 37,
+      "category": "Core Java",
+      "name": "Write incremental character output with caller-owned Writer",
+      "step": 679,
+      "proof": "Emit exact fields through Writer without whole-export assembly or implicit resource closure; verify snapshot parity and incremental write calls.",
+      "evidence": [
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0137",
+      "day": 37,
+      "category": "Development",
+      "name": "Own buffered output resources and handle close-time failure before publication",
+      "step": 682,
+      "proof": "Use UTF-8 BufferedWriter try-with-resources, publish only after successful closure, and verify primary and suppressed exception chains and failure isolation.",
+      "evidence": [
+        {
+          "day": 37,
+          "step": 690,
+          "path": "career/day-037/VERIFICATION.md"
         }
       ]
     }
@@ -3202,6 +3262,26 @@
         "Outlook"
       ],
       "task": "Publish CSV, verify collision preserves existing bytes, opt into replacement, and demonstrate cleanup and provider constraints."
+    },
+    {
+      "day": 37,
+      "achievement": "Incremental Writer output, shared staging policy, explicit buffered resource closure, close-time failure isolation and suppressed exception chains.",
+      "next": "Compressed ZIP export and layered byte stream ownership",
+      "reference": "29 new assertions, 981 total; premature buffer defect corrected; 90 production classes and nineteen JAR launches",
+      "tech": [
+        "Java",
+        "Writer",
+        "BufferedWriter",
+        "Try-with-resources",
+        "Files",
+        "Python CSV",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Compare incremental and legacy bytes, exercise caller ownership and close-time failure, and explain limits of streaming memory usage."
     }
   ],
   "technologies": [

@@ -113,3 +113,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyCsvExportTest
 
 # Day 036 — controlled NIO publication regression.
 PACKAGED_TESTS += com.atsj.survey.service.CsvFilePublisherTest
+
+# Day 037 — streaming Writer and shared staged publication regression.
+PACKAGED_TESTS += com.atsj.survey.service.StreamingSurveyCsvTest

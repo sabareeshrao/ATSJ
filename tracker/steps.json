@@ -6073,5 +6073,185 @@
     "day": 36,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define incremental CSV and caller-owned Writer contract",
+    "step": 676,
+    "path": "career/day-037/01-contract.md",
+    "day": 37,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct premature buffer visibility defect fixture",
+    "step": 677,
+    "path": "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java",
+    "day": 37,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce zero visible bytes before buffer closure",
+    "step": 678,
+    "path": "career/day-037/setup/01-buffer-defect.sh",
+    "day": 37,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate inputs and emit header through caller-owned Writer",
+    "step": 679,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java",
+    "day": 37,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write selected CSV fields incrementally using existing identifier encoding",
+    "step": 680,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java",
+    "day": 37,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Extract shared staged publication policy without changing legacy contract",
+    "step": 681,
+    "path": "career/day-037/02-shared-publication.patch",
+    "day": 37,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Own UTF-8 BufferedWriter and close before publishing staged output",
+    "step": 682,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java",
+    "day": 37,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify completed buffered file before publication and close defect",
+    "step": 683,
+    "path": "career/day-037/setup/02-close-correction.sh",
+    "day": 37,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate buffered CSV publication into manifest CLI",
+    "step": 684,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java",
+    "day": 37,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify ordinary and boundary streamed files and byte parity with legacy export",
+    "step": 685,
+    "path": "career/day-037/setup/03-stream-manifest.sh",
+    "day": 37,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify filtered replacement and header-only streaming export",
+    "step": 686,
+    "path": "career/day-037/setup/04-stream-replace.sh",
+    "day": 37,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test incremental writes snapshot consistency and caller ownership",
+    "step": 687,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java",
+    "day": 37,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test mid-write failure and nested suppressed exceptions",
+    "step": 688,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java",
+    "day": 37,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test incomplete staging isolation and resource cleanup",
+    "step": 689,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java",
+    "day": 37,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused incremental Writer and publication assertions",
+    "step": 690,
+    "path": "career/day-037/setup/05-stream-tests.sh",
+    "day": 37,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register streaming CSV tests in the regression suite",
+    "step": 691,
+    "path": "career/project/Makefile",
+    "day": 37,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean regression and rebuild archive",
+    "step": 692,
+    "path": "career/day-037/setup/06-package-regression.sh",
+    "day": 37,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify nineteen archive entry points and streaming CSV from JAR",
+    "step": 693,
+    "path": "career/day-037/setup/07-artifact-launch.sh",
+    "day": 37,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice buffered output failure ownership and parity",
+    "step": 694,
+    "path": "career/day-037/03-practice.md",
+    "day": 37,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover incremental CSV and prepare compressed archive export",
+    "step": 695,
+    "path": "career/day-037/04-handover.md",
+    "day": 37,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

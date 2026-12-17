@@ -135,3 +135,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 036
 
 44 observed Linux command responses. Default write truncation defect reproduced and corrected; independently parsed persisted outputs. 28 new checks (952 total), eighteen JAR launches, exact 85 production classes. [Actual outputs](../career/day-036/VERIFICATION.md).
+
+## Day 037
+
+47 observed Linux command responses. Premature buffered visibility reproduced and corrected; independent parser and byte parity verified. 29 new checks (981 total), nineteen JAR launches, exact 90 production classes. [Actual outputs](../career/day-037/VERIFICATION.md).

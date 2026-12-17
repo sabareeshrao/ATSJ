@@ -1,0 +1,24 @@
+[
+  {
+    "id": 2101,
+    "code": "Q2101",
+    "question": "What is the difference between OutputStream and Writer?",
+    "answer": "OutputStream writes bytes; Writer writes characters. To write text as bytes, a charset-aware bridge such as OutputStreamWriter encodes characters, and BufferedWriter can buffer characters before forwarding them. Files.newBufferedWriter(path, StandardCharsets.UTF_8) supplies a buffered character writer backed by file output. StreamingSurveyCsv accepts Writer because CSV is text, while the file publisher chooses UTF-8 and owns closure.",
+    "day": 37,
+    "step": 679,
+    "action": "D037-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java"
+  },
+  {
+    "id": 2110,
+    "code": "Q2110",
+    "question": "What happens to exceptions thrown while closing resources in try-with-resources?",
+    "answer": "Try-with-resources closes its resources even when the body throws. If the body succeeds and close throws, the close failure propagates. If the body throws and close also fails, the body exception remains primary and close failures are attached via getSuppressed(). In the executed test BODY_FAILED is primary, FLUSH_WRITE is suppressed, and CLOSE_FAILED is suppressed inside FLUSH_WRITE. A close failure prevents the staged file from being published.",
+    "day": 37,
+    "step": 690,
+    "action": "D037-A15",
+    "status": "introduced",
+    "evidence": "career/day-037/setup/05-stream-tests.sh"
+  }
+]

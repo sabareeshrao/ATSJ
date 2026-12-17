@@ -3487,6 +3487,102 @@
       "body": "Controlled local NIO publication verified on the reference filesystem. Next: buffered streaming file export with owned Writer resources.",
       "to": "Engineering team",
       "relatedAction": "Handover controlled file publication and prepare buffered output"
+    },
+    {
+      "id": "COM-287",
+      "day": 37,
+      "step": 676,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-037",
+      "body": "Incrementally write the existing machine CSV without a full export String; preserve all old entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Define incremental CSV and caller-owned Writer contract"
+    },
+    {
+      "id": "COM-288",
+      "day": 37,
+      "step": 676,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Resource ownership acceptance",
+      "body": "A direct caller owns its Writer. File publication must own the UTF-8 buffer, wait for successful closure and use the existing explicit publication policy.",
+      "to": "Engineering team",
+      "relatedAction": "Define incremental CSV and caller-owned Writer contract"
+    },
+    {
+      "id": "COM-289",
+      "day": 37,
+      "step": 678,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Premature visibility defect reproduced",
+      "body": "The isolated buffered file has zero bytes before closure and 17 afterward; the premature visibility assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce zero visible bytes before buffer closure"
+    },
+    {
+      "id": "COM-290",
+      "day": 37,
+      "step": 683,
+      "time": "11:20",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Buffer correction verified",
+      "body": "The corrected staged file contains 17 bytes at publication and independently parses as a header-only CSV.",
+      "to": "Engineering team",
+      "relatedAction": "Verify completed buffered file before publication and close defect"
+    },
+    {
+      "id": "COM-291",
+      "day": 37,
+      "step": 686,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Streaming parity verified",
+      "body": "The ordinary streaming and legacy outputs are byte-identical. Independently parsed filtered, boundary and header-only files retain the agreed schema.",
+      "to": "Engineering team",
+      "relatedAction": "Verify filtered replacement and header-only streaming export"
+    },
+    {
+      "id": "COM-292",
+      "day": 37,
+      "step": 690,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Incremental and close-time tests passed",
+      "body": "29 focused assertions passed, including caller ownership, suppressed exceptions, close-time failure and prior-file preservation.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused incremental Writer and publication assertions"
+    },
+    {
+      "id": "COM-293",
+      "day": 37,
+      "step": 692,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Shared policy regression passed",
+      "body": "981 assertions plus the parser probe passed, including all old String publication tests.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean regression and rebuild archive"
+    },
+    {
+      "id": "COM-294",
+      "day": 37,
+      "step": 695,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 037 handover — ATSJ-037",
+      "body": "Incremental CSV and successful writer closure before publication verified. Next: compressed ZIP artifact with owned byte streams and independently verified entries.",
+      "to": "Engineering team",
+      "relatedAction": "Handover incremental CSV and prepare compressed archive export"
     }
   ],
   "defects": [
@@ -3825,6 +3921,14 @@
       "opened": 658,
       "verifiedAt": 662,
       "proof": "DefaultWriteDefectProbe exited 1 after silently changing ORIGINAL to NEW. PublicationProbe rejects CREATE collision, verifies preserved content, explicitly replaces and reports zero temporary names; exit 0."
+    },
+    {
+      "id": "BUG-037-A",
+      "title": "Buffered output inspected before successful writer closure",
+      "day": 37,
+      "opened": 678,
+      "verifiedAt": 683,
+      "proof": "UnclosedBufferProbe exited 1: zero bytes before close, 17 afterward. ClosedBufferProbe exited 0: 17 complete bytes after staged writer closure; independent parser passed."
     }
   ]
 }

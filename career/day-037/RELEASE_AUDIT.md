@@ -1,0 +1,6 @@
+# Day 037 release audit
+- Reviewed main 6dd69b011ebdf9433965bc1ec801a1233206f0f8, rules, release checklist, Day36 handover, roadmap, skills and question inventory. 44 baseline registry, replay and Day36 blob hashes matched remote. Clean package re-executed: 952 assertions plus parser probe, eighteen JAR launches, exact 85 production classes.
+- 20 meaningful actions (676–695), 2 original interview questions, two new competencies, eight exact-step communications. Prior replay IDs, source snapshots and mentor narration preserved. CsvFilePublisher refactored via the recorded actual patch, retaining the legacy API and tests.
+- 47 observed Linux command responses; premature visibility reproduced and corrected. 29 new and 952 existing assertions (981 total), plus parser probe. Independent parser and byte comparison; nineteen archive entry points, exact 90 production classes verified.
+- M07 deepened; milestone count unchanged. Incremental output retains accepted snapshot and record memory. Provider restrictions from Day36 remain. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

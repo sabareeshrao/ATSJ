@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 271 introduced, 2037 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 273 introduced, 2035 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -475,3 +475,10 @@ Shared answer: Q2099/Q2100.
 |---|---|---:|---|
 | Q2113 | What is the purpose of the Files utility class in NIO.2? | 659 | Introduced; practice pending |
 | Q2114 | How do Files.readString and Files.writeString simplify text file operations? | 662 | Introduced; practice pending |
+
+## Day 037
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2101 | What is the difference between OutputStream and Writer? | 679 | Introduced; practice pending |
+| Q2110 | What happens to exceptions thrown while closing resources in try-with-resources? | 690 | Introduced; practice pending |

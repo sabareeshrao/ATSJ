@@ -675,7 +675,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D036-A17": "The clean package gate passes 952 assertions plus the parser probe before creating the production-only JAR.",
     "D036-A18": "Execute every existing archive demo and the new file publication CLI. Verify resulting CSV independently and confirm exactly 85 production classes.",
     "D036-A19": "Reproduce truncation safely, practice CREATE and REPLACE, compare independent CSV output and explain atomic visibility versus crash durability.",
-    "D036-A20": "The CSV now persists through an explicit publication contract. Next, use buffered streaming output while retaining the publication policy."
+    "D036-A20": "The CSV now persists through an explicit publication contract. Next, use buffered streaming output while retaining the publication policy.",
+    "D037-A01": "Preserve schema and accepted snapshot while writing each selected record incrementally. Direct callers own flush and close; the file publisher must close the staged writer before publication.",
+    "D037-A02": "Use a small buffered write to an isolated file and inspect its size before the writer closes. The fixture tests why a write call alone does not prove bytes are visible.",
+    "D037-A03": "The reference file has zero bytes before closing and 17 bytes afterward. The premature visibility assertion exits 1, so publication must wait for successful closure.",
+    "D037-A04": "Use character-oriented Writer rather than a byte OutputStream. Validate arguments and snapshot the input before emitting the fixed CRLF header.",
+    "D037-A05": "Reuse Day 35 quoting, preserve duplicate order and exact numeric text, then write each field and delimiter to the caller-owned Writer without flushing or closing it.",
+    "D037-A06": "The actual patch routes the legacy String publisher through a checked staging callback. Both export modes now share CREATE, REPLACE, and cleanup, while the Day 36 replay snapshot remains intact.",
+    "D037-A07": "Wrap the callback in try-with-resources using Files.newBufferedWriter. Only a successful close returns control to the shared file publisher so a failed write or close cannot publish partial output.",
+    "D037-A08": "The corrected fixture returns a 17-byte header-only file after writer closure. The independent CSV reader verifies the complete schema and the command exits 0.",
+    "D037-A09": "Import existing accepted records and call streaming publication directly, without materializing an export-sized CSV String. Report actual output bytes and registry equality.",
+    "D037-A10": "Independent parsing verifies all four ordinary rows and two maximum-metadata rows. The cmp command exits zero without output, confirming ordinary legacy and streaming byte parity.",
+    "D037-A11": "Explicitly replace the ordinary file with the filtered two-row export and create a separate header-only file. Both pass the independent parser.",
+    "D037-A12": "A SpyWriter records multiple writes and counts flush and close calls. Verify exact legacy content including duplicate multiline Unicode IDs, snapshot isolation and rejection before any output.",
+    "D037-A13": "Simulate an I/O failure and verify direct output may be partial. The resource-body exception remains primary while flush and close failures are retained as suppressed exceptions.",
+    "D037-A14": "Verify exact published bytes, no-clobber collision, failed staged write and close-time UTF-8 error. Predicate failure leaves no destination; temporary names and isolated test directory are removed.",
+    "D037-A15": "All 29 focused assertions pass, including close-time encoding rejection, suppressed failure chains, ownership and exact output parity.",
+    "D037-A16": "Append the streaming regression main and preserve every existing test and package target.",
+    "D037-A17": "The clean package gate passes 981 assertions plus the parser probe, including all previous publication tests after the shared-policy refactor.",
+    "D037-A18": "Run all previous archive demos and the new streaming CLI. The independent parser confirms the file and archive verification confirms exactly 90 production classes.",
+    "D037-A19": "Reproduce buffering, compare byte-for-byte exports and examine the suppressed exception chain. Explain why incremental CSV is not yet bounded-memory ingestion.",
+    "D037-A20": "The project now supports incremental buffered CSV with safe visibility after closure. Next, layer byte streams and a compressed ZIP artifact with independently verified contents."
   },
   "files": {},
   "briefEnglishDays": [
@@ -690,6 +710,7 @@ window.TRANSCRIPT_MENTOR_TE={
     33,
     34,
     35,
-    36
+    36,
+    37
   ]
 };

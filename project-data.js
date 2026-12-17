@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-036",
+  "revision": "atsj-career-037",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -166,7 +166,13 @@ window.DEEPRESEARCH_DATA={
     "NIO diagnostics": "#e0ab8b",
     "File publication implementation": "#9ec5eb",
     "File export integration": "#bba8dc",
-    "Publication verification": "#b7d99e"
+    "Publication verification": "#b7d99e",
+    "Streaming export design": "#84c1b5",
+    "Buffer diagnostics": "#e0ab8b",
+    "Writer implementation": "#9ec5eb",
+    "Streaming publication": "#bba8dc",
+    "Streaming integration": "#aed0ea",
+    "Writer verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -334,7 +340,13 @@ window.DEEPRESEARCH_DATA={
     "NIO diagnostics": "Default write and collision behavior",
     "File publication implementation": "Staging, no-clobber creation and atomic replacement",
     "File export integration": "Manifest CSV persisted to local path",
-    "Publication verification": "Byte parity, failure isolation and archive regression"
+    "Publication verification": "Byte parity, failure isolation and archive regression",
+    "Streaming export design": "Incremental output contract and resource ownership",
+    "Buffer diagnostics": "Buffered visibility defect and corrected output",
+    "Writer implementation": "Incremental character writing",
+    "Streaming publication": "Shared staged publication and owned UTF-8 buffer",
+    "Streaming integration": "Manifest integration and independent CSV parity",
+    "Writer verification": "Incremental behavior, exception suppression and failure isolation"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4719,6 +4731,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 036 · 14:40",
           "status": "Development action",
           "lessonId": "D036-A16"
+        },
+        {
+          "start": 117,
+          "end": 118,
+          "name": "Register streaming CSV tests in the regression suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register streaming CSV tests in the regression suite",
+          "anchor": "Day 037 · 14:40",
+          "status": "Development action",
+          "lessonId": "D037-A16"
         }
       ]
     },
@@ -11017,6 +11040,311 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D036-A20"
         }
       ]
+    },
+    "career/day-037/01-contract.md": {
+      "primary": "Streaming export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Define incremental CSV and caller-owned Writer contract",
+          "domain": "Streaming export design",
+          "kind": "declaration",
+          "comment": "Define incremental CSV and caller-owned Writer contract",
+          "anchor": "Day 037 · 09:00",
+          "status": "Development action",
+          "lessonId": "D037-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java": {
+      "primary": "Buffer diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Construct premature buffer visibility defect fixture",
+          "domain": "Buffer diagnostics",
+          "kind": "declaration",
+          "comment": "Construct premature buffer visibility defect fixture",
+          "anchor": "Day 037 · 09:20",
+          "status": "Development action",
+          "lessonId": "D037-A02"
+        }
+      ]
+    },
+    "career/day-037/setup/01-buffer-defect.sh": {
+      "primary": "Buffer diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce zero visible bytes before buffer closure",
+          "domain": "Buffer diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce zero visible bytes before buffer closure",
+          "anchor": "Day 037 · 09:40",
+          "status": "Development action",
+          "lessonId": "D037-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java": {
+      "primary": "Writer implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Validate inputs and emit header through caller-owned Writer",
+          "domain": "Writer implementation",
+          "kind": "declaration",
+          "comment": "Validate inputs and emit header through caller-owned Writer",
+          "anchor": "Day 037 · 10:00",
+          "status": "Development action",
+          "lessonId": "D037-A04"
+        },
+        {
+          "start": 20,
+          "end": 31,
+          "name": "Write selected CSV fields incrementally using existing identifier encoding",
+          "domain": "Writer implementation",
+          "kind": "declaration",
+          "comment": "Write selected CSV fields incrementally using existing identifier encoding",
+          "anchor": "Day 037 · 10:20",
+          "status": "Development action",
+          "lessonId": "D037-A05"
+        }
+      ]
+    },
+    "career/day-037/02-shared-publication.patch": {
+      "primary": "Streaming publication",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 31,
+          "name": "Extract shared staged publication policy without changing legacy contract",
+          "domain": "Streaming publication",
+          "kind": "declaration",
+          "comment": "Extract shared staged publication policy without changing legacy contract",
+          "anchor": "Day 037 · 10:40",
+          "status": "Development action",
+          "lessonId": "D037-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java": {
+      "primary": "Streaming publication",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 39,
+          "name": "Own UTF-8 BufferedWriter and close before publishing staged output",
+          "domain": "Streaming publication",
+          "kind": "declaration",
+          "comment": "Own UTF-8 BufferedWriter and close before publishing staged output",
+          "anchor": "Day 037 · 11:00",
+          "status": "Development action",
+          "lessonId": "D037-A07"
+        }
+      ]
+    },
+    "career/day-037/setup/02-close-correction.sh": {
+      "primary": "Buffer diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify completed buffered file before publication and close defect",
+          "domain": "Buffer diagnostics",
+          "kind": "declaration",
+          "comment": "Verify completed buffered file before publication and close defect",
+          "anchor": "Day 037 · 11:20",
+          "status": "Development action",
+          "lessonId": "D037-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java": {
+      "primary": "Streaming integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Integrate buffered CSV publication into manifest CLI",
+          "domain": "Streaming integration",
+          "kind": "declaration",
+          "comment": "Integrate buffered CSV publication into manifest CLI",
+          "anchor": "Day 037 · 11:40",
+          "status": "Development action",
+          "lessonId": "D037-A09"
+        }
+      ]
+    },
+    "career/day-037/setup/03-stream-manifest.sh": {
+      "primary": "Streaming integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Verify ordinary and boundary streamed files and byte parity with legacy export",
+          "domain": "Streaming integration",
+          "kind": "declaration",
+          "comment": "Verify ordinary and boundary streamed files and byte parity with legacy export",
+          "anchor": "Day 037 · 12:00",
+          "status": "Development action",
+          "lessonId": "D037-A10"
+        }
+      ]
+    },
+    "career/day-037/setup/04-stream-replace.sh": {
+      "primary": "Streaming integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify filtered replacement and header-only streaming export",
+          "domain": "Streaming integration",
+          "kind": "declaration",
+          "comment": "Verify filtered replacement and header-only streaming export",
+          "anchor": "Day 037 · 13:00",
+          "status": "Development action",
+          "lessonId": "D037-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java": {
+      "primary": "Writer verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 68,
+          "name": "Test incremental writes snapshot consistency and caller ownership",
+          "domain": "Writer verification",
+          "kind": "declaration",
+          "comment": "Test incremental writes snapshot consistency and caller ownership",
+          "anchor": "Day 037 · 13:20",
+          "status": "Development action",
+          "lessonId": "D037-A12"
+        },
+        {
+          "start": 70,
+          "end": 90,
+          "name": "Test mid-write failure and nested suppressed exceptions",
+          "domain": "Writer verification",
+          "kind": "declaration",
+          "comment": "Test mid-write failure and nested suppressed exceptions",
+          "anchor": "Day 037 · 13:40",
+          "status": "Development action",
+          "lessonId": "D037-A13"
+        },
+        {
+          "start": 92,
+          "end": 131,
+          "name": "Test incomplete staging isolation and resource cleanup",
+          "domain": "Writer verification",
+          "kind": "declaration",
+          "comment": "Test incomplete staging isolation and resource cleanup",
+          "anchor": "Day 037 · 14:00",
+          "status": "Development action",
+          "lessonId": "D037-A14"
+        }
+      ]
+    },
+    "career/day-037/setup/05-stream-tests.sh": {
+      "primary": "Writer verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused incremental Writer and publication assertions",
+          "domain": "Writer verification",
+          "kind": "declaration",
+          "comment": "Execute focused incremental Writer and publication assertions",
+          "anchor": "Day 037 · 14:20",
+          "status": "Development action",
+          "lessonId": "D037-A15"
+        }
+      ]
+    },
+    "career/day-037/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean regression and rebuild archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean regression and rebuild archive",
+          "anchor": "Day 037 · 15:00",
+          "status": "Development action",
+          "lessonId": "D037-A17"
+        }
+      ]
+    },
+    "career/day-037/setup/07-artifact-launch.sh": {
+      "primary": "Writer verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Verify nineteen archive entry points and streaming CSV from JAR",
+          "domain": "Writer verification",
+          "kind": "declaration",
+          "comment": "Verify nineteen archive entry points and streaming CSV from JAR",
+          "anchor": "Day 037 · 15:40",
+          "status": "Development action",
+          "lessonId": "D037-A18"
+        }
+      ]
+    },
+    "career/day-037/03-practice.md": {
+      "primary": "Streaming export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice buffered output failure ownership and parity",
+          "domain": "Streaming export design",
+          "kind": "declaration",
+          "comment": "Practice buffered output failure ownership and parity",
+          "anchor": "Day 037 · 16:20",
+          "status": "Development action",
+          "lessonId": "D037-A19"
+        }
+      ]
+    },
+    "career/day-037/04-handover.md": {
+      "primary": "Streaming export design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover incremental CSV and prepare compressed archive export",
+          "domain": "Streaming export design",
+          "kind": "declaration",
+          "comment": "Handover incremental CSV and prepare compressed archive export",
+          "anchor": "Day 037 · 17:00",
+          "status": "Development action",
+          "lessonId": "D037-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -11380,6 +11708,18 @@ window.DEEPRESEARCH_DATA={
         "File publication implementation",
         "File export integration",
         "Publication verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 037",
+      [
+        "Streaming export design",
+        "Buffer diagnostics",
+        "Writer implementation",
+        "Streaming publication",
+        "Streaming integration",
+        "Writer verification",
         "Build integration"
       ]
     ]
@@ -12238,6 +12578,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-036/setup/08-artifact-launch.sh#L1-L23",
         "career/day-036/02-practice.md#L1-L5",
         "career/day-036/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 037 · Buffered streaming CSV export and Writer resource ownership",
+      "ids": [
+        "career/day-037/01-contract.md#L1-L4",
+        "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java#L1-L18",
+        "career/day-037/setup/01-buffer-defect.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L1-L19",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L20-L31",
+        "career/day-037/02-shared-publication.patch#L1-L31",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java#L1-L39",
+        "career/day-037/setup/02-close-correction.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java#L1-L26",
+        "career/day-037/setup/03-stream-manifest.sh#L1-L7",
+        "career/day-037/setup/04-stream-replace.sh#L1-L4",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L1-L68",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L70-L90",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L92-L131",
+        "career/day-037/setup/05-stream-tests.sh#L1-L2",
+        "career/project/Makefile#L117-L118",
+        "career/day-037/setup/06-package-regression.sh#L1-L1",
+        "career/day-037/setup/07-artifact-launch.sh#L1-L26",
+        "career/day-037/03-practice.md#L1-L5",
+        "career/day-037/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -16959,6 +17324,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-036/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-037/01-contract.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/01-contract.md#L1-L4"
+    },
+    {
+      "to": "career/day-037/setup/01-buffer-defect.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java#L1-L18"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/01-buffer-defect.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L20-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L1-L19"
+    },
+    {
+      "to": "career/day-037/02-shared-publication.patch#L1-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L20-L31"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java#L1-L39",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/02-shared-publication.patch#L1-L31"
+    },
+    {
+      "to": "career/day-037/setup/02-close-correction.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java#L1-L39"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/02-close-correction.sh#L1-L4"
+    },
+    {
+      "to": "career/day-037/setup/03-stream-manifest.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java#L1-L26"
+    },
+    {
+      "to": "career/day-037/setup/04-stream-replace.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/03-stream-manifest.sh#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L1-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/04-stream-replace.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L70-L90",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L1-L68"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L92-L131",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L70-L90"
+    },
+    {
+      "to": "career/day-037/setup/05-stream-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L92-L131"
+    },
+    {
+      "to": "career/project/Makefile#L117-L118",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/05-stream-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-037/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L117-L118"
+    },
+    {
+      "to": "career/day-037/setup/07-artifact-launch.sh#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-037/03-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/setup/07-artifact-launch.sh#L1-L26"
+    },
+    {
+      "to": "career/day-037/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-037/03-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -17636,7 +18141,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-036/setup/07-package-regression.sh#L1-L1",
     "career/day-036/setup/08-artifact-launch.sh#L1-L23",
     "career/day-036/02-practice.md#L1-L5",
-    "career/day-036/03-handover.md#L1-L5"
+    "career/day-036/03-handover.md#L1-L5",
+    "career/day-037/01-contract.md#L1-L4",
+    "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java#L1-L18",
+    "career/day-037/setup/01-buffer-defect.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L1-L19",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L20-L31",
+    "career/day-037/02-shared-publication.patch#L1-L31",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java#L1-L39",
+    "career/day-037/setup/02-close-correction.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java#L1-L26",
+    "career/day-037/setup/03-stream-manifest.sh#L1-L7",
+    "career/day-037/setup/04-stream-replace.sh#L1-L4",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L1-L68",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L70-L90",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L92-L131",
+    "career/day-037/setup/05-stream-tests.sh#L1-L2",
+    "career/project/Makefile#L117-L118",
+    "career/day-037/setup/06-package-regression.sh#L1-L1",
+    "career/day-037/setup/07-artifact-launch.sh#L1-L26",
+    "career/day-037/03-practice.md#L1-L5",
+    "career/day-037/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -17871,9 +18396,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 541,
-    "blocks": 675,
-    "steps": 675,
+    "files": 557,
+    "blocks": 695,
+    "steps": 695,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -21251,6 +21776,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 036 · Handover controlled file publication and prepare buffered output",
       "startStep": 675,
       "id": "career/day-036/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 037 · Define incremental CSV and caller-owned Writer contract",
+      "startStep": 676,
+      "id": "career/day-037/01-contract.md#L1-L4"
+    },
+    {
+      "title": "Day 037 · Construct premature buffer visibility defect fixture",
+      "startStep": 677,
+      "id": "career/project/packaged/fixtures/streamcsv/UnclosedBufferProbe.java#L1-L18"
+    },
+    {
+      "title": "Day 037 · Reproduce zero visible bytes before buffer closure",
+      "startStep": 678,
+      "id": "career/day-037/setup/01-buffer-defect.sh#L1-L3"
+    },
+    {
+      "title": "Day 037 · Validate inputs and emit header through caller-owned Writer",
+      "startStep": 679,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L1-L19"
+    },
+    {
+      "title": "Day 037 · Write selected CSV fields incrementally using existing identifier encoding",
+      "startStep": 680,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingSurveyCsv.java#L20-L31"
+    },
+    {
+      "title": "Day 037 · Extract shared staged publication policy without changing legacy contract",
+      "startStep": 681,
+      "id": "career/day-037/02-shared-publication.patch#L1-L31"
+    },
+    {
+      "title": "Day 037 · Own UTF-8 BufferedWriter and close before publishing staged output",
+      "startStep": 682,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/StreamingCsvFilePublisher.java#L1-L39"
+    },
+    {
+      "title": "Day 037 · Verify completed buffered file before publication and close defect",
+      "startStep": 683,
+      "id": "career/day-037/setup/02-close-correction.sh#L1-L4"
+    },
+    {
+      "title": "Day 037 · Integrate buffered CSV publication into manifest CLI",
+      "startStep": 684,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryStreamingCsvDemo.java#L1-L26"
+    },
+    {
+      "title": "Day 037 · Verify ordinary and boundary streamed files and byte parity with legacy export",
+      "startStep": 685,
+      "id": "career/day-037/setup/03-stream-manifest.sh#L1-L7"
+    },
+    {
+      "title": "Day 037 · Verify filtered replacement and header-only streaming export",
+      "startStep": 686,
+      "id": "career/day-037/setup/04-stream-replace.sh#L1-L4"
+    },
+    {
+      "title": "Day 037 · Test incremental writes snapshot consistency and caller ownership",
+      "startStep": 687,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L1-L68"
+    },
+    {
+      "title": "Day 037 · Test mid-write failure and nested suppressed exceptions",
+      "startStep": 688,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L70-L90"
+    },
+    {
+      "title": "Day 037 · Test incomplete staging isolation and resource cleanup",
+      "startStep": 689,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/StreamingSurveyCsvTest.java#L92-L131"
+    },
+    {
+      "title": "Day 037 · Execute focused incremental Writer and publication assertions",
+      "startStep": 690,
+      "id": "career/day-037/setup/05-stream-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 037 · Register streaming CSV tests in the regression suite",
+      "startStep": 691,
+      "id": "career/project/Makefile#L117-L118"
+    },
+    {
+      "title": "Day 037 · Run complete clean regression and rebuild archive",
+      "startStep": 692,
+      "id": "career/day-037/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 037 · Verify nineteen archive entry points and streaming CSV from JAR",
+      "startStep": 693,
+      "id": "career/day-037/setup/07-artifact-launch.sh#L1-L26"
+    },
+    {
+      "title": "Day 037 · Practice buffered output failure ownership and parity",
+      "startStep": 694,
+      "id": "career/day-037/03-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 037 · Handover incremental CSV and prepare compressed archive export",
+      "startStep": 695,
+      "id": "career/day-037/04-handover.md#L1-L5"
     }
   ]
 };

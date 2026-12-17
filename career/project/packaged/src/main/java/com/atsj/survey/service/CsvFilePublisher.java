@@ -16,6 +16,18 @@ public final class CsvFilePublisher {
     public static Path publish(Path destination, String csv, Mode mode) throws IOException {
         Objects.requireNonNull(destination, "destination");
         Objects.requireNonNull(csv, "csv");
+        return publishStaged(destination, mode, staged -> Files.writeString(staged, csv,
+                StandardCharsets.UTF_8, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING));
+    }
+
+    @FunctionalInterface
+    interface StagingWriter {
+        void write(Path staged) throws IOException;
+    }
+
+    static Path publishStaged(Path destination, Mode mode, StagingWriter content) throws IOException {
+        Objects.requireNonNull(destination, "destination");
+        Objects.requireNonNull(content, "content");
         Objects.requireNonNull(mode, "mode");
         Path target = destination.toAbsolutePath().normalize();
         Path parent = target.getParent();
@@ -25,8 +37,7 @@ public final class CsvFilePublisher {
         Path staged = Files.createTempFile(parent, ".atsj-export-", ".tmp");
         Throwable failure = null;
         try {
-            Files.writeString(staged, csv, StandardCharsets.UTF_8,
-                    StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
+            content.write(staged);
             if (mode == Mode.CREATE) {
                 Files.createLink(target, staged);
             } else {
