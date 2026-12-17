@@ -122,3 +122,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ZipCsvPublisherTest
 
 # Day 039 — streaming SHA-256 verification regression.
 PACKAGED_TESTS += com.atsj.survey.service.ArtifactSha256Test
+
+# Day 040 — immutable artifact receipt and coherent measurement regression.
+PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptTest

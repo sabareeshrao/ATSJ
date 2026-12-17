@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 275 introduced, 2033 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 276 introduced, 2032 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -493,3 +493,9 @@ Shared answer: Q2099/Q2100.
 ## Day 039
 
 No original interview questions introduced. The inventory has Java collection hashCode questions, but no directly relevant SHA-256 artifact verification prompt. Do not conflate collection hashing with cryptographic digests or change original question wording.
+
+## Day 040
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0222 | Provide a scenario where using immutable objects would be advantageous over mutable ones. | 740 | Introduced; practice pending |

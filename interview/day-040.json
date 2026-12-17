@@ -1,0 +1,13 @@
+[
+  {
+    "id": 222,
+    "code": "Q0222",
+    "question": "Provide a scenario where using immutable objects would be advantageous over mutable ones.",
+    "answer": "An artifact receipt is an example: after reading a ZIP, its filename, measured byte count, SHA-256, observation Instant and local provenance must remain unchanged when another observation occurs. A Java record with immutable components and constructor validation protects that earlier receipt value from later accidental field mutation. Verification uses the receipt as the expected value and returns a separate actual measurement; immutability does not authenticate the receipt or make the filesystem immutable.",
+    "day": 40,
+    "step": 740,
+    "action": "D040-A05",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java"
+  }
+]

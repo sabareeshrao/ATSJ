@@ -1,0 +1,9 @@
+mkdir -p build/receipts/altered
+cp build/receipts/inventory.zip build/receipts/renamed.zip
+java -cp build/packaged/main com.atsj.survey.cli.ArtifactReceiptDemo verify build/receipts/renamed.zip "$(sed -n 's/^filename=//p' build/receipts/reference.txt)" "$(sed -n 's/^bytes=//p' build/receipts/reference.txt)" "$(sed -n 's/^sha256=//p' build/receipts/reference.txt)" "$(sed -n 's/^observedAt=//p' build/receipts/reference.txt)" "$(sed -n 's/^provenance=//p' build/receipts/reference.txt)"
+cp build/receipts/inventory.zip build/receipts/altered/inventory.zip
+python3 -c "from pathlib import Path; p=Path('build/receipts/altered/inventory.zip'); data=bytearray(p.read_bytes()); data[0]^=1; p.write_bytes(data)"
+java -cp build/packaged/main com.atsj.survey.cli.ArtifactReceiptDemo verify build/receipts/altered/inventory.zip "$(sed -n 's/^filename=//p' build/receipts/reference.txt)" "$(sed -n 's/^bytes=//p' build/receipts/reference.txt)" "$(sed -n 's/^sha256=//p' build/receipts/reference.txt)" "$(sed -n 's/^observedAt=//p' build/receipts/reference.txt)" "$(sed -n 's/^provenance=//p' build/receipts/reference.txt)"
+printf x >> build/receipts/altered/inventory.zip
+java -cp build/packaged/main com.atsj.survey.cli.ArtifactReceiptDemo verify build/receipts/altered/inventory.zip "$(sed -n 's/^filename=//p' build/receipts/reference.txt)" "$(sed -n 's/^bytes=//p' build/receipts/reference.txt)" "$(sed -n 's/^sha256=//p' build/receipts/reference.txt)" "$(sed -n 's/^observedAt=//p' build/receipts/reference.txt)" "$(sed -n 's/^provenance=//p' build/receipts/reference.txt)"
+java -cp build/packaged/main com.atsj.survey.cli.ArtifactReceiptDemo verify build/receipts/inventory.zip "$(sed -n 's/^filename=//p' build/receipts/reference.txt)" "$(sed -n 's/^bytes=//p' build/receipts/reference.txt)" "$(sed -n 's/^sha256=//p' build/receipts/reference.txt)" "$(sed -n 's/^observedAt=//p' build/receipts/reference.txt)" "$(sed -n 's/^provenance=//p' build/receipts/reference.txt)"

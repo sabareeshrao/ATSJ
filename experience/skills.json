@@ -1316,6 +1316,11 @@
           "day": 39,
           "step": 730,
           "path": "career/day-039/VERIFICATION.md"
+        },
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
         }
       ]
     },
@@ -1471,6 +1476,11 @@
           "day": 39,
           "step": 730,
           "path": "career/day-039/VERIFICATION.md"
+        },
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
         }
       ]
     },
@@ -1651,6 +1661,11 @@
           "day": 39,
           "step": 730,
           "path": "career/day-039/VERIFICATION.md"
+        },
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
         }
       ]
     },
@@ -2666,6 +2681,11 @@
           "day": 39,
           "step": 730,
           "path": "career/day-039/VERIFICATION.md"
+        },
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
         }
       ]
     },
@@ -2786,6 +2806,11 @@
           "day": 39,
           "step": 730,
           "path": "career/day-039/VERIFICATION.md"
+        },
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
         }
       ]
     },
@@ -2801,6 +2826,41 @@
           "day": 39,
           "step": 730,
           "path": "career/day-039/VERIFICATION.md"
+        },
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0142",
+      "day": 40,
+      "category": "Core Java",
+      "name": "Measure artifact byte count and SHA-256 coherently in one read",
+      "step": 739,
+      "proof": "Accumulate actual bytes alongside MessageDigest updates; retain previous digest API and verify partial final buffer and empty data.",
+      "evidence": [
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0143",
+      "day": 40,
+      "category": "Development",
+      "name": "Create and verify immutable artifact receipts with explicit local provenance",
+      "step": 740,
+      "proof": "Validate filename, digest and observation fields, use injected Clock, keep expected immutable and expose separate filename, size and digest comparison flags.",
+      "evidence": [
+        {
+          "day": 40,
+          "step": 750,
+          "path": "career/day-040/VERIFICATION.md"
         }
       ]
     }
@@ -3448,6 +3508,27 @@
         "Outlook"
       ],
       "task": "Verify original and changed artifacts against a separately retained reference digest; inspect both values and compare Java to Python. Explain digest versus authentication."
+    },
+    {
+      "day": 40,
+      "achievement": "Coherent single-pass digest and byte count, immutable receipt record, injected observation Clock, explicit local provenance and three-dimensional verification.",
+      "next": "Versioned artifact receipt encoding and strict bounded parsing",
+      "reference": "34 new assertions, 1074 total; split observation defect corrected; 103 production classes and twenty-two JAR entry points",
+      "tech": [
+        "Java",
+        "Record",
+        "Clock",
+        "Instant",
+        "MessageDigest",
+        "HexFormat",
+        "Python hashlib",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Observe an artifact and retain the receipt; compare renamed, same-length changed, and longer copies and explain independent match flags and local provenance limits."
     }
   ],
   "technologies": [

@@ -1,0 +1,6 @@
+# Day 040 release audit
+- Reviewed main 3417d0d4f846b03d0aa7dc96b519c99d660f4f2c, rules, release checklist, Day39 handover, roadmap, skills and original question inventory. 44 baseline registry, replay and Day39 blob hashes matched remote. Clean package re-executed: 1040 assertions plus parser probe, twenty-one JAR entry points, exact 97 production classes.
+- 20 meaningful actions (736–755), 1 original interview question, two new competencies, eight exact-step communications. Prior replay IDs, source snapshots and mentor narration preserved. ArtifactSha256 refactored through the recorded actual patch while preserving previous API and tests.
+- 62 observed Linux command responses; split size/digest observation defect reproduced and corrected. 34 new and 1040 existing assertions (1074 total), plus parser probe. Independent receipt field parity and distinct mismatch exits verified; twenty-two JAR entry points, exact 103 production classes verified.
+- M07 deepened; milestone count unchanged. Local receipt provenance is not authentication, single-pass measurements are not atomic filesystem snapshots, and stable artifact and independently trusted receipt are required. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

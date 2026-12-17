@@ -735,7 +735,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D039-A17": "The clean package gate passes 1040 assertions plus the parser probe. All earlier export contracts still pass.",
     "D039-A18": "Run every previous archive demo and the new packaged hash and verify commands. Python confirms the actual JAR-generated ZIP digest; archive verification confirms exactly 97 production classes.",
     "D039-A19": "Keep an original reference digest separate, test an altered copy and boundary inputs, and distinguish CRC, SHA-256 and authenticated metadata.",
-    "D039-A20": "The project can verify exact artifact bytes against independently supplied digest values. Next, connect integrity and size data in immutable artifact receipts."
+    "D039-A20": "The project can verify exact artifact bytes against independently supplied digest values. Next, connect integrity and size data in immutable artifact receipts.",
+    "D040-A01": "Capture basename, bytes, canonical SHA-256, observation Instant and local provenance. Compare separately trusted receipts without claiming authentication or an atomic filesystem snapshot.",
+    "D040-A02": "Read a disposable file size, change its content, then calculate SHA-256. Separate observations can combine incompatible size and digest data.",
+    "D040-A03": "The isolated fixture records size 3 before modification and calculates SHA-256 for the later four-byte file. The assertion exits 1.",
+    "D040-A04": "The recorded patch accumulates actual read counts alongside digest updates and returns an immutable Measurement. The original digest method delegates, retaining its API and historical source snapshot.",
+    "D040-A05": "Use immutable String, long, Instant and enum components; reject invalid filename, negative byte count, malformed SHA-256 and missing timestamp or provenance.",
+    "D040-A06": "Measure before timestamping, retain the expected receipt and actual measurement, and compare basename, read byte count and digest separately. The filename is never used to resolve a path.",
+    "D040-A07": "Observe prints each receipt field. Verify accepts independently supplied expected fields, emits the comparison flags and returns exit 2 for any mismatch.",
+    "D040-A08": "Python reads the stable artifact using a separate buffer, counts bytes and calculates SHA-256. Check exact basename, timestamp format and local provenance field.",
+    "D040-A09": "The new receipt observes four bytes and the corresponding digest together. Independent Python verifies those fields and the command exits 0, closing the split-observation defect.",
+    "D040-A10": "Produce a ZIP, print its observed receipt, independently compare exact bytes and digest, then verify against the retained expected fields. All three flags match.",
+    "D040-A11": "An identical renamed copy fails filename only, a changed same-length copy fails digest only, a longer copy fails size and digest, and the original still matches. Mismatches exit 2.",
+    "D040-A12": "Verify exact Unicode basename, known digest, timestamp, provenance, record equality, unchanged earlier receipt and byte counts including empty and partial buffer inputs.",
+    "D040-A13": "Verify rename, same-length changed bytes and longer file cases. The expected receipt stays unchanged and verification does not modify the artifact.",
+    "D040-A14": "Reject unsafe filename separators, controls, negative bytes, malformed hashes and null provenance or observation time. Verify missing-file errors and test directory cleanup.",
+    "D040-A15": "All 34 focused assertions pass, including count/digest coherence, immutable values, clock, mismatch flags and validation.",
+    "D040-A16": "Append the new receipt test to the existing suite without changing previous export test targets.",
+    "D040-A17": "The clean package gate passes 1074 assertions plus the parser probe, including earlier SHA-256 verification after the shared measurement refactor.",
+    "D040-A18": "All previous packaged demos and the new observe and verify commands run. Python independently verifies the actual generated ZIP receipt; archive checks confirm exactly 103 production classes.",
+    "D040-A19": "Compare all three match flags, demonstrate coherent observation and explain why local provenance is neither authentication nor a guarantee against concurrent changes.",
+    "D040-A20": "The project can measure and compare structured local receipts. Next, implement a versioned bounded UTF-8 codec with strict parsing and independent round-trip verification."
   },
   "files": {},
   "briefEnglishDays": [
@@ -753,6 +773,7 @@ window.TRANSCRIPT_MENTOR_TE={
     36,
     37,
     38,
-    39
+    39,
+    40
   ]
 };

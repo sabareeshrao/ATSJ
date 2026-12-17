@@ -3775,6 +3775,102 @@
       "body": "Read-only integrity verification is available. Next: immutable artifact receipts incorporating size and digest provenance.",
       "to": "Engineering team",
       "relatedAction": "Handover streaming digest verification and prepare artifact receipt metadata"
+    },
+    {
+      "id": "COM-311",
+      "day": 40,
+      "step": 736,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-040",
+      "body": "Capture immutable artifact receipts using coherent byte count and SHA-256 while preserving all existing digest APIs.",
+      "to": "Engineering team",
+      "relatedAction": "Define immutable artifact receipt and local observation provenance"
+    },
+    {
+      "id": "COM-312",
+      "day": 40,
+      "step": 736,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Receipt acceptance requirements",
+      "body": "Retain filename, bytes, SHA-256, observation Instant and explicit local provenance. Compare filename, length and digest separately; receipt metadata is not authentication.",
+      "to": "Engineering team",
+      "relatedAction": "Define immutable artifact receipt and local observation provenance"
+    },
+    {
+      "id": "COM-313",
+      "day": 40,
+      "step": 738,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Split size and digest observation reproduced",
+      "body": "The isolated file records 3 bytes before modification but hashes later 4-byte content. The inconsistent receipt assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce a receipt combining different file versions"
+    },
+    {
+      "id": "COM-314",
+      "day": 40,
+      "step": 744,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Single-pass measurement correction verified",
+      "body": "The corrected receipt reports four bytes and the matching digest. Independent observation parity passes; the old digest API remains available.",
+      "to": "Engineering team",
+      "relatedAction": "Verify coherent corrected count and digest for changed fixture"
+    },
+    {
+      "id": "COM-315",
+      "day": 40,
+      "step": 746,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Three receipt mismatch modes verified",
+      "body": "Rename fails filename only, same-size content change fails digest only, growth fails size and digest; original receipt still verifies.",
+      "to": "Engineering team",
+      "relatedAction": "Distinguish filename mismatch same-size mutation and changed file length"
+    },
+    {
+      "id": "COM-316",
+      "day": 40,
+      "step": 750,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused receipt tests passed",
+      "body": "34 assertions passed including immutable earlier records, injected Clock, metadata validation and byte count boundaries.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused immutable receipt and measurement regression assertions"
+    },
+    {
+      "id": "COM-317",
+      "day": 40,
+      "step": 752,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1074 assertions plus the parser probe passed. Previous hash, ZIP and CSV behavior is retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean regression and rebuild production archive"
+    },
+    {
+      "id": "COM-318",
+      "day": 40,
+      "step": 755,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 040 handover — ATSJ-040",
+      "body": "Immutable local artifact receipt and comparison verified. Next: versioned bounded UTF-8 receipt encoding and strict parsing.",
+      "to": "Engineering team",
+      "relatedAction": "Handover immutable artifact receipts and prepare versioned receipt codec"
     }
   ],
   "defects": [
@@ -4137,6 +4233,14 @@
       "opened": 718,
       "verifiedAt": 725,
       "proof": "SizeOnlyDefectProbe exited 1: original and mutated ZIP have equal lengths. ArtifactDigestDemo verify matched original (exit 0), rejected changed copy using original expected digest (exit 2), and independent Python digests matched Java."
+    },
+    {
+      "id": "BUG-040-A",
+      "title": "Separate size and digest observations produce inconsistent receipt",
+      "day": 40,
+      "opened": 738,
+      "verifiedAt": 744,
+      "proof": "TwoPassReceiptDefectProbe exited 1: recorded 3-byte size with digest of 4-byte content. Corrected CLI observed 4 bytes and matching SHA-256 in one read; independent Python verified receipt parity, exit 0."
     }
   ]
 }

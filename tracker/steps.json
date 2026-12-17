@@ -6613,5 +6613,185 @@
     "day": 39,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define immutable artifact receipt and local observation provenance",
+    "step": 736,
+    "path": "career/day-040/01-contract.md",
+    "day": 40,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct separate size and digest observation defect fixture",
+    "step": 737,
+    "path": "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java",
+    "day": 40,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce a receipt combining different file versions",
+    "step": 738,
+    "path": "career/day-040/setup/01-two-pass-defect.sh",
+    "day": 40,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Refactor SHA-256 into one-pass byte count and digest measurement",
+    "step": 739,
+    "path": "career/day-040/02-single-pass-measurement.patch",
+    "day": 40,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define immutable receipt record and validate metadata fields",
+    "step": 740,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java",
+    "day": 40,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Observe receipt through injected Clock and compare independent match flags",
+    "step": 741,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java",
+    "day": 40,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose structured observation and explicit expected receipt verification CLI",
+    "step": 742,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java",
+    "day": 40,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Independently validate printed receipt fields and measured digest",
+    "step": 743,
+    "path": "career/day-040/setup/verify-receipt.py",
+    "day": 40,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify coherent corrected count and digest for changed fixture",
+    "step": 744,
+    "path": "career/day-040/setup/02-coherent-measurement.sh",
+    "day": 40,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Observe actual ZIP receipt and verify original against retained metadata",
+    "step": 745,
+    "path": "career/day-040/setup/03-observe-archive.sh",
+    "day": 40,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Distinguish filename mismatch same-size mutation and changed file length",
+    "step": 746,
+    "path": "career/day-040/setup/04-verify-mismatches.sh",
+    "day": 40,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test immutable receipt equality fixed clock and single-pass measurement",
+    "step": 747,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java",
+    "day": 40,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test three distinct mismatch dimensions and preservation of expected value",
+    "step": 748,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java",
+    "day": 40,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test receipt field validation and isolated cleanup",
+    "step": 749,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java",
+    "day": 40,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused immutable receipt and measurement regression assertions",
+    "step": 750,
+    "path": "career/day-040/setup/05-receipt-tests.sh",
+    "day": 40,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register artifact receipt regression main",
+    "step": 751,
+    "path": "career/project/Makefile",
+    "day": 40,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean regression and rebuild production archive",
+    "step": 752,
+    "path": "career/day-040/setup/06-package-regression.sh",
+    "day": 40,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twenty-two JAR entry points and packaged receipt observation",
+    "step": 753,
+    "path": "career/day-040/setup/07-artifact-launch.sh",
+    "day": 40,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice immutable metadata and mismatch interpretation",
+    "step": 754,
+    "path": "career/day-040/03-practice.md",
+    "day": 40,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover immutable artifact receipts and prepare versioned receipt codec",
+    "step": 755,
+    "path": "career/day-040/04-handover.md",
+    "day": 40,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

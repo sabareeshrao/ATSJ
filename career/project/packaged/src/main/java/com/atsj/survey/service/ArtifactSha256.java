@@ -24,17 +24,30 @@ public final class ArtifactSha256 {
         }
     }
 
+    public record Measurement(long bytes, String sha256) {
+        public Measurement {
+            if (bytes < 0) throw new IllegalArgumentException("NEGATIVE_ARTIFACT_SIZE");
+            requireCanonical(sha256);
+        }
+    }
+
     public static String digest(Path artifact) throws IOException {
+        return measure(artifact).sha256();
+    }
+
+    public static Measurement measure(Path artifact) throws IOException {
         Objects.requireNonNull(artifact, "artifact");
         MessageDigest sha256 = newDigest();
         byte[] buffer = new byte[BUFFER_SIZE];
+        long count = 0;
         try (InputStream input = Files.newInputStream(artifact)) {
             int read;
             while ((read = input.read(buffer)) != -1) {
                 sha256.update(buffer, 0, read);
+                count = Math.addExact(count, read);
             }
         }
-        return HexFormat.of().formatHex(sha256.digest());
+        return new Measurement(count, HexFormat.of().formatHex(sha256.digest()));
     }
 
     private static String requireCanonical(String value) {

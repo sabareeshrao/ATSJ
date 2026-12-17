@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-039",
+  "revision": "atsj-career-040",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -181,7 +181,12 @@ window.DEEPRESEARCH_DATA={
     "Integrity diagnostics": "#e0ab8b",
     "Digest implementation": "#9ec5eb",
     "Digest integration": "#bba8dc",
-    "Digest verification": "#b7d99e"
+    "Digest verification": "#b7d99e",
+    "Receipt design": "#84c1b5",
+    "Receipt diagnostics": "#e0ab8b",
+    "Receipt implementation": "#9ec5eb",
+    "Receipt integration": "#bba8dc",
+    "Receipt verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -364,7 +369,12 @@ window.DEEPRESEARCH_DATA={
     "Integrity diagnostics": "Size-only acceptance and digest mismatch",
     "Digest implementation": "Incremental digest and canonical hex",
     "Digest integration": "CLI match and mismatch commands",
-    "Digest verification": "Independent parity, known vectors and input isolation"
+    "Digest verification": "Independent parity, known vectors and input isolation",
+    "Receipt design": "Immutable artifact receipt and local provenance",
+    "Receipt diagnostics": "Split observation defect and corrected coherence",
+    "Receipt implementation": "Single-pass measurement and receipt value contract",
+    "Receipt integration": "Structured observation and comparison CLI",
+    "Receipt verification": "Independent field parity, mismatch flags and validation"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4782,6 +4792,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 039 · 14:40",
           "status": "Development action",
           "lessonId": "D039-A16"
+        },
+        {
+          "start": 126,
+          "end": 127,
+          "name": "Register artifact receipt regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register artifact receipt regression main",
+          "anchor": "Day 040 · 14:40",
+          "status": "Development action",
+          "lessonId": "D040-A16"
         }
       ]
     },
@@ -11983,6 +12004,317 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D039-A20"
         }
       ]
+    },
+    "career/day-040/01-contract.md": {
+      "primary": "Receipt design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define immutable artifact receipt and local observation provenance",
+          "domain": "Receipt design",
+          "kind": "declaration",
+          "comment": "Define immutable artifact receipt and local observation provenance",
+          "anchor": "Day 040 · 09:00",
+          "status": "Development action",
+          "lessonId": "D040-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java": {
+      "primary": "Receipt diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Construct separate size and digest observation defect fixture",
+          "domain": "Receipt diagnostics",
+          "kind": "declaration",
+          "comment": "Construct separate size and digest observation defect fixture",
+          "anchor": "Day 040 · 09:20",
+          "status": "Development action",
+          "lessonId": "D040-A02"
+        }
+      ]
+    },
+    "career/day-040/setup/01-two-pass-defect.sh": {
+      "primary": "Receipt diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce a receipt combining different file versions",
+          "domain": "Receipt diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce a receipt combining different file versions",
+          "anchor": "Day 040 · 09:40",
+          "status": "Development action",
+          "lessonId": "D040-A03"
+        }
+      ]
+    },
+    "career/day-040/02-single-pass-measurement.patch": {
+      "primary": "Receipt implementation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Refactor SHA-256 into one-pass byte count and digest measurement",
+          "domain": "Receipt implementation",
+          "kind": "declaration",
+          "comment": "Refactor SHA-256 into one-pass byte count and digest measurement",
+          "anchor": "Day 040 · 10:00",
+          "status": "Development action",
+          "lessonId": "D040-A04"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java": {
+      "primary": "Receipt implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Define immutable receipt record and validate metadata fields",
+          "domain": "Receipt implementation",
+          "kind": "declaration",
+          "comment": "Define immutable receipt record and validate metadata fields",
+          "anchor": "Day 040 · 10:20",
+          "status": "Development action",
+          "lessonId": "D040-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java": {
+      "primary": "Receipt implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 44,
+          "name": "Observe receipt through injected Clock and compare independent match flags",
+          "domain": "Receipt implementation",
+          "kind": "declaration",
+          "comment": "Observe receipt through injected Clock and compare independent match flags",
+          "anchor": "Day 040 · 10:40",
+          "status": "Development action",
+          "lessonId": "D040-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java": {
+      "primary": "Receipt integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 37,
+          "name": "Expose structured observation and explicit expected receipt verification CLI",
+          "domain": "Receipt integration",
+          "kind": "declaration",
+          "comment": "Expose structured observation and explicit expected receipt verification CLI",
+          "anchor": "Day 040 · 11:00",
+          "status": "Development action",
+          "lessonId": "D040-A07"
+        }
+      ]
+    },
+    "career/day-040/setup/verify-receipt.py": {
+      "primary": "Receipt verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 25,
+          "name": "Independently validate printed receipt fields and measured digest",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Independently validate printed receipt fields and measured digest",
+          "anchor": "Day 040 · 11:20",
+          "status": "Development action",
+          "lessonId": "D040-A08"
+        }
+      ]
+    },
+    "career/day-040/setup/02-coherent-measurement.sh": {
+      "primary": "Receipt diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify coherent corrected count and digest for changed fixture",
+          "domain": "Receipt diagnostics",
+          "kind": "declaration",
+          "comment": "Verify coherent corrected count and digest for changed fixture",
+          "anchor": "Day 040 · 11:40",
+          "status": "Development action",
+          "lessonId": "D040-A09"
+        }
+      ]
+    },
+    "career/day-040/setup/03-observe-archive.sh": {
+      "primary": "Receipt integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Observe actual ZIP receipt and verify original against retained metadata",
+          "domain": "Receipt integration",
+          "kind": "declaration",
+          "comment": "Observe actual ZIP receipt and verify original against retained metadata",
+          "anchor": "Day 040 · 12:00",
+          "status": "Development action",
+          "lessonId": "D040-A10"
+        }
+      ]
+    },
+    "career/day-040/setup/04-verify-mismatches.sh": {
+      "primary": "Receipt verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Distinguish filename mismatch same-size mutation and changed file length",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Distinguish filename mismatch same-size mutation and changed file length",
+          "anchor": "Day 040 · 13:00",
+          "status": "Development action",
+          "lessonId": "D040-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java": {
+      "primary": "Receipt verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 53,
+          "name": "Test immutable receipt equality fixed clock and single-pass measurement",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Test immutable receipt equality fixed clock and single-pass measurement",
+          "anchor": "Day 040 · 13:20",
+          "status": "Development action",
+          "lessonId": "D040-A12"
+        },
+        {
+          "start": 55,
+          "end": 75,
+          "name": "Test three distinct mismatch dimensions and preservation of expected value",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Test three distinct mismatch dimensions and preservation of expected value",
+          "anchor": "Day 040 · 13:40",
+          "status": "Development action",
+          "lessonId": "D040-A13"
+        },
+        {
+          "start": 77,
+          "end": 105,
+          "name": "Test receipt field validation and isolated cleanup",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Test receipt field validation and isolated cleanup",
+          "anchor": "Day 040 · 14:00",
+          "status": "Development action",
+          "lessonId": "D040-A14"
+        }
+      ]
+    },
+    "career/day-040/setup/05-receipt-tests.sh": {
+      "primary": "Receipt verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused immutable receipt and measurement regression assertions",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Execute focused immutable receipt and measurement regression assertions",
+          "anchor": "Day 040 · 14:20",
+          "status": "Development action",
+          "lessonId": "D040-A15"
+        }
+      ]
+    },
+    "career/day-040/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean regression and rebuild production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean regression and rebuild production archive",
+          "anchor": "Day 040 · 15:00",
+          "status": "Development action",
+          "lessonId": "D040-A17"
+        }
+      ]
+    },
+    "career/day-040/setup/07-artifact-launch.sh": {
+      "primary": "Receipt verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Verify twenty-two JAR entry points and packaged receipt observation",
+          "domain": "Receipt verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-two JAR entry points and packaged receipt observation",
+          "anchor": "Day 040 · 15:40",
+          "status": "Development action",
+          "lessonId": "D040-A18"
+        }
+      ]
+    },
+    "career/day-040/03-practice.md": {
+      "primary": "Receipt design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice immutable metadata and mismatch interpretation",
+          "domain": "Receipt design",
+          "kind": "declaration",
+          "comment": "Practice immutable metadata and mismatch interpretation",
+          "anchor": "Day 040 · 16:20",
+          "status": "Development action",
+          "lessonId": "D040-A19"
+        }
+      ]
+    },
+    "career/day-040/04-handover.md": {
+      "primary": "Receipt design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover immutable artifact receipts and prepare versioned receipt codec",
+          "domain": "Receipt design",
+          "kind": "declaration",
+          "comment": "Handover immutable artifact receipts and prepare versioned receipt codec",
+          "anchor": "Day 040 · 17:00",
+          "status": "Development action",
+          "lessonId": "D040-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -12380,6 +12712,17 @@ window.DEEPRESEARCH_DATA={
         "Digest implementation",
         "Digest integration",
         "Digest verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 040",
+      [
+        "Receipt design",
+        "Receipt diagnostics",
+        "Receipt implementation",
+        "Receipt integration",
+        "Receipt verification",
         "Build integration"
       ]
     ]
@@ -13313,6 +13656,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-039/setup/07-artifact-launch.sh#L1-L33",
         "career/day-039/02-practice.md#L1-L5",
         "career/day-039/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 040 · Immutable artifact receipts and digest provenance",
+      "ids": [
+        "career/day-040/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java#L1-L17",
+        "career/day-040/setup/01-two-pass-defect.sh#L1-L3",
+        "career/day-040/02-single-pass-measurement.patch#L1-L34",
+        "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java#L1-L33",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java#L1-L44",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java#L1-L37",
+        "career/day-040/setup/verify-receipt.py#L1-L25",
+        "career/day-040/setup/02-coherent-measurement.sh#L1-L4",
+        "career/day-040/setup/03-observe-archive.sh#L1-L5",
+        "career/day-040/setup/04-verify-mismatches.sh#L1-L9",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L1-L53",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L55-L75",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L77-L105",
+        "career/day-040/setup/05-receipt-tests.sh#L1-L2",
+        "career/project/Makefile#L126-L127",
+        "career/day-040/setup/06-package-regression.sh#L1-L1",
+        "career/day-040/setup/07-artifact-launch.sh#L1-L38",
+        "career/day-040/03-practice.md#L1-L5",
+        "career/day-040/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -18454,6 +18822,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-039/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-040/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-040/setup/01-two-pass-defect.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java#L1-L17"
+    },
+    {
+      "to": "career/day-040/02-single-pass-measurement.patch#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/01-two-pass-defect.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/02-single-pass-measurement.patch#L1-L34"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java#L1-L44",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java#L1-L33"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java#L1-L37",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java#L1-L44"
+    },
+    {
+      "to": "career/day-040/setup/verify-receipt.py#L1-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java#L1-L37"
+    },
+    {
+      "to": "career/day-040/setup/02-coherent-measurement.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/verify-receipt.py#L1-L25"
+    },
+    {
+      "to": "career/day-040/setup/03-observe-archive.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/02-coherent-measurement.sh#L1-L4"
+    },
+    {
+      "to": "career/day-040/setup/04-verify-mismatches.sh#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/03-observe-archive.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L1-L53",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/04-verify-mismatches.sh#L1-L9"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L55-L75",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L1-L53"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L77-L105",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L55-L75"
+    },
+    {
+      "to": "career/day-040/setup/05-receipt-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L77-L105"
+    },
+    {
+      "to": "career/project/Makefile#L126-L127",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/05-receipt-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-040/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L126-L127"
+    },
+    {
+      "to": "career/day-040/setup/07-artifact-launch.sh#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-040/03-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/setup/07-artifact-launch.sh#L1-L38"
+    },
+    {
+      "to": "career/day-040/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/03-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -19191,7 +19699,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-039/setup/06-package-regression.sh#L1-L1",
     "career/day-039/setup/07-artifact-launch.sh#L1-L33",
     "career/day-039/02-practice.md#L1-L5",
-    "career/day-039/03-handover.md#L1-L5"
+    "career/day-039/03-handover.md#L1-L5",
+    "career/day-040/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java#L1-L17",
+    "career/day-040/setup/01-two-pass-defect.sh#L1-L3",
+    "career/day-040/02-single-pass-measurement.patch#L1-L34",
+    "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java#L1-L33",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java#L1-L44",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java#L1-L37",
+    "career/day-040/setup/verify-receipt.py#L1-L25",
+    "career/day-040/setup/02-coherent-measurement.sh#L1-L4",
+    "career/day-040/setup/03-observe-archive.sh#L1-L5",
+    "career/day-040/setup/04-verify-mismatches.sh#L1-L9",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L1-L53",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L55-L75",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L77-L105",
+    "career/day-040/setup/05-receipt-tests.sh#L1-L2",
+    "career/project/Makefile#L126-L127",
+    "career/day-040/setup/06-package-regression.sh#L1-L1",
+    "career/day-040/setup/07-artifact-launch.sh#L1-L38",
+    "career/day-040/03-practice.md#L1-L5",
+    "career/day-040/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -19426,9 +19954,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 587,
-    "blocks": 735,
-    "steps": 735,
+    "files": 604,
+    "blocks": 755,
+    "steps": 755,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -23106,6 +23634,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 039 · Handover streaming digest verification and prepare artifact receipt metadata",
       "startStep": 735,
       "id": "career/day-039/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 040 · Define immutable artifact receipt and local observation provenance",
+      "startStep": 736,
+      "id": "career/day-040/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 040 · Construct separate size and digest observation defect fixture",
+      "startStep": 737,
+      "id": "career/project/packaged/fixtures/receipt/TwoPassReceiptDefectProbe.java#L1-L17"
+    },
+    {
+      "title": "Day 040 · Reproduce a receipt combining different file versions",
+      "startStep": 738,
+      "id": "career/day-040/setup/01-two-pass-defect.sh#L1-L3"
+    },
+    {
+      "title": "Day 040 · Refactor SHA-256 into one-pass byte count and digest measurement",
+      "startStep": 739,
+      "id": "career/day-040/02-single-pass-measurement.patch#L1-L34"
+    },
+    {
+      "title": "Day 040 · Define immutable receipt record and validate metadata fields",
+      "startStep": 740,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/domain/ArtifactReceipt.java#L1-L33"
+    },
+    {
+      "title": "Day 040 · Observe receipt through injected Clock and compare independent match flags",
+      "startStep": 741,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptService.java#L1-L44"
+    },
+    {
+      "title": "Day 040 · Expose structured observation and explicit expected receipt verification CLI",
+      "startStep": 742,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptDemo.java#L1-L37"
+    },
+    {
+      "title": "Day 040 · Independently validate printed receipt fields and measured digest",
+      "startStep": 743,
+      "id": "career/day-040/setup/verify-receipt.py#L1-L25"
+    },
+    {
+      "title": "Day 040 · Verify coherent corrected count and digest for changed fixture",
+      "startStep": 744,
+      "id": "career/day-040/setup/02-coherent-measurement.sh#L1-L4"
+    },
+    {
+      "title": "Day 040 · Observe actual ZIP receipt and verify original against retained metadata",
+      "startStep": 745,
+      "id": "career/day-040/setup/03-observe-archive.sh#L1-L5"
+    },
+    {
+      "title": "Day 040 · Distinguish filename mismatch same-size mutation and changed file length",
+      "startStep": 746,
+      "id": "career/day-040/setup/04-verify-mismatches.sh#L1-L9"
+    },
+    {
+      "title": "Day 040 · Test immutable receipt equality fixed clock and single-pass measurement",
+      "startStep": 747,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L1-L53"
+    },
+    {
+      "title": "Day 040 · Test three distinct mismatch dimensions and preservation of expected value",
+      "startStep": 748,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L55-L75"
+    },
+    {
+      "title": "Day 040 · Test receipt field validation and isolated cleanup",
+      "startStep": 749,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptTest.java#L77-L105"
+    },
+    {
+      "title": "Day 040 · Execute focused immutable receipt and measurement regression assertions",
+      "startStep": 750,
+      "id": "career/day-040/setup/05-receipt-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 040 · Register artifact receipt regression main",
+      "startStep": 751,
+      "id": "career/project/Makefile#L126-L127"
+    },
+    {
+      "title": "Day 040 · Run complete clean regression and rebuild production archive",
+      "startStep": 752,
+      "id": "career/day-040/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 040 · Verify twenty-two JAR entry points and packaged receipt observation",
+      "startStep": 753,
+      "id": "career/day-040/setup/07-artifact-launch.sh#L1-L38"
+    },
+    {
+      "title": "Day 040 · Practice immutable metadata and mismatch interpretation",
+      "startStep": 754,
+      "id": "career/day-040/03-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 040 · Handover immutable artifact receipts and prepare versioned receipt codec",
+      "startStep": 755,
+      "id": "career/day-040/04-handover.md#L1-L5"
     }
   ]
 };

@@ -147,3 +147,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 039
 
 55 observed Linux command responses. Size-only verification defect reproduced and corrected; independently calculated SHA-256 parity, mismatch rejection and known vectors verified. 33 new checks (1040 total), twenty-one JAR entry points, exact 97 production classes. [Actual outputs](../career/day-039/VERIFICATION.md).
+
+## Day 040
+
+62 observed Linux command responses. Split observation defect reproduced and corrected; coherent measurement and independent receipt field parity verified. 34 new checks (1074 total), twenty-two JAR entry points, exact 103 production classes. [Actual outputs](../career/day-040/VERIFICATION.md).
