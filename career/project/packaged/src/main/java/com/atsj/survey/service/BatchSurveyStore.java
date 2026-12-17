@@ -7,7 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/** Local single-owner adapter; not a concurrent store or a database transaction. */
+/**
+ * Local in-process registry with one synchronization boundary for reads and writes.
+ * Each operation is atomic relative to other operations on this instance; not a database transaction.
+ */
 public final class BatchSurveyStore implements SurveyStore {
     public enum Operation { INSERT, REPLACE }
 
@@ -24,19 +27,37 @@ public final class BatchSurveyStore implements SurveyStore {
     public record Applied(int inserted, int replaced, int total) implements Result {}
     public record Rejected(int index, String id, Reason reason) implements Result {}
 
-    // The mutable delegate is private, never shared with callers.
+    // All accesses to current and its mutable contents use this private monitor.
+    private final Object monitor = new Object();
     private SurveyRegistry current = new SurveyRegistry();
 
-    @Override public boolean register(AcceptedSurvey survey) { return current.register(survey); }
-    @Override public boolean update(AcceptedSurvey replacement) { return current.update(replacement); }
-    @Override public AcceptedSurvey find(String id) { return current.find(id); }
-    @Override public int size() { return current.size(); }
-    @Override public List<AcceptedSurvey> snapshot() { return current.snapshot(); }
+    @Override public boolean register(AcceptedSurvey survey) {
+        synchronized (monitor) { return current.register(survey); }
+    }
+    @Override public boolean update(AcceptedSurvey replacement) {
+        synchronized (monitor) { return current.update(replacement); }
+    }
+    @Override public AcceptedSurvey find(String id) {
+        synchronized (monitor) { return current.find(id); }
+    }
+    @Override public int size() {
+        synchronized (monitor) { return current.size(); }
+    }
+    @Override public List<AcceptedSurvey> snapshot() {
+        synchronized (monitor) { return current.snapshot(); }
+    }
 
     public Result apply(List<Change> changes) {
         if (changes == null) throw new IllegalArgumentException("MISSING_CHANGES");
-        // A private list allows a null element to become a typed rejection.
+        // Copy caller-owned commands before acquiring the monitor; retain typed null rejection.
         List<Change> commands = new ArrayList<>(changes);
+        synchronized (monitor) {
+            return applyLocked(commands);
+        }
+    }
+
+    // Only called while holding monitor: read, stage, validate and publish are one critical section.
+    private Result applyLocked(List<Change> commands) {
         if (commands.isEmpty()) return new Applied(0, 0, current.size());
 
         SurveyRegistry staged = new SurveyRegistry();
@@ -65,7 +86,7 @@ public final class BatchSurveyStore implements SurveyStore {
             }
         }
 
-        // Publish only after every command succeeded against the staged delegate.
+        // Publish exactly once while holding the same monitor used by every reader/writer.
         current = staged;
         return new Applied(inserted, replaced, current.size());
     }

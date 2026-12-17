@@ -43,3 +43,4 @@ com.atsj.survey.service.RemediationOperatorWorkflowTest
 com.atsj.survey.service.BatchSurveyStoreTest
 com.atsj.survey.service.SurveyBatchIntakeTest
 com.atsj.survey.service.ParallelManifestIntakeTest
+com.atsj.survey.service.ConcurrentBatchSurveyStoreTest

@@ -180,3 +180,6 @@ list-packaged-tests:
 	@printf '%s\n' $(PACKAGED_TESTS)
 list-historical-tests:
 	@printf '%s\n' $(HISTORICAL_TESTS)
+
+# Day 061 — bounded competing writers and consistent immutable snapshots.
+PACKAGED_TESTS += com.atsj.survey.service.ConcurrentBatchSurveyStoreTest
