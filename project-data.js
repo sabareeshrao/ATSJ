@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-050",
+  "revision": "atsj-career-051",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -234,7 +234,12 @@ window.DEEPRESEARCH_DATA={
     "Snapshot diagnostics": "#e0ab8b",
     "Snapshot implementation": "#9ec5eb",
     "Snapshot integration": "#bba8dc",
-    "Snapshot verification": "#b7d99e"
+    "Snapshot verification": "#b7d99e",
+    "Lineage design": "#84c1b5",
+    "Lineage diagnostics": "#e0ab8b",
+    "Lineage implementation": "#9ec5eb",
+    "Lineage integration": "#bba8dc",
+    "Lineage verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -470,7 +475,12 @@ window.DEEPRESEARCH_DATA={
     "Snapshot diagnostics": "Claimed-state trust defect and malformed restoration",
     "Snapshot implementation": "Validated codec and guarded history replay",
     "Snapshot integration": "Local snapshot save restore and successor publication",
-    "Snapshot verification": "Independent byte/state parity, corruption and storage bounds"
+    "Snapshot verification": "Independent byte/state parity, corruption and storage bounds",
+    "Lineage design": "Fingerprint-bound local snapshot ancestry contract",
+    "Lineage diagnostics": "Revision-only parent substitution and rewritten history",
+    "Lineage implementation": "Canonical envelope and single-batch edge validation",
+    "Lineage integration": "Guarded successor publication and independent inspection",
+    "Lineage verification": "Exact SHA-256, payload parity and rejection tests"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -5009,6 +5019,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 050 · 15:00",
           "status": "Development action",
           "lessonId": "D050-A17"
+        },
+        {
+          "start": 159,
+          "end": 160,
+          "name": "Register fingerprint-bound lineage regression in the existing Java suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register fingerprint-bound lineage regression in the existing Java suite",
+          "anchor": "Day 051 · 15:00",
+          "status": "Development action",
+          "lessonId": "D051-A17"
         }
       ]
     },
@@ -15534,6 +15555,316 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D050-A21"
         }
       ]
+    },
+    "career/day-051/01-contract.md": {
+      "primary": "Lineage design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define a fingerprint-bound single-batch snapshot lineage contract",
+          "domain": "Lineage design",
+          "kind": "declaration",
+          "comment": "Define a fingerprint-bound single-batch snapshot lineage contract",
+          "anchor": "Day 051 · 09:00",
+          "status": "Development action",
+          "lessonId": "D051-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java": {
+      "primary": "Lineage diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Construct a revision-only parent substitution defect probe",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Construct a revision-only parent substitution defect probe",
+          "anchor": "Day 051 · 09:20",
+          "status": "Development action",
+          "lessonId": "D051-A02"
+        }
+      ]
+    },
+    "career/day-051/setup/01-revision-only-defect.sh": {
+      "primary": "Lineage diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute the revision-only parent substitution defect",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Execute the revision-only parent substitution defect",
+          "anchor": "Day 051 · 09:40",
+          "status": "Development action",
+          "lessonId": "D051-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java": {
+      "primary": "Lineage implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 60,
+          "name": "Define immutable lineage entry with deterministic full-envelope SHA-256",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Define immutable lineage entry with deterministic full-envelope SHA-256",
+          "anchor": "Day 051 · 10:00",
+          "status": "Development action",
+          "lessonId": "D051-A04"
+        },
+        {
+          "start": 62,
+          "end": 84,
+          "name": "Decode bounded lineage envelope and guard externally supplied fingerprint",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Decode bounded lineage envelope and guard externally supplied fingerprint",
+          "anchor": "Day 051 · 10:20",
+          "status": "Development action",
+          "lessonId": "D051-A05"
+        },
+        {
+          "start": 86,
+          "end": 117,
+          "name": "Verify exact parent link immutable metadata and append-only single-batch prefix",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Verify exact parent link immutable metadata and append-only single-batch prefix",
+          "anchor": "Day 051 · 10:40",
+          "status": "Development action",
+          "lessonId": "D051-A06"
+        },
+        {
+          "start": 119,
+          "end": 132,
+          "name": "Publish roots and verified successors through separate CREATE-only boundaries",
+          "domain": "Lineage implementation",
+          "kind": "declaration",
+          "comment": "Publish roots and verified successors through separate CREATE-only boundaries",
+          "anchor": "Day 051 · 11:00",
+          "status": "Development action",
+          "lessonId": "D051-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java": {
+      "primary": "Lineage integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 82,
+          "name": "Expose root creation inspection edge verification and guarded advance CLI",
+          "domain": "Lineage integration",
+          "kind": "declaration",
+          "comment": "Expose root creation inspection edge verification and guarded advance CLI",
+          "anchor": "Day 051 · 11:20",
+          "status": "Development action",
+          "lessonId": "D051-A08"
+        }
+      ]
+    },
+    "career/day-051/setup/verify-lineage.py": {
+      "primary": "Lineage verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 25,
+          "name": "Build independent SHA-256 oracle for three lineage edges and exact payloads",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Build independent SHA-256 oracle for three lineage edges and exact payloads",
+          "anchor": "Day 051 · 11:40",
+          "status": "Development action",
+          "lessonId": "D051-A09"
+        }
+      ]
+    },
+    "career/day-051/setup/02-publish-chain.sh": {
+      "primary": "Lineage integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Publish root active sibling and finished entries across independent processes",
+          "domain": "Lineage integration",
+          "kind": "declaration",
+          "comment": "Publish root active sibling and finished entries across independent processes",
+          "anchor": "Day 051 · 12:00",
+          "status": "Development action",
+          "lessonId": "D051-A10"
+        }
+      ]
+    },
+    "career/day-051/setup/03-reject-substitution.sh": {
+      "primary": "Lineage diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Reject substituted same-revision parent stale revision no-op and target collision",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Reject substituted same-revision parent stale revision no-op and target collision",
+          "anchor": "Day 051 · 13:00",
+          "status": "Development action",
+          "lessonId": "D051-A11"
+        }
+      ]
+    },
+    "career/day-051/setup/04-reject-rewritten-history.sh": {
+      "primary": "Lineage diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Distinguish locally valid snapshot from valid parent-child history",
+          "domain": "Lineage diagnostics",
+          "kind": "declaration",
+          "comment": "Distinguish locally valid snapshot from valid parent-child history",
+          "anchor": "Day 051 · 13:20",
+          "status": "Development action",
+          "lessonId": "D051-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java": {
+      "primary": "Lineage verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 84,
+          "name": "Test root canonical envelope byte immutability and valid divergent siblings",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Test root canonical envelope byte immutability and valid divergent siblings",
+          "anchor": "Day 051 · 13:40",
+          "status": "Development action",
+          "lessonId": "D051-A13"
+        },
+        {
+          "start": 86,
+          "end": 106,
+          "name": "Test altered history skipped revisions changed evidence and malformed envelopes",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Test altered history skipped revisions changed evidence and malformed envelopes",
+          "anchor": "Day 051 · 14:00",
+          "status": "Development action",
+          "lessonId": "D051-A14"
+        },
+        {
+          "start": 108,
+          "end": 138,
+          "name": "Test no-clobber lineage publication and absence of rejected successors",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Test no-clobber lineage publication and absence of rejected successors",
+          "anchor": "Day 051 · 14:20",
+          "status": "Development action",
+          "lessonId": "D051-A15"
+        }
+      ]
+    },
+    "career/day-051/setup/05-lineage-tests.sh": {
+      "primary": "Lineage verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused lineage and guarded publication regression",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Execute focused lineage and guarded publication regression",
+          "anchor": "Day 051 · 14:40",
+          "status": "Development action",
+          "lessonId": "D051-A16"
+        }
+      ]
+    },
+    "career/day-051/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean package with lineage regression included",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean package with lineage regression included",
+          "anchor": "Day 051 · 15:20",
+          "status": "Development action",
+          "lessonId": "D051-A18"
+        }
+      ]
+    },
+    "career/day-051/setup/07-artifact-launch.sh": {
+      "primary": "Lineage verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 132,
+          "name": "Verify packaged lineage workflow and previously published entry points",
+          "domain": "Lineage verification",
+          "kind": "declaration",
+          "comment": "Verify packaged lineage workflow and previously published entry points",
+          "anchor": "Day 051 · 15:50",
+          "status": "Development action",
+          "lessonId": "D051-A19"
+        }
+      ]
+    },
+    "career/day-051/02-practice.md": {
+      "primary": "Lineage design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice tracing divergent histories and fingerprint-bound successor publication",
+          "domain": "Lineage design",
+          "kind": "declaration",
+          "comment": "Practice tracing divergent histories and fingerprint-bound successor publication",
+          "anchor": "Day 051 · 16:20",
+          "status": "Development action",
+          "lessonId": "D051-A20"
+        }
+      ]
+    },
+    "career/day-051/03-handover.md": {
+      "primary": "Lineage design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover single-edge lineage validation and plan a bounded ancestry walk",
+          "domain": "Lineage design",
+          "kind": "declaration",
+          "comment": "Handover single-edge lineage validation and plan a bounded ancestry walk",
+          "anchor": "Day 051 · 17:00",
+          "status": "Development action",
+          "lessonId": "D051-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -16052,6 +16383,17 @@ window.DEEPRESEARCH_DATA={
         "Snapshot implementation",
         "Snapshot integration",
         "Snapshot verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 051",
+      [
+        "Lineage design",
+        "Lineage diagnostics",
+        "Lineage implementation",
+        "Lineage integration",
+        "Lineage verification",
         "Build integration"
       ]
     ]
@@ -17261,6 +17603,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-050/setup/07-artifact-launch.sh#L1-L122",
         "career/day-050/02-practice.md#L1-L6",
         "career/day-050/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 051 · Explicit snapshot lineage and guarded successor publication with parent fingerprint",
+      "ids": [
+        "career/day-051/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java#L1-L17",
+        "career/day-051/setup/01-revision-only-defect.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L1-L60",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L62-L84",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L86-L117",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L119-L132",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java#L1-L82",
+        "career/day-051/setup/verify-lineage.py#L1-L25",
+        "career/day-051/setup/02-publish-chain.sh#L1-L11",
+        "career/day-051/setup/03-reject-substitution.sh#L1-L11",
+        "career/day-051/setup/04-reject-rewritten-history.sh#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L1-L84",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L86-L106",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L108-L138",
+        "career/day-051/setup/05-lineage-tests.sh#L1-L2",
+        "career/project/Makefile#L159-L160",
+        "career/day-051/setup/06-package-regression.sh#L1-L1",
+        "career/day-051/setup/07-artifact-launch.sh#L1-L132",
+        "career/day-051/02-practice.md#L1-L5",
+        "career/day-051/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -23949,6 +24317,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-050/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-051/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-051/setup/01-revision-only-defect.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java#L1-L17"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L1-L60",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/01-revision-only-defect.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L62-L84",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L1-L60"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L86-L117",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L62-L84"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L119-L132",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L86-L117"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java#L1-L82",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L119-L132"
+    },
+    {
+      "to": "career/day-051/setup/verify-lineage.py#L1-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java#L1-L82"
+    },
+    {
+      "to": "career/day-051/setup/02-publish-chain.sh#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/verify-lineage.py#L1-L25"
+    },
+    {
+      "to": "career/day-051/setup/03-reject-substitution.sh#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/02-publish-chain.sh#L1-L11"
+    },
+    {
+      "to": "career/day-051/setup/04-reject-rewritten-history.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/03-reject-substitution.sh#L1-L11"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L1-L84",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/04-reject-rewritten-history.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L86-L106",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L1-L84"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L108-L138",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L86-L106"
+    },
+    {
+      "to": "career/day-051/setup/05-lineage-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L108-L138"
+    },
+    {
+      "to": "career/project/Makefile#L159-L160",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/05-lineage-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-051/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L159-L160"
+    },
+    {
+      "to": "career/day-051/setup/07-artifact-launch.sh#L1-L132",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-051/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/setup/07-artifact-launch.sh#L1-L132"
+    },
+    {
+      "to": "career/day-051/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-051/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -24907,7 +25422,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-050/setup/06-package-regression.sh#L1-L1",
     "career/day-050/setup/07-artifact-launch.sh#L1-L122",
     "career/day-050/02-practice.md#L1-L6",
-    "career/day-050/03-handover.md#L1-L5"
+    "career/day-050/03-handover.md#L1-L5",
+    "career/day-051/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java#L1-L17",
+    "career/day-051/setup/01-revision-only-defect.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L1-L60",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L62-L84",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L86-L117",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L119-L132",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java#L1-L82",
+    "career/day-051/setup/verify-lineage.py#L1-L25",
+    "career/day-051/setup/02-publish-chain.sh#L1-L11",
+    "career/day-051/setup/03-reject-substitution.sh#L1-L11",
+    "career/day-051/setup/04-reject-rewritten-history.sh#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L1-L84",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L86-L106",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L108-L138",
+    "career/day-051/setup/05-lineage-tests.sh#L1-L2",
+    "career/project/Makefile#L159-L160",
+    "career/day-051/setup/06-package-regression.sh#L1-L1",
+    "career/day-051/setup/07-artifact-launch.sh#L1-L132",
+    "career/day-051/02-practice.md#L1-L5",
+    "career/day-051/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -25142,9 +25678,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 756,
-    "blocks": 956,
-    "steps": 956,
+    "files": 771,
+    "blocks": 977,
+    "steps": 977,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -29927,6 +30463,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 050 · Handover validated local snapshots and plan successor lineage verification",
       "startStep": 956,
       "id": "career/day-050/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 051 · Define a fingerprint-bound single-batch snapshot lineage contract",
+      "startStep": 957,
+      "id": "career/day-051/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 051 · Construct a revision-only parent substitution defect probe",
+      "startStep": 958,
+      "id": "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java#L1-L17"
+    },
+    {
+      "title": "Day 051 · Execute the revision-only parent substitution defect",
+      "startStep": 959,
+      "id": "career/day-051/setup/01-revision-only-defect.sh#L1-L4"
+    },
+    {
+      "title": "Day 051 · Define immutable lineage entry with deterministic full-envelope SHA-256",
+      "startStep": 960,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L1-L60"
+    },
+    {
+      "title": "Day 051 · Decode bounded lineage envelope and guard externally supplied fingerprint",
+      "startStep": 961,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L62-L84"
+    },
+    {
+      "title": "Day 051 · Verify exact parent link immutable metadata and append-only single-batch prefix",
+      "startStep": 962,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L86-L117"
+    },
+    {
+      "title": "Day 051 · Publish roots and verified successors through separate CREATE-only boundaries",
+      "startStep": 963,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java#L119-L132"
+    },
+    {
+      "title": "Day 051 · Expose root creation inspection edge verification and guarded advance CLI",
+      "startStep": 964,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java#L1-L82"
+    },
+    {
+      "title": "Day 051 · Build independent SHA-256 oracle for three lineage edges and exact payloads",
+      "startStep": 965,
+      "id": "career/day-051/setup/verify-lineage.py#L1-L25"
+    },
+    {
+      "title": "Day 051 · Publish root active sibling and finished entries across independent processes",
+      "startStep": 966,
+      "id": "career/day-051/setup/02-publish-chain.sh#L1-L11"
+    },
+    {
+      "title": "Day 051 · Reject substituted same-revision parent stale revision no-op and target collision",
+      "startStep": 967,
+      "id": "career/day-051/setup/03-reject-substitution.sh#L1-L11"
+    },
+    {
+      "title": "Day 051 · Distinguish locally valid snapshot from valid parent-child history",
+      "startStep": 968,
+      "id": "career/day-051/setup/04-reject-rewritten-history.sh#L1-L5"
+    },
+    {
+      "title": "Day 051 · Test root canonical envelope byte immutability and valid divergent siblings",
+      "startStep": 969,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L1-L84"
+    },
+    {
+      "title": "Day 051 · Test altered history skipped revisions changed evidence and malformed envelopes",
+      "startStep": 970,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L86-L106"
+    },
+    {
+      "title": "Day 051 · Test no-clobber lineage publication and absence of rejected successors",
+      "startStep": 971,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java#L108-L138"
+    },
+    {
+      "title": "Day 051 · Execute focused lineage and guarded publication regression",
+      "startStep": 972,
+      "id": "career/day-051/setup/05-lineage-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 051 · Register fingerprint-bound lineage regression in the existing Java suite",
+      "startStep": 973,
+      "id": "career/project/Makefile#L159-L160"
+    },
+    {
+      "title": "Day 051 · Run clean package with lineage regression included",
+      "startStep": 974,
+      "id": "career/day-051/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 051 · Verify packaged lineage workflow and previously published entry points",
+      "startStep": 975,
+      "id": "career/day-051/setup/07-artifact-launch.sh#L1-L132"
+    },
+    {
+      "title": "Day 051 · Practice tracing divergent histories and fingerprint-bound successor publication",
+      "startStep": 976,
+      "id": "career/day-051/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 051 · Handover single-edge lineage validation and plan a bounded ancestry walk",
+      "startStep": 977,
+      "id": "career/day-051/03-handover.md#L1-L5"
     }
   ]
 };

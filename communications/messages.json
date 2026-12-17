@@ -4831,6 +4831,102 @@
       "body": "Canonical snapshot restoration and successor application verified. Next: explicit lineage and parent fingerprint validation before guarded successor publication.",
       "to": "Engineering team",
       "relatedAction": "Handover validated local snapshots and plan successor lineage verification"
+    },
+    {
+      "id": "COM-399",
+      "day": 51,
+      "step": 957,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-051",
+      "body": "Bind saved review-session successors to the intended parent content, not revision numbers alone.",
+      "to": "Engineering team",
+      "relatedAction": "Define a fingerprint-bound single-batch snapshot lineage contract"
+    },
+    {
+      "id": "COM-400",
+      "day": 51,
+      "step": 957,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Local lineage acceptance criteria",
+      "body": "Preserve exact accepted decision prefixes and original evidence; require one nonempty batch per child. Explicitly allow sibling branches and avoid global-head or authentication claims.",
+      "to": "Engineering team",
+      "relatedAction": "Define a fingerprint-bound single-batch snapshot lineage contract"
+    },
+    {
+      "id": "COM-401",
+      "day": 51,
+      "step": 959,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Revision-only guard defect reproduced",
+      "body": "Same scope and revisions accepted the substitute despite divergent accepted history; defect probe exited 1.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the revision-only parent substitution defect"
+    },
+    {
+      "id": "COM-402",
+      "day": 51,
+      "step": 966,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Independent lineage digest proof",
+      "body": "Root, active, sibling and finished files created across processes; independent SHA-256 and exact payload oracle verifies all three links.",
+      "to": "Engineering team",
+      "relatedAction": "Publish root active sibling and finished entries across independent processes"
+    },
+    {
+      "id": "COM-403",
+      "day": 51,
+      "step": 967,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Substituted parent rejected",
+      "body": "Wrong parent digest produces PARENT_MISMATCH before applying commands. Stale and empty batches publish nothing, collision preserves entries and staging cleanup verified.",
+      "to": "Engineering team",
+      "relatedAction": "Reject substituted same-revision parent stale revision no-op and target collision"
+    },
+    {
+      "id": "COM-404",
+      "day": 51,
+      "step": 968,
+      "time": "13:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Rewritten history cannot pass edge verification",
+      "body": "Local inspection of a legally rewritten reason passes, but exact prefix verification rejects HISTORY; valid edge remains verified.",
+      "to": "Engineering team",
+      "relatedAction": "Distinguish locally valid snapshot from valid parent-child history"
+    },
+    {
+      "id": "COM-405",
+      "day": 51,
+      "step": 974,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1580 passing assertions plus parser probe; all prior configured tests retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean package with lineage regression included"
+    },
+    {
+      "id": "COM-406",
+      "day": 51,
+      "step": 977,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 051 handover — ATSJ-051",
+      "body": "Single-edge parent proof and guarded publication verified. Next: bounded multi-generation ancestry walk with explicit missing-parent diagnostics.",
+      "to": "Engineering team",
+      "relatedAction": "Handover single-edge lineage validation and plan a bounded ancestry walk"
     }
   ],
   "defects": [
@@ -5281,6 +5377,14 @@
       "opened": 938,
       "verifiedAt": 947,
       "proof": "TrustClaimedStateProbe exited 1: claimed REVIEWED at revision 1 passed the naive count check although replay of BEGIN_REVIEW derived IN_REVIEW. Corrected codec rejects corrupted claimed state with SNAPSHOT_STATE; invalid successor absent, valid snapshots independently verified."
+    },
+    {
+      "id": "BUG-051-A",
+      "title": "Revision-only parent guard accepts divergent history",
+      "day": 51,
+      "opened": 959,
+      "verifiedAt": 967,
+      "proof": "RevisionOnlyParentProbe exited 1: same scope and per-item revision accepted divergent accepted history. Actual advance using a sibling and intended parent fingerprint rejects PARENT_MISMATCH (exit 2); no successor, original hashes verified."
     }
   ]
 }

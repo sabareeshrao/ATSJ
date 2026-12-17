@@ -155,3 +155,6 @@ PACKAGED_TESTS += com.atsj.survey.service.DecisionCommandFileTest
 
 # Day 050 — canonical remediation session snapshot and validated restoration regression.
 PACKAGED_TESTS += com.atsj.survey.service.RemediationSnapshotTest
+
+# Day 051 — fingerprint-bound local single-batch lineage and guarded publication regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationLineageTest

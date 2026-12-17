@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "targetDays": 750,
+  "targetDays": 365,
   "product": "Aerial survey and geospatial data management platform",
   "description": "A deployable full-stack system for registering surveys, validating metadata, managing imagery, routing and monitoring processing jobs, securing access and delivering reports.",
-  "scopeNote": "This is a provisional engineering roadmap, not a commitment to dates or a claim of production readiness. Testing, security and documentation start early and continue throughout; later phases deepen them. Published curriculum, reference implementation and independently demonstrated learner skills are different measures.",
+  "scopeNote": "365 provisional working days, accelerated from 750 by combining related future engineering tasks and avoiding repeated instruction. Published days, all milestone criteria, original question inventory, test evidence and independent practice are preserved. Dates may extend if a requirement is not verified. Curriculum coverage is not learner mastery or professional experience.",
   "phases": [
     {
       "id": "P01",
       "title": "Core Java and domain modelling",
       "start": 1,
-      "end": 60,
+      "end": 55,
       "output": "A tested Java domain layer for survey metadata and processing decisions.",
       "requires": [],
       "milestones": [
@@ -306,6 +306,11 @@
               "day": 50,
               "step": 951,
               "path": "career/day-050/VERIFICATION.md"
+            },
+            {
+              "day": 51,
+              "step": 972,
+              "path": "career/day-051/VERIFICATION.md"
             }
           ]
         }
@@ -314,8 +319,8 @@
     {
       "id": "P02",
       "title": "Advanced Java and software design",
-      "start": 61,
-      "end": 120,
+      "start": 56,
+      "end": 79,
       "output": "Reusable services, storage contracts and maintainable processing components.",
       "requires": [
         "P01"
@@ -354,8 +359,8 @@
     {
       "id": "P03",
       "title": "Spring Boot and REST APIs",
-      "start": 121,
-      "end": 180,
+      "start": 80,
+      "end": 114,
       "output": "Runnable HTTP backend with documented survey endpoints.",
       "requires": [
         "P01",
@@ -395,8 +400,8 @@
     {
       "id": "P04",
       "title": "Database and persistence",
-      "start": 181,
-      "end": 235,
+      "start": 115,
+      "end": 144,
       "output": "Durable survey, asset and job metadata with migrations.",
       "requires": [
         "P03"
@@ -435,8 +440,8 @@
     {
       "id": "P05",
       "title": "React frontend and survey workspace",
-      "start": 236,
-      "end": 295,
+      "start": 145,
+      "end": 174,
       "output": "Browser UI for survey intake, search and inspection.",
       "requires": [
         "P03",
@@ -476,8 +481,8 @@
     {
       "id": "P06",
       "title": "Geospatial data and image processing",
-      "start": 296,
-      "end": 365,
+      "start": 175,
+      "end": 210,
       "output": "Imagery upload, spatial metadata and processing results.",
       "requires": [
         "P04",
@@ -517,8 +522,8 @@
     {
       "id": "P07",
       "title": "Security and access control",
-      "start": 366,
-      "end": 415,
+      "start": 211,
+      "end": 230,
       "output": "Authenticated, permission-aware application with protected assets.",
       "requires": [
         "P03",
@@ -559,8 +564,8 @@
     {
       "id": "P08",
       "title": "Messaging and distributed processing",
-      "start": 416,
-      "end": 475,
+      "start": 231,
+      "end": 255,
       "output": "Asynchronous processing jobs with observable lifecycle.",
       "requires": [
         "P06",
@@ -600,8 +605,8 @@
     {
       "id": "P09",
       "title": "AWS cloud infrastructure",
-      "start": 476,
-      "end": 535,
+      "start": 256,
+      "end": 278,
       "output": "Reproducible cloud environment with managed services.",
       "requires": [
         "P04",
@@ -642,8 +647,8 @@
     {
       "id": "P10",
       "title": "Docker and Kubernetes",
-      "start": 536,
-      "end": 585,
+      "start": 279,
+      "end": 300,
       "output": "Portable containerized application and controlled orchestration.",
       "requires": [
         "P08",
@@ -683,8 +688,8 @@
     {
       "id": "P11",
       "title": "CI/CD and release automation",
-      "start": 586,
-      "end": 635,
+      "start": 301,
+      "end": 315,
       "output": "Automated build, test and controlled release workflow.",
       "requires": [
         "P09",
@@ -724,8 +729,8 @@
     {
       "id": "P12",
       "title": "Observability and performance",
-      "start": 636,
-      "end": 690,
+      "start": 316,
+      "end": 335,
       "output": "Measurable reliability and documented operational limits.",
       "requires": [
         "P08",
@@ -766,8 +771,8 @@
     {
       "id": "P13",
       "title": "Final product integration and deployment",
-      "start": 691,
-      "end": 750,
+      "start": 336,
+      "end": 365,
       "output": "A demonstrable deployed aerial survey platform with a reproducible release and handover.",
       "requires": [
         "P05",

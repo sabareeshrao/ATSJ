@@ -1,0 +1,6 @@
+# ATSJ-051 — Local snapshot lineage
+- Reuse Day 50 canonical snapshot codec. A lineage envelope is ATSJ-LINEAGE/1, LF, parent=ROOT or parent=<64 lowercase SHA-256>, LF, followed by the canonical session bytes. Fingerprint the whole envelope, not the path or only its payload.
+- ROOT may hold only a session without accepted decisions. A child must preserve scope, total/selection, ordered keys, exact original issue evidence and every prior transition. A child advances exactly one nonempty accepted batch: at most one new transition per selected item, at least one overall.
+- Reject a parent fingerprint mismatch before applying commands; decode and hash the same bounded read. A correct expected fingerprint is externally supplied, not recomputed from an untrusted substitute.
+- Independent verify checks a single supplied parent/child edge. Inspect validates local encoding only; it cannot prove ancestry without parent bytes. Siblings are possible. No global head, locking, distributed coordination, cryptographic authentication, crash durability or automatic repair.
+- CREATE-only staged publication; rejected decisions, empty batches, malformed input, wrong parent and target collision publish no new successor.

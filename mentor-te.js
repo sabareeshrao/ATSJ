@@ -956,7 +956,28 @@ window.TRANSCRIPT_MENTOR_TE={
     "D050-A18": "The full package passes 1533 assertions plus the parser probe and rebuilds the production archive.",
     "D050-A19": "Run the packaged CLI in separate Java processes for initial, active and finished snapshots; independent verification passes. The archive contains exactly 170 production classes.",
     "D050-A20": "Trace full histories, alter stored state and predict rejection. Distinguish a versioned data codec from native Java object deserialization and from authenticated persistence.",
-    "D050-A21": "Canonical local snapshots and validated history restoration are verified. Next: explicit parent fingerprint and guarded successor publication without claiming durable or concurrent database transactions."
+    "D050-A21": "Canonical local snapshots and validated history restoration are verified. Next: explicit parent fingerprint and guarded successor publication without claiming durable or concurrent database transactions.",
+    "D051-A01": "A child envelope names the exact parent bytes and preserves prior decisions. The expected fingerprint must be retained independently; a local lineage edge is not a global lock or authenticated ledger.",
+    "D051-A02": "Build two canonical snapshots with the same scope and revisions but divergent accepted decision reasons. Compare the naive guard with exact transition history.",
+    "D051-A03": "The probe accepts a divergent snapshot through the naive revision-only guard, reports different history and exits 1. Exact content identity is required.",
+    "D051-A04": "Wrap canonical session bytes with a version and parent fingerprint, require empty history for roots and defensively copy byte arrays. Hash the full envelope, including the parent link.",
+    "D051-A05": "Decode and hash the same bounded bytes, require canonical framing and reuse Day 50 snapshot validation. Compare against an externally supplied canonical digest before using the parent.",
+    "D051-A06": "Each child must keep ordered keys, original issue evidence and all prior transitions. At most one new transition per item and at least one overall are allowed for a single batch.",
+    "D051-A07": "Root and successor constructors enforce distinct rules before file publication. Staged CREATE avoids overwriting an already published entry; it does not enforce a unique global branch.",
+    "D051-A08": "Inspect reports local encoding validity, not ancestry. Advance checks the supplied digest before command parsing and publishes only an accepted nonempty single-batch successor.",
+    "D051-A09": "Python computes whole-envelope digests and verifies root sentinel, parent links, actual payload parity and divergent sibling identity independently of the Java implementation.",
+    "D051-A10": "The root has two distinct children and the intended active child advances to a finished entry. Independent proof checks all three links and exact snapshot payloads.",
+    "D051-A11": "Wrong parent fingerprint rejects before application; stale and empty batches publish nothing. Collision preserves existing entries, original digests still match, and temporary output is cleaned.",
+    "D051-A12": "A rewritten reason is still valid local data, but independent edge verification rejects the changed accepted prefix with HISTORY. The original finished entry still verifies.",
+    "D051-A13": "Verify exact byte parity, stable digest, defensive array copies, roots, restoration, single-batch edges, same-revision divergent siblings and expected-fingerprint guard.",
+    "D051-A14": "Mutate valid local history and compare it to the intended parent. Reject skipped or deleted transitions, scope and evidence changes, invalid header/hash and oversize bytes.",
+    "D051-A15": "Use temporary paths to verify accepted publication, mismatch and no-op rejection, existing child and parent digests, and staging cleanup.",
+    "D051-A16": "All 47 checks pass, covering exact parent binding, prefix preservation, malformed local data, defensive copies and no-clobber publication.",
+    "D051-A17": "Append the new test entry point while preserving all previous configured tests.",
+    "D051-A18": "The complete package passes 1580 assertions plus the parser probe before building the production archive.",
+    "D051-A19": "Run all earlier packaged CLIs, then create and verify a separate process lineage chain from the rebuilt JAR. Independent digest oracle agrees; archive contains exactly 175 production classes.",
+    "D051-A20": "Predict parent substitution, forged history and collision outcomes before reading output. Explain why a retained digest and an authenticated globally current head are different.",
+    "D051-A21": "Fingerprint-bound local successor publication and independent parent-child edge verification are complete. Next: bounded multi-generation ancestry walk and explicit missing-parent diagnostics."
   },
   "files": {},
   "briefEnglishDays": [
@@ -985,6 +1006,7 @@ window.TRANSCRIPT_MENTOR_TE={
     47,
     48,
     49,
-    50
+    50,
+    51
   ]
 };

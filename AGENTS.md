@@ -10,7 +10,7 @@ These rules apply to every new working day, revision, audit and contributor. Rea
 - Review the prior days, lesson titles, mentor narration, code, questions and competencies before adding a day. Check semantic overlap, not only exact duplicate text.
 - Preserve distinct engineering stages such as implementation, execution, defect reproduction, correction and regression testing when each adds evidence or understanding. Do not merge merely to reduce counts.
 - Avoid repetitive filler in mentor narration, requirements, status updates, tests and summaries. Do not create artificial notes or files solely to manufacture more steps.
-- Do not treat the provisional 750-day curriculum as a quota. Extend or shorten the plan according to real learning requirements.
+- Do not treat the provisional 365-working-day curriculum as a quota. Combine related future engineering work, but retain all milestone criteria, the original question inventory, concrete evidence, meaningful learning actions and independent practice. Extend or shorten the plan according to real learning requirements; never omit prerequisites or quality gates to meet the target.
 
 ## 2. Interview questions
 

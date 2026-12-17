@@ -191,3 +191,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 050
 
 170 observed Linux command responses. Claimed-state trust defect reproduced and corrected; canonical byte parity, validated restoration and revision-aware continuation independently verified. 50 new checks (1533 total), thirty-two JAR entry points, exact 170 production classes. [Actual outputs](../career/day-050/VERIFICATION.md).
+
+## Day 051
+
+166 observed Linux command responses. Revision-only parent substitution defect reproduced and corrected; independent whole-envelope SHA-256, exact payload/parent links, stale and substituted parent rejection, prefix mutation rejection and no-clobber verified. 47 new checks (1580 total), thirty-three JAR entry points, exact 175 production classes. [Actual outputs](../career/day-051/VERIFICATION.md).

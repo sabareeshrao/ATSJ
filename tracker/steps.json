@@ -8602,5 +8602,194 @@
     "day": 50,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define a fingerprint-bound single-batch snapshot lineage contract",
+    "step": 957,
+    "path": "career/day-051/01-contract.md",
+    "day": 51,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct a revision-only parent substitution defect probe",
+    "step": 958,
+    "path": "career/project/packaged/fixtures/lineage/RevisionOnlyParentProbe.java",
+    "day": 51,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the revision-only parent substitution defect",
+    "step": 959,
+    "path": "career/day-051/setup/01-revision-only-defect.sh",
+    "day": 51,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define immutable lineage entry with deterministic full-envelope SHA-256",
+    "step": 960,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java",
+    "day": 51,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Decode bounded lineage envelope and guard externally supplied fingerprint",
+    "step": 961,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java",
+    "day": 51,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify exact parent link immutable metadata and append-only single-batch prefix",
+    "step": 962,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java",
+    "day": 51,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Publish roots and verified successors through separate CREATE-only boundaries",
+    "step": 963,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java",
+    "day": 51,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose root creation inspection edge verification and guarded advance CLI",
+    "step": 964,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationLineageDemo.java",
+    "day": 51,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Build independent SHA-256 oracle for three lineage edges and exact payloads",
+    "step": 965,
+    "path": "career/day-051/setup/verify-lineage.py",
+    "day": 51,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Publish root active sibling and finished entries across independent processes",
+    "step": 966,
+    "path": "career/day-051/setup/02-publish-chain.sh",
+    "day": 51,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject substituted same-revision parent stale revision no-op and target collision",
+    "step": 967,
+    "path": "career/day-051/setup/03-reject-substitution.sh",
+    "day": 51,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Distinguish locally valid snapshot from valid parent-child history",
+    "step": 968,
+    "path": "career/day-051/setup/04-reject-rewritten-history.sh",
+    "day": 51,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test root canonical envelope byte immutability and valid divergent siblings",
+    "step": 969,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java",
+    "day": 51,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test altered history skipped revisions changed evidence and malformed envelopes",
+    "step": 970,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java",
+    "day": 51,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test no-clobber lineage publication and absence of rejected successors",
+    "step": 971,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationLineageTest.java",
+    "day": 51,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused lineage and guarded publication regression",
+    "step": 972,
+    "path": "career/day-051/setup/05-lineage-tests.sh",
+    "day": 51,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register fingerprint-bound lineage regression in the existing Java suite",
+    "step": 973,
+    "path": "career/project/Makefile",
+    "day": 51,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean package with lineage regression included",
+    "step": 974,
+    "path": "career/day-051/setup/06-package-regression.sh",
+    "day": 51,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged lineage workflow and previously published entry points",
+    "step": 975,
+    "path": "career/day-051/setup/07-artifact-launch.sh",
+    "day": 51,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice tracing divergent histories and fingerprint-bound successor publication",
+    "step": 976,
+    "path": "career/day-051/02-practice.md",
+    "day": 51,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover single-edge lineage validation and plan a bounded ancestry walk",
+    "step": 977,
+    "path": "career/day-051/03-handover.md",
+    "day": 51,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

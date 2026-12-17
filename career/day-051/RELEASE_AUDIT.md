@@ -1,0 +1,8 @@
+# Day 051 release audit
+- Reviewed main 5a53d154516c0ab8a3fda5936b58c29446abce62, rules, release checklist, previous handover, roadmap, skills, and original interview inventory. 892 local baseline blobs matched remote; previous clean package verified 1533 assertions plus parser probe.
+- 21 meaningful actions (957–977), one new competency and eight exact-step communications. Earlier replay and Java sources retained. No new interview prompt: related database locking questions are deferred to persistence; prior digest and serialization concepts reapplied.
+- 166 observed Linux command responses; revision-only parent substitution reproduced and corrected. 47 new and 1533 existing assertions (1580 total), plus parser probe. Independent SHA-256 and exact payload checks, sibling divergence, history rewrite rejection and no-clobber; thirty-three JAR entry points and 175 production classes.
+- Test authoring correction: broad replacement of IN_REVIEW also matched BEGIN_REVIEW, causing the first embedded-state assertion to fail. Corrected field-delimited mutation isolates the state field; regression passes. Production codec unchanged.
+- M07 deepened; milestone count unchanged. Single-edge validation is not authenticated or globally current storage; siblings allowed, no concurrent transaction/durability/repair claims. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.
+- Curriculum re-planned to 365 provisional working days, with the 13 phases, 55 milestone IDs, acceptance criteria and all historical replay days preserved. No reduction in verified acceptance scope; actual learning pace and completion dates remain open.

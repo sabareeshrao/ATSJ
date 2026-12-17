@@ -600,5 +600,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 51,
+    "title": "Explicit snapshot lineage and guarded successor publication with parent fingerprint",
+    "start": 957,
+    "end": 977,
+    "actions": 21,
+    "questions": 0,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]
