@@ -23,6 +23,8 @@ public interface SurveyBatchWritePort {
 
     /** An infrastructure failure is not a business rejection; commit state may be unknown. */
     final class WriteFailure extends Exception {
+        @java.io.Serial
+        private static final long serialVersionUID = 1L;
         public WriteFailure(String message, Throwable cause) { super(message, cause); }
     }
 

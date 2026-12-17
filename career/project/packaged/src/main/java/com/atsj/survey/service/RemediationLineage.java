@@ -21,6 +21,8 @@ public final class RemediationLineage {
 
     public enum Code { SIZE, HEADER, PARENT_FORMAT, ROOT_HISTORY, PARENT_MISMATCH, METADATA, HISTORY, EMPTY_BATCH }
     public static final class LineageException extends IllegalArgumentException {
+        @java.io.Serial
+        private static final long serialVersionUID = 1L;
         private final Code code;
         private LineageException(Code code) { super("LINEAGE_" + code); this.code = code; }
         public Code code() { return code; }

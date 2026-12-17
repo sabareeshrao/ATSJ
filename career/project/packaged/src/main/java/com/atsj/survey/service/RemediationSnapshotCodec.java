@@ -26,6 +26,8 @@ public final class RemediationSnapshotCodec {
 
     public enum ErrorCode { SIZE, UTF8, VERSION, STRUCTURE, COUNT, ITEM, HISTORY, STATE, SELECTION, NONCANONICAL }
     public static final class SnapshotException extends IllegalArgumentException {
+        @java.io.Serial
+        private static final long serialVersionUID = 1L;
         private final ErrorCode code;
         private SnapshotException(ErrorCode code) {
             super("SNAPSHOT_" + code);

@@ -22,15 +22,20 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: career/project/pom.xml
-      - name: Check Maven and JDK
-        run: mvn --version && java -version
+      - name: Bootstrap pinned Maven and verify JDK
+        run: |
+          sh tooling/bootstrap-maven.sh "$RUNNER_TEMP/atsj-maven"
+          sh tooling/verify-toolchain.sh "$RUNNER_TEMP/atsj-maven/apache-maven-3.9.9/bin/mvn"
+          echo "$RUNNER_TEMP/atsj-maven/apache-maven-3.9.9/bin" >> "$GITHUB_PATH"
       - name: Compare regression registries
         run: sh packaged/verify-registry.sh
-      - name: Independent packaged and historical regression
-        run: make package
-      - name: Dependency-managed verify
+      - name: Independent packaged and historical regression with strict lint
+        run: make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'
+      - name: Dependency-managed verify with strict compiler checks
         run: mvn -B -ntp -C clean verify
       - name: Check Maven artifact boundary and run packaged CLI
         run: |
           python3 packaged/verify-maven-archive.py
           java -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv
+      - name: Repeat clean build offline and compare archive bytes
+        run: sh tooling/verify-reproducible.sh "$(command -v mvn)"
