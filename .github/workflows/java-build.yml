@@ -1,0 +1,36 @@
+name: Java build verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'career/project/**'
+      - '.github/workflows/java-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-java:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: career/project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: career/project/pom.xml
+      - name: Check Maven and JDK
+        run: mvn --version && java -version
+      - name: Compare regression registries
+        run: sh packaged/verify-registry.sh
+      - name: Independent packaged and historical regression
+        run: make package
+      - name: Dependency-managed verify
+        run: mvn -B -ntp -C clean verify
+      - name: Check Maven artifact boundary and run packaged CLI
+        run: |
+          python3 packaged/verify-maven-archive.py
+          java -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv

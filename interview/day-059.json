@@ -1,0 +1,123 @@
+[
+  {
+    "id": 933,
+    "code": "Q0933",
+    "question": "Do you know about Maven, like what Maven is and why are we using Maven in our project?",
+    "answer": "Maven is a Java build and dependency-management tool. A POM declares artifact identity, source layout, Java release, dependencies and plugins. In ATSJ it enables a declared lifecycle and reproducible dependency versions rather than manually constructing a JUnit classpath. Make remains an independent compatibility lane. The local Maven model passed validate; full clean verify is pending the independent runner.",
+    "day": 59,
+    "step": 1114,
+    "action": "D059-A03",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 940,
+    "code": "Q0940",
+    "question": "Why do we use Maven in our project?",
+    "answer": "Maven is a Java build and dependency-management tool. A POM declares artifact identity, source layout, Java release, dependencies and plugins. In ATSJ it enables a declared lifecycle and reproducible dependency versions rather than manually constructing a JUnit classpath. Make remains an independent compatibility lane. The local Maven model passed validate; full clean verify is pending the independent runner.",
+    "day": 59,
+    "step": 1114,
+    "action": "D059-A03",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 936,
+    "code": "Q0936",
+    "question": "Can you explain the purpose of pom.xml in our Maven project?",
+    "answer": "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases.",
+    "day": 59,
+    "step": 1114,
+    "action": "D059-A03",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 937,
+    "code": "Q0937",
+    "question": "What's the role of pom.xml in Maven-based projects?",
+    "answer": "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases.",
+    "day": 59,
+    "step": 1114,
+    "action": "D059-A03",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 938,
+    "code": "Q0938",
+    "question": "What is pom.xml and why do we use it?",
+    "answer": "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases.",
+    "day": 59,
+    "step": 1114,
+    "action": "D059-A03",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 927,
+    "code": "Q0927",
+    "question": "What is the Dependency for JUnit?",
+    "answer": "The project declares org.junit.jupiter:junit-jupiter:5.11.4 with scope test. It provides JUnit Jupiter API and engine via Maven dependency resolution. Test scope keeps the dependency on test compilation and execution paths rather than the application runtime. The independent JUnit console check uses Platform 1.11.4.",
+    "day": 59,
+    "step": 1115,
+    "action": "D059-A04",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 932,
+    "code": "Q0932",
+    "question": "Can you explain the Maven lifecycle and its phases?",
+    "answer": "Maven phases run in order within a lifecycle: validate checks project information; compile compiles production code; test compiles and runs tests; package creates the artifact; verify runs configured verification after packaging; install puts it in the local repository; deploy publishes to a configured remote. clean is a separate lifecycle. Calling a later phase executes earlier phases. Local validate succeeded; clean verify still requires full plugin resolution.",
+    "day": 59,
+    "step": 1119,
+    "action": "D059-A08",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 945,
+    "code": "Q0945",
+    "question": "What is the difference between Maven Local Repository and Central Repository?",
+    "answer": "A Maven local repository is typically ~/.m2/repository: downloaded artifacts and installed local builds are cached there. Maven Central is a shared remote repository from which Maven resolves artifacts. On a cache miss, Maven needs network access to the remote repository or approved mirror. Our direct plugin resolution failed in the restricted environment; offline validate could still read the project model.",
+    "day": 59,
+    "step": 1120,
+    "action": "D059-A09",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 863,
+    "code": "Q0863",
+    "question": "What is JUnit?",
+    "answer": "JUnit is a Java testing framework. JUnit Jupiter runs annotated tests, provides assertions and reports failures. The ATSJ bridge exposes each legacy main as a dynamic test while two native methods use direct assertions. The independent JUnit engine reported 47 successful cases; the legacy internal assertions are not counted a second time.",
+    "day": 59,
+    "step": 1126,
+    "action": "D059-A15",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 867,
+    "code": "Q0867",
+    "question": "Can you briefly explain JUnit test cases and why we use them?",
+    "answer": "JUnit is a Java testing framework. JUnit Jupiter runs annotated tests, provides assertions and reports failures. The ATSJ bridge exposes each legacy main as a dynamic test while two native methods use direct assertions. The independent JUnit engine reported 47 successful cases; the legacy internal assertions are not counted a second time.",
+    "day": 59,
+    "step": 1126,
+    "action": "D059-A15",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  },
+  {
+    "id": 864,
+    "code": "Q0864",
+    "question": "What are the mandatory or important annotations used while writing JUnit test cases?",
+    "answer": "JUnit Jupiter uses @Test to identify an ordinary test method and @TestFactory for dynamic tests, as demonstrated here. @BeforeEach and @AfterEach can run per-test setup and cleanup; @BeforeAll and @AfterAll support class-level setup and cleanup when needed. Setup annotations are optional. Assertions such as assertEquals and assertThrows are methods, not annotations.",
+    "day": 59,
+    "step": 1128,
+    "action": "D059-A17",
+    "status": "introduced",
+    "evidence": "career/day-059/VERIFICATION.md"
+  }
+]

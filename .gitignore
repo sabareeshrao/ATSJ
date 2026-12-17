@@ -2,3 +2,6 @@ career/project/out/
 .idea/
 *.iml
 *.class
+
+# Day 059 Maven output (separate from Make historical output).
+career/project/target/

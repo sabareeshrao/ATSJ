@@ -173,3 +173,10 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyBatchIntakeTest
 
 # Day 058 — bounded file intake and independent parallel validation.
 PACKAGED_TESTS += com.atsj.survey.service.ParallelManifestIntakeTest
+
+# Day 059 — expose the existing inventories for the dependency-managed build parity gate.
+.PHONY: list-packaged-tests list-historical-tests
+list-packaged-tests:
+	@printf '%s\n' $(PACKAGED_TESTS)
+list-historical-tests:
+	@printf '%s\n' $(HISTORICAL_TESTS)

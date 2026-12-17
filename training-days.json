@@ -704,5 +704,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 59,
+    "title": "Maven dependency management and JUnit regression integration",
+    "start": 1112,
+    "end": 1137,
+    "actions": 26,
+    "questions": 11,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

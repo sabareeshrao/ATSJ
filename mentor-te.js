@@ -1111,7 +1111,33 @@ window.TRANSCRIPT_MENTOR_TE={
     "D058-A18": "The exact production-only JAR has 220 class entries. A valid manifest publishes two surveys; a late invalid count retains the original order and five images.",
     "D058-A19": "Trace all M10 criteria to bounded file reading, independent parallel work, error handling and proven cleanup. Local reference only.",
     "D058-A20": "Reproduce the ordering issue, change worker count, predict line failures and compare file-level rejection, no-op and interrupted processing.",
-    "D058-A21": "M10 is accepted for the local reference; Day 59 begins M11 build and quality automation with the existing package boundary preserved."
+    "D058-A21": "M10 is accepted for the local reference; Day 59 begins M11 build and quality automation with the existing package boundary preserved.",
+    "D059-A01": "Introduce Maven and JUnit for the packaged module while retaining the complete Make regression path and historical exercises. M11 remains open until the full acceptance criteria are demonstrated.",
+    "D059-A02": "The Maven archive and JUnit console artifact match their published checksums; Maven reports 3.9.9 and Java 21. The checksum is an integrity check, not signature verification.",
+    "D059-A03": "Set the artifact coordinates, Java 21 release, UTF-8 encoding and archive timestamp. Maven uses this model to describe the module and its artifact.",
+    "D059-A04": "Maven resolves JUnit Jupiter 5.11.4 for test compilation and execution, rather than adding it to the application runtime classpath.",
+    "D059-A05": "Point Maven at the packaged module only, excluding historical unnamed-package code from its production artifact. Pin lifecycle plugins rather than relying on implicit defaults.",
+    "D059-A06": "Direct Surefire to the JUnit build tests. The legacy main-only tests are run by the bridge, while working-directory and no-test behavior are explicit.",
+    "D059-A07": "Pin the archive plugin and declare the existing CLI main class. The Maven archive itself still requires an observed clean verify run.",
+    "D059-A08": "Maven validate exits 0 with BUILD SUCCESS. This validates the model before compilation and does not prove dependency download, test execution or packaging.",
+    "D059-A09": "Direct Maven clean verify fails resolving the clean plugin because this environment cannot resolve Maven Central. The temporary fetch route obtained some artifacts but was interrupted; full verify remains pending.",
+    "D059-A10": "Add Make targets to list its 45 packaged and eight historical mains without changing the existing build or test execution.",
+    "D059-A11": "Retain every packaged main, including the parser probe, in an explicit registry. A separate parity check guards against future omissions.",
+    "D059-A12": "Remove the final entry from an isolated registry copy and run the parity gate. The actual command exits 1 and identifies the missing ParallelManifestIntakeTest.",
+    "D059-A13": "Compare the complete ordered registry to the independent Make inventory with diff. Do not let a successful subset masquerade as full regression coverage.",
+    "D059-A14": "The current registry matches all 45 packaged entries; the independent historical Make lane retains eight mains.",
+    "D059-A15": "A TestFactory reads the registry, rejects empty or duplicate entries and creates one DynamicTest per legacy main.",
+    "D059-A16": "Resolve the known test main method and unwrap InvocationTargetException so JUnit records the actual original error.",
+    "D059-A17": "Use Test, assertAll, assertEquals and assertThrows to exercise accepted construction and invalid count directly with readable assertions.",
+    "D059-A18": "All 53 configured mains complete with 1,759 existing checks, including the historical lane. The original build remains functional.",
+    "D059-A19": "The trimmed local compiler module cannot accept --release 21. With source and target 21 on the actual Java 21 runtime, JUnit executes 47 cases successfully: 45 bridged plus two native.",
+    "D059-A20": "Compare Maven archive classes against independently compiled Make output and allow only expected Maven metadata. This check awaits a real Maven JAR.",
+    "D059-A21": "The Make archive contains exactly 220 production class entries. CLI processes 11 rows, accepts four and rejects seven, with 37 retained images.",
+    "D059-A22": "The workflow runs registry parity, Make regression, Maven clean verify and the archive consumer on a GitHub-hosted runner. Its actual run is pending publication.",
+    "D059-A23": "Explain the full JDK and Maven prerequisites, the two output roots and the dependency/registry/packaging checks without committing environment proxy settings.",
+    "D059-A24": "Model validation, JUnit execution and Make package passed independently. Complete Maven lifecycle, Maven archive and static quality checks remain unverified.",
+    "D059-A25": "Trace Maven phases, intentionally remove one bridge entry, add a native assertion and inspect the two independent build outputs.",
+    "D059-A26": "Day 60 must check the actual independent CI build, repair any failures and demonstrate static checks and toolchain reproducibility before M11 acceptance."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1148,6 +1174,7 @@ window.TRANSCRIPT_MENTOR_TE={
     55,
     56,
     57,
-    58
+    58,
+    59
   ]
 };

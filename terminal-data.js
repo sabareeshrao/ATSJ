@@ -37228,5 +37228,181 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D059-A02": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/verify-toolchain.sh /tmp/atsj-maven"
+    ],
+    [
+      "output",
+      "apache-maven-3.9.9-bin.tar.gz: OK\njunit-platform-console-standalone-1.11.4.jar: OK\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /tmp/atsj-maven/apache-maven-3.9.9\nJava version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.64\", arch: \"amd64\", family: \"unix\""
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D059-A08": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -o -B -ntp validate"
+    ],
+    [
+      "output",
+      "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.103 s\n[INFO] Finished at: 2026-12-17T14:59:46-06:00\n[INFO] ------------------------------------------------------------------------"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D059-A09": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -B -ntp -U -Dmaven.wagon.http.connectionTimeout=5000 -Dmaven.wagon.http.readTimeout=5000 clean verify"
+    ],
+    [
+      "output",
+      "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.404 s\n[INFO] Finished at: 2026-12-17T14:58:17-06:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Plugin org.apache.maven.plugins:maven-clean-plugin:3.4.0 or one of its dependencies could not be resolved:\n[ERROR] \tThe following artifacts could not be resolved: org.apache.maven.plugins:maven-clean-plugin:pom:3.4.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-clean-plugin:pom:3.4.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: Temporary failure in name resolution\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -s /tmp/atsj-maven/mirror-settings.xml -B -ntp -U -C clean verify (interrupted during artifact resolution)"
+    ],
+    [
+      "output",
+      "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------"
+    ],
+    [
+      "note",
+      "Exit code: 130"
+    ]
+  ],
+  "D059-A12": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/run-drift-probe.sh"
+    ],
+    [
+      "output",
+      "--- /tmp/tmp.OfnNDFMekG\t2026-12-17 14:59:35.827544162 -0600\n+++ /tmp/tmp.GoqJAi4QUJ\t2026-12-17 14:59:35.815544613 -0600\n@@ -42,4 +42,3 @@\n com.atsj.survey.service.RemediationOperatorWorkflowTest\n com.atsj.survey.service.BatchSurveyStoreTest\n com.atsj.survey.service.SurveyBatchIntakeTest\n-com.atsj.survey.service.ParallelManifestIntakeTest\nREGRESSION_REGISTRY_DRIFT: Maven bridge does not match Make"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D059-A14": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh packaged/verify-registry.sh"
+    ],
+    [
+      "output",
+      "Packaged regression registry parity: 45 entry points\nHistorical Make entry points: 8"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D059-A18": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-059/setup/make-regression.sh"
+    ],
+    [
+      "output",
+      "Compiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D059-A19": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "java -m jdk.compiler/com.sun.tools.javac.Main --release 21 -encoding UTF-8 -cp \"build/packaged/main:build/packaged/test:/tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\" -d build/day59/junit packaged/src/test/java/com/atsj/survey/build/*.java"
+    ],
+    [
+      "output",
+      "error: release version 21 not supported\nUsage: javac <options> <source files>\nuse --help for a list of possible options"
+    ],
+    [
+      "note",
+      "Exit code: 2"
+    ],
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/junit-console.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar"
+    ],
+    [
+      "output",
+      "Test run finished after 1491 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        47 tests found           ]\n[         0 tests skipped         ]\n[        47 tests started         ]\n[         0 tests aborted         ]\n[        47 tests successful      ]\n[         0 tests failed          ]"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D059-A21": [
+    [
+      "note",
+      "Verified Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-059/setup/verify-make-archive.sh"
+    ],
+    [
+      "output",
+      "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

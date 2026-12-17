@@ -60,10 +60,11 @@
 | 056 | Published | Mixed stable-ID registry batch and ordered all-or-nothing publication | 17 | 1053–1069 | 2 | Not assessed |
 | 057 | Published | Application-owned batch write port, dependency inversion and test doubles | 21 | 1070–1090 | 2 | Not assessed |
 | 058 | Published | Bounded manifest intake and independent parallel validation | 21 | 1091–1111 | 4 | Not assessed |
-| 059 | Planned | M11 dependency-managed build and quality automation | — | — | — | Not started |
-| 060–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 059 | Published | Maven dependency management and JUnit regression integration | 26 | 1112–1137 | 11 | Not assessed |
+| 060 | Planned | M11 full Maven build verification, static checks and reproducible tooling | — | — | — | Not started |
+| 061–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 58. Original questions: 2308. Introduced: 295. Unmapped: 2013. Learner-verified: 0.
+Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 59. Original questions: 2308. Introduced: 306. Unmapped: 2002. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -129,6 +130,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 056 | 5 | 2 | 1 | 8 |
 | 057 | 5 | 2 | 1 | 8 |
 | 058 | 5 | 2 | 1 | 8 |
+| 059 | 6 | 2 | 1 | 9 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -247,3 +249,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 057](career/day-057/README.md) · [Actual execution evidence](career/day-057/VERIFICATION.md). M09 verified; M10–M11 planned.
 
 [Day 058](career/day-058/README.md) · [Actual execution evidence](career/day-058/VERIFICATION.md). M10 verified; M11 planned.
+
+[Day 059](career/day-059/README.md) · [Actual execution evidence](career/day-059/VERIFICATION.md). M11 interim, full Maven lifecycle and static checks pending.

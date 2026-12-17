@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 295 introduced, 2013 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 306 introduced, 2002 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -596,3 +596,18 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0710 — What is the difference between submit() and execute() in ExecutorService? [Step 1098](https://sabareeshrao.github.io/ATSJ/#step=1098&rv=5).
 - Q0712 — How would you cancel a long-running Callable? [Step 1099](https://sabareeshrao.github.io/ATSJ/#step=1099&rv=5).
 [Day mapping](day-058.json).
+
+## Day 059
+
+- Q0933 — Do you know about Maven, like what Maven is and why are we using Maven in our project? [Step 1114](https://sabareeshrao.github.io/ATSJ/#step=1114&rv=5).
+- Q0940 — Why do we use Maven in our project? [Step 1114](https://sabareeshrao.github.io/ATSJ/#step=1114&rv=5).
+- Q0936 — Can you explain the purpose of pom.xml in our Maven project? [Step 1114](https://sabareeshrao.github.io/ATSJ/#step=1114&rv=5).
+- Q0937 — What's the role of pom.xml in Maven-based projects? [Step 1114](https://sabareeshrao.github.io/ATSJ/#step=1114&rv=5).
+- Q0938 — What is pom.xml and why do we use it? [Step 1114](https://sabareeshrao.github.io/ATSJ/#step=1114&rv=5).
+- Q0927 — What is the Dependency for JUnit? [Step 1115](https://sabareeshrao.github.io/ATSJ/#step=1115&rv=5).
+- Q0932 — Can you explain the Maven lifecycle and its phases? [Step 1119](https://sabareeshrao.github.io/ATSJ/#step=1119&rv=5).
+- Q0945 — What is the difference between Maven Local Repository and Central Repository? [Step 1120](https://sabareeshrao.github.io/ATSJ/#step=1120&rv=5).
+- Q0863 — What is JUnit? [Step 1126](https://sabareeshrao.github.io/ATSJ/#step=1126&rv=5).
+- Q0867 — Can you briefly explain JUnit test cases and why we use them? [Step 1126](https://sabareeshrao.github.io/ATSJ/#step=1126&rv=5).
+- Q0864 — What are the mandatory or important annotations used while writing JUnit test cases? [Step 1128](https://sabareeshrao.github.io/ATSJ/#step=1128&rv=5).
+[Day mapping](day-059.json).

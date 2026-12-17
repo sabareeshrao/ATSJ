@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-058",
+  "revision": "atsj-career-059",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -62,7 +62,7 @@ window.DEEPRESEARCH_DATA={
     "Manifest verification": "#b5a4dd",
     "Build design": "#80b8ac",
     "Build environment": "#98c8de",
-    "Build diagnostics": "#e0ab8b",
+    "Build diagnostics": "#e5af87",
     "Test orchestration": "#b5a4dd",
     "Build verification": "#b7d99e",
     "Artifact design": "#80b8ac",
@@ -265,7 +265,11 @@ window.DEEPRESEARCH_DATA={
     "Bounded intake": "#80c5b6",
     "Parallel validation": "#9ac5eb",
     "File concurrency verification": "#badba0",
-    "Concurrency diagnostics": "#e5af87"
+    "Concurrency diagnostics": "#e5af87",
+    "Maven build model": "#9ac5eb",
+    "JUnit integration": "#badba0",
+    "Build parity": "#80c5b6",
+    "Build automation": "#c9b5dc"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -329,7 +333,7 @@ window.DEEPRESEARCH_DATA={
     "Manifest verification": "Boundary, resource ownership and regression checks",
     "Build design": "Repeatable build contract, source sets and root isolation",
     "Build environment": "Actual JDK and Make versions",
-    "Build diagnostics": "Compiler and shell exit-status defect reproduction and correction",
+    "Build diagnostics": "Dependency resolution and deliberate registry omission",
     "Test orchestration": "Explicit test entry points and fail-fast recipe dependencies",
     "Build verification": "Actual build, test, demo and cleanup outputs",
     "Artifact design": "Executable class archive and external input contract",
@@ -532,7 +536,11 @@ window.DEEPRESEARCH_DATA={
     "Bounded intake": "Byte, row, character caps and strict UTF-8",
     "Parallel validation": "Fixed worker pool and ordered future results",
     "File concurrency verification": "Latches, cancellation, file and worker cleanup",
-    "Concurrency diagnostics": "Intentional completion-order negative fixture"
+    "Concurrency diagnostics": "Intentional completion-order negative fixture",
+    "Maven build model": "Pinned coordinates, JDK release and dependencies",
+    "JUnit integration": "Native tests and dynamic legacy regression bridge",
+    "Build parity": "Regression inventory and independent artifact boundaries",
+    "Build automation": "Independent CI runner and documented setup"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -5137,6 +5145,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 058 · 14:40",
           "status": "Development action",
           "lessonId": "D058-A15"
+        },
+        {
+          "start": 177,
+          "end": 182,
+          "name": "Expose independent existing test inventories",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Expose independent existing test inventories",
+          "anchor": "Day 059 · 11:50",
+          "status": "Development action",
+          "lessonId": "D059-A10"
         }
       ]
     },
@@ -17949,6 +17968,395 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D058-A21"
         }
       ]
+    },
+    "career/day-059/01-contract.md": {
+      "primary": "Maven build model",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Specify dependency-managed build migration without dropping legacy tests",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Specify dependency-managed build migration without dropping legacy tests",
+          "anchor": "Day 059 · 09:00",
+          "status": "Development action",
+          "lessonId": "D059-A01"
+        }
+      ]
+    },
+    "career/day-059/setup/verify-toolchain.sh": {
+      "primary": "Maven build model",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Verify downloaded Maven distribution and independent JUnit engine",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Verify downloaded Maven distribution and independent JUnit engine",
+          "anchor": "Day 059 · 09:15",
+          "status": "Development action",
+          "lessonId": "D059-A02"
+        }
+      ]
+    },
+    "career/project/pom.xml": {
+      "primary": "Maven build model",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Declare Maven project coordinates and Java release settings",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Declare Maven project coordinates and Java release settings",
+          "anchor": "Day 059 · 09:35",
+          "status": "Development action",
+          "lessonId": "D059-A03"
+        },
+        {
+          "start": 17,
+          "end": 24,
+          "name": "Declare pinned JUnit Jupiter as a test-scoped dependency",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Declare pinned JUnit Jupiter as a test-scoped dependency",
+          "anchor": "Day 059 · 09:55",
+          "status": "Development action",
+          "lessonId": "D059-A04"
+        },
+        {
+          "start": 25,
+          "end": 44,
+          "name": "Separate source roots and pin the clean, resources and compiler plugins",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Separate source roots and pin the clean, resources and compiler plugins",
+          "anchor": "Day 059 · 10:15",
+          "status": "Development action",
+          "lessonId": "D059-A05"
+        },
+        {
+          "start": 45,
+          "end": 57,
+          "name": "Configure Surefire discovery and fail when tests are missing",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Configure Surefire discovery and fail when tests are missing",
+          "anchor": "Day 059 · 10:35",
+          "status": "Development action",
+          "lessonId": "D059-A06"
+        },
+        {
+          "start": 58,
+          "end": 72,
+          "name": "Configure executable Maven JAR manifest",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Configure executable Maven JAR manifest",
+          "anchor": "Day 059 · 10:55",
+          "status": "Development action",
+          "lessonId": "D059-A07"
+        }
+      ]
+    },
+    "career/day-059/setup/validate-model.sh": {
+      "primary": "Maven build model",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Validate the Maven project model offline",
+          "domain": "Maven build model",
+          "kind": "declaration",
+          "comment": "Validate the Maven project model offline",
+          "anchor": "Day 059 · 11:10",
+          "status": "Development action",
+          "lessonId": "D059-A08"
+        }
+      ]
+    },
+    "career/day-059/setup/verify-maven.sh": {
+      "primary": "Build diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Diagnose Maven Central dependency resolution failure",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Diagnose Maven Central dependency resolution failure",
+          "anchor": "Day 059 · 11:30",
+          "status": "Development action",
+          "lessonId": "D059-A09"
+        }
+      ]
+    },
+    "career/project/packaged/regression-mains.txt": {
+      "primary": "Build parity",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 45,
+          "name": "Record the explicit Maven bridge regression inventory",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Record the explicit Maven bridge regression inventory",
+          "anchor": "Day 059 · 12:10",
+          "status": "Development action",
+          "lessonId": "D059-A11"
+        }
+      ]
+    },
+    "career/day-059/setup/run-drift-probe.sh": {
+      "primary": "Build diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reproduce regression registry drift with a missing last test",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce regression registry drift with a missing last test",
+          "anchor": "Day 059 · 12:30",
+          "status": "Development action",
+          "lessonId": "D059-A12"
+        }
+      ]
+    },
+    "career/project/packaged/verify-registry.sh": {
+      "primary": "Build parity",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Implement fail-fast exact registry comparison",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Implement fail-fast exact registry comparison",
+          "anchor": "Day 059 · 12:45",
+          "status": "Development action",
+          "lessonId": "D059-A13"
+        },
+        {
+          "start": 12,
+          "end": 13,
+          "name": "Verify all packaged and historical entries are retained",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Verify all packaged and historical entries are retained",
+          "anchor": "Day 059 · 13:00",
+          "status": "Development action",
+          "lessonId": "D059-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java": {
+      "primary": "JUnit integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 13,
+          "end": 21,
+          "name": "Expose each legacy packaged main as a separate dynamic JUnit test",
+          "domain": "JUnit integration",
+          "kind": "declaration",
+          "comment": "Expose each legacy packaged main as a separate dynamic JUnit test",
+          "anchor": "Day 059 · 13:20",
+          "status": "Development action",
+          "lessonId": "D059-A15"
+        },
+        {
+          "start": 23,
+          "end": 34,
+          "name": "Preserve original assertion failures through reflective invocation",
+          "domain": "JUnit integration",
+          "kind": "declaration",
+          "comment": "Preserve original assertion failures through reflective invocation",
+          "anchor": "Day 059 · 13:40",
+          "status": "Development action",
+          "lessonId": "D059-A16"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java": {
+      "primary": "JUnit integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 8,
+          "end": 25,
+          "name": "Write native JUnit valid and invalid survey tests",
+          "domain": "JUnit integration",
+          "kind": "declaration",
+          "comment": "Write native JUnit valid and invalid survey tests",
+          "anchor": "Day 059 · 14:00",
+          "status": "Development action",
+          "lessonId": "D059-A17"
+        }
+      ]
+    },
+    "career/day-059/setup/make-regression.sh": {
+      "primary": "Build parity",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Run the independent full clean Make package",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Run the independent full clean Make package",
+          "anchor": "Day 059 · 14:20",
+          "status": "Development action",
+          "lessonId": "D059-A18"
+        }
+      ]
+    },
+    "career/day-059/setup/junit-console.sh": {
+      "primary": "JUnit integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Compile and execute both native and bridged tests using JUnit",
+          "domain": "JUnit integration",
+          "kind": "declaration",
+          "comment": "Compile and execute both native and bridged tests using JUnit",
+          "anchor": "Day 059 · 14:45",
+          "status": "Development action",
+          "lessonId": "D059-A19"
+        }
+      ]
+    },
+    "career/project/packaged/verify-maven-archive.py": {
+      "primary": "Build parity",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Define exact production-class and metadata verification for Maven archive",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Define exact production-class and metadata verification for Maven archive",
+          "anchor": "Day 059 · 15:10",
+          "status": "Development action",
+          "lessonId": "D059-A20"
+        }
+      ]
+    },
+    "career/day-059/setup/verify-make-archive.sh": {
+      "primary": "Build parity",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Execute independent Make JAR reference consumer",
+          "domain": "Build parity",
+          "kind": "declaration",
+          "comment": "Execute independent Make JAR reference consumer",
+          "anchor": "Day 059 · 15:30",
+          "status": "Development action",
+          "lessonId": "D059-A21"
+        }
+      ]
+    },
+    ".github/workflows/java-build.yml": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 36,
+          "name": "Configure independent Java build verification on full JDK 21",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Configure independent Java build verification on full JDK 21",
+          "anchor": "Day 059 · 15:50",
+          "status": "Development action",
+          "lessonId": "D059-A22"
+        }
+      ]
+    },
+    "career/project/BUILD.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Document full developer setup and separate build outputs",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Document full developer setup and separate build outputs",
+          "anchor": "Day 059 · 16:05",
+          "status": "Development action",
+          "lessonId": "D059-A23"
+        }
+      ]
+    },
+    "career/day-059/02-acceptance.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Record M11 interim evidence without premature acceptance",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Record M11 interim evidence without premature acceptance",
+          "anchor": "Day 059 · 16:20",
+          "status": "Development action",
+          "lessonId": "D059-A24"
+        }
+      ]
+    },
+    "career/day-059/03-practice.md": {
+      "primary": "JUnit integration",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice test scope, native assertions and registry parity",
+          "domain": "JUnit integration",
+          "kind": "declaration",
+          "comment": "Practice test scope, native assertions and registry parity",
+          "anchor": "Day 059 · 16:35",
+          "status": "Development action",
+          "lessonId": "D059-A25"
+        }
+      ]
+    },
+    "career/day-059/04-handover.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Hand over remaining M11 verification and static checks",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Hand over remaining M11 verification and static checks",
+          "anchor": "Day 059 · 16:50",
+          "status": "Development action",
+          "lessonId": "D059-A26"
+        }
+      ]
     }
   },
   "sections": [
@@ -18549,6 +18957,17 @@ window.DEEPRESEARCH_DATA={
         "Parallel validation",
         "File concurrency verification",
         "Concurrency diagnostics",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 059",
+      [
+        "Maven build model",
+        "JUnit integration",
+        "Build parity",
+        "Build diagnostics",
+        "Build automation",
         "Build integration"
       ]
     ]
@@ -19953,6 +20372,37 @@ window.DEEPRESEARCH_DATA={
         "career/day-058/02-acceptance.md#L1-L10",
         "career/day-058/03-practice.md#L1-L5",
         "career/day-058/04-handover.md#L1-L2"
+      ]
+    },
+    {
+      "name": "Day 059 · Maven dependency management and JUnit regression integration",
+      "ids": [
+        "career/day-059/01-contract.md#L1-L2",
+        "career/day-059/setup/verify-toolchain.sh#L1-L11",
+        "career/project/pom.xml#L1-L16",
+        "career/project/pom.xml#L17-L24",
+        "career/project/pom.xml#L25-L44",
+        "career/project/pom.xml#L45-L57",
+        "career/project/pom.xml#L58-L72",
+        "career/day-059/setup/validate-model.sh#L1-L3",
+        "career/day-059/setup/verify-maven.sh#L1-L6",
+        "career/project/Makefile#L177-L182",
+        "career/project/packaged/regression-mains.txt#L1-L45",
+        "career/day-059/setup/run-drift-probe.sh#L1-L7",
+        "career/project/packaged/verify-registry.sh#L1-L11",
+        "career/project/packaged/verify-registry.sh#L12-L13",
+        "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L13-L21",
+        "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L23-L34",
+        "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java#L8-L25",
+        "career/day-059/setup/make-regression.sh#L1-L3",
+        "career/day-059/setup/junit-console.sh#L1-L13",
+        "career/project/packaged/verify-maven-archive.py#L1-L24",
+        "career/day-059/setup/verify-make-archive.sh#L1-L4",
+        ".github/workflows/java-build.yml#L1-L36",
+        "career/project/BUILD.md#L1-L18",
+        "career/day-059/02-acceptance.md#L1-L10",
+        "career/day-059/03-practice.md#L1-L5",
+        "career/day-059/04-handover.md#L1-L2"
       ]
     }
   ],
@@ -27726,6 +28176,188 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-058/03-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-059/01-contract.md#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-058/04-handover.md#L1-L2"
+    },
+    {
+      "to": "career/day-059/setup/verify-toolchain.sh#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/01-contract.md#L1-L2"
+    },
+    {
+      "to": "career/project/pom.xml#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/verify-toolchain.sh#L1-L11"
+    },
+    {
+      "to": "career/project/pom.xml#L17-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/pom.xml#L1-L16"
+    },
+    {
+      "to": "career/project/pom.xml#L25-L44",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/pom.xml#L17-L24"
+    },
+    {
+      "to": "career/project/pom.xml#L45-L57",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/pom.xml#L25-L44"
+    },
+    {
+      "to": "career/project/pom.xml#L58-L72",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/pom.xml#L45-L57"
+    },
+    {
+      "to": "career/day-059/setup/validate-model.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/pom.xml#L58-L72"
+    },
+    {
+      "to": "career/day-059/setup/verify-maven.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/validate-model.sh#L1-L3"
+    },
+    {
+      "to": "career/project/Makefile#L177-L182",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/verify-maven.sh#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/regression-mains.txt#L1-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L177-L182"
+    },
+    {
+      "to": "career/day-059/setup/run-drift-probe.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/regression-mains.txt#L1-L45"
+    },
+    {
+      "to": "career/project/packaged/verify-registry.sh#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/run-drift-probe.sh#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/verify-registry.sh#L12-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/verify-registry.sh#L1-L11"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L13-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/verify-registry.sh#L12-L13"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L23-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L13-L21"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java#L8-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L23-L34"
+    },
+    {
+      "to": "career/day-059/setup/make-regression.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java#L8-L25"
+    },
+    {
+      "to": "career/day-059/setup/junit-console.sh#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/make-regression.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/verify-maven-archive.py#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/junit-console.sh#L1-L13"
+    },
+    {
+      "to": "career/day-059/setup/verify-make-archive.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/verify-maven-archive.py#L1-L24"
+    },
+    {
+      "to": ".github/workflows/java-build.yml#L1-L36",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/setup/verify-make-archive.sh#L1-L4"
+    },
+    {
+      "to": "career/project/BUILD.md#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": ".github/workflows/java-build.yml#L1-L36"
+    },
+    {
+      "to": "career/day-059/02-acceptance.md#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/BUILD.md#L1-L18"
+    },
+    {
+      "to": "career/day-059/03-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/02-acceptance.md#L1-L10"
+    },
+    {
+      "to": "career/day-059/04-handover.md#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/03-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -28839,7 +29471,33 @@ window.DEEPRESEARCH_DATA={
     "career/day-058/setup/FileAcceptance.java#L1-L30",
     "career/day-058/02-acceptance.md#L1-L10",
     "career/day-058/03-practice.md#L1-L5",
-    "career/day-058/04-handover.md#L1-L2"
+    "career/day-058/04-handover.md#L1-L2",
+    "career/day-059/01-contract.md#L1-L2",
+    "career/day-059/setup/verify-toolchain.sh#L1-L11",
+    "career/project/pom.xml#L1-L16",
+    "career/project/pom.xml#L17-L24",
+    "career/project/pom.xml#L25-L44",
+    "career/project/pom.xml#L45-L57",
+    "career/project/pom.xml#L58-L72",
+    "career/day-059/setup/validate-model.sh#L1-L3",
+    "career/day-059/setup/verify-maven.sh#L1-L6",
+    "career/project/Makefile#L177-L182",
+    "career/project/packaged/regression-mains.txt#L1-L45",
+    "career/day-059/setup/run-drift-probe.sh#L1-L7",
+    "career/project/packaged/verify-registry.sh#L1-L11",
+    "career/project/packaged/verify-registry.sh#L12-L13",
+    "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L13-L21",
+    "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L23-L34",
+    "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java#L8-L25",
+    "career/day-059/setup/make-regression.sh#L1-L3",
+    "career/day-059/setup/junit-console.sh#L1-L13",
+    "career/project/packaged/verify-maven-archive.py#L1-L24",
+    "career/day-059/setup/verify-make-archive.sh#L1-L4",
+    ".github/workflows/java-build.yml#L1-L36",
+    "career/project/BUILD.md#L1-L18",
+    "career/day-059/02-acceptance.md#L1-L10",
+    "career/day-059/03-practice.md#L1-L5",
+    "career/day-059/04-handover.md#L1-L2"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -29074,9 +29732,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 864,
-    "blocks": 1111,
-    "steps": 1111,
+    "files": 883,
+    "blocks": 1137,
+    "steps": 1137,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -34634,6 +35292,136 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 058 · Hand over M10 and prepare dependency-managed build work",
       "startStep": 1111,
       "id": "career/day-058/04-handover.md#L1-L2"
+    },
+    {
+      "title": "Day 059 · Specify dependency-managed build migration without dropping legacy tests",
+      "startStep": 1112,
+      "id": "career/day-059/01-contract.md#L1-L2"
+    },
+    {
+      "title": "Day 059 · Verify downloaded Maven distribution and independent JUnit engine",
+      "startStep": 1113,
+      "id": "career/day-059/setup/verify-toolchain.sh#L1-L11"
+    },
+    {
+      "title": "Day 059 · Declare Maven project coordinates and Java release settings",
+      "startStep": 1114,
+      "id": "career/project/pom.xml#L1-L16"
+    },
+    {
+      "title": "Day 059 · Declare pinned JUnit Jupiter as a test-scoped dependency",
+      "startStep": 1115,
+      "id": "career/project/pom.xml#L17-L24"
+    },
+    {
+      "title": "Day 059 · Separate source roots and pin the clean, resources and compiler plugins",
+      "startStep": 1116,
+      "id": "career/project/pom.xml#L25-L44"
+    },
+    {
+      "title": "Day 059 · Configure Surefire discovery and fail when tests are missing",
+      "startStep": 1117,
+      "id": "career/project/pom.xml#L45-L57"
+    },
+    {
+      "title": "Day 059 · Configure executable Maven JAR manifest",
+      "startStep": 1118,
+      "id": "career/project/pom.xml#L58-L72"
+    },
+    {
+      "title": "Day 059 · Validate the Maven project model offline",
+      "startStep": 1119,
+      "id": "career/day-059/setup/validate-model.sh#L1-L3"
+    },
+    {
+      "title": "Day 059 · Diagnose Maven Central dependency resolution failure",
+      "startStep": 1120,
+      "id": "career/day-059/setup/verify-maven.sh#L1-L6"
+    },
+    {
+      "title": "Day 059 · Expose independent existing test inventories",
+      "startStep": 1121,
+      "id": "career/project/Makefile#L177-L182"
+    },
+    {
+      "title": "Day 059 · Record the explicit Maven bridge regression inventory",
+      "startStep": 1122,
+      "id": "career/project/packaged/regression-mains.txt#L1-L45"
+    },
+    {
+      "title": "Day 059 · Reproduce regression registry drift with a missing last test",
+      "startStep": 1123,
+      "id": "career/day-059/setup/run-drift-probe.sh#L1-L7"
+    },
+    {
+      "title": "Day 059 · Implement fail-fast exact registry comparison",
+      "startStep": 1124,
+      "id": "career/project/packaged/verify-registry.sh#L1-L11"
+    },
+    {
+      "title": "Day 059 · Verify all packaged and historical entries are retained",
+      "startStep": 1125,
+      "id": "career/project/packaged/verify-registry.sh#L12-L13"
+    },
+    {
+      "title": "Day 059 · Expose each legacy packaged main as a separate dynamic JUnit test",
+      "startStep": 1126,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L13-L21"
+    },
+    {
+      "title": "Day 059 · Preserve original assertion failures through reflective invocation",
+      "startStep": 1127,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java#L23-L34"
+    },
+    {
+      "title": "Day 059 · Write native JUnit valid and invalid survey tests",
+      "startStep": 1128,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java#L8-L25"
+    },
+    {
+      "title": "Day 059 · Run the independent full clean Make package",
+      "startStep": 1129,
+      "id": "career/day-059/setup/make-regression.sh#L1-L3"
+    },
+    {
+      "title": "Day 059 · Compile and execute both native and bridged tests using JUnit",
+      "startStep": 1130,
+      "id": "career/day-059/setup/junit-console.sh#L1-L13"
+    },
+    {
+      "title": "Day 059 · Define exact production-class and metadata verification for Maven archive",
+      "startStep": 1131,
+      "id": "career/project/packaged/verify-maven-archive.py#L1-L24"
+    },
+    {
+      "title": "Day 059 · Execute independent Make JAR reference consumer",
+      "startStep": 1132,
+      "id": "career/day-059/setup/verify-make-archive.sh#L1-L4"
+    },
+    {
+      "title": "Day 059 · Configure independent Java build verification on full JDK 21",
+      "startStep": 1133,
+      "id": ".github/workflows/java-build.yml#L1-L36"
+    },
+    {
+      "title": "Day 059 · Document full developer setup and separate build outputs",
+      "startStep": 1134,
+      "id": "career/project/BUILD.md#L1-L18"
+    },
+    {
+      "title": "Day 059 · Record M11 interim evidence without premature acceptance",
+      "startStep": 1135,
+      "id": "career/day-059/02-acceptance.md#L1-L10"
+    },
+    {
+      "title": "Day 059 · Practice test scope, native assertions and registry parity",
+      "startStep": 1136,
+      "id": "career/day-059/03-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 059 · Hand over remaining M11 verification and static checks",
+      "startStep": 1137,
+      "id": "career/day-059/04-handover.md#L1-L2"
     }
   ]
 };

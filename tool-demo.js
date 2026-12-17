@@ -39316,6 +39316,685 @@ window.ATSJ_DEMO={
     "day": 58,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D059-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Maven build model",
+    "path": "career/day-059/01-contract.md",
+    "title": "Specify dependency-managed build migration without dropping legacy tests",
+    "body": "# ATSJ-059 — Dependency-managed Java build\nAdd Maven 3.9.9 and JUnit Jupiter 5.11.4 for the packaged Java 21 module. Keep all existing Make entry points and the historical unnamed-package exercises. Pin versions and test scope; use a JUnit dynamic test for each packaged legacy main, and two native JUnit tests to demonstrate assertions. Compare the explicit bridge registry against Make so omissions cannot pass silently. The Maven artifact must contain exactly the independent production class set plus standard Maven metadata. Keep the M11 static-quality gate open until independently demonstrated. Network/proxy details are execution-environment-specific, not repository defaults.",
+    "te": "Introduce Maven and JUnit for the packaged module while retaining the complete Make regression path and historical exercises. M11 remains open until the full acceptance criteria are demonstrated.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1112,
+    "day": 59,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D059-A02": {
+    "time": "09:15",
+    "app": "Bash",
+    "domain": "Maven build model",
+    "path": "career/day-059/setup/verify-toolchain.sh",
+    "title": "Verify downloaded Maven distribution and independent JUnit engine",
+    "body": "#!/bin/sh\n# From career/project; pass directory containing Maven distribution and JUnit console artifact.\nset -eu\nbase=${1:?Verified download directory required}\n(\n  cd \"$base\"\n  printf '%s  %s\\n' \"$(cat apache-maven-3.9.9-bin.tar.gz.sha512)\" apache-maven-3.9.9-bin.tar.gz | sha512sum -c -\n  cd junit\n  printf '%s  %s\\n' \"$(cat junit-platform-console-standalone-1.11.4.jar.sha1)\" junit-platform-console-standalone-1.11.4.jar | sha1sum -c -\n)\n\"$base/apache-maven-3.9.9/bin/mvn\" --version",
+    "te": "The Maven archive and JUnit console artifact match their published checksums; Maven reports 3.9.9 and Java 21. The checksum is an integrity check, not signature verification.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/verify-toolchain.sh /tmp/atsj-maven\napache-maven-3.9.9-bin.tar.gz: OK\njunit-platform-console-standalone-1.11.4.jar: OK\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /tmp/atsj-maven/apache-maven-3.9.9\nJava version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.64\", arch: \"amd64\", family: \"unix\"\nExit code: 0",
+    "verified": true,
+    "step": 1113,
+    "day": 59,
+    "screen": "Bash / verify-toolchain.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/verify-toolchain.sh /tmp/atsj-maven",
+        "output": "apache-maven-3.9.9-bin.tar.gz: OK\njunit-platform-console-standalone-1.11.4.jar: OK\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /tmp/atsj-maven/apache-maven-3.9.9\nJava version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.64\", arch: \"amd64\", family: \"unix\"",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A03": {
+    "time": "09:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Maven build model",
+    "path": "career/project/pom.xml",
+    "title": "Declare Maven project coordinates and Java release settings",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.atsj</groupId>\n    <artifactId>atsj-manifest</artifactId>\n    <version>0.59.0</version>\n    <packaging>jar</packaging>\n\n    <properties>\n        <maven.compiler.release>21</maven.compiler.release>\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n        <project.build.outputTimestamp>2026-12-17T00:00:00Z</project.build.outputTimestamp>\n        <junit.version>5.11.4</junit.version>\n    </properties>",
+    "te": "Set the artifact coordinates, Java 21 release, UTF-8 encoding and archive timestamp. Maven uses this model to describe the module and its artifact.",
+    "qs": [
+      [
+        933,
+        "Maven is a Java build and dependency-management tool. A POM declares artifact identity, source layout, Java release, dependencies and plugins. In ATSJ it enables a declared lifecycle and reproducible dependency versions rather than manually constructing a JUnit classpath. Make remains an independent compatibility lane. The local Maven model passed validate; full clean verify is pending the independent runner."
+      ],
+      [
+        940,
+        "Maven is a Java build and dependency-management tool. A POM declares artifact identity, source layout, Java release, dependencies and plugins. In ATSJ it enables a declared lifecycle and reproducible dependency versions rather than manually constructing a JUnit classpath. Make remains an independent compatibility lane. The local Maven model passed validate; full clean verify is pending the independent runner."
+      ],
+      [
+        936,
+        "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases."
+      ],
+      [
+        937,
+        "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases."
+      ],
+      [
+        938,
+        "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1114,
+    "day": 59,
+    "screen": "IntelliJ IDEA / pom.xml",
+    "questions": [
+      {
+        "id": 933,
+        "code": "Q0933",
+        "question": "Do you know about Maven, like what Maven is and why are we using Maven in our project?",
+        "answer": "Maven is a Java build and dependency-management tool. A POM declares artifact identity, source layout, Java release, dependencies and plugins. In ATSJ it enables a declared lifecycle and reproducible dependency versions rather than manually constructing a JUnit classpath. Make remains an independent compatibility lane. The local Maven model passed validate; full clean verify is pending the independent runner.",
+        "day": 59,
+        "step": 1114,
+        "action": "D059-A03",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      },
+      {
+        "id": 940,
+        "code": "Q0940",
+        "question": "Why do we use Maven in our project?",
+        "answer": "Maven is a Java build and dependency-management tool. A POM declares artifact identity, source layout, Java release, dependencies and plugins. In ATSJ it enables a declared lifecycle and reproducible dependency versions rather than manually constructing a JUnit classpath. Make remains an independent compatibility lane. The local Maven model passed validate; full clean verify is pending the independent runner.",
+        "day": 59,
+        "step": 1114,
+        "action": "D059-A03",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      },
+      {
+        "id": 936,
+        "code": "Q0936",
+        "question": "Can you explain the purpose of pom.xml in our Maven project?",
+        "answer": "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases.",
+        "day": 59,
+        "step": 1114,
+        "action": "D059-A03",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      },
+      {
+        "id": 937,
+        "code": "Q0937",
+        "question": "What's the role of pom.xml in Maven-based projects?",
+        "answer": "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases.",
+        "day": 59,
+        "step": 1114,
+        "action": "D059-A03",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      },
+      {
+        "id": 938,
+        "code": "Q0938",
+        "question": "What is pom.xml and why do we use it?",
+        "answer": "pom.xml is the Project Object Model, the declarative description of a Maven project: coordinates, properties, dependencies, build layout and plugin configuration. The ATSJ POM declares the Java 21 packaged module, test-scoped JUnit and compiler, Surefire and archive plugins. Maven reads the model before executing lifecycle phases.",
+        "day": 59,
+        "step": 1114,
+        "action": "D059-A03",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      }
+    ]
+  },
+  "D059-A04": {
+    "time": "09:55",
+    "app": "IntelliJ IDEA",
+    "domain": "Maven build model",
+    "path": "career/project/pom.xml",
+    "title": "Declare pinned JUnit Jupiter as a test-scoped dependency",
+    "body": "    <dependencies>\n        <dependency>\n            <groupId>org.junit.jupiter</groupId>\n            <artifactId>junit-jupiter</artifactId>\n            <version>${junit.version}</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>",
+    "te": "Maven resolves JUnit Jupiter 5.11.4 for test compilation and execution, rather than adding it to the application runtime classpath.",
+    "qs": [
+      [
+        927,
+        "The project declares org.junit.jupiter:junit-jupiter:5.11.4 with scope test. It provides JUnit Jupiter API and engine via Maven dependency resolution. Test scope keeps the dependency on test compilation and execution paths rather than the application runtime. The independent JUnit console check uses Platform 1.11.4."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1115,
+    "day": 59,
+    "screen": "IntelliJ IDEA / pom.xml",
+    "questions": [
+      {
+        "id": 927,
+        "code": "Q0927",
+        "question": "What is the Dependency for JUnit?",
+        "answer": "The project declares org.junit.jupiter:junit-jupiter:5.11.4 with scope test. It provides JUnit Jupiter API and engine via Maven dependency resolution. Test scope keeps the dependency on test compilation and execution paths rather than the application runtime. The independent JUnit console check uses Platform 1.11.4.",
+        "day": 59,
+        "step": 1115,
+        "action": "D059-A04",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      }
+    ]
+  },
+  "D059-A05": {
+    "time": "10:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Maven build model",
+    "path": "career/project/pom.xml",
+    "title": "Separate source roots and pin the clean, resources and compiler plugins",
+    "body": "    <build>\n        <!-- Keep historical unnamed-package exercises out of the production Maven artifact. -->\n        <sourceDirectory>packaged/src/main/java</sourceDirectory>\n        <testSourceDirectory>packaged/src/test/java</testSourceDirectory>\n        <plugins>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-clean-plugin</artifactId>\n                <version>3.4.0</version>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-resources-plugin</artifactId>\n                <version>3.3.1</version>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <version>3.13.0</version>\n            </plugin>",
+    "te": "Point Maven at the packaged module only, excluding historical unnamed-package code from its production artifact. Pin lifecycle plugins rather than relying on implicit defaults.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1116,
+    "day": 59,
+    "screen": "IntelliJ IDEA / pom.xml",
+    "questions": []
+  },
+  "D059-A06": {
+    "time": "10:35",
+    "app": "IntelliJ IDEA",
+    "domain": "Maven build model",
+    "path": "career/project/pom.xml",
+    "title": "Configure Surefire discovery and fail when tests are missing",
+    "body": "            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.5.2</version>\n                <configuration>\n                    <!-- Legacy main-only tests run through the explicit JUnit bridge, not discovery. -->\n                    <includes>\n                        <include>**/build/*Test.java</include>\n                    </includes>\n                    <failIfNoTests>true</failIfNoTests>\n                    <workingDirectory>${project.basedir}</workingDirectory>\n                </configuration>\n            </plugin>",
+    "te": "Direct Surefire to the JUnit build tests. The legacy main-only tests are run by the bridge, while working-directory and no-test behavior are explicit.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1117,
+    "day": 59,
+    "screen": "IntelliJ IDEA / pom.xml",
+    "questions": []
+  },
+  "D059-A07": {
+    "time": "10:55",
+    "app": "IntelliJ IDEA",
+    "domain": "Maven build model",
+    "path": "career/project/pom.xml",
+    "title": "Configure executable Maven JAR manifest",
+    "body": "            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-jar-plugin</artifactId>\n                <version>3.4.2</version>\n                <configuration>\n                    <archive>\n                        <manifest>\n                            <mainClass>com.atsj.survey.cli.ManifestImportDemo</mainClass>\n                        </manifest>\n                    </archive>\n                </configuration>\n            </plugin>\n        </plugins>\n    </build>\n</project>",
+    "te": "Pin the archive plugin and declare the existing CLI main class. The Maven archive itself still requires an observed clean verify run.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1118,
+    "day": 59,
+    "screen": "IntelliJ IDEA / pom.xml",
+    "questions": []
+  },
+  "D059-A08": {
+    "time": "11:10",
+    "app": "Bash",
+    "domain": "Maven build model",
+    "path": "career/day-059/setup/validate-model.sh",
+    "title": "Validate the Maven project model offline",
+    "body": "#!/bin/sh\nset -eu\nmvn -o -B -ntp validate",
+    "te": "Maven validate exits 0 with BUILD SUCCESS. This validates the model before compilation and does not prove dependency download, test execution or packaging.",
+    "qs": [
+      [
+        932,
+        "Maven phases run in order within a lifecycle: validate checks project information; compile compiles production code; test compiles and runs tests; package creates the artifact; verify runs configured verification after packaging; install puts it in the local repository; deploy publishes to a configured remote. clean is a separate lifecycle. Calling a later phase executes earlier phases. Local validate succeeded; clean verify still requires full plugin resolution."
+      ]
+    ],
+    "result": "[Verified reference]\n/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -o -B -ntp validate\n[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.103 s\n[INFO] Finished at: 2026-12-17T14:59:46-06:00\n[INFO] ------------------------------------------------------------------------\nExit code: 0",
+    "verified": true,
+    "step": 1119,
+    "day": 59,
+    "screen": "Bash / validate-model.sh",
+    "questions": [
+      {
+        "id": 932,
+        "code": "Q0932",
+        "question": "Can you explain the Maven lifecycle and its phases?",
+        "answer": "Maven phases run in order within a lifecycle: validate checks project information; compile compiles production code; test compiles and runs tests; package creates the artifact; verify runs configured verification after packaging; install puts it in the local repository; deploy publishes to a configured remote. clean is a separate lifecycle. Calling a later phase executes earlier phases. Local validate succeeded; clean verify still requires full plugin resolution.",
+        "day": 59,
+        "step": 1119,
+        "action": "D059-A08",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      }
+    ],
+    "responses": [
+      {
+        "command": "/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -o -B -ntp validate",
+        "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.103 s\n[INFO] Finished at: 2026-12-17T14:59:46-06:00\n[INFO] ------------------------------------------------------------------------",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A09": {
+    "time": "11:30",
+    "app": "Bash",
+    "domain": "Build diagnostics",
+    "path": "career/day-059/setup/verify-maven.sh",
+    "title": "Diagnose Maven Central dependency resolution failure",
+    "body": "#!/bin/sh\n# Run from career/project with Maven 3.9.9/JDK 21 available.\nset -eu\nmvn -B -ntp -C clean verify\npython3 packaged/verify-maven-archive.py\njava -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv",
+    "te": "Direct Maven clean verify fails resolving the clean plugin because this environment cannot resolve Maven Central. The temporary fetch route obtained some artifacts but was interrupted; full verify remains pending.",
+    "qs": [
+      [
+        945,
+        "A Maven local repository is typically ~/.m2/repository: downloaded artifacts and installed local builds are cached there. Maven Central is a shared remote repository from which Maven resolves artifacts. On a cache miss, Maven needs network access to the remote repository or approved mirror. Our direct plugin resolution failed in the restricted environment; offline validate could still read the project model."
+      ]
+    ],
+    "result": "[Verified reference]\n/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -B -ntp -U -Dmaven.wagon.http.connectionTimeout=5000 -Dmaven.wagon.http.readTimeout=5000 clean verify\n[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.404 s\n[INFO] Finished at: 2026-12-17T14:58:17-06:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Plugin org.apache.maven.plugins:maven-clean-plugin:3.4.0 or one of its dependencies could not be resolved:\n[ERROR] \tThe following artifacts could not be resolved: org.apache.maven.plugins:maven-clean-plugin:pom:3.4.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-clean-plugin:pom:3.4.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: Temporary failure in name resolution\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException\nExit code: 1\n\n[Verified reference]\n/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -s /tmp/atsj-maven/mirror-settings.xml -B -ntp -U -C clean verify (interrupted during artifact resolution)\n[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\nExit code: 130",
+    "verified": true,
+    "step": 1120,
+    "day": 59,
+    "screen": "Bash / verify-maven.sh",
+    "questions": [
+      {
+        "id": 945,
+        "code": "Q0945",
+        "question": "What is the difference between Maven Local Repository and Central Repository?",
+        "answer": "A Maven local repository is typically ~/.m2/repository: downloaded artifacts and installed local builds are cached there. Maven Central is a shared remote repository from which Maven resolves artifacts. On a cache miss, Maven needs network access to the remote repository or approved mirror. Our direct plugin resolution failed in the restricted environment; offline validate could still read the project model.",
+        "day": 59,
+        "step": 1120,
+        "action": "D059-A09",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      }
+    ],
+    "responses": [
+      {
+        "command": "/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -B -ntp -U -Dmaven.wagon.http.connectionTimeout=5000 -Dmaven.wagon.http.readTimeout=5000 clean verify",
+        "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  0.404 s\n[INFO] Finished at: 2026-12-17T14:58:17-06:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Plugin org.apache.maven.plugins:maven-clean-plugin:3.4.0 or one of its dependencies could not be resolved:\n[ERROR] \tThe following artifacts could not be resolved: org.apache.maven.plugins:maven-clean-plugin:pom:3.4.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-clean-plugin:pom:3.4.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: Temporary failure in name resolution\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      },
+      {
+        "command": "/tmp/atsj-maven/apache-maven-3.9.9/bin/mvn -s /tmp/atsj-maven/mirror-settings.xml -B -ntp -U -C clean verify (interrupted during artifact resolution)",
+        "output": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -----------------------< com.atsj:atsj-manifest >-----------------------\n[INFO] Building atsj-manifest 0.59.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------",
+        "exit": 130,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A10": {
+    "time": "11:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Build parity",
+    "path": "career/project/Makefile",
+    "title": "Expose independent existing test inventories",
+    "body": "# Day 059 — expose the existing inventories for the dependency-managed build parity gate.\n.PHONY: list-packaged-tests list-historical-tests\nlist-packaged-tests:\n\t@printf '%s\\n' $(PACKAGED_TESTS)\nlist-historical-tests:\n\t@printf '%s\\n' $(HISTORICAL_TESTS)",
+    "te": "Add Make targets to list its 45 packaged and eight historical mains without changing the existing build or test execution.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1121,
+    "day": 59,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D059-A11": {
+    "time": "12:10",
+    "app": "Workspace",
+    "domain": "Build parity",
+    "path": "career/project/packaged/regression-mains.txt",
+    "title": "Record the explicit Maven bridge regression inventory",
+    "body": "com.atsj.survey.service.ManifestImportTest\ncom.atsj.survey.service.ManifestParserProbe\ncom.atsj.survey.service.SurveyInterfaceTest\ncom.atsj.survey.service.SurveyUpdateEqualityTest\ncom.atsj.survey.service.SurveyRegistryTest\ncom.atsj.survey.service.RoutingServiceTest\ncom.atsj.survey.service.ExternalIntakeServiceTest\ncom.atsj.survey.service.PageTest\ncom.atsj.survey.service.OrderedViewsTest\ncom.atsj.survey.service.FilteredViewsTest\ncom.atsj.survey.service.SurveyStreamReviewTest\ncom.atsj.survey.service.SurveyNumericReviewTest\ncom.atsj.survey.service.SurveyGroupedReviewTest\ncom.atsj.survey.service.SurveyMapReviewTest\ncom.atsj.survey.service.SurveyOptionalReviewTest\ncom.atsj.survey.service.SurveyRecordReviewTest\ncom.atsj.survey.service.SurveyOutcomeReviewTest\ncom.atsj.survey.service.SurveyTimestampReviewTest\ncom.atsj.survey.service.SurveyReviewWindowTest\ncom.atsj.survey.service.SurveyCostEstimatorTest\ncom.atsj.survey.service.ProcessingReferenceTest\ncom.atsj.survey.service.SurveyExactInventoryTest\ncom.atsj.survey.service.SurveyInventoryTextReportTest\ncom.atsj.survey.service.SurveyCsvExportTest\ncom.atsj.survey.service.CsvFilePublisherTest\ncom.atsj.survey.service.StreamingSurveyCsvTest\ncom.atsj.survey.service.ZipCsvPublisherTest\ncom.atsj.survey.service.ArtifactSha256Test\ncom.atsj.survey.service.ArtifactReceiptTest\ncom.atsj.survey.service.ArtifactReceiptCodecTest\ncom.atsj.survey.service.ArtifactReceiptBatchTest\ncom.atsj.survey.service.BatchRequestManifestTest\ncom.atsj.survey.service.ManifestValidationReportTest\ncom.atsj.survey.service.RemediationReviewTest\ncom.atsj.survey.service.RemediationWorkItemTest\ncom.atsj.survey.service.RemediationSessionTest\ncom.atsj.survey.service.RemediationAuditTest\ncom.atsj.survey.service.DecisionCommandFileTest\ncom.atsj.survey.service.RemediationSnapshotTest\ncom.atsj.survey.service.RemediationLineageTest\ncom.atsj.survey.service.RemediationAncestryTest\ncom.atsj.survey.service.RemediationOperatorWorkflowTest\ncom.atsj.survey.service.BatchSurveyStoreTest\ncom.atsj.survey.service.SurveyBatchIntakeTest\ncom.atsj.survey.service.ParallelManifestIntakeTest",
+    "te": "Retain every packaged main, including the parser probe, in an explicit registry. A separate parity check guards against future omissions.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1122,
+    "day": 59,
+    "screen": "Workspace / regression-mains.txt",
+    "questions": []
+  },
+  "D059-A12": {
+    "time": "12:30",
+    "app": "Bash",
+    "domain": "Build diagnostics",
+    "path": "career/day-059/setup/run-drift-probe.sh",
+    "title": "Reproduce regression registry drift with a missing last test",
+    "body": "#!/bin/sh\nset -eu\nfixture=$(mktemp)\ntrap 'rm -f \"$fixture\"' EXIT\n# Deliberately omit the most recent entry; this must not silently pass.\nsed '$d' packaged/regression-mains.txt > \"$fixture\"\nsh packaged/verify-registry.sh \"$fixture\"",
+    "te": "Remove the final entry from an isolated registry copy and run the parity gate. The actual command exits 1 and identifies the missing ParallelManifestIntakeTest.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/run-drift-probe.sh\n--- /tmp/tmp.OfnNDFMekG\t2026-12-17 14:59:35.827544162 -0600\n+++ /tmp/tmp.GoqJAi4QUJ\t2026-12-17 14:59:35.815544613 -0600\n@@ -42,4 +42,3 @@\n com.atsj.survey.service.RemediationOperatorWorkflowTest\n com.atsj.survey.service.BatchSurveyStoreTest\n com.atsj.survey.service.SurveyBatchIntakeTest\n-com.atsj.survey.service.ParallelManifestIntakeTest\nREGRESSION_REGISTRY_DRIFT: Maven bridge does not match Make\nExit code: 1",
+    "verified": true,
+    "step": 1123,
+    "day": 59,
+    "screen": "Bash / run-drift-probe.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/run-drift-probe.sh",
+        "output": "--- /tmp/tmp.OfnNDFMekG\t2026-12-17 14:59:35.827544162 -0600\n+++ /tmp/tmp.GoqJAi4QUJ\t2026-12-17 14:59:35.815544613 -0600\n@@ -42,4 +42,3 @@\n com.atsj.survey.service.RemediationOperatorWorkflowTest\n com.atsj.survey.service.BatchSurveyStoreTest\n com.atsj.survey.service.SurveyBatchIntakeTest\n-com.atsj.survey.service.ParallelManifestIntakeTest\nREGRESSION_REGISTRY_DRIFT: Maven bridge does not match Make",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A13": {
+    "time": "12:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Build parity",
+    "path": "career/project/packaged/verify-registry.sh",
+    "title": "Implement fail-fast exact registry comparison",
+    "body": "#!/bin/sh\n# From career/project; optional registry path allows a deliberate negative fixture.\nset -eu\nregistry=${1:-packaged/regression-mains.txt}\ntmp=$(mktemp)\ntrap 'rm -f \"$tmp\"' EXIT\nmake -s list-packaged-tests > \"$tmp\"\nif ! diff -u \"$tmp\" \"$registry\"; then\n    echo \"REGRESSION_REGISTRY_DRIFT: Maven bridge does not match Make\" >&2\n    exit 1\nfi",
+    "te": "Compare the complete ordered registry to the independent Make inventory with diff. Do not let a successful subset masquerade as full regression coverage.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1124,
+    "day": 59,
+    "screen": "IntelliJ IDEA / verify-registry.sh",
+    "questions": []
+  },
+  "D059-A14": {
+    "time": "13:00",
+    "app": "Bash",
+    "domain": "Build parity",
+    "path": "career/project/packaged/verify-registry.sh",
+    "title": "Verify all packaged and historical entries are retained",
+    "body": "printf 'Packaged regression registry parity: %s entry points\\n' \"$(wc -l < \"$tmp\" | tr -d ' ')\"\nprintf 'Historical Make entry points: %s\\n' \"$(make -s list-historical-tests | wc -l | tr -d ' ')\"",
+    "te": "The current registry matches all 45 packaged entries; the independent historical Make lane retains eight mains.",
+    "qs": [],
+    "result": "[Verified reference]\nsh packaged/verify-registry.sh\nPackaged regression registry parity: 45 entry points\nHistorical Make entry points: 8\nExit code: 0",
+    "verified": true,
+    "step": 1125,
+    "day": 59,
+    "screen": "Bash / verify-registry.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh packaged/verify-registry.sh",
+        "output": "Packaged regression registry parity: 45 entry points\nHistorical Make entry points: 8",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A15": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "JUnit integration",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java",
+    "title": "Expose each legacy packaged main as a separate dynamic JUnit test",
+    "body": "/** Each existing packaged test entry point gets its own JUnit result. */\nfinal class PackagedRegressionTest {\n    @TestFactory\n    Stream<DynamicTest> legacyMains() throws Exception {\n        List<String> mains = Files.readAllLines(Path.of(\"packaged/regression-mains.txt\"));\n        assertFalse(mains.isEmpty(), \"Regression registry must not be empty\");\n        assertEquals(mains.size(), new HashSet<>(mains).size(), \"Duplicate regression entry\");\n        return mains.stream().map(name -> DynamicTest.dynamicTest(name, () -> runMain(name)));\n    }",
+    "te": "A TestFactory reads the registry, rejects empty or duplicate entries and creates one DynamicTest per legacy main.",
+    "qs": [
+      [
+        863,
+        "JUnit is a Java testing framework. JUnit Jupiter runs annotated tests, provides assertions and reports failures. The ATSJ bridge exposes each legacy main as a dynamic test while two native methods use direct assertions. The independent JUnit engine reported 47 successful cases; the legacy internal assertions are not counted a second time."
+      ],
+      [
+        867,
+        "JUnit is a Java testing framework. JUnit Jupiter runs annotated tests, provides assertions and reports failures. The ATSJ bridge exposes each legacy main as a dynamic test while two native methods use direct assertions. The independent JUnit engine reported 47 successful cases; the legacy internal assertions are not counted a second time."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1126,
+    "day": 59,
+    "screen": "IntelliJ IDEA / PackagedRegressionTest.java",
+    "questions": [
+      {
+        "id": 863,
+        "code": "Q0863",
+        "question": "What is JUnit?",
+        "answer": "JUnit is a Java testing framework. JUnit Jupiter runs annotated tests, provides assertions and reports failures. The ATSJ bridge exposes each legacy main as a dynamic test while two native methods use direct assertions. The independent JUnit engine reported 47 successful cases; the legacy internal assertions are not counted a second time.",
+        "day": 59,
+        "step": 1126,
+        "action": "D059-A15",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      },
+      {
+        "id": 867,
+        "code": "Q0867",
+        "question": "Can you briefly explain JUnit test cases and why we use them?",
+        "answer": "JUnit is a Java testing framework. JUnit Jupiter runs annotated tests, provides assertions and reports failures. The ATSJ bridge exposes each legacy main as a dynamic test while two native methods use direct assertions. The independent JUnit engine reported 47 successful cases; the legacy internal assertions are not counted a second time.",
+        "day": 59,
+        "step": 1126,
+        "action": "D059-A15",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      }
+    ]
+  },
+  "D059-A16": {
+    "time": "13:40",
+    "app": "IntelliJ IDEA",
+    "domain": "JUnit integration",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java",
+    "title": "Preserve original assertion failures through reflective invocation",
+    "body": "    private static void runMain(String name) throws Throwable {\n        assertTrue(name.matches(\"com\\\\.atsj\\\\.survey\\\\.service\\\\.[A-Za-z][A-Za-z0-9]*\"),\n                \"Unexpected regression class: \" + name);\n        try {\n            Class.forName(name).getMethod(\"main\", String[].class)\n                    .invoke(null, (Object) new String[0]);\n        } catch (InvocationTargetException wrapped) {\n            // JUnit must see the original assertion or exception, not a swallowed reflection error.\n            throw wrapped.getCause();\n        }\n    }\n}",
+    "te": "Resolve the known test main method and unwrap InvocationTargetException so JUnit records the actual original error.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1127,
+    "day": 59,
+    "screen": "IntelliJ IDEA / PackagedRegressionTest.java",
+    "questions": []
+  },
+  "D059-A17": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "JUnit integration",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java",
+    "title": "Write native JUnit valid and invalid survey tests",
+    "body": "final class AcceptedSurveyJUnitTest {\n    @Test\n    void acceptsValidSurvey() {\n        AcceptedSurvey accepted = AcceptedSurvey.from(new SurveyRecord(\"SUR-VALID\", 2, 100, 30, -97));\n        assertAll(\n                () -> assertEquals(\"SUR-VALID\", accepted.getId()),\n                () -> assertEquals(2, accepted.getCount()),\n                () -> assertEquals(100L, accepted.getBytes()),\n                () -> assertEquals(50.0, accepted.averageBytes()));\n    }\n\n    @Test\n    void rejectsZeroCount() {\n        var error = assertThrows(IllegalArgumentException.class,\n                () -> AcceptedSurvey.from(new SurveyRecord(\"SUR-BAD\", 0, 100, 30, -97)));\n        assertEquals(\"INVALID_COUNT\", error.getMessage());\n    }\n}",
+    "te": "Use Test, assertAll, assertEquals and assertThrows to exercise accepted construction and invalid count directly with readable assertions.",
+    "qs": [
+      [
+        864,
+        "JUnit Jupiter uses @Test to identify an ordinary test method and @TestFactory for dynamic tests, as demonstrated here. @BeforeEach and @AfterEach can run per-test setup and cleanup; @BeforeAll and @AfterAll support class-level setup and cleanup when needed. Setup annotations are optional. Assertions such as assertEquals and assertThrows are methods, not annotations."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1128,
+    "day": 59,
+    "screen": "IntelliJ IDEA / AcceptedSurveyJUnitTest.java",
+    "questions": [
+      {
+        "id": 864,
+        "code": "Q0864",
+        "question": "What are the mandatory or important annotations used while writing JUnit test cases?",
+        "answer": "JUnit Jupiter uses @Test to identify an ordinary test method and @TestFactory for dynamic tests, as demonstrated here. @BeforeEach and @AfterEach can run per-test setup and cleanup; @BeforeAll and @AfterAll support class-level setup and cleanup when needed. Setup annotations are optional. Assertions such as assertEquals and assertThrows are methods, not annotations.",
+        "day": 59,
+        "step": 1128,
+        "action": "D059-A17",
+        "status": "introduced",
+        "evidence": "career/day-059/VERIFICATION.md"
+      }
+    ]
+  },
+  "D059-A18": {
+    "time": "14:20",
+    "app": "Bash",
+    "domain": "Build parity",
+    "path": "career/day-059/setup/make-regression.sh",
+    "title": "Run the independent full clean Make package",
+    "body": "#!/bin/sh\nset -eu\nsh -e ../day-058/setup/package.sh",
+    "te": "All 53 configured mains complete with 1,759 existing checks, including the historical lane. The original build remains functional.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-059/setup/make-regression.sh\nCompiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759\nExit code: 0",
+    "verified": true,
+    "step": 1129,
+    "day": 59,
+    "screen": "Bash / make-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-059/setup/make-regression.sh",
+        "output": "Compiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A19": {
+    "time": "14:45",
+    "app": "Bash",
+    "domain": "JUnit integration",
+    "path": "career/day-059/setup/junit-console.sh",
+    "title": "Compile and execute both native and bridged tests using JUnit",
+    "body": "#!/bin/sh\n# Independent JUnit engine check. Run after Make package; supply a verified console JAR.\nset -eu\nconsole=${1:?Path to junit-platform-console-standalone-1.11.4.jar required}\nmkdir -p build/day59/junit\njava -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 -encoding UTF-8 \\\n  -cp \"build/packaged/main:build/packaged/test:$console\" \\\n  -d build/day59/junit packaged/src/test/java/com/atsj/survey/build/*.java\njava -jar \"$console\" execute \\\n  --class-path \"build/packaged/main:build/packaged/test:build/day59/junit\" \\\n  --select-class com.atsj.survey.build.AcceptedSurveyJUnitTest \\\n  --select-class com.atsj.survey.build.PackagedRegressionTest \\\n  --disable-banner --disable-ansi-colors --details=summary --fail-if-no-tests",
+    "te": "The trimmed local compiler module cannot accept --release 21. With source and target 21 on the actual Java 21 runtime, JUnit executes 47 cases successfully: 45 bridged plus two native.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main --release 21 -encoding UTF-8 -cp \"build/packaged/main:build/packaged/test:/tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\" -d build/day59/junit packaged/src/test/java/com/atsj/survey/build/*.java\nerror: release version 21 not supported\nUsage: javac <options> <source files>\nuse --help for a list of possible options\nExit code: 2\n\n[Verified reference]\nsh ../day-059/setup/junit-console.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\nTest run finished after 1491 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        47 tests found           ]\n[         0 tests skipped         ]\n[        47 tests started         ]\n[         0 tests aborted         ]\n[        47 tests successful      ]\n[         0 tests failed          ]\nExit code: 0",
+    "verified": true,
+    "step": 1130,
+    "day": 59,
+    "screen": "Bash / junit-console.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main --release 21 -encoding UTF-8 -cp \"build/packaged/main:build/packaged/test:/tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\" -d build/day59/junit packaged/src/test/java/com/atsj/survey/build/*.java",
+        "output": "error: release version 21 not supported\nUsage: javac <options> <source files>\nuse --help for a list of possible options",
+        "exit": 2,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-059/setup/junit-console.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar",
+        "output": "Test run finished after 1491 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        47 tests found           ]\n[         0 tests skipped         ]\n[        47 tests started         ]\n[         0 tests aborted         ]\n[        47 tests successful      ]\n[         0 tests failed          ]",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A20": {
+    "time": "15:10",
+    "app": "IntelliJ IDEA",
+    "domain": "Build parity",
+    "path": "career/project/packaged/verify-maven-archive.py",
+    "title": "Define exact production-class and metadata verification for Maven archive",
+    "body": "\"\"\"Check Maven archive against independent Make production output, not a hardcoded count.\"\"\"\nfrom pathlib import Path\nfrom zipfile import ZipFile\nimport sys\n\narchive = Path(sys.argv[1] if len(sys.argv) > 1 else \"target/atsj-manifest-0.59.0.jar\")\nmain = Path(\"build/packaged/main\")\nexpected = {p.relative_to(main).as_posix() for p in main.rglob(\"*.class\")}\nassert expected, \"Run Make package first to produce independent reference classes\"\nmetadata = {\n    \"META-INF/MANIFEST.MF\",\n    \"META-INF/maven/com.atsj/atsj-manifest/pom.xml\",\n    \"META-INF/maven/com.atsj/atsj-manifest/pom.properties\",\n}\nwith ZipFile(archive) as jar:\n    entries = [i.filename for i in jar.infolist() if not i.is_dir()]\n    assert len(set(entries)) == len(entries), \"Duplicate archive files\"\n    classes = {x for x in entries if x.endswith(\".class\")}\n    assert classes == expected, f\"Class drift: missing={sorted(expected-classes)}, extra={sorted(classes-expected)}\"\n    assert set(entries) - classes == metadata, \"Unexpected non-class payload\"\n    assert b\"Main-Class: com.atsj.survey.cli.ManifestImportDemo\" in jar.read(\"META-INF/MANIFEST.MF\")\nprint(f\"Exact Maven production class set: {len(classes)}\")\nprint(\"Only expected Maven metadata; no JUnit, test, historical or fixture payload\")\nprint(\"Executable manifest Main-Class verified\")",
+    "te": "Compare Maven archive classes against independently compiled Make output and allow only expected Maven metadata. This check awaits a real Maven JAR.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1131,
+    "day": 59,
+    "screen": "IntelliJ IDEA / verify-maven-archive.py",
+    "questions": []
+  },
+  "D059-A21": {
+    "time": "15:30",
+    "app": "Bash",
+    "domain": "Build parity",
+    "path": "career/day-059/setup/verify-make-archive.sh",
+    "title": "Execute independent Make JAR reference consumer",
+    "body": "#!/bin/sh\nset -eu\nsh -e ../day-018/setup/11-verify-archive.sh\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+    "te": "The Make archive contains exactly 220 production class entries. CLI processes 11 rows, accepts four and rejects seven, with 37 retained images.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-059/setup/verify-make-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1132,
+    "day": 59,
+    "screen": "Bash / verify-make-archive.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-059/setup/verify-make-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 220\nNo extra non-class payload (no Java source or TSV fixture)\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 / Maven 3.9.9 / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D059-A22": {
+    "time": "15:50",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": ".github/workflows/java-build.yml",
+    "title": "Configure independent Java build verification on full JDK 21",
+    "body": "name: Java build verification\non:\n  push:\n    branches: [main]\n    paths:\n      - 'career/project/**'\n      - '.github/workflows/java-build.yml'\n  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  verify-java:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        working-directory: career/project\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '21'\n          cache: maven\n          cache-dependency-path: career/project/pom.xml\n      - name: Check Maven and JDK\n        run: mvn --version && java -version\n      - name: Compare regression registries\n        run: sh packaged/verify-registry.sh\n      - name: Independent packaged and historical regression\n        run: make package\n      - name: Dependency-managed verify\n        run: mvn -B -ntp -C clean verify\n      - name: Check Maven artifact boundary and run packaged CLI\n        run: |\n          python3 packaged/verify-maven-archive.py\n          java -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv",
+    "te": "The workflow runs registry parity, Make regression, Maven clean verify and the archive consumer on a GitHub-hosted runner. Its actual run is pending publication.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1133,
+    "day": 59,
+    "screen": "Workspace / java-build.yml",
+    "questions": []
+  },
+  "D059-A23": {
+    "time": "16:05",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/project/BUILD.md",
+    "title": "Document full developer setup and separate build outputs",
+    "body": "# Java build: Maven migration\n\nPrerequisites: a **full JDK 21**, Maven 3.9.9 (reference version), GNU Make, POSIX shell, Python 3 and access to Maven Central or an organization-approved mirror. Use JDK binaries `java`, `javac` and `jar`. Maven caches dependencies under its local repository; do not commit the cache or proxy settings.\n\nFrom `career/project`:\n\n```sh\nmvn --version\nsh packaged/verify-registry.sh\nmake package\nmvn -B -ntp -C clean verify\npython3 packaged/verify-maven-archive.py\njava -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv\n```\n\nMaven compiles the packaged Java sources and runs JUnit Jupiter: 45 legacy packaged mains via a dynamic-test bridge plus two native JUnit cases at Day 59. Historical unnamed-package exercises run separately through Make (eight mains), never in the Maven production archive. The parity script compares the registry with the Make inventory; add new packaged regression mains to both lists. Test dependencies must remain test scoped. The archive verifier compares the exact class set independently and allows only standard Maven metadata. Maven output is under `target/`; Make output is under `build/`.\n\nThe initial local execution environment has no direct Maven Central resolution and a stripped JDK compiler module without native `--release 21` support; the Maven POM retains the full JDK 21 release contract. Local Maven model validation, JUnit console tests and Make packaging were verified separately; the clean Maven build and its archive require full JDK and plugin resolution. The Java build workflow runs these commands independently on a GitHub-hosted JDK. Review its actual result before declaring the full chain accepted. Static analysis and toolchain pinning remain next work.",
+    "te": "Explain the full JDK and Maven prerequisites, the two output roots and the dependency/registry/packaging checks without committing environment proxy settings.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1134,
+    "day": 59,
+    "screen": "Workspace / BUILD.md",
+    "questions": []
+  },
+  "D059-A24": {
+    "time": "16:20",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/day-059/02-acceptance.md",
+    "title": "Record M11 interim evidence without premature acceptance",
+    "body": "# M11 interim checkpoint — not yet accepted\n\n| Criterion | State |\n|---|---|\n| Repeatable dependency-managed build | Maven POM pinned to Java 21, JUnit test scope, plugin versions; offline Maven model validation passed. Full clean verify and Maven archive not yet observed locally due environment plugin access and stripped compiler. Independent CI configured, result pending. |\n| Unit testing | JUnit Platform 47 cases (45 existing packaged regression mains + two native cases) passed using independent console. Make 53 mains, 1,759 checks passed; no double counting. |\n| Static checks | Pending Day 60. |\n| Documented local setup | BUILD.md and independent reproduction commands recorded. |\n\nKeep M11 planned until full Maven lifecycle, archive parity, static checks and setup criteria have observed evidence.",
+    "te": "Model validation, JUnit execution and Make package passed independently. Complete Maven lifecycle, Maven archive and static quality checks remain unverified.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1135,
+    "day": 59,
+    "screen": "Workspace / 02-acceptance.md",
+    "questions": []
+  },
+  "D059-A25": {
+    "time": "16:35",
+    "app": "Workspace",
+    "domain": "JUnit integration",
+    "path": "career/day-059/03-practice.md",
+    "title": "Practice test scope, native assertions and registry parity",
+    "body": "# Independent practice\n1. Explain groupId, artifactId, version, release and dependency scope in the POM; predict the difference between Maven compile, test, package and verify.\n2. Remove a single entry in a temporary copy of the bridge registry and run the parity gate; restore the list and rerun.\n3. Add a new native JUnit test using assertThrows, run it alone with the Maven test selector, then all tests. Identify the difference between 47 JUnit cases and the assertions inside the existing legacy mains.\n4. Inspect target and build output directories independently, and compare the executable JAR's classes with the Make production archive.",
+    "te": "Trace Maven phases, intentionally remove one bridge entry, add a native assertion and inspect the two independent build outputs.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1136,
+    "day": 59,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D059-A26": {
+    "time": "16:50",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/day-059/04-handover.md",
+    "title": "Hand over remaining M11 verification and static checks",
+    "body": "# Day 059 handover\nMaven project model, dependency-scoped JUnit, dynamic regression bridge and parity gate implemented. The local JUnit console and Make package passed. Full Maven lifecycle and archive parity are pending independent verification: direct Maven dependency resolution failed in this environment; a temporary fetch route resolved some artifacts but was not completed at release; the compiler module lacks --release 21 support. The separate Java build CI job uses a full JDK 21. Day 60: first check actual Java build workflow and repair any failure, then finish static checks and toolchain reproducibility. M11 remains planned until all original criteria have actual evidence.",
+    "te": "Day 60 must check the actual independent CI build, repair any failures and demonstrate static checks and toolchain reproducibility before M11 acceptance.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1137,
+    "day": 59,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

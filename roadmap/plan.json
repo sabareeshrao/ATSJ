@@ -475,7 +475,18 @@
           "title": "Establish build and quality automation",
           "criteria": "Repeatable dependency-managed build, unit tests, static checks and documented local setup.",
           "status": "planned",
-          "evidence": []
+          "evidence": [
+            {
+              "day": 59,
+              "step": 1130,
+              "path": "career/day-059/VERIFICATION.md"
+            },
+            {
+              "day": 59,
+              "step": 1135,
+              "path": "career/day-059/02-acceptance.md"
+            }
+          ]
         }
       ]
     },

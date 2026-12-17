@@ -1,0 +1,8 @@
+--- /tmp/tmp.OfnNDFMekG	2026-12-17 14:59:35.827544162 -0600
++++ /tmp/tmp.GoqJAi4QUJ	2026-12-17 14:59:35.815544613 -0600
+@@ -42,4 +42,3 @@
+ com.atsj.survey.service.RemediationOperatorWorkflowTest
+ com.atsj.survey.service.BatchSurveyStoreTest
+ com.atsj.survey.service.SurveyBatchIntakeTest
+-com.atsj.survey.service.ParallelManifestIntakeTest
+REGRESSION_REGISTRY_DRIFT: Maven bridge does not match Make

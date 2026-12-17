@@ -330,6 +330,11 @@
           "day": 22,
           "step": 360,
           "path": "career/day-022/VERIFICATION.md"
+        },
+        {
+          "day": 59,
+          "step": 1130,
+          "path": "career/day-059/VERIFICATION.md"
         }
       ]
     },
@@ -1600,6 +1605,11 @@
           "day": 55,
           "step": 1046,
           "path": "career/day-055/VERIFICATION.md"
+        },
+        {
+          "day": 59,
+          "step": 1125,
+          "path": "career/day-059/VERIFICATION.md"
         }
       ]
     },
@@ -1620,6 +1630,11 @@
           "day": 18,
           "step": 276,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 59,
+          "step": 1132,
+          "path": "career/day-059/VERIFICATION.md"
         }
       ]
     },
@@ -3715,6 +3730,11 @@
           "day": 55,
           "step": 1047,
           "path": "career/day-055/VERIFICATION.md"
+        },
+        {
+          "day": 59,
+          "step": 1135,
+          "path": "career/day-059/VERIFICATION.md"
         }
       ]
     },
@@ -3815,6 +3835,51 @@
           "day": 58,
           "step": 1107,
           "path": "career/day-058/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0170",
+      "day": 59,
+      "category": "Development",
+      "name": "Configure Maven project coordinates, scoped test dependency and lifecycle plugins",
+      "step": 1119,
+      "proof": "Read and validate the POM, pin Java release, dependency and plugin versions, distinguish Maven model validation from full lifecycle execution.",
+      "evidence": [
+        {
+          "day": 59,
+          "step": 1119,
+          "path": "career/day-059/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0171",
+      "day": 59,
+      "category": "Development",
+      "name": "Write native JUnit tests and bridge existing regression mains into dynamic tests",
+      "step": 1130,
+      "proof": "Use TestFactory, DynamicTest, reflection failure unwrapping, Test and direct assertions; independent engine reports 47 passing cases.",
+      "evidence": [
+        {
+          "day": 59,
+          "step": 1130,
+          "path": "career/day-059/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0172",
+      "day": 59,
+      "category": "Development",
+      "name": "Reconcile independent regression inventories with a fail-fast parity gate",
+      "step": 1125,
+      "proof": "Reproduce omitted entry, compare exact registry against independent Make inventory and confirm 45 packaged plus eight historical entry points.",
+      "evidence": [
+        {
+          "day": 59,
+          "step": 1125,
+          "path": "career/day-059/VERIFICATION.md"
         }
       ]
     }
@@ -4857,6 +4922,26 @@
         "Outlook"
       ],
       "task": "Predict physical-line errors and command ordering at different worker counts; reproduce completion-order failure and cancel a controlled caller."
+    },
+    {
+      "day": 59,
+      "achievement": "Maven POM, dependency scope, JUnit native and dynamic regression tests, independent parity gate and CI configuration; M11 remains open.",
+      "next": "Day 60 — Full Maven build verification, static checks and reproducible tooling",
+      "reference": "47 JUnit cases passed independently (45 legacy mains + 2 native tests); 1,759 Make checks; 220 exact Make production classes. Maven validate passed; full verify pending.",
+      "tech": [
+        "Maven",
+        "POM",
+        "JUnit Jupiter",
+        "Surefire",
+        "DynamicTest",
+        "Reflection",
+        "GNU Make",
+        "JAR",
+        "GitHub Actions",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Run registry drift probe; reproduce native test and compare Maven and Make production archives after observing clean verify."
     }
   ],
   "technologies": [

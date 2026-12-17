@@ -221,5 +221,30 @@
       2100
     ],
     "reason": "Equivalent byte-versus-character stream prompts; original IDs and wording preserved."
+  },
+  {
+    "canonical": 933,
+    "ids": [
+      933,
+      940
+    ],
+    "reason": "Equivalent Maven or JUnit prompts share an explanation while original IDs and wording are retained."
+  },
+  {
+    "canonical": 936,
+    "ids": [
+      936,
+      937,
+      938
+    ],
+    "reason": "Equivalent Maven or JUnit prompts share an explanation while original IDs and wording are retained."
+  },
+  {
+    "canonical": 863,
+    "ids": [
+      863,
+      867
+    ],
+    "reason": "Equivalent Maven or JUnit prompts share an explanation while original IDs and wording are retained."
   }
 ]

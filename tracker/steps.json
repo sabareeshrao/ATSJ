@@ -9997,5 +9997,239 @@
     "day": 58,
     "time": "16:45",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Specify dependency-managed build migration without dropping legacy tests",
+    "step": 1112,
+    "path": "career/day-059/01-contract.md",
+    "day": 59,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify downloaded Maven distribution and independent JUnit engine",
+    "step": 1113,
+    "path": "career/day-059/setup/verify-toolchain.sh",
+    "day": 59,
+    "time": "09:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare Maven project coordinates and Java release settings",
+    "step": 1114,
+    "path": "career/project/pom.xml",
+    "day": 59,
+    "time": "09:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Declare pinned JUnit Jupiter as a test-scoped dependency",
+    "step": 1115,
+    "path": "career/project/pom.xml",
+    "day": 59,
+    "time": "09:55",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Separate source roots and pin the clean, resources and compiler plugins",
+    "step": 1116,
+    "path": "career/project/pom.xml",
+    "day": 59,
+    "time": "10:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Configure Surefire discovery and fail when tests are missing",
+    "step": 1117,
+    "path": "career/project/pom.xml",
+    "day": 59,
+    "time": "10:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Configure executable Maven JAR manifest",
+    "step": 1118,
+    "path": "career/project/pom.xml",
+    "day": 59,
+    "time": "10:55",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Validate the Maven project model offline",
+    "step": 1119,
+    "path": "career/day-059/setup/validate-model.sh",
+    "day": 59,
+    "time": "11:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Diagnose Maven Central dependency resolution failure",
+    "step": 1120,
+    "path": "career/day-059/setup/verify-maven.sh",
+    "day": 59,
+    "time": "11:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose independent existing test inventories",
+    "step": 1121,
+    "path": "career/project/Makefile",
+    "day": 59,
+    "time": "11:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record the explicit Maven bridge regression inventory",
+    "step": 1122,
+    "path": "career/project/packaged/regression-mains.txt",
+    "day": 59,
+    "time": "12:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce regression registry drift with a missing last test",
+    "step": 1123,
+    "path": "career/day-059/setup/run-drift-probe.sh",
+    "day": 59,
+    "time": "12:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement fail-fast exact registry comparison",
+    "step": 1124,
+    "path": "career/project/packaged/verify-registry.sh",
+    "day": 59,
+    "time": "12:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify all packaged and historical entries are retained",
+    "step": 1125,
+    "path": "career/project/packaged/verify-registry.sh",
+    "day": 59,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose each legacy packaged main as a separate dynamic JUnit test",
+    "step": 1126,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java",
+    "day": 59,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Preserve original assertion failures through reflective invocation",
+    "step": 1127,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/build/PackagedRegressionTest.java",
+    "day": 59,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write native JUnit valid and invalid survey tests",
+    "step": 1128,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/build/AcceptedSurveyJUnitTest.java",
+    "day": 59,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the independent full clean Make package",
+    "step": 1129,
+    "path": "career/day-059/setup/make-regression.sh",
+    "day": 59,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Compile and execute both native and bridged tests using JUnit",
+    "step": 1130,
+    "path": "career/day-059/setup/junit-console.sh",
+    "day": 59,
+    "time": "14:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define exact production-class and metadata verification for Maven archive",
+    "step": 1131,
+    "path": "career/project/packaged/verify-maven-archive.py",
+    "day": 59,
+    "time": "15:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute independent Make JAR reference consumer",
+    "step": 1132,
+    "path": "career/day-059/setup/verify-make-archive.sh",
+    "day": 59,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Configure independent Java build verification on full JDK 21",
+    "step": 1133,
+    "path": ".github/workflows/java-build.yml",
+    "day": 59,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Document full developer setup and separate build outputs",
+    "step": 1134,
+    "path": "career/project/BUILD.md",
+    "day": 59,
+    "time": "16:05",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record M11 interim evidence without premature acceptance",
+    "step": 1135,
+    "path": "career/day-059/02-acceptance.md",
+    "day": 59,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice test scope, native assertions and registry parity",
+    "step": 1136,
+    "path": "career/day-059/03-practice.md",
+    "day": 59,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over remaining M11 verification and static checks",
+    "step": 1137,
+    "path": "career/day-059/04-handover.md",
+    "day": 59,
+    "time": "16:50",
+    "kind": "action"
   }
 ]
