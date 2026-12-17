@@ -16897,18 +16897,18 @@
   },
   {
     "id": 2113,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 36,
+    "step": 659,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java",
     "learner_verified": false
   },
   {
     "id": 2114,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 36,
+    "step": 662,
+    "evidence": "career/day-036/setup/02-controlled-publication.sh",
     "learner_verified": false
   },
   {

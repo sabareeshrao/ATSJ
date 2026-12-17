@@ -1296,6 +1296,11 @@
           "day": 18,
           "step": 281,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 36,
+          "step": 670,
+          "path": "career/day-036/VERIFICATION.md"
         }
       ]
     },
@@ -1431,6 +1436,11 @@
           "day": 35,
           "step": 652,
           "path": "career/day-035/VERIFICATION.md"
+        },
+        {
+          "day": 36,
+          "step": 670,
+          "path": "career/day-036/VERIFICATION.md"
         }
       ]
     },
@@ -1591,6 +1601,11 @@
           "day": 35,
           "step": 653,
           "path": "career/day-035/VERIFICATION.md"
+        },
+        {
+          "day": 36,
+          "step": 670,
+          "path": "career/day-036/VERIFICATION.md"
         }
       ]
     },
@@ -1606,6 +1621,11 @@
           "day": 18,
           "step": 281,
           "path": "career/day-018/VERIFICATION.md"
+        },
+        {
+          "day": 36,
+          "step": 670,
+          "path": "career/day-036/VERIFICATION.md"
         }
       ]
     },
@@ -2561,6 +2581,41 @@
           "day": 35,
           "step": 651,
           "path": "career/day-035/VERIFICATION.md"
+        },
+        {
+          "day": 36,
+          "step": 666,
+          "path": "career/day-036/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0134",
+      "day": 36,
+      "category": "Core Java",
+      "name": "Use NIO Path and Files to write and inspect UTF-8 local output",
+      "step": 659,
+      "proof": "Normalize paths, stage in an existing parent, write UTF-8 bytes, inspect file size and read back independently.",
+      "evidence": [
+        {
+          "day": 36,
+          "step": 670,
+          "path": "career/day-036/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0135",
+      "day": 36,
+      "category": "Development",
+      "name": "Publish files with explicit no-clobber or atomic replacement policy",
+      "step": 660,
+      "proof": "Demonstrate hard-link exclusive publication, opt-in atomic move, failure isolation and staging cleanup; explain provider and durability limitations.",
+      "evidence": [
+        {
+          "day": 36,
+          "step": 670,
+          "path": "career/day-036/VERIFICATION.md"
         }
       ]
     }
@@ -3127,6 +3182,26 @@
         "Outlook"
       ],
       "task": "Construct edge-case CSV, independently parse exact rows and verify the distinction between field encoding and delimiter joining."
+    },
+    {
+      "day": 36,
+      "achievement": "Explicit NIO Path, UTF-8 staging, no-clobber creation, opt-in atomic replacement, failure isolation and cleanup.",
+      "next": "Buffered streaming CSV export and Writer resource ownership",
+      "reference": "28 new assertions, 952 total; default write defect corrected; 85 production classes and eighteen JAR launches",
+      "tech": [
+        "Java",
+        "Path",
+        "Files",
+        "StandardOpenOption",
+        "StandardCopyOption",
+        "Python CSV",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Publish CSV, verify collision preserves existing bytes, opt into replacement, and demonstrate cleanup and provider constraints."
     }
   ],
   "technologies": [

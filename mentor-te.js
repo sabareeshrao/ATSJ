@@ -655,7 +655,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D035-A20": "The clean package gate passes 924 assertions plus the parser probe before creating the production-only archive.",
     "D035-A21": "Run all previous demos and the new CSV CLI from the rebuilt JAR. The independent parser confirms the archive output and the archive contains exactly 82 production classes.",
     "D035-A22": "Predict joining results, reproduce the naive delimiter defect, create your own edge cases and check them with an independent parser. Explain the separate machine and spreadsheet policies.",
-    "D035-A23": "Verified UTF-8 machine CSV is now distinct from the plain-text report. Next, use NIO Files for explicit output paths, overwrite policy and controlled file publication."
+    "D035-A23": "Verified UTF-8 machine CSV is now distinct from the plain-text report. Next, use NIO Files for explicit output paths, overwrite policy and controlled file publication.",
+    "D036-A01": "Persist Day 35 CSV bytes in a trusted local directory with explicit CREATE or REPLACE mode. Stage first and reject unsupported operations rather than silently falling back.",
+    "D036-A02": "Use Files.writeString twice on a disposable target. Without explicit options it overwrites prior content, which violates the no-clobber contract.",
+    "D036-A03": "The file initially contains ORIGINAL; the default second write leaves NEW. The assertion exits 1, proving the default write is unsafe for this contract.",
+    "D036-A04": "Require explicit mode and non-null data, normalize the destination Path and create a unique temporary file in its existing parent. This keeps publication on the same filesystem.",
+    "D036-A05": "CREATE uses a hard link so an existing name fails instead of being overwritten. REPLACE requests atomic move with explicit replacement; provider support is required.",
+    "D036-A06": "Delete the staging name in finally and attach secondary cleanup errors to the original exception. A cleanup failure after publication must not trigger a blind retry.",
+    "D036-A07": "The probe rejects CREATE against an existing target, verifies old content, then explicitly replaces it with Unicode CSV. No staging names remain; the defect is corrected.",
+    "D036-A08": "Load accepted records, render existing machine CSV and publish to the caller-supplied Path. Report the mode, filename, actual byte count and unchanged registry.",
+    "D036-A09": "Run the new CLI with CREATE and verify persisted UTF-8 bytes and exact four accepted rows using the independent Day 35 parser.",
+    "D036-A10": "The second CREATE exits 1 with FileAlreadyExistsException. Parsing the original export still returns all four rows, proving it was not truncated.",
+    "D036-A11": "REPLACE writes the filtered two-row result; CREATE publishes boundary and header-only exports. Independent parsing verifies exact fields; find emits no staging names.",
+    "D036-A12": "Check byte and Unicode round trips, collision preservation and explicit replacement. Resource-owned directory listing detects staging leaks.",
+    "D036-A13": "Exercise I/O rejections, prove existing content survives failed UTF-8 encoding and verify temporary names are cleaned. Reject null arguments and root as a filename.",
+    "D036-A14": "Create an isolated temporary directory and use Files.walk with resource ownership. Delete children before parents and verify the directory is gone.",
+    "D036-A15": "All 28 focused assertions pass, including exact bytes, explicit mode, failure isolation and staging cleanup.",
+    "D036-A16": "Append the new test entry point while preserving the prior package targets and test classes.",
+    "D036-A17": "The clean package gate passes 952 assertions plus the parser probe before creating the production-only JAR.",
+    "D036-A18": "Execute every existing archive demo and the new file publication CLI. Verify resulting CSV independently and confirm exactly 85 production classes.",
+    "D036-A19": "Reproduce truncation safely, practice CREATE and REPLACE, compare independent CSV output and explain atomic visibility versus crash durability.",
+    "D036-A20": "The CSV now persists through an explicit publication contract. Next, use buffered streaming output while retaining the publication policy."
   },
   "files": {},
   "briefEnglishDays": [
@@ -669,6 +689,7 @@ window.TRANSCRIPT_MENTOR_TE={
     32,
     33,
     34,
-    35
+    35,
+    36
   ]
 };

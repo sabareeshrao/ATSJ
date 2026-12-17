@@ -110,3 +110,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyInventoryTextReportTest
 
 # Day 035 — independent structured CSV export contract.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyCsvExportTest
+
+# Day 036 — controlled NIO publication regression.
+PACKAGED_TESTS += com.atsj.survey.service.CsvFilePublisherTest

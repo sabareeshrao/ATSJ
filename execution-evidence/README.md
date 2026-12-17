@@ -131,3 +131,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 035
 
 42 observed Linux command responses. Naive delimiter defect reproduced and corrected; independent Python parser verifies ten edge-case rows, four manifest exports and packaged output. 39 new checks (924 total), seventeen JAR launches, exact 82 production classes. [Actual outputs](../career/day-035/VERIFICATION.md).
+
+## Day 036
+
+44 observed Linux command responses. Default write truncation defect reproduced and corrected; independently parsed persisted outputs. 28 new checks (952 total), eighteen JAR launches, exact 85 production classes. [Actual outputs](../career/day-036/VERIFICATION.md).

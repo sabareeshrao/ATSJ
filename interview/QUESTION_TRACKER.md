@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 269 introduced, 2039 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 271 introduced, 2037 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -468,3 +468,10 @@ Shared answer: Q2099/Q2100.
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q0784 | You are given a List of Strings. Join all the Strings with a comma and return one single String using Stream API. | 635 | Introduced; practice pending |
+
+## Day 036
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2113 | What is the purpose of the Files utility class in NIO.2? | 659 | Introduced; practice pending |
+| Q2114 | How do Files.readString and Files.writeString simplify text file operations? | 662 | Introduced; practice pending |

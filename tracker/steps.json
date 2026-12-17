@@ -5893,5 +5893,185 @@
     "day": 35,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define explicit no-clobber and atomic replacement policies",
+    "step": 656,
+    "path": "career/day-036/01-contract.md",
+    "day": 36,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct isolated default-write truncation defect fixture",
+    "step": 657,
+    "path": "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java",
+    "day": 36,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce silent replacement of existing export",
+    "step": 658,
+    "path": "career/day-036/setup/01-default-write-defect.sh",
+    "day": 36,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate output Path and stage in the same parent directory",
+    "step": 659,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java",
+    "day": 36,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Write UTF-8 staged content and publish according to mode",
+    "step": 660,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java",
+    "day": 36,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Clean up staging while preserving original failure",
+    "step": 661,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java",
+    "day": 36,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify no-clobber policy and explicit replacement with actual content",
+    "step": 662,
+    "path": "career/day-036/setup/02-controlled-publication.sh",
+    "day": 36,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate explicit file destination and mode into manifest export CLI",
+    "step": 663,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java",
+    "day": 36,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Create ordinary manifest CSV and independently parse persisted file",
+    "step": 664,
+    "path": "career/day-036/setup/03-create-export.sh",
+    "day": 36,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject repeated CREATE and verify original four rows remain",
+    "step": 665,
+    "path": "career/day-036/setup/04-collision.sh",
+    "day": 36,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Publish explicit replacement boundary and empty CSV exports",
+    "step": 666,
+    "path": "career/day-036/setup/05-replace-export.sh",
+    "day": 36,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build filesystem fixture and test exact CREATE and REPLACE bytes",
+    "step": 667,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java",
+    "day": 36,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test missing parents directory collision and malformed encoding failure",
+    "step": 668,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java",
+    "day": 36,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Own the test directory and clean it after assertions",
+    "step": 669,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java",
+    "day": 36,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused NIO publication assertions",
+    "step": 670,
+    "path": "career/day-036/setup/06-file-tests.sh",
+    "day": 36,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register file publication contract in existing regression suite",
+    "step": 671,
+    "path": "career/project/Makefile",
+    "day": 36,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean complete regression and rebuild production archive",
+    "step": 672,
+    "path": "career/day-036/setup/07-package-regression.sh",
+    "day": 36,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify eighteen archive entry points and persisted archive CSV",
+    "step": 673,
+    "path": "career/day-036/setup/08-artifact-launch.sh",
+    "day": 36,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice explicit file ownership and publication failures",
+    "step": 674,
+    "path": "career/day-036/02-practice.md",
+    "day": 36,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover controlled file publication and prepare buffered output",
+    "step": 675,
+    "path": "career/day-036/03-handover.md",
+    "day": 36,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

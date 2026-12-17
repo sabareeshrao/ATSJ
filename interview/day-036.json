@@ -1,0 +1,24 @@
+[
+  {
+    "id": 2113,
+    "code": "Q2113",
+    "question": "What is the purpose of the Files utility class in NIO.2?",
+    "answer": "java.nio.file.Files is a static utility class operating on Path values: createTempFile stages a new file, writeString and readString write and read text, createLink adds a hard-link name, move publishes a staged name, and deleteIfExists performs cleanup. These operations can fail with IOException and depend on provider capabilities. Path represents the location; Files performs operations on it.",
+    "day": 36,
+    "step": 659,
+    "action": "D036-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java"
+  },
+  {
+    "id": 2114,
+    "code": "Q2114",
+    "question": "How do Files.readString and Files.writeString simplify text file operations?",
+    "answer": "Files.writeString(path, text, StandardCharsets.UTF_8) encodes text and writes it without managing a Writer explicitly. Files.readString(path, StandardCharsets.UTF_8) reads the entire file as text. Default write options create or truncate, so choose a safe policy explicitly. The isolated defect probe demonstrates replacement; the controlled publisher stages complete UTF-8 bytes before publishing. Both whole-string APIs hold content in memory.",
+    "day": 36,
+    "step": 662,
+    "action": "D036-A07",
+    "status": "introduced",
+    "evidence": "career/day-036/setup/02-controlled-publication.sh"
+  }
+]

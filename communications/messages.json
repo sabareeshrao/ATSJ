@@ -3391,6 +3391,102 @@
       "body": "Structured CSV assembly and independent parser round trips verified. Next: NIO file writing and explicit publication policy.",
       "to": "Engineering team",
       "relatedAction": "Handover structured CSV export and prepare NIO file publication"
+    },
+    {
+      "id": "COM-279",
+      "day": 36,
+      "step": 656,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-036",
+      "body": "Persist the existing machine CSV to an explicit local path. Preserve the original stdout-export behavior and schema.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit no-clobber and atomic replacement policies"
+    },
+    {
+      "id": "COM-280",
+      "day": 36,
+      "step": 656,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "File publication acceptance",
+      "body": "CREATE must preserve an existing destination. REPLACE is explicit. Stage complete UTF-8 content; report unsupported filesystem operations rather than using a silent fallback.",
+      "to": "Engineering team",
+      "relatedAction": "Define explicit no-clobber and atomic replacement policies"
+    },
+    {
+      "id": "COM-281",
+      "day": 36,
+      "step": 658,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Default write truncation reproduced",
+      "body": "An isolated default write changed ORIGINAL to NEW and the assertion exited 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce silent replacement of existing export"
+    },
+    {
+      "id": "COM-282",
+      "day": 36,
+      "step": 662,
+      "time": "11:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "No-clobber correction verified",
+      "body": "CREATE rejects an existing target and preserves existing content. Explicit REPLACE succeeds on the reference filesystem and leaves no staging name.",
+      "to": "Engineering team",
+      "relatedAction": "Verify no-clobber policy and explicit replacement with actual content"
+    },
+    {
+      "id": "COM-283",
+      "day": 36,
+      "step": 666,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Persisted exports independently parsed",
+      "body": "The collision preserves four rows, explicit replacement writes two filtered rows, and boundary and header-only files pass the independent parser.",
+      "to": "Engineering team",
+      "relatedAction": "Publish explicit replacement boundary and empty CSV exports"
+    },
+    {
+      "id": "COM-284",
+      "day": 36,
+      "step": 670,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "File publication tests passed",
+      "body": "28 focused assertions passed including malformed encoding, staging cleanup and preservation of prior bytes.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused NIO publication assertions"
+    },
+    {
+      "id": "COM-285",
+      "day": 36,
+      "step": 672,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "952 assertions plus the parser probe passed; the production archive was rebuilt.",
+      "to": "Engineering team",
+      "relatedAction": "Run clean complete regression and rebuild production archive"
+    },
+    {
+      "id": "COM-286",
+      "day": 36,
+      "step": 675,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 036 handover — ATSJ-036",
+      "body": "Controlled local NIO publication verified on the reference filesystem. Next: buffered streaming file export with owned Writer resources.",
+      "to": "Engineering team",
+      "relatedAction": "Handover controlled file publication and prepare buffered output"
     }
   ],
   "defects": [
@@ -3721,6 +3817,14 @@
       "opened": 637,
       "verifiedAt": 642,
       "proof": "NaiveCsvDefectProbe exited 1: unquoted comma produced four fields. Python csv.reader independently decoded ten corrected logical rows with exactly three fields; exit 0."
+    },
+    {
+      "id": "BUG-036-A",
+      "title": "Default Files.writeString silently truncates existing export",
+      "day": 36,
+      "opened": 658,
+      "verifiedAt": 662,
+      "proof": "DefaultWriteDefectProbe exited 1 after silently changing ORIGINAL to NEW. PublicationProbe rejects CREATE collision, verifies preserved content, explicitly replaces and reports zero temporary names; exit 0."
     }
   ]
 }

@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-035",
+  "revision": "atsj-career-036",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -161,7 +161,12 @@ window.DEEPRESEARCH_DATA={
     "Joiner diagnostics": "#e0ab8b",
     "CSV implementation": "#9ec5eb",
     "CSV integration": "#bba8dc",
-    "CSV verification": "#b7d99e"
+    "CSV verification": "#b7d99e",
+    "File publication design": "#84c1b5",
+    "NIO diagnostics": "#e0ab8b",
+    "File publication implementation": "#9ec5eb",
+    "File export integration": "#bba8dc",
+    "Publication verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -324,7 +329,12 @@ window.DEEPRESEARCH_DATA={
     "Joiner diagnostics": "Delimiter placement and naive joining defect",
     "CSV implementation": "Quote doubling and structured record assembly",
     "CSV integration": "Manifest export with explicit UTF-8 bytes",
-    "CSV verification": "Independent round trips and regression assertions"
+    "CSV verification": "Independent round trips and regression assertions",
+    "File publication design": "Explicit output paths and policy",
+    "NIO diagnostics": "Default write and collision behavior",
+    "File publication implementation": "Staging, no-clobber creation and atomic replacement",
+    "File export integration": "Manifest CSV persisted to local path",
+    "Publication verification": "Byte parity, failure isolation and archive regression"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4698,6 +4708,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 035 · 15:20",
           "status": "Development action",
           "lessonId": "D035-A18"
+        },
+        {
+          "start": 114,
+          "end": 115,
+          "name": "Register file publication contract in existing regression suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register file publication contract in existing regression suite",
+          "anchor": "Day 036 · 14:40",
+          "status": "Development action",
+          "lessonId": "D036-A16"
         }
       ]
     },
@@ -10697,6 +10718,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D035-A23"
         }
       ]
+    },
+    "career/day-036/01-contract.md": {
+      "primary": "File publication design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define explicit no-clobber and atomic replacement policies",
+          "domain": "File publication design",
+          "kind": "declaration",
+          "comment": "Define explicit no-clobber and atomic replacement policies",
+          "anchor": "Day 036 · 09:00",
+          "status": "Development action",
+          "lessonId": "D036-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java": {
+      "primary": "NIO diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Construct isolated default-write truncation defect fixture",
+          "domain": "NIO diagnostics",
+          "kind": "declaration",
+          "comment": "Construct isolated default-write truncation defect fixture",
+          "anchor": "Day 036 · 09:20",
+          "status": "Development action",
+          "lessonId": "D036-A02"
+        }
+      ]
+    },
+    "career/day-036/setup/01-default-write-defect.sh": {
+      "primary": "NIO diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce silent replacement of existing export",
+          "domain": "NIO diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce silent replacement of existing export",
+          "anchor": "Day 036 · 09:40",
+          "status": "Development action",
+          "lessonId": "D036-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java": {
+      "primary": "File publication implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 26,
+          "name": "Validate output Path and stage in the same parent directory",
+          "domain": "File publication implementation",
+          "kind": "declaration",
+          "comment": "Validate output Path and stage in the same parent directory",
+          "anchor": "Day 036 · 10:00",
+          "status": "Development action",
+          "lessonId": "D036-A04"
+        },
+        {
+          "start": 27,
+          "end": 36,
+          "name": "Write UTF-8 staged content and publish according to mode",
+          "domain": "File publication implementation",
+          "kind": "declaration",
+          "comment": "Write UTF-8 staged content and publish according to mode",
+          "anchor": "Day 036 · 10:20",
+          "status": "Development action",
+          "lessonId": "D036-A05"
+        },
+        {
+          "start": 37,
+          "end": 49,
+          "name": "Clean up staging while preserving original failure",
+          "domain": "File publication implementation",
+          "kind": "declaration",
+          "comment": "Clean up staging while preserving original failure",
+          "anchor": "Day 036 · 10:40",
+          "status": "Development action",
+          "lessonId": "D036-A06"
+        }
+      ]
+    },
+    "career/day-036/setup/02-controlled-publication.sh": {
+      "primary": "NIO diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify no-clobber policy and explicit replacement with actual content",
+          "domain": "NIO diagnostics",
+          "kind": "declaration",
+          "comment": "Verify no-clobber policy and explicit replacement with actual content",
+          "anchor": "Day 036 · 11:00",
+          "status": "Development action",
+          "lessonId": "D036-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java": {
+      "primary": "File export integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 29,
+          "name": "Integrate explicit file destination and mode into manifest export CLI",
+          "domain": "File export integration",
+          "kind": "declaration",
+          "comment": "Integrate explicit file destination and mode into manifest export CLI",
+          "anchor": "Day 036 · 11:20",
+          "status": "Development action",
+          "lessonId": "D036-A08"
+        }
+      ]
+    },
+    "career/day-036/setup/03-create-export.sh": {
+      "primary": "File export integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Create ordinary manifest CSV and independently parse persisted file",
+          "domain": "File export integration",
+          "kind": "declaration",
+          "comment": "Create ordinary manifest CSV and independently parse persisted file",
+          "anchor": "Day 036 · 11:40",
+          "status": "Development action",
+          "lessonId": "D036-A09"
+        }
+      ]
+    },
+    "career/day-036/setup/04-collision.sh": {
+      "primary": "NIO diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reject repeated CREATE and verify original four rows remain",
+          "domain": "NIO diagnostics",
+          "kind": "declaration",
+          "comment": "Reject repeated CREATE and verify original four rows remain",
+          "anchor": "Day 036 · 12:00",
+          "status": "Development action",
+          "lessonId": "D036-A10"
+        }
+      ]
+    },
+    "career/day-036/setup/05-replace-export.sh": {
+      "primary": "File export integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Publish explicit replacement boundary and empty CSV exports",
+          "domain": "File export integration",
+          "kind": "declaration",
+          "comment": "Publish explicit replacement boundary and empty CSV exports",
+          "anchor": "Day 036 · 13:00",
+          "status": "Development action",
+          "lessonId": "D036-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java": {
+      "primary": "Publication verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 52,
+          "name": "Build filesystem fixture and test exact CREATE and REPLACE bytes",
+          "domain": "Publication verification",
+          "kind": "declaration",
+          "comment": "Build filesystem fixture and test exact CREATE and REPLACE bytes",
+          "anchor": "Day 036 · 13:20",
+          "status": "Development action",
+          "lessonId": "D036-A12"
+        },
+        {
+          "start": 54,
+          "end": 77,
+          "name": "Test missing parents directory collision and malformed encoding failure",
+          "domain": "Publication verification",
+          "kind": "declaration",
+          "comment": "Test missing parents directory collision and malformed encoding failure",
+          "anchor": "Day 036 · 13:40",
+          "status": "Development action",
+          "lessonId": "D036-A13"
+        },
+        {
+          "start": 79,
+          "end": 92,
+          "name": "Own the test directory and clean it after assertions",
+          "domain": "Publication verification",
+          "kind": "declaration",
+          "comment": "Own the test directory and clean it after assertions",
+          "anchor": "Day 036 · 14:00",
+          "status": "Development action",
+          "lessonId": "D036-A14"
+        }
+      ]
+    },
+    "career/day-036/setup/06-file-tests.sh": {
+      "primary": "Publication verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused NIO publication assertions",
+          "domain": "Publication verification",
+          "kind": "declaration",
+          "comment": "Execute focused NIO publication assertions",
+          "anchor": "Day 036 · 14:20",
+          "status": "Development action",
+          "lessonId": "D036-A15"
+        }
+      ]
+    },
+    "career/day-036/setup/07-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean complete regression and rebuild production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean complete regression and rebuild production archive",
+          "anchor": "Day 036 · 15:00",
+          "status": "Development action",
+          "lessonId": "D036-A17"
+        }
+      ]
+    },
+    "career/day-036/setup/08-artifact-launch.sh": {
+      "primary": "Publication verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Verify eighteen archive entry points and persisted archive CSV",
+          "domain": "Publication verification",
+          "kind": "declaration",
+          "comment": "Verify eighteen archive entry points and persisted archive CSV",
+          "anchor": "Day 036 · 15:40",
+          "status": "Development action",
+          "lessonId": "D036-A18"
+        }
+      ]
+    },
+    "career/day-036/02-practice.md": {
+      "primary": "File publication design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice explicit file ownership and publication failures",
+          "domain": "File publication design",
+          "kind": "declaration",
+          "comment": "Practice explicit file ownership and publication failures",
+          "anchor": "Day 036 · 16:20",
+          "status": "Development action",
+          "lessonId": "D036-A19"
+        }
+      ]
+    },
+    "career/day-036/03-handover.md": {
+      "primary": "File publication design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover controlled file publication and prepare buffered output",
+          "domain": "File publication design",
+          "kind": "declaration",
+          "comment": "Handover controlled file publication and prepare buffered output",
+          "anchor": "Day 036 · 17:00",
+          "status": "Development action",
+          "lessonId": "D036-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -11049,6 +11369,17 @@ window.DEEPRESEARCH_DATA={
         "CSV implementation",
         "CSV integration",
         "CSV verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 036",
+      [
+        "File publication design",
+        "NIO diagnostics",
+        "File publication implementation",
+        "File export integration",
+        "Publication verification",
         "Build integration"
       ]
     ]
@@ -11882,6 +12213,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-035/setup/08-artifact-launch.sh#L1-L20",
         "career/day-035/02-practice.md#L1-L5",
         "career/day-035/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 036 · NIO Files and controlled UTF-8 file publication",
+      "ids": [
+        "career/day-036/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java#L1-L14",
+        "career/day-036/setup/01-default-write-defect.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L1-L26",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L27-L36",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L37-L49",
+        "career/day-036/setup/02-controlled-publication.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java#L1-L29",
+        "career/day-036/setup/03-create-export.sh#L1-L3",
+        "career/day-036/setup/04-collision.sh#L1-L2",
+        "career/day-036/setup/05-replace-export.sh#L1-L7",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L1-L52",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L54-L77",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L79-L92",
+        "career/day-036/setup/06-file-tests.sh#L1-L2",
+        "career/project/Makefile#L114-L115",
+        "career/day-036/setup/07-package-regression.sh#L1-L1",
+        "career/day-036/setup/08-artifact-launch.sh#L1-L23",
+        "career/day-036/02-practice.md#L1-L5",
+        "career/day-036/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -16463,6 +16819,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-035/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-036/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-035/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-036/setup/01-default-write-defect.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L1-L26",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/01-default-write-defect.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L27-L36",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L1-L26"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L37-L49",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L27-L36"
+    },
+    {
+      "to": "career/day-036/setup/02-controlled-publication.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L37-L49"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java#L1-L29",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/02-controlled-publication.sh#L1-L3"
+    },
+    {
+      "to": "career/day-036/setup/03-create-export.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java#L1-L29"
+    },
+    {
+      "to": "career/day-036/setup/04-collision.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/03-create-export.sh#L1-L3"
+    },
+    {
+      "to": "career/day-036/setup/05-replace-export.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/04-collision.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L1-L52",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/05-replace-export.sh#L1-L7"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L54-L77",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L1-L52"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L79-L92",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L54-L77"
+    },
+    {
+      "to": "career/day-036/setup/06-file-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L79-L92"
+    },
+    {
+      "to": "career/project/Makefile#L114-L115",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/06-file-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-036/setup/07-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L114-L115"
+    },
+    {
+      "to": "career/day-036/setup/08-artifact-launch.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-036/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/setup/08-artifact-launch.sh#L1-L23"
+    },
+    {
+      "to": "career/day-036/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-036/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -17120,7 +17616,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-035/setup/07-package-regression.sh#L1-L1",
     "career/day-035/setup/08-artifact-launch.sh#L1-L20",
     "career/day-035/02-practice.md#L1-L5",
-    "career/day-035/03-handover.md#L1-L5"
+    "career/day-035/03-handover.md#L1-L5",
+    "career/day-036/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java#L1-L14",
+    "career/day-036/setup/01-default-write-defect.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L1-L26",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L27-L36",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L37-L49",
+    "career/day-036/setup/02-controlled-publication.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java#L1-L29",
+    "career/day-036/setup/03-create-export.sh#L1-L3",
+    "career/day-036/setup/04-collision.sh#L1-L2",
+    "career/day-036/setup/05-replace-export.sh#L1-L7",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L1-L52",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L54-L77",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L79-L92",
+    "career/day-036/setup/06-file-tests.sh#L1-L2",
+    "career/project/Makefile#L114-L115",
+    "career/day-036/setup/07-package-regression.sh#L1-L1",
+    "career/day-036/setup/08-artifact-launch.sh#L1-L23",
+    "career/day-036/02-practice.md#L1-L5",
+    "career/day-036/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -17355,9 +17871,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 526,
-    "blocks": 655,
-    "steps": 655,
+    "files": 541,
+    "blocks": 675,
+    "steps": 675,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -20635,6 +21151,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 035 · Handover structured CSV export and prepare NIO file publication",
       "startStep": 655,
       "id": "career/day-035/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 036 · Define explicit no-clobber and atomic replacement policies",
+      "startStep": 656,
+      "id": "career/day-036/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 036 · Construct isolated default-write truncation defect fixture",
+      "startStep": 657,
+      "id": "career/project/packaged/fixtures/publication/DefaultWriteDefectProbe.java#L1-L14"
+    },
+    {
+      "title": "Day 036 · Reproduce silent replacement of existing export",
+      "startStep": 658,
+      "id": "career/day-036/setup/01-default-write-defect.sh#L1-L3"
+    },
+    {
+      "title": "Day 036 · Validate output Path and stage in the same parent directory",
+      "startStep": 659,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L1-L26"
+    },
+    {
+      "title": "Day 036 · Write UTF-8 staged content and publish according to mode",
+      "startStep": 660,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L27-L36"
+    },
+    {
+      "title": "Day 036 · Clean up staging while preserving original failure",
+      "startStep": 661,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/CsvFilePublisher.java#L37-L49"
+    },
+    {
+      "title": "Day 036 · Verify no-clobber policy and explicit replacement with actual content",
+      "startStep": 662,
+      "id": "career/day-036/setup/02-controlled-publication.sh#L1-L3"
+    },
+    {
+      "title": "Day 036 · Integrate explicit file destination and mode into manifest export CLI",
+      "startStep": 663,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryCsvFileDemo.java#L1-L29"
+    },
+    {
+      "title": "Day 036 · Create ordinary manifest CSV and independently parse persisted file",
+      "startStep": 664,
+      "id": "career/day-036/setup/03-create-export.sh#L1-L3"
+    },
+    {
+      "title": "Day 036 · Reject repeated CREATE and verify original four rows remain",
+      "startStep": 665,
+      "id": "career/day-036/setup/04-collision.sh#L1-L2"
+    },
+    {
+      "title": "Day 036 · Publish explicit replacement boundary and empty CSV exports",
+      "startStep": 666,
+      "id": "career/day-036/setup/05-replace-export.sh#L1-L7"
+    },
+    {
+      "title": "Day 036 · Build filesystem fixture and test exact CREATE and REPLACE bytes",
+      "startStep": 667,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L1-L52"
+    },
+    {
+      "title": "Day 036 · Test missing parents directory collision and malformed encoding failure",
+      "startStep": 668,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L54-L77"
+    },
+    {
+      "title": "Day 036 · Own the test directory and clean it after assertions",
+      "startStep": 669,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/CsvFilePublisherTest.java#L79-L92"
+    },
+    {
+      "title": "Day 036 · Execute focused NIO publication assertions",
+      "startStep": 670,
+      "id": "career/day-036/setup/06-file-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 036 · Register file publication contract in existing regression suite",
+      "startStep": 671,
+      "id": "career/project/Makefile#L114-L115"
+    },
+    {
+      "title": "Day 036 · Run clean complete regression and rebuild production archive",
+      "startStep": 672,
+      "id": "career/day-036/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 036 · Verify eighteen archive entry points and persisted archive CSV",
+      "startStep": 673,
+      "id": "career/day-036/setup/08-artifact-launch.sh#L1-L23"
+    },
+    {
+      "title": "Day 036 · Practice explicit file ownership and publication failures",
+      "startStep": 674,
+      "id": "career/day-036/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 036 · Handover controlled file publication and prepare buffered output",
+      "startStep": 675,
+      "id": "career/day-036/03-handover.md#L1-L5"
     }
   ]
 };
