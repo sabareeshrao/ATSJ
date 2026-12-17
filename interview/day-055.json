@@ -1,0 +1,24 @@
+[
+  {
+    "id": 892,
+    "code": "Q0892",
+    "question": "Are you aware of other testing approaches such as End-to-End Testing and Regression Testing?",
+    "answer": "Revision — regression reruns the existing suite and selected milestone markers; the isolated packaged CLI acceptance verifies a controlled end-to-end flow. The phase decision also needs complete criteria, source identity and explicit residual risks.",
+    "day": 55,
+    "step": 1047,
+    "action": "D055-A11",
+    "status": "revision",
+    "evidence": "career/day-055/VERIFICATION.md"
+  },
+  {
+    "id": 918,
+    "code": "Q0918",
+    "question": "What is the test coverage in your project?",
+    "answer": "Revision — 1,646 assertions and 7/7 Core Java milestone evidence checks are not line or branch coverage. Instrumentation with a defined scope and denominator is required; M11 will introduce dependency-managed quality tooling.",
+    "day": 55,
+    "step": 1051,
+    "action": "D055-A15",
+    "status": "revision",
+    "evidence": "career/day-055/VERIFICATION.md"
+  }
+]

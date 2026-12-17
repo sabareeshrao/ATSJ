@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-054",
+  "revision": "atsj-career-055",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -248,7 +248,11 @@ window.DEEPRESEARCH_DATA={
     "Core acceptance": "#84c1b5",
     "Core build evidence": "#9ec5eb",
     "Core evidence gate": "#e0ab8b",
-    "Repeatable operator acceptance": "#b7d99e"
+    "Repeatable operator acceptance": "#b7d99e",
+    "Phase acceptance": "#84c1b5",
+    "Handover diagnostics": "#e0ab8b",
+    "Phase baseline": "#9ec5eb",
+    "Phase handover": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -498,7 +502,11 @@ window.DEEPRESEARCH_DATA={
     "Core acceptance": "Milestone matrix and phase handover",
     "Core build evidence": "Full build and packaged visibility",
     "Core evidence gate": "Current executable acceptance criteria",
-    "Repeatable operator acceptance": "Isolated packaged workflow and exact output comparisons"
+    "Repeatable operator acceptance": "Isolated packaged workflow and exact output comparisons",
+    "Phase acceptance": "Formal milestone evidence and prerequisite decision",
+    "Handover diagnostics": "Fault reproduction, caller-directory isolation and evidence retention",
+    "Phase baseline": "Canonical source identity and fail-closed baseline verification",
+    "Phase handover": "Residual risks and next-phase prerequisite ownership"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -16802,6 +16810,266 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D054-A16"
         }
       ]
+    },
+    "career/day-055/01-contract.md": {
+      "primary": "Phase acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define the formal Core Java phase gate",
+          "domain": "Phase acceptance",
+          "kind": "declaration",
+          "comment": "Define the formal Core Java phase gate",
+          "anchor": "Day 055 · 09:00",
+          "status": "Development action",
+          "lessonId": "D055-A01"
+        }
+      ]
+    },
+    "career/day-055/02-criteria.md": {
+      "primary": "Phase acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Trace M01–M07 to current executable evidence",
+          "domain": "Phase acceptance",
+          "kind": "declaration",
+          "comment": "Trace M01–M07 to current executable evidence",
+          "anchor": "Day 055 · 09:20",
+          "status": "Development action",
+          "lessonId": "D055-A02"
+        }
+      ]
+    },
+    "career/day-055/setup/reproduce.sh": {
+      "primary": "Phase acceptance",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Reproduce clean Core Java package and current milestone audit",
+          "domain": "Phase acceptance",
+          "kind": "declaration",
+          "comment": "Reproduce clean Core Java package and current milestone audit",
+          "anchor": "Day 055 · 09:40",
+          "status": "Development action",
+          "lessonId": "D055-A03"
+        }
+      ]
+    },
+    "career/day-055/setup/reproduce-old.sh": {
+      "primary": "Handover diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Reproduce caller-directory regression in historical handover script",
+          "domain": "Handover diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce caller-directory regression in historical handover script",
+          "anchor": "Day 055 · 10:20",
+          "status": "Development action",
+          "lessonId": "D055-A04"
+        }
+      ]
+    },
+    "career/day-055/setup/reproduce-operator.sh": {
+      "primary": "Handover diagnostics",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Isolate operator directory changes with subshells",
+          "domain": "Handover diagnostics",
+          "kind": "declaration",
+          "comment": "Isolate operator directory changes with subshells",
+          "anchor": "Day 055 · 10:40",
+          "status": "Development action",
+          "lessonId": "D055-A05"
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "name": "Verify both isolated operator runs and output parity",
+          "domain": "Handover diagnostics",
+          "kind": "declaration",
+          "comment": "Verify both isolated operator runs and output parity",
+          "anchor": "Day 055 · 11:10",
+          "status": "Development action",
+          "lessonId": "D055-A06"
+        }
+      ]
+    },
+    "career/day-055/setup/phase-gate.py": {
+      "primary": "Phase acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 47,
+          "name": "Implement phase membership, prerequisite and evidence checks",
+          "domain": "Phase acceptance",
+          "kind": "declaration",
+          "comment": "Implement phase membership, prerequisite and evidence checks",
+          "anchor": "Day 055 · 11:40",
+          "status": "Development action",
+          "lessonId": "D055-A07"
+        },
+        {
+          "start": 49,
+          "end": 75,
+          "name": "Record and compare deterministic source baseline",
+          "domain": "Phase baseline",
+          "kind": "declaration",
+          "comment": "Record and compare deterministic source baseline",
+          "anchor": "Day 055 · 12:10",
+          "status": "Development action",
+          "lessonId": "D055-A08"
+        }
+      ]
+    },
+    "career/day-055/06-missing-summary.md": {
+      "primary": "Handover diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce missing operator summary at phase gate",
+          "domain": "Handover diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce missing operator summary at phase gate",
+          "anchor": "Day 055 · 13:00",
+          "status": "Development action",
+          "lessonId": "D055-A09"
+        }
+      ]
+    },
+    "career/day-055/setup/retain-operator-evidence.sh": {
+      "primary": "Handover diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Retain corrected operator evidence at the gate boundary",
+          "domain": "Handover diagnostics",
+          "kind": "declaration",
+          "comment": "Retain corrected operator evidence at the gate boundary",
+          "anchor": "Day 055 · 13:30",
+          "status": "Development action",
+          "lessonId": "D055-A10"
+        }
+      ]
+    },
+    "career/day-055/setup/run-gate.sh": {
+      "primary": "Phase acceptance",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Execute formal phase acceptance against live evidence",
+          "domain": "Phase acceptance",
+          "kind": "declaration",
+          "comment": "Execute formal phase acceptance against live evidence",
+          "anchor": "Day 055 · 14:00",
+          "status": "Development action",
+          "lessonId": "D055-A11"
+        }
+      ]
+    },
+    "career/day-055/setup/record-baseline.sh": {
+      "primary": "Phase baseline",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Independently re-record and compare accepted source baseline",
+          "domain": "Phase baseline",
+          "kind": "declaration",
+          "comment": "Independently re-record and compare accepted source baseline",
+          "anchor": "Day 055 · 14:30",
+          "status": "Development action",
+          "lessonId": "D055-A12"
+        }
+      ]
+    },
+    "career/day-055/setup/probe-gate.py": {
+      "primary": "Phase baseline",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Prove incomplete milestone and changed baseline are rejected",
+          "domain": "Phase baseline",
+          "kind": "declaration",
+          "comment": "Prove incomplete milestone and changed baseline are rejected",
+          "anchor": "Day 055 · 15:00",
+          "status": "Development action",
+          "lessonId": "D055-A13"
+        }
+      ]
+    },
+    "career/day-055/03-risk-register.md": {
+      "primary": "Phase handover",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Assign residual risks and Advanced Java prerequisites",
+          "domain": "Phase handover",
+          "kind": "declaration",
+          "comment": "Assign residual risks and Advanced Java prerequisites",
+          "anchor": "Day 055 · 15:30",
+          "status": "Development action",
+          "lessonId": "D055-A14"
+        }
+      ]
+    },
+    "career/day-055/04-practice.md": {
+      "primary": "Phase handover",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice an independent acceptance decision",
+          "domain": "Phase handover",
+          "kind": "declaration",
+          "comment": "Practice an independent acceptance decision",
+          "anchor": "Day 055 · 16:00",
+          "status": "Development action",
+          "lessonId": "D055-A15"
+        }
+      ]
+    },
+    "career/day-055/05-handover.md": {
+      "primary": "Phase handover",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Accept local Core Java phase and hand off Day 56",
+          "domain": "Phase handover",
+          "kind": "declaration",
+          "comment": "Accept local Core Java phase and hand off Day 56",
+          "anchor": "Day 055 · 16:30",
+          "status": "Development action",
+          "lessonId": "D055-A16"
+        }
+      ]
     }
   },
   "sections": [
@@ -17363,6 +17631,15 @@ window.DEEPRESEARCH_DATA={
         "Core build evidence",
         "Core evidence gate",
         "Repeatable operator acceptance"
+      ]
+    ],
+    [
+      "Day 055",
+      [
+        "Phase acceptance",
+        "Handover diagnostics",
+        "Phase baseline",
+        "Phase handover"
       ]
     ]
   ],
@@ -18671,6 +18948,27 @@ window.DEEPRESEARCH_DATA={
         "career/day-054/OPERATOR_RUNBOOK.md#L1-L24",
         "career/day-054/02-practice.md#L1-L6",
         "career/day-054/03-handover.md#L1-L4"
+      ]
+    },
+    {
+      "name": "Day 055 · Core Java phase acceptance gate and Advanced Java prerequisite handover",
+      "ids": [
+        "career/day-055/01-contract.md#L1-L6",
+        "career/day-055/02-criteria.md#L1-L11",
+        "career/day-055/setup/reproduce.sh#L1-L12",
+        "career/day-055/setup/reproduce-old.sh#L1-L7",
+        "career/day-055/setup/reproduce-operator.sh#L1-L12",
+        "career/day-055/setup/reproduce-operator.sh#L13-L15",
+        "career/day-055/setup/phase-gate.py#L1-L47",
+        "career/day-055/setup/phase-gate.py#L49-L75",
+        "career/day-055/06-missing-summary.md#L1-L3",
+        "career/day-055/setup/retain-operator-evidence.sh#L1-L5",
+        "career/day-055/setup/run-gate.sh#L1-L5",
+        "career/day-055/setup/record-baseline.sh#L1-L8",
+        "career/day-055/setup/probe-gate.py#L1-L34",
+        "career/day-055/03-risk-register.md#L1-L11",
+        "career/day-055/04-practice.md#L1-L6",
+        "career/day-055/05-handover.md#L1-L4"
       ]
     }
   ],
@@ -25919,6 +26217,118 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-054/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-055/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/03-handover.md#L1-L4"
+    },
+    {
+      "to": "career/day-055/02-criteria.md#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-055/setup/reproduce.sh#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/02-criteria.md#L1-L11"
+    },
+    {
+      "to": "career/day-055/setup/reproduce-old.sh#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/reproduce.sh#L1-L12"
+    },
+    {
+      "to": "career/day-055/setup/reproduce-operator.sh#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/reproduce-old.sh#L1-L7"
+    },
+    {
+      "to": "career/day-055/setup/reproduce-operator.sh#L13-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/reproduce-operator.sh#L1-L12"
+    },
+    {
+      "to": "career/day-055/setup/phase-gate.py#L1-L47",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/reproduce-operator.sh#L13-L15"
+    },
+    {
+      "to": "career/day-055/setup/phase-gate.py#L49-L75",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/phase-gate.py#L1-L47"
+    },
+    {
+      "to": "career/day-055/06-missing-summary.md#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/phase-gate.py#L49-L75"
+    },
+    {
+      "to": "career/day-055/setup/retain-operator-evidence.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/06-missing-summary.md#L1-L3"
+    },
+    {
+      "to": "career/day-055/setup/run-gate.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/retain-operator-evidence.sh#L1-L5"
+    },
+    {
+      "to": "career/day-055/setup/record-baseline.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/run-gate.sh#L1-L5"
+    },
+    {
+      "to": "career/day-055/setup/probe-gate.py#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/record-baseline.sh#L1-L8"
+    },
+    {
+      "to": "career/day-055/03-risk-register.md#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/setup/probe-gate.py#L1-L34"
+    },
+    {
+      "to": "career/day-055/04-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/03-risk-register.md#L1-L11"
+    },
+    {
+      "to": "career/day-055/05-handover.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-055/04-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -26957,7 +27367,23 @@ window.DEEPRESEARCH_DATA={
     "career/day-054/CORE_ACCEPTANCE_MATRIX.md#L1-L16",
     "career/day-054/OPERATOR_RUNBOOK.md#L1-L24",
     "career/day-054/02-practice.md#L1-L6",
-    "career/day-054/03-handover.md#L1-L4"
+    "career/day-054/03-handover.md#L1-L4",
+    "career/day-055/01-contract.md#L1-L6",
+    "career/day-055/02-criteria.md#L1-L11",
+    "career/day-055/setup/reproduce.sh#L1-L12",
+    "career/day-055/setup/reproduce-old.sh#L1-L7",
+    "career/day-055/setup/reproduce-operator.sh#L1-L12",
+    "career/day-055/setup/reproduce-operator.sh#L13-L15",
+    "career/day-055/setup/phase-gate.py#L1-L47",
+    "career/day-055/setup/phase-gate.py#L49-L75",
+    "career/day-055/06-missing-summary.md#L1-L3",
+    "career/day-055/setup/retain-operator-evidence.sh#L1-L5",
+    "career/day-055/setup/run-gate.sh#L1-L5",
+    "career/day-055/setup/record-baseline.sh#L1-L8",
+    "career/day-055/setup/probe-gate.py#L1-L34",
+    "career/day-055/03-risk-register.md#L1-L11",
+    "career/day-055/04-practice.md#L1-L6",
+    "career/day-055/05-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -27192,9 +27618,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 816,
-    "blocks": 1036,
-    "steps": 1036,
+    "files": 830,
+    "blocks": 1052,
+    "steps": 1052,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -32377,6 +32803,86 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 054 · Prepare the formal Day 55 phase gate",
       "startStep": 1036,
       "id": "career/day-054/03-handover.md#L1-L4"
+    },
+    {
+      "title": "Day 055 · Define the formal Core Java phase gate",
+      "startStep": 1037,
+      "id": "career/day-055/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 055 · Trace M01–M07 to current executable evidence",
+      "startStep": 1038,
+      "id": "career/day-055/02-criteria.md#L1-L11"
+    },
+    {
+      "title": "Day 055 · Reproduce clean Core Java package and current milestone audit",
+      "startStep": 1039,
+      "id": "career/day-055/setup/reproduce.sh#L1-L12"
+    },
+    {
+      "title": "Day 055 · Reproduce caller-directory regression in historical handover script",
+      "startStep": 1040,
+      "id": "career/day-055/setup/reproduce-old.sh#L1-L7"
+    },
+    {
+      "title": "Day 055 · Isolate operator directory changes with subshells",
+      "startStep": 1041,
+      "id": "career/day-055/setup/reproduce-operator.sh#L1-L12"
+    },
+    {
+      "title": "Day 055 · Verify both isolated operator runs and output parity",
+      "startStep": 1042,
+      "id": "career/day-055/setup/reproduce-operator.sh#L13-L15"
+    },
+    {
+      "title": "Day 055 · Implement phase membership, prerequisite and evidence checks",
+      "startStep": 1043,
+      "id": "career/day-055/setup/phase-gate.py#L1-L47"
+    },
+    {
+      "title": "Day 055 · Record and compare deterministic source baseline",
+      "startStep": 1044,
+      "id": "career/day-055/setup/phase-gate.py#L49-L75"
+    },
+    {
+      "title": "Day 055 · Reproduce missing operator summary at phase gate",
+      "startStep": 1045,
+      "id": "career/day-055/06-missing-summary.md#L1-L3"
+    },
+    {
+      "title": "Day 055 · Retain corrected operator evidence at the gate boundary",
+      "startStep": 1046,
+      "id": "career/day-055/setup/retain-operator-evidence.sh#L1-L5"
+    },
+    {
+      "title": "Day 055 · Execute formal phase acceptance against live evidence",
+      "startStep": 1047,
+      "id": "career/day-055/setup/run-gate.sh#L1-L5"
+    },
+    {
+      "title": "Day 055 · Independently re-record and compare accepted source baseline",
+      "startStep": 1048,
+      "id": "career/day-055/setup/record-baseline.sh#L1-L8"
+    },
+    {
+      "title": "Day 055 · Prove incomplete milestone and changed baseline are rejected",
+      "startStep": 1049,
+      "id": "career/day-055/setup/probe-gate.py#L1-L34"
+    },
+    {
+      "title": "Day 055 · Assign residual risks and Advanced Java prerequisites",
+      "startStep": 1050,
+      "id": "career/day-055/03-risk-register.md#L1-L11"
+    },
+    {
+      "title": "Day 055 · Practice an independent acceptance decision",
+      "startStep": 1051,
+      "id": "career/day-055/04-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 055 · Accept local Core Java phase and hand off Day 56",
+      "startStep": 1052,
+      "id": "career/day-055/05-handover.md#L1-L4"
     }
   ]
 };

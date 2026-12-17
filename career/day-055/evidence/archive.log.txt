@@ -1,0 +1,34 @@
+Artifact exists and is nonempty
+com/atsj/survey/cli/ManifestImportDemo.class
+Main-Class: com.atsj.survey.cli.ManifestImportDemo
+Exact production class set: 190
+No extra non-class payload (no Java source or TSV fixture)
+Compiled from "AcceptedSurvey.java"
+public final class com.atsj.survey.domain.AcceptedSurvey {
+  private final java.lang.String id;
+  private final int count;
+  private final long bytes;
+  private final double latitude;
+  private final double longitude;
+  private com.atsj.survey.domain.AcceptedSurvey(com.atsj.survey.domain.SurveyRecord);
+  public static com.atsj.survey.domain.AcceptedSurvey from(com.atsj.survey.domain.SurveyRecord);
+  public java.lang.String getId();
+  public int getCount();
+  public long getBytes();
+  public double getLatitude();
+  public double getLongitude();
+  public double averageBytes();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+Compiled from "RoutePolicy.java"
+final class com.atsj.survey.service.RoutePolicy {
+  com.atsj.survey.service.RoutePolicy();
+  static java.lang.String queue(com.atsj.survey.domain.SourceCategory);
+  static java.lang.String priority(com.atsj.survey.domain.SourceCategory, int);
+}
+Compiled from "RoutingService.java"
+public final class com.atsj.survey.service.RoutingService {
+  public com.atsj.survey.service.RoutingService();
+  public static com.atsj.survey.domain.RouteDecision plan(com.atsj.survey.domain.TypedSubmission);
+}

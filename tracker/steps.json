@@ -9322,5 +9322,149 @@
     "day": 54,
     "time": "16:30",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the formal Core Java phase gate",
+    "step": 1037,
+    "path": "career/day-055/01-contract.md",
+    "day": 55,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Trace M01–M07 to current executable evidence",
+    "step": 1038,
+    "path": "career/day-055/02-criteria.md",
+    "day": 55,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce clean Core Java package and current milestone audit",
+    "step": 1039,
+    "path": "career/day-055/setup/reproduce.sh",
+    "day": 55,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce caller-directory regression in historical handover script",
+    "step": 1040,
+    "path": "career/day-055/setup/reproduce-old.sh",
+    "day": 55,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Isolate operator directory changes with subshells",
+    "step": 1041,
+    "path": "career/day-055/setup/reproduce-operator.sh",
+    "day": 55,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify both isolated operator runs and output parity",
+    "step": 1042,
+    "path": "career/day-055/setup/reproduce-operator.sh",
+    "day": 55,
+    "time": "11:10",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Implement phase membership, prerequisite and evidence checks",
+    "step": 1043,
+    "path": "career/day-055/setup/phase-gate.py",
+    "day": 55,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Record and compare deterministic source baseline",
+    "step": 1044,
+    "path": "career/day-055/setup/phase-gate.py",
+    "day": 55,
+    "time": "12:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce missing operator summary at phase gate",
+    "step": 1045,
+    "path": "career/day-055/06-missing-summary.md",
+    "day": 55,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Retain corrected operator evidence at the gate boundary",
+    "step": 1046,
+    "path": "career/day-055/setup/retain-operator-evidence.sh",
+    "day": 55,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute formal phase acceptance against live evidence",
+    "step": 1047,
+    "path": "career/day-055/setup/run-gate.sh",
+    "day": 55,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Independently re-record and compare accepted source baseline",
+    "step": 1048,
+    "path": "career/day-055/setup/record-baseline.sh",
+    "day": 55,
+    "time": "14:30",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Prove incomplete milestone and changed baseline are rejected",
+    "step": 1049,
+    "path": "career/day-055/setup/probe-gate.py",
+    "day": 55,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Assign residual risks and Advanced Java prerequisites",
+    "step": 1050,
+    "path": "career/day-055/03-risk-register.md",
+    "day": 55,
+    "time": "15:30",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice an independent acceptance decision",
+    "step": 1051,
+    "path": "career/day-055/04-practice.md",
+    "day": 55,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Accept local Core Java phase and hand off Day 56",
+    "step": 1052,
+    "path": "career/day-055/05-handover.md",
+    "day": 55,
+    "time": "16:30",
+    "kind": "action"
   }
 ]

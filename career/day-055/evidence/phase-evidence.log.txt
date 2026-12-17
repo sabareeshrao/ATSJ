@@ -1,0 +1,12 @@
+M01 ACCEPTED | count/bytes/coordinate boundaries, NaN and infinity
+M02 ACCEPTED | mixed counts, first-invalid index, null and empty handling
+M03 ACCEPTED | controlled construction, immutable fields, accessors and rejected raw records
+M04 ACCEPTED | defaults, varargs and typed categories with unknown source rejection
+M05 ACCEPTED | all routing categories, corrected statement parity and inclusive threshold
+M06 ACCEPTED | source/test build, public facade, internal visibility and production-only JAR
+M07 ACCEPTED | collections, interfaces, equality, exceptions/file input, boundaries and integrated operator
+Executed test mains=50; assertion-reporting mains=49; Java assertions=1646
+Core acceptance evidence: 7/7; no line or branch coverage percentage measured
+HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4
+HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4
+PASS: isolated operator entries and audit CSV identical

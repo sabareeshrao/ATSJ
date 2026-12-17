@@ -56,10 +56,11 @@
 | 052 | Published | Bounded multi-generation ancestry walk and missing-parent diagnostics | 21 | 978–998 | 0 | Not assessed |
 | 053 | Published | Integrated operator review workflow: intake, decision, save and verified ancestry | 22 | 999–1020 | 1 | Not assessed |
 | 054 | Published | Core-domain end-to-end acceptance audit and repeatable operator handover | 16 | 1021–1036 | 2 | Not assessed |
-| 055 | Planned | Core Java phase acceptance gate and Advanced Java prerequisite handover | — | — | — | Not started |
-| 056–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 055 | Published | Core Java phase acceptance gate and Advanced Java prerequisite handover | 16 | 1037–1052 | 0 | Not assessed |
+| 056 | Planned | M08 stable-ID registry contracts and deterministic ordering | — | — | — | Not started |
+| 057–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 54. Original questions: 2308. Introduced: 287. Unmapped: 2021. Learner-verified: 0.
+Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 55. Original questions: 2308. Introduced: 287. Unmapped: 2021. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -121,6 +122,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 052 | 6 | 2 | 1 | 9 |
 | 053 | 6 | 2 | 1 | 9 |
 | 054 | 5 | 2 | 1 | 8 |
+| 055 | 5 | 2 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -231,3 +233,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 053](career/day-053/README.md) · [Actual execution evidence](career/day-053/VERIFICATION.md).
 
 [Day 054](career/day-054/README.md) · [Actual execution evidence](career/day-054/VERIFICATION.md).
+
+[Day 055](career/day-055/README.md) · [Actual execution evidence](career/day-055/VERIFICATION.md). P01 accepted for the local tested reference; P02 starts Day 56.

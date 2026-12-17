@@ -1036,7 +1036,23 @@ window.TRANSCRIPT_MENTOR_TE={
     "D054-A13": "Compile traceable selected evidence for all seven milestones without implying exhaustive coverage or inventing new milestones.",
     "D054-A14": "Provide actual executable commands, prerequisites, isolated workspace safeguards and limits; reference the exact observed responses.",
     "D054-A15": "Run the evidence gate and operator acceptance yourself, preserve outputs and distinguish assertion counts, regression and coverage.",
-    "D054-A16": "Retain the 365-day roadmap, current limits and M08–M11 prerequisites without claiming they are already verified."
+    "D054-A16": "Retain the 365-day roadmap, current limits and M08–M11 prerequisites without claiming they are already verified.",
+    "D055-A01": "Review every original Core Java criterion, require current executable evidence, and retain explicit outstanding risks instead of treating Day 55 as automatic acceptance.",
+    "D055-A02": "Read the original criteria against the existing test and archive evidence to confirm the scope has remained unchanged.",
+    "D055-A03": "The current package reproduces 50 test mains, 1,646 assertions and the exact production archive. The existing acceptance audit reports all seven milestone markers.",
+    "D055-A04": "The historical script exits 1 after the first acceptance: its cd changes the caller directory, so the second relative workspace-root lookup fails.",
+    "D055-A05": "Each parenthesized command owns its directory change and leaves the caller in career/project. Independent workspaces and retained outputs prevent false repeatability.",
+    "D055-A06": "Both independent operator acceptances complete and the lineage entries and audit CSV match byte-for-byte, closing the directory regression.",
+    "D055-A07": "Verify the exact 13 phases and 55 milestone IDs, P01 scope, original evidence links, fresh audit markers and P02 pending status.",
+    "D055-A08": "Enumerate project files excluding generated build outputs, hash their bytes, and compare exact path sets and digests. Exclusive creation avoids replacing an accepted baseline.",
+    "D055-A09": "The operator runner succeeded, but the gate exits 1 because the caller did not retain its standard output at the expected summary path.",
+    "D055-A10": "The corrected wrapper preserves the successful operator output and writes the actual parity marker to the exact input consumed by the phase gate.",
+    "D055-A11": "The gate verifies M01–M07 and rejects premature M08–M11 completion. The retained baseline matches 286 project files, so local P01 acceptance is justified.",
+    "D055-A12": "Record in a disposable directory with exclusive creation, then compare the manifest bytes against the accepted version without overwriting it.",
+    "D055-A13": "Disposable negative fixtures block M07 approval and a changed Makefile digest; the original plan and accepted baseline remain unchanged.",
+    "D055-A14": "Record the separate M08–M11 work, unverified production and browser concerns, and independent learner assessment. Do not mark future criteria accepted.",
+    "D055-A15": "Reproduce the acceptance gate and explain assertions versus criteria, evidence identity versus authority, and the consequences of a failed prerequisite.",
+    "D055-A16": "P01 is accepted for the tested local reference; Day 56 begins M08 stable-ID registry contracts and deterministic behavior under the unchanged 365-day plan."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1069,6 +1085,7 @@ window.TRANSCRIPT_MENTOR_TE={
     51,
     52,
     53,
-    54
+    54,
+    55
   ]
 };

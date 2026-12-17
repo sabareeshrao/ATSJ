@@ -36850,5 +36850,149 @@ window.TRANSCRIPT_TERMINAL={
       "note",
       "Exit code: 0"
     ]
+  ],
+  "D055-A03": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-055/setup/reproduce.sh"
+    ],
+    [
+      "output",
+      "M01 ACCEPTED | count/bytes/coordinate boundaries, NaN and infinity\nM02 ACCEPTED | mixed counts, first-invalid index, null and empty handling\nM03 ACCEPTED | controlled construction, immutable fields, accessors and rejected raw records\nM04 ACCEPTED | defaults, varargs and typed categories with unknown source rejection\nM05 ACCEPTED | all routing categories, corrected statement parity and inclusive threshold\nM06 ACCEPTED | source/test build, public facade, internal visibility and production-only JAR\nM07 ACCEPTED | collections, interfaces, equality, exceptions/file input, boundaries and integrated operator\nExecuted test mains=50; assertion-reporting mains=49; Java assertions=1646\nCore acceptance evidence: 7/7; no line or branch coverage percentage measured\nExact production class set: 190"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D055-A04": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh ../day-055/setup/reproduce-old.sh"
+    ],
+    [
+      "output",
+      "HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\ncat: build/day54-audit/workspace-root.txt: No such file or directory"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D055-A06": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-055/setup/reproduce-operator.sh"
+    ],
+    [
+      "output",
+      "HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nPASS: isolated operator entries and audit CSV identical"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D055-A09": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e career/day-055/setup/run-gate.sh"
+    ],
+    [
+      "output",
+      "cat: career/project/build/day55-gate/operator-summary.log: No such file or directory"
+    ],
+    [
+      "note",
+      "Exit code: 1"
+    ]
+  ],
+  "D055-A10": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e ../day-055/setup/retain-operator-evidence.sh"
+    ],
+    [
+      "output",
+      "HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nPASS: isolated operator entries and audit CSV identical"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D055-A11": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e career/day-055/setup/run-gate.sh"
+    ],
+    [
+      "output",
+      "P01 ACCEPTED: M01-M07; historical and current evidence paths present\nP02 READY TO START: M08-M11 remain planned; no acceptance claimed\nBASELINE VERIFY: 286 project files, SHA-256 content identity\nPHASE GATE ACCEPTED: local reference only; learner assessment pending"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D055-A12": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "sh -e career/day-055/setup/record-baseline.sh"
+    ],
+    [
+      "output",
+      "P01 ACCEPTED: M01-M07; historical and current evidence paths present\nP02 READY TO START: M08-M11 remain planned; no acceptance claimed\nBASELINE RECORD: 286 project files, SHA-256 content identity\nPHASE GATE ACCEPTED: local reference only; learner assessment pending\nPASS: independently recorded baseline matches committed source identity"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
+  ],
+  "D055-A13": [
+    [
+      "note",
+      "Verified Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell"
+    ],
+    [
+      "command",
+      "python3 career/day-055/setup/probe-gate.py"
+    ],
+    [
+      "output",
+      "PHASE GATE BLOCKED: M07 not verified\ngate exit=1; baseline created=False\nPHASE GATE BLOCKED: baseline mismatch: Makefile\ngate exit=1\nPASS: both negative fixtures rejected; original plan and baseline unchanged"
+    ],
+    [
+      "note",
+      "Exit code: 0"
+    ]
   ]
 };

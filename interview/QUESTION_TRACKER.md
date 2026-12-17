@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 284 introduced, 2024 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 287 introduced, 2021 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -572,3 +572,7 @@ Q0915 — Do you write Integration Test cases or End-to-End tests? Introduced at
 
 - Q0892 — Are you aware of other testing approaches such as End-to-End Testing and Regression Testing? [Step 1022](https://sabareeshrao.github.io/ATSJ/#step=1022&rv=5). [Day mapping](day-054.json).
 - Q0918 — What is the test coverage in your project? [Step 1027](https://sabareeshrao.github.io/ATSJ/#step=1027&rv=5). [Day mapping](day-054.json).
+
+## Day 055
+
+Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count) revisited at steps 1047 and 1051; no new original questions. [Day mapping](day-055.json).

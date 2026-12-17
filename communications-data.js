@@ -5239,6 +5239,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "The matrix, runbook and exact outputs are ready for the formal Day 55 phase gate. Advanced Java criteria remain pending.",
       "to": "Engineering team",
       "relatedAction": "Prepare the formal Day 55 phase gate"
+    },
+    {
+      "id": "COM-433",
+      "day": 55,
+      "step": 1037,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-055",
+      "body": "Approve P01 only against original criteria and current executable evidence; carry legitimate P02 prerequisites forward.",
+      "to": "Engineering team",
+      "relatedAction": "Define the formal Core Java phase gate"
+    },
+    {
+      "id": "COM-434",
+      "day": 55,
+      "step": 1037,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Acceptance scope",
+      "body": "A local reference gate is not proof of production readiness, independent learner ability or measured branch coverage.",
+      "to": "Engineering team",
+      "relatedAction": "Define the formal Core Java phase gate"
+    },
+    {
+      "id": "COM-435",
+      "day": 55,
+      "step": 1040,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Historical runner regression reproduced",
+      "body": "The first isolated run succeeds, then the second relative lookup fails after cd /tmp. Keep historical evidence and isolate each invocation.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce caller-directory regression in historical handover script"
+    },
+    {
+      "id": "COM-436",
+      "day": 55,
+      "step": 1042,
+      "time": "11:10",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Isolated run correction verified",
+      "body": "Both independent runs report three entries and four audit rows; exact entry and CSV parity passed.",
+      "to": "Engineering team",
+      "relatedAction": "Verify both isolated operator runs and output parity"
+    },
+    {
+      "id": "COM-437",
+      "day": 55,
+      "step": 1045,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Missing evidence input",
+      "body": "The phase gate could not read operator-summary.log. Persist actual stdout with the upstream exit status rather than fabricating an acceptance marker.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce missing operator summary at phase gate"
+    },
+    {
+      "id": "COM-438",
+      "day": 55,
+      "step": 1046,
+      "time": "13:30",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Evidence handoff repaired",
+      "body": "The caller now retains both HANDOVER_ACCEPTED lines and verified byte parity at the exact summary path.",
+      "to": "Engineering team",
+      "relatedAction": "Retain corrected operator evidence at the gate boundary"
+    },
+    {
+      "id": "COM-439",
+      "day": 55,
+      "step": 1049,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Negative phase gates verified",
+      "body": "M07 planned and altered Makefile baseline were both rejected. No baseline created for the blocked decision.",
+      "to": "Engineering team",
+      "relatedAction": "Prove incomplete milestone and changed baseline are rejected"
+    },
+    {
+      "id": "COM-440",
+      "day": 55,
+      "step": 1052,
+      "time": "16:30",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 055 acceptance and Day 056 handover",
+      "body": "P01 local reference accepted, 286 project files identified and residual risks recorded; M08 through M11 remain open for dedicated work.",
+      "to": "Engineering team",
+      "relatedAction": "Accept local Core Java phase and hand off Day 56"
     }
   ],
   "defects": [
@@ -5721,6 +5817,22 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1009,
       "verifiedAt": 1010,
       "proof": "Intentional incomplete-history fixture: previous scoped single-edge CLI published a child with an absent older root; integrated advance and audit exited 2 MISSING_PARENT with verifiedEdges=1; no entry or unverified audit was published."
+    },
+    {
+      "id": "BUG-055-A",
+      "title": "Historical handover script loses caller working directory",
+      "day": 55,
+      "opened": 1040,
+      "verifiedAt": 1042,
+      "proof": "Historical runner exits 1: cat: build/day54-audit/workspace-root.txt: No such file or directory. Subshell-isolated correction exits 0; both HANDOVER_ACCEPTED outputs and exact entry/CSV parity verified."
+    },
+    {
+      "id": "BUG-055-B",
+      "title": "Operator summary not retained for phase gate",
+      "day": 55,
+      "opened": 1045,
+      "verifiedAt": 1047,
+      "proof": "Initial gate exits 1: cat: career/project/build/day55-gate/operator-summary.log: No such file or directory. Corrected evidence retention exits 0; formal gate then exits 0 with all seven criteria and source identity verified."
     }
   ]
 };

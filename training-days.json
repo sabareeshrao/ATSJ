@@ -652,5 +652,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 55,
+    "title": "Core Java phase acceptance gate and Advanced Java prerequisite handover",
+    "start": 1037,
+    "end": 1052,
+    "actions": 16,
+    "questions": 0,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

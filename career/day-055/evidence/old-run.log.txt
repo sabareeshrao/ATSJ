@@ -1,0 +1,55 @@
+Receipt=good.receipt; bytes=189
+result=STARTED
+root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7
+tip=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7
+scope=REVIEW-53 total=3 selected=2 omitted=1
+edges=0 decisions=0
+item=2 state=OPEN revision=0 original=REJECTED
+item=3 state=OPEN revision=0 original=MISMATCH
+repairPerformed=false
+result=ADVANCED
+root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7
+tip=ea3781abe873507ac23f280b352e09c1556745b40b477f0341f42e0a6f4087b1
+scope=REVIEW-53 total=3 selected=2 omitted=1
+edges=1 decisions=2
+item=2 state=IN_REVIEW revision=1 original=REJECTED
+item=3 state=IN_REVIEW revision=1 original=MISMATCH
+repairPerformed=false
+result=ADVANCED
+root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7
+tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97
+scope=REVIEW-53 total=3 selected=2 omitted=1
+edges=2 decisions=4
+item=2 state=REVIEWED revision=2 original=REJECTED
+item=3 state=DEFERRED revision=2 original=MISMATCH
+repairPerformed=false
+result=VERIFIED
+root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7
+tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97
+scope=REVIEW-53 total=3 selected=2 omitted=1
+edges=2 decisions=4
+item=2 state=REVIEWED revision=2 original=REJECTED
+item=3 state=DEFERRED revision=2 original=MISMATCH
+repairPerformed=false
+result=AUDIT_WRITTEN
+root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7
+tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97
+scope=REVIEW-53 total=3 selected=2 omitted=1
+edges=2 decisions=4
+item=2 state=REVIEWED revision=2 original=REJECTED
+item=3 state=DEFERRED revision=2 original=MISMATCH
+repairPerformed=false
+reviewId,line,category,originalStatus,revision,fromState,toState,action,actor,reason,at
+REVIEW-53,2,PATH_REVIEW,REJECTED,1,OPEN,IN_REVIEW,BEGIN_REVIEW,qa,"Inspect path",2026-12-17T09:00:00Z
+REVIEW-53,2,PATH_REVIEW,REJECTED,2,IN_REVIEW,REVIEWED,COMPLETE_REVIEW,qa,"Record disposition",2026-12-17T10:00:00Z
+REVIEW-53,3,INTEGRITY_REVIEW,MISMATCH,1,OPEN,IN_REVIEW,BEGIN_REVIEW,qa,"Inspect, ""source""",2026-12-17T09:01:00Z
+REVIEW-53,3,INTEGRITY_REVIEW,MISMATCH,2,IN_REVIEW,DEFERRED,DEFER,qa,"Await context",2026-12-17T10:01:00Z
+PASS independent 3 fingerprint-named entries, 2 parent links, 4 audit decisions and CSV reason round-trip
+operator/artifacts/inventory.zip: OK
+operator/artifacts/changed/inventory.zip: OK
+operator/artifacts/good.receipt: OK
+operator/mixed.tsv: OK
+operator/begin.tsv: OK
+operator/finish.tsv: OK
+HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4
+cat: build/day54-audit/workspace-root.txt: No such file or directory

@@ -37759,6 +37759,368 @@ window.ATSJ_DEMO={
     "day": 54,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D055-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Phase acceptance",
+    "path": "career/day-055/01-contract.md",
+    "title": "Define the formal Core Java phase gate",
+    "body": "# ATSJ-055 — Formal Core Java phase acceptance\nClose P01 only after all original M01–M07 criteria have traceable historical evidence and a current successful executable audit. Do not infer acceptance from Day 55 or add redundant production code.\n- Preserve the 365-working-day plan and the original milestone IDs, criteria, question inventory and replay coordinates.\n- Capture a deterministic SHA-256 baseline of the local Java project files; it identifies source/configuration bytes, not an authenticated or reproducible binary.\n- Reject incomplete acceptance evidence and changed baseline inputs without silently accepting them.\n- Record residual risks and owners for M08–M11. P02 may begin with a local accepted baseline, not production readiness.",
+    "te": "Review every original Core Java criterion, require current executable evidence, and retain explicit outstanding risks instead of treating Day 55 as automatic acceptance.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1037,
+    "day": 55,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D055-A02": {
+    "time": "09:20",
+    "app": "Workspace",
+    "domain": "Phase acceptance",
+    "path": "career/day-055/02-criteria.md",
+    "title": "Trace M01–M07 to current executable evidence",
+    "body": "# Criteria trace before formal decision\n| ID | Original scope | Current reference evidence |\n|---|---|---|\n| M01 | Invalid numeric and coordinate metadata, including NaN/infinity | SurveyValidationTest and current audit marker |\n| M02 | Mixed, empty and invalid batches; counts and first-invalid index | SurveyBatchTest and FullSurveyBatchTest |\n| M03 | Controlled immutable accepted-domain construction and accessors | AcceptedSurveyTest and javap visibility |\n| M04 | Typed defaults, varargs, categories and unknown-source rejection | SubmissionTest, BatchSubmissionTest, TypedSubmissionTest |\n| M05 | All local routes, switch correction and inclusive threshold | RoutePolicyTest and RoutingServiceTest |\n| M06 | Packages, visibility and documented build/test boundaries | Make package, exact class-set check, javap |\n| M07 | Collections, equality, interfaces, errors, local I/O and representative edges | Registry, interface, equality, manifest, numeric and operator tests |\nThe Day 54 matrix maps these same criteria to exact test markers. The formal gate checks status, linked files, full phase IDs, current audit rows and current inventory; it does not measure code coverage or replace the underlying assertions.",
+    "te": "Read the original criteria against the existing test and archive evidence to confirm the scope has remained unchanged.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1038,
+    "day": 55,
+    "screen": "Workspace / 02-criteria.md",
+    "questions": []
+  },
+  "D055-A03": {
+    "time": "09:40",
+    "app": "Bash",
+    "domain": "Phase acceptance",
+    "path": "career/day-055/setup/reproduce.sh",
+    "title": "Reproduce clean Core Java package and current milestone audit",
+    "body": "#!/bin/sh\n# Run from career/project; evidence artifacts live under the ignored build directory.\nset -eu\nlog=$(mktemp)\ntrap 'rm -f \"$log\"' EXIT\nsh -e ../day-054/setup/01-clean-package.sh > \"$log\" 2>&1\nmkdir -p build/day55-gate\ncp \"$log\" build/day55-gate/build.log\nsh -e ../day-054/setup/02-archive-visibility.sh > build/day55-gate/archive.log 2>&1\nsh -e ../day-054/setup/03-milestone-audit.sh > build/day55-gate/milestones.log\ncat build/day55-gate/milestones.log\ngrep 'Exact production class set:' build/day55-gate/archive.log",
+    "te": "The current package reproduces 50 test mains, 1,646 assertions and the exact production archive. The existing acceptance audit reports all seven milestone markers.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-055/setup/reproduce.sh\nM01 ACCEPTED | count/bytes/coordinate boundaries, NaN and infinity\nM02 ACCEPTED | mixed counts, first-invalid index, null and empty handling\nM03 ACCEPTED | controlled construction, immutable fields, accessors and rejected raw records\nM04 ACCEPTED | defaults, varargs and typed categories with unknown source rejection\nM05 ACCEPTED | all routing categories, corrected statement parity and inclusive threshold\nM06 ACCEPTED | source/test build, public facade, internal visibility and production-only JAR\nM07 ACCEPTED | collections, interfaces, equality, exceptions/file input, boundaries and integrated operator\nExecuted test mains=50; assertion-reporting mains=49; Java assertions=1646\nCore acceptance evidence: 7/7; no line or branch coverage percentage measured\nExact production class set: 190\nExit code: 0",
+    "verified": true,
+    "step": 1039,
+    "day": 55,
+    "screen": "Bash / reproduce.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-055/setup/reproduce.sh",
+        "output": "M01 ACCEPTED | count/bytes/coordinate boundaries, NaN and infinity\nM02 ACCEPTED | mixed counts, first-invalid index, null and empty handling\nM03 ACCEPTED | controlled construction, immutable fields, accessors and rejected raw records\nM04 ACCEPTED | defaults, varargs and typed categories with unknown source rejection\nM05 ACCEPTED | all routing categories, corrected statement parity and inclusive threshold\nM06 ACCEPTED | source/test build, public facade, internal visibility and production-only JAR\nM07 ACCEPTED | collections, interfaces, equality, exceptions/file input, boundaries and integrated operator\nExecuted test mains=50; assertion-reporting mains=49; Java assertions=1646\nCore acceptance evidence: 7/7; no line or branch coverage percentage measured\nExact production class set: 190",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A04": {
+    "time": "10:20",
+    "app": "Bash",
+    "domain": "Handover diagnostics",
+    "path": "career/day-055/setup/reproduce-old.sh",
+    "title": "Reproduce caller-directory regression in historical handover script",
+    "body": "#!/bin/sh\n# Run from career/project; show the historical script's actual failure without overwriting files.\nset -u\nsh -e ../day-054/setup/05-external-workspaces.sh > build/day55-gate/old-run.log 2>&1\nstatus=$?\ntail -n 2 build/day55-gate/old-run.log\nexit \"$status\"",
+    "te": "The historical script exits 1 after the first acceptance: its cd changes the caller directory, so the second relative workspace-root lookup fails.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-055/setup/reproduce-old.sh\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\ncat: build/day54-audit/workspace-root.txt: No such file or directory\nExit code: 1",
+    "verified": true,
+    "step": 1040,
+    "day": 55,
+    "screen": "Bash / reproduce-old.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-055/setup/reproduce-old.sh",
+        "output": "HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\ncat: build/day54-audit/workspace-root.txt: No such file or directory",
+        "exit": 1,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A05": {
+    "time": "10:40",
+    "app": "Workspace",
+    "domain": "Handover diagnostics",
+    "path": "career/day-055/setup/reproduce-operator.sh",
+    "title": "Isolate operator directory changes with subshells",
+    "body": "#!/bin/sh\n# Run from career/project. Isolate caller directory changes and keep each output.\nset -eu\nproject=$(pwd)\nwork=$(mktemp -d \"${TMPDIR:-/tmp}/atsj-day55.XXXXXX\")\nmkdir \"$work/workspace A\" \"$work/workspace B\"\nfor name in A B; do\n    (cd /tmp && sh \"$project/../day-054/setup/run-operator-acceptance.sh\" \\\n        \"$project/build/dist/atsj-manifest.jar\" \"$work/workspace $name\") \\\n        > \"build/day55-gate/operator-$name.log\" 2>&1\n    grep '^HANDOVER_ACCEPTED ' \"build/day55-gate/operator-$name.log\"\ndone",
+    "te": "Each parenthesized command owns its directory change and leaves the caller in career/project. Independent workspaces and retained outputs prevent false repeatability.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1041,
+    "day": 55,
+    "screen": "Workspace / reproduce-operator.sh",
+    "questions": []
+  },
+  "D055-A06": {
+    "time": "11:10",
+    "app": "Bash",
+    "domain": "Handover diagnostics",
+    "path": "career/day-055/setup/reproduce-operator.sh",
+    "title": "Verify both isolated operator runs and output parity",
+    "body": "diff -r \"$work/workspace A/operator/entries\" \"$work/workspace B/operator/entries\"\ncmp \"$work/workspace A/operator/audit.csv\" \"$work/workspace B/operator/audit.csv\"\necho 'PASS: isolated operator entries and audit CSV identical'",
+    "te": "Both independent operator acceptances complete and the lineage entries and audit CSV match byte-for-byte, closing the directory regression.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-055/setup/reproduce-operator.sh\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nPASS: isolated operator entries and audit CSV identical\nExit code: 0",
+    "verified": true,
+    "step": 1042,
+    "day": 55,
+    "screen": "Bash / reproduce-operator.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-055/setup/reproduce-operator.sh",
+        "output": "HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nPASS: isolated operator entries and audit CSV identical",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A07": {
+    "time": "11:40",
+    "app": "Workspace",
+    "domain": "Phase acceptance",
+    "path": "career/day-055/setup/phase-gate.py",
+    "title": "Implement phase membership, prerequisite and evidence checks",
+    "body": "\"\"\"Formal P01 reference acceptance and deterministic source baseline; no learner rating.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport re\nimport sys\n\ndef require(condition, message):\n    if not condition:\n        raise ValueError(message)\n\ndef read_json(path):\n    return json.loads(path.read_text(encoding=\"utf-8\"))\n\ndef inventory(project):\n    files = sorted(p for p in project.rglob(\"*\") if p.is_file()\n                   and \"build\" not in p.relative_to(project).parts\n                   and \".git\" not in p.relative_to(project).parts)\n    require(bool(files), \"empty project inventory\")\n    return {p.relative_to(project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()\n            for p in files}\n\ndef decide(root, plan, audit):\n    phases = plan[\"phases\"]\n    require(plan[\"targetDays\"] == 365 and len(phases) == 13, \"roadmap scope changed\")\n    all_ids = [m[\"id\"] for p in phases for m in p[\"milestones\"]]\n    require(all_ids == [f\"M{i:02}\" for i in range(1, 56)], \"milestone inventory changed\")\n    core, advanced = phases[:2]\n    require((core[\"id\"], core[\"start\"], core[\"end\"]) == (\"P01\", 1, 55), \"P01 range changed\")\n    require(advanced[\"id\"] == \"P02\" and advanced[\"start\"] == 56\n            and \"P01\" in advanced[\"requires\"], \"P02 prerequisite changed\")\n    require([m[\"id\"] for m in core[\"milestones\"]] == all_ids[:7], \"P01 membership changed\")\n    accepted = re.findall(r\"^(M\\d\\d) ACCEPTED\\b\", audit, re.M)\n    require(accepted == all_ids[:7], \"current evidence is incomplete or out of order\")\n    for milestone in core[\"milestones\"]:\n        mid = milestone[\"id\"]\n        require(milestone[\"status\"] == \"verified\" and milestone[\"criteria\"].strip(), f\"{mid} not verified\")\n        links = milestone[\"evidence\"]\n        require(any(e[\"day\"] < 54 for e in links) and any(e[\"day\"] == 54 for e in links),\n                f\"{mid} missing historical/current trace\")\n        require(all((root / e[\"path\"]).is_file() for e in links), f\"{mid} missing linked file\")\n    require([m[\"id\"] for m in advanced[\"milestones\"]] == all_ids[7:11], \"P02 membership changed\")\n    require(all(m[\"status\"] == \"planned\" for m in advanced[\"milestones\"]), \"P02 status advanced prematurely\")\n    require(\"Executed test mains=50; assertion-reporting mains=49; Java assertions=1646\" in audit,\n            \"current test inventory differs; review rather than silently accept\")\n    require(\"PASS: isolated operator entries and audit CSV identical\" in audit,\n            \"isolated operator evidence missing\")",
+    "te": "Verify the exact 13 phases and 55 milestone IDs, P01 scope, original evidence links, fresh audit markers and P02 pending status.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1043,
+    "day": 55,
+    "screen": "Workspace / phase-gate.py",
+    "questions": []
+  },
+  "D055-A08": {
+    "time": "12:10",
+    "app": "Workspace",
+    "domain": "Phase baseline",
+    "path": "career/day-055/setup/phase-gate.py",
+    "title": "Record and compare deterministic source baseline",
+    "body": "def main():\n    root, plan_path, audit_path, baseline_path = map(Path, sys.argv[1:5])\n    mode = sys.argv[5]\n    try:\n        decide(root, read_json(plan_path), audit_path.read_text(encoding=\"utf-8\"))\n        actual = inventory(root / \"career/project\")\n        if mode == \"record\":\n            with baseline_path.open(\"x\", encoding=\"utf-8\") as out:\n                json.dump(actual, out, indent=2, sort_keys=True)\n                out.write(\"\\n\")\n        elif mode == \"verify\":\n            expected = read_json(baseline_path)\n            changed = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))\n            require(not changed, \"baseline mismatch: \" + \", \".join(changed))\n        else:\n            raise ValueError(\"unknown mode\")\n        print(\"P01 ACCEPTED: M01-M07; historical and current evidence paths present\")\n        print(\"P02 READY TO START: M08-M11 remain planned; no acceptance claimed\")\n        print(f\"BASELINE {mode.upper()}: {len(actual)} project files, SHA-256 content identity\")\n        print(\"PHASE GATE ACCEPTED: local reference only; learner assessment pending\")\n    except (ValueError, OSError, KeyError) as error:\n        print(f\"PHASE GATE BLOCKED: {error}\", file=sys.stderr)\n        return 1\n    return 0\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())",
+    "te": "Enumerate project files excluding generated build outputs, hash their bytes, and compare exact path sets and digests. Exclusive creation avoids replacing an accepted baseline.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1044,
+    "day": 55,
+    "screen": "Workspace / phase-gate.py",
+    "questions": []
+  },
+  "D055-A09": {
+    "time": "13:00",
+    "app": "Bash",
+    "domain": "Handover diagnostics",
+    "path": "career/day-055/06-missing-summary.md",
+    "title": "Reproduce missing operator summary at phase gate",
+    "body": "# BUG-055-B — Acceptance runner did not retain its summary\nThe corrected operator runner returned exit 0 and printed both acceptance results and the byte-parity marker. The phase gate then failed because its input, build/day55-gate/operator-summary.log, had never been published.\nKeep the upstream runner's exit status and write its stdout to the exact path consumed by run-gate.sh. Replay the genuine phase gate only after both required evidence artifacts exist. Avoid synthesizing a PASS marker.",
+    "te": "The operator runner succeeded, but the gate exits 1 because the caller did not retain its standard output at the expected summary path.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e career/day-055/setup/run-gate.sh\ncat: career/project/build/day55-gate/operator-summary.log: No such file or directory\nExit code: 1",
+    "verified": true,
+    "step": 1045,
+    "day": 55,
+    "screen": "Bash / 06-missing-summary.md",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e career/day-055/setup/run-gate.sh",
+        "output": "cat: career/project/build/day55-gate/operator-summary.log: No such file or directory",
+        "exit": 1,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A10": {
+    "time": "13:30",
+    "app": "Bash",
+    "domain": "Handover diagnostics",
+    "path": "career/day-055/setup/retain-operator-evidence.sh",
+    "title": "Retain corrected operator evidence at the gate boundary",
+    "body": "#!/bin/sh\n# Run from career/project: the gate consumes the verified summary, not just stdout.\nset -eu\nsh -e ../day-055/setup/reproduce-operator.sh > build/day55-gate/operator-summary.log\ncat build/day55-gate/operator-summary.log",
+    "te": "The corrected wrapper preserves the successful operator output and writes the actual parity marker to the exact input consumed by the phase gate.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e ../day-055/setup/retain-operator-evidence.sh\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nPASS: isolated operator entries and audit CSV identical\nExit code: 0",
+    "verified": true,
+    "step": 1046,
+    "day": 55,
+    "screen": "Bash / retain-operator-evidence.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e ../day-055/setup/retain-operator-evidence.sh",
+        "output": "HANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nHANDOVER_ACCEPTED root=dc9fa60b86f24adec164005aec0a8f755eae86b187cc2e1ec1b3b504769bbeb7 tip=b1a5447ba499d36a83d111c8b8d6afc9bc1b96c4f8f4336c8b44180b25c61f97 entries=3 auditRows=4\nPASS: isolated operator entries and audit CSV identical",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A11": {
+    "time": "14:00",
+    "app": "Bash",
+    "domain": "Phase acceptance",
+    "path": "career/day-055/setup/run-gate.sh",
+    "title": "Execute formal phase acceptance against live evidence",
+    "body": "#!/bin/sh\n# Run from repository root, after the current build and corrected operator runs.\nset -eu\ncat career/project/build/day55-gate/milestones.log career/project/build/day55-gate/operator-summary.log > career/project/build/day55-gate/phase-evidence.log\npython3 career/day-055/setup/phase-gate.py . roadmap/plan.json career/project/build/day55-gate/phase-evidence.log career/day-055/BASELINE.json verify",
+    "te": "The gate verifies M01–M07 and rejects premature M08–M11 completion. The retained baseline matches 286 project files, so local P01 acceptance is justified.",
+    "qs": [
+      [
+        892,
+        "Revision — regression reruns the existing suite and selected milestone markers; the isolated packaged CLI acceptance verifies a controlled end-to-end flow. The phase decision also needs complete criteria, source identity and explicit residual risks."
+      ]
+    ],
+    "result": "[Verified reference]\nsh -e career/day-055/setup/run-gate.sh\nP01 ACCEPTED: M01-M07; historical and current evidence paths present\nP02 READY TO START: M08-M11 remain planned; no acceptance claimed\nBASELINE VERIFY: 286 project files, SHA-256 content identity\nPHASE GATE ACCEPTED: local reference only; learner assessment pending\nExit code: 0",
+    "verified": true,
+    "step": 1047,
+    "day": 55,
+    "screen": "Bash / run-gate.sh",
+    "questions": [
+      {
+        "id": 892,
+        "code": "Q0892",
+        "question": "Are you aware of other testing approaches such as End-to-End Testing and Regression Testing?",
+        "answer": "Revision — regression reruns the existing suite and selected milestone markers; the isolated packaged CLI acceptance verifies a controlled end-to-end flow. The phase decision also needs complete criteria, source identity and explicit residual risks.",
+        "day": 55,
+        "step": 1047,
+        "action": "D055-A11",
+        "status": "revision",
+        "evidence": "career/day-055/VERIFICATION.md"
+      }
+    ],
+    "responses": [
+      {
+        "command": "sh -e career/day-055/setup/run-gate.sh",
+        "output": "P01 ACCEPTED: M01-M07; historical and current evidence paths present\nP02 READY TO START: M08-M11 remain planned; no acceptance claimed\nBASELINE VERIFY: 286 project files, SHA-256 content identity\nPHASE GATE ACCEPTED: local reference only; learner assessment pending",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A12": {
+    "time": "14:30",
+    "app": "Bash",
+    "domain": "Phase baseline",
+    "path": "career/day-055/setup/record-baseline.sh",
+    "title": "Independently re-record and compare accepted source baseline",
+    "body": "#!/bin/sh\n# Run from repository root. Record a fresh baseline without replacing the committed one.\nset -eu\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\npython3 career/day-055/setup/phase-gate.py . roadmap/plan.json career/project/build/day55-gate/phase-evidence.log \"$work/baseline.json\" record\ncmp \"$work/baseline.json\" career/day-055/BASELINE.json\necho 'PASS: independently recorded baseline matches committed source identity'",
+    "te": "Record in a disposable directory with exclusive creation, then compare the manifest bytes against the accepted version without overwriting it.",
+    "qs": [],
+    "result": "[Verified reference]\nsh -e career/day-055/setup/record-baseline.sh\nP01 ACCEPTED: M01-M07; historical and current evidence paths present\nP02 READY TO START: M08-M11 remain planned; no acceptance claimed\nBASELINE RECORD: 286 project files, SHA-256 content identity\nPHASE GATE ACCEPTED: local reference only; learner assessment pending\nPASS: independently recorded baseline matches committed source identity\nExit code: 0",
+    "verified": true,
+    "step": 1048,
+    "day": 55,
+    "screen": "Bash / record-baseline.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh -e career/day-055/setup/record-baseline.sh",
+        "output": "P01 ACCEPTED: M01-M07; historical and current evidence paths present\nP02 READY TO START: M08-M11 remain planned; no acceptance claimed\nBASELINE RECORD: 286 project files, SHA-256 content identity\nPHASE GATE ACCEPTED: local reference only; learner assessment pending\nPASS: independently recorded baseline matches committed source identity",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A13": {
+    "time": "15:00",
+    "app": "Bash",
+    "domain": "Phase baseline",
+    "path": "career/day-055/setup/probe-gate.py",
+    "title": "Prove incomplete milestone and changed baseline are rejected",
+    "body": "\"\"\"Negative fixtures are disposable copies, not mutations to the accepted project.\"\"\"\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\nroot = Path.cwd()\ngate = root / \"career/day-055/setup/phase-gate.py\"\nplan = root / \"roadmap/plan.json\"\naudit = root / \"career/project/build/day55-gate/phase-evidence.log\"\nbaseline = root / \"career/day-055/BASELINE.json\"\nwith tempfile.TemporaryDirectory(prefix=\"atsj-gate-\") as temp:\n    temp = Path(temp)\n    changed = json.loads(plan.read_text())\n    changed[\"phases\"][0][\"milestones\"][-1][\"status\"] = \"planned\"\n    bad_plan = temp / \"plan.json\"\n    bad_plan.write_text(json.dumps(changed))\n    output = temp / \"must-not-exist.json\"\n    result = subprocess.run([sys.executable, str(gate), str(root), str(bad_plan),\n                             str(audit), str(output), \"record\"], capture_output=True, text=True)\n    print(result.stderr.strip())\n    print(f\"gate exit={result.returncode}; baseline created={output.exists()}\")\n    assert result.returncode == 1 and not output.exists()\n    changed = json.loads(baseline.read_text())\n    changed[\"Makefile\"] = \"0\" * 64\n    bad_baseline = temp / \"baseline.json\"\n    bad_baseline.write_text(json.dumps(changed))\n    result = subprocess.run([sys.executable, str(gate), str(root), str(plan),\n                             str(audit), str(bad_baseline), \"verify\"], capture_output=True, text=True)\n    print(result.stderr.strip())\n    print(f\"gate exit={result.returncode}\")\n    assert result.returncode == 1 and \"baseline mismatch: Makefile\" in result.stderr\nprint(\"PASS: both negative fixtures rejected; original plan and baseline unchanged\")",
+    "te": "Disposable negative fixtures block M07 approval and a changed Makefile digest; the original plan and accepted baseline remain unchanged.",
+    "qs": [],
+    "result": "[Verified reference]\npython3 career/day-055/setup/probe-gate.py\nPHASE GATE BLOCKED: M07 not verified\ngate exit=1; baseline created=False\nPHASE GATE BLOCKED: baseline mismatch: Makefile\ngate exit=1\nPASS: both negative fixtures rejected; original plan and baseline unchanged\nExit code: 0",
+    "verified": true,
+    "step": 1049,
+    "day": 55,
+    "screen": "Bash / probe-gate.py",
+    "questions": [],
+    "responses": [
+      {
+        "command": "python3 career/day-055/setup/probe-gate.py",
+        "output": "PHASE GATE BLOCKED: M07 not verified\ngate exit=1; baseline created=False\nPHASE GATE BLOCKED: baseline mismatch: Makefile\ngate exit=1\nPASS: both negative fixtures rejected; original plan and baseline unchanged",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 / Python 3 / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D055-A14": {
+    "time": "15:30",
+    "app": "Workspace",
+    "domain": "Phase handover",
+    "path": "career/day-055/03-risk-register.md",
+    "title": "Assign residual risks and Advanced Java prerequisites",
+    "body": "# Residual risks and next-phase prerequisites\n| Risk or outstanding scope | Decision / follow-up |\n|---|---|\n| No line/branch coverage measured | M11: dependency-managed tests and static checks; select and report instrumented coverage separately if needed. |\n| Local in-memory registry, no database atomic updates | M08: codify stable IDs, independent ordering and duplicate/update contracts. Persistence remains P04. |\n| Manual wiring, local CLI composition and test doubles | M09: separate domain and infrastructure contracts; exercise alternative adapters. |\n| Sequential local file work, no bounded parallel execution | M10: explicit resource ownership, bounded concurrency, cancellation/error behavior and repeatability. |\n| Local Make/JDK build; no dependency-managed quality gate | M11: establish repeatable dependency-managed build and automated checks. |\n| No native Windows/IDE, HTTP/browser, external authentication or production validation | Later scoped verification; do not infer these from the local CLI. |\n| Learner completion not assessed | Independent reproduction and explanation required; no automatic ratings. |\nThe reference gate may accept P01 with these explicitly outside-scope items carried forward. None of M08–M11 is verified by this decision.",
+    "te": "Record the separate M08–M11 work, unverified production and browser concerns, and independent learner assessment. Do not mark future criteria accepted.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1050,
+    "day": 55,
+    "screen": "Workspace / 03-risk-register.md",
+    "questions": []
+  },
+  "D055-A15": {
+    "time": "16:00",
+    "app": "Workspace",
+    "domain": "Phase handover",
+    "path": "career/day-055/04-practice.md",
+    "title": "Practice an independent acceptance decision",
+    "body": "# Independent practice — phase gate\n1. Reproduce the existing local package and current milestone audit. Explain how a test assertion differs from an acceptance criterion.\n2. In a disposable copy of the roadmap, change M07 to planned. Predict the gate's exit code and verify that no baseline is written.\n3. Verify the committed source baseline. In a disposable copy of the baseline, change a digest; predict which file will be listed and explain why the gate is blocked.\n4. Explain why SHA-256 content identity is not an authorization decision or a binary reproducibility claim.\n5. Pick one M08–M11 risk, explain its prerequisite, and describe an executable acceptance test. Do not mark your skill mastered unless personally demonstrated.",
+    "te": "Reproduce the acceptance gate and explain assertions versus criteria, evidence identity versus authority, and the consequences of a failed prerequisite.",
+    "qs": [
+      [
+        918,
+        "Revision — 1,646 assertions and 7/7 Core Java milestone evidence checks are not line or branch coverage. Instrumentation with a defined scope and denominator is required; M11 will introduce dependency-managed quality tooling."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1051,
+    "day": 55,
+    "screen": "Workspace / 04-practice.md",
+    "questions": [
+      {
+        "id": 918,
+        "code": "Q0918",
+        "question": "What is the test coverage in your project?",
+        "answer": "Revision — 1,646 assertions and 7/7 Core Java milestone evidence checks are not line or branch coverage. Instrumentation with a defined scope and denominator is required; M11 will introduce dependency-managed quality tooling.",
+        "day": 55,
+        "step": 1051,
+        "action": "D055-A15",
+        "status": "revision",
+        "evidence": "career/day-055/VERIFICATION.md"
+      }
+    ]
+  },
+  "D055-A16": {
+    "time": "16:30",
+    "app": "Workspace",
+    "domain": "Phase handover",
+    "path": "career/day-055/05-handover.md",
+    "title": "Accept local Core Java phase and hand off Day 56",
+    "body": "# Day 55 formal handover\nP01 is accepted for the local tested reference only when the current executable gate accepts all seven original criteria and verifies the source baseline. Outstanding risks are explicitly recorded; independent learning, production readiness, HTTP/browser, native Windows and coverage percentage are not assessed here.\nDay 56 — begin Advanced Java and software design with M08: review the current stable-ID registry contract, establish independently testable register/find/update behavior and deterministic ordering, then plan the M09 adapter boundary. Do not duplicate the prior registry implementation or mark the milestone accepted until its complete criteria are demonstrated.\nThe provisional 365-day schedule and all 55 milestones are retained. P02 starts on Day 56; M08–M11 remain planned.",
+    "te": "P01 is accepted for the tested local reference; Day 56 begins M08 stable-ID registry contracts and deterministic behavior under the unchanged 365-day plan.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1052,
+    "day": 55,
+    "screen": "Workspace / 05-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.
