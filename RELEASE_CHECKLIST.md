@@ -67,3 +67,12 @@ For project-first days (025 onward), defer the first two detailed mentor-only ch
 
 - [ ] Preserve audited detailed Telugu-English notes for Days 001–024. From Day 025, inspect each brief English mentor note for step-specific purpose and concrete behavior; defer detailed Telugu teaching until the separate upgrade. Verify `mentorMode` and `mentorUpgrade` metadata and synchronized brief-English day list. Preserve actual outputs in the terminal/evidence.
 - [ ] `node tests/mentor-language.cjs` passes for every published action; primary and demo mentor copies agree. The existing mentor-syntax test also runs this screen. A passing ratio screen does not replace editorial judgment.
+
+## Accelerated curriculum gate (Day 052 onward)
+
+- [ ] Read the actual main branch, latest published day, next assignment and 365-day roadmap; continue from the next unpublished day and preserve historical replay links.
+- [ ] Select feature-oriented work linked to outstanding milestones and prerequisites; distinguish new competencies from reinforcement. Avoid isolated or repetitive daily tasks that do not advance the product.
+- [ ] Combine related work into an efficient day without cutting substantive steps, interview coverage, independent practice, real command outputs, defect handling, regression testing or existing UI quality gates.
+- [ ] Confirm the original 2,308-question inventory and all 13 phases and 55 milestone criteria, dependencies, IDs and historical evidence remain intact. No manufactured quotas or automatic mastery/verification.
+- [ ] At each phase transition, audit every relevant acceptance criterion against actual evidence; record missing prerequisites and a corrective plan. If schedule compression would remove learning or verification, document and adjust future estimates instead of omitting work.
+- [ ] Update the actual published-day registry, trackers, competency evidence, roadmap and versioned data consistently; report curriculum progression separately from technical acceptance and learner assessment.
