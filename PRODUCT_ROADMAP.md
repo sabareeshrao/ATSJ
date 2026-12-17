@@ -135,3 +135,5 @@ Compress calendar allocation, not acceptance criteria: integrate related changes
 [Day 62 acceptance](career/day-062/05-acceptance.md) reinforces M08–M11: versioned snapshots, conditional batch publication, compatible optional application port, full strict regression and reproducible hosted build. No additional milestone is claimed.
 
 [Day 63 acceptance](career/day-063/05-acceptance.md) reinforces M08–M11: explicit conditional bounded parallel manifest intake, shared preparation with caller-only publication, preserved validation/cancellation and reproducible strict build. No additional milestone is claimed.
+
+[Day 64 acceptance](career/day-064/05-acceptance.md) reinforces M08–M11: structured intake receipts, physical-line diagnostics, explicit write uncertainty, original API compatibility and reproducible strict build. No additional milestone is claimed.

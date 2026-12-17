@@ -769,5 +769,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 64,
+    "title": "Structured manifest intake receipts and failure classification",
+    "start": 1229,
+    "end": 1257,
+    "actions": 29,
+    "questions": 7,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

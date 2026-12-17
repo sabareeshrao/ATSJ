@@ -272,5 +272,14 @@
       1085
     ],
     "reason": "Equivalent optimistic/pessimistic locking questions share the demonstrated explanation while original IDs and wording remain searchable."
+  },
+  {
+    "canonical": 288,
+    "ids": [
+      288,
+      290,
+      291
+    ],
+    "reason": "Equivalent project exception-handling prompts share the demonstrated explanation while original IDs and wording remain searchable."
   }
 ]

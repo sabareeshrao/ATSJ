@@ -1,0 +1,79 @@
+[
+  {
+    "id": 259,
+    "code": "Q0259",
+    "question": "Is it good practice to use exceptions for control flow?",
+    "answer": "Use ordinary control flow or typed results for expected business alternatives, not exceptions to drive routine decisions. A stale version or duplicate ID is an expected outcome represented by a record. Exceptional I/O, worker or uncertain write failures carry their original causes; interruption propagates. The distinction keeps both normal decisions and failure effects explicit.",
+    "day": 64,
+    "step": 1238,
+    "action": "D064-A10",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  },
+  {
+    "id": 257,
+    "code": "Q0257",
+    "question": "How would you handle a scenario where a method throws multiple types of exception?",
+    "answer": "Handle failures according to the recovery and semantic contract, rather than catching Exception indiscriminately. Here file input and malformed encoding become FileRejected, other I/O becomes ReadFailure, ExecutionException becomes WorkerFailure, and WriteFailure means unknown publication. Leave InterruptedException and unchecked programming faults to propagate. Put the more specific IOException subtype before the broader IOException catch.",
+    "day": 64,
+    "step": 1239,
+    "action": "D064-A11",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  },
+  {
+    "id": 267,
+    "code": "Q0267",
+    "question": "How would you handle multiple Exceptions in a single catch block?",
+    "answer": "Multi-catch uses a vertical bar, for example catch (SurveyInputException | CharacterCodingException invalid). The alternatives must not be in a subtype relationship, and the implicitly final parameter can be used through their common type. Both signal file-level invalid input here. Catch CharacterCodingException before the later broader IOException handler; do not combine a subclass and superclass in the same multi-catch.",
+    "day": 64,
+    "step": 1239,
+    "action": "D064-A11",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  },
+  {
+    "id": 276,
+    "code": "Q0276",
+    "question": "Have you handled Exceptions occurring in Asynchronous Methods?",
+    "answer": "In the ATSJ reference project submitted Callable tasks are observed through Future.get. Unexpected task failure appears as ExecutionException with the original cause; the receipt facade retains it as WorkerFailure, not a fabricated invalid row. Pending work is cancelled and awaited before any write; caller interruption propagates rather than becoming an ordinary result. This is tested project work, not real employment experience.",
+    "day": 64,
+    "step": 1244,
+    "action": "D064-A16",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  },
+  {
+    "id": 288,
+    "code": "Q0288",
+    "question": "How do you handle exceptions in your project?",
+    "answer": "For the ATSJ reference project, expected row and business failures, stale tokens and empty outcomes have explicit typed results. Checked file and worker failures retain causes; an uncertain write exception cannot establish rollback, so publication and committed counts are UNKNOWN and there is no automatic retry. InterruptedException and programming faults propagate. The operator diagnostic uses stable codes and excludes exception messages or paths; trusted diagnostics retain causes. Tests include a real commit followed by lost acknowledgement. This describes project work, not employment experience.",
+    "day": 64,
+    "step": 1245,
+    "action": "D064-A17",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  },
+  {
+    "id": 290,
+    "code": "Q0290",
+    "question": "What were your basic approaches to error handling and what were the basic things that you were doing in error handling?",
+    "answer": "For the ATSJ reference project, expected row and business failures, stale tokens and empty outcomes have explicit typed results. Checked file and worker failures retain causes; an uncertain write exception cannot establish rollback, so publication and committed counts are UNKNOWN and there is no automatic retry. InterruptedException and programming faults propagate. The operator diagnostic uses stable codes and excludes exception messages or paths; trusted diagnostics retain causes. Tests include a real commit followed by lost acknowledgement. This describes project work, not employment experience.",
+    "day": 64,
+    "step": 1245,
+    "action": "D064-A17",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  },
+  {
+    "id": 291,
+    "code": "Q0291",
+    "question": "Can you tell me how you guys are maintaining or handling exceptions?",
+    "answer": "For the ATSJ reference project, expected row and business failures, stale tokens and empty outcomes have explicit typed results. Checked file and worker failures retain causes; an uncertain write exception cannot establish rollback, so publication and committed counts are UNKNOWN and there is no automatic retry. InterruptedException and programming faults propagate. The operator diagnostic uses stable codes and excludes exception messages or paths; trusted diagnostics retain causes. Tests include a real commit followed by lost acknowledgement. This describes project work, not employment experience.",
+    "day": 64,
+    "step": 1245,
+    "action": "D064-A17",
+    "status": "introduced",
+    "evidence": "career/day-064/VERIFICATION.md"
+  }
+]

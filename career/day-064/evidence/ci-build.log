@@ -1,0 +1,65 @@
+2026-12-17T21:39:45.1806622Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:39:45.1808640Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:39:45.6918838Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:39:45.6920045Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:39:45.6968453Z Toolchain accepted: full JDK 21 and Maven 3.9.9
+2026-12-17T21:39:45.9551775Z Packaged regression registry parity: 49 entry points
+2026-12-17T21:39:45.9599473Z Historical Make entry points: 8
+2026-12-17T21:39:45.9639981Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'
+2026-12-17T21:39:45.9769902Z Compiling 129 packaged production sources
+2026-12-17T21:39:49.0279763Z Compiling 49 packaged test sources
+2026-12-17T21:39:51.3733234Z Compiling 45 historical sources
+2026-12-17T21:39:55.9488682Z PASS Malformed UTF-8 rejected
+2026-12-17T21:39:56.1916343Z PASS Malformed UTF-8 rejected (UTF8)
+2026-12-17T21:39:58.5199501Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN version=UNKNOWN
+2026-12-17T21:39:58.5318771Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0
+2026-12-17T21:39:58.5406676Z PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1
+2026-12-17T21:39:58.5415991Z PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=3 version=UNKNOWN
+2026-12-17T21:39:58.5487044Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id="SUR-A" version=2
+2026-12-17T21:39:58.5555661Z PASS exact receipt: status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=1 actualVersion=2 action=REFRESH_AND_DECIDE
+2026-12-17T21:39:58.5594545Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=3 version=2
+2026-12-17T21:39:58.5611738Z PASS malformed UTF-8 classified as input rather than read outage
+2026-12-17T21:39:58.5652333Z PASS conditional write exception identity retained
+2026-12-17T21:39:58.5653257Z PASS uncertain acknowledgement makes counts absent, not zero
+2026-12-17T21:39:58.5653980Z PASS real committed row survives lost acknowledgement, no retry
+2026-12-17T21:39:58.5655038Z PASS exact receipt: status=WRITE_UNCERTAIN publication=UNKNOWN committedInserts=UNKNOWN registryTotal=UNKNOWN action=RECONCILE_BEFORE_RETRY
+2026-12-17T21:39:58.5666852Z PASS before-commit exception also unknown to caller
+2026-12-17T21:39:58.5690011Z PASS caller interruption propagates, worker terminates, no publication
+2026-12-17T21:39:58.5711839Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+2026-12-17T21:39:58.5713345Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+2026-12-17T21:39:58.5716502Z PASS control and separator escaping prevents extra log lines
+2026-12-17T21:39:58.5734063Z 52 checks passed
+2026-12-17T21:39:58.9086384Z All configured test entry points completed successfully.
+2026-12-17T21:39:59.1265328Z Packaged build/dist/atsj-manifest.jar
+2026-12-17T21:39:59.1299753Z ##[group]Run mvn -B -ntp -C clean verify
+2026-12-17T21:40:00.4749560Z [INFO] Compiling 129 source files with javac [debug release 21] to target/classes
+2026-12-17T21:40:02.2896542Z [INFO] Compiling 51 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:40:04.4523677Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:40:05.1498093Z PASS Malformed UTF-8 rejected
+2026-12-17T21:40:05.2554603Z PASS Malformed UTF-8 rejected (UTF8)
+2026-12-17T21:40:06.2568965Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN version=UNKNOWN
+2026-12-17T21:40:06.2570397Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0
+2026-12-17T21:40:06.2571702Z PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1
+2026-12-17T21:40:06.3568444Z PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=3 version=UNKNOWN
+2026-12-17T21:40:06.3570192Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id="SUR-A" version=2
+2026-12-17T21:40:06.3572053Z PASS exact receipt: status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=1 actualVersion=2 action=REFRESH_AND_DECIDE
+2026-12-17T21:40:06.3574574Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=3 version=2
+2026-12-17T21:40:06.3576032Z PASS malformed UTF-8 classified as input rather than read outage
+2026-12-17T21:40:06.4149253Z PASS conditional write exception identity retained
+2026-12-17T21:40:06.4151547Z PASS uncertain acknowledgement makes counts absent, not zero
+2026-12-17T21:40:06.4152647Z PASS real committed row survives lost acknowledgement, no retry
+2026-12-17T21:40:06.4155505Z PASS exact receipt: status=WRITE_UNCERTAIN publication=UNKNOWN committedInserts=UNKNOWN registryTotal=UNKNOWN action=RECONCILE_BEFORE_RETRY
+2026-12-17T21:40:06.4158563Z PASS before-commit exception also unknown to caller
+2026-12-17T21:40:06.4159377Z PASS caller interruption propagates, worker terminates, no publication
+2026-12-17T21:40:06.4161019Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+2026-12-17T21:40:06.4163086Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+2026-12-17T21:40:06.4164647Z PASS control and separator escaping prevents extra log lines
+2026-12-17T21:40:06.4170965Z 52 checks passed
+2026-12-17T21:40:06.4315614Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.983 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:40:06.4630442Z [INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:40:06.8668412Z [INFO] BUILD SUCCESS
+2026-12-17T21:40:06.9405899Z Exact Maven production class set: 247
+2026-12-17T21:40:06.9406446Z Only expected Maven metadata; no JUnit, test, historical or fixture payload
+2026-12-17T21:40:06.9406983Z Executable manifest Main-Class verified
+2026-12-17T21:40:07.0113008Z Attempted=11 Accepted=4 Rejected=7
+2026-12-17T21:40:07.0161274Z Registry size=4 Total images=37

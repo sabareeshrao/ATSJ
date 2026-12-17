@@ -1,0 +1,6 @@
+Focused strict compilation: exit 0
+Actual adapter result before lost acknowledgement: Applied[inserted=1, replaced=0, total=1]
+Unsafe consumer caught ACK_LOST; reports rejection
+Reported committed=0; actual registry size=1
+Exception in thread "main" java.lang.AssertionError: FALSE_REJECTION: missing acknowledgement is not proof of rollback
+	at com.atsj.survey.service.FalseRejectionProbe.main(FalseRejectionProbe.java:30)

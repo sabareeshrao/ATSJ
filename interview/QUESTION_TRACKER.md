@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 331 introduced, 1977 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 338 introduced, 1970 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -652,3 +652,14 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0031 — What is the purpose of the instanceof Operator? [Step 1209](https://sabareeshrao.github.io/ATSJ/#step=1209&rv=5).
 - Q0720 — Can you tell me about Thread Pool? Why do we use it, and have you used Thread Pool concepts in any personal or professional project? [Step 1215](https://sabareeshrao.github.io/ATSJ/#step=1215&rv=5).
 [Day mapping](day-063.json).
+
+## Day 064
+
+- Q0259 — Is it good practice to use exceptions for control flow? [Step 1238](https://sabareeshrao.github.io/ATSJ/#step=1238&rv=5).
+- Q0257 — How would you handle a scenario where a method throws multiple types of exception? [Step 1239](https://sabareeshrao.github.io/ATSJ/#step=1239&rv=5).
+- Q0267 — How would you handle multiple Exceptions in a single catch block? [Step 1239](https://sabareeshrao.github.io/ATSJ/#step=1239&rv=5).
+- Q0276 — Have you handled Exceptions occurring in Asynchronous Methods? [Step 1244](https://sabareeshrao.github.io/ATSJ/#step=1244&rv=5).
+- Q0288 — How do you handle exceptions in your project? [Step 1245](https://sabareeshrao.github.io/ATSJ/#step=1245&rv=5).
+- Q0290 — What were your basic approaches to error handling and what were the basic things that you were doing in error handling? [Step 1245](https://sabareeshrao.github.io/ATSJ/#step=1245&rv=5).
+- Q0291 — Can you tell me how you guys are maintaining or handling exceptions? [Step 1245](https://sabareeshrao.github.io/ATSJ/#step=1245&rv=5).
+[Day mapping](day-064.json).

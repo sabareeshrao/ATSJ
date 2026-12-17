@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-063",
+  "revision": "atsj-career-064",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -280,7 +280,10 @@ window.DEEPRESEARCH_DATA={
     "Versioned regression": "#f0b88d",
     "Versioned snapshots": "#8ecfb9",
     "Conditional intake": "#a5c6eb",
-    "Intake regression": "#f0b88d"
+    "Intake regression": "#f0b88d",
+    "Intake receipts": "#a5c6eb",
+    "Receipt formatting": "#8ecfb9",
+    "Receipt regression": "#f0b88d"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -562,7 +565,10 @@ window.DEEPRESEARCH_DATA={
     "Versioned regression": "Stale-intent and boundary regressions",
     "Versioned snapshots": "Immutable coherent generation and state",
     "Conditional intake": "Shared preparation and explicit conditional publication",
-    "Intake regression": "Bounded integration and failure-path checks"
+    "Intake regression": "Bounded integration and failure-path checks",
+    "Intake receipts": "Typed receipts and explicit publication knowledge",
+    "Receipt formatting": "Deterministic operator diagnostics",
+    "Receipt regression": "Real outcomes, uncertainty and receipt correctness"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -19782,6 +19788,433 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D063-A26"
         }
       ]
+    },
+    "career/day-064/01-contract.md": {
+      "primary": "Intake receipts",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 7,
+          "name": "Specify operator receipt semantics and preserve the underlying intake",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Specify operator receipt semantics and preserve the underlying intake",
+          "anchor": "Day 064 · 09:00",
+          "status": "Development action",
+          "lessonId": "D064-A01"
+        }
+      ]
+    },
+    "career/day-064/fixture/FalseRejectionProbe.java": {
+      "primary": "Receipt regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Construct a committed write with a deliberately lost acknowledgement",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Construct a committed write with a deliberately lost acknowledgement",
+          "anchor": "Day 064 · 09:20",
+          "status": "Development action",
+          "lessonId": "D064-A02"
+        }
+      ]
+    },
+    "career/day-064/setup/focused-regression.sh": {
+      "primary": "Receipt regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Reproduce false rejection after lost acknowledgement",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Reproduce false rejection after lost acknowledgement",
+          "anchor": "Day 064 · 09:40",
+          "status": "Development action",
+          "lessonId": "D064-A03"
+        }
+      ]
+    },
+    "career/day-064/02-receipt-policy.md": {
+      "primary": "Intake receipts",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Agree the publication-state and available-count policy",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Agree the publication-state and available-count policy",
+          "anchor": "Day 064 · 10:00",
+          "status": "Development action",
+          "lessonId": "D064-A04"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java": {
+      "primary": "Intake receipts",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 17,
+          "end": 45,
+          "name": "Represent published and checked or unchecked empty outcomes",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Represent published and checked or unchecked empty outcomes",
+          "anchor": "Day 064 · 10:25",
+          "status": "Development action",
+          "lessonId": "D064-A05"
+        },
+        {
+          "start": 47,
+          "end": 73,
+          "name": "Preserve physical row failures, command-index diagnostics and stale tokens",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Preserve physical row failures, command-index diagnostics and stale tokens",
+          "anchor": "Day 064 · 10:50",
+          "status": "Development action",
+          "lessonId": "D064-A06"
+        },
+        {
+          "start": 75,
+          "end": 93,
+          "name": "Distinguish file rejection, read failure, worker failure and uncertain writes",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Distinguish file rejection, read failure, worker failure and uncertain writes",
+          "anchor": "Day 064 · 11:10",
+          "status": "Development action",
+          "lessonId": "D064-A07"
+        },
+        {
+          "start": 95,
+          "end": 134,
+          "name": "Derive publication and optional counts from the receipt type",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Derive publication and optional counts from the receipt type",
+          "anchor": "Day 064 · 11:30",
+          "status": "Development action",
+          "lessonId": "D064-A08"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java": {
+      "primary": "Intake receipts",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 17,
+          "end": 30,
+          "name": "Build the opt-in facade for unconditional outcomes",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Build the opt-in facade for unconditional outcomes",
+          "anchor": "Day 064 · 12:00",
+          "status": "Development action",
+          "lessonId": "D064-A09"
+        },
+        {
+          "start": 32,
+          "end": 48,
+          "name": "Project matched and stale conditional outcomes without losing typed details",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Project matched and stale conditional outcomes without losing typed details",
+          "anchor": "Day 064 · 12:20",
+          "status": "Development action",
+          "lessonId": "D064-A10"
+        },
+        {
+          "start": 50,
+          "end": 71,
+          "name": "Capture distinct checked failures while preserving interruption and programming faults",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Capture distinct checked failures while preserving interruption and programming faults",
+          "anchor": "Day 064 · 12:45",
+          "status": "Development action",
+          "lessonId": "D064-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java": {
+      "primary": "Receipt formatting",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 13,
+          "end": 50,
+          "name": "Format every outcome with explicit publication state and stable fields",
+          "domain": "Receipt formatting",
+          "kind": "declaration",
+          "comment": "Format every outcome with explicit publication state and stable fields",
+          "anchor": "Day 064 · 13:10",
+          "status": "Development action",
+          "lessonId": "D064-A12"
+        },
+        {
+          "start": 52,
+          "end": 65,
+          "name": "Quote diagnostic text and escape control characters with stable locale",
+          "domain": "Receipt formatting",
+          "kind": "declaration",
+          "comment": "Quote diagnostic text and escape control characters with stable locale",
+          "anchor": "Day 064 · 13:30",
+          "status": "Development action",
+          "lessonId": "D064-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java": {
+      "primary": "Receipt regression",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 44,
+          "end": 72,
+          "name": "Verify exact applied and empty receipts against the real local store",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Verify exact applied and empty receipts against the real local store",
+          "anchor": "Day 064 · 13:50",
+          "status": "Development action",
+          "lessonId": "D064-A14"
+        },
+        {
+          "start": 74,
+          "end": 105,
+          "name": "Verify physical-line projection, stale precedence and known no-publication",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Verify physical-line projection, stale precedence and known no-publication",
+          "anchor": "Day 064 · 14:10",
+          "status": "Development action",
+          "lessonId": "D064-A15"
+        },
+        {
+          "start": 107,
+          "end": 138,
+          "name": "Verify file encoding, I/O and worker classifications independently",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Verify file encoding, I/O and worker classifications independently",
+          "anchor": "Day 064 · 14:30",
+          "status": "Development action",
+          "lessonId": "D064-A16"
+        },
+        {
+          "start": 140,
+          "end": 175,
+          "name": "Prove uncertainty both before and after the actual write",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Prove uncertainty both before and after the actual write",
+          "anchor": "Day 064 · 14:50",
+          "status": "Development action",
+          "lessonId": "D064-A17"
+        },
+        {
+          "start": 177,
+          "end": 200,
+          "name": "Verify caller interruption still propagates after worker cancellation",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Verify caller interruption still propagates after worker cancellation",
+          "anchor": "Day 064 · 15:10",
+          "status": "Development action",
+          "lessonId": "D064-A18"
+        },
+        {
+          "start": 202,
+          "end": 222,
+          "name": "Test exact locale-independent formatting and receipt invariants",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Test exact locale-independent formatting and receipt invariants",
+          "anchor": "Day 064 · 15:25",
+          "status": "Development action",
+          "lessonId": "D064-A19"
+        }
+      ]
+    },
+    "career/day-064/evidence/fixed.log": {
+      "primary": "Receipt regression",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 54,
+          "name": "Execute the corrected focused receipt suite",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Execute the corrected focused receipt suite",
+          "anchor": "Day 064 · 15:40",
+          "status": "Development action",
+          "lessonId": "D064-A20"
+        }
+      ]
+    },
+    "career/day-064/regression-registration.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Register the receipt regression in both build inventories",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Register the receipt regression in both build inventories",
+          "anchor": "Day 064 · 15:55",
+          "status": "Development action",
+          "lessonId": "D064-A21"
+        }
+      ]
+    },
+    "career/day-064/evidence/parity.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Check independent regression inventory parity",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Check independent regression inventory parity",
+          "anchor": "Day 064 · 16:05",
+          "status": "Development action",
+          "lessonId": "D064-A22"
+        }
+      ]
+    },
+    "career/day-064/evidence/local-strict-summary.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Execute full strict local regression and independent JUnit",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Execute full strict local regression and independent JUnit",
+          "anchor": "Day 064 · 16:15",
+          "status": "Development action",
+          "lessonId": "D064-A23"
+        }
+      ]
+    },
+    "career/day-064/evidence/make-archive.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Verify exact production archive and legacy executable CLI",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify exact production archive and legacy executable CLI",
+          "anchor": "Day 064 · 16:30",
+          "status": "Development action",
+          "lessonId": "D064-A24"
+        }
+      ]
+    },
+    "career/day-064/evidence/ci-build.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 65,
+          "name": "Confirm full hosted JDK and pinned Maven quality gates",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Confirm full hosted JDK and pinned Maven quality gates",
+          "anchor": "Day 064 · 16:45",
+          "status": "Development action",
+          "lessonId": "D064-A25"
+        }
+      ]
+    },
+    "career/day-064/evidence/ci-repeat.log": {
+      "primary": "Build reproducibility",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Confirm offline clean repeat and byte-identical archive",
+          "domain": "Build reproducibility",
+          "kind": "declaration",
+          "comment": "Confirm offline clean repeat and byte-identical archive",
+          "anchor": "Day 064 · 17:00",
+          "status": "Development action",
+          "lessonId": "D064-A26"
+        }
+      ]
+    },
+    "career/day-064/05-acceptance.md": {
+      "primary": "Intake receipts",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Reconcile receipt acceptance and known scope limits",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Reconcile receipt acceptance and known scope limits",
+          "anchor": "Day 064 · 17:15",
+          "status": "Development action",
+          "lessonId": "D064-A27"
+        }
+      ]
+    },
+    "career/day-064/03-practice.md": {
+      "primary": "Receipt regression",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice uncertainty classification and exact receipt diagnostics",
+          "domain": "Receipt regression",
+          "kind": "declaration",
+          "comment": "Practice uncertainty classification and exact receipt diagnostics",
+          "anchor": "Day 064 · 17:30",
+          "status": "Development action",
+          "lessonId": "D064-A28"
+        }
+      ]
+    },
+    "career/day-064/04-handover.md": {
+      "primary": "Intake receipts",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over the receipt service for a runnable operator entry point",
+          "domain": "Intake receipts",
+          "kind": "declaration",
+          "comment": "Hand over the receipt service for a runnable operator entry point",
+          "anchor": "Day 064 · 17:45",
+          "status": "Development action",
+          "lessonId": "D064-A29"
+        }
+      ]
     }
   },
   "sections": [
@@ -20431,6 +20864,16 @@ window.DEEPRESEARCH_DATA={
       [
         "Conditional intake",
         "Intake regression",
+        "Build automation",
+        "Build reproducibility"
+      ]
+    ],
+    [
+      "Day 064",
+      [
+        "Intake receipts",
+        "Receipt formatting",
+        "Receipt regression",
         "Build automation",
         "Build reproducibility"
       ]
@@ -21978,6 +22421,40 @@ window.DEEPRESEARCH_DATA={
         "career/day-063/05-acceptance.md#L1-L13",
         "career/day-063/03-practice.md#L1-L6",
         "career/day-063/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 064 · Structured manifest intake receipts and failure classification",
+      "ids": [
+        "career/day-064/01-contract.md#L1-L7",
+        "career/day-064/fixture/FalseRejectionProbe.java#L1-L33",
+        "career/day-064/setup/focused-regression.sh#L1-L23",
+        "career/day-064/02-receipt-policy.md#L1-L13",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L17-L45",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L47-L73",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L75-L93",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L95-L134",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L17-L30",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L32-L48",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L50-L71",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L13-L50",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L52-L65",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L44-L72",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L74-L105",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L107-L138",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L140-L175",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L177-L200",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L202-L222",
+        "career/day-064/evidence/fixed.log#L1-L54",
+        "career/day-064/regression-registration.patch#L1-L18",
+        "career/day-064/evidence/parity.log#L1-L2",
+        "career/day-064/evidence/local-strict-summary.log#L1-L23",
+        "career/day-064/evidence/make-archive.log#L1-L18",
+        "career/day-064/evidence/ci-build.log#L1-L65",
+        "career/day-064/evidence/ci-repeat.log#L1-L30",
+        "career/day-064/05-acceptance.md#L1-L13",
+        "career/day-064/03-practice.md#L1-L6",
+        "career/day-064/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -30570,6 +31047,209 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-063/03-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-064/01-contract.md#L1-L7",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-063/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-064/fixture/FalseRejectionProbe.java#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/01-contract.md#L1-L7"
+    },
+    {
+      "to": "career/day-064/setup/focused-regression.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/fixture/FalseRejectionProbe.java#L1-L33"
+    },
+    {
+      "to": "career/day-064/02-receipt-policy.md#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/setup/focused-regression.sh#L1-L23"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L17-L45",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/02-receipt-policy.md#L1-L13"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L47-L73",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L17-L45"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L75-L93",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L47-L73"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L95-L134",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L75-L93"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L17-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L95-L134"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L32-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L17-L30"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L50-L71",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L32-L48"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L13-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L50-L71"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L52-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L13-L50"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L44-L72",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L52-L65"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L74-L105",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L44-L72"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L107-L138",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L74-L105"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L140-L175",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L107-L138"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L177-L200",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L140-L175"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L202-L222",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L177-L200"
+    },
+    {
+      "to": "career/day-064/evidence/fixed.log#L1-L54",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L202-L222"
+    },
+    {
+      "to": "career/day-064/regression-registration.patch#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/evidence/fixed.log#L1-L54"
+    },
+    {
+      "to": "career/day-064/evidence/parity.log#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/regression-registration.patch#L1-L18"
+    },
+    {
+      "to": "career/day-064/evidence/local-strict-summary.log#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/evidence/parity.log#L1-L2"
+    },
+    {
+      "to": "career/day-064/evidence/make-archive.log#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/evidence/local-strict-summary.log#L1-L23"
+    },
+    {
+      "to": "career/day-064/evidence/ci-build.log#L1-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "to": "career/day-064/evidence/ci-repeat.log#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/evidence/ci-build.log#L1-L65"
+    },
+    {
+      "to": "career/day-064/05-acceptance.md#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/evidence/ci-repeat.log#L1-L30"
+    },
+    {
+      "to": "career/day-064/03-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/05-acceptance.md#L1-L13"
+    },
+    {
+      "to": "career/day-064/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-064/03-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -31800,7 +32480,36 @@ window.DEEPRESEARCH_DATA={
     "career/day-063/evidence/ci-repeat.log#L1-L19",
     "career/day-063/05-acceptance.md#L1-L13",
     "career/day-063/03-practice.md#L1-L6",
-    "career/day-063/04-handover.md#L1-L5"
+    "career/day-063/04-handover.md#L1-L5",
+    "career/day-064/01-contract.md#L1-L7",
+    "career/day-064/fixture/FalseRejectionProbe.java#L1-L33",
+    "career/day-064/setup/focused-regression.sh#L1-L23",
+    "career/day-064/02-receipt-policy.md#L1-L13",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L17-L45",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L47-L73",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L75-L93",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L95-L134",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L17-L30",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L32-L48",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L50-L71",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L13-L50",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L52-L65",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L44-L72",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L74-L105",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L107-L138",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L140-L175",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L177-L200",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L202-L222",
+    "career/day-064/evidence/fixed.log#L1-L54",
+    "career/day-064/regression-registration.patch#L1-L18",
+    "career/day-064/evidence/parity.log#L1-L2",
+    "career/day-064/evidence/local-strict-summary.log#L1-L23",
+    "career/day-064/evidence/make-archive.log#L1-L18",
+    "career/day-064/evidence/ci-build.log#L1-L65",
+    "career/day-064/evidence/ci-repeat.log#L1-L30",
+    "career/day-064/05-acceptance.md#L1-L13",
+    "career/day-064/03-practice.md#L1-L6",
+    "career/day-064/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -32035,9 +32744,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 950,
-    "blocks": 1228,
-    "steps": 1228,
+    "files": 968,
+    "blocks": 1257,
+    "steps": 1257,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -38180,6 +38889,151 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 063 · Hand over conditional intake and plan receipt projection",
       "startStep": 1228,
       "id": "career/day-063/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 064 · Specify operator receipt semantics and preserve the underlying intake",
+      "startStep": 1229,
+      "id": "career/day-064/01-contract.md#L1-L7"
+    },
+    {
+      "title": "Day 064 · Construct a committed write with a deliberately lost acknowledgement",
+      "startStep": 1230,
+      "id": "career/day-064/fixture/FalseRejectionProbe.java#L1-L33"
+    },
+    {
+      "title": "Day 064 · Reproduce false rejection after lost acknowledgement",
+      "startStep": 1231,
+      "id": "career/day-064/setup/focused-regression.sh#L1-L23"
+    },
+    {
+      "title": "Day 064 · Agree the publication-state and available-count policy",
+      "startStep": 1232,
+      "id": "career/day-064/02-receipt-policy.md#L1-L13"
+    },
+    {
+      "title": "Day 064 · Represent published and checked or unchecked empty outcomes",
+      "startStep": 1233,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L17-L45"
+    },
+    {
+      "title": "Day 064 · Preserve physical row failures, command-index diagnostics and stale tokens",
+      "startStep": 1234,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L47-L73"
+    },
+    {
+      "title": "Day 064 · Distinguish file rejection, read failure, worker failure and uncertain writes",
+      "startStep": 1235,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L75-L93"
+    },
+    {
+      "title": "Day 064 · Derive publication and optional counts from the receipt type",
+      "startStep": 1236,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java#L95-L134"
+    },
+    {
+      "title": "Day 064 · Build the opt-in facade for unconditional outcomes",
+      "startStep": 1237,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L17-L30"
+    },
+    {
+      "title": "Day 064 · Project matched and stale conditional outcomes without losing typed details",
+      "startStep": 1238,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L32-L48"
+    },
+    {
+      "title": "Day 064 · Capture distinct checked failures while preserving interruption and programming faults",
+      "startStep": 1239,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java#L50-L71"
+    },
+    {
+      "title": "Day 064 · Format every outcome with explicit publication state and stable fields",
+      "startStep": 1240,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L13-L50"
+    },
+    {
+      "title": "Day 064 · Quote diagnostic text and escape control characters with stable locale",
+      "startStep": 1241,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java#L52-L65"
+    },
+    {
+      "title": "Day 064 · Verify exact applied and empty receipts against the real local store",
+      "startStep": 1242,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L44-L72"
+    },
+    {
+      "title": "Day 064 · Verify physical-line projection, stale precedence and known no-publication",
+      "startStep": 1243,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L74-L105"
+    },
+    {
+      "title": "Day 064 · Verify file encoding, I/O and worker classifications independently",
+      "startStep": 1244,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L107-L138"
+    },
+    {
+      "title": "Day 064 · Prove uncertainty both before and after the actual write",
+      "startStep": 1245,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L140-L175"
+    },
+    {
+      "title": "Day 064 · Verify caller interruption still propagates after worker cancellation",
+      "startStep": 1246,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L177-L200"
+    },
+    {
+      "title": "Day 064 · Test exact locale-independent formatting and receipt invariants",
+      "startStep": 1247,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java#L202-L222"
+    },
+    {
+      "title": "Day 064 · Execute the corrected focused receipt suite",
+      "startStep": 1248,
+      "id": "career/day-064/evidence/fixed.log#L1-L54"
+    },
+    {
+      "title": "Day 064 · Register the receipt regression in both build inventories",
+      "startStep": 1249,
+      "id": "career/day-064/regression-registration.patch#L1-L18"
+    },
+    {
+      "title": "Day 064 · Check independent regression inventory parity",
+      "startStep": 1250,
+      "id": "career/day-064/evidence/parity.log#L1-L2"
+    },
+    {
+      "title": "Day 064 · Execute full strict local regression and independent JUnit",
+      "startStep": 1251,
+      "id": "career/day-064/evidence/local-strict-summary.log#L1-L23"
+    },
+    {
+      "title": "Day 064 · Verify exact production archive and legacy executable CLI",
+      "startStep": 1252,
+      "id": "career/day-064/evidence/make-archive.log#L1-L18"
+    },
+    {
+      "title": "Day 064 · Confirm full hosted JDK and pinned Maven quality gates",
+      "startStep": 1253,
+      "id": "career/day-064/evidence/ci-build.log#L1-L65"
+    },
+    {
+      "title": "Day 064 · Confirm offline clean repeat and byte-identical archive",
+      "startStep": 1254,
+      "id": "career/day-064/evidence/ci-repeat.log#L1-L30"
+    },
+    {
+      "title": "Day 064 · Reconcile receipt acceptance and known scope limits",
+      "startStep": 1255,
+      "id": "career/day-064/05-acceptance.md#L1-L13"
+    },
+    {
+      "title": "Day 064 · Practice uncertainty classification and exact receipt diagnostics",
+      "startStep": 1256,
+      "id": "career/day-064/03-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 064 · Hand over the receipt service for a runnable operator entry point",
+      "startStep": 1257,
+      "id": "career/day-064/04-handover.md#L1-L5"
     }
   ]
 };

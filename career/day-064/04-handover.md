@@ -1,0 +1,5 @@
+# Day 064 handover
+
+The opt-in application facade now projects both bounded intake paths into typed receipts with explicit publication knowledge, known/unknown committed counts, observed versions and physical-line diagnostics. It retains original typed results and checked failure causes, distinguishes pre-publication errors from uncertain write acknowledgement, and produces deterministic one-line diagnostics without exception messages. The original parser, batch, intake and legacy CLI contracts remain unchanged.
+
+Day 65 — version-aware manifest intake operator CLI and end-to-end acceptance. Use the existing receipt facade and local adapter in a runnable separate operator entry point. Support an explicit expected version within one local session (for example a seed and a subsequent conditional file), deterministic receipt output and documented exit semantics for applied, empty, stale, rejected and infrastructure outcomes. Verify actual commands, exact state and exit codes using isolated input files; do not imply durable storage across independent launches or retry uncertain writes. Preserve the original executable JAR entry point.

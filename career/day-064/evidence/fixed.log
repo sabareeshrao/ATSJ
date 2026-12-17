@@ -1,0 +1,54 @@
+Focused strict compilation: exit 0
+PASS legacy header-only carries no store result or version
+PASS known zero committed inserts
+PASS legacy header-only total unknown
+PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN version=UNKNOWN
+PASS conditional header-only carries actual result and version
+PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0
+PASS conditional applied counts and version preserved
+PASS exact committed inserts and registry total
+PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1
+PASS legacy applied preserves counts without imputing version
+PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=3 version=UNKNOWN
+PASS command index maps to physical line 3, original typed rejection retained
+PASS known zero committed inserts
+PASS business rejection has no prefix and no invented total
+PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id="SUR-A" version=2
+PASS legacy business rejection has physical line but no version
+PASS stale expected and actual retained
+PASS known zero committed inserts
+PASS exact receipt: status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=1 actualVersion=2 action=REFRESH_AND_DECIDE
+PASS physical row validation wins before stale
+PASS known zero committed inserts
+PASS invalid file row publishes no prefix; total absent
+PASS exact receipt: status=ROW_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 code="INVALID_COUNT"
+PASS stale empty remains conflict, not empty success
+PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=3 version=2
+PASS file contract rejection preserves cause
+PASS exact receipt: status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code="INVALID_MANIFEST_HEADER"
+PASS malformed UTF-8 classified as input rather than read outage
+PASS exact receipt: status=FILE_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code="INVALID_UTF8"
+PASS reader bound preserved as file rejection
+PASS file I/O outage distinct from invalid input
+PASS exact receipt: status=READ_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=FILE_IO_FAILURE
+PASS worker cause preserved without false row rejection
+PASS exact receipt: status=WORKER_FAILURE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN code=WORKER_EXECUTION_FAILURE
+PASS invalid files and failed worker never contact writer
+PASS capability/configuration failure propagates
+PASS caller contract error propagates
+PASS conditional write exception identity retained
+PASS uncertain acknowledgement makes counts absent, not zero
+PASS real committed row survives lost acknowledgement, no retry
+PASS exact receipt: status=WRITE_UNCERTAIN publication=UNKNOWN committedInserts=UNKNOWN registryTotal=UNKNOWN action=RECONCILE_BEFORE_RETRY
+PASS legacy write uncertainty classified consistently without retry
+PASS before-commit exception also unknown to caller
+PASS caller interruption propagates, worker terminates, no publication
+PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+PASS control and separator escaping prevents extra log lines
+PASS insert-only receipt rejects impossible replacement count
+PASS out-of-bound command index rejected
+PASS empty receipt cannot invent version
+PASS equal versions cannot be stale
+PASS temporary manifest removed
+52 checks passed

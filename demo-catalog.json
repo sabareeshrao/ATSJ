@@ -9822,5 +9822,237 @@
     "path": "career/day-063/04-handover.md",
     "day": 63,
     "time": "17:05"
+  },
+  {
+    "app": "Workspace",
+    "title": "Specify operator receipt semantics and preserve the underlying intake",
+    "step": 1229,
+    "path": "career/day-064/01-contract.md",
+    "day": 64,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct a committed write with a deliberately lost acknowledgement",
+    "step": 1230,
+    "path": "career/day-064/fixture/FalseRejectionProbe.java",
+    "day": 64,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce false rejection after lost acknowledgement",
+    "step": 1231,
+    "path": "career/day-064/setup/focused-regression.sh",
+    "day": 64,
+    "time": "09:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Agree the publication-state and available-count policy",
+    "step": 1232,
+    "path": "career/day-064/02-receipt-policy.md",
+    "day": 64,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Represent published and checked or unchecked empty outcomes",
+    "step": 1233,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java",
+    "day": 64,
+    "time": "10:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Preserve physical row failures, command-index diagnostics and stale tokens",
+    "step": 1234,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java",
+    "day": 64,
+    "time": "10:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Distinguish file rejection, read failure, worker failure and uncertain writes",
+    "step": 1235,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java",
+    "day": 64,
+    "time": "11:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Derive publication and optional counts from the receipt type",
+    "step": 1236,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceipt.java",
+    "day": 64,
+    "time": "11:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build the opt-in facade for unconditional outcomes",
+    "step": 1237,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java",
+    "day": 64,
+    "time": "12:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Project matched and stale conditional outcomes without losing typed details",
+    "step": 1238,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java",
+    "day": 64,
+    "time": "12:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Capture distinct checked failures while preserving interruption and programming faults",
+    "step": 1239,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeService.java",
+    "day": 64,
+    "time": "12:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Format every outcome with explicit publication state and stable fields",
+    "step": 1240,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java",
+    "day": 64,
+    "time": "13:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Quote diagnostic text and escape control characters with stable locale",
+    "step": 1241,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ManifestIntakeReceiptText.java",
+    "day": 64,
+    "time": "13:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify exact applied and empty receipts against the real local store",
+    "step": 1242,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java",
+    "day": 64,
+    "time": "13:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify physical-line projection, stale precedence and known no-publication",
+    "step": 1243,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java",
+    "day": 64,
+    "time": "14:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify file encoding, I/O and worker classifications independently",
+    "step": 1244,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java",
+    "day": 64,
+    "time": "14:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Prove uncertainty both before and after the actual write",
+    "step": 1245,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java",
+    "day": 64,
+    "time": "14:50"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Verify caller interruption still propagates after worker cancellation",
+    "step": 1246,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java",
+    "day": 64,
+    "time": "15:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test exact locale-independent formatting and receipt invariants",
+    "step": 1247,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ManifestIntakeReceiptTest.java",
+    "day": 64,
+    "time": "15:25"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the corrected focused receipt suite",
+    "step": 1248,
+    "path": "career/day-064/evidence/fixed.log",
+    "day": 64,
+    "time": "15:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register the receipt regression in both build inventories",
+    "step": 1249,
+    "path": "career/day-064/regression-registration.patch",
+    "day": 64,
+    "time": "15:55"
+  },
+  {
+    "app": "Bash",
+    "title": "Check independent regression inventory parity",
+    "step": 1250,
+    "path": "career/day-064/evidence/parity.log",
+    "day": 64,
+    "time": "16:05"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute full strict local regression and independent JUnit",
+    "step": 1251,
+    "path": "career/day-064/evidence/local-strict-summary.log",
+    "day": 64,
+    "time": "16:15"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify exact production archive and legacy executable CLI",
+    "step": 1252,
+    "path": "career/day-064/evidence/make-archive.log",
+    "day": 64,
+    "time": "16:30"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm full hosted JDK and pinned Maven quality gates",
+    "step": 1253,
+    "path": "career/day-064/evidence/ci-build.log",
+    "day": 64,
+    "time": "16:45"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm offline clean repeat and byte-identical archive",
+    "step": 1254,
+    "path": "career/day-064/evidence/ci-repeat.log",
+    "day": 64,
+    "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile receipt acceptance and known scope limits",
+    "step": 1255,
+    "path": "career/day-064/05-acceptance.md",
+    "day": 64,
+    "time": "17:15"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice uncertainty classification and exact receipt diagnostics",
+    "step": 1256,
+    "path": "career/day-064/03-practice.md",
+    "day": 64,
+    "time": "17:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over the receipt service for a runnable operator entry point",
+    "step": 1257,
+    "path": "career/day-064/04-handover.md",
+    "day": 64,
+    "time": "17:45"
   }
 ]

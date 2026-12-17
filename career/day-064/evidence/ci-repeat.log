@@ -1,0 +1,30 @@
+2026-12-17T21:40:07.0243672Z ##[group]Run sh tooling/verify-reproducible.sh "$(command -v mvn)"
+2026-12-17T21:40:08.3533217Z [INFO] Compiling 129 source files with javac [debug release 21] to target/classes
+2026-12-17T21:40:10.2301542Z [INFO] Compiling 51 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:40:12.0529253Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:40:12.8312170Z PASS Malformed UTF-8 rejected
+2026-12-17T21:40:12.9056419Z PASS Malformed UTF-8 rejected (UTF8)
+2026-12-17T21:40:13.3109254Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN version=UNKNOWN
+2026-12-17T21:40:13.3130003Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=0 version=0
+2026-12-17T21:40:13.3138180Z PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=2 registryTotal=2 version=1
+2026-12-17T21:40:13.3146614Z PASS exact receipt: status=APPLIED publication=COMMITTED committedInserts=1 registryTotal=3 version=UNKNOWN
+2026-12-17T21:40:13.3150217Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=3 reason=ALREADY_REGISTERED id="SUR-A" version=2
+2026-12-17T21:40:13.3153883Z PASS exact receipt: status=STALE publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN expectedVersion=1 actualVersion=2 action=REFRESH_AND_DECIDE
+2026-12-17T21:40:13.3159077Z PASS exact receipt: status=EMPTY publication=NO_PUBLICATION committedInserts=0 registryTotal=3 version=2
+2026-12-17T21:40:13.3162301Z PASS malformed UTF-8 classified as input rather than read outage
+2026-12-17T21:40:13.3170646Z PASS conditional write exception identity retained
+2026-12-17T21:40:13.3171314Z PASS uncertain acknowledgement makes counts absent, not zero
+2026-12-17T21:40:13.3171998Z PASS real committed row survives lost acknowledgement, no retry
+2026-12-17T21:40:13.3173011Z PASS exact receipt: status=WRITE_UNCERTAIN publication=UNKNOWN committedInserts=UNKNOWN registryTotal=UNKNOWN action=RECONCILE_BEFORE_RETRY
+2026-12-17T21:40:13.3174688Z PASS before-commit exception also unknown to caller
+2026-12-17T21:40:13.3175362Z PASS caller interruption propagates, worker terminates, no publication
+2026-12-17T21:40:13.3176710Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+2026-12-17T21:40:13.3178782Z PASS exact receipt: status=BUSINESS_REJECTED publication=NO_PUBLICATION committedInserts=0 registryTotal=UNKNOWN line=257 reason=REPEATED_BATCH_ID id="one \"quoted\" \\ path\u001b\u2028\u000a" version=UNKNOWN
+2026-12-17T21:40:13.3180080Z PASS control and separator escaping prevents extra log lines
+2026-12-17T21:40:13.3248499Z 52 checks passed
+2026-12-17T21:40:13.3314679Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.276 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:40:13.3548218Z [INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:40:13.6289069Z [INFO] BUILD SUCCESS
+2026-12-17T21:40:13.6792761Z First build SHA-256:  03515868e164cfd23812cdeb892ffe235b280607e2104d80b78ca4d48a8192be
+2026-12-17T21:40:13.6793424Z Second build SHA-256: 03515868e164cfd23812cdeb892ffe235b280607e2104d80b78ca4d48a8192be
+2026-12-17T21:40:13.6801839Z Byte-identical archives from two clean builds (same toolchain)

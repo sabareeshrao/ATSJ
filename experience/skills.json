@@ -1025,6 +1025,11 @@
           "day": 12,
           "step": 163,
           "path": "career/day-012/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1248,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -1060,6 +1065,11 @@
           "day": 16,
           "step": 244,
           "path": "career/day-016/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1244,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -1470,6 +1480,11 @@
           "day": 43,
           "step": 810,
           "path": "career/day-043/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1243,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -2585,6 +2600,11 @@
           "day": 29,
           "step": 516,
           "path": "career/day-029/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1238,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -3380,6 +3400,11 @@
           "day": 46,
           "step": 870,
           "path": "career/day-046/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1248,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -3905,6 +3930,11 @@
           "day": 63,
           "step": 1219,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1245,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -3955,6 +3985,11 @@
           "day": 63,
           "step": 1218,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1246,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -4010,6 +4045,11 @@
           "day": 63,
           "step": 1224,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1253,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -4045,6 +4085,11 @@
           "day": 63,
           "step": 1221,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1250,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -4075,6 +4120,11 @@
           "day": 63,
           "step": 1222,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1251,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -4120,6 +4170,11 @@
           "day": 63,
           "step": 1225,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1254,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     },
@@ -4185,6 +4240,26 @@
           "day": 63,
           "step": 1219,
           "path": "career/day-063/VERIFICATION.md"
+        },
+        {
+          "day": 64,
+          "step": 1243,
+          "path": "career/day-064/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0179",
+      "day": 64,
+      "category": "Development",
+      "name": "Distinguish known publication state from an uncertain acknowledgement in a typed receipt without inventing counts",
+      "step": 1248,
+      "proof": "A real write commits then throws the same checked failure; receipt reports UNKNOWN effect and counts, retains cause, never retries. Known no-publication, matched and header-only outcomes remain distinct.",
+      "evidence": [
+        {
+          "day": 64,
+          "step": 1248,
+          "path": "career/day-064/VERIFICATION.md"
         }
       ]
     }
@@ -5322,6 +5397,25 @@
         "Maven"
       ],
       "task": "Reproduce the stale import gap and test the corrected path, compare input and storage rejection precedence, and reason about explicit refresh after a conflict."
+    },
+    {
+      "day": 64,
+      "achievement": "Application-facing typed receipt projection with explicit known/unknown effect, physical-line diagnostics, deterministic escaped formatter and failure classification.",
+      "next": "Day 65 — Version-aware manifest intake operator CLI and end-to-end acceptance",
+      "reference": "52 new named checks; 57 Make mains and 1,900 named checks; 51 hosted JUnit cases; 247 production classes; two byte-identical Maven clean builds.",
+      "tech": [
+        "Sealed receipt outcomes",
+        "OptionalInt",
+        "OptionalLong",
+        "Checked multi-catch",
+        "Exception cause preservation",
+        "Pattern switch",
+        "Locale.ROOT",
+        "Diagnostic escaping",
+        "JUnit",
+        "Maven"
+      ],
+      "task": "Reproduce lost acknowledgement and test actual publication state; independently verify line-number projection and single-line diagnostic escaping."
     }
   ],
   "technologies": [

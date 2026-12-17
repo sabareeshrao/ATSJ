@@ -6115,6 +6115,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Conditional intake complete for the tested local reference. Next classify input, stale, business and infrastructure outcomes in structured intake receipts.",
       "to": "Engineering team",
       "relatedAction": "Hand over conditional intake and plan receipt projection"
+    },
+    {
+      "id": "COM-506",
+      "day": 64,
+      "step": 1229,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "Operator receipt boundary",
+      "body": "Add the receipt facade without changing existing parser, intake or storage contracts. Keep known no-publication distinct from unknown write effect.",
+      "to": "Engineering team",
+      "relatedAction": "Specify operator receipt semantics and preserve the underlying intake"
+    },
+    {
+      "id": "COM-507",
+      "day": 64,
+      "step": 1231,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Lost acknowledgement proves false rejection",
+      "body": "A test port applied one row then threw ACK_LOST. The deliberately unsafe consumer reported zero committed but actual size was one; fix the consumer classification, not the existing checked exception.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce false rejection after lost acknowledgement"
+    },
+    {
+      "id": "COM-508",
+      "day": 64,
+      "step": 1232,
+      "time": "10:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Counts and diagnostic policy agreed",
+      "body": "Unknown publication has unknown count and total. Header-only legacy has no store observation; matched empty retains actual total and version. Preserve physical line and original cause where observed.",
+      "to": "Engineering team",
+      "relatedAction": "Agree the publication-state and available-count policy"
+    },
+    {
+      "id": "COM-509",
+      "day": 64,
+      "step": 1239,
+      "time": "12:45",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Separate input and infrastructure outcomes",
+      "body": "Keep file encoding, read failure, worker failure and unknown write effect distinct; propagate interruption and programming faults rather than hiding them.",
+      "to": "Engineering team",
+      "relatedAction": "Capture distinct checked failures while preserving interruption and programming faults"
+    },
+    {
+      "id": "COM-510",
+      "day": 64,
+      "step": 1248,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Receipt regression green",
+      "body": "52 named checks pass, including exact escaped text, matched and legacy empty, stale precedence, physical line and real lost acknowledgement without retry.",
+      "to": "Engineering team",
+      "relatedAction": "Execute the corrected focused receipt suite"
+    },
+    {
+      "id": "COM-511",
+      "day": 64,
+      "step": 1250,
+      "time": "16:05",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Independent test inventories match",
+      "body": "49 packaged regressions and eight historical Make entries include the new receipt suite.",
+      "to": "Engineering team",
+      "relatedAction": "Check independent regression inventory parity"
+    },
+    {
+      "id": "COM-512",
+      "day": 64,
+      "step": 1254,
+      "time": "17:00",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Hosted quality gates green",
+      "body": "Full JDK 21 and pinned Maven 3.9.9 pass 51 JUnit cases, exact archive and byte-identical clean repeat.",
+      "to": "Engineering team",
+      "relatedAction": "Confirm offline clean repeat and byte-identical archive"
+    },
+    {
+      "id": "COM-513",
+      "day": 64,
+      "step": 1257,
+      "time": "17:45",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 064 handover",
+      "body": "Typed receipt boundary verified for the local reference. Next build a separate version-aware operator CLI with actual exit and state evidence.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over the receipt service for a runnable operator entry point"
     }
   ],
   "defects": [
@@ -6685,6 +6781,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1205,
       "verifiedAt": 1219,
       "proof": "Actual baseline exits 1: observed 0, competing commit 1, unconditional import advances to 2. Corrected explicit conditional path with paused parsing returns stale 0/1 without a prefix; refreshing after caller decision applies at 2. All 35 focused checks pass. Old unconditional API intentionally unchanged."
+    },
+    {
+      "id": "BUG-064-A",
+      "title": "Unsafe consumer falsely reports zero committed rows after lost write acknowledgement",
+      "day": 64,
+      "opened": 1231,
+      "verifiedAt": 1248,
+      "proof": "Actual baseline exits 1: adapter applies one row then ACK_LOST; unsafe consumer reports 0 while registry size is 1. Corrected opt-in receipt returns UNKNOWN effect and counts, preserves exact WriteFailure, and does not retry. 52 focused checks pass. Existing checked exception contract intentionally unchanged."
     }
   ]
 };

@@ -1228,7 +1228,36 @@ window.TRANSCRIPT_MENTOR_TE={
     "D063-A23": "The second clean build passes the same tests and has an identical archive digest under the observed toolchain.",
     "D063-A24": "M08–M11 remain verified; conditional storage decisions are scoped to one adapter and store lifetime. No global traffic or distributed isolation claim.",
     "D063-A25": "Reproduce the old behavior and fix, then independently test malformed stale input and explain why refreshing requires a new caller decision.",
-    "D063-A26": "Next expose structured results with reliable physical-line diagnostics and explicit infrastructure uncertainty without changing parser or publication semantics."
+    "D063-A26": "Next expose structured results with reliable physical-line diagnostics and explicit infrastructure uncertainty without changing parser or publication semantics.",
+    "D064-A01": "The application needs an explicit result that distinguishes committed, known no-publication and uncertain acknowledgement without altering the parser or writer.",
+    "D064-A02": "A test port applies a real insert, then throws WriteFailure. The intentionally incorrect consumer reports zero committed rows even though the store contains one.",
+    "D064-A03": "The strict probe exits 1: the adapter applied one row, ACK_LOST was thrown, reported committed is 0 and actual registry size is 1. This demonstrates an unsafe consumer strategy, not a defect in the existing exception contract.",
+    "D064-A04": "Known no-publication reports zero committed inserts, not zero attempted rows. Uncertain writes must have unknown counts; do not infer rollback or invent a registry total.",
+    "D064-A05": "Keep the original Applied result and optional observed version. The unconditional header-only path has no store result; the matched conditional no-op carries its actual result and version.",
+    "D064-A06": "Retain original typed failures and enforce data-line bounds; command index maps to line i+2 because all data rows retain encounter order. Stale must have distinct nonnegative tokens.",
+    "D064-A07": "Keep original checked causes available to trusted callers. File-level rejection has no reliable data line, while WriteUncertain has no known effect.",
+    "D064-A08": "The sealed type determines known effect and committed inserts; registry total exists only in actual applied or checked empty results. Validate insert-only counts and version bounds.",
+    "D064-A09": "Invoke the existing importer once and map InvalidRow, NoChanges and Submitted to receipts. Do not change any original caller or infer a version from an unconditional result.",
+    "D064-A10": "Carry the stale pair directly, derive observed version from matched results, and map applied or rejected business values without automatically retrying.",
+    "D064-A11": "Use multi-catch for file validation or malformed encoding before broad I/O; classify ExecutionException separately from WriteFailure. Interruption and unchecked faults still propagate.",
+    "D064-A12": "Exhaustive switches choose a status and its own details; unknown counts are not fabricated. Stale asks for a new decision, while uncertain asks for reconciliation.",
+    "D064-A13": "Encode quote, backslash and line-breaking characters so a diagnostic stays one line. Omit exception messages and filesystem path details from the formatter.",
+    "D064-A14": "Check unconditional and versioned header-only behavior, then actual applied counts and versions. Legacy results never invent a version or store total.",
+    "D064-A15": "Test a late duplicate, stale request, malformed row and stale empty input; preserve original typed results and ensure the registry has no rejected prefix.",
+    "D064-A16": "Exercise malformed header, malformed UTF-8, cap violation, missing file and unexpected worker cause. All occur before write; invalid capability and negative token still propagate.",
+    "D064-A17": "Inject a port that commits and throws the same WriteFailure, then verify unknown committed count and no retry. Compare a failure before commit, which is also unknown to the caller.",
+    "D064-A18": "Interrupt a caller while its parser is waiting, await worker shutdown, and verify no write occurs rather than treating interruption as a normal receipt.",
+    "D064-A19": "Force Arabic and Turkish default locales, compare escaped diagnostic text, verify line bounds and reject impossible insert counts, empty version and stale pairs.",
+    "D064-A20": "All 52 named checks pass with concrete one-line receipts, retained causes, unknown lost-acknowledgement counts and actual committed state. Close the false-rejection risk at the verified fix.",
+    "D064-A21": "Add the same executable regression main to Make and the Maven bridge so neither lane omits this new application boundary.",
+    "D064-A22": "49 packaged mains and eight historical Make entries agree with the maintained registry.",
+    "D064-A23": "57 Make mains yield 1,900 named checks and 51 JUnit cases pass. The trimmed local JDK uses source and target 21.",
+    "D064-A24": "The independently packaged archive contains 247 production classes; the original CLI still records 11 attempts, four accepted, seven rejected and 37 images.",
+    "D064-A25": "Hosted full JDK 21 strict Make and Maven clean verify pass the 51 JUnit cases and exact archive/CLI checks.",
+    "D064-A26": "The repeated clean build passes the same tests and produces identical archive bytes and digest for the observed toolchain.",
+    "D064-A27": "The facade preserves original APIs and deepens M08–M11, but does not provide durable commit evidence or actual recovery from an unknown outcome.",
+    "D064-A28": "Reproduce the unsafe lost-acknowledgement consumer, verify the corrected receipt and independently test a later duplicate with escaped text.",
+    "D064-A29": "Next compose the receipt boundary into a separate operator CLI, test actual commands and exit codes, and preserve the original executable entry point."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1270,6 +1299,7 @@ window.TRANSCRIPT_MENTOR_TE={
     60,
     61,
     62,
-    63
+    63,
+    64
   ]
 };
