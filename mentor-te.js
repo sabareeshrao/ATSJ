@@ -998,7 +998,29 @@ window.TRANSCRIPT_MENTOR_TE={
     "D052-A18": "The full clean package passes 1619 assertions plus the parser probe and produces the production-only JAR.",
     "D052-A19": "Rebuild prior fixtures, run the new CLI from the actual JAR and compare against the oracle. Missing root rejects from the artifact; exact 182 production classes are present.",
     "D052-A20": "Predict exact failure codes, suffix counts and successful generation order before executing. Explain why a shared root does not imply a unique latest branch.",
-    "D052-A21": "The bounded anchored history verifier is ready for the next operator-facing review workflow. Integrate existing domain features rather than add another isolated utility."
+    "D052-A21": "The bounded anchored history verifier is ready for the next operator-facing review workflow. Integrate existing domain features rather than add another isolated utility.",
+    "D053-A01": "Compose the verified domain services into intake, advance, inspect and audit. Require complete retained ancestry and CREATE-only outputs; no actual artifact repair is implied.",
+    "D053-A02": "Keep success proof, boundary rejection, ancestry failure and original command failure distinct. Validate the existing directory, digest and depth budget at the application boundary.",
+    "D053-A03": "Reuse validation, prioritization, immutable session and canonical lineage. Intake returns a newly created root; inspection resolves the retained tip and verifies every edge to the retained root.",
+    "D053-A04": "Inspect first, reject an exhausted budget or malformed/stale/empty decisions, build the candidate and independently recheck its ancestry before CREATE-only publication.",
+    "D053-A05": "Delegate CSV publication only after a verified inspection. A missing root returns the original failure outcome without touching the destination.",
+    "D053-A06": "Map each operation to the application workflow and render exact root/tip, selection counts, states and decision revisions. Preserve failure details and exit 2; no repair is performed.",
+    "D053-A07": "The new application layer and CLI compile against reused manifest, command, lineage, ancestry and audit APIs; exit 0 confirms type compatibility.",
+    "D053-A08": "Create a matching receipt and a changed artifact plus invalid/missing paths. Prepare the initial, finish, resume, empty and invalid command files; retain original artifact hashes.",
+    "D053-A09": "Start returns the root fingerprint, then each invocation uses the retained root and prior tip. Three content-named entries represent two accepted batches, four decisions and one omitted issue.",
+    "D053-A10": "The final history verifies at two edges and records the reviewed/deferred states. The exported audit contains four accepted transitions with exact item and revision metadata.",
+    "D053-A11": "Intentionally omit the older root and invoke the existing scoped single-edge publisher. It can create a valid local successor, but cannot prove complete ancestry; this is a workflow-level negative fixture.",
+    "D053-A12": "The integrated advance and audit reject the missing root. Depth rejects before command reads; stale, invalid, empty and duplicate publications fail. Original entries, audit and artifact hashes remain unchanged.",
+    "D053-A13": "Independently hash all three saved entries, check parent fields and decision records, and parse audit CSV including the escaped reason and original statuses.",
+    "D053-A14": "The actual three filename digests, two parent links, four decisions and CSV reason round-trip match the independent assertions.",
+    "D053-A15": "Exercise the real filesystem and existing domain APIs with fixed receipt time. Check exact root/child bytes, original objects and four auditable decisions.",
+    "D053-A16": "Remove the older root and use an absent command file to prove ordering; test stale, malformed, invalid, empty, collisions and a valid exact-boundary successor. Verify no repair.",
+    "D053-A17": "All 27 integration assertions pass, including rejected outputs, root/successor/audit collisions and exact three-edge accepted advancement.",
+    "D053-A18": "Keep all previously configured tests and append the new operator integration test main.",
+    "D053-A19": "The clean package passes 1646 assertions plus the parser probe and produces a production JAR.",
+    "D053-A20": "Create a fresh local fixture, run start, advance twice, inspect and audit from the actual JAR, and check independent parity and exact 190 production classes.",
+    "D053-A21": "Retain both anchors, run the accepted sequence, then predict the error and unchanged file set for missing history, stale commands and no remaining depth.",
+    "D053-A22": "The four-operation reference workflow is integrated with retained ancestry and audit. Day 54 audits the end-to-end core-domain deliverables; Day 55 remains the explicit phase gate."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1029,6 +1051,7 @@ window.TRANSCRIPT_MENTOR_TE={
     49,
     50,
     51,
-    52
+    52,
+    53
   ]
 };

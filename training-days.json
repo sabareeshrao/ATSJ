@@ -626,5 +626,18 @@
     "communications": 9,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 53,
+    "title": "Integrated operator review workflow: intake, decision, save and verified ancestry",
+    "start": 999,
+    "end": 1020,
+    "actions": 22,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 9,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

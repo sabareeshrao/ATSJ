@@ -161,3 +161,6 @@ PACKAGED_TESTS += com.atsj.survey.service.RemediationLineageTest
 
 # Day 052 — bounded anchored ancestry verification regression.
 PACKAGED_TESTS += com.atsj.survey.service.RemediationAncestryTest
+
+# Day 053 — integrated operator workflow regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationOperatorWorkflowTest

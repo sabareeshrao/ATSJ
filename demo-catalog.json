@@ -7982,5 +7982,181 @@
     "path": "career/day-052/03-handover.md",
     "day": 52,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define one integrated operator workflow and acceptance boundaries",
+    "step": 999,
+    "path": "career/day-053/01-contract.md",
+    "day": 53,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define typed workflow outcomes and controlled fingerprint-named entry paths",
+    "step": 1000,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java",
+    "day": 53,
+    "time": "09:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate manifest intake with exact root publication and anchored inspection",
+    "step": 1001,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java",
+    "day": 53,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Gate command reading and successor publication on complete history",
+    "step": 1002,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java",
+    "day": 53,
+    "time": "10:10"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Require verified ancestry before audit export",
+    "step": 1003,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java",
+    "day": 53,
+    "time": "10:35"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose start advance inspect and audit through the operator CLI",
+    "step": 1004,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java",
+    "day": 53,
+    "time": "11:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Compile integrated operator application and CLI against existing domain",
+    "step": 1005,
+    "path": "career/day-053/setup/01-compile.sh",
+    "day": 53,
+    "time": "11:25"
+  },
+  {
+    "app": "Bash",
+    "title": "Prepare mixed artifact receipt intake and revision-aware commands",
+    "step": 1006,
+    "path": "career/day-053/setup/02-prepare.sh",
+    "day": 53,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run independent processes for intake and two accepted decision batches",
+    "step": 1007,
+    "path": "career/day-053/setup/03-start-advance.sh",
+    "day": 53,
+    "time": "12:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect retained final history and publish verified audit CSV",
+    "step": 1008,
+    "path": "career/day-053/setup/04-inspect-audit.sh",
+    "day": 53,
+    "time": "13:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce unanchored publication risk of a single-edge-only operator gate",
+    "step": 1009,
+    "path": "career/day-053/setup/05-gap-probe.sh",
+    "day": 53,
+    "time": "13:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject incomplete history invalid commands depth exhaustion and existing paths",
+    "step": 1010,
+    "path": "career/day-053/setup/06-rejections.sh",
+    "day": 53,
+    "time": "13:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Build independent exact entry fingerprint and audit row oracle",
+    "step": 1011,
+    "path": "career/day-053/setup/verify-workflow.py",
+    "day": 53,
+    "time": "14:10"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify accepted history and exported transitions using independent Python oracle",
+    "step": 1012,
+    "path": "career/day-053/setup/07-oracle.sh",
+    "day": 53,
+    "time": "14:30"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test local intake full advancement and verified report parity",
+    "step": 1013,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java",
+    "day": 53,
+    "time": "14:45"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test reject-before-read no-clobber and unchanged accepted artifacts",
+    "step": 1014,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java",
+    "day": 53,
+    "time": "15:10"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused integration regression with local filesystem fixtures",
+    "step": 1015,
+    "path": "career/day-053/setup/08-operator-tests.sh",
+    "day": 53,
+    "time": "15:25"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register integrated workflow test in the existing full suite",
+    "step": 1016,
+    "path": "career/project/Makefile",
+    "day": 53,
+    "time": "15:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run clean package and all configured historical regressions",
+    "step": 1017,
+    "path": "career/day-053/setup/09-package-regression.sh",
+    "day": 53,
+    "time": "15:50"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute all four integrated operations from the rebuilt JAR",
+    "step": 1018,
+    "path": "career/day-053/setup/10-artifact-launch.sh",
+    "day": 53,
+    "time": "16:15"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice the integrated review workflow and reason about rejection outcomes",
+    "step": 1019,
+    "path": "career/day-053/02-practice.md",
+    "day": 53,
+    "time": "16:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover integrated local workflow and plan core-domain acceptance audit",
+    "step": 1020,
+    "path": "career/day-053/03-handover.md",
+    "day": 53,
+    "time": "17:00"
   }
 ]

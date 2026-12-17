@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-052",
+  "revision": "atsj-career-053",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -239,7 +239,12 @@ window.DEEPRESEARCH_DATA={
     "Lineage diagnostics": "#e0ab8b",
     "Lineage implementation": "#9ec5eb",
     "Lineage integration": "#bba8dc",
-    "Lineage verification": "#b7d99e"
+    "Lineage verification": "#b7d99e",
+    "Operator workflow": "#84c1b5",
+    "Operator implementation": "#9ec5eb",
+    "Operator integration": "#bba8dc",
+    "Operator diagnostics": "#e0ab8b",
+    "Operator verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -480,7 +485,12 @@ window.DEEPRESEARCH_DATA={
     "Lineage diagnostics": "Revision-only parent substitution and rewritten history",
     "Lineage implementation": "Canonical envelope and single-batch edge validation",
     "Lineage integration": "Guarded successor publication and independent inspection",
-    "Lineage verification": "Exact SHA-256, payload parity and rejection tests"
+    "Lineage verification": "Exact SHA-256, payload parity and rejection tests",
+    "Operator workflow": "Local end-to-end operator contract and handover",
+    "Operator implementation": "Composition of verified domain services",
+    "Operator integration": "Intake, decision advancement and anchored audit",
+    "Operator diagnostics": "Unanchored publication, rejected commands and no-clobber",
+    "Operator verification": "Independent persistence, audit and local integration checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -5041,6 +5051,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 052 · 15:35",
           "status": "Development action",
           "lessonId": "D052-A17"
+        },
+        {
+          "start": 165,
+          "end": 166,
+          "name": "Register integrated workflow test in the existing full suite",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register integrated workflow test in the existing full suite",
+          "anchor": "Day 053 · 15:40",
+          "status": "Development action",
+          "lessonId": "D053-A18"
         }
       ]
     },
@@ -16186,6 +16207,339 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D052-A21"
         }
       ]
+    },
+    "career/day-053/01-contract.md": {
+      "primary": "Operator workflow",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define one integrated operator workflow and acceptance boundaries",
+          "domain": "Operator workflow",
+          "kind": "declaration",
+          "comment": "Define one integrated operator workflow and acceptance boundaries",
+          "anchor": "Day 053 · 09:00",
+          "status": "Development action",
+          "lessonId": "D053-A01"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java": {
+      "primary": "Operator implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Define typed workflow outcomes and controlled fingerprint-named entry paths",
+          "domain": "Operator implementation",
+          "kind": "declaration",
+          "comment": "Define typed workflow outcomes and controlled fingerprint-named entry paths",
+          "anchor": "Day 053 · 09:20",
+          "status": "Development action",
+          "lessonId": "D053-A02"
+        },
+        {
+          "start": 43,
+          "end": 70,
+          "name": "Integrate manifest intake with exact root publication and anchored inspection",
+          "domain": "Operator implementation",
+          "kind": "declaration",
+          "comment": "Integrate manifest intake with exact root publication and anchored inspection",
+          "anchor": "Day 053 · 09:40",
+          "status": "Development action",
+          "lessonId": "D053-A03"
+        },
+        {
+          "start": 72,
+          "end": 90,
+          "name": "Gate command reading and successor publication on complete history",
+          "domain": "Operator implementation",
+          "kind": "declaration",
+          "comment": "Gate command reading and successor publication on complete history",
+          "anchor": "Day 053 · 10:10",
+          "status": "Development action",
+          "lessonId": "D053-A04"
+        },
+        {
+          "start": 92,
+          "end": 100,
+          "name": "Require verified ancestry before audit export",
+          "domain": "Operator implementation",
+          "kind": "declaration",
+          "comment": "Require verified ancestry before audit export",
+          "anchor": "Day 053 · 10:35",
+          "status": "Development action",
+          "lessonId": "D053-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java": {
+      "primary": "Operator integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 84,
+          "name": "Expose start advance inspect and audit through the operator CLI",
+          "domain": "Operator integration",
+          "kind": "declaration",
+          "comment": "Expose start advance inspect and audit through the operator CLI",
+          "anchor": "Day 053 · 11:00",
+          "status": "Development action",
+          "lessonId": "D053-A06"
+        }
+      ]
+    },
+    "career/day-053/setup/01-compile.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Compile integrated operator application and CLI against existing domain",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Compile integrated operator application and CLI against existing domain",
+          "anchor": "Day 053 · 11:25",
+          "status": "Development action",
+          "lessonId": "D053-A07"
+        }
+      ]
+    },
+    "career/day-053/setup/02-prepare.sh": {
+      "primary": "Operator integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Prepare mixed artifact receipt intake and revision-aware commands",
+          "domain": "Operator integration",
+          "kind": "declaration",
+          "comment": "Prepare mixed artifact receipt intake and revision-aware commands",
+          "anchor": "Day 053 · 11:40",
+          "status": "Development action",
+          "lessonId": "D053-A08"
+        }
+      ]
+    },
+    "career/day-053/setup/03-start-advance.sh": {
+      "primary": "Operator integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Run independent processes for intake and two accepted decision batches",
+          "domain": "Operator integration",
+          "kind": "declaration",
+          "comment": "Run independent processes for intake and two accepted decision batches",
+          "anchor": "Day 053 · 12:00",
+          "status": "Development action",
+          "lessonId": "D053-A09"
+        }
+      ]
+    },
+    "career/day-053/setup/04-inspect-audit.sh": {
+      "primary": "Operator integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Inspect retained final history and publish verified audit CSV",
+          "domain": "Operator integration",
+          "kind": "declaration",
+          "comment": "Inspect retained final history and publish verified audit CSV",
+          "anchor": "Day 053 · 13:00",
+          "status": "Development action",
+          "lessonId": "D053-A10"
+        }
+      ]
+    },
+    "career/day-053/setup/05-gap-probe.sh": {
+      "primary": "Operator diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Reproduce unanchored publication risk of a single-edge-only operator gate",
+          "domain": "Operator diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce unanchored publication risk of a single-edge-only operator gate",
+          "anchor": "Day 053 · 13:20",
+          "status": "Development action",
+          "lessonId": "D053-A11"
+        }
+      ]
+    },
+    "career/day-053/setup/06-rejections.sh": {
+      "primary": "Operator diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Reject incomplete history invalid commands depth exhaustion and existing paths",
+          "domain": "Operator diagnostics",
+          "kind": "declaration",
+          "comment": "Reject incomplete history invalid commands depth exhaustion and existing paths",
+          "anchor": "Day 053 · 13:40",
+          "status": "Development action",
+          "lessonId": "D053-A12"
+        }
+      ]
+    },
+    "career/day-053/setup/verify-workflow.py": {
+      "primary": "Operator verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Build independent exact entry fingerprint and audit row oracle",
+          "domain": "Operator verification",
+          "kind": "declaration",
+          "comment": "Build independent exact entry fingerprint and audit row oracle",
+          "anchor": "Day 053 · 14:10",
+          "status": "Development action",
+          "lessonId": "D053-A13"
+        }
+      ]
+    },
+    "career/day-053/setup/07-oracle.sh": {
+      "primary": "Operator verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Verify accepted history and exported transitions using independent Python oracle",
+          "domain": "Operator verification",
+          "kind": "declaration",
+          "comment": "Verify accepted history and exported transitions using independent Python oracle",
+          "anchor": "Day 053 · 14:30",
+          "status": "Development action",
+          "lessonId": "D053-A14"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java": {
+      "primary": "Operator verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 88,
+          "name": "Test local intake full advancement and verified report parity",
+          "domain": "Operator verification",
+          "kind": "declaration",
+          "comment": "Test local intake full advancement and verified report parity",
+          "anchor": "Day 053 · 14:45",
+          "status": "Development action",
+          "lessonId": "D053-A15"
+        },
+        {
+          "start": 90,
+          "end": 123,
+          "name": "Test reject-before-read no-clobber and unchanged accepted artifacts",
+          "domain": "Operator verification",
+          "kind": "declaration",
+          "comment": "Test reject-before-read no-clobber and unchanged accepted artifacts",
+          "anchor": "Day 053 · 15:10",
+          "status": "Development action",
+          "lessonId": "D053-A16"
+        }
+      ]
+    },
+    "career/day-053/setup/08-operator-tests.sh": {
+      "primary": "Operator verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused integration regression with local filesystem fixtures",
+          "domain": "Operator verification",
+          "kind": "declaration",
+          "comment": "Execute focused integration regression with local filesystem fixtures",
+          "anchor": "Day 053 · 15:25",
+          "status": "Development action",
+          "lessonId": "D053-A17"
+        }
+      ]
+    },
+    "career/day-053/setup/09-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run clean package and all configured historical regressions",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run clean package and all configured historical regressions",
+          "anchor": "Day 053 · 15:50",
+          "status": "Development action",
+          "lessonId": "D053-A19"
+        }
+      ]
+    },
+    "career/day-053/setup/10-artifact-launch.sh": {
+      "primary": "Operator verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Execute all four integrated operations from the rebuilt JAR",
+          "domain": "Operator verification",
+          "kind": "declaration",
+          "comment": "Execute all four integrated operations from the rebuilt JAR",
+          "anchor": "Day 053 · 16:15",
+          "status": "Development action",
+          "lessonId": "D053-A20"
+        }
+      ]
+    },
+    "career/day-053/02-practice.md": {
+      "primary": "Operator workflow",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Practice the integrated review workflow and reason about rejection outcomes",
+          "domain": "Operator workflow",
+          "kind": "declaration",
+          "comment": "Practice the integrated review workflow and reason about rejection outcomes",
+          "anchor": "Day 053 · 16:40",
+          "status": "Development action",
+          "lessonId": "D053-A21"
+        }
+      ]
+    },
+    "career/day-053/03-handover.md": {
+      "primary": "Operator workflow",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover integrated local workflow and plan core-domain acceptance audit",
+          "domain": "Operator workflow",
+          "kind": "declaration",
+          "comment": "Handover integrated local workflow and plan core-domain acceptance audit",
+          "anchor": "Day 053 · 17:00",
+          "status": "Development action",
+          "lessonId": "D053-A22"
+        }
+      ]
     }
   },
   "sections": [
@@ -16726,6 +17080,17 @@ window.DEEPRESEARCH_DATA={
         "Lineage implementation",
         "Lineage integration",
         "Lineage verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 053",
+      [
+        "Operator workflow",
+        "Operator implementation",
+        "Operator integration",
+        "Operator diagnostics",
+        "Operator verification",
         "Build integration"
       ]
     ]
@@ -17987,6 +18352,33 @@ window.DEEPRESEARCH_DATA={
         "career/day-052/setup/08-artifact-launch.sh#L1-L7",
         "career/day-052/02-practice.md#L1-L2",
         "career/day-052/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 053 · Integrated operator review workflow: intake, decision, save and verified ancestry",
+      "ids": [
+        "career/day-053/01-contract.md#L1-L6",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L1-L41",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L43-L70",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L72-L90",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L92-L100",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java#L1-L84",
+        "career/day-053/setup/01-compile.sh#L1-L1",
+        "career/day-053/setup/02-prepare.sh#L1-L12",
+        "career/day-053/setup/03-start-advance.sh#L1-L8",
+        "career/day-053/setup/04-inspect-audit.sh#L1-L4",
+        "career/day-053/setup/05-gap-probe.sh#L1-L5",
+        "career/day-053/setup/06-rejections.sh#L1-L15",
+        "career/day-053/setup/verify-workflow.py#L1-L23",
+        "career/day-053/setup/07-oracle.sh#L1-L1",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L1-L88",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L90-L123",
+        "career/day-053/setup/08-operator-tests.sh#L1-L2",
+        "career/project/Makefile#L165-L166",
+        "career/day-053/setup/09-package-regression.sh#L1-L1",
+        "career/day-053/setup/10-artifact-launch.sh#L1-L5",
+        "career/day-053/02-practice.md#L1-L2",
+        "career/day-053/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -24969,6 +25361,160 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-052/02-practice.md#L1-L2"
+    },
+    {
+      "to": "career/day-053/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-052/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L43-L70",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L1-L41"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L72-L90",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L43-L70"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L92-L100",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L72-L90"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java#L1-L84",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L92-L100"
+    },
+    {
+      "to": "career/day-053/setup/01-compile.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java#L1-L84"
+    },
+    {
+      "to": "career/day-053/setup/02-prepare.sh#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/01-compile.sh#L1-L1"
+    },
+    {
+      "to": "career/day-053/setup/03-start-advance.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/02-prepare.sh#L1-L12"
+    },
+    {
+      "to": "career/day-053/setup/04-inspect-audit.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/03-start-advance.sh#L1-L8"
+    },
+    {
+      "to": "career/day-053/setup/05-gap-probe.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/04-inspect-audit.sh#L1-L4"
+    },
+    {
+      "to": "career/day-053/setup/06-rejections.sh#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/05-gap-probe.sh#L1-L5"
+    },
+    {
+      "to": "career/day-053/setup/verify-workflow.py#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/06-rejections.sh#L1-L15"
+    },
+    {
+      "to": "career/day-053/setup/07-oracle.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/verify-workflow.py#L1-L23"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L1-L88",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/07-oracle.sh#L1-L1"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L90-L123",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L1-L88"
+    },
+    {
+      "to": "career/day-053/setup/08-operator-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L90-L123"
+    },
+    {
+      "to": "career/project/Makefile#L165-L166",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/08-operator-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-053/setup/09-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L165-L166"
+    },
+    {
+      "to": "career/day-053/setup/10-artifact-launch.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/09-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-053/02-practice.md#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/setup/10-artifact-launch.sh#L1-L5"
+    },
+    {
+      "to": "career/day-053/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/02-practice.md#L1-L2"
     }
   ],
   "events": [
@@ -25969,7 +26515,29 @@ window.DEEPRESEARCH_DATA={
     "career/day-052/setup/07-package-regression.sh#L1-L1",
     "career/day-052/setup/08-artifact-launch.sh#L1-L7",
     "career/day-052/02-practice.md#L1-L2",
-    "career/day-052/03-handover.md#L1-L5"
+    "career/day-052/03-handover.md#L1-L5",
+    "career/day-053/01-contract.md#L1-L6",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L1-L41",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L43-L70",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L72-L90",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L92-L100",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java#L1-L84",
+    "career/day-053/setup/01-compile.sh#L1-L1",
+    "career/day-053/setup/02-prepare.sh#L1-L12",
+    "career/day-053/setup/03-start-advance.sh#L1-L8",
+    "career/day-053/setup/04-inspect-audit.sh#L1-L4",
+    "career/day-053/setup/05-gap-probe.sh#L1-L5",
+    "career/day-053/setup/06-rejections.sh#L1-L15",
+    "career/day-053/setup/verify-workflow.py#L1-L23",
+    "career/day-053/setup/07-oracle.sh#L1-L1",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L1-L88",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L90-L123",
+    "career/day-053/setup/08-operator-tests.sh#L1-L2",
+    "career/project/Makefile#L165-L166",
+    "career/day-053/setup/09-package-regression.sh#L1-L1",
+    "career/day-053/setup/10-artifact-launch.sh#L1-L5",
+    "career/day-053/02-practice.md#L1-L2",
+    "career/day-053/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -26204,9 +26772,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 786,
-    "blocks": 998,
-    "steps": 998,
+    "files": 803,
+    "blocks": 1020,
+    "steps": 1020,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -31199,6 +31767,116 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 052 · Handover complete local ancestry verification and plan operator integration",
       "startStep": 998,
       "id": "career/day-052/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 053 · Define one integrated operator workflow and acceptance boundaries",
+      "startStep": 999,
+      "id": "career/day-053/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 053 · Define typed workflow outcomes and controlled fingerprint-named entry paths",
+      "startStep": 1000,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L1-L41"
+    },
+    {
+      "title": "Day 053 · Integrate manifest intake with exact root publication and anchored inspection",
+      "startStep": 1001,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L43-L70"
+    },
+    {
+      "title": "Day 053 · Gate command reading and successor publication on complete history",
+      "startStep": 1002,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L72-L90"
+    },
+    {
+      "title": "Day 053 · Require verified ancestry before audit export",
+      "startStep": 1003,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationOperatorWorkflow.java#L92-L100"
+    },
+    {
+      "title": "Day 053 · Expose start advance inspect and audit through the operator CLI",
+      "startStep": 1004,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationOperatorDemo.java#L1-L84"
+    },
+    {
+      "title": "Day 053 · Compile integrated operator application and CLI against existing domain",
+      "startStep": 1005,
+      "id": "career/day-053/setup/01-compile.sh#L1-L1"
+    },
+    {
+      "title": "Day 053 · Prepare mixed artifact receipt intake and revision-aware commands",
+      "startStep": 1006,
+      "id": "career/day-053/setup/02-prepare.sh#L1-L12"
+    },
+    {
+      "title": "Day 053 · Run independent processes for intake and two accepted decision batches",
+      "startStep": 1007,
+      "id": "career/day-053/setup/03-start-advance.sh#L1-L8"
+    },
+    {
+      "title": "Day 053 · Inspect retained final history and publish verified audit CSV",
+      "startStep": 1008,
+      "id": "career/day-053/setup/04-inspect-audit.sh#L1-L4"
+    },
+    {
+      "title": "Day 053 · Reproduce unanchored publication risk of a single-edge-only operator gate",
+      "startStep": 1009,
+      "id": "career/day-053/setup/05-gap-probe.sh#L1-L5"
+    },
+    {
+      "title": "Day 053 · Reject incomplete history invalid commands depth exhaustion and existing paths",
+      "startStep": 1010,
+      "id": "career/day-053/setup/06-rejections.sh#L1-L15"
+    },
+    {
+      "title": "Day 053 · Build independent exact entry fingerprint and audit row oracle",
+      "startStep": 1011,
+      "id": "career/day-053/setup/verify-workflow.py#L1-L23"
+    },
+    {
+      "title": "Day 053 · Verify accepted history and exported transitions using independent Python oracle",
+      "startStep": 1012,
+      "id": "career/day-053/setup/07-oracle.sh#L1-L1"
+    },
+    {
+      "title": "Day 053 · Test local intake full advancement and verified report parity",
+      "startStep": 1013,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L1-L88"
+    },
+    {
+      "title": "Day 053 · Test reject-before-read no-clobber and unchanged accepted artifacts",
+      "startStep": 1014,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationOperatorWorkflowTest.java#L90-L123"
+    },
+    {
+      "title": "Day 053 · Execute focused integration regression with local filesystem fixtures",
+      "startStep": 1015,
+      "id": "career/day-053/setup/08-operator-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 053 · Register integrated workflow test in the existing full suite",
+      "startStep": 1016,
+      "id": "career/project/Makefile#L165-L166"
+    },
+    {
+      "title": "Day 053 · Run clean package and all configured historical regressions",
+      "startStep": 1017,
+      "id": "career/day-053/setup/09-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 053 · Execute all four integrated operations from the rebuilt JAR",
+      "startStep": 1018,
+      "id": "career/day-053/setup/10-artifact-launch.sh#L1-L5"
+    },
+    {
+      "title": "Day 053 · Practice the integrated review workflow and reason about rejection outcomes",
+      "startStep": 1019,
+      "id": "career/day-053/02-practice.md#L1-L2"
+    },
+    {
+      "title": "Day 053 · Handover integrated local workflow and plan core-domain acceptance audit",
+      "startStep": 1020,
+      "id": "career/day-053/03-handover.md#L1-L5"
     }
   ]
 };

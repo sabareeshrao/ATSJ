@@ -1,0 +1,13 @@
+[
+  {
+    "id": 915,
+    "code": "Q0915",
+    "question": "Do you write Integration Test cases or End-to-End tests?",
+    "answer": "Both have distinct purposes. Integration tests in this reference project run the real manifest validator, receipt files, decision parser, lineage storage and audit publisher together in a temporary directory; they assert exact outcomes and unchanged outputs after rejection. End-to-end testing drives the packaged operator CLI across separate processes from intake to two accepted batches, inspection and audit, with an independent Python oracle checking persisted fingerprint names and audit rows. Smaller component tests still isolate boundary cases. These are executed local integration and CLI end-to-end checks, not browser, HTTP, database, cloud or professional employment evidence.",
+    "day": 53,
+    "step": 1018,
+    "action": "D053-A20",
+    "status": "introduced",
+    "evidence": "career/day-053/VERIFICATION.md"
+  }
+]
