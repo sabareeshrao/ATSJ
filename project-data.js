@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-042",
+  "revision": "atsj-career-043",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -196,7 +196,10 @@ window.DEEPRESEARCH_DATA={
     "Batch diagnostics": "#e0ab8b",
     "Typed batch implementation": "#9ec5eb",
     "Batch integration": "#bba8dc",
-    "Batch verification": "#b7d99e"
+    "Batch verification": "#b7d99e",
+    "Path diagnostics": "#e0ab8b",
+    "Manifest implementation": "#9ec5eb",
+    "Manifest integration": "#bba8dc"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -394,7 +397,10 @@ window.DEEPRESEARCH_DATA={
     "Batch diagnostics": "Fail-fast defect and correction",
     "Typed batch implementation": "Sealed results, narrow exception boundaries and summary counts",
     "Batch integration": "CLI batch outcomes and fixed-order status totals",
-    "Batch verification": "Independent order/count verification and invariant tests"
+    "Batch verification": "Independent order/count verification and invariant tests",
+    "Path diagnostics": "Path escape defect and controlled root policy",
+    "Manifest implementation": "Strict UTF-8 parsing and physical row types",
+    "Manifest integration": "Rejoin typed outcomes at original physical lines"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4845,6 +4851,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 042 · 14:40",
           "status": "Development action",
           "lessonId": "D042-A16"
+        },
+        {
+          "start": 135,
+          "end": 136,
+          "name": "Register manifest parser regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register manifest parser regression main",
+          "anchor": "Day 043 · 14:40",
+          "status": "Development action",
+          "lessonId": "D043-A16"
         }
       ]
     },
@@ -12955,6 +12972,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D042-A20"
         }
       ]
+    },
+    "career/day-043/01-contract.md": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define bounded UTF-8 TSV request manifest and trusted-root contract",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Define bounded UTF-8 TSV request manifest and trusted-root contract",
+          "anchor": "Day 043 · 09:00",
+          "status": "Development action",
+          "lessonId": "D043-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/batchmanifest/NaiveResolveProbe.java": {
+      "primary": "Path diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 11,
+          "name": "Construct naive relative resolution defect fixture",
+          "domain": "Path diagnostics",
+          "kind": "declaration",
+          "comment": "Construct naive relative resolution defect fixture",
+          "anchor": "Day 043 · 09:20",
+          "status": "Development action",
+          "lessonId": "D043-A02"
+        }
+      ]
+    },
+    "career/day-043/setup/01-path-defect.sh": {
+      "primary": "Path diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce root escape without opening an outside artifact",
+          "domain": "Path diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce root escape without opening an outside artifact",
+          "anchor": "Day 043 · 09:40",
+          "status": "Development action",
+          "lessonId": "D043-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java": {
+      "primary": "Manifest implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 47,
+          "name": "Model accepted and rejected physical rows as immutable types",
+          "domain": "Manifest implementation",
+          "kind": "declaration",
+          "comment": "Model accepted and rejected physical rows as immutable types",
+          "anchor": "Day 043 · 10:00",
+          "status": "Development action",
+          "lessonId": "D043-A04"
+        },
+        {
+          "start": 49,
+          "end": 85,
+          "name": "Bound reads and decode strict UTF-8 before parsing data rows",
+          "domain": "Manifest implementation",
+          "kind": "declaration",
+          "comment": "Bound reads and decode strict UTF-8 before parsing data rows",
+          "anchor": "Day 043 · 10:20",
+          "status": "Development action",
+          "lessonId": "D043-A05"
+        },
+        {
+          "start": 87,
+          "end": 113,
+          "name": "Enforce controlled relative paths and reject existing symlinks",
+          "domain": "Manifest implementation",
+          "kind": "declaration",
+          "comment": "Enforce controlled relative paths and reject existing symlinks",
+          "anchor": "Day 043 · 10:40",
+          "status": "Development action",
+          "lessonId": "D043-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptManifestDemo.java": {
+      "primary": "Manifest integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 48,
+          "name": "Integrate accepted manifest rows with typed receipt batch",
+          "domain": "Manifest integration",
+          "kind": "declaration",
+          "comment": "Integrate accepted manifest rows with typed receipt batch",
+          "anchor": "Day 043 · 11:00",
+          "status": "Development action",
+          "lessonId": "D043-A07"
+        }
+      ]
+    },
+    "career/day-043/setup/verify-manifest-summary.py": {
+      "primary": "Manifest verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 40,
+          "name": "Independently verify physical-line ordering and reconciled totals",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Independently verify physical-line ordering and reconciled totals",
+          "anchor": "Day 043 · 11:20",
+          "status": "Development action",
+          "lessonId": "D043-A08"
+        }
+      ]
+    },
+    "career/day-043/setup/02-mixed-manifest.sh": {
+      "primary": "Path diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 10,
+          "name": "Verify traversal rejection and continued processing of mixed rows",
+          "domain": "Path diagnostics",
+          "kind": "declaration",
+          "comment": "Verify traversal rejection and continued processing of mixed rows",
+          "anchor": "Day 043 · 11:40",
+          "status": "Development action",
+          "lessonId": "D043-A09"
+        }
+      ]
+    },
+    "career/day-043/setup/03-valid-manifest.sh": {
+      "primary": "Manifest integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Verify CRLF and duplicate valid requests",
+          "domain": "Manifest integration",
+          "kind": "declaration",
+          "comment": "Verify CRLF and duplicate valid requests",
+          "anchor": "Day 043 · 12:00",
+          "status": "Development action",
+          "lessonId": "D043-A10"
+        }
+      ]
+    },
+    "career/day-043/setup/04-empty-invalid-manifest.sh": {
+      "primary": "Manifest integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Verify empty manifest and global bad-header rejection",
+          "domain": "Manifest integration",
+          "kind": "declaration",
+          "comment": "Verify empty manifest and global bad-header rejection",
+          "anchor": "Day 043 · 13:00",
+          "status": "Development action",
+          "lessonId": "D043-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java": {
+      "primary": "Manifest verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 48,
+          "name": "Construct isolated Unicode and path-policy test fixtures",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Construct isolated Unicode and path-policy test fixtures",
+          "anchor": "Day 043 · 13:20",
+          "status": "Development action",
+          "lessonId": "D043-A12"
+        },
+        {
+          "start": 49,
+          "end": 65,
+          "name": "Check rejection order immutable rows and line endings",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Check rejection order immutable rows and line endings",
+          "anchor": "Day 043 · 13:40",
+          "status": "Development action",
+          "lessonId": "D043-A13"
+        },
+        {
+          "start": 67,
+          "end": 99,
+          "name": "Verify byte and row bounds and clean test fixtures",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Verify byte and row bounds and clean test fixtures",
+          "anchor": "Day 043 · 14:00",
+          "status": "Development action",
+          "lessonId": "D043-A14"
+        }
+      ]
+    },
+    "career/day-043/setup/05-manifest-tests.sh": {
+      "primary": "Manifest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused request manifest regression assertions",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Execute focused request manifest regression assertions",
+          "anchor": "Day 043 · 14:20",
+          "status": "Development action",
+          "lessonId": "D043-A15"
+        }
+      ]
+    },
+    "career/day-043/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean package and regression gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean package and regression gate",
+          "anchor": "Day 043 · 15:00",
+          "status": "Development action",
+          "lessonId": "D043-A17"
+        }
+      ]
+    },
+    "career/day-043/setup/07-artifact-launch.sh": {
+      "primary": "Manifest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 51,
+          "name": "Verify twenty-five packaged entry points including manifest batch CLI",
+          "domain": "Manifest verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-five packaged entry points including manifest batch CLI",
+          "anchor": "Day 043 · 15:40",
+          "status": "Development action",
+          "lessonId": "D043-A18"
+        }
+      ]
+    },
+    "career/day-043/02-practice.md": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice bounded manifest parsing and physical-line reconciliation",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Practice bounded manifest parsing and physical-line reconciliation",
+          "anchor": "Day 043 · 16:20",
+          "status": "Development action",
+          "lessonId": "D043-A19"
+        }
+      ]
+    },
+    "career/day-043/03-handover.md": {
+      "primary": "Manifest design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover request manifest parser and prepare validation report export",
+          "domain": "Manifest design",
+          "kind": "declaration",
+          "comment": "Handover request manifest parser and prepare validation report export",
+          "anchor": "Day 043 · 17:00",
+          "status": "Development action",
+          "lessonId": "D043-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -13385,6 +13701,17 @@ window.DEEPRESEARCH_DATA={
         "Typed batch implementation",
         "Batch integration",
         "Batch verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 043",
+      [
+        "Manifest design",
+        "Path diagnostics",
+        "Manifest implementation",
+        "Manifest integration",
+        "Manifest verification",
         "Build integration"
       ]
     ]
@@ -14393,6 +14720,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-042/setup/07-artifact-launch.sh#L1-L46",
         "career/day-042/02-practice.md#L1-L5",
         "career/day-042/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 043 · Bounded batch request manifest parsing and controlled path policy",
+      "ids": [
+        "career/day-043/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/batchmanifest/NaiveResolveProbe.java#L1-L11",
+        "career/day-043/setup/01-path-defect.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L1-L47",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L49-L85",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L87-L113",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptManifestDemo.java#L1-L48",
+        "career/day-043/setup/verify-manifest-summary.py#L1-L40",
+        "career/day-043/setup/02-mixed-manifest.sh#L1-L10",
+        "career/day-043/setup/03-valid-manifest.sh#L1-L4",
+        "career/day-043/setup/04-empty-invalid-manifest.sh#L1-L6",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L1-L48",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L49-L65",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L67-L99",
+        "career/day-043/setup/05-manifest-tests.sh#L1-L2",
+        "career/project/Makefile#L135-L136",
+        "career/day-043/setup/06-package-regression.sh#L1-L1",
+        "career/day-043/setup/07-artifact-launch.sh#L1-L51",
+        "career/day-043/02-practice.md#L1-L5",
+        "career/day-043/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -19954,6 +20306,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-042/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-043/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-042/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/batchmanifest/NaiveResolveProbe.java#L1-L11",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-043/setup/01-path-defect.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/batchmanifest/NaiveResolveProbe.java#L1-L11"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L1-L47",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/01-path-defect.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L49-L85",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L1-L47"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L87-L113",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L49-L85"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptManifestDemo.java#L1-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L87-L113"
+    },
+    {
+      "to": "career/day-043/setup/verify-manifest-summary.py#L1-L40",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptManifestDemo.java#L1-L48"
+    },
+    {
+      "to": "career/day-043/setup/02-mixed-manifest.sh#L1-L10",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/verify-manifest-summary.py#L1-L40"
+    },
+    {
+      "to": "career/day-043/setup/03-valid-manifest.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/02-mixed-manifest.sh#L1-L10"
+    },
+    {
+      "to": "career/day-043/setup/04-empty-invalid-manifest.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/03-valid-manifest.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L1-L48",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/04-empty-invalid-manifest.sh#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L49-L65",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L1-L48"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L67-L99",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L49-L65"
+    },
+    {
+      "to": "career/day-043/setup/05-manifest-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L67-L99"
+    },
+    {
+      "to": "career/project/Makefile#L135-L136",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/05-manifest-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-043/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L135-L136"
+    },
+    {
+      "to": "career/day-043/setup/07-artifact-launch.sh#L1-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-043/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/setup/07-artifact-launch.sh#L1-L51"
+    },
+    {
+      "to": "career/day-043/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-043/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -20751,7 +21243,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-042/setup/06-package-regression.sh#L1-L1",
     "career/day-042/setup/07-artifact-launch.sh#L1-L46",
     "career/day-042/02-practice.md#L1-L5",
-    "career/day-042/03-handover.md#L1-L5"
+    "career/day-042/03-handover.md#L1-L5",
+    "career/day-043/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/batchmanifest/NaiveResolveProbe.java#L1-L11",
+    "career/day-043/setup/01-path-defect.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L1-L47",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L49-L85",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L87-L113",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptManifestDemo.java#L1-L48",
+    "career/day-043/setup/verify-manifest-summary.py#L1-L40",
+    "career/day-043/setup/02-mixed-manifest.sh#L1-L10",
+    "career/day-043/setup/03-valid-manifest.sh#L1-L4",
+    "career/day-043/setup/04-empty-invalid-manifest.sh#L1-L6",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L1-L48",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L49-L65",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L67-L99",
+    "career/day-043/setup/05-manifest-tests.sh#L1-L2",
+    "career/project/Makefile#L135-L136",
+    "career/day-043/setup/06-package-regression.sh#L1-L1",
+    "career/day-043/setup/07-artifact-launch.sh#L1-L51",
+    "career/day-043/02-practice.md#L1-L5",
+    "career/day-043/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -20986,9 +21498,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 634,
-    "blocks": 795,
-    "steps": 795,
+    "files": 649,
+    "blocks": 815,
+    "steps": 815,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -24966,6 +25478,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 042 · Handover typed validation batch and prepare request manifest parser",
       "startStep": 795,
       "id": "career/day-042/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 043 · Define bounded UTF-8 TSV request manifest and trusted-root contract",
+      "startStep": 796,
+      "id": "career/day-043/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 043 · Construct naive relative resolution defect fixture",
+      "startStep": 797,
+      "id": "career/project/packaged/fixtures/batchmanifest/NaiveResolveProbe.java#L1-L11"
+    },
+    {
+      "title": "Day 043 · Reproduce root escape without opening an outside artifact",
+      "startStep": 798,
+      "id": "career/day-043/setup/01-path-defect.sh#L1-L3"
+    },
+    {
+      "title": "Day 043 · Model accepted and rejected physical rows as immutable types",
+      "startStep": 799,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L1-L47"
+    },
+    {
+      "title": "Day 043 · Bound reads and decode strict UTF-8 before parsing data rows",
+      "startStep": 800,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L49-L85"
+    },
+    {
+      "title": "Day 043 · Enforce controlled relative paths and reject existing symlinks",
+      "startStep": 801,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java#L87-L113"
+    },
+    {
+      "title": "Day 043 · Integrate accepted manifest rows with typed receipt batch",
+      "startStep": 802,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ReceiptManifestDemo.java#L1-L48"
+    },
+    {
+      "title": "Day 043 · Independently verify physical-line ordering and reconciled totals",
+      "startStep": 803,
+      "id": "career/day-043/setup/verify-manifest-summary.py#L1-L40"
+    },
+    {
+      "title": "Day 043 · Verify traversal rejection and continued processing of mixed rows",
+      "startStep": 804,
+      "id": "career/day-043/setup/02-mixed-manifest.sh#L1-L10"
+    },
+    {
+      "title": "Day 043 · Verify CRLF and duplicate valid requests",
+      "startStep": 805,
+      "id": "career/day-043/setup/03-valid-manifest.sh#L1-L4"
+    },
+    {
+      "title": "Day 043 · Verify empty manifest and global bad-header rejection",
+      "startStep": 806,
+      "id": "career/day-043/setup/04-empty-invalid-manifest.sh#L1-L6"
+    },
+    {
+      "title": "Day 043 · Construct isolated Unicode and path-policy test fixtures",
+      "startStep": 807,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L1-L48"
+    },
+    {
+      "title": "Day 043 · Check rejection order immutable rows and line endings",
+      "startStep": 808,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L49-L65"
+    },
+    {
+      "title": "Day 043 · Verify byte and row bounds and clean test fixtures",
+      "startStep": 809,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/BatchRequestManifestTest.java#L67-L99"
+    },
+    {
+      "title": "Day 043 · Execute focused request manifest regression assertions",
+      "startStep": 810,
+      "id": "career/day-043/setup/05-manifest-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 043 · Register manifest parser regression main",
+      "startStep": 811,
+      "id": "career/project/Makefile#L135-L136"
+    },
+    {
+      "title": "Day 043 · Run complete clean package and regression gate",
+      "startStep": 812,
+      "id": "career/day-043/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 043 · Verify twenty-five packaged entry points including manifest batch CLI",
+      "startStep": 813,
+      "id": "career/day-043/setup/07-artifact-launch.sh#L1-L51"
+    },
+    {
+      "title": "Day 043 · Practice bounded manifest parsing and physical-line reconciliation",
+      "startStep": 814,
+      "id": "career/day-043/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 043 · Handover request manifest parser and prepare validation report export",
+      "startStep": 815,
+      "id": "career/day-043/03-handover.md#L1-L5"
     }
   ]
 };

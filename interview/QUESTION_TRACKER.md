@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 278 introduced, 2030 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 279 introduced, 2029 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -511,3 +511,9 @@ No original interview questions introduced. The inventory has Java collection ha
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q0289 | What strategies do you majorly use for exception handling? | 781 | Introduced; practice pending |
+
+## Day 043
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q2112 | What is the difference between java.io.File and java.nio.file.Path? | 801 | Introduced; practice pending |

@@ -131,3 +131,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptCodecTest
 
 # Day 042 — typed per-artifact batch validation regression.
 PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptBatchTest
+
+# Day 043 — bounded request manifest and controlled path policy regression.
+PACKAGED_TESTS += com.atsj.survey.service.BatchRequestManifestTest

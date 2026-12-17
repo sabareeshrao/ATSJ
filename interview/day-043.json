@@ -1,0 +1,13 @@
+[
+  {
+    "id": 2112,
+    "code": "Q2112",
+    "question": "What is the difference between java.io.File and java.nio.file.Path?",
+    "answer": "java.io.File is the older abstract pathname representation, with methods such as exists and toPath. java.nio.file.Path represents a filesystem path and provides composition and comparison operations such as resolve, normalize and startsWith; java.nio.file.Files performs I/O. Path.toRealPath resolves an existing path through the filesystem, whereas normalize only removes redundant lexical segments. The defect probe shows that resolve plus normalize can escape a root through parent segments. The manifest parser applies an explicit relative-path policy and checks existing symlinks under a stable trusted root.",
+    "day": 43,
+    "step": 801,
+    "action": "D043-A06",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/BatchRequestManifest.java"
+  }
+]

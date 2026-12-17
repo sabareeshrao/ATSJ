@@ -1326,6 +1326,11 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     },
@@ -1361,6 +1366,11 @@
           "day": 42,
           "step": 790,
           "path": "career/day-042/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     },
@@ -1501,6 +1511,11 @@
           "day": 42,
           "step": 790,
           "path": "career/day-042/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     },
@@ -1696,6 +1711,11 @@
           "day": 42,
           "step": 790,
           "path": "career/day-042/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     },
@@ -2721,6 +2741,11 @@
           "day": 41,
           "step": 770,
           "path": "career/day-041/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     },
@@ -2956,6 +2981,11 @@
           "day": 42,
           "step": 790,
           "path": "career/day-042/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     },
@@ -2986,6 +3016,41 @@
           "day": 42,
           "step": 790,
           "path": "career/day-042/VERIFICATION.md"
+        },
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0148",
+      "day": 43,
+      "category": "Core Java",
+      "name": "Parse bounded UTF-8 TSV manifests with physical-line diagnostics",
+      "step": 800,
+      "proof": "Enforce byte and row limits, exact header and strict decoder; retain rejected and accepted rows, duplicates and physical line positions.",
+      "evidence": [
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0149",
+      "day": 43,
+      "category": "Development",
+      "name": "Enforce controlled relative paths and reconcile original manifest outcomes",
+      "step": 801,
+      "proof": "Reject traversal, absolute paths and existing symbolic links under a stable trusted root; rejoin verified accepted requests with row rejections and independently reconcile counts.",
+      "evidence": [
+        {
+          "day": 43,
+          "step": 810,
+          "path": "career/day-043/VERIFICATION.md"
         }
       ]
     }
@@ -3696,6 +3761,27 @@
         "Outlook"
       ],
       "task": "Run mixed, valid and empty batches; reconcile ordered outcome counts and explain expected versus unexpected exception handling."
+    },
+    {
+      "day": 43,
+      "achievement": "Bounded manifest parsing, strict UTF-8, physical-line row outcomes, controlled relative paths and ordered batch integration.",
+      "next": "Reusable manifest validation diagnostics and immutable validation report export",
+      "reference": "22 new assertions, 1168 total; lexical path escape corrected; 120 production classes and twenty-five JAR entry points",
+      "tech": [
+        "Java",
+        "Path",
+        "Files",
+        "UTF-8",
+        "Records",
+        "Sealed interface",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Run mixed, valid and empty manifests; reconcile row and status totals and explain why lexical normalization is not sufficient for path containment."
     }
   ],
   "technologies": [

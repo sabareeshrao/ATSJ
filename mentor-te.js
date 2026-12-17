@@ -795,7 +795,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D042-A17": "The clean package gate passes 1146 assertions plus the parser probe, preserving earlier code and file contracts.",
     "D042-A18": "Run all previous packaged demos and the new batch CLI on the actual generated ZIP and receipt. Independent verification confirms both matches; exact 114 production classes verified.",
     "D042-A19": "Build mixed, all-valid and empty batches; reconcile total outcomes and status counts and explain why invalid receipt errors are handled before artifact reads.",
-    "D042-A20": "Ordered batch outcomes now preserve errors without aborting later work. Next, read explicit request pairs from a bounded manifest with physical-line diagnostics and path policy."
+    "D042-A20": "Ordered batch outcomes now preserve errors without aborting later work. Next, read explicit request pairs from a bounded manifest with physical-line diagnostics and path policy.",
+    "D043-A01": "Require exact two-column header and physical row diagnostics. Enforce 65,536 bytes and 256 rows before batch execution. Only controlled relative paths beneath an explicitly trusted stable root are allowed.",
+    "D043-A02": "Resolve a parent segment using Path.resolve and normalize. Lexical normalization alone does not keep the candidate under the intended root.",
+    "D043-A03": "The isolated probe prints a candidate outside the supplied root and exits 1. No outside artifact is opened.",
+    "D043-A04": "Sealed row variants retain the physical line number and either a request pair or a rejection code. The Parsed record snapshots rows and extracts accepted requests in order.",
+    "D043-A05": "Read at most the byte limit plus one; reject invalid UTF-8, incorrect headers or too many rows globally. Split with negative limit to preserve empty columns; track each physical line.",
+    "D043-A06": "Reject absolute paths, parent/current segments, empty components, controls and nonportable separators. Resolve each component below the real root and check existing symlinks, including dangling ones. Assume a stable trusted root; this is not a race-safe sandbox.",
+    "D043-A07": "Pass only accepted requests to the existing batch service. Rejoin results at original physical lines, retain rejected rows and print reconciled totals. A rejected row or non-match returns exit 2.",
+    "D043-A08": "Python reads the actual CLI output and confirms line status order, accepted/rejected counts, all six batch statuses and allMatched behavior independently.",
+    "D043-A09": "Nine physical data rows produce five rejections and four accepted requests, including two matches, artifact I/O error and invalid receipt. Mixed exit 2 is expected; independent summary verification passes.",
+    "D043-A10": "Two duplicate valid rows retain their physical line positions and both match. The CLI exits 0 and the independent verifier agrees.",
+    "D043-A11": "Header-only input reports zero rows and exits 0. Incorrect header rejects the entire document before batch verification and exits 1.",
+    "D043-A12": "Test accepted Unicode and spaces, equals signs, duplicates and exact physical row positions. Fixtures include parent paths, absolute paths and symlinks.",
+    "D043-A13": "Assert diagnostic codes in exact order, preserve missing ordinary paths for batch I/O, confirm outside file unchanged and test CRLF and header-only inputs.",
+    "D043-A14": "Test wrong header, BOM, malformed UTF-8, exact and exceeded limits and invalid root. Delete isolated fixtures without following symbolic links.",
+    "D043-A15": "All 22 checks pass for controlled paths, physical row order, immutable results, UTF-8 and strict global bounds.",
+    "D043-A16": "Append the focused manifest parser test to the established package suite; preserve all earlier tests.",
+    "D043-A17": "The clean package passes 1168 assertions plus the parser probe and rebuilds the production archive.",
+    "D043-A18": "Execute all existing packaged entry points plus the new manifest CLI against generated ZIP and receipt fixtures. Independent output verification and the exact 120 production class set pass.",
+    "D043-A19": "Try mixed, valid and empty manifests; explain why global errors differ from per-row failures and why normalize alone cannot guarantee containment.",
+    "D043-A20": "Bounded manifest parsing and ordered batch integration are verified. Next, extract reusable structured diagnostics and export an immutable validation report with independent round-trip checks."
   },
   "files": {},
   "briefEnglishDays": [
@@ -816,6 +836,7 @@ window.TRANSCRIPT_MENTOR_TE={
     39,
     40,
     41,
-    42
+    42,
+    43
   ]
 };

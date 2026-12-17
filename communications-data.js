@@ -4063,6 +4063,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Ordered typed batch validation verified. Next: bounded request manifest parsing with physical-line diagnostics and controlled path policy.",
       "to": "Engineering team",
       "relatedAction": "Handover typed validation batch and prepare request manifest parser"
+    },
+    {
+      "id": "COM-335",
+      "day": 43,
+      "step": 796,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-043",
+      "body": "Add explicit batch request manifests with bounded parsing and physical-line diagnostics before receipt verification.",
+      "to": "Engineering team",
+      "relatedAction": "Define bounded UTF-8 TSV request manifest and trusted-root contract"
+    },
+    {
+      "id": "COM-336",
+      "day": 43,
+      "step": 796,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Request manifest acceptance requirements",
+      "body": "Require exact TSV structure and strict UTF-8. Reject whole-document limits before processing; reject individual malformed rows while continuing valid requests. Restrict paths to an explicit stable trusted root.",
+      "to": "Engineering team",
+      "relatedAction": "Define bounded UTF-8 TSV request manifest and trusted-root contract"
+    },
+    {
+      "id": "COM-337",
+      "day": 43,
+      "step": 798,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Naive relative path escape reproduced",
+      "body": "Resolving and normalizing a parent segment escapes the request root. The defect probe exits 1 without opening an outside file.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce root escape without opening an outside artifact"
+    },
+    {
+      "id": "COM-338",
+      "day": 43,
+      "step": 804,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Mixed manifest correction verified",
+      "body": "Nine rows retained, five rejected and four accepted; final match follows earlier errors. Traversal and symlink diagnostics are explicit. Independent order and totals checks pass.",
+      "to": "Engineering team",
+      "relatedAction": "Verify traversal rejection and continued processing of mixed rows"
+    },
+    {
+      "id": "COM-339",
+      "day": 43,
+      "step": 806,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Valid and empty manifest behavior verified",
+      "body": "Duplicate CRLF requests match; empty header-only manifest succeeds; wrong header rejects globally before batch execution.",
+      "to": "Engineering team",
+      "relatedAction": "Verify empty manifest and global bad-header rejection"
+    },
+    {
+      "id": "COM-340",
+      "day": 43,
+      "step": 810,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Manifest regression tests passed",
+      "body": "22 focused assertions passed including physical rows, Unicode, strict limits and existing symlink rejection.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused request manifest regression assertions"
+    },
+    {
+      "id": "COM-341",
+      "day": 43,
+      "step": 812,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1168 assertions plus the parser probe passed; earlier package entry points are retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean package and regression gate"
+    },
+    {
+      "id": "COM-342",
+      "day": 43,
+      "step": 815,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 043 handover — ATSJ-043",
+      "body": "Bounded request manifest integration verified. Next: reusable validation diagnostics and immutable structured validation report export.",
+      "to": "Engineering team",
+      "relatedAction": "Handover request manifest parser and prepare validation report export"
     }
   ],
   "defects": [
@@ -4449,6 +4545,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 778,
       "verifiedAt": 784,
       "proof": "FailFastReceiptProbe exited 1 after completing 1 of 3 receipts. Corrected ReceiptBatchDemo processes 7 of 7 including the final match; mixed exit 2 and independent ordered status totals passed."
+    },
+    {
+      "id": "BUG-043-A",
+      "title": "Naive path resolution escapes the trusted request root",
+      "day": 43,
+      "opened": 798,
+      "verifiedAt": 804,
+      "proof": "NaiveResolveProbe exited 1 after lexical parent-path resolution escaped the root without reading an outside file. Corrected ReceiptManifestDemo rejects traversal and existing symlinks, retains all 9 rows, verifies both matches and reconciles 5 rejected and 4 accepted rows."
     }
   ]
 };

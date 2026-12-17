@@ -159,3 +159,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 042
 
 68 observed Linux command responses. Fail-fast receipt defect reproduced and corrected; mixed, valid and empty batches independently reconciled. 34 new checks (1146 total), twenty-four JAR entry points, exact 114 production classes. [Actual outputs](../career/day-042/VERIFICATION.md).
+
+## Day 043
+
+77 observed Linux command responses. Lexical path escape reproduced and corrected; mixed, valid and empty manifests independently reconciled. 22 new checks (1168 total), twenty-five JAR entry points, exact 120 production classes. [Actual outputs](../career/day-043/VERIFICATION.md).
