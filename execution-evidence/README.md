@@ -123,3 +123,7 @@ Compiler module available (standalone javac executable absent); Linux OpenJDK 21
 ## Day 033
 
 30 observed Linux command responses. Unsafe exact-total narrowing reproduced and corrected; exact large aggregate counts, compositional invariants, and compatibility verified. 51 new checks (844 total), fifteen JAR launches, exact 78 production classes. [Actual outputs](../career/day-033/VERIFICATION.md).
+
+## Day 034
+
+34 observed Linux command responses. Shared builder leakage and raw ID multiline defects reproduced and corrected; independent immutable text and exact total parity verified. 41 new checks (885 total), sixteen JAR launches, exact 80 production classes. [Actual outputs](../career/day-034/VERIFICATION.md).

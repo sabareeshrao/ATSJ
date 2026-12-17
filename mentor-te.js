@@ -609,7 +609,30 @@ window.TRANSCRIPT_MENTOR_TE={
     "D033-A20": "The clean build passes 844 assertions plus the parser probe before creating the production-only archive.",
     "D033-A21": "Launch all previous demos and the exact inventory CLI from the regenerated archive. The JAR contains exactly 78 production classes with no test or fixture payload.",
     "D033-A22": "Predict out-of-range conversions, build independent summaries and test immutable partition merging and prior API behavior with a new metadata fixture.",
-    "D033-A23": "Exact inventory totals now survive aggregate overflow while the legacy long boundary still rejects out-of-range values. Next, use StringBuilder to assemble readable exact-total reports."
+    "D033-A23": "Exact inventory totals now survive aggregate overflow while the legacy long boundary still rejects out-of-range values. Next, use StringBuilder to assemble readable exact-total reports.",
+    "D034-A01": "Render one physical row per selected survey and exact aggregate totals. Use a fresh builder, escape display delimiters and control characters, and return immutable text without changing IDs or the registry.",
+    "D034-A02": "Capture a String snapshot from a builder before appending more content, and compare the same exact-number output with StringBuffer. Demonstrate capacity and reset without claiming a speed benchmark.",
+    "D034-A03": "The earlier String remains images=37 after more text is appended. StringBuffer produces the same text, and clearing the mutable builder leaves its earlier String snapshot unchanged.",
+    "D034-A04": "A static builder retains prior rows between render calls, causing the second output to contain the first survey.",
+    "D034-A05": "The second report contains both A and B; the isolated assertion exits 1. Builder ownership must be confined to a single render call.",
+    "D034-A06": "Appending an accepted ID without escaping allows embedded newlines to resemble a report boundary. The fixture tests a single row with an apparent TOTAL line.",
+    "D034-A07": "The raw identifier splits a report row across two physical lines and the assertion exits 1. Escape for the display contract without changing the domain ID.",
+    "D034-A08": "Create a local StringBuilder and a source snapshot, append only selected occurrences, and combine validated exact totals. Return a String with deterministic LF boundaries.",
+    "D034-A09": "Escape quotes, backslashes, CR, LF, tabs and other specified control categories; append ordinary Unicode code points unchanged. The helper is for this plain-text contract, not HTML or command encoding.",
+    "D034-A10": "Run the actual report twice and verify no prior rows leak, then render the contaminated identifier and verify exactly one row and the correct total.",
+    "D034-A11": "The independent B report has no A row; the newline in the identifier is displayed visibly inside its quoted field, and the true footer remains intact. The correction probe exits 0.",
+    "D034-A12": "Import accepted metadata and apply the existing minimum-image predicate. Print the report without adding extra layout lines, and verify the registry remains unchanged.",
+    "D034-A13": "Four ordinary records total 37 images and 370 bytes; the filtered subset totals 30 images and 300 bytes. The boundary report retains 18446744073709551614 bytes exactly.",
+    "D034-A14": "Verify empty, repeated, ordered and duplicate rows, exact LF endings, and independence of earlier Strings from subsequent renders.",
+    "D034-A15": "Check quotes, literal backslashes, control and separator code points, malformed surrogate input, and Telugu and supplementary characters. A contaminated ID cannot create an extra TOTAL line.",
+    "D034-A16": "Verify the predicate runs once per occurrence, nulls are rejected before callbacks, failures do not leak report state, and later list changes do not affect returned text.",
+    "D034-A17": "Verify the ordinary, filtered and boundary metadata report line counts and exact totals, including unchanged source registries.",
+    "D034-A18": "Append the new regression test entry point, preserving all earlier tests and the production artifact target.",
+    "D034-A19": "All 41 focused checks pass, including independent renders, control escapes, Unicode, predicate ownership and exact large numeric totals.",
+    "D034-A20": "The clean package gate passes 885 assertions plus the parser probe before producing the executable JAR.",
+    "D034-A21": "Run the prior demos and the new report CLI from the production archive. The archive contains exactly 80 production classes with no test or fixture payload.",
+    "D034-A22": "Reproduce the defects, test your own mixed identifiers and selected metadata, and explain the separate plain-text display and structured export contracts.",
+    "D034-A23": "The in-memory text report now preserves exact totals and independent builder ownership. Next, implement a separate CSV export contract with StringJoiner and round-trip verification."
   },
   "files": {},
   "briefEnglishDays": [
@@ -621,6 +644,7 @@ window.TRANSCRIPT_MENTOR_TE={
     30,
     31,
     32,
-    33
+    33,
+    34
   ]
 };

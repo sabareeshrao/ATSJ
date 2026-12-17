@@ -353,26 +353,26 @@
   },
   {
     "id": 45,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 34,
+    "step": 617,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java",
     "learner_verified": false
   },
   {
     "id": 46,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 34,
+    "step": 612,
+    "evidence": "career/day-034/setup/01-builder-probe.sh",
     "learner_verified": false
   },
   {
     "id": 47,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 34,
+    "step": 617,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java",
     "learner_verified": false
   },
   {
@@ -433,10 +433,10 @@
   },
   {
     "id": 55,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 34,
+    "step": 612,
+    "evidence": "career/day-034/setup/01-builder-probe.sh",
     "learner_verified": false
   },
   {
@@ -13225,10 +13225,10 @@
   },
   {
     "id": 1654,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 34,
+    "step": 617,
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java",
     "learner_verified": false
   },
   {

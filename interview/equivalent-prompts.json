@@ -33,20 +33,20 @@
     "reason": "Equivalent pass-by-value questions; original IDs and wording retained."
   },
   {
+    "canonical": 45,
+    "ids": [
+      45,
+      47
+    ],
+    "reason": "Equivalent StringBuilder versus StringBuffer choice prompts; original IDs and wording retained."
+  },
+  {
     "canonical": 109,
     "ids": [
       109,
       112
     ],
     "reason": "Equivalent static-to-instance access questions; original IDs and wording retained."
-  },
-  {
-    "canonical": 218,
-    "ids": [
-      218,
-      219
-    ],
-    "reason": "Related yes/how immutable-class prompts share a complete explanation; both original wordings retained."
   },
   {
     "canonical": 142,
@@ -58,20 +58,20 @@
     "reason": "Return-type-only overload prompts share one explanation; original wordings retained."
   },
   {
-    "canonical": 242,
+    "canonical": 148,
     "ids": [
-      242,
-      2072
+      148,
+      150
     ],
-    "reason": "Both prompts compare enum type safety with unrestricted constants; retain original wording."
+    "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
   },
   {
-    "canonical": 263,
+    "canonical": 161,
     "ids": [
-      263,
-      268
+      161,
+      178
     ],
-    "reason": "Equivalent try/catch/finally roles; both original IDs and wording retained."
+    "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
   },
   {
     "canonical": 195,
@@ -91,14 +91,6 @@
     "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
   },
   {
-    "canonical": 205,
-    "ids": [
-      205,
-      206
-    ],
-    "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
-  },
-  {
     "canonical": 204,
     "ids": [
       204,
@@ -107,28 +99,36 @@
     "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
   },
   {
-    "canonical": 161,
+    "canonical": 205,
     "ids": [
-      161,
-      178
+      205,
+      206
     ],
-    "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
+    "reason": "Equivalent equality/hash contract prompts; original IDs and wording preserved with a shared complete answer."
   },
   {
-    "canonical": 148,
+    "canonical": 218,
     "ids": [
-      148,
-      150
+      218,
+      219
     ],
-    "reason": "Equivalent interface or polymorphism prompts share a complete answer; original wording and IDs preserved."
+    "reason": "Related yes/how immutable-class prompts share a complete explanation; both original wordings retained."
   },
   {
-    "canonical": 2099,
+    "canonical": 242,
     "ids": [
-      2099,
-      2100
+      242,
+      2072
     ],
-    "reason": "Equivalent byte-versus-character stream prompts; original IDs and wording preserved."
+    "reason": "Both prompts compare enum type safety with unrestricted constants; retain original wording."
+  },
+  {
+    "canonical": 263,
+    "ids": [
+      263,
+      268
+    ],
+    "reason": "Equivalent try/catch/finally roles; both original IDs and wording retained."
   },
   {
     "canonical": 306,
@@ -157,6 +157,14 @@
     "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
   },
   {
+    "canonical": 442,
+    "ids": [
+      442,
+      443
+    ],
+    "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
     "canonical": 445,
     "ids": [
       445,
@@ -169,14 +177,6 @@
     "ids": [
       447,
       454
-    ],
-    "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
-  },
-  {
-    "canonical": 442,
-    "ids": [
-      442,
-      443
     ],
     "reason": "Equivalent functional-interface or lambda prompts share a complete explanation; original IDs and wording preserved."
   },
@@ -198,6 +198,14 @@
     "reason": "Equivalent stream or Optional prompts share a complete explanation; original IDs and wording preserved."
   },
   {
+    "canonical": 487,
+    "ids": [
+      487,
+      488
+    ],
+    "reason": "Equivalent unchecked Optional.get prompts share a complete explanation; original IDs and wording preserved."
+  },
+  {
     "canonical": 766,
     "ids": [
       766,
@@ -207,11 +215,11 @@
     "reason": "Equivalent sum prompts share a complete explanation; original IDs and wording preserved."
   },
   {
-    "canonical": 487,
+    "canonical": 2099,
     "ids": [
-      487,
-      488
+      2099,
+      2100
     ],
-    "reason": "Equivalent unchecked Optional.get prompts share a complete explanation; original IDs and wording preserved."
+    "reason": "Equivalent byte-versus-character stream prompts; original IDs and wording preserved."
   }
 ]

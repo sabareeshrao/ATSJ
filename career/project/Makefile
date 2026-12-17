@@ -104,3 +104,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ProcessingReferenceTest
 
 # Day 033 — exact composable inventory totals and checked legacy conversion.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyExactInventoryTest
+
+# Day 034 — per-call text builders and exact escaped inventory reports.
+PACKAGED_TESTS += com.atsj.survey.service.SurveyInventoryTextReportTest

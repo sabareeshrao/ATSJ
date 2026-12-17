@@ -1,0 +1,57 @@
+[
+  {
+    "id": 46,
+    "code": "Q0046",
+    "question": "If you want a mutable version of String, what would you use?",
+    "answer": "String is immutable. Use StringBuilder for mutable text assembly that is local to one thread or invocation, and StringBuffer when you specifically require its synchronized method operations. Both provide append, insert, delete, and toString. The probe appends exact numbers, then clears the builder; the earlier returned String remains unchanged. A synchronized object does not automatically make a multi-step shared workflow safe or independent.",
+    "day": 34,
+    "step": 612,
+    "action": "D034-A03",
+    "status": "introduced",
+    "evidence": "career/day-034/setup/01-builder-probe.sh"
+  },
+  {
+    "id": 55,
+    "code": "Q0055",
+    "question": "Have you worked with StringBuilder and StringBuffer?",
+    "answer": "In this project, I can demonstrate the BuilderSemanticsProbe and explain the results: StringBuilder and StringBuffer append the same exact values, while toString returns an immutable snapshot. The report uses a local StringBuilder because it does not share mutable text across calls. This is verified project practice, not a claim of past employment; independently reproduce the probe before describing personal hands-on experience.",
+    "day": 34,
+    "step": 612,
+    "action": "D034-A03",
+    "status": "introduced",
+    "evidence": "career/day-034/setup/01-builder-probe.sh"
+  },
+  {
+    "id": 45,
+    "code": "Q0045",
+    "question": "Can you discuss a scenario where StringBuilder is preferable over StringBuffer?",
+    "answer": "Use StringBuilder for repeated text assembly when the mutable object is confined to a single thread or invocation, as in SurveyInventoryTextReport.render. StringBuffer synchronizes individual operations, which can be useful for deliberately shared mutable text but adds synchronization and does not make a multi-step report-building transaction atomic. The isolated static-builder defect demonstrates that shared state can leak previous rows even without concurrent requests. A fresh builder per call gives independent output; the probe proves output parity, not an absolute speed ranking.",
+    "day": 34,
+    "step": 617,
+    "action": "D034-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java"
+  },
+  {
+    "id": 47,
+    "code": "Q0047",
+    "question": "Why are you not using StringBuffer?",
+    "answer": "Use StringBuilder for repeated text assembly when the mutable object is confined to a single thread or invocation, as in SurveyInventoryTextReport.render. StringBuffer synchronizes individual operations, which can be useful for deliberately shared mutable text but adds synchronization and does not make a multi-step report-building transaction atomic. The isolated static-builder defect demonstrates that shared state can leak previous rows even without concurrent requests. A fresh builder per call gives independent output; the probe proves output parity, not an absolute speed ranking.",
+    "day": 34,
+    "step": 617,
+    "action": "D034-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java"
+  },
+  {
+    "id": 1654,
+    "code": "Q1654",
+    "question": "A web server handles thousands of requests involving String manipulation. What would you choose among String, StringBuilder and StringBuffer, and which would perform better?",
+    "answer": "For independent web requests assembling multi-part strings, use a per-request StringBuilder and return its immutable String result. Use ordinary String concatenation for small, fixed expressions where it remains clear and the compiler may optimize it; StringBuffer is for intentionally shared mutable text requiring synchronized operations. Do not share either builder across requests just to avoid allocation. Actual throughput depends on workload, JIT and allocation; measure with a representative benchmark before claiming a performance improvement. The verified local report demonstrates isolation rather than a web-server benchmark.",
+    "day": 34,
+    "step": 617,
+    "action": "D034-A08",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java"
+  }
+]

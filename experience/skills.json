@@ -670,6 +670,11 @@
           "day": 33,
           "step": 605,
           "path": "career/day-033/VERIFICATION.md"
+        },
+        {
+          "day": 34,
+          "step": 628,
+          "path": "career/day-034/VERIFICATION.md"
         }
       ]
     },
@@ -858,6 +863,11 @@
           "day": 33,
           "step": 596,
           "path": "career/day-033/VERIFICATION.md"
+        },
+        {
+          "day": 34,
+          "step": 620,
+          "path": "career/day-034/VERIFICATION.md"
         }
       ]
     },
@@ -1396,6 +1406,11 @@
           "day": 33,
           "step": 606,
           "path": "career/day-033/VERIFICATION.md"
+        },
+        {
+          "day": 34,
+          "step": 629,
+          "path": "career/day-034/VERIFICATION.md"
         }
       ]
     },
@@ -1546,6 +1561,11 @@
           "day": 33,
           "step": 607,
           "path": "career/day-033/VERIFICATION.md"
+        },
+        {
+          "day": 34,
+          "step": 630,
+          "path": "career/day-034/VERIFICATION.md"
         }
       ]
     },
@@ -2446,6 +2466,41 @@
           "day": 33,
           "step": 605,
           "path": "career/day-033/VERIFICATION.md"
+        },
+        {
+          "day": 34,
+          "step": 628,
+          "path": "career/day-034/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0130",
+      "day": 34,
+      "category": "Core Java",
+      "name": "Use StringBuilder with confined mutable ownership and immutable String snapshots",
+      "step": 611,
+      "proof": "Compare String, StringBuilder and StringBuffer; verify append, capacity/reset, output parity and independent per-call ownership.",
+      "evidence": [
+        {
+          "day": 34,
+          "step": 620,
+          "path": "career/day-034/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0131",
+      "day": 34,
+      "category": "Development",
+      "name": "Render exact inventory totals with safe plain-text identifier escaping",
+      "step": 617,
+      "proof": "Preserve Unicode and exact decimal values, escape display delimiters and line/control code points, preserve occurrences and source ownership.",
+      "evidence": [
+        {
+          "day": 34,
+          "step": 628,
+          "path": "career/day-034/VERIFICATION.md"
         }
       ]
     }
@@ -2974,6 +3029,25 @@
         "Outlook"
       ],
       "task": "Compare exact and narrowing conversions, independently merge summary partitions and verify metadata boundary totals."
+    },
+    {
+      "day": 34,
+      "achievement": "Independent mutable text assembly, immutable String reports, explicit Unicode/control escaping, filtered exact inventory formatting.",
+      "next": "StringJoiner and structured CSV export",
+      "reference": "41 new assertions, 885 total; two text report defects corrected; 80 production classes and sixteen JAR launches",
+      "tech": [
+        "Java",
+        "StringBuilder",
+        "StringBuffer",
+        "Character",
+        "Locale",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce mutable-state and row-boundary defects, validate exact reports for your own identifiers and independently explain the display contract."
     }
   ],
   "technologies": [

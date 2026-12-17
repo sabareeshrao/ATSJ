@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-033",
+  "revision": "atsj-career-034",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -151,7 +151,12 @@ window.DEEPRESEARCH_DATA={
     "Integer diagnostics": "#e0ab8b",
     "Exact inventory implementation": "#9ec5eb",
     "Exact inventory integration": "#bba8dc",
-    "Exact inventory verification": "#b7d99e"
+    "Exact inventory verification": "#b7d99e",
+    "Text report design": "#84c1b5",
+    "Text diagnostics": "#e0ab8b",
+    "Text implementation": "#9ec5eb",
+    "Text integration": "#bba8dc",
+    "Text verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -304,7 +309,12 @@ window.DEEPRESEARCH_DATA={
     "Integer diagnostics": "BigInteger arithmetic and unsafe narrowing",
     "Exact inventory implementation": "Validated composable exact totals and inventory reduction",
     "Exact inventory integration": "Ordinary and boundary manifest metadata integration",
-    "Exact inventory verification": "Invariant, composition, conversion and registry parity checks"
+    "Exact inventory verification": "Invariant, composition, conversion and registry parity checks",
+    "Text report design": "Plain-text report contract and independent ownership",
+    "Text diagnostics": "Builder state and raw identifier line-break defects",
+    "Text implementation": "Local builders, exact aggregation and display escaping",
+    "Text integration": "Manifest text report and predicate integration",
+    "Text verification": "Layout, Unicode, ownership and exact manifest parity"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4656,6 +4666,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 033 · 15:20",
           "status": "Development action",
           "lessonId": "D033-A18"
+        },
+        {
+          "start": 108,
+          "end": 109,
+          "name": "Register text report regression assertions in the package gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register text report regression assertions in the package gate",
+          "anchor": "Day 034 · 15:20",
+          "status": "Development action",
+          "lessonId": "D034-A18"
         }
       ]
     },
@@ -9955,6 +9976,356 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D033-A23"
         }
       ]
+    },
+    "career/day-034/01-contract.md": {
+      "primary": "Text report design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define plain-text inventory format and per-call builder ownership",
+          "domain": "Text report design",
+          "kind": "declaration",
+          "comment": "Define plain-text inventory format and per-call builder ownership",
+          "anchor": "Day 034 · 09:00",
+          "status": "Development action",
+          "lessonId": "D034-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java": {
+      "primary": "Text diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Compare immutable String mutable StringBuilder and synchronized StringBuffer",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Compare immutable String mutable StringBuilder and synchronized StringBuffer",
+          "anchor": "Day 034 · 09:20",
+          "status": "Development action",
+          "lessonId": "D034-A02"
+        }
+      ]
+    },
+    "career/day-034/setup/01-builder-probe.sh": {
+      "primary": "Text diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute builder mutation snapshot and buffer parity examples",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Execute builder mutation snapshot and buffer parity examples",
+          "anchor": "Day 034 · 09:40",
+          "status": "Development action",
+          "lessonId": "D034-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java": {
+      "primary": "Text diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Construct the shared mutable builder report leakage defect",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Construct the shared mutable builder report leakage defect",
+          "anchor": "Day 034 · 10:00",
+          "status": "Development action",
+          "lessonId": "D034-A04"
+        }
+      ]
+    },
+    "career/day-034/setup/02-shared-builder-defect.sh": {
+      "primary": "Text diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce stale rows across successive report renders",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce stale rows across successive report renders",
+          "anchor": "Day 034 · 10:20",
+          "status": "Development action",
+          "lessonId": "D034-A05"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java": {
+      "primary": "Text diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Construct a raw newline identifier that breaks one-row layout",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Construct a raw newline identifier that breaks one-row layout",
+          "anchor": "Day 034 · 10:40",
+          "status": "Development action",
+          "lessonId": "D034-A06"
+        }
+      ]
+    },
+    "career/day-034/setup/03-raw-id-defect.sh": {
+      "primary": "Text diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reproduce two physical lines from one unconstrained identifier",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce two physical lines from one unconstrained identifier",
+          "anchor": "Day 034 · 11:00",
+          "status": "Development action",
+          "lessonId": "D034-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java": {
+      "primary": "Text implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 28,
+          "name": "Implement independently owned builder reports with exact inventory totals",
+          "domain": "Text implementation",
+          "kind": "declaration",
+          "comment": "Implement independently owned builder reports with exact inventory totals",
+          "anchor": "Day 034 · 11:20",
+          "status": "Development action",
+          "lessonId": "D034-A08"
+        },
+        {
+          "start": 30,
+          "end": 51,
+          "name": "Escape quoted identifiers by Unicode code point",
+          "domain": "Text implementation",
+          "kind": "declaration",
+          "comment": "Escape quoted identifiers by Unicode code point",
+          "anchor": "Day 034 · 11:40",
+          "status": "Development action",
+          "lessonId": "D034-A09"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/text/SafeReportProbe.java": {
+      "primary": "Text diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 31,
+          "name": "Build a production regression probe for independent renders and escaped identifiers",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Build a production regression probe for independent renders and escaped identifiers",
+          "anchor": "Day 034 · 12:00",
+          "status": "Development action",
+          "lessonId": "D034-A10"
+        }
+      ]
+    },
+    "career/day-034/setup/04-safe-report-correction.sh": {
+      "primary": "Text diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify both text report corrections and close the two defects",
+          "domain": "Text diagnostics",
+          "kind": "declaration",
+          "comment": "Verify both text report corrections and close the two defects",
+          "anchor": "Day 034 · 13:00",
+          "status": "Development action",
+          "lessonId": "D034-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java": {
+      "primary": "Text integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Integrate filtered text report rendering with the manifest CLI",
+          "domain": "Text integration",
+          "kind": "declaration",
+          "comment": "Integrate filtered text report rendering with the manifest CLI",
+          "anchor": "Day 034 · 13:20",
+          "status": "Development action",
+          "lessonId": "D034-A12"
+        }
+      ]
+    },
+    "career/day-034/setup/05-report-demo.sh": {
+      "primary": "Text verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Run ordinary filtered Unicode and boundary metadata reports",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Run ordinary filtered Unicode and boundary metadata reports",
+          "anchor": "Day 034 · 13:40",
+          "status": "Development action",
+          "lessonId": "D034-A13"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java": {
+      "primary": "Text verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 51,
+          "name": "Test deterministic report layout and immutable output independence",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Test deterministic report layout and immutable output independence",
+          "anchor": "Day 034 · 14:00",
+          "status": "Development action",
+          "lessonId": "D034-A14"
+        },
+        {
+          "start": 53,
+          "end": 69,
+          "name": "Test display escapes and preservation of ordinary Unicode",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Test display escapes and preservation of ordinary Unicode",
+          "anchor": "Day 034 · 14:20",
+          "status": "Development action",
+          "lessonId": "D034-A15"
+        },
+        {
+          "start": 71,
+          "end": 90,
+          "name": "Test selection invocation input validation and report ownership",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Test selection invocation input validation and report ownership",
+          "anchor": "Day 034 · 14:40",
+          "status": "Development action",
+          "lessonId": "D034-A16"
+        },
+        {
+          "start": 92,
+          "end": 121,
+          "name": "Test actual manifest report layouts and exact BigInteger footer parity",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Test actual manifest report layouts and exact BigInteger footer parity",
+          "anchor": "Day 034 · 15:00",
+          "status": "Development action",
+          "lessonId": "D034-A17"
+        }
+      ]
+    },
+    "career/day-034/setup/06-report-tests.sh": {
+      "primary": "Text verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused text report and escaping assertions",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Execute focused text report and escaping assertions",
+          "anchor": "Day 034 · 15:40",
+          "status": "Development action",
+          "lessonId": "D034-A19"
+        }
+      ]
+    },
+    "career/day-034/setup/07-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete regression tests and rebuild the production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete regression tests and rebuild the production archive",
+          "anchor": "Day 034 · 16:00",
+          "status": "Development action",
+          "lessonId": "D034-A20"
+        }
+      ]
+    },
+    "career/day-034/setup/08-artifact-launch.sh": {
+      "primary": "Text verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Verify sixteen archive entry points and exact production class membership",
+          "domain": "Text verification",
+          "kind": "declaration",
+          "comment": "Verify sixteen archive entry points and exact production class membership",
+          "anchor": "Day 034 · 16:20",
+          "status": "Development action",
+          "lessonId": "D034-A21"
+        }
+      ]
+    },
+    "career/day-034/02-practice.md": {
+      "primary": "Text report design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice builder ownership escaping and exact report totals independently",
+          "domain": "Text report design",
+          "kind": "declaration",
+          "comment": "Practice builder ownership escaping and exact report totals independently",
+          "anchor": "Day 034 · 16:40",
+          "status": "Development action",
+          "lessonId": "D034-A22"
+        }
+      ]
+    },
+    "career/day-034/03-handover.md": {
+      "primary": "Text report design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover safe text assembly and prepare structured delimited export",
+          "domain": "Text report design",
+          "kind": "declaration",
+          "comment": "Handover safe text assembly and prepare structured delimited export",
+          "anchor": "Day 034 · 17:00",
+          "status": "Development action",
+          "lessonId": "D034-A23"
+        }
+      ]
     }
   },
   "sections": [
@@ -10285,6 +10656,17 @@ window.DEEPRESEARCH_DATA={
         "Exact inventory implementation",
         "Exact inventory integration",
         "Exact inventory verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 034",
+      [
+        "Text report design",
+        "Text diagnostics",
+        "Text implementation",
+        "Text integration",
+        "Text verification",
         "Build integration"
       ]
     ]
@@ -11062,6 +11444,34 @@ window.DEEPRESEARCH_DATA={
         "career/day-033/setup/07-artifact-launch.sh#L1-L16",
         "career/day-033/02-practice.md#L1-L5",
         "career/day-033/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 034 · StringBuilder and safe text report assembly",
+      "ids": [
+        "career/day-034/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java#L1-L21",
+        "career/day-034/setup/01-builder-probe.sh#L1-L3",
+        "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java#L1-L18",
+        "career/day-034/setup/02-shared-builder-defect.sh#L1-L2",
+        "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java#L1-L14",
+        "career/day-034/setup/03-raw-id-defect.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L1-L28",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L30-L51",
+        "career/project/packaged/fixtures/text/SafeReportProbe.java#L1-L31",
+        "career/day-034/setup/04-safe-report-correction.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java#L1-L21",
+        "career/day-034/setup/05-report-demo.sh#L1-L4",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L1-L51",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L53-L69",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L71-L90",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L92-L121",
+        "career/project/Makefile#L108-L109",
+        "career/day-034/setup/06-report-tests.sh#L1-L2",
+        "career/day-034/setup/07-package-regression.sh#L1-L1",
+        "career/day-034/setup/08-artifact-launch.sh#L1-L17",
+        "career/day-034/02-practice.md#L1-L5",
+        "career/day-034/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -15321,6 +15731,167 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-033/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-034/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-033/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-034/setup/01-builder-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java#L1-L21"
+    },
+    {
+      "to": "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/01-builder-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/day-034/setup/02-shared-builder-defect.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java#L1-L18"
+    },
+    {
+      "to": "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/02-shared-builder-defect.sh#L1-L2"
+    },
+    {
+      "to": "career/day-034/setup/03-raw-id-defect.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java#L1-L14"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L1-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/03-raw-id-defect.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L30-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L1-L28"
+    },
+    {
+      "to": "career/project/packaged/fixtures/text/SafeReportProbe.java#L1-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L30-L51"
+    },
+    {
+      "to": "career/day-034/setup/04-safe-report-correction.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/text/SafeReportProbe.java#L1-L31"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/04-safe-report-correction.sh#L1-L3"
+    },
+    {
+      "to": "career/day-034/setup/05-report-demo.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java#L1-L21"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L1-L51",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/05-report-demo.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L53-L69",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L1-L51"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L71-L90",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L53-L69"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L92-L121",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L71-L90"
+    },
+    {
+      "to": "career/project/Makefile#L108-L109",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L92-L121"
+    },
+    {
+      "to": "career/day-034/setup/06-report-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L108-L109"
+    },
+    {
+      "to": "career/day-034/setup/07-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/06-report-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-034/setup/08-artifact-launch.sh#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-034/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/setup/08-artifact-launch.sh#L1-L17"
+    },
+    {
+      "to": "career/day-034/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-034/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -15932,7 +16503,30 @@ window.DEEPRESEARCH_DATA={
     "career/day-033/setup/06-package-regression.sh#L1-L1",
     "career/day-033/setup/07-artifact-launch.sh#L1-L16",
     "career/day-033/02-practice.md#L1-L5",
-    "career/day-033/03-handover.md#L1-L5"
+    "career/day-033/03-handover.md#L1-L5",
+    "career/day-034/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java#L1-L21",
+    "career/day-034/setup/01-builder-probe.sh#L1-L3",
+    "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java#L1-L18",
+    "career/day-034/setup/02-shared-builder-defect.sh#L1-L2",
+    "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java#L1-L14",
+    "career/day-034/setup/03-raw-id-defect.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L1-L28",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L30-L51",
+    "career/project/packaged/fixtures/text/SafeReportProbe.java#L1-L31",
+    "career/day-034/setup/04-safe-report-correction.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java#L1-L21",
+    "career/day-034/setup/05-report-demo.sh#L1-L4",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L1-L51",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L53-L69",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L71-L90",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L92-L121",
+    "career/project/Makefile#L108-L109",
+    "career/day-034/setup/06-report-tests.sh#L1-L2",
+    "career/day-034/setup/07-package-regression.sh#L1-L1",
+    "career/day-034/setup/08-artifact-launch.sh#L1-L17",
+    "career/day-034/02-practice.md#L1-L5",
+    "career/day-034/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -16167,9 +16761,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 490,
-    "blocks": 609,
-    "steps": 609,
+    "files": 508,
+    "blocks": 632,
+    "steps": 632,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -19217,6 +19811,121 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 033 · Handover exact aggregate inventory and prepare safe text assembly",
       "startStep": 609,
       "id": "career/day-033/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 034 · Define plain-text inventory format and per-call builder ownership",
+      "startStep": 610,
+      "id": "career/day-034/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 034 · Compare immutable String mutable StringBuilder and synchronized StringBuffer",
+      "startStep": 611,
+      "id": "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java#L1-L21"
+    },
+    {
+      "title": "Day 034 · Execute builder mutation snapshot and buffer parity examples",
+      "startStep": 612,
+      "id": "career/day-034/setup/01-builder-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 034 · Construct the shared mutable builder report leakage defect",
+      "startStep": 613,
+      "id": "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java#L1-L18"
+    },
+    {
+      "title": "Day 034 · Reproduce stale rows across successive report renders",
+      "startStep": 614,
+      "id": "career/day-034/setup/02-shared-builder-defect.sh#L1-L2"
+    },
+    {
+      "title": "Day 034 · Construct a raw newline identifier that breaks one-row layout",
+      "startStep": 615,
+      "id": "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java#L1-L14"
+    },
+    {
+      "title": "Day 034 · Reproduce two physical lines from one unconstrained identifier",
+      "startStep": 616,
+      "id": "career/day-034/setup/03-raw-id-defect.sh#L1-L2"
+    },
+    {
+      "title": "Day 034 · Implement independently owned builder reports with exact inventory totals",
+      "startStep": 617,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L1-L28"
+    },
+    {
+      "title": "Day 034 · Escape quoted identifiers by Unicode code point",
+      "startStep": 618,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java#L30-L51"
+    },
+    {
+      "title": "Day 034 · Build a production regression probe for independent renders and escaped identifiers",
+      "startStep": 619,
+      "id": "career/project/packaged/fixtures/text/SafeReportProbe.java#L1-L31"
+    },
+    {
+      "title": "Day 034 · Verify both text report corrections and close the two defects",
+      "startStep": 620,
+      "id": "career/day-034/setup/04-safe-report-correction.sh#L1-L3"
+    },
+    {
+      "title": "Day 034 · Integrate filtered text report rendering with the manifest CLI",
+      "startStep": 621,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java#L1-L21"
+    },
+    {
+      "title": "Day 034 · Run ordinary filtered Unicode and boundary metadata reports",
+      "startStep": 622,
+      "id": "career/day-034/setup/05-report-demo.sh#L1-L4"
+    },
+    {
+      "title": "Day 034 · Test deterministic report layout and immutable output independence",
+      "startStep": 623,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L1-L51"
+    },
+    {
+      "title": "Day 034 · Test display escapes and preservation of ordinary Unicode",
+      "startStep": 624,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L53-L69"
+    },
+    {
+      "title": "Day 034 · Test selection invocation input validation and report ownership",
+      "startStep": 625,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L71-L90"
+    },
+    {
+      "title": "Day 034 · Test actual manifest report layouts and exact BigInteger footer parity",
+      "startStep": 626,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java#L92-L121"
+    },
+    {
+      "title": "Day 034 · Register text report regression assertions in the package gate",
+      "startStep": 627,
+      "id": "career/project/Makefile#L108-L109"
+    },
+    {
+      "title": "Day 034 · Execute focused text report and escaping assertions",
+      "startStep": 628,
+      "id": "career/day-034/setup/06-report-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 034 · Run complete regression tests and rebuild the production archive",
+      "startStep": 629,
+      "id": "career/day-034/setup/07-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 034 · Verify sixteen archive entry points and exact production class membership",
+      "startStep": 630,
+      "id": "career/day-034/setup/08-artifact-launch.sh#L1-L17"
+    },
+    {
+      "title": "Day 034 · Practice builder ownership escaping and exact report totals independently",
+      "startStep": 631,
+      "id": "career/day-034/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 034 · Handover safe text assembly and prepare structured delimited export",
+      "startStep": 632,
+      "id": "career/day-034/03-handover.md#L1-L5"
     }
   ]
 };

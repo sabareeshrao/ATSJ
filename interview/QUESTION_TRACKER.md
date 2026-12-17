@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 263 introduced, 2045 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 268 introduced, 2040 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -452,3 +452,13 @@ Shared answer: Q2099/Q2100.
 | ID | Question | Step | Status |
 |---|---|---:|---|
 | Q2160 | When would you use BigInteger? | 589 | Introduced; practice pending |
+
+## Day 034
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0046 | If you want a mutable version of String, what would you use? | 612 | Introduced; practice pending |
+| Q0055 | Have you worked with StringBuilder and StringBuffer? | 612 | Introduced; practice pending |
+| Q0045 | Can you discuss a scenario where StringBuilder is preferable over StringBuffer? | 617 | Introduced; practice pending |
+| Q0047 | Why are you not using StringBuffer? | 617 | Introduced; practice pending |
+| Q1654 | A web server handles thousands of requests involving String manipulation. What would you choose among String, StringBuilder and StringBuffer, and which would perform better? | 617 | Introduced; practice pending |

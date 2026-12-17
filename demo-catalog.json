@@ -4870,5 +4870,189 @@
     "path": "career/day-033/03-handover.md",
     "day": 33,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define plain-text inventory format and per-call builder ownership",
+    "step": 610,
+    "path": "career/day-034/01-contract.md",
+    "day": 34,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Compare immutable String mutable StringBuilder and synchronized StringBuffer",
+    "step": 611,
+    "path": "career/project/packaged/fixtures/text/BuilderSemanticsProbe.java",
+    "day": 34,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute builder mutation snapshot and buffer parity examples",
+    "step": 612,
+    "path": "career/day-034/setup/01-builder-probe.sh",
+    "day": 34,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct the shared mutable builder report leakage defect",
+    "step": 613,
+    "path": "career/project/packaged/fixtures/text/SharedBuilderDefectProbe.java",
+    "day": 34,
+    "time": "10:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce stale rows across successive report renders",
+    "step": 614,
+    "path": "career/day-034/setup/02-shared-builder-defect.sh",
+    "day": 34,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct a raw newline identifier that breaks one-row layout",
+    "step": 615,
+    "path": "career/project/packaged/fixtures/text/RawIdentifierDefectProbe.java",
+    "day": 34,
+    "time": "10:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce two physical lines from one unconstrained identifier",
+    "step": 616,
+    "path": "career/day-034/setup/03-raw-id-defect.sh",
+    "day": 34,
+    "time": "11:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Implement independently owned builder reports with exact inventory totals",
+    "step": 617,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java",
+    "day": 34,
+    "time": "11:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Escape quoted identifiers by Unicode code point",
+    "step": 618,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/SurveyInventoryTextReport.java",
+    "day": 34,
+    "time": "11:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Build a production regression probe for independent renders and escaped identifiers",
+    "step": 619,
+    "path": "career/project/packaged/fixtures/text/SafeReportProbe.java",
+    "day": 34,
+    "time": "12:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify both text report corrections and close the two defects",
+    "step": 620,
+    "path": "career/day-034/setup/04-safe-report-correction.sh",
+    "day": 34,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate filtered text report rendering with the manifest CLI",
+    "step": 621,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/InventoryTextReportDemo.java",
+    "day": 34,
+    "time": "13:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Run ordinary filtered Unicode and boundary metadata reports",
+    "step": 622,
+    "path": "career/day-034/setup/05-report-demo.sh",
+    "day": 34,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test deterministic report layout and immutable output independence",
+    "step": 623,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java",
+    "day": 34,
+    "time": "14:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test display escapes and preservation of ordinary Unicode",
+    "step": 624,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java",
+    "day": 34,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test selection invocation input validation and report ownership",
+    "step": 625,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java",
+    "day": 34,
+    "time": "14:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test actual manifest report layouts and exact BigInteger footer parity",
+    "step": 626,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/SurveyInventoryTextReportTest.java",
+    "day": 34,
+    "time": "15:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register text report regression assertions in the package gate",
+    "step": 627,
+    "path": "career/project/Makefile",
+    "day": 34,
+    "time": "15:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused text report and escaping assertions",
+    "step": 628,
+    "path": "career/day-034/setup/06-report-tests.sh",
+    "day": 34,
+    "time": "15:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete regression tests and rebuild the production archive",
+    "step": 629,
+    "path": "career/day-034/setup/07-package-regression.sh",
+    "day": 34,
+    "time": "16:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify sixteen archive entry points and exact production class membership",
+    "step": 630,
+    "path": "career/day-034/setup/08-artifact-launch.sh",
+    "day": 34,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice builder ownership escaping and exact report totals independently",
+    "step": 631,
+    "path": "career/day-034/02-practice.md",
+    "day": 34,
+    "time": "16:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover safe text assembly and prepare structured delimited export",
+    "step": 632,
+    "path": "career/day-034/03-handover.md",
+    "day": 34,
+    "time": "17:00"
   }
 ]
