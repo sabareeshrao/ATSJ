@@ -6793,5 +6793,185 @@
     "day": 40,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define versioned canonical UTF-8 receipt grammar and byte bound",
+    "step": 756,
+    "path": "career/day-041/01-contract.md",
+    "day": 41,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct duplicate-field overwrite defect fixture",
+    "step": 757,
+    "path": "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java",
+    "day": 41,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce silent duplicate field overwrite",
+    "step": 758,
+    "path": "career/day-041/setup/01-duplicate-defect.sh",
+    "day": 41,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Encode canonical v1 UTF-8 lines with explicit byte bound",
+    "step": 759,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java",
+    "day": 41,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Decode strictly and enforce version structure and canonical values",
+    "step": 760,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java",
+    "day": 41,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Read bounded receipt bytes and publish through shared staging policy",
+    "step": 761,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java",
+    "day": 41,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose file-based observation and verification with artifact destination protection",
+    "step": 762,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java",
+    "day": 41,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Implement independent canonical v1 receipt and artifact parity verification",
+    "step": 763,
+    "path": "career/day-041/setup/verify-receipt-v1.py",
+    "day": 41,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject duplicate receipt before attempting artifact access",
+    "step": 764,
+    "path": "career/day-041/setup/02-strict-correction.sh",
+    "day": 41,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Publish versioned ZIP receipt and independently verify its exact fields",
+    "step": 765,
+    "path": "career/day-041/setup/03-v1-observation.sh",
+    "day": 41,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject changed artifact and self-overwrite while verifying receipt replacement",
+    "step": 766,
+    "path": "career/day-041/setup/04-codec-rejections.sh",
+    "day": 41,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test exact canonical Unicode bytes and immutable round trip",
+    "step": 767,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java",
+    "day": 41,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test unsupported version malformed structure and noncanonical values",
+    "step": 768,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java",
+    "day": 41,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test 4096-byte bound and staged receipt file publication",
+    "step": 769,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java",
+    "day": 41,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused versioned receipt codec assertions",
+    "step": 770,
+    "path": "career/day-041/setup/05-codec-tests.sh",
+    "day": 41,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register canonical receipt codec regression main",
+    "step": 771,
+    "path": "career/project/Makefile",
+    "day": 41,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean regression and rebuild production archive",
+    "step": 772,
+    "path": "career/day-041/setup/06-package-regression.sh",
+    "day": 41,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twenty-three packaged entry points and v1 receipt file from JAR",
+    "step": 773,
+    "path": "career/day-041/setup/07-artifact-launch.sh",
+    "day": 41,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice versioned grammar UTF-8 boundaries and strict rejection",
+    "step": 774,
+    "path": "career/day-041/02-practice.md",
+    "day": 41,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover strict receipt codec and prepare batch validation",
+    "step": 775,
+    "path": "career/day-041/03-handover.md",
+    "day": 41,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

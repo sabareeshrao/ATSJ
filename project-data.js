@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-040",
+  "revision": "atsj-career-041",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -186,7 +186,12 @@ window.DEEPRESEARCH_DATA={
     "Receipt diagnostics": "#e0ab8b",
     "Receipt implementation": "#9ec5eb",
     "Receipt integration": "#bba8dc",
-    "Receipt verification": "#b7d99e"
+    "Receipt verification": "#b7d99e",
+    "Receipt codec design": "#84c1b5",
+    "Codec diagnostics": "#e0ab8b",
+    "Codec implementation": "#9ec5eb",
+    "Codec integration": "#bba8dc",
+    "Codec verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -374,7 +379,12 @@ window.DEEPRESEARCH_DATA={
     "Receipt diagnostics": "Split observation defect and corrected coherence",
     "Receipt implementation": "Single-pass measurement and receipt value contract",
     "Receipt integration": "Structured observation and comparison CLI",
-    "Receipt verification": "Independent field parity, mismatch flags and validation"
+    "Receipt verification": "Independent field parity, mismatch flags and validation",
+    "Receipt codec design": "Versioned canonical receipt grammar",
+    "Codec diagnostics": "Duplicate field defect and strict rejection",
+    "Codec implementation": "Explicit UTF-8, canonical parse and bounded read",
+    "Codec integration": "File-based receipt observation and verification",
+    "Codec verification": "Independent parity, malformed data and boundary checks"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4803,6 +4813,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 040 · 14:40",
           "status": "Development action",
           "lessonId": "D040-A16"
+        },
+        {
+          "start": 129,
+          "end": 130,
+          "name": "Register canonical receipt codec regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register canonical receipt codec regression main",
+          "anchor": "Day 041 · 14:40",
+          "status": "Development action",
+          "lessonId": "D041-A16"
         }
       ]
     },
@@ -12315,6 +12336,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D040-A20"
         }
       ]
+    },
+    "career/day-041/01-contract.md": {
+      "primary": "Receipt codec design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define versioned canonical UTF-8 receipt grammar and byte bound",
+          "domain": "Receipt codec design",
+          "kind": "declaration",
+          "comment": "Define versioned canonical UTF-8 receipt grammar and byte bound",
+          "anchor": "Day 041 · 09:00",
+          "status": "Development action",
+          "lessonId": "D041-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java": {
+      "primary": "Codec diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Construct duplicate-field overwrite defect fixture",
+          "domain": "Codec diagnostics",
+          "kind": "declaration",
+          "comment": "Construct duplicate-field overwrite defect fixture",
+          "anchor": "Day 041 · 09:20",
+          "status": "Development action",
+          "lessonId": "D041-A02"
+        }
+      ]
+    },
+    "career/day-041/setup/01-duplicate-defect.sh": {
+      "primary": "Codec diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce silent duplicate field overwrite",
+          "domain": "Codec diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce silent duplicate field overwrite",
+          "anchor": "Day 041 · 09:40",
+          "status": "Development action",
+          "lessonId": "D041-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java": {
+      "primary": "Codec implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 41,
+          "name": "Encode canonical v1 UTF-8 lines with explicit byte bound",
+          "domain": "Codec implementation",
+          "kind": "declaration",
+          "comment": "Encode canonical v1 UTF-8 lines with explicit byte bound",
+          "anchor": "Day 041 · 10:00",
+          "status": "Development action",
+          "lessonId": "D041-A04"
+        },
+        {
+          "start": 43,
+          "end": 76,
+          "name": "Decode strictly and enforce version structure and canonical values",
+          "domain": "Codec implementation",
+          "kind": "declaration",
+          "comment": "Decode strictly and enforce version structure and canonical values",
+          "anchor": "Day 041 · 10:20",
+          "status": "Development action",
+          "lessonId": "D041-A05"
+        },
+        {
+          "start": 78,
+          "end": 89,
+          "name": "Read bounded receipt bytes and publish through shared staging policy",
+          "domain": "Codec implementation",
+          "kind": "declaration",
+          "comment": "Read bounded receipt bytes and publish through shared staging policy",
+          "anchor": "Day 041 · 10:40",
+          "status": "Development action",
+          "lessonId": "D041-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java": {
+      "primary": "Codec integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Expose file-based observation and verification with artifact destination protection",
+          "domain": "Codec integration",
+          "kind": "declaration",
+          "comment": "Expose file-based observation and verification with artifact destination protection",
+          "anchor": "Day 041 · 11:00",
+          "status": "Development action",
+          "lessonId": "D041-A07"
+        }
+      ]
+    },
+    "career/day-041/setup/verify-receipt-v1.py": {
+      "primary": "Codec verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Implement independent canonical v1 receipt and artifact parity verification",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Implement independent canonical v1 receipt and artifact parity verification",
+          "anchor": "Day 041 · 11:20",
+          "status": "Development action",
+          "lessonId": "D041-A08"
+        }
+      ]
+    },
+    "career/day-041/setup/02-strict-correction.sh": {
+      "primary": "Codec diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Reject duplicate receipt before attempting artifact access",
+          "domain": "Codec diagnostics",
+          "kind": "declaration",
+          "comment": "Reject duplicate receipt before attempting artifact access",
+          "anchor": "Day 041 · 11:40",
+          "status": "Development action",
+          "lessonId": "D041-A09"
+        }
+      ]
+    },
+    "career/day-041/setup/03-v1-observation.sh": {
+      "primary": "Codec integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Publish versioned ZIP receipt and independently verify its exact fields",
+          "domain": "Codec integration",
+          "kind": "declaration",
+          "comment": "Publish versioned ZIP receipt and independently verify its exact fields",
+          "anchor": "Day 041 · 12:00",
+          "status": "Development action",
+          "lessonId": "D041-A10"
+        }
+      ]
+    },
+    "career/day-041/setup/04-codec-rejections.sh": {
+      "primary": "Codec verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Reject changed artifact and self-overwrite while verifying receipt replacement",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Reject changed artifact and self-overwrite while verifying receipt replacement",
+          "anchor": "Day 041 · 13:00",
+          "status": "Development action",
+          "lessonId": "D041-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java": {
+      "primary": "Codec verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 47,
+          "name": "Test exact canonical Unicode bytes and immutable round trip",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Test exact canonical Unicode bytes and immutable round trip",
+          "anchor": "Day 041 · 13:20",
+          "status": "Development action",
+          "lessonId": "D041-A12"
+        },
+        {
+          "start": 49,
+          "end": 73,
+          "name": "Test unsupported version malformed structure and noncanonical values",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Test unsupported version malformed structure and noncanonical values",
+          "anchor": "Day 041 · 13:40",
+          "status": "Development action",
+          "lessonId": "D041-A13"
+        },
+        {
+          "start": 75,
+          "end": 117,
+          "name": "Test 4096-byte bound and staged receipt file publication",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Test 4096-byte bound and staged receipt file publication",
+          "anchor": "Day 041 · 14:00",
+          "status": "Development action",
+          "lessonId": "D041-A14"
+        }
+      ]
+    },
+    "career/day-041/setup/05-codec-tests.sh": {
+      "primary": "Codec verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused versioned receipt codec assertions",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Execute focused versioned receipt codec assertions",
+          "anchor": "Day 041 · 14:20",
+          "status": "Development action",
+          "lessonId": "D041-A15"
+        }
+      ]
+    },
+    "career/day-041/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean regression and rebuild production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean regression and rebuild production archive",
+          "anchor": "Day 041 · 15:00",
+          "status": "Development action",
+          "lessonId": "D041-A17"
+        }
+      ]
+    },
+    "career/day-041/setup/07-artifact-launch.sh": {
+      "primary": "Codec verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 42,
+          "name": "Verify twenty-three packaged entry points and v1 receipt file from JAR",
+          "domain": "Codec verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-three packaged entry points and v1 receipt file from JAR",
+          "anchor": "Day 041 · 15:40",
+          "status": "Development action",
+          "lessonId": "D041-A18"
+        }
+      ]
+    },
+    "career/day-041/02-practice.md": {
+      "primary": "Receipt codec design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice versioned grammar UTF-8 boundaries and strict rejection",
+          "domain": "Receipt codec design",
+          "kind": "declaration",
+          "comment": "Practice versioned grammar UTF-8 boundaries and strict rejection",
+          "anchor": "Day 041 · 16:20",
+          "status": "Development action",
+          "lessonId": "D041-A19"
+        }
+      ]
+    },
+    "career/day-041/03-handover.md": {
+      "primary": "Receipt codec design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover strict receipt codec and prepare batch validation",
+          "domain": "Receipt codec design",
+          "kind": "declaration",
+          "comment": "Handover strict receipt codec and prepare batch validation",
+          "anchor": "Day 041 · 17:00",
+          "status": "Development action",
+          "lessonId": "D041-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -12723,6 +13043,17 @@ window.DEEPRESEARCH_DATA={
         "Receipt implementation",
         "Receipt integration",
         "Receipt verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 041",
+      [
+        "Receipt codec design",
+        "Codec diagnostics",
+        "Codec implementation",
+        "Codec integration",
+        "Codec verification",
         "Build integration"
       ]
     ]
@@ -13681,6 +14012,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-040/setup/07-artifact-launch.sh#L1-L38",
         "career/day-040/03-practice.md#L1-L5",
         "career/day-040/04-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 041 · Versioned artifact receipt encoding and strict bounded parsing",
+      "ids": [
+        "career/day-041/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java#L1-L20",
+        "career/day-041/setup/01-duplicate-defect.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L1-L41",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L43-L76",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L78-L89",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java#L1-L38",
+        "career/day-041/setup/verify-receipt-v1.py#L1-L33",
+        "career/day-041/setup/02-strict-correction.sh#L1-L2",
+        "career/day-041/setup/03-v1-observation.sh#L1-L5",
+        "career/day-041/setup/04-codec-rejections.sh#L1-L8",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L1-L47",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L49-L73",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L75-L117",
+        "career/day-041/setup/05-codec-tests.sh#L1-L2",
+        "career/project/Makefile#L129-L130",
+        "career/day-041/setup/06-package-regression.sh#L1-L1",
+        "career/day-041/setup/07-artifact-launch.sh#L1-L42",
+        "career/day-041/02-practice.md#L1-L5",
+        "career/day-041/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -18962,6 +19318,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-040/03-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-041/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-040/04-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-041/setup/01-duplicate-defect.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java#L1-L20"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L1-L41",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/01-duplicate-defect.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L43-L76",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L1-L41"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L78-L89",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L43-L76"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L78-L89"
+    },
+    {
+      "to": "career/day-041/setup/verify-receipt-v1.py#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java#L1-L38"
+    },
+    {
+      "to": "career/day-041/setup/02-strict-correction.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/verify-receipt-v1.py#L1-L33"
+    },
+    {
+      "to": "career/day-041/setup/03-v1-observation.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/02-strict-correction.sh#L1-L2"
+    },
+    {
+      "to": "career/day-041/setup/04-codec-rejections.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/03-v1-observation.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L1-L47",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/04-codec-rejections.sh#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L49-L73",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L1-L47"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L75-L117",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L49-L73"
+    },
+    {
+      "to": "career/day-041/setup/05-codec-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L75-L117"
+    },
+    {
+      "to": "career/project/Makefile#L129-L130",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/05-codec-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-041/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L129-L130"
+    },
+    {
+      "to": "career/day-041/setup/07-artifact-launch.sh#L1-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-041/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/setup/07-artifact-launch.sh#L1-L42"
+    },
+    {
+      "to": "career/day-041/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-041/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -19719,7 +20215,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-040/setup/06-package-regression.sh#L1-L1",
     "career/day-040/setup/07-artifact-launch.sh#L1-L38",
     "career/day-040/03-practice.md#L1-L5",
-    "career/day-040/04-handover.md#L1-L5"
+    "career/day-040/04-handover.md#L1-L5",
+    "career/day-041/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java#L1-L20",
+    "career/day-041/setup/01-duplicate-defect.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L1-L41",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L43-L76",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L78-L89",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java#L1-L38",
+    "career/day-041/setup/verify-receipt-v1.py#L1-L33",
+    "career/day-041/setup/02-strict-correction.sh#L1-L2",
+    "career/day-041/setup/03-v1-observation.sh#L1-L5",
+    "career/day-041/setup/04-codec-rejections.sh#L1-L8",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L1-L47",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L49-L73",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L75-L117",
+    "career/day-041/setup/05-codec-tests.sh#L1-L2",
+    "career/project/Makefile#L129-L130",
+    "career/day-041/setup/06-package-regression.sh#L1-L1",
+    "career/day-041/setup/07-artifact-launch.sh#L1-L42",
+    "career/day-041/02-practice.md#L1-L5",
+    "career/day-041/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -19954,9 +20470,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 604,
-    "blocks": 755,
-    "steps": 755,
+    "files": 619,
+    "blocks": 775,
+    "steps": 775,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -23734,6 +24250,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 040 · Handover immutable artifact receipts and prepare versioned receipt codec",
       "startStep": 755,
       "id": "career/day-040/04-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 041 · Define versioned canonical UTF-8 receipt grammar and byte bound",
+      "startStep": 756,
+      "id": "career/day-041/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 041 · Construct duplicate-field overwrite defect fixture",
+      "startStep": 757,
+      "id": "career/project/packaged/fixtures/receiptcodec/DuplicateReceiptProbe.java#L1-L20"
+    },
+    {
+      "title": "Day 041 · Reproduce silent duplicate field overwrite",
+      "startStep": 758,
+      "id": "career/day-041/setup/01-duplicate-defect.sh#L1-L3"
+    },
+    {
+      "title": "Day 041 · Encode canonical v1 UTF-8 lines with explicit byte bound",
+      "startStep": 759,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L1-L41"
+    },
+    {
+      "title": "Day 041 · Decode strictly and enforce version structure and canonical values",
+      "startStep": 760,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L43-L76"
+    },
+    {
+      "title": "Day 041 · Read bounded receipt bytes and publish through shared staging policy",
+      "startStep": 761,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java#L78-L89"
+    },
+    {
+      "title": "Day 041 · Expose file-based observation and verification with artifact destination protection",
+      "startStep": 762,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactReceiptFileDemo.java#L1-L38"
+    },
+    {
+      "title": "Day 041 · Implement independent canonical v1 receipt and artifact parity verification",
+      "startStep": 763,
+      "id": "career/day-041/setup/verify-receipt-v1.py#L1-L33"
+    },
+    {
+      "title": "Day 041 · Reject duplicate receipt before attempting artifact access",
+      "startStep": 764,
+      "id": "career/day-041/setup/02-strict-correction.sh#L1-L2"
+    },
+    {
+      "title": "Day 041 · Publish versioned ZIP receipt and independently verify its exact fields",
+      "startStep": 765,
+      "id": "career/day-041/setup/03-v1-observation.sh#L1-L5"
+    },
+    {
+      "title": "Day 041 · Reject changed artifact and self-overwrite while verifying receipt replacement",
+      "startStep": 766,
+      "id": "career/day-041/setup/04-codec-rejections.sh#L1-L8"
+    },
+    {
+      "title": "Day 041 · Test exact canonical Unicode bytes and immutable round trip",
+      "startStep": 767,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L1-L47"
+    },
+    {
+      "title": "Day 041 · Test unsupported version malformed structure and noncanonical values",
+      "startStep": 768,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L49-L73"
+    },
+    {
+      "title": "Day 041 · Test 4096-byte bound and staged receipt file publication",
+      "startStep": 769,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactReceiptCodecTest.java#L75-L117"
+    },
+    {
+      "title": "Day 041 · Execute focused versioned receipt codec assertions",
+      "startStep": 770,
+      "id": "career/day-041/setup/05-codec-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 041 · Register canonical receipt codec regression main",
+      "startStep": 771,
+      "id": "career/project/Makefile#L129-L130"
+    },
+    {
+      "title": "Day 041 · Run complete clean regression and rebuild production archive",
+      "startStep": 772,
+      "id": "career/day-041/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 041 · Verify twenty-three packaged entry points and v1 receipt file from JAR",
+      "startStep": 773,
+      "id": "career/day-041/setup/07-artifact-launch.sh#L1-L42"
+    },
+    {
+      "title": "Day 041 · Practice versioned grammar UTF-8 boundaries and strict rejection",
+      "startStep": 774,
+      "id": "career/day-041/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 041 · Handover strict receipt codec and prepare batch validation",
+      "startStep": 775,
+      "id": "career/day-041/03-handover.md#L1-L5"
     }
   ]
 };

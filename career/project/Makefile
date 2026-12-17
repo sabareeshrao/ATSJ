@@ -125,3 +125,6 @@ PACKAGED_TESTS += com.atsj.survey.service.ArtifactSha256Test
 
 # Day 040 — immutable artifact receipt and coherent measurement regression.
 PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptTest
+
+# Day 041 — canonical bounded versioned receipt codec regression.
+PACKAGED_TESTS += com.atsj.survey.service.ArtifactReceiptCodecTest

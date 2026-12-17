@@ -470,5 +470,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 41,
+    "title": "Versioned artifact receipt encoding and strict bounded parsing",
+    "start": 756,
+    "end": 775,
+    "actions": 20,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

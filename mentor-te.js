@@ -755,7 +755,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D040-A17": "The clean package gate passes 1074 assertions plus the parser probe, including earlier SHA-256 verification after the shared measurement refactor.",
     "D040-A18": "All previous packaged demos and the new observe and verify commands run. Python independently verifies the actual generated ZIP receipt; archive checks confirm exactly 103 production classes.",
     "D040-A19": "Compare all three match flags, demonstrate coherent observation and explain why local provenance is neither authentication nor a guarantee against concurrent changes.",
-    "D040-A20": "The project can measure and compare structured local receipts. Next, implement a versioned bounded UTF-8 codec with strict parsing and independent round-trip verification."
+    "D040-A20": "The project can measure and compare structured local receipts. Next, implement a versioned bounded UTF-8 codec with strict parsing and independent round-trip verification.",
+    "D041-A01": "Specify exact v1 line order, LF, canonical fields and 4096-byte maximum. Reject unknown versions and ambiguous receipt text before verification.",
+    "D041-A02": "A naive map parser overwrites the earlier bytes field with the later value. Write the ambiguous receipt in an isolated fixture and demonstrate why duplicate fields cannot be accepted.",
+    "D041-A03": "The first byte count is 3 and the later count is 9; the naive map stores 9. The isolated assertion exits 1.",
+    "D041-A04": "Write fixed version and field order, include final LF and encode explicitly in UTF-8. Retain equals signs in filename values and reject encoded documents larger than 4096 bytes.",
+    "D041-A05": "Use a reporting UTF-8 decoder and exact LF structure, then parse canonical nonnegative decimal Long and Instant. Reuse receipt field validation and reject unknown provenance.",
+    "D041-A06": "Read at most MAX_BYTES plus one to detect overflow, close the input, and encode before staging. Publish with explicit CREATE or REPLACE while preserving old receipt APIs.",
+    "D041-A07": "Create a receipt separately and verify an explicitly supplied artifact using decoded expected metadata. Reject direct or existing same-file receipt destinations; mismatch exits 2.",
+    "D041-A08": "Check bounded UTF-8 document, fixed line ordering and canonical re-encoding. Independently count artifact bytes and calculate SHA-256 to compare receipt fields.",
+    "D041-A09": "The corrected CLI rejects the original duplicate receipt with RECEIPT_STRUCTURE even though the artifact does not exist. Exit 1 is the intended validation result and closes the defect.",
+    "D041-A10": "Generate an actual ZIP, publish the separate v1 receipt, display all six lines and independently verify artifact parity. File-based verification reports all three match flags true.",
+    "D041-A11": "A changed disposable ZIP fails digest comparison; trying to replace the source artifact with its receipt is rejected. The original still verifies, and explicit receipt replacement independently passes.",
+    "D041-A12": "Verify UTF-8 with embedded equals signs and supplementary Unicode, canonical re-encoding, zero and maximum Long values, and independent returned byte arrays.",
+    "D041-A13": "Reject duplicate, missing, unknown and reordered fields, BOM, CRLF, malformed UTF-8, invalid counts, digest, time, provenance and filename.",
+    "D041-A14": "Verify exact limit acceptance and excess rejection, bounded file reader, collision preservation, explicit REPLACE and staging cleanup in an isolated directory.",
+    "D041-A15": "All 38 focused assertions pass, including exact bytes, strict structure, malformed UTF-8, bounds and publication failure isolation.",
+    "D041-A16": "Append the new codec test to the existing package gate while preserving all earlier archive and digest test targets.",
+    "D041-A17": "The clean package gate passes 1112 assertions plus the parser probe. Previous receipt, digest, ZIP and CSV contracts remain intact.",
+    "D041-A18": "Run all earlier package demos and the new file-based receipt commands. Independent parser confirms its fields and archive verification confirms exactly 105 production classes.",
+    "D041-A19": "Try duplicate keys, unknown versions, malformed bytes and noncanonical values. Publish and verify a receipt, then explain why versioned encoding does not provide authentication.",
+    "D041-A20": "Versioned receipt files now support bounded decoding and controlled publication. Next, validate multiple artifact/receipt pairs with typed per-item outcomes and error isolation."
   },
   "files": {},
   "briefEnglishDays": [
@@ -774,6 +794,7 @@ window.TRANSCRIPT_MENTOR_TE={
     37,
     38,
     39,
-    40
+    40,
+    41
   ]
 };

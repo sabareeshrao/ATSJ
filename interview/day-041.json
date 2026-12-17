@@ -1,0 +1,13 @@
+[
+  {
+    "id": 2119,
+    "code": "Q2119",
+    "question": "What is the difference between UTF-8 and the platform default charset in Java applications?",
+    "answer": "UTF-8 is a specific mapping between Unicode text and bytes, whereas a platform default charset is chosen by the runtime and its configuration. Relying on an implicit default can make serialized data differ across environments. ArtifactReceiptCodec uses StandardCharsets.UTF_8 explicitly for encoding and a UTF-8 decoder in reporting mode for malformed input. The receipt grammar therefore has exact portable bytes, independently checked with Python; Unicode filenames retain their original text.",
+    "day": 41,
+    "step": 759,
+    "action": "D041-A04",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactReceiptCodec.java"
+  }
+]

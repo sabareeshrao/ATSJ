@@ -1,0 +1,6 @@
+# Day 041 release audit
+- Reviewed main 74d63e76f2d814f8ab31e23e1255711cf09619f5, rules, release checklist, Day40 handover, roadmap, skills and original question inventory. 46 baseline registry, replay and Day40 blob hashes matched remote. Clean package re-executed: 1074 assertions plus parser probe, twenty-two JAR entry points, exact 103 production classes.
+- 20 meaningful actions (756–775), 1 original interview question, two new competencies, eight exact-step communications. Prior source, replay IDs and mentor narration preserved; only new codec code and Makefile registration added.
+- 63 observed Linux command responses; duplicate receipt overwrite defect reproduced and corrected. 38 new and 1074 existing assertions (1112 total), plus parser probe. Independent canonical receipt and artifact parity, malformed input, bounds and self-destination rejection verified; twenty-three JAR entry points, exact 105 production classes verified.
+- M07 deepened; milestone count unchanged. Local receipts require independently trusted values; no authentication, adversarial path-race protection or multi-file transaction guarantee. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

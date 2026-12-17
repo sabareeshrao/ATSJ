@@ -3871,6 +3871,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Immutable local artifact receipt and comparison verified. Next: versioned bounded UTF-8 receipt encoding and strict parsing.",
       "to": "Engineering team",
       "relatedAction": "Handover immutable artifact receipts and prepare versioned receipt codec"
+    },
+    {
+      "id": "COM-319",
+      "day": 41,
+      "step": 756,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-041",
+      "body": "Add a versioned receipt file format with strict bounded parsing while keeping existing observation and verification APIs.",
+      "to": "Engineering team",
+      "relatedAction": "Define versioned canonical UTF-8 receipt grammar and byte bound"
+    },
+    {
+      "id": "COM-320",
+      "day": 41,
+      "step": 756,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "V1 receipt acceptance requirements",
+      "body": "Fixed six LF-terminated UTF-8 lines, explicit version, canonical field values, 4096-byte bound and no duplicate or unknown fields. Publish the receipt separately from the artifact.",
+      "to": "Engineering team",
+      "relatedAction": "Define versioned canonical UTF-8 receipt grammar and byte bound"
+    },
+    {
+      "id": "COM-321",
+      "day": 41,
+      "step": 758,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Duplicate receipt field defect reproduced",
+      "body": "The naive map parser silently overwrites bytes=3 with bytes=9. The isolated assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce silent duplicate field overwrite"
+    },
+    {
+      "id": "COM-322",
+      "day": 41,
+      "step": 764,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Duplicate rejection correction verified",
+      "body": "The v1 reader rejects the duplicate receipt with RECEIPT_STRUCTURE before accessing the missing artifact. The intended validation exit is 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reject duplicate receipt before attempting artifact access"
+    },
+    {
+      "id": "COM-323",
+      "day": 41,
+      "step": 766,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "File receipt parity and protection verified",
+      "body": "The original ZIP receipt independently round-trips, changed bytes fail verification, self-overwrite is rejected and complete explicit receipt replacement succeeds.",
+      "to": "Engineering team",
+      "relatedAction": "Reject changed artifact and self-overwrite while verifying receipt replacement"
+    },
+    {
+      "id": "COM-324",
+      "day": 41,
+      "step": 770,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused strict codec tests passed",
+      "body": "38 assertions passed including Unicode, malformed input, canonical numeric/time fields, exact size bound and staged publication.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused versioned receipt codec assertions"
+    },
+    {
+      "id": "COM-325",
+      "day": 41,
+      "step": 772,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1112 assertions plus the parser probe passed; previous artifact and receipt APIs remain compatible.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean regression and rebuild production archive"
+    },
+    {
+      "id": "COM-326",
+      "day": 41,
+      "step": 775,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 041 handover — ATSJ-041",
+      "body": "Canonical bounded v1 receipt files verified. Next: batch validation and typed per-artifact outcomes with independent error handling.",
+      "to": "Engineering team",
+      "relatedAction": "Handover strict receipt codec and prepare batch validation"
     }
   ],
   "defects": [
@@ -4241,6 +4337,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 738,
       "verifiedAt": 744,
       "proof": "TwoPassReceiptDefectProbe exited 1: recorded 3-byte size with digest of 4-byte content. Corrected CLI observed 4 bytes and matching SHA-256 in one read; independent Python verified receipt parity, exit 0."
+    },
+    {
+      "id": "BUG-041-A",
+      "title": "Naive map parser silently overwrites duplicate receipt fields",
+      "day": 41,
+      "opened": 758,
+      "verifiedAt": 764,
+      "proof": "DuplicateReceiptProbe exited 1: naive map replaced bytes=3 with bytes=9. Corrected CLI rejected the same duplicate receipt with RECEIPT_STRUCTURE before attempting missing artifact access; intended validation exit 1."
     }
   ]
 };

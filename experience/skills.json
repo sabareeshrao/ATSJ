@@ -1321,6 +1321,11 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     },
@@ -1481,6 +1486,11 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     },
@@ -1666,6 +1676,11 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     },
@@ -2686,6 +2701,11 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     },
@@ -2711,6 +2731,11 @@
           "day": 38,
           "step": 710,
           "path": "career/day-038/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     },
@@ -2846,6 +2871,11 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     },
@@ -2861,6 +2891,41 @@
           "day": 40,
           "step": 750,
           "path": "career/day-040/VERIFICATION.md"
+        },
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0144",
+      "day": 41,
+      "category": "Core Java",
+      "name": "Encode and decode versioned canonical UTF-8 records with strict field parsing",
+      "step": 759,
+      "proof": "Enforce exact field order and version, reporting decoder, canonical decimal/time text and Unicode/equal-sign round trip.",
+      "evidence": [
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0145",
+      "day": 41,
+      "category": "Development",
+      "name": "Bound metadata input and publish separately verified receipt files",
+      "step": 761,
+      "proof": "Read at most maximum plus one byte, reject oversized and malformed documents, preserve prior files on failure and verify expected receipts against explicit artifacts.",
+      "evidence": [
+        {
+          "day": 41,
+          "step": 770,
+          "path": "career/day-041/VERIFICATION.md"
         }
       ]
     }
@@ -3529,6 +3594,27 @@
         "Outlook"
       ],
       "task": "Observe an artifact and retain the receipt; compare renamed, same-length changed, and longer copies and explain independent match flags and local provenance limits."
+    },
+    {
+      "day": 41,
+      "achievement": "Versioned canonical UTF-8 receipt codec, reporting decoder, strict field/order validation, bounded read and staged separate receipt publication.",
+      "next": "Batch receipt validation and typed per-artifact outcomes",
+      "reference": "38 new assertions, 1112 total; duplicate overwrite defect corrected; 105 production classes and twenty-three JAR entry points",
+      "tech": [
+        "Java",
+        "CharsetDecoder",
+        "ByteBuffer",
+        "Instant",
+        "Files",
+        "readNBytes",
+        "Python hashlib",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Encode a Unicode receipt, test malformed and oversized inputs, publish a separate expected receipt and verify a changed artifact without trusting metadata as authentication."
     }
   ],
   "technologies": [
