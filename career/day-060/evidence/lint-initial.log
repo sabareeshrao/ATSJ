@@ -1,0 +1,15 @@
+packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java:3: warning: [serial] serializable class SurveyInputException has no definition of serialVersionUID
+public final class SurveyInputException extends Exception {
+             ^
+error: warnings found and -Werror specified
+packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java:23: warning: [serial] serializable class LineageException has no definition of serialVersionUID
+    public static final class LineageException extends IllegalArgumentException {
+                        ^
+packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java:25: warning: [serial] serializable class WriteFailure has no definition of serialVersionUID
+    final class WriteFailure extends Exception {
+          ^
+packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java:28: warning: [serial] serializable class SnapshotException has no definition of serialVersionUID
+    public static final class SnapshotException extends IllegalArgumentException {
+                        ^
+1 error
+4 warnings

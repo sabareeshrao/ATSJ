@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 306 introduced, 2002 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 310 introduced, 1998 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -611,3 +611,11 @@ Q0892 (regression versus end-to-end) and Q0918 (coverage versus assertion count)
 - Q0867 — Can you briefly explain JUnit test cases and why we use them? [Step 1126](https://sabareeshrao.github.io/ATSJ/#step=1126&rv=5).
 - Q0864 — What are the mandatory or important annotations used while writing JUnit test cases? [Step 1128](https://sabareeshrao.github.io/ATSJ/#step=1128&rv=5).
 [Day mapping](day-059.json).
+
+## Day 060
+
+- Q0953 — How would you debug a Maven Build Failure? [Step 1139](https://sabareeshrao.github.io/ATSJ/#step=1139&rv=5).
+- Q0961 — You added a JAR Dependency to pom.xml, but Maven is not downloading it. How would you troubleshoot it? [Step 1139](https://sabareeshrao.github.io/ATSJ/#step=1139&rv=5).
+- Q0519 — What is serialVersionUID, and why is it used in Java Serialization? [Step 1141](https://sabareeshrao.github.io/ATSJ/#step=1141&rv=5).
+- Q0969 — Can you explain a complex build process you have configured using Maven? [Step 1149](https://sabareeshrao.github.io/ATSJ/#step=1149&rv=5).
+[Day mapping](day-060.json).

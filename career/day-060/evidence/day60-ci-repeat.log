@@ -1,0 +1,12 @@
+GitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7
+Selected actual log lines (timestamps preserved, ANSI formatting removed):
+2026-12-17T21:14:35.5295792Z ##[group]Run sh tooling/verify-reproducible.sh "$(command -v mvn)"
+2026-12-17T21:14:37.1666510Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes
+2026-12-17T21:14:39.2074045Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:14:42.1610338Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.903 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:14:42.1710240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:14:42.2056239Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:14:42.5579777Z [INFO] BUILD SUCCESS
+2026-12-17T21:14:42.6092455Z First build SHA-256:  d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8
+2026-12-17T21:14:42.6093410Z Second build SHA-256: d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8
+2026-12-17T21:14:42.6101495Z Byte-identical archives from two clean builds (same toolchain)

@@ -474,7 +474,7 @@
           "id": "M11",
           "title": "Establish build and quality automation",
           "criteria": "Repeatable dependency-managed build, unit tests, static checks and documented local setup.",
-          "status": "planned",
+          "status": "verified",
           "evidence": [
             {
               "day": 59,
@@ -485,6 +485,21 @@
               "day": 59,
               "step": 1135,
               "path": "career/day-059/02-acceptance.md"
+            },
+            {
+              "day": 60,
+              "step": 1150,
+              "path": "career/day-060/VERIFICATION.md"
+            },
+            {
+              "day": 60,
+              "step": 1151,
+              "path": "career/day-060/VERIFICATION.md"
+            },
+            {
+              "day": 60,
+              "step": 1153,
+              "path": "career/day-060/02-acceptance.md"
             }
           ]
         }

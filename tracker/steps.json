@@ -10231,5 +10231,167 @@
     "day": 59,
     "time": "16:50",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define M11 quality acceptance criteria and preserve prior regression coverage",
+    "step": 1138,
+    "path": "career/day-060/01-contract.md",
+    "day": 60,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Recover successful Day 59 full-JDK Maven workflow evidence",
+    "step": 1139,
+    "path": "career/day-060/evidence/day59-ci.log",
+    "day": 60,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce strict compiler failure on inherited serialization warnings",
+    "step": 1140,
+    "path": "career/day-060/setup/probe-lint.sh",
+    "day": 60,
+    "time": "09:45",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add explicit serialization version declarations without changing exception behavior",
+    "step": 1141,
+    "path": "career/day-060/exception-serial-policy.patch",
+    "day": 60,
+    "time": "10:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Enforce compiler warning failures in Maven production and test compilation",
+    "step": 1142,
+    "path": "career/day-060/maven-compiler-lint.patch",
+    "day": 60,
+    "time": "10:45",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run strict Make and independent JUnit compile and regression",
+    "step": 1143,
+    "path": "career/day-060/setup/local-strict-check.sh",
+    "day": 60,
+    "time": "11:15",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Install the exact Maven distribution only after SHA-512 verification",
+    "step": 1144,
+    "path": "career/project/tooling/bootstrap-maven.sh",
+    "day": 60,
+    "time": "11:50",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reject a deliberately corrupted Maven archive before extraction",
+    "step": 1145,
+    "path": "career/day-060/setup/probe-checksum.sh",
+    "day": 60,
+    "time": "12:10",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Bootstrap the checksum-verified Maven 3.9.9 distribution",
+    "step": 1146,
+    "path": "career/day-060/evidence/bootstrap.log",
+    "day": 60,
+    "time": "12:35",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Require the selected Java and Maven toolchain before the build",
+    "step": 1147,
+    "path": "career/project/tooling/verify-toolchain.sh",
+    "day": 60,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Define independent clean rebuild and byte-level artifact comparison",
+    "step": 1148,
+    "path": "career/project/tooling/verify-reproducible.sh",
+    "day": 60,
+    "time": "13:30",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate pinned tooling, strict independent regressions and reproducibility in CI",
+    "step": 1149,
+    "path": "career/day-060/ci-quality-gate.patch",
+    "day": 60,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify the independent full-JDK strict build and exact production artifact",
+    "step": 1150,
+    "path": "career/day-060/evidence/day60-ci-build.log",
+    "day": 60,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Confirm clean offline rebuild and byte-identical Maven artifacts",
+    "step": 1151,
+    "path": "career/day-060/evidence/day60-ci-repeat.log",
+    "day": 60,
+    "time": "15:15",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Provide the repeatable developer quality-build runbook",
+    "step": 1152,
+    "path": "career/day-060/quality-build.md",
+    "day": 60,
+    "time": "15:45",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile all four M11 acceptance criteria against actual evidence",
+    "step": 1153,
+    "path": "career/day-060/02-acceptance.md",
+    "day": 60,
+    "time": "16:10",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice compiler diagnosis, checksum rejection and reproducible artifact verification",
+    "step": 1154,
+    "path": "career/day-060/03-practice.md",
+    "day": 60,
+    "time": "16:35",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Hand over the verified quality gate and define concurrent publication follow-up",
+    "step": 1155,
+    "path": "career/day-060/04-handover.md",
+    "day": 60,
+    "time": "16:50",
+    "kind": "action"
   }
 ]

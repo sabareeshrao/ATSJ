@@ -39995,6 +39995,423 @@ window.ATSJ_DEMO={
     "day": 59,
     "screen": "Workspace / 04-handover.md",
     "questions": []
+  },
+  "D060-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/day-060/01-contract.md",
+    "title": "Define M11 quality acceptance criteria and preserve prior regression coverage",
+    "body": "# Day 060 quality acceptance contract\n\nM11 acceptance requires the four original criteria: repeatable dependency-managed build, unit tests, static checks and documented local setup. First recover Day 59's independent full-JDK CI result, then enforce strict compiler checks and confirm a pinned Maven toolchain and deterministic artifact bytes within one runner/toolchain.\n\nRetain every historic and packaged regression, JUnit test scope, archive boundary, prior replay ID and original interview question. Compiler lint is an initial static gate, not a security audit or proof of absence of defects. Neither cross-platform binary identity nor personal mastery is claimed.",
+    "te": "Complete the open build milestone with measured Maven lifecycle, strict compiler diagnostics and reproducible tooling. Keep the independent Make lane and distinguish static checks from runtime tests.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1138,
+    "day": 60,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D060-A02": {
+    "time": "09:20",
+    "app": "Bash",
+    "domain": "Build diagnostics",
+    "path": "career/day-060/evidence/day59-ci.log",
+    "title": "Recover successful Day 59 full-JDK Maven workflow evidence",
+    "body": "GitHub Actions run 50157063325, job 154669694640, Day 059 commit 7db789a0ba8ea94202a91a784b27f4162d07fae8\nSelected actual log lines (timestamps preserved):\n2026-12-17T21:03:45.9447270Z Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)\n2026-12-17T21:03:45.9448671Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:04:15.9342293Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:04:16.7463505Z [INFO] BUILD SUCCESS\n2026-12-17T21:04:16.8287956Z Exact Maven production class set: 220\n2026-12-17T21:04:16.8288651Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:04:16.8289062Z Executable manifest Main-Class verified\n2026-12-17T21:04:16.8909435Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:04:16.8958472Z Registry size=4 Total images=37\n2026-12-17T21:04:18.1782441Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "te": "The hosted job completed clean verify with 47 passing JUnit cases, 220 exact production classes and a working CLI. Local dependency-resolution trouble did not indicate a POM defect.",
+    "qs": [
+      [
+        953,
+        "Inspect the first failing lifecycle phase and exact error. Distinguish Maven model parsing, plugin/dependency resolution, compilation, test failure and packaging. Reproduce with the same version and settings; compare independent CI with local results. ATSJ local Central resolution failed while the full JDK CI clean verify passed; later strict compiler failures were real source warnings, not dependency failures. Do not bypass verification."
+      ],
+      [
+        961,
+        "Check the dependency coordinates/version, scope, effective repository or approved mirror, network/TLS/proxy access and local cache. Review the first resolution error. Maven validate alone need not fetch all build dependencies. Here local network resolution was blocked, but the unchanged model completed on independent CI; retry with authorized artifact access rather than disabling TLS or checksums."
+      ]
+    ],
+    "result": "[Verified reference]\nGitHub Actions job 154669694640: mvn -B -ntp -C clean verify; Python archive check; java -jar (selected actual log lines)\nGitHub Actions run 50157063325, job 154669694640, Day 059 commit 7db789a0ba8ea94202a91a784b27f4162d07fae8\nSelected actual log lines (timestamps preserved):\n2026-12-17T21:03:45.9447270Z Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)\n2026-12-17T21:03:45.9448671Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:04:15.9342293Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:04:16.7463505Z [INFO] BUILD SUCCESS\n2026-12-17T21:04:16.8287956Z Exact Maven production class set: 220\n2026-12-17T21:04:16.8288651Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:04:16.8289062Z Executable manifest Main-Class verified\n2026-12-17T21:04:16.8909435Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:04:16.8958472Z Registry size=4 Total images=37\n2026-12-17T21:04:18.1782441Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\nExit code: 0",
+    "verified": true,
+    "step": 1139,
+    "day": 60,
+    "screen": "Bash / day59-ci.log",
+    "questions": [
+      {
+        "id": 953,
+        "code": "Q0953",
+        "question": "How would you debug a Maven Build Failure?",
+        "answer": "Inspect the first failing lifecycle phase and exact error. Distinguish Maven model parsing, plugin/dependency resolution, compilation, test failure and packaging. Reproduce with the same version and settings; compare independent CI with local results. ATSJ local Central resolution failed while the full JDK CI clean verify passed; later strict compiler failures were real source warnings, not dependency failures. Do not bypass verification.",
+        "day": 60,
+        "step": 1139,
+        "action": "D060-A02",
+        "status": "introduced",
+        "evidence": "career/day-060/VERIFICATION.md"
+      },
+      {
+        "id": 961,
+        "code": "Q0961",
+        "question": "You added a JAR Dependency to pom.xml, but Maven is not downloading it. How would you troubleshoot it?",
+        "answer": "Check the dependency coordinates/version, scope, effective repository or approved mirror, network/TLS/proxy access and local cache. Review the first resolution error. Maven validate alone need not fetch all build dependencies. Here local network resolution was blocked, but the unchanged model completed on independent CI; retry with authorized artifact access rather than disabling TLS or checksums.",
+        "day": 60,
+        "step": 1139,
+        "action": "D060-A02",
+        "status": "introduced",
+        "evidence": "career/day-060/VERIFICATION.md"
+      }
+    ],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154669694640: mvn -B -ntp -C clean verify; Python archive check; java -jar (selected actual log lines)",
+        "output": "GitHub Actions run 50157063325, job 154669694640, Day 059 commit 7db789a0ba8ea94202a91a784b27f4162d07fae8\nSelected actual log lines (timestamps preserved):\n2026-12-17T21:03:45.9447270Z Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)\n2026-12-17T21:03:45.9448671Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:04:15.9342293Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:04:16.7463505Z [INFO] BUILD SUCCESS\n2026-12-17T21:04:16.8287956Z Exact Maven production class set: 220\n2026-12-17T21:04:16.8288651Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:04:16.8289062Z Executable manifest Main-Class verified\n2026-12-17T21:04:16.8909435Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:04:16.8958472Z Registry size=4 Total images=37\n2026-12-17T21:04:18.1782441Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A03": {
+    "time": "09:45",
+    "app": "Bash",
+    "domain": "Static quality",
+    "path": "career/day-060/setup/probe-lint.sh",
+    "title": "Reproduce strict compiler failure on inherited serialization warnings",
+    "body": "#!/bin/sh\n# From career/project. Reproduce original warning in an isolated copy on full JDK 21.\nset -eu\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\nmkdir -p \"$work/production\" \"$work/classes\"\ncp -R packaged/src/main/java/. \"$work/production/\"\n# Undo only the four newly introduced serialization declarations in the copy.\npython3 - \"$work/production\" <<'PY'\nfrom pathlib import Path\nimport sys,re\nroot=Path(sys.argv[1])\npaths=[root/'com/atsj/survey'/p for p in ['error/SurveyInputException.java','service/RemediationLineage.java','service/RemediationSnapshotCodec.java','service/SurveyBatchWritePort.java']]\nfor path in paths:\n    text=path.read_text()\n    text,n=re.subn(r'^[ \\t]*@java\\.io\\.Serial\\n[ \\t]*private static final long serialVersionUID = 1L;\\n','',text,flags=re.M)\n    assert n==1,path\n    path.write_text(text)\nPY\n# The original local reference used -source/-target on its trimmed JDK compiler.\n# On a full JDK use --release 21.\nfind \"$work/production\" -name '*.java' | sort > \"$work/sources\"\njavac --release 21 -encoding UTF-8 -Xlint:all -Werror -d \"$work/classes\" @\"$work/sources\"",
+    "te": "Enabling all compiler warnings and treating them as errors exposes four missing serialVersionUID declarations. The original production compilation exits 1; use an isolated copy to reproduce it.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 -encoding UTF-8 -Xlint:all -Werror -d /tmp/atsj-day60-lint $(find packaged/src/main/java -name '*.java' | sort)\npackaged/src/main/java/com/atsj/survey/error/SurveyInputException.java:3: warning: [serial] serializable class SurveyInputException has no definition of serialVersionUID\npublic final class SurveyInputException extends Exception {\n             ^\nerror: warnings found and -Werror specified\npackaged/src/main/java/com/atsj/survey/service/RemediationLineage.java:23: warning: [serial] serializable class LineageException has no definition of serialVersionUID\n    public static final class LineageException extends IllegalArgumentException {\n                        ^\npackaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java:25: warning: [serial] serializable class WriteFailure has no definition of serialVersionUID\n    final class WriteFailure extends Exception {\n          ^\npackaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java:28: warning: [serial] serializable class SnapshotException has no definition of serialVersionUID\n    public static final class SnapshotException extends IllegalArgumentException {\n                        ^\n1 error\n4 warnings\nExit code: 1",
+    "verified": true,
+    "step": 1140,
+    "day": 60,
+    "screen": "Bash / probe-lint.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 -encoding UTF-8 -Xlint:all -Werror -d /tmp/atsj-day60-lint $(find packaged/src/main/java -name '*.java' | sort)",
+        "output": "packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java:3: warning: [serial] serializable class SurveyInputException has no definition of serialVersionUID\npublic final class SurveyInputException extends Exception {\n             ^\nerror: warnings found and -Werror specified\npackaged/src/main/java/com/atsj/survey/service/RemediationLineage.java:23: warning: [serial] serializable class LineageException has no definition of serialVersionUID\n    public static final class LineageException extends IllegalArgumentException {\n                        ^\npackaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java:25: warning: [serial] serializable class WriteFailure has no definition of serialVersionUID\n    final class WriteFailure extends Exception {\n          ^\npackaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java:28: warning: [serial] serializable class SnapshotException has no definition of serialVersionUID\n    public static final class SnapshotException extends IllegalArgumentException {\n                        ^\n1 error\n4 warnings",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A04": {
+    "time": "10:15",
+    "app": "IntelliJ IDEA",
+    "domain": "Static quality",
+    "path": "career/day-060/exception-serial-policy.patch",
+    "title": "Add explicit serialization version declarations without changing exception behavior",
+    "body": "diff --git a/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java b/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java\nindex 1260c33..08481d6 100644\n--- a/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java\n+++ b/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java\n@@ -1,6 +1,8 @@\n package com.atsj.survey.error;\n \n public final class SurveyInputException extends Exception {\n+    @java.io.Serial\n+    private static final long serialVersionUID = 1L;\n     private final String code;\n \n     public SurveyInputException(String code) {\ndiff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java\nindex 5b6758f..437d155 100644\n--- a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java\n+++ b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java\n@@ -21,6 +21,8 @@ public final class RemediationLineage {\n \n     public enum Code { SIZE, HEADER, PARENT_FORMAT, ROOT_HISTORY, PARENT_MISMATCH, METADATA, HISTORY, EMPTY_BATCH }\n     public static final class LineageException extends IllegalArgumentException {\n+        @java.io.Serial\n+        private static final long serialVersionUID = 1L;\n         private final Code code;\n         private LineageException(Code code) { super(\"LINEAGE_\" + code); this.code = code; }\n         public Code code() { return code; }\ndiff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java\nindex ce122f4..d6ce91d 100644\n--- a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java\n+++ b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java\n@@ -26,6 +26,8 @@ public final class RemediationSnapshotCodec {\n \n     public enum ErrorCode { SIZE, UTF8, VERSION, STRUCTURE, COUNT, ITEM, HISTORY, STATE, SELECTION, NONCANONICAL }\n     public static final class SnapshotException extends IllegalArgumentException {\n+        @java.io.Serial\n+        private static final long serialVersionUID = 1L;\n         private final ErrorCode code;\n         private SnapshotException(ErrorCode code) {\n             super(\"SNAPSHOT_\" + code);\ndiff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java b/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java\nindex ca7faae..0868259 100644\n--- a/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java\n+++ b/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java\n@@ -23,6 +23,8 @@ public interface SurveyBatchWritePort {\n \n     /** An infrastructure failure is not a business rejection; commit state may be unknown. */\n     final class WriteFailure extends Exception {\n+        @java.io.Serial\n+        private static final long serialVersionUID = 1L;\n         public WriteFailure(String message, Throwable cause) { super(message, cause); }\n     }\n ",
+    "te": "The four exception classes inherit Serializable; add @Serial and a private static final long serialVersionUID. No persisted Java object stream compatibility contract is introduced.",
+    "qs": [
+      [
+        519,
+        "Serializable objects carry a class version identifier; serialVersionUID lets Java object-stream deserialization check that the stream and local class use a compatible version identifier. Without it, Java computes an identifier from class details that may change after edits. Throwable implements Serializable, so exception subclasses inherit that property. ATSJ adds explicit private static final long serialVersionUID = 1L with @Serial for four compiler warnings; this is not a promise that arbitrary old serialized objects are compatible."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1141,
+    "day": 60,
+    "screen": "IntelliJ IDEA / exception-serial-policy.patch",
+    "questions": [
+      {
+        "id": 519,
+        "code": "Q0519",
+        "question": "What is serialVersionUID, and why is it used in Java Serialization?",
+        "answer": "Serializable objects carry a class version identifier; serialVersionUID lets Java object-stream deserialization check that the stream and local class use a compatible version identifier. Without it, Java computes an identifier from class details that may change after edits. Throwable implements Serializable, so exception subclasses inherit that property. ATSJ adds explicit private static final long serialVersionUID = 1L with @Serial for four compiler warnings; this is not a promise that arbitrary old serialized objects are compatible.",
+        "day": 60,
+        "step": 1141,
+        "action": "D060-A04",
+        "status": "introduced",
+        "evidence": "career/day-060/VERIFICATION.md"
+      }
+    ]
+  },
+  "D060-A05": {
+    "time": "10:45",
+    "app": "IntelliJ IDEA",
+    "domain": "Static quality",
+    "path": "career/day-060/maven-compiler-lint.patch",
+    "title": "Enforce compiler warning failures in Maven production and test compilation",
+    "body": "diff --git a/career/project/pom.xml b/career/project/pom.xml\nindex 2e76953..552238c 100644\n--- a/career/project/pom.xml\n+++ b/career/project/pom.xml\n@@ -41,6 +41,12 @@\n                 <groupId>org.apache.maven.plugins</groupId>\n                 <artifactId>maven-compiler-plugin</artifactId>\n                 <version>3.13.0</version>\n+                <configuration>\n+                    <compilerArgs>\n+                        <arg>-Xlint:all</arg>\n+                        <arg>-Werror</arg>\n+                    </compilerArgs>\n+                </configuration>\n             </plugin>\n             <plugin>\n                 <groupId>org.apache.maven.plugins</groupId>",
+    "te": "Configure the pinned compiler plugin with -Xlint:all and -Werror instead of suppressing warnings. The full hosted build will exercise the configuration.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1142,
+    "day": 60,
+    "screen": "IntelliJ IDEA / maven-compiler-lint.patch",
+    "questions": []
+  },
+  "D060-A06": {
+    "time": "11:15",
+    "app": "Bash",
+    "domain": "Static quality",
+    "path": "career/day-060/setup/local-strict-check.sh",
+    "title": "Run strict Make and independent JUnit compile and regression",
+    "body": "#!/bin/sh\n# Local reference JDK has compiler modules but no javac launcher or --release metadata.\n# This is not the full-JDK acceptance lane. Run from career/project.\nset -eu\nconsole=${1:?Verified JUnit console jar required}\nlog=$(mktemp)\ntrap 'rm -f \"$log\"' EXIT\nif make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' \\\n    JAR='java -m jdk.jartool/sun.tools.jar.Main' \\\n    JAVAC_FLAGS='-source 21 -target 21 -encoding UTF-8 -Xlint:all -Werror' >\"$log\" 2>&1; then\n    status=0\nelse\n    status=$?\nfi\nmkdir -p build/day60\ncp \"$log\" build/day60/regression.log\nif [ \"$status\" -ne 0 ]; then cat \"$log\"; exit \"$status\"; fi\ngrep -E '^Compiling |^All configured test entry points|^Packaged ' \"$log\"\npython3 - \"$log\" <<'PY'\nimport re,sys\ns=open(sys.argv[1]).read()\nmains=re.findall(r'^=== (.+?) ===\\s*$',s,re.M)\ncounts=[int(n) for n in re.findall(r'^(\\d+) checks passed$',s,re.M)]\nassert len(mains)==len(set(mains)) and len(counts)==len(mains)-1\nprint(f\"Executed mains={len(mains)}; assertion-reporting mains={len(counts)}; checks={sum(counts)}\")\nPY\n# Native and bridged JUnit tests also compile with warnings treated as errors.\nmkdir -p build/day60/junit\njava -m jdk.compiler/com.sun.tools.javac.Main -source 21 -target 21 -encoding UTF-8 -Xlint:all -Werror \\\n    -cp \"build/packaged/main:build/packaged/test:$console\" -d build/day60/junit \\\n    packaged/src/test/java/com/atsj/survey/build/*.java\necho 'Strict JUnit test compilation: exit 0 (no warnings)'\njava -jar \"$console\" execute --class-path \"build/packaged/main:build/packaged/test:build/day60/junit\" \\\n    --select-class com.atsj.survey.build.AcceptedSurveyJUnitTest \\\n    --select-class com.atsj.survey.build.PackagedRegressionTest \\\n    --disable-banner --disable-ansi-colors --details=summary --fail-if-no-tests",
+    "te": "All 53 Make mains still complete with 1,759 assertions; the two JUnit classes compile with strict flags and all 47 JUnit cases pass. This local trimmed JDK uses source and target 21, not full release mode.",
+    "qs": [],
+    "result": "[Verified reference]\nsh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar\nCompiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[JUnit summary; full assertion trace in evidence/local-strict.log]\nTest run finished after 877 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        47 tests found           ]\n[         0 tests skipped         ]\n[        47 tests started         ]\n[         0 tests aborted         ]\n[        47 tests successful      ]\n[         0 tests failed          ]\nExit code: 0",
+    "verified": true,
+    "step": 1143,
+    "day": 60,
+    "screen": "Bash / local-strict-check.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh ../day-060/setup/local-strict-check.sh /tmp/atsj-maven/junit/junit-platform-console-standalone-1.11.4.jar",
+        "output": "Compiling 125 packaged production sources\nCompiling 45 packaged test sources\nCompiling 45 historical sources\nAll configured test entry points completed successfully.\nPackaged build/dist/atsj-manifest.jar\nExecuted mains=53; assertion-reporting mains=52; checks=1759\nStrict JUnit test compilation: exit 0 (no warnings)\n\n[JUnit summary; full assertion trace in evidence/local-strict.log]\nTest run finished after 877 ms\n[         6 containers found      ]\n[         0 containers skipped    ]\n[         6 containers started    ]\n[         0 containers aborted    ]\n[         6 containers successful ]\n[         0 containers failed     ]\n[        47 tests found           ]\n[         0 tests skipped         ]\n[        47 tests started         ]\n[         0 tests aborted         ]\n[        47 tests successful      ]\n[         0 tests failed          ]",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A07": {
+    "time": "11:50",
+    "app": "IntelliJ IDEA",
+    "domain": "Toolchain integrity",
+    "path": "career/project/tooling/bootstrap-maven.sh",
+    "title": "Install the exact Maven distribution only after SHA-512 verification",
+    "body": "#!/bin/sh\n# From any directory: bootstrap a pinned Maven distribution into a fresh directory.\nset -eu\ndest=${1:?Destination directory required}\nversion=3.9.9\nname=apache-maven-$version-bin.tar.gz\ndigest=a555254d6b53d267965a3404ecb14e53c3827c09c3b94b5678835887ab404556bfaf78dcfe03ba76fa2508649dca8531c74bca4d5846513522404d48e8c4ac8b\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\nif [ \"$#\" -ge 2 ]; then\n    cp \"$2\" \"$work/$name\"\nelse\n    curl --fail --show-error --silent --location --retry 2 \\\n        \"https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$version/$name\" -o \"$work/$name\"\nfi\n(cd \"$work\"; printf '%s  %s\\n' \"$digest\" \"$name\" | sha512sum -c -)\nmkdir -p \"$dest\"\nif [ -e \"$dest/apache-maven-$version\" ]; then\n    echo \"MAVEN_DESTINATION_EXISTS: $dest/apache-maven-$version\" >&2\n    exit 1\nfi\ntar -xzf \"$work/$name\" -C \"$dest\"\n\"$dest/apache-maven-$version/bin/mvn\" --version",
+    "te": "Pin Maven 3.9.9 and its published distribution digest. The bootstrap validates the bytes before creating the destination or extracting the archive.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1144,
+    "day": 60,
+    "screen": "IntelliJ IDEA / bootstrap-maven.sh",
+    "questions": []
+  },
+  "D060-A08": {
+    "time": "12:10",
+    "app": "Bash",
+    "domain": "Toolchain integrity",
+    "path": "career/day-060/setup/probe-checksum.sh",
+    "title": "Reject a deliberately corrupted Maven archive before extraction",
+    "body": "#!/bin/sh\n# From career/project. An intentionally corrupted archive must not be installed.\nset -eu\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\nprintf 'corrupt fixture\\n' > \"$work/bad.tar.gz\"\nif sh tooling/bootstrap-maven.sh \"$work/install\" \"$work/bad.tar.gz\"; then\n    echo \"CHECKSUM_GATE_BYPASS\" >&2\n    exit 1\nelse\n    status=$?\nfi\ntest ! -e \"$work/install\"\nprintf 'Bootstrap rejected corrupt archive (exit %s); no extraction destination created\\n' \"$status\"",
+    "te": "The negative fixture produces a checksum mismatch and bootstrap exits 1 without creating an installation destination. This demonstrates the integrity guard rather than trusting the filename.",
+    "qs": [],
+    "result": "[Verified reference]\nprintf \"corrupt fixture\\n\" > \"$probe/bad.tar.gz\"; sh tooling/bootstrap-maven.sh \"$probe/bad-install\" \"$probe/bad.tar.gz\"; test ! -e \"$probe/bad-install\"\napache-maven-3.9.9-bin.tar.gz: FAILED\nsha512sum: WARNING: 1 computed checksum did NOT match\nNo extraction destination created\nExit code: 1",
+    "verified": true,
+    "step": 1145,
+    "day": 60,
+    "screen": "Bash / probe-checksum.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "printf \"corrupt fixture\\n\" > \"$probe/bad.tar.gz\"; sh tooling/bootstrap-maven.sh \"$probe/bad-install\" \"$probe/bad.tar.gz\"; test ! -e \"$probe/bad-install\"",
+        "output": "apache-maven-3.9.9-bin.tar.gz: FAILED\nsha512sum: WARNING: 1 computed checksum did NOT match\nNo extraction destination created",
+        "exit": 1,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell / bootstrap exits 1; destination check exits 0",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A09": {
+    "time": "12:35",
+    "app": "Bash",
+    "domain": "Toolchain integrity",
+    "path": "career/day-060/evidence/bootstrap.log",
+    "title": "Bootstrap the checksum-verified Maven 3.9.9 distribution",
+    "body": "apache-maven-3.9.9-bin.tar.gz: OK\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /tmp/tmp.BWqJOWs31f/good-install/apache-maven-3.9.9\nJava version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.64\", arch: \"amd64\", family: \"unix\"",
+    "te": "The original verified tarball passes the pinned SHA-512 check and reports Maven 3.9.9 on Java 21. A valid archive can therefore proceed to installation.",
+    "qs": [],
+    "result": "[Verified reference]\nsh tooling/bootstrap-maven.sh \"$probe/good-install\" /tmp/atsj-maven/apache-maven-3.9.9-bin.tar.gz\napache-maven-3.9.9-bin.tar.gz: OK\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /tmp/tmp.BWqJOWs31f/good-install/apache-maven-3.9.9\nJava version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.64\", arch: \"amd64\", family: \"unix\"\nExit code: 0",
+    "verified": true,
+    "step": 1146,
+    "day": 60,
+    "screen": "Bash / bootstrap.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "sh tooling/bootstrap-maven.sh \"$probe/good-install\" /tmp/atsj-maven/apache-maven-3.9.9-bin.tar.gz",
+        "output": "apache-maven-3.9.9-bin.tar.gz: OK\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\nMaven home: /tmp/tmp.BWqJOWs31f/good-install/apache-maven-3.9.9\nJava version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.18.64\", arch: \"amd64\", family: \"unix\"",
+        "exit": 0,
+        "platform": "Linux / OpenJDK 21 compiler module / GNU Make / POSIX shell",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A10": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Toolchain integrity",
+    "path": "career/project/tooling/verify-toolchain.sh",
+    "title": "Require the selected Java and Maven toolchain before the build",
+    "body": "#!/bin/sh\n# APP toolchain is full JDK 21; Maven's distribution is pinned to 3.9.9.\nset -eu\nmaven=${1:?Pass path to pinned mvn}\njava_version=$(java -version 2>&1)\ncompiler_version=$(javac --version 2>&1)\nmaven_version=$(\"$maven\" --version)\nprintf '%s\\n%s\\n%s\\n' \"$java_version\" \"$compiler_version\" \"$maven_version\"\nprintf '%s\\n' \"$java_version\" | grep -Eq 'version \"21([.\"-])'\nprintf '%s\\n' \"$compiler_version\" | grep -Eq '^javac 21([.]|$)'\nprintf '%s\\n' \"$maven_version\" | grep -Eq 'Apache Maven 3\\.9\\.9([[:space:]]|$)'\nprintf '%s\\n' \"$maven_version\" | grep -Eq 'Java version: 21([.,[:space:]]|$)'\necho \"Toolchain accepted: full JDK 21 and Maven 3.9.9\"",
+    "te": "Validate full JDK 21 with both runtime and compiler, verify Maven 3.9.9 and confirm Maven itself runs on Java 21. The hosted job establishes full-release-mode acceptance.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1147,
+    "day": 60,
+    "screen": "IntelliJ IDEA / verify-toolchain.sh",
+    "questions": []
+  },
+  "D060-A11": {
+    "time": "13:30",
+    "app": "IntelliJ IDEA",
+    "domain": "Build reproducibility",
+    "path": "career/project/tooling/verify-reproducible.sh",
+    "title": "Define independent clean rebuild and byte-level artifact comparison",
+    "body": "#!/bin/sh\n# From career/project after the first successful clean verify.\nset -eu\nmaven=${1:?Pass path to pinned mvn}\narchive=target/atsj-manifest-0.59.0.jar\ntest -s \"$archive\"\nwork=$(mktemp -d)\ntrap 'rm -rf \"$work\"' EXIT\ncp \"$archive\" \"$work/first.jar\"\n\"$maven\" -B -ntp -C -o clean verify\ntest -s \"$archive\"\nfirst=$(sha256sum \"$work/first.jar\" | cut -d ' ' -f 1)\nsecond=$(sha256sum \"$archive\" | cut -d ' ' -f 1)\nprintf 'First build SHA-256:  %s\\nSecond build SHA-256: %s\\n' \"$first\" \"$second\"\nif ! cmp -s \"$work/first.jar\" \"$archive\"; then\n    echo \"REPRODUCIBILITY_FAILURE: archive bytes differ\" >&2\n    exit 1\nfi\necho \"Byte-identical archives from two clean builds (same toolchain)\"",
+    "te": "Retain the first artifact, run a second clean verify offline with the same cached dependencies, compute SHA-256 for both and require exact byte equality using cmp. This is scoped to the observed toolchain.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1148,
+    "day": 60,
+    "screen": "IntelliJ IDEA / verify-reproducible.sh",
+    "questions": []
+  },
+  "D060-A12": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Build automation",
+    "path": "career/day-060/ci-quality-gate.patch",
+    "title": "Integrate pinned tooling, strict independent regressions and reproducibility in CI",
+    "body": "diff --git a/.github/workflows/java-build.yml b/.github/workflows/java-build.yml\nindex 82009bc..8400a3e 100644\n--- a/.github/workflows/java-build.yml\n+++ b/.github/workflows/java-build.yml\n@@ -22,15 +22,20 @@ jobs:\n           java-version: '21'\n           cache: maven\n           cache-dependency-path: career/project/pom.xml\n-      - name: Check Maven and JDK\n-        run: mvn --version && java -version\n+      - name: Bootstrap pinned Maven and verify JDK\n+        run: |\n+          sh tooling/bootstrap-maven.sh \"$RUNNER_TEMP/atsj-maven\"\n+          sh tooling/verify-toolchain.sh \"$RUNNER_TEMP/atsj-maven/apache-maven-3.9.9/bin/mvn\"\n+          echo \"$RUNNER_TEMP/atsj-maven/apache-maven-3.9.9/bin\" >> \"$GITHUB_PATH\"\n       - name: Compare regression registries\n         run: sh packaged/verify-registry.sh\n-      - name: Independent packaged and historical regression\n-        run: make package\n-      - name: Dependency-managed verify\n+      - name: Independent packaged and historical regression with strict lint\n+        run: make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n+      - name: Dependency-managed verify with strict compiler checks\n         run: mvn -B -ntp -C clean verify\n       - name: Check Maven artifact boundary and run packaged CLI\n         run: |\n           python3 packaged/verify-maven-archive.py\n           java -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv\n+      - name: Repeat clean build offline and compare archive bytes\n+        run: sh tooling/verify-reproducible.sh \"$(command -v mvn)\"",
+    "te": "The workflow bootstraps Maven, verifies the full JDK, runs both strict regression paths and checks the production archive, then repeats the clean build offline.",
+    "qs": [
+      [
+        969,
+        "ATSJ uses a pinned Maven 3.9.9 distribution on JDK 21, explicit Maven compiler and Surefire configurations, test-scoped JUnit, a dynamic bridge for all packaged legacy mains and independent Make coverage of historical code. CI compares test inventories, runs strict warning-as-error builds, verifies the exact production-only JAR and launches the CLI. It then repeats the clean Maven build offline and compares archive bytes. This is a project reference workflow, not claimed employment experience."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 1149,
+    "day": 60,
+    "screen": "IntelliJ IDEA / ci-quality-gate.patch",
+    "questions": [
+      {
+        "id": 969,
+        "code": "Q0969",
+        "question": "Can you explain a complex build process you have configured using Maven?",
+        "answer": "ATSJ uses a pinned Maven 3.9.9 distribution on JDK 21, explicit Maven compiler and Surefire configurations, test-scoped JUnit, a dynamic bridge for all packaged legacy mains and independent Make coverage of historical code. CI compares test inventories, runs strict warning-as-error builds, verifies the exact production-only JAR and launches the CLI. It then repeats the clean Maven build offline and compares archive bytes. This is a project reference workflow, not claimed employment experience.",
+        "day": 60,
+        "step": 1149,
+        "action": "D060-A12",
+        "status": "introduced",
+        "evidence": "career/day-060/VERIFICATION.md"
+      }
+    ]
+  },
+  "D060-A13": {
+    "time": "14:40",
+    "app": "Bash",
+    "domain": "Build automation",
+    "path": "career/day-060/evidence/day60-ci-build.log",
+    "title": "Verify the independent full-JDK strict build and exact production artifact",
+    "body": "GitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:13:52.2704074Z apache-maven-3.9.9-bin.tar.gz: OK\n2026-12-17T21:14:01.0025230Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:14:01.0027970Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:14:02.8004961Z javac 21.0.13.1\n2026-12-17T21:14:02.8005937Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:14:02.8007544Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:14:02.8051845Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:14:02.8288196Z Packaged regression registry parity: 45 entry points\n2026-12-17T21:14:02.8332888Z Historical Make entry points: 8\n2026-12-17T21:14:02.8435959Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:14:02.8543770Z Compiling 125 packaged production sources\n2026-12-17T21:14:08.5324705Z Compiling 45 packaged test sources\n2026-12-17T21:14:11.1791080Z Compiling 45 historical sources\n2026-12-17T21:14:19.6993899Z All configured test entry points completed successfully.\n2026-12-17T21:14:19.9650264Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:14:19.9699656Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:14:28.0170742Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:14:30.0308575Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:14:33.9543413Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:14:33.9584308Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:14:34.0008276Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:14:35.3473554Z [INFO] BUILD SUCCESS\n2026-12-17T21:14:35.4219138Z Exact Maven production class set: 220\n2026-12-17T21:14:35.4219862Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:14:35.4220363Z Executable manifest Main-Class verified\n2026-12-17T21:14:35.5004103Z Line 2: ACCEPTED\n2026-12-17T21:14:35.5004605Z Line 3: ACCEPTED\n2026-12-17T21:14:35.5004975Z Line 4: DUPLICATE_ID\n2026-12-17T21:14:35.5005367Z Line 5: INVALID_NUMERIC_FIELD\n2026-12-17T21:14:35.5005749Z Line 6: INVALID_NUMERIC_FIELD\n2026-12-17T21:14:35.5006149Z Line 7: INVALID_COLUMN_COUNT\n2026-12-17T21:14:35.5006932Z Line 8: INVALID_COUNT\n2026-12-17T21:14:35.5007305Z Line 9: INVALID_LATITUDE\n2026-12-17T21:14:35.5007581Z Line 10: INVALID_COLUMN_COUNT\n2026-12-17T21:14:35.5007849Z Line 11: ACCEPTED\n2026-12-17T21:14:35.5008212Z Line 12: ACCEPTED\n2026-12-17T21:14:35.5080156Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:14:35.5121329Z Registry size=4 Total images=37",
+    "te": "The hosted workflow verifies pinned Maven and a full JDK, all regressions, the Maven lifecycle and the unchanged 220-class production artifact; inspect the actual runner output.",
+    "qs": [],
+    "result": "[Verified reference]\nGitHub Actions job 154676756323: bootstrap + verify-toolchain; registry parity; strict Make; mvn -B -ntp -C clean verify; archive and CLI checks (selected log lines)\nGitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:13:52.2704074Z apache-maven-3.9.9-bin.tar.gz: OK\n2026-12-17T21:14:01.0025230Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:14:01.0027970Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:14:02.8004961Z javac 21.0.13.1\n2026-12-17T21:14:02.8005937Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:14:02.8007544Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:14:02.8051845Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:14:02.8288196Z Packaged regression registry parity: 45 entry points\n2026-12-17T21:14:02.8332888Z Historical Make entry points: 8\n2026-12-17T21:14:02.8435959Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:14:02.8543770Z Compiling 125 packaged production sources\n2026-12-17T21:14:08.5324705Z Compiling 45 packaged test sources\n2026-12-17T21:14:11.1791080Z Compiling 45 historical sources\n2026-12-17T21:14:19.6993899Z All configured test entry points completed successfully.\n2026-12-17T21:14:19.9650264Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:14:19.9699656Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:14:28.0170742Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:14:30.0308575Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:14:33.9543413Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:14:33.9584308Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:14:34.0008276Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:14:35.3473554Z [INFO] BUILD SUCCESS\n2026-12-17T21:14:35.4219138Z Exact Maven production class set: 220\n2026-12-17T21:14:35.4219862Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:14:35.4220363Z Executable manifest Main-Class verified\n2026-12-17T21:14:35.5004103Z Line 2: ACCEPTED\n2026-12-17T21:14:35.5004605Z Line 3: ACCEPTED\n2026-12-17T21:14:35.5004975Z Line 4: DUPLICATE_ID\n2026-12-17T21:14:35.5005367Z Line 5: INVALID_NUMERIC_FIELD\n2026-12-17T21:14:35.5005749Z Line 6: INVALID_NUMERIC_FIELD\n2026-12-17T21:14:35.5006149Z Line 7: INVALID_COLUMN_COUNT\n2026-12-17T21:14:35.5006932Z Line 8: INVALID_COUNT\n2026-12-17T21:14:35.5007305Z Line 9: INVALID_LATITUDE\n2026-12-17T21:14:35.5007581Z Line 10: INVALID_COLUMN_COUNT\n2026-12-17T21:14:35.5007849Z Line 11: ACCEPTED\n2026-12-17T21:14:35.5008212Z Line 12: ACCEPTED\n2026-12-17T21:14:35.5080156Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:14:35.5121329Z Registry size=4 Total images=37\nExit code: 0",
+    "verified": true,
+    "step": 1150,
+    "day": 60,
+    "screen": "Bash / day60-ci-build.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154676756323: bootstrap + verify-toolchain; registry parity; strict Make; mvn -B -ntp -C clean verify; archive and CLI checks (selected log lines)",
+        "output": "GitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:13:52.2704074Z apache-maven-3.9.9-bin.tar.gz: OK\n2026-12-17T21:14:01.0025230Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:14:01.0027970Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:14:02.8004961Z javac 21.0.13.1\n2026-12-17T21:14:02.8005937Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\n2026-12-17T21:14:02.8007544Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64\n2026-12-17T21:14:02.8051845Z Toolchain accepted: full JDK 21 and Maven 3.9.9\n2026-12-17T21:14:02.8288196Z Packaged regression registry parity: 45 entry points\n2026-12-17T21:14:02.8332888Z Historical Make entry points: 8\n2026-12-17T21:14:02.8435959Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n2026-12-17T21:14:02.8543770Z Compiling 125 packaged production sources\n2026-12-17T21:14:08.5324705Z Compiling 45 packaged test sources\n2026-12-17T21:14:11.1791080Z Compiling 45 historical sources\n2026-12-17T21:14:19.6993899Z All configured test entry points completed successfully.\n2026-12-17T21:14:19.9650264Z Packaged build/dist/atsj-manifest.jar\n2026-12-17T21:14:19.9699656Z ##[group]Run mvn -B -ntp -C clean verify\n2026-12-17T21:14:28.0170742Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:14:30.0308575Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:14:33.9543413Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:14:33.9584308Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:14:34.0008276Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:14:35.3473554Z [INFO] BUILD SUCCESS\n2026-12-17T21:14:35.4219138Z Exact Maven production class set: 220\n2026-12-17T21:14:35.4219862Z Only expected Maven metadata; no JUnit, test, historical or fixture payload\n2026-12-17T21:14:35.4220363Z Executable manifest Main-Class verified\n2026-12-17T21:14:35.5004103Z Line 2: ACCEPTED\n2026-12-17T21:14:35.5004605Z Line 3: ACCEPTED\n2026-12-17T21:14:35.5004975Z Line 4: DUPLICATE_ID\n2026-12-17T21:14:35.5005367Z Line 5: INVALID_NUMERIC_FIELD\n2026-12-17T21:14:35.5005749Z Line 6: INVALID_NUMERIC_FIELD\n2026-12-17T21:14:35.5006149Z Line 7: INVALID_COLUMN_COUNT\n2026-12-17T21:14:35.5006932Z Line 8: INVALID_COUNT\n2026-12-17T21:14:35.5007305Z Line 9: INVALID_LATITUDE\n2026-12-17T21:14:35.5007581Z Line 10: INVALID_COLUMN_COUNT\n2026-12-17T21:14:35.5007849Z Line 11: ACCEPTED\n2026-12-17T21:14:35.5008212Z Line 12: ACCEPTED\n2026-12-17T21:14:35.5080156Z Attempted=11 Accepted=4 Rejected=7\n2026-12-17T21:14:35.5121329Z Registry size=4 Total images=37",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A14": {
+    "time": "15:15",
+    "app": "Bash",
+    "domain": "Build reproducibility",
+    "path": "career/day-060/evidence/day60-ci-repeat.log",
+    "title": "Confirm clean offline rebuild and byte-identical Maven artifacts",
+    "body": "GitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:14:35.5295792Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:14:37.1666510Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:14:39.2074045Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:14:42.1610338Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.903 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:14:42.1710240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:14:42.2056239Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:14:42.5579777Z [INFO] BUILD SUCCESS\n2026-12-17T21:14:42.6092455Z First build SHA-256:  d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8\n2026-12-17T21:14:42.6093410Z Second build SHA-256: d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8\n2026-12-17T21:14:42.6101495Z Byte-identical archives from two clean builds (same toolchain)",
+    "te": "The second clean build repeats the Maven tests without remote resolution and the artifact bytes match. This proves repeatability for these inputs and runner, not arbitrary cross-platform binaries.",
+    "qs": [],
+    "result": "[Verified reference]\nGitHub Actions job 154676756323: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected log lines)\nGitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:14:35.5295792Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:14:37.1666510Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:14:39.2074045Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:14:42.1610338Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.903 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:14:42.1710240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:14:42.2056239Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:14:42.5579777Z [INFO] BUILD SUCCESS\n2026-12-17T21:14:42.6092455Z First build SHA-256:  d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8\n2026-12-17T21:14:42.6093410Z Second build SHA-256: d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8\n2026-12-17T21:14:42.6101495Z Byte-identical archives from two clean builds (same toolchain)\nExit code: 0",
+    "verified": true,
+    "step": 1151,
+    "day": 60,
+    "screen": "Bash / day60-ci-repeat.log",
+    "questions": [],
+    "responses": [
+      {
+        "command": "GitHub Actions job 154676756323: sh tooling/verify-reproducible.sh \"$(command -v mvn)\" (selected log lines)",
+        "output": "GitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7\nSelected actual log lines (timestamps preserved, ANSI formatting removed):\n2026-12-17T21:14:35.5295792Z ##[group]Run sh tooling/verify-reproducible.sh \"$(command -v mvn)\"\n2026-12-17T21:14:37.1666510Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes\n2026-12-17T21:14:39.2074045Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes\n2026-12-17T21:14:42.1610338Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.903 s -- in com.atsj.survey.build.PackagedRegressionTest\n2026-12-17T21:14:42.1710240Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest\n2026-12-17T21:14:42.2056239Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0\n2026-12-17T21:14:42.5579777Z [INFO] BUILD SUCCESS\n2026-12-17T21:14:42.6092455Z First build SHA-256:  d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8\n2026-12-17T21:14:42.6093410Z Second build SHA-256: d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8\n2026-12-17T21:14:42.6101495Z Byte-identical archives from two clean builds (same toolchain)",
+        "exit": 0,
+        "platform": "GitHub Actions hosted Linux / Temurin full JDK 21 / Maven",
+        "verified": true
+      }
+    ]
+  },
+  "D060-A15": {
+    "time": "15:45",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/day-060/quality-build.md",
+    "title": "Provide the repeatable developer quality-build runbook",
+    "body": "# Quality build — repeatable Java reference\n\nRequirements: full JDK 21 (Temurin used by CI), POSIX shell, GNU Make, Python 3, curl, tar, sha512sum/sha256sum, and Maven Central or an approved artifact source. From career/project use a fresh installation directory:\n\n```sh\nsh tooling/bootstrap-maven.sh /tmp/atsj-toolchain\nMVN=/tmp/atsj-toolchain/apache-maven-3.9.9/bin/mvn\nsh tooling/verify-toolchain.sh \"$MVN\"\nsh packaged/verify-registry.sh\nmake package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'\n\"$MVN\" -B -ntp -C clean verify\npython3 packaged/verify-maven-archive.py\njava -jar target/atsj-manifest-0.59.0.jar packaged/fixtures/manifest/mixed.tsv\nsh tooling/verify-reproducible.sh \"$MVN\"\n```\n\nThe bootstrap script also accepts a locally supplied copy of the pinned tarball as argument two. A checksum failure prevents extraction; expected digest is checked before install. Maven's local cache is deliberately not committed. The second clean build is offline to check the same cached dependencies and compare the artifact bytes. The timestamp is pinned in the existing POM. This proves repeatability for the observed runner/toolchain, not bit-for-bit builds across arbitrary OS/JDK patch versions.\n\nStrict compiler lint: -Xlint:all enables supported warnings; -Werror fails compilation on any warning. Maven uses the same flags for packaged production and test sources. Make's independent strict path also checks unnamed-package exercises. Explicit serialVersionUID declarations address four inherited Serializable exception warnings; the project has no persisted Java-object-stream compatibility contract. No blanket warning suppression.\n\nThe local execution environment lacked the javac launcher and --release metadata; local verification explicitly used the JDK compiler module with source/target 21 and the separately verified JUnit console jar. Full release-mode verification is the independent hosted workflow. See Day 60 VERIFICATION.md for actual logs.",
+    "te": "Document prerequisites, pinned bootstrap, registry comparison, strict Make and Maven, archive inspection and the repeatability check with the observed local environment limitation.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1152,
+    "day": 60,
+    "screen": "Workspace / quality-build.md",
+    "questions": []
+  },
+  "D060-A16": {
+    "time": "16:10",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/day-060/02-acceptance.md",
+    "title": "Reconcile all four M11 acceptance criteria against actual evidence",
+    "body": "# M11 acceptance — verified scoped reference\n\n| Original criterion | Actual evidence |\n|---|---|\n| Repeatable dependency-managed build | Day 59 hosted full Maven clean verify succeeded. Day 60 quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7: pinned Maven 3.9.9/full JDK 21; first online clean verify and second offline clean verify both BUILD SUCCESS. Exact SHA-256 equality plus cmp byte identity. |\n| Unit tests | Hosted Surefire 47 cases, 0 failures, 0 errors, 0 skipped in each build (45 bridged legacy mains + two native methods). Independent strict Make and local console retain 53 mains, 1,759 existing main-based checks; do not double-count. |\n| Static checks | Four serial compiler warnings reproduced with -Xlint:all -Werror. Four explicit serial version declarations; strict local source/target checks passed, hosted Maven production and test compilation with --release 21 and warnings-as-errors passed. Hosted strict Make includes historical exercises. |\n| Documented local setup | Pinned distribution SHA-512 bootstrap and deliberate corruption rejection; full JDK/Maven version gate; documented commands, archive and repeatability checks in [quality-build.md](quality-build.md). |\n\nExact Maven production class set: 220, only expected metadata, main class and CLI verified with 11 attempted, 4 accepted, 7 rejected, 37 total images. The two clean builds produced SHA-256 d5c3b105817a2228b9e5229b5206df44d137f177610cfa1a67bd5ebf2e0cf5c8.\n\n[Hosted quality run](https://github.com/sabareeshrao/ATSJ/actions/runs/50159069508) · [Actual outputs](VERIFICATION.md).\n\nM11 verified for the scoped build reference. Repeatability is within the tested toolchain and inputs; not a cross-platform guarantee, full static/security audit, production readiness, code coverage or learner mastery. JDK feature version is fixed; patch version may change. CI emitted a Node 20 action deprecation warning at the earlier checkpoint; upgrade workflow action versions in future maintenance rather than conflate with Java acceptance. All phases and milestone criteria retained; P02 remains scheduled through Day 79.",
+    "te": "Record the dependency-managed repeated build, unit-test results, strict compiler checks and runbook. Accept only the scoped local-reference milestone; no code coverage or production claim.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1153,
+    "day": 60,
+    "screen": "Workspace / 02-acceptance.md",
+    "questions": []
+  },
+  "D060-A17": {
+    "time": "16:35",
+    "app": "Workspace",
+    "domain": "Static quality",
+    "path": "career/day-060/03-practice.md",
+    "title": "Practice compiler diagnosis, checksum rejection and reproducible artifact verification",
+    "body": "# Independent practice\n\n1. On a full JDK 21, run the isolated lint probe. Explain why a warning alone becomes build failure with -Werror and identify the four serial diagnostics. Do not remove the fixes from the main tree.\n2. Run the corrupt archive probe. Compare its exit/status with a valid checksum-verified bootstrap. Explain why downloading a version-specific URL alone is not enough.\n3. Run the strict Make path and Maven clean verify. Identify the distinct counts (53 main-based entry points, 47 JUnit cases) and why they overlap.\n4. Use the offline reproducibility script. Inspect the two digests and exactly what byte equality does and does not establish. Change a harmless source comment in a disposable branch, rebuild, and reason whether byte equality is guaranteed across distinct inputs.\n5. Diagnose a simulated Central outage: distinguish model validation, cache miss, remote resolution, compilation, tests and packaging. Never bypass TLS or checksum verification just to continue.\n\nRecord commands, exits and your explanations before self-assessing competencies.",
+    "te": "Reproduce both negative fixtures in isolation, run the strict quality build and explain why the repeated JUnit results are not newly added assertions. Record independent evidence before self-assessment.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1154,
+    "day": 60,
+    "screen": "Workspace / 03-practice.md",
+    "questions": []
+  },
+  "D060-A18": {
+    "time": "16:50",
+    "app": "Workspace",
+    "domain": "Build automation",
+    "path": "career/day-060/04-handover.md",
+    "title": "Hand over the verified quality gate and define concurrent publication follow-up",
+    "body": "# Day 060 handover\n\nM11 accepted for the tested reference: independently observed full hosted Maven and strict Make, preserved tests, verified archive and repeatable bytes. Keep strict compiler quality and dependency/registry/package checks active for future changes; no warning suppression.\n\nDay 61: deepen M08/M09/M10 by investigating the documented single-owner BatchSurveyStore under competing writers and readers. Start with controlled reproduction and explicit atomic publication/snapshot contract; maintain stable IDs, insertion order, failure semantics, application port and legacy compatibility. Do not infer correctness from worker-side parallel validation in Day 58, which did not make storage concurrent. Verify with reproducible concurrent tests, full quality builds and appropriately grounded questions. This is an extension of P02, not an additional milestone or phase completion claim.",
+    "te": "Keep the full quality gate on subsequent Java changes; the current batch store is deliberately single-owner. Next investigate safe competing writers and readers while preserving stable-ID semantics.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 1155,
+    "day": 60,
+    "screen": "Workspace / 04-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

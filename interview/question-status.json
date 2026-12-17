@@ -4145,10 +4145,10 @@
   },
   {
     "id": 519,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 60,
+    "step": 1141,
+    "evidence": "career/day-060/VERIFICATION.md",
     "learner_verified": false
   },
   {
@@ -7617,10 +7617,10 @@
   },
   {
     "id": 953,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 60,
+    "step": 1139,
+    "evidence": "career/day-060/VERIFICATION.md",
     "learner_verified": false
   },
   {
@@ -7681,10 +7681,10 @@
   },
   {
     "id": 961,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 60,
+    "step": 1139,
+    "evidence": "career/day-060/VERIFICATION.md",
     "learner_verified": false
   },
   {
@@ -7745,10 +7745,10 @@
   },
   {
     "id": 969,
-    "status": "unmapped",
-    "day": null,
-    "step": null,
-    "evidence": null,
+    "status": "introduced",
+    "day": 60,
+    "step": 1149,
+    "evidence": "career/day-060/VERIFICATION.md",
     "learner_verified": false
   },
   {

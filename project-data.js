@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-059",
+  "revision": "atsj-career-060",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -269,7 +269,10 @@ window.DEEPRESEARCH_DATA={
     "Maven build model": "#9ac5eb",
     "JUnit integration": "#badba0",
     "Build parity": "#80c5b6",
-    "Build automation": "#c9b5dc"
+    "Build automation": "#c9b5dc",
+    "Static quality": "#a7c7ec",
+    "Toolchain integrity": "#9ac2a5",
+    "Build reproducibility": "#c7b5dc"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -540,7 +543,10 @@ window.DEEPRESEARCH_DATA={
     "Maven build model": "Pinned coordinates, JDK release and dependencies",
     "JUnit integration": "Native tests and dynamic legacy regression bridge",
     "Build parity": "Regression inventory and independent artifact boundaries",
-    "Build automation": "Independent CI runner and documented setup"
+    "Build automation": "Independent CI runner and documented setup",
+    "Static quality": "Strict compiler diagnostics and code corrections",
+    "Toolchain integrity": "Pinned verified toolchain distributions",
+    "Build reproducibility": "Repeated clean archive byte identity"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -18357,6 +18363,312 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D059-A26"
         }
       ]
+    },
+    "career/day-060/01-contract.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Define M11 quality acceptance criteria and preserve prior regression coverage",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Define M11 quality acceptance criteria and preserve prior regression coverage",
+          "anchor": "Day 060 · 09:00",
+          "status": "Development action",
+          "lessonId": "D060-A01"
+        }
+      ]
+    },
+    "career/day-060/evidence/day59-ci.log": {
+      "primary": "Build diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Recover successful Day 59 full-JDK Maven workflow evidence",
+          "domain": "Build diagnostics",
+          "kind": "declaration",
+          "comment": "Recover successful Day 59 full-JDK Maven workflow evidence",
+          "anchor": "Day 060 · 09:20",
+          "status": "Development action",
+          "lessonId": "D060-A02"
+        }
+      ]
+    },
+    "career/day-060/setup/probe-lint.sh": {
+      "primary": "Static quality",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Reproduce strict compiler failure on inherited serialization warnings",
+          "domain": "Static quality",
+          "kind": "declaration",
+          "comment": "Reproduce strict compiler failure on inherited serialization warnings",
+          "anchor": "Day 060 · 09:45",
+          "status": "Development action",
+          "lessonId": "D060-A03"
+        }
+      ]
+    },
+    "career/day-060/exception-serial-policy.patch": {
+      "primary": "Static quality",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 52,
+          "name": "Add explicit serialization version declarations without changing exception behavior",
+          "domain": "Static quality",
+          "kind": "declaration",
+          "comment": "Add explicit serialization version declarations without changing exception behavior",
+          "anchor": "Day 060 · 10:15",
+          "status": "Development action",
+          "lessonId": "D060-A04"
+        }
+      ]
+    },
+    "career/day-060/maven-compiler-lint.patch": {
+      "primary": "Static quality",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 17,
+          "name": "Enforce compiler warning failures in Maven production and test compilation",
+          "domain": "Static quality",
+          "kind": "declaration",
+          "comment": "Enforce compiler warning failures in Maven production and test compilation",
+          "anchor": "Day 060 · 10:45",
+          "status": "Development action",
+          "lessonId": "D060-A05"
+        }
+      ]
+    },
+    "career/day-060/setup/local-strict-check.sh": {
+      "primary": "Static quality",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 36,
+          "name": "Run strict Make and independent JUnit compile and regression",
+          "domain": "Static quality",
+          "kind": "declaration",
+          "comment": "Run strict Make and independent JUnit compile and regression",
+          "anchor": "Day 060 · 11:15",
+          "status": "Development action",
+          "lessonId": "D060-A06"
+        }
+      ]
+    },
+    "career/project/tooling/bootstrap-maven.sh": {
+      "primary": "Toolchain integrity",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Install the exact Maven distribution only after SHA-512 verification",
+          "domain": "Toolchain integrity",
+          "kind": "declaration",
+          "comment": "Install the exact Maven distribution only after SHA-512 verification",
+          "anchor": "Day 060 · 11:50",
+          "status": "Development action",
+          "lessonId": "D060-A07"
+        }
+      ]
+    },
+    "career/day-060/setup/probe-checksum.sh": {
+      "primary": "Toolchain integrity",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Reject a deliberately corrupted Maven archive before extraction",
+          "domain": "Toolchain integrity",
+          "kind": "declaration",
+          "comment": "Reject a deliberately corrupted Maven archive before extraction",
+          "anchor": "Day 060 · 12:10",
+          "status": "Development action",
+          "lessonId": "D060-A08"
+        }
+      ]
+    },
+    "career/day-060/evidence/bootstrap.log": {
+      "primary": "Toolchain integrity",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Bootstrap the checksum-verified Maven 3.9.9 distribution",
+          "domain": "Toolchain integrity",
+          "kind": "declaration",
+          "comment": "Bootstrap the checksum-verified Maven 3.9.9 distribution",
+          "anchor": "Day 060 · 12:35",
+          "status": "Development action",
+          "lessonId": "D060-A09"
+        }
+      ]
+    },
+    "career/project/tooling/verify-toolchain.sh": {
+      "primary": "Toolchain integrity",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 13,
+          "name": "Require the selected Java and Maven toolchain before the build",
+          "domain": "Toolchain integrity",
+          "kind": "declaration",
+          "comment": "Require the selected Java and Maven toolchain before the build",
+          "anchor": "Day 060 · 13:00",
+          "status": "Development action",
+          "lessonId": "D060-A10"
+        }
+      ]
+    },
+    "career/project/tooling/verify-reproducible.sh": {
+      "primary": "Build reproducibility",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Define independent clean rebuild and byte-level artifact comparison",
+          "domain": "Build reproducibility",
+          "kind": "declaration",
+          "comment": "Define independent clean rebuild and byte-level artifact comparison",
+          "anchor": "Day 060 · 13:30",
+          "status": "Development action",
+          "lessonId": "D060-A11"
+        }
+      ]
+    },
+    "career/day-060/ci-quality-gate.patch": {
+      "primary": "Build automation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Integrate pinned tooling, strict independent regressions and reproducibility in CI",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Integrate pinned tooling, strict independent regressions and reproducibility in CI",
+          "anchor": "Day 060 · 14:00",
+          "status": "Development action",
+          "lessonId": "D060-A12"
+        }
+      ]
+    },
+    "career/day-060/evidence/day60-ci-build.log": {
+      "primary": "Build automation",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 40,
+          "name": "Verify the independent full-JDK strict build and exact production artifact",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Verify the independent full-JDK strict build and exact production artifact",
+          "anchor": "Day 060 · 14:40",
+          "status": "Development action",
+          "lessonId": "D060-A13"
+        }
+      ]
+    },
+    "career/day-060/evidence/day60-ci-repeat.log": {
+      "primary": "Build reproducibility",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Confirm clean offline rebuild and byte-identical Maven artifacts",
+          "domain": "Build reproducibility",
+          "kind": "declaration",
+          "comment": "Confirm clean offline rebuild and byte-identical Maven artifacts",
+          "anchor": "Day 060 · 15:15",
+          "status": "Development action",
+          "lessonId": "D060-A14"
+        }
+      ]
+    },
+    "career/day-060/quality-build.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 21,
+          "name": "Provide the repeatable developer quality-build runbook",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Provide the repeatable developer quality-build runbook",
+          "anchor": "Day 060 · 15:45",
+          "status": "Development action",
+          "lessonId": "D060-A15"
+        }
+      ]
+    },
+    "career/day-060/02-acceptance.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 14,
+          "name": "Reconcile all four M11 acceptance criteria against actual evidence",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Reconcile all four M11 acceptance criteria against actual evidence",
+          "anchor": "Day 060 · 16:10",
+          "status": "Development action",
+          "lessonId": "D060-A16"
+        }
+      ]
+    },
+    "career/day-060/03-practice.md": {
+      "primary": "Static quality",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 9,
+          "name": "Practice compiler diagnosis, checksum rejection and reproducible artifact verification",
+          "domain": "Static quality",
+          "kind": "declaration",
+          "comment": "Practice compiler diagnosis, checksum rejection and reproducible artifact verification",
+          "anchor": "Day 060 · 16:35",
+          "status": "Development action",
+          "lessonId": "D060-A17"
+        }
+      ]
+    },
+    "career/day-060/04-handover.md": {
+      "primary": "Build automation",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Hand over the verified quality gate and define concurrent publication follow-up",
+          "domain": "Build automation",
+          "kind": "declaration",
+          "comment": "Hand over the verified quality gate and define concurrent publication follow-up",
+          "anchor": "Day 060 · 16:50",
+          "status": "Development action",
+          "lessonId": "D060-A18"
+        }
+      ]
     }
   },
   "sections": [
@@ -18969,6 +19281,16 @@ window.DEEPRESEARCH_DATA={
         "Build diagnostics",
         "Build automation",
         "Build integration"
+      ]
+    ],
+    [
+      "Day 060",
+      [
+        "Static quality",
+        "Toolchain integrity",
+        "Build reproducibility",
+        "Build automation",
+        "Build diagnostics"
       ]
     ]
   ],
@@ -20403,6 +20725,29 @@ window.DEEPRESEARCH_DATA={
         "career/day-059/02-acceptance.md#L1-L10",
         "career/day-059/03-practice.md#L1-L5",
         "career/day-059/04-handover.md#L1-L2"
+      ]
+    },
+    {
+      "name": "Day 060 · Full Maven build verification, strict static checks and reproducible tooling",
+      "ids": [
+        "career/day-060/01-contract.md#L1-L5",
+        "career/day-060/evidence/day59-ci.log#L1-L12",
+        "career/day-060/setup/probe-lint.sh#L1-L23",
+        "career/day-060/exception-serial-policy.patch#L1-L52",
+        "career/day-060/maven-compiler-lint.patch#L1-L17",
+        "career/day-060/setup/local-strict-check.sh#L1-L36",
+        "career/project/tooling/bootstrap-maven.sh#L1-L23",
+        "career/day-060/setup/probe-checksum.sh#L1-L14",
+        "career/day-060/evidence/bootstrap.log#L1-L6",
+        "career/project/tooling/verify-toolchain.sh#L1-L13",
+        "career/project/tooling/verify-reproducible.sh#L1-L19",
+        "career/day-060/ci-quality-gate.patch#L1-L30",
+        "career/day-060/evidence/day60-ci-build.log#L1-L40",
+        "career/day-060/evidence/day60-ci-repeat.log#L1-L12",
+        "career/day-060/quality-build.md#L1-L21",
+        "career/day-060/02-acceptance.md#L1-L14",
+        "career/day-060/03-practice.md#L1-L9",
+        "career/day-060/04-handover.md#L1-L5"
       ]
     }
   ],
@@ -28358,6 +28703,132 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-059/03-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-060/01-contract.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-059/04-handover.md#L1-L2"
+    },
+    {
+      "to": "career/day-060/evidence/day59-ci.log#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/01-contract.md#L1-L5"
+    },
+    {
+      "to": "career/day-060/setup/probe-lint.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/evidence/day59-ci.log#L1-L12"
+    },
+    {
+      "to": "career/day-060/exception-serial-policy.patch#L1-L52",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/setup/probe-lint.sh#L1-L23"
+    },
+    {
+      "to": "career/day-060/maven-compiler-lint.patch#L1-L17",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/exception-serial-policy.patch#L1-L52"
+    },
+    {
+      "to": "career/day-060/setup/local-strict-check.sh#L1-L36",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/maven-compiler-lint.patch#L1-L17"
+    },
+    {
+      "to": "career/project/tooling/bootstrap-maven.sh#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/setup/local-strict-check.sh#L1-L36"
+    },
+    {
+      "to": "career/day-060/setup/probe-checksum.sh#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/tooling/bootstrap-maven.sh#L1-L23"
+    },
+    {
+      "to": "career/day-060/evidence/bootstrap.log#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/setup/probe-checksum.sh#L1-L14"
+    },
+    {
+      "to": "career/project/tooling/verify-toolchain.sh#L1-L13",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/evidence/bootstrap.log#L1-L6"
+    },
+    {
+      "to": "career/project/tooling/verify-reproducible.sh#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/tooling/verify-toolchain.sh#L1-L13"
+    },
+    {
+      "to": "career/day-060/ci-quality-gate.patch#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/tooling/verify-reproducible.sh#L1-L19"
+    },
+    {
+      "to": "career/day-060/evidence/day60-ci-build.log#L1-L40",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/ci-quality-gate.patch#L1-L30"
+    },
+    {
+      "to": "career/day-060/evidence/day60-ci-repeat.log#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/evidence/day60-ci-build.log#L1-L40"
+    },
+    {
+      "to": "career/day-060/quality-build.md#L1-L21",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/evidence/day60-ci-repeat.log#L1-L12"
+    },
+    {
+      "to": "career/day-060/02-acceptance.md#L1-L14",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/quality-build.md#L1-L21"
+    },
+    {
+      "to": "career/day-060/03-practice.md#L1-L9",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/02-acceptance.md#L1-L14"
+    },
+    {
+      "to": "career/day-060/04-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-060/03-practice.md#L1-L9"
     }
   ],
   "events": [
@@ -29497,7 +29968,25 @@ window.DEEPRESEARCH_DATA={
     "career/project/BUILD.md#L1-L18",
     "career/day-059/02-acceptance.md#L1-L10",
     "career/day-059/03-practice.md#L1-L5",
-    "career/day-059/04-handover.md#L1-L2"
+    "career/day-059/04-handover.md#L1-L2",
+    "career/day-060/01-contract.md#L1-L5",
+    "career/day-060/evidence/day59-ci.log#L1-L12",
+    "career/day-060/setup/probe-lint.sh#L1-L23",
+    "career/day-060/exception-serial-policy.patch#L1-L52",
+    "career/day-060/maven-compiler-lint.patch#L1-L17",
+    "career/day-060/setup/local-strict-check.sh#L1-L36",
+    "career/project/tooling/bootstrap-maven.sh#L1-L23",
+    "career/day-060/setup/probe-checksum.sh#L1-L14",
+    "career/day-060/evidence/bootstrap.log#L1-L6",
+    "career/project/tooling/verify-toolchain.sh#L1-L13",
+    "career/project/tooling/verify-reproducible.sh#L1-L19",
+    "career/day-060/ci-quality-gate.patch#L1-L30",
+    "career/day-060/evidence/day60-ci-build.log#L1-L40",
+    "career/day-060/evidence/day60-ci-repeat.log#L1-L12",
+    "career/day-060/quality-build.md#L1-L21",
+    "career/day-060/02-acceptance.md#L1-L14",
+    "career/day-060/03-practice.md#L1-L9",
+    "career/day-060/04-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -29732,9 +30221,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 883,
-    "blocks": 1137,
-    "steps": 1137,
+    "files": 901,
+    "blocks": 1155,
+    "steps": 1155,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -35422,6 +35911,96 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 059 · Hand over remaining M11 verification and static checks",
       "startStep": 1137,
       "id": "career/day-059/04-handover.md#L1-L2"
+    },
+    {
+      "title": "Day 060 · Define M11 quality acceptance criteria and preserve prior regression coverage",
+      "startStep": 1138,
+      "id": "career/day-060/01-contract.md#L1-L5"
+    },
+    {
+      "title": "Day 060 · Recover successful Day 59 full-JDK Maven workflow evidence",
+      "startStep": 1139,
+      "id": "career/day-060/evidence/day59-ci.log#L1-L12"
+    },
+    {
+      "title": "Day 060 · Reproduce strict compiler failure on inherited serialization warnings",
+      "startStep": 1140,
+      "id": "career/day-060/setup/probe-lint.sh#L1-L23"
+    },
+    {
+      "title": "Day 060 · Add explicit serialization version declarations without changing exception behavior",
+      "startStep": 1141,
+      "id": "career/day-060/exception-serial-policy.patch#L1-L52"
+    },
+    {
+      "title": "Day 060 · Enforce compiler warning failures in Maven production and test compilation",
+      "startStep": 1142,
+      "id": "career/day-060/maven-compiler-lint.patch#L1-L17"
+    },
+    {
+      "title": "Day 060 · Run strict Make and independent JUnit compile and regression",
+      "startStep": 1143,
+      "id": "career/day-060/setup/local-strict-check.sh#L1-L36"
+    },
+    {
+      "title": "Day 060 · Install the exact Maven distribution only after SHA-512 verification",
+      "startStep": 1144,
+      "id": "career/project/tooling/bootstrap-maven.sh#L1-L23"
+    },
+    {
+      "title": "Day 060 · Reject a deliberately corrupted Maven archive before extraction",
+      "startStep": 1145,
+      "id": "career/day-060/setup/probe-checksum.sh#L1-L14"
+    },
+    {
+      "title": "Day 060 · Bootstrap the checksum-verified Maven 3.9.9 distribution",
+      "startStep": 1146,
+      "id": "career/day-060/evidence/bootstrap.log#L1-L6"
+    },
+    {
+      "title": "Day 060 · Require the selected Java and Maven toolchain before the build",
+      "startStep": 1147,
+      "id": "career/project/tooling/verify-toolchain.sh#L1-L13"
+    },
+    {
+      "title": "Day 060 · Define independent clean rebuild and byte-level artifact comparison",
+      "startStep": 1148,
+      "id": "career/project/tooling/verify-reproducible.sh#L1-L19"
+    },
+    {
+      "title": "Day 060 · Integrate pinned tooling, strict independent regressions and reproducibility in CI",
+      "startStep": 1149,
+      "id": "career/day-060/ci-quality-gate.patch#L1-L30"
+    },
+    {
+      "title": "Day 060 · Verify the independent full-JDK strict build and exact production artifact",
+      "startStep": 1150,
+      "id": "career/day-060/evidence/day60-ci-build.log#L1-L40"
+    },
+    {
+      "title": "Day 060 · Confirm clean offline rebuild and byte-identical Maven artifacts",
+      "startStep": 1151,
+      "id": "career/day-060/evidence/day60-ci-repeat.log#L1-L12"
+    },
+    {
+      "title": "Day 060 · Provide the repeatable developer quality-build runbook",
+      "startStep": 1152,
+      "id": "career/day-060/quality-build.md#L1-L21"
+    },
+    {
+      "title": "Day 060 · Reconcile all four M11 acceptance criteria against actual evidence",
+      "startStep": 1153,
+      "id": "career/day-060/02-acceptance.md#L1-L14"
+    },
+    {
+      "title": "Day 060 · Practice compiler diagnosis, checksum rejection and reproducible artifact verification",
+      "startStep": 1154,
+      "id": "career/day-060/03-practice.md#L1-L9"
+    },
+    {
+      "title": "Day 060 · Hand over the verified quality gate and define concurrent publication follow-up",
+      "startStep": 1155,
+      "id": "career/day-060/04-handover.md#L1-L5"
     }
   ]
 };

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 953,
+    "code": "Q0953",
+    "question": "How would you debug a Maven Build Failure?",
+    "answer": "Inspect the first failing lifecycle phase and exact error. Distinguish Maven model parsing, plugin/dependency resolution, compilation, test failure and packaging. Reproduce with the same version and settings; compare independent CI with local results. ATSJ local Central resolution failed while the full JDK CI clean verify passed; later strict compiler failures were real source warnings, not dependency failures. Do not bypass verification.",
+    "day": 60,
+    "step": 1139,
+    "action": "D060-A02",
+    "status": "introduced",
+    "evidence": "career/day-060/VERIFICATION.md"
+  },
+  {
+    "id": 961,
+    "code": "Q0961",
+    "question": "You added a JAR Dependency to pom.xml, but Maven is not downloading it. How would you troubleshoot it?",
+    "answer": "Check the dependency coordinates/version, scope, effective repository or approved mirror, network/TLS/proxy access and local cache. Review the first resolution error. Maven validate alone need not fetch all build dependencies. Here local network resolution was blocked, but the unchanged model completed on independent CI; retry with authorized artifact access rather than disabling TLS or checksums.",
+    "day": 60,
+    "step": 1139,
+    "action": "D060-A02",
+    "status": "introduced",
+    "evidence": "career/day-060/VERIFICATION.md"
+  },
+  {
+    "id": 519,
+    "code": "Q0519",
+    "question": "What is serialVersionUID, and why is it used in Java Serialization?",
+    "answer": "Serializable objects carry a class version identifier; serialVersionUID lets Java object-stream deserialization check that the stream and local class use a compatible version identifier. Without it, Java computes an identifier from class details that may change after edits. Throwable implements Serializable, so exception subclasses inherit that property. ATSJ adds explicit private static final long serialVersionUID = 1L with @Serial for four compiler warnings; this is not a promise that arbitrary old serialized objects are compatible.",
+    "day": 60,
+    "step": 1141,
+    "action": "D060-A04",
+    "status": "introduced",
+    "evidence": "career/day-060/VERIFICATION.md"
+  },
+  {
+    "id": 969,
+    "code": "Q0969",
+    "question": "Can you explain a complex build process you have configured using Maven?",
+    "answer": "ATSJ uses a pinned Maven 3.9.9 distribution on JDK 21, explicit Maven compiler and Surefire configurations, test-scoped JUnit, a dynamic bridge for all packaged legacy mains and independent Make coverage of historical code. CI compares test inventories, runs strict warning-as-error builds, verifies the exact production-only JAR and launches the CLI. It then repeats the clean Maven build offline and compares archive bytes. This is a project reference workflow, not claimed employment experience.",
+    "day": 60,
+    "step": 1149,
+    "action": "D060-A12",
+    "status": "introduced",
+    "evidence": "career/day-060/VERIFICATION.md"
+  }
+]

@@ -5731,6 +5731,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Confirm the actual full Maven result and archive parity, then add static quality checks and tooling reproducibility. M11 remains planned.",
       "to": "Engineering team",
       "relatedAction": "Hand over remaining M11 verification and static checks"
+    },
+    {
+      "id": "COM-474",
+      "day": 60,
+      "step": 1138,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "M11 quality acceptance review",
+      "body": "Recover the original hosted build and finish all remaining quality criteria without dropping existing test coverage.",
+      "to": "Engineering team",
+      "relatedAction": "Define M11 quality acceptance criteria and preserve prior regression coverage"
+    },
+    {
+      "id": "COM-475",
+      "day": 60,
+      "step": 1139,
+      "time": "09:20",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Full Maven verification recovered",
+      "body": "Day 59 independent CI passed all 47 JUnit cases and exact archive parity; local dependency resolution was an environment limitation.",
+      "to": "Engineering team",
+      "relatedAction": "Recover successful Day 59 full-JDK Maven workflow evidence"
+    },
+    {
+      "id": "COM-476",
+      "day": 60,
+      "step": 1140,
+      "time": "09:45",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Strict compiler quality gate fails",
+      "body": "Four exception classes lack explicit serialization version identifiers; warnings-as-errors rejects the production compile.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce strict compiler failure on inherited serialization warnings"
+    },
+    {
+      "id": "COM-477",
+      "day": 60,
+      "step": 1143,
+      "time": "11:15",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Strict regression green",
+      "body": "All four declarations are corrected. Strict Make and JUnit compile and execution preserve 53 mains, 1,759 main-based checks and 47 JUnit cases.",
+      "to": "Engineering team",
+      "relatedAction": "Run strict Make and independent JUnit compile and regression"
+    },
+    {
+      "id": "COM-478",
+      "day": 60,
+      "step": 1145,
+      "time": "12:10",
+      "channel": "Teams",
+      "from": "devops",
+      "subject": "Archive integrity guard verified",
+      "body": "A deliberately corrupted archive fails checksum verification before extraction; valid distribution evidence must follow.",
+      "to": "Engineering team",
+      "relatedAction": "Reject a deliberately corrupted Maven archive before extraction"
+    },
+    {
+      "id": "COM-479",
+      "day": 60,
+      "step": 1149,
+      "time": "14:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Quality gate policy",
+      "body": "Require pinned Maven distribution, full Java 21 release compilation, exact regression parity, artifact boundary and reproducibility. Compiler lint is not a complete security review.",
+      "to": "Engineering team",
+      "relatedAction": "Integrate pinned tooling, strict independent regressions and reproducibility in CI"
+    },
+    {
+      "id": "COM-480",
+      "day": 60,
+      "step": 1151,
+      "time": "15:15",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Hosted repeatability verified",
+      "body": "Full JDK 21 and pinned Maven passed both clean builds; the offline repeat produced byte-identical archives.",
+      "to": "Engineering team",
+      "relatedAction": "Confirm clean offline rebuild and byte-identical Maven artifacts"
+    },
+    {
+      "id": "COM-481",
+      "day": 60,
+      "step": 1155,
+      "time": "16:50",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "M11 acceptance and P02 continuation",
+      "body": "Carry the verified build gate forward. Next deepen the concurrency boundary for the single-owner batch registry while preserving all established contracts.",
+      "to": "Engineering team",
+      "relatedAction": "Hand over the verified quality gate and define concurrent publication follow-up"
     }
   ],
   "defects": [
@@ -6261,6 +6357,22 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 1123,
       "verifiedAt": 1125,
       "proof": "Intentional registry omission exits 1 REGRESSION_REGISTRY_DRIFT and identifies missing ParallelManifestIntakeTest. Exact registry parity exits 0, retaining 45 packaged and eight historical entry points."
+    },
+    {
+      "id": "BUG-060-A",
+      "title": "Strict compilation rejects four missing serialization version declarations",
+      "day": 60,
+      "opened": 1140,
+      "verifiedAt": 1143,
+      "proof": "Original -Xlint:all -Werror exits 1 with four [serial] warnings. Explicit @Serial declarations; strict Make and independent JUnit compile and tests exit 0. Full JDK Maven later passes."
+    },
+    {
+      "id": "BUG-060-B",
+      "title": "Negative fixture: corrupted Maven distribution fails integrity validation",
+      "day": 60,
+      "opened": 1145,
+      "verifiedAt": 1146,
+      "proof": "Pinned SHA-512 comparison rejects corrupt fixture with exit 1; no extraction. Verified distribution passes and reports Maven 3.9.9; this is an intentional integrity probe."
     }
   ]
 };

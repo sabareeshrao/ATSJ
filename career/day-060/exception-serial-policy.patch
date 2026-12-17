@@ -1,0 +1,52 @@
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java b/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java
+index 1260c33..08481d6 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/error/SurveyInputException.java
+@@ -1,6 +1,8 @@
+ package com.atsj.survey.error;
+ 
+ public final class SurveyInputException extends Exception {
++    @java.io.Serial
++    private static final long serialVersionUID = 1L;
+     private final String code;
+ 
+     public SurveyInputException(String code) {
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java
+index 5b6758f..437d155 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationLineage.java
+@@ -21,6 +21,8 @@ public final class RemediationLineage {
+ 
+     public enum Code { SIZE, HEADER, PARENT_FORMAT, ROOT_HISTORY, PARENT_MISMATCH, METADATA, HISTORY, EMPTY_BATCH }
+     public static final class LineageException extends IllegalArgumentException {
++        @java.io.Serial
++        private static final long serialVersionUID = 1L;
+         private final Code code;
+         private LineageException(Code code) { super("LINEAGE_" + code); this.code = code; }
+         public Code code() { return code; }
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java
+index ce122f4..d6ce91d 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java
+@@ -26,6 +26,8 @@ public final class RemediationSnapshotCodec {
+ 
+     public enum ErrorCode { SIZE, UTF8, VERSION, STRUCTURE, COUNT, ITEM, HISTORY, STATE, SELECTION, NONCANONICAL }
+     public static final class SnapshotException extends IllegalArgumentException {
++        @java.io.Serial
++        private static final long serialVersionUID = 1L;
+         private final ErrorCode code;
+         private SnapshotException(ErrorCode code) {
+             super("SNAPSHOT_" + code);
+diff --git a/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java b/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java
+index ca7faae..0868259 100644
+--- a/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java
++++ b/career/project/packaged/src/main/java/com/atsj/survey/service/SurveyBatchWritePort.java
+@@ -23,6 +23,8 @@ public interface SurveyBatchWritePort {
+ 
+     /** An infrastructure failure is not a business rejection; commit state may be unknown. */
+     final class WriteFailure extends Exception {
++        @java.io.Serial
++        private static final long serialVersionUID = 1L;
+         public WriteFailure(String message, Throwable cause) { super(message, cause); }
+     }
+ 

@@ -717,5 +717,18 @@
     "communications": 9,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 60,
+    "title": "Full Maven build verification, strict static checks and reproducible tooling",
+    "start": 1138,
+    "end": 1155,
+    "actions": 18,
+    "questions": 4,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

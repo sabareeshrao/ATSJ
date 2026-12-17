@@ -1,0 +1,40 @@
+GitHub Actions run 50159069508, job 154676756323, quality-code commit 1842119ec8a7b3dce406cbbf80514c18bf57a5b7
+Selected actual log lines (timestamps preserved, ANSI formatting removed):
+2026-12-17T21:13:52.2704074Z apache-maven-3.9.9-bin.tar.gz: OK
+2026-12-17T21:14:01.0025230Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:14:01.0027970Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:14:02.8004961Z javac 21.0.13.1
+2026-12-17T21:14:02.8005937Z Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+2026-12-17T21:14:02.8007544Z Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+2026-12-17T21:14:02.8051845Z Toolchain accepted: full JDK 21 and Maven 3.9.9
+2026-12-17T21:14:02.8288196Z Packaged regression registry parity: 45 entry points
+2026-12-17T21:14:02.8332888Z Historical Make entry points: 8
+2026-12-17T21:14:02.8435959Z ##[group]Run make package JAVAC_FLAGS='--release 21 -encoding UTF-8 -Xlint:all -Werror'
+2026-12-17T21:14:02.8543770Z Compiling 125 packaged production sources
+2026-12-17T21:14:08.5324705Z Compiling 45 packaged test sources
+2026-12-17T21:14:11.1791080Z Compiling 45 historical sources
+2026-12-17T21:14:19.6993899Z All configured test entry points completed successfully.
+2026-12-17T21:14:19.9650264Z Packaged build/dist/atsj-manifest.jar
+2026-12-17T21:14:19.9699656Z ##[group]Run mvn -B -ntp -C clean verify
+2026-12-17T21:14:28.0170742Z [INFO] Compiling 125 source files with javac [debug release 21] to target/classes
+2026-12-17T21:14:30.0308575Z [INFO] Compiling 47 source files with javac [debug release 21] to target/test-classes
+2026-12-17T21:14:33.9543413Z [INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in com.atsj.survey.build.PackagedRegressionTest
+2026-12-17T21:14:33.9584308Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.atsj.survey.build.AcceptedSurveyJUnitTest
+2026-12-17T21:14:34.0008276Z [INFO] Tests run: 47, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T21:14:35.3473554Z [INFO] BUILD SUCCESS
+2026-12-17T21:14:35.4219138Z Exact Maven production class set: 220
+2026-12-17T21:14:35.4219862Z Only expected Maven metadata; no JUnit, test, historical or fixture payload
+2026-12-17T21:14:35.4220363Z Executable manifest Main-Class verified
+2026-12-17T21:14:35.5004103Z Line 2: ACCEPTED
+2026-12-17T21:14:35.5004605Z Line 3: ACCEPTED
+2026-12-17T21:14:35.5004975Z Line 4: DUPLICATE_ID
+2026-12-17T21:14:35.5005367Z Line 5: INVALID_NUMERIC_FIELD
+2026-12-17T21:14:35.5005749Z Line 6: INVALID_NUMERIC_FIELD
+2026-12-17T21:14:35.5006149Z Line 7: INVALID_COLUMN_COUNT
+2026-12-17T21:14:35.5006932Z Line 8: INVALID_COUNT
+2026-12-17T21:14:35.5007305Z Line 9: INVALID_LATITUDE
+2026-12-17T21:14:35.5007581Z Line 10: INVALID_COLUMN_COUNT
+2026-12-17T21:14:35.5007849Z Line 11: ACCEPTED
+2026-12-17T21:14:35.5008212Z Line 12: ACCEPTED
+2026-12-17T21:14:35.5080156Z Attempted=11 Accepted=4 Rejected=7
+2026-12-17T21:14:35.5121329Z Registry size=4 Total images=37

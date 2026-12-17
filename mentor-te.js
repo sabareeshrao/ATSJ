@@ -1137,7 +1137,25 @@ window.TRANSCRIPT_MENTOR_TE={
     "D059-A23": "Explain the full JDK and Maven prerequisites, the two output roots and the dependency/registry/packaging checks without committing environment proxy settings.",
     "D059-A24": "Model validation, JUnit execution and Make package passed independently. Complete Maven lifecycle, Maven archive and static quality checks remain unverified.",
     "D059-A25": "Trace Maven phases, intentionally remove one bridge entry, add a native assertion and inspect the two independent build outputs.",
-    "D059-A26": "Day 60 must check the actual independent CI build, repair any failures and demonstrate static checks and toolchain reproducibility before M11 acceptance."
+    "D059-A26": "Day 60 must check the actual independent CI build, repair any failures and demonstrate static checks and toolchain reproducibility before M11 acceptance.",
+    "D060-A01": "Complete the open build milestone with measured Maven lifecycle, strict compiler diagnostics and reproducible tooling. Keep the independent Make lane and distinguish static checks from runtime tests.",
+    "D060-A02": "The hosted job completed clean verify with 47 passing JUnit cases, 220 exact production classes and a working CLI. Local dependency-resolution trouble did not indicate a POM defect.",
+    "D060-A03": "Enabling all compiler warnings and treating them as errors exposes four missing serialVersionUID declarations. The original production compilation exits 1; use an isolated copy to reproduce it.",
+    "D060-A04": "The four exception classes inherit Serializable; add @Serial and a private static final long serialVersionUID. No persisted Java object stream compatibility contract is introduced.",
+    "D060-A05": "Configure the pinned compiler plugin with -Xlint:all and -Werror instead of suppressing warnings. The full hosted build will exercise the configuration.",
+    "D060-A06": "All 53 Make mains still complete with 1,759 assertions; the two JUnit classes compile with strict flags and all 47 JUnit cases pass. This local trimmed JDK uses source and target 21, not full release mode.",
+    "D060-A07": "Pin Maven 3.9.9 and its published distribution digest. The bootstrap validates the bytes before creating the destination or extracting the archive.",
+    "D060-A08": "The negative fixture produces a checksum mismatch and bootstrap exits 1 without creating an installation destination. This demonstrates the integrity guard rather than trusting the filename.",
+    "D060-A09": "The original verified tarball passes the pinned SHA-512 check and reports Maven 3.9.9 on Java 21. A valid archive can therefore proceed to installation.",
+    "D060-A10": "Validate full JDK 21 with both runtime and compiler, verify Maven 3.9.9 and confirm Maven itself runs on Java 21. The hosted job establishes full-release-mode acceptance.",
+    "D060-A11": "Retain the first artifact, run a second clean verify offline with the same cached dependencies, compute SHA-256 for both and require exact byte equality using cmp. This is scoped to the observed toolchain.",
+    "D060-A12": "The workflow bootstraps Maven, verifies the full JDK, runs both strict regression paths and checks the production archive, then repeats the clean build offline.",
+    "D060-A13": "The hosted workflow verifies pinned Maven and a full JDK, all regressions, the Maven lifecycle and the unchanged 220-class production artifact; inspect the actual runner output.",
+    "D060-A14": "The second clean build repeats the Maven tests without remote resolution and the artifact bytes match. This proves repeatability for these inputs and runner, not arbitrary cross-platform binaries.",
+    "D060-A15": "Document prerequisites, pinned bootstrap, registry comparison, strict Make and Maven, archive inspection and the repeatability check with the observed local environment limitation.",
+    "D060-A16": "Record the dependency-managed repeated build, unit-test results, strict compiler checks and runbook. Accept only the scoped local-reference milestone; no code coverage or production claim.",
+    "D060-A17": "Reproduce both negative fixtures in isolation, run the strict quality build and explain why the repeated JUnit results are not newly added assertions. Record independent evidence before self-assessment.",
+    "D060-A18": "Keep the full quality gate on subsequent Java changes; the current batch store is deliberately single-owner. Next investigate safe competing writers and readers while preserving stable-ID semantics."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1175,6 +1193,7 @@ window.TRANSCRIPT_MENTOR_TE={
     56,
     57,
     58,
-    59
+    59,
+    60
   ]
 };

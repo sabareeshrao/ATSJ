@@ -1,0 +1,17 @@
+diff --git a/career/project/pom.xml b/career/project/pom.xml
+index 2e76953..552238c 100644
+--- a/career/project/pom.xml
++++ b/career/project/pom.xml
+@@ -41,6 +41,12 @@
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-compiler-plugin</artifactId>
+                 <version>3.13.0</version>
++                <configuration>
++                    <compilerArgs>
++                        <arg>-Xlint:all</arg>
++                        <arg>-Werror</arg>
++                    </compilerArgs>
++                </configuration>
+             </plugin>
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>

@@ -335,6 +335,11 @@
           "day": 59,
           "step": 1130,
           "path": "career/day-059/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1143,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     },
@@ -1635,6 +1640,11 @@
           "day": 59,
           "step": 1132,
           "path": "career/day-059/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1151,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     },
@@ -1795,6 +1805,11 @@
           "day": 43,
           "step": 810,
           "path": "career/day-043/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1150,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     },
@@ -3050,6 +3065,11 @@
           "day": 55,
           "step": 1048,
           "path": "career/day-055/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1146,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     },
@@ -3850,6 +3870,11 @@
           "day": 59,
           "step": 1119,
           "path": "career/day-059/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1150,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     },
@@ -3865,6 +3890,11 @@
           "day": 59,
           "step": 1130,
           "path": "career/day-059/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1150,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     },
@@ -3880,6 +3910,56 @@
           "day": 59,
           "step": 1125,
           "path": "career/day-059/VERIFICATION.md"
+        },
+        {
+          "day": 60,
+          "step": 1150,
+          "path": "career/day-060/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0173",
+      "day": 60,
+      "category": "Development",
+      "name": "Enforce Java compiler lint as a fail-fast build quality gate",
+      "step": 1143,
+      "proof": "Reproduce four serial warnings, address the root causes with explicit @Serial declarations and observe warning-free strict Make and JUnit compilation; full Maven release build passes.",
+      "evidence": [
+        {
+          "day": 60,
+          "step": 1143,
+          "path": "career/day-060/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0174",
+      "day": 60,
+      "category": "Development",
+      "name": "Pin and verify a reproducible Java build toolchain",
+      "step": 1150,
+      "proof": "Validate a pinned Maven distribution SHA-512 before extraction, reject a corrupt fixture, verify full JDK major and exact Maven version on hosted CI.",
+      "evidence": [
+        {
+          "day": 60,
+          "step": 1150,
+          "path": "career/day-060/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0175",
+      "day": 60,
+      "category": "Development",
+      "name": "Verify byte reproducibility across two clean dependency-managed builds",
+      "step": 1151,
+      "proof": "Retain the first Maven artifact, repeat clean verify offline with the same toolchain, compare SHA-256 and exact bytes; scope evidence to observed inputs and environment.",
+      "evidence": [
+        {
+          "day": 60,
+          "step": 1151,
+          "path": "career/day-060/VERIFICATION.md"
         }
       ]
     }
@@ -4942,6 +5022,25 @@
         "Outlook"
       ],
       "task": "Run registry drift probe; reproduce native test and compare Maven and Make production archives after observing clean verify."
+    },
+    {
+      "day": 60,
+      "achievement": "Scoped M11 acceptance: strict compilation, pinned verified Maven and byte-identical clean rebuild, independent regression and exact archive boundary.",
+      "next": "Day 61 — Concurrent registry publication and consistent snapshot boundary",
+      "reference": "53 Make mains; 1,759 existing checks; 47 JUnit cases passed in the full hosted Maven builds; 220 production classes. No new production classes or duplicated assertions.",
+      "tech": [
+        "Maven",
+        "Java compiler lint",
+        "Serial",
+        "SHA-512",
+        "SHA-256",
+        "GNU Make",
+        "JUnit",
+        "GitHub Actions",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Reproduce isolated compiler and checksum probes; execute the independent strict quality build, compare artifact bytes and explain scope."
     }
   ],
   "technologies": [
