@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-049",
+  "revision": "atsj-career-050",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -229,7 +229,12 @@ window.DEEPRESEARCH_DATA={
     "Command diagnostics": "#e0ab8b",
     "Command implementation": "#9ec5eb",
     "Command integration": "#bba8dc",
-    "Command verification": "#b7d99e"
+    "Command verification": "#b7d99e",
+    "Snapshot design": "#84c1b5",
+    "Snapshot diagnostics": "#e0ab8b",
+    "Snapshot implementation": "#9ec5eb",
+    "Snapshot integration": "#bba8dc",
+    "Snapshot verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -460,7 +465,12 @@ window.DEEPRESEARCH_DATA={
     "Command diagnostics": "Invalid-row filtering and full-file rejection",
     "Command implementation": "Canonical bounded parser and revision-aware application",
     "Command integration": "Typed command file outcome and physical diagnostics",
-    "Command verification": "Independent state/diagnostic trace and maximum command bounds"
+    "Command verification": "Independent state/diagnostic trace and maximum command bounds",
+    "Snapshot design": "Canonical local snapshot and restoration contract",
+    "Snapshot diagnostics": "Claimed-state trust defect and malformed restoration",
+    "Snapshot implementation": "Validated codec and guarded history replay",
+    "Snapshot integration": "Local snapshot save restore and successor publication",
+    "Snapshot verification": "Independent byte/state parity, corruption and storage bounds"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4988,6 +4998,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 049 · 14:40",
           "status": "Development action",
           "lessonId": "D049-A16"
+        },
+        {
+          "start": 156,
+          "end": 157,
+          "name": "Register canonical snapshot and restoration regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register canonical snapshot and restoration regression main",
+          "anchor": "Day 050 · 15:00",
+          "status": "Development action",
+          "lessonId": "D050-A17"
         }
       ]
     },
@@ -14382,6 +14403,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 047 · 10:40",
           "status": "Development action",
           "lessonId": "D047-A06"
+        },
+        {
+          "start": 103,
+          "end": 125,
+          "name": "Add validated package-private restoration boundary to immutable session",
+          "domain": "Snapshot implementation",
+          "kind": "declaration",
+          "comment": "Add validated package-private restoration boundary to immutable session",
+          "anchor": "Day 050 · 10:00",
+          "status": "Development action",
+          "lessonId": "D050-A04"
         }
       ]
     },
@@ -15203,6 +15235,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D049-A20"
         }
       ]
+    },
+    "career/day-050/01-contract.md": {
+      "primary": "Snapshot design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define canonical self-contained session storage and bounded validated restoration",
+          "domain": "Snapshot design",
+          "kind": "declaration",
+          "comment": "Define canonical self-contained session storage and bounded validated restoration",
+          "anchor": "Day 050 · 09:00",
+          "status": "Development action",
+          "lessonId": "D050-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java": {
+      "primary": "Snapshot diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 28,
+          "name": "Construct claimed-state trust defect fixture",
+          "domain": "Snapshot diagnostics",
+          "kind": "declaration",
+          "comment": "Construct claimed-state trust defect fixture",
+          "anchor": "Day 050 · 09:20",
+          "status": "Development action",
+          "lessonId": "D050-A02"
+        }
+      ]
+    },
+    "career/day-050/setup/01-trusted-state-defect.sh": {
+      "primary": "Snapshot diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Reproduce inconsistent stored state accepted by naive restore",
+          "domain": "Snapshot diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce inconsistent stored state accepted by naive restore",
+          "anchor": "Day 050 · 09:40",
+          "status": "Development action",
+          "lessonId": "D050-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java": {
+      "primary": "Snapshot implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 69,
+          "name": "Encode canonical snapshot header selected issues and complete decision histories",
+          "domain": "Snapshot implementation",
+          "kind": "declaration",
+          "comment": "Encode canonical snapshot header selected issues and complete decision histories",
+          "anchor": "Day 050 · 10:20",
+          "status": "Development action",
+          "lessonId": "D050-A05"
+        },
+        {
+          "start": 71,
+          "end": 128,
+          "name": "Parse bounded fields and rebuild work items by guarded replay",
+          "domain": "Snapshot implementation",
+          "kind": "declaration",
+          "comment": "Parse bounded fields and rebuild work items by guarded replay",
+          "anchor": "Day 050 · 10:40",
+          "status": "Development action",
+          "lessonId": "D050-A06"
+        },
+        {
+          "start": 130,
+          "end": 175,
+          "name": "Decode and validate entire snapshot then publish using CREATE only",
+          "domain": "Snapshot implementation",
+          "kind": "declaration",
+          "comment": "Decode and validate entire snapshot then publish using CREATE only",
+          "anchor": "Day 050 · 11:00",
+          "status": "Development action",
+          "lessonId": "D050-A07"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java": {
+      "primary": "Snapshot integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 79,
+          "name": "Expose independent process start inspect and revision-aware application",
+          "domain": "Snapshot integration",
+          "kind": "declaration",
+          "comment": "Expose independent process start inspect and revision-aware application",
+          "anchor": "Day 050 · 11:20",
+          "status": "Development action",
+          "lessonId": "D050-A08"
+        }
+      ]
+    },
+    "career/day-050/setup/verify-snapshot.py": {
+      "primary": "Snapshot verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Define independent exact snapshot bytes and state trace oracle",
+          "domain": "Snapshot verification",
+          "kind": "declaration",
+          "comment": "Define independent exact snapshot bytes and state trace oracle",
+          "anchor": "Day 050 · 11:40",
+          "status": "Development action",
+          "lessonId": "D050-A09"
+        }
+      ]
+    },
+    "career/day-050/setup/02-save-restore.sh": {
+      "primary": "Snapshot integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 18,
+          "name": "Create save restore and progress a session across independent Java processes",
+          "domain": "Snapshot integration",
+          "kind": "declaration",
+          "comment": "Create save restore and progress a session across independent Java processes",
+          "anchor": "Day 050 · 12:00",
+          "status": "Development action",
+          "lessonId": "D050-A10"
+        }
+      ]
+    },
+    "career/day-050/setup/03-successor-revision.sh": {
+      "primary": "Snapshot integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Apply new revision after restart and reject stale or colliding successor",
+          "domain": "Snapshot integration",
+          "kind": "declaration",
+          "comment": "Apply new revision after restart and reject stale or colliding successor",
+          "anchor": "Day 050 · 13:00",
+          "status": "Development action",
+          "lessonId": "D050-A11"
+        }
+      ]
+    },
+    "career/day-050/setup/04-corrupted-snapshot.sh": {
+      "primary": "Snapshot diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 8,
+          "name": "Verify corrupted claimed state revision and comparison evidence are rejected",
+          "domain": "Snapshot diagnostics",
+          "kind": "declaration",
+          "comment": "Verify corrupted claimed state revision and comparison evidence are rejected",
+          "anchor": "Day 050 · 13:20",
+          "status": "Development action",
+          "lessonId": "D050-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java": {
+      "primary": "Snapshot verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 86,
+          "name": "Test exact canonical round trip immutable evidence and continued lifecycle",
+          "domain": "Snapshot verification",
+          "kind": "declaration",
+          "comment": "Test exact canonical round trip immutable evidence and continued lifecycle",
+          "anchor": "Day 050 · 13:40",
+          "status": "Development action",
+          "lessonId": "D050-A13"
+        },
+        {
+          "start": 87,
+          "end": 116,
+          "name": "Test corrupt version counts reordered keys and invalid lifecycle histories",
+          "domain": "Snapshot verification",
+          "kind": "declaration",
+          "comment": "Test corrupt version counts reordered keys and invalid lifecycle histories",
+          "anchor": "Day 050 · 14:00",
+          "status": "Development action",
+          "lessonId": "D050-A14"
+        },
+        {
+          "start": 117,
+          "end": 161,
+          "name": "Test no-clobber file publication and maximum storage bounds",
+          "domain": "Snapshot verification",
+          "kind": "declaration",
+          "comment": "Test no-clobber file publication and maximum storage bounds",
+          "anchor": "Day 050 · 14:20",
+          "status": "Development action",
+          "lessonId": "D050-A15"
+        }
+      ]
+    },
+    "career/day-050/setup/05-snapshot-tests.sh": {
+      "primary": "Snapshot verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused canonical snapshot and restoration assertions",
+          "domain": "Snapshot verification",
+          "kind": "declaration",
+          "comment": "Execute focused canonical snapshot and restoration assertions",
+          "anchor": "Day 050 · 14:40",
+          "status": "Development action",
+          "lessonId": "D050-A16"
+        }
+      ]
+    },
+    "career/day-050/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean package with restoration regression included",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean package with restoration regression included",
+          "anchor": "Day 050 · 15:20",
+          "status": "Development action",
+          "lessonId": "D050-A18"
+        }
+      ]
+    },
+    "career/day-050/setup/07-artifact-launch.sh": {
+      "primary": "Snapshot verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 122,
+          "name": "Verify packaged snapshot creation restoration and successor alongside prior entry points",
+          "domain": "Snapshot verification",
+          "kind": "declaration",
+          "comment": "Verify packaged snapshot creation restoration and successor alongside prior entry points",
+          "anchor": "Day 050 · 15:50",
+          "status": "Development action",
+          "lessonId": "D050-A19"
+        }
+      ]
+    },
+    "career/day-050/02-practice.md": {
+      "primary": "Snapshot design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice canonical serialization corruption rejection and restored revision reasoning",
+          "domain": "Snapshot design",
+          "kind": "declaration",
+          "comment": "Practice canonical serialization corruption rejection and restored revision reasoning",
+          "anchor": "Day 050 · 16:20",
+          "status": "Development action",
+          "lessonId": "D050-A20"
+        }
+      ]
+    },
+    "career/day-050/03-handover.md": {
+      "primary": "Snapshot design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover validated local snapshots and plan successor lineage verification",
+          "domain": "Snapshot design",
+          "kind": "declaration",
+          "comment": "Handover validated local snapshots and plan successor lineage verification",
+          "anchor": "Day 050 · 17:00",
+          "status": "Development action",
+          "lessonId": "D050-A21"
+        }
+      ]
     }
   },
   "sections": [
@@ -15710,6 +16041,17 @@ window.DEEPRESEARCH_DATA={
         "Command implementation",
         "Command integration",
         "Command verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 050",
+      [
+        "Snapshot design",
+        "Snapshot diagnostics",
+        "Snapshot implementation",
+        "Snapshot integration",
+        "Snapshot verification",
         "Build integration"
       ]
     ]
@@ -16893,6 +17235,32 @@ window.DEEPRESEARCH_DATA={
         "career/day-049/setup/07-artifact-launch.sh#L1-L97",
         "career/day-049/02-practice.md#L1-L6",
         "career/day-049/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 050 · Canonical review-session snapshot encoding and validated history restoration",
+      "ids": [
+        "career/day-050/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java#L1-L28",
+        "career/day-050/setup/01-trusted-state-defect.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L103-L125",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L1-L69",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L71-L128",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L130-L175",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java#L1-L79",
+        "career/day-050/setup/verify-snapshot.py#L1-L38",
+        "career/day-050/setup/02-save-restore.sh#L1-L18",
+        "career/day-050/setup/03-successor-revision.sh#L1-L16",
+        "career/day-050/setup/04-corrupted-snapshot.sh#L1-L8",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L1-L86",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L87-L116",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L117-L161",
+        "career/day-050/setup/05-snapshot-tests.sh#L1-L2",
+        "career/project/Makefile#L156-L157",
+        "career/day-050/setup/06-package-regression.sh#L1-L1",
+        "career/day-050/setup/07-artifact-launch.sh#L1-L122",
+        "career/day-050/02-practice.md#L1-L6",
+        "career/day-050/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -23434,6 +23802,153 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-049/02-practice.md#L1-L6"
+    },
+    {
+      "to": "career/day-050/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-049/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java#L1-L28",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-050/setup/01-trusted-state-defect.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java#L1-L28"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L103-L125",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/01-trusted-state-defect.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L1-L69",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L103-L125"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L71-L128",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L1-L69"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L130-L175",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L71-L128"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java#L1-L79",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L130-L175"
+    },
+    {
+      "to": "career/day-050/setup/verify-snapshot.py#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java#L1-L79"
+    },
+    {
+      "to": "career/day-050/setup/02-save-restore.sh#L1-L18",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/verify-snapshot.py#L1-L38"
+    },
+    {
+      "to": "career/day-050/setup/03-successor-revision.sh#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/02-save-restore.sh#L1-L18"
+    },
+    {
+      "to": "career/day-050/setup/04-corrupted-snapshot.sh#L1-L8",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/03-successor-revision.sh#L1-L16"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L1-L86",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/04-corrupted-snapshot.sh#L1-L8"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L87-L116",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L1-L86"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L117-L161",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L87-L116"
+    },
+    {
+      "to": "career/day-050/setup/05-snapshot-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L117-L161"
+    },
+    {
+      "to": "career/project/Makefile#L156-L157",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/05-snapshot-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-050/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L156-L157"
+    },
+    {
+      "to": "career/day-050/setup/07-artifact-launch.sh#L1-L122",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-050/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/setup/07-artifact-launch.sh#L1-L122"
+    },
+    {
+      "to": "career/day-050/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-050/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -24371,7 +24886,28 @@ window.DEEPRESEARCH_DATA={
     "career/day-049/setup/06-package-regression.sh#L1-L1",
     "career/day-049/setup/07-artifact-launch.sh#L1-L97",
     "career/day-049/02-practice.md#L1-L6",
-    "career/day-049/03-handover.md#L1-L5"
+    "career/day-049/03-handover.md#L1-L5",
+    "career/day-050/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java#L1-L28",
+    "career/day-050/setup/01-trusted-state-defect.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L103-L125",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L1-L69",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L71-L128",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L130-L175",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java#L1-L79",
+    "career/day-050/setup/verify-snapshot.py#L1-L38",
+    "career/day-050/setup/02-save-restore.sh#L1-L18",
+    "career/day-050/setup/03-successor-revision.sh#L1-L16",
+    "career/day-050/setup/04-corrupted-snapshot.sh#L1-L8",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L1-L86",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L87-L116",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L117-L161",
+    "career/day-050/setup/05-snapshot-tests.sh#L1-L2",
+    "career/project/Makefile#L156-L157",
+    "career/day-050/setup/06-package-regression.sh#L1-L1",
+    "career/day-050/setup/07-artifact-launch.sh#L1-L122",
+    "career/day-050/02-practice.md#L1-L6",
+    "career/day-050/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -24606,9 +25142,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 741,
-    "blocks": 935,
-    "steps": 935,
+    "files": 756,
+    "blocks": 956,
+    "steps": 956,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -29286,6 +29822,111 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 049 · Handover bounded decision file and prepare canonical session restoration",
       "startStep": 935,
       "id": "career/day-049/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 050 · Define canonical self-contained session storage and bounded validated restoration",
+      "startStep": 936,
+      "id": "career/day-050/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 050 · Construct claimed-state trust defect fixture",
+      "startStep": 937,
+      "id": "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java#L1-L28"
+    },
+    {
+      "title": "Day 050 · Reproduce inconsistent stored state accepted by naive restore",
+      "startStep": 938,
+      "id": "career/day-050/setup/01-trusted-state-defect.sh#L1-L3"
+    },
+    {
+      "title": "Day 050 · Add validated package-private restoration boundary to immutable session",
+      "startStep": 939,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java#L103-L125"
+    },
+    {
+      "title": "Day 050 · Encode canonical snapshot header selected issues and complete decision histories",
+      "startStep": 940,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L1-L69"
+    },
+    {
+      "title": "Day 050 · Parse bounded fields and rebuild work items by guarded replay",
+      "startStep": 941,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L71-L128"
+    },
+    {
+      "title": "Day 050 · Decode and validate entire snapshot then publish using CREATE only",
+      "startStep": 942,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java#L130-L175"
+    },
+    {
+      "title": "Day 050 · Expose independent process start inspect and revision-aware application",
+      "startStep": 943,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java#L1-L79"
+    },
+    {
+      "title": "Day 050 · Define independent exact snapshot bytes and state trace oracle",
+      "startStep": 944,
+      "id": "career/day-050/setup/verify-snapshot.py#L1-L38"
+    },
+    {
+      "title": "Day 050 · Create save restore and progress a session across independent Java processes",
+      "startStep": 945,
+      "id": "career/day-050/setup/02-save-restore.sh#L1-L18"
+    },
+    {
+      "title": "Day 050 · Apply new revision after restart and reject stale or colliding successor",
+      "startStep": 946,
+      "id": "career/day-050/setup/03-successor-revision.sh#L1-L16"
+    },
+    {
+      "title": "Day 050 · Verify corrupted claimed state revision and comparison evidence are rejected",
+      "startStep": 947,
+      "id": "career/day-050/setup/04-corrupted-snapshot.sh#L1-L8"
+    },
+    {
+      "title": "Day 050 · Test exact canonical round trip immutable evidence and continued lifecycle",
+      "startStep": 948,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L1-L86"
+    },
+    {
+      "title": "Day 050 · Test corrupt version counts reordered keys and invalid lifecycle histories",
+      "startStep": 949,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L87-L116"
+    },
+    {
+      "title": "Day 050 · Test no-clobber file publication and maximum storage bounds",
+      "startStep": 950,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java#L117-L161"
+    },
+    {
+      "title": "Day 050 · Execute focused canonical snapshot and restoration assertions",
+      "startStep": 951,
+      "id": "career/day-050/setup/05-snapshot-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 050 · Register canonical snapshot and restoration regression main",
+      "startStep": 952,
+      "id": "career/project/Makefile#L156-L157"
+    },
+    {
+      "title": "Day 050 · Run complete clean package with restoration regression included",
+      "startStep": 953,
+      "id": "career/day-050/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 050 · Verify packaged snapshot creation restoration and successor alongside prior entry points",
+      "startStep": 954,
+      "id": "career/day-050/setup/07-artifact-launch.sh#L1-L122"
+    },
+    {
+      "title": "Day 050 · Practice canonical serialization corruption rejection and restored revision reasoning",
+      "startStep": 955,
+      "id": "career/day-050/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 050 · Handover validated local snapshots and plan successor lineage verification",
+      "startStep": 956,
+      "id": "career/day-050/03-handover.md#L1-L5"
     }
   ]
 };

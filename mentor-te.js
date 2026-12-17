@@ -935,7 +935,28 @@ window.TRANSCRIPT_MENTOR_TE={
     "D049-A17": "The complete package passes 1483 assertions plus the parser probe and rebuilds the production archive.",
     "D049-A18": "Run the new packaged CLI with valid and malformed files; independent results confirm complete acceptance or rejection with no partial update. Archive contains exactly 165 production classes.",
     "D049-A19": "Revisit charset and exception handling while distinguishing file errors, row errors and revision conflicts; derive command-file line 4 from batch index 1.",
-    "D049-A20": "The versioned parser and atomic command application are verified. Next, encode and restore a review-session snapshot with validated accepted history and original evidence."
+    "D049-A20": "The versioned parser and atomic command application are verified. Next, encode and restore a review-session snapshot with validated accepted history and original evidence.",
+    "D050-A01": "Store ordered selected issue evidence and accepted decision history in versioned UTF-8 LF text. Enforce byte and history limits; derive state by replay, not by trusting a stored label.",
+    "D050-A02": "A stored REVIEWED state and revision 1 appear consistent to a count-only reader despite a history containing only BEGIN_REVIEW. Replaying the action derives IN_REVIEW.",
+    "D050-A03": "Probe reports naiveAccepted=true, storedState=REVIEWED and derivedState=IN_REVIEW with revision 1, then exits 1. Restore must enforce lifecycle history.",
+    "D050-A04": "Accept only validated work items, require scope and original item key agreement, reject duplicate/out-of-order items and reconcile selected count with total metadata. Preserve all earlier session APIs.",
+    "D050-A05": "Encode explicit metadata, original evidence flags and exact accepted decision fields in deterministic order. Bound per-item and total history and final UTF-8 byte length.",
+    "D050-A06": "Use a bounded cursor, canonical integers and validated comparison flags. Construct checked issue values, require contiguous revision and exact time/reason, and call the existing lifecycle to rebuild each transition.",
+    "D050-A07": "Decode reporting UTF-8, validate every item/history and final claimed state, require END and canonical byte parity. Only complete validated snapshots enter the restored session; read is bounded and publication never replaces files.",
+    "D050-A08": "Start from manifest once, inspect a saved snapshot or restore and apply a strict decision file. Publish a successor only on an accepted result; typed rejected commands leave the input unchanged.",
+    "D050-A09": "Compare canonical records, selected/omitted counts, original status and flags, every decision and derived state to independent fixture expectations across process boundaries.",
+    "D050-A10": "Initial file has zero accepted decisions. A separate process restores and applies two decisions, emits a successor with revision 1; inspect restores exact bytes and states. Original snapshot hash is unchanged.",
+    "D050-A11": "Restored active session advances to REVIEWED and DEFERRED with two revisions each. Old revision rejects with exit 2 and no successor; CREATE collision preserves all file hashes and leaves no staging file.",
+    "D050-A12": "Invalid state, history and original comparison flags produce SNAPSHOT_STATE, SNAPSHOT_HISTORY and SNAPSHOT_ITEM. Applying from corrupted data produces no successor; intact prior files still verify.",
+    "D050-A13": "Round trip selected order, scoped key, original comparison evidence, complete history and Unicode. Apply a valid next revision and reject stale commands; verify empty and zero-selection snapshots.",
+    "D050-A14": "Mutate state, revision, action, actor, time, reason, evidence flags, ordering and framing. Each malformed snapshot must reject with its exact typed category.",
+    "D050-A15": "Verify exact UTF-8 bytes, no-clobber and staging cleanup, 256 selected items, 1,024 accepted decisions and 64 per item; reject oversize input or in-memory history beyond storage bounds.",
+    "D050-A16": "All 50 checks pass, including exact byte parity, state reconstruction, restored revisions, malformed data, storage bounds and file collision.",
+    "D050-A17": "Append the snapshot regression to the complete suite without removing previous command and review tests.",
+    "D050-A18": "The full package passes 1533 assertions plus the parser probe and rebuilds the production archive.",
+    "D050-A19": "Run the packaged CLI in separate Java processes for initial, active and finished snapshots; independent verification passes. The archive contains exactly 170 production classes.",
+    "D050-A20": "Trace full histories, alter stored state and predict rejection. Distinguish a versioned data codec from native Java object deserialization and from authenticated persistence.",
+    "D050-A21": "Canonical local snapshots and validated history restoration are verified. Next: explicit parent fingerprint and guarded successor publication without claiming durable or concurrent database transactions."
   },
   "files": {},
   "briefEnglishDays": [
@@ -963,6 +984,7 @@ window.TRANSCRIPT_MENTOR_TE={
     46,
     47,
     48,
-    49
+    49,
+    50
   ]
 };

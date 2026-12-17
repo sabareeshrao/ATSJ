@@ -152,3 +152,6 @@ PACKAGED_TESTS += com.atsj.survey.service.RemediationAuditTest
 
 # Day 049 — versioned decision-command file and all-or-nothing application regression.
 PACKAGED_TESTS += com.atsj.survey.service.DecisionCommandFileTest
+
+# Day 050 — canonical remediation session snapshot and validated restoration regression.
+PACKAGED_TESTS += com.atsj.survey.service.RemediationSnapshotTest

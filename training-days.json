@@ -587,5 +587,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 50,
+    "title": "Canonical review-session snapshot encoding and validated history restoration",
+    "start": 936,
+    "end": 956,
+    "actions": 21,
+    "questions": 1,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

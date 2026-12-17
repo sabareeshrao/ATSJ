@@ -1,0 +1,13 @@
+[
+  {
+    "id": 520,
+    "code": "Q0520",
+    "question": "Are Serialization and Deserialization simple to implement, or can we face challenges with them?",
+    "answer": "Serialization and deserialization involve more than converting objects to bytes. This project uses a custom versioned UTF-8 snapshot codec, not Java ObjectOutputStream or ObjectInputStream. It needs schema compatibility, canonical fields, explicit size and history limits, exact original issue data, and validation of each decision on restore. Trusting only the stored state allowed an impossible REVIEWED claim after a single BEGIN_REVIEW action. The parser now rebuilds every transition from OPEN, rejects invalid or inconsistent histories and checks deterministic re-encoding. The trade-off is validation and format maintenance; canonical bytes alone do not establish authenticity, safe native object deserialization, persistence durability or concurrency guarantees.",
+    "day": 50,
+    "step": 942,
+    "action": "D050-A07",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java"
+  }
+]

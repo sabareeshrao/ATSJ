@@ -1,0 +1,6 @@
+# Day 050 release audit
+- Reviewed main 3fb8b12148476417ef28d2678f5f080f34c1a14f, rules, release checklist, previous handover, roadmap, skills and original interview inventory. 872 local baseline blobs matched remote; prior Day49 clean package verified 1483 assertions plus parser probe and 165 production classes.
+- 21 meaningful actions (936–956), one original interview question about encoding/decoding challenges, one new competency and eight exact-step communications. Earlier demo events and mentor notes retained; previous session class gains only an appended package-private checked restoration boundary, prior implementation lines retained.
+- 170 observed Linux command responses; claimed-state trust defect reproduced and corrected. 50 new and 1483 existing assertions (1533 total), plus parser probe. Independent exact canonical snapshots and typed malformed/stale behavior; thirty-two JAR entry points and exact 170 production classes.
+- M07 deepened; milestone count unchanged. Canonical validation cannot authenticate coherent malicious changes; omitted count is metadata, storage history is explicitly bounded, no durability/concurrency/repair claims. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

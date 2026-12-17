@@ -99,4 +99,27 @@ public final class RemediationSession {
         }
         return new Applied(new RemediationSession(reviewId, totalIssues, staged), input.size());
     }
+
+    // Only fully validated immutable work items may enter a restored session.
+    static RemediationSession restored(String reviewId, int totalIssues, List<RemediationWorkItem> restored) {
+        new Key(reviewId, 2);
+        var input = List.copyOf(restored);
+        if (totalIssues < input.size() || totalIssues > BatchRequestManifest.MAX_ROWS)
+            throw new IllegalArgumentException("SESSION_RESTORE_COUNTS");
+        var ordered = new LinkedHashMap<Key, RemediationWorkItem>();
+        RemediationWorkItem prior = null;
+        for (var item : input) {
+            if (!reviewId.equals(item.key().reviewId())
+                    || item.key().line() != item.issue().row().line()
+                    || ordered.putIfAbsent(item.key(), item) != null)
+                throw new IllegalArgumentException("SESSION_RESTORE_KEY");
+            if (prior != null) {
+                int comparison = Integer.compare(prior.issue().category().priority(), item.issue().category().priority());
+                if (comparison > 0 || (comparison == 0 && prior.key().line() >= item.key().line()))
+                    throw new IllegalArgumentException("SESSION_RESTORE_ORDER");
+            }
+            prior = item;
+        }
+        return new RemediationSession(reviewId, totalIssues, ordered);
+    }
 }

@@ -2830,6 +2830,11 @@
           "day": 48,
           "step": 910,
           "path": "career/day-048/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3025,6 +3030,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3055,6 +3065,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3290,6 +3305,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3320,6 +3340,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3345,6 +3370,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3370,6 +3400,11 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     },
@@ -3400,6 +3435,26 @@
           "day": 49,
           "step": 930,
           "path": "career/day-049/VERIFICATION.md"
+        },
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0160",
+      "day": 50,
+      "category": "Development",
+      "name": "Restore canonical immutable session snapshots by validating and replaying decision history",
+      "step": 942,
+      "proof": "Encode bounded canonical selected issue and history data; restore each item through the guarded state machine, compare derived and claimed state, preserve original issue and revision, reject invalid order/evidence, and continue against a restored snapshot.",
+      "evidence": [
+        {
+          "day": 50,
+          "step": 951,
+          "path": "career/day-050/VERIFICATION.md"
         }
       ]
     }
@@ -4259,6 +4314,27 @@
         "Outlook"
       ],
       "task": "Compare physical command-line and item-key identity; submit mixed invalid and valid inputs and explain the distinct typed diagnostics and preserved prior state."
+    },
+    {
+      "day": 50,
+      "achievement": "Canonical local session persistence, validated history replay, canonical byte parity and revision-aware successor publication across processes.",
+      "next": "Explicit snapshot lineage and guarded successor publication with parent fingerprint",
+      "reference": "50 new assertions, 1533 total; claimed-state trust defect corrected; 170 production classes and thirty-two JAR entry points",
+      "tech": [
+        "Java",
+        "UTF-8 encoding",
+        "Versioned codec",
+        "Records",
+        "Instant",
+        "Immutable snapshots",
+        "Python",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Corrupt stored state and decision history; verify typed rejection, canonical byte parity and successful revision-aware continuation from the saved snapshot."
     }
   ],
   "technologies": [

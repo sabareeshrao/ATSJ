@@ -8413,5 +8413,194 @@
     "day": 49,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define canonical self-contained session storage and bounded validated restoration",
+    "step": 936,
+    "path": "career/day-050/01-contract.md",
+    "day": 50,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct claimed-state trust defect fixture",
+    "step": 937,
+    "path": "career/project/packaged/fixtures/sessionsnapshot/TrustClaimedStateProbe.java",
+    "day": 50,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce inconsistent stored state accepted by naive restore",
+    "step": 938,
+    "path": "career/day-050/setup/01-trusted-state-defect.sh",
+    "day": 50,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Add validated package-private restoration boundary to immutable session",
+    "step": 939,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSession.java",
+    "day": 50,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Encode canonical snapshot header selected issues and complete decision histories",
+    "step": 940,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java",
+    "day": 50,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Parse bounded fields and rebuild work items by guarded replay",
+    "step": 941,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java",
+    "day": 50,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Decode and validate entire snapshot then publish using CREATE only",
+    "step": 942,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/RemediationSnapshotCodec.java",
+    "day": 50,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose independent process start inspect and revision-aware application",
+    "step": 943,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/RemediationSnapshotDemo.java",
+    "day": 50,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define independent exact snapshot bytes and state trace oracle",
+    "step": 944,
+    "path": "career/day-050/setup/verify-snapshot.py",
+    "day": 50,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Create save restore and progress a session across independent Java processes",
+    "step": 945,
+    "path": "career/day-050/setup/02-save-restore.sh",
+    "day": 50,
+    "time": "12:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Apply new revision after restart and reject stale or colliding successor",
+    "step": 946,
+    "path": "career/day-050/setup/03-successor-revision.sh",
+    "day": 50,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify corrupted claimed state revision and comparison evidence are rejected",
+    "step": 947,
+    "path": "career/day-050/setup/04-corrupted-snapshot.sh",
+    "day": 50,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test exact canonical round trip immutable evidence and continued lifecycle",
+    "step": 948,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java",
+    "day": 50,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test corrupt version counts reordered keys and invalid lifecycle histories",
+    "step": 949,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java",
+    "day": 50,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test no-clobber file publication and maximum storage bounds",
+    "step": 950,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/RemediationSnapshotTest.java",
+    "day": 50,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused canonical snapshot and restoration assertions",
+    "step": 951,
+    "path": "career/day-050/setup/05-snapshot-tests.sh",
+    "day": 50,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register canonical snapshot and restoration regression main",
+    "step": 952,
+    "path": "career/project/Makefile",
+    "day": 50,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean package with restoration regression included",
+    "step": 953,
+    "path": "career/day-050/setup/06-package-regression.sh",
+    "day": 50,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify packaged snapshot creation restoration and successor alongside prior entry points",
+    "step": 954,
+    "path": "career/day-050/setup/07-artifact-launch.sh",
+    "day": 50,
+    "time": "15:50",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice canonical serialization corruption rejection and restored revision reasoning",
+    "step": 955,
+    "path": "career/day-050/02-practice.md",
+    "day": 50,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover validated local snapshots and plan successor lineage verification",
+    "step": 956,
+    "path": "career/day-050/03-handover.md",
+    "day": 50,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

@@ -4735,6 +4735,102 @@
       "body": "Strict bounded command parser and typed application verified. Next: canonical session snapshot encoding and validated accepted-history restoration.",
       "to": "Engineering team",
       "relatedAction": "Handover bounded decision file and prepare canonical session restoration"
+    },
+    {
+      "id": "COM-391",
+      "day": 50,
+      "step": 936,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-050",
+      "body": "Add canonical local session persistence and validated restoration so review decisions can continue across independent process invocations.",
+      "to": "Engineering team",
+      "relatedAction": "Define canonical self-contained session storage and bounded validated restoration"
+    },
+    {
+      "id": "COM-392",
+      "day": 50,
+      "step": 936,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Snapshot acceptance requirements",
+      "body": "Store exact selected evidence and full accepted history; require version, bounded canonical UTF-8 and asserted state/revision agreement after replay. CREATE only; no authenticated or concurrent persistence claims.",
+      "to": "Engineering team",
+      "relatedAction": "Define canonical self-contained session storage and bounded validated restoration"
+    },
+    {
+      "id": "COM-393",
+      "day": 50,
+      "step": 938,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Claimed-state trust defect reproduced",
+      "body": "Naive restore accepted REVIEWED with one BEGIN_REVIEW decision, but actual replay derived IN_REVIEW. Probe exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce inconsistent stored state accepted by naive restore"
+    },
+    {
+      "id": "COM-394",
+      "day": 50,
+      "step": 945,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Separate process restoration verified",
+      "body": "Initial snapshot restored and two decisions recorded in a new active snapshot; independent exact byte and original evidence checks pass.",
+      "to": "Engineering team",
+      "relatedAction": "Create save restore and progress a session across independent Java processes"
+    },
+    {
+      "id": "COM-395",
+      "day": 50,
+      "step": 947,
+      "time": "13:20",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Corrupted snapshot rejection verified",
+      "body": "Claimed state, revision and evidence flag corruptions reject with typed error codes. No invalid successor published; valid prior snapshots still verify.",
+      "to": "Engineering team",
+      "relatedAction": "Verify corrupted claimed state revision and comparison evidence are rejected"
+    },
+    {
+      "id": "COM-396",
+      "day": 50,
+      "step": 951,
+      "time": "14:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Snapshot regression passed",
+      "body": "50 focused assertions pass, including exact round trip, restored revision continuation, malformed input and storage limits.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused canonical snapshot and restoration assertions"
+    },
+    {
+      "id": "COM-397",
+      "day": 50,
+      "step": 953,
+      "time": "15:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1533 passing assertions plus parser probe; earlier packaged entry points retained.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean package with restoration regression included"
+    },
+    {
+      "id": "COM-398",
+      "day": 50,
+      "step": 956,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 050 handover — ATSJ-050",
+      "body": "Canonical snapshot restoration and successor application verified. Next: explicit lineage and parent fingerprint validation before guarded successor publication.",
+      "to": "Engineering team",
+      "relatedAction": "Handover validated local snapshots and plan successor lineage verification"
     }
   ],
   "defects": [
@@ -5177,6 +5273,14 @@
       "opened": 918,
       "verifiedAt": 924,
       "proof": "FilterInvalidCommandsProbe exited 1: one invalid row skipped and one valid decision published. Corrected CLI returns ROWS_REJECTED with ITEM_LINE at physical line 4, both original items remain OPEN/revision=0 and no after snapshot exists. Independent verifier confirms valid file still applies two decisions."
+    },
+    {
+      "id": "BUG-050-A",
+      "title": "Claimed stored state bypasses validated lifecycle restoration",
+      "day": 50,
+      "opened": 938,
+      "verifiedAt": 947,
+      "proof": "TrustClaimedStateProbe exited 1: claimed REVIEWED at revision 1 passed the naive count check although replay of BEGIN_REVIEW derived IN_REVIEW. Corrected codec rejects corrupted claimed state with SNAPSHOT_STATE; invalid successor absent, valid snapshots independently verified."
     }
   ]
 }

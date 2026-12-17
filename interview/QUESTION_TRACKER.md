@@ -3,7 +3,7 @@
 Original question inventory: [questions.json](questions.json), [Java 2000.xlsx](Java%202000.xlsx).
 Original question IDs, wording, sheet/row metadata and classifications preserved. Inventory verified: 2308 distinct IDs, 29 domains, 118 modules.
 
-Status: 283 introduced, 2025 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
+Status: 284 introduced, 2024 unmapped, 0 learner-verified. A mapped question is not a mastered question. Day assignments are made when the relevant engineering action and prerequisites exist.
 
 ## Day 001
 
@@ -549,3 +549,9 @@ No new original questions introduced. Revisit Q0784 (joining versus field serial
 ## Day 049
 
 No new original questions introduced. Revisit Q2119 (explicit UTF-8 versus default charset) and Q0256 (checked and unchecked exceptions) through independent practice; neither is counted as new coverage.
+
+## Day 050
+
+| ID | Question | Step | Status |
+|---|---|---:|---|
+| Q0520 | Are Serialization and Deserialization simple to implement, or can we face challenges with them? | 942 | Introduced; practice pending |
