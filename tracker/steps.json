@@ -5074,5 +5074,203 @@
     "day": 31,
     "time": "17:00",
     "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the structured processing reference and draft boundary",
+    "step": 565,
+    "path": "career/day-032/01-contract.md",
+    "day": 32,
+    "time": "09:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Explore compiled patterns matcher operations named groups and quantifiers",
+    "step": 566,
+    "path": "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java",
+    "day": 32,
+    "time": "09:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute matcher semantics capture groups and regex literal examples",
+    "step": 567,
+    "path": "career/day-032/setup/01-matcher-probe.sh",
+    "day": 32,
+    "time": "09:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct the substring-based reference validation defect",
+    "step": 568,
+    "path": "career/project/packaged/fixtures/regex/SubstringValidationProbe.java",
+    "day": 32,
+    "time": "10:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Capture the invalid reference acceptance failure",
+    "step": 569,
+    "path": "career/day-032/setup/02-substring-defect.sh",
+    "day": 32,
+    "time": "10:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Model bounded processing reference values and canonical formatting",
+    "step": 570,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java",
+    "day": 32,
+    "time": "10:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Parse full reference shape and strict calendar fields",
+    "step": 571,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java",
+    "day": 32,
+    "time": "11:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Exercise whole-field validation against contaminated and valid references",
+    "step": 572,
+    "path": "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java",
+    "day": 32,
+    "time": "11:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify whole-field matching and close the substring defect",
+    "step": 573,
+    "path": "career/day-032/setup/03-whole-field-correction.sh",
+    "day": 32,
+    "time": "11:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Prepare a local request draft using an exact accepted survey lookup",
+    "step": 574,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java",
+    "day": 32,
+    "time": "13:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Integrate processing-reference drafts with manifest import",
+    "step": 575,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java",
+    "day": 32,
+    "time": "13:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute Unicode survey draft and distinct invalid request cases",
+    "step": 576,
+    "path": "career/day-032/setup/04-request-draft.sh",
+    "day": 32,
+    "time": "13:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test reference shape ASCII digits and whole-field rejection",
+    "step": 577,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "day": 32,
+    "time": "14:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test strict calendar dates and bounded reference fields",
+    "step": 578,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "day": 32,
+    "time": "14:20",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test canonical round trips under a changed formatting locale",
+    "step": 579,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "day": 32,
+    "time": "14:40",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test exact Unicode survey association and immutable draft ownership",
+    "step": 580,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "day": 32,
+    "time": "15:00",
+    "kind": "action"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register processing reference assertions in the package test gate",
+    "step": 581,
+    "path": "career/project/Makefile",
+    "day": 32,
+    "time": "15:20",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused reference and draft regression assertions",
+    "step": 582,
+    "path": "career/day-032/setup/05-reference-tests.sh",
+    "day": 32,
+    "time": "15:40",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the complete regression suite and regenerate the production archive",
+    "step": 583,
+    "path": "career/day-032/setup/06-package-regression.sh",
+    "day": 32,
+    "time": "16:00",
+    "kind": "action"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify fourteen archive entry points and exact production class membership",
+    "step": 584,
+    "path": "career/day-032/setup/07-artifact-launch.sh",
+    "day": 32,
+    "time": "16:20",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice matcher operations reference contracts and draft ownership independently",
+    "step": 585,
+    "path": "career/day-032/02-practice.md",
+    "day": 32,
+    "time": "16:40",
+    "kind": "action"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover structured references and prepare unbounded integer totals",
+    "step": 586,
+    "path": "career/day-032/03-handover.md",
+    "day": 32,
+    "time": "17:00",
+    "kind": "action"
   }
 ]

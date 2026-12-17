@@ -98,3 +98,6 @@ PACKAGED_TESTS += com.atsj.survey.service.SurveyReviewWindowTest
 
 # Day 031 — exact decimal cost contracts and deferred rounding.
 PACKAGED_TESTS += com.atsj.survey.service.SurveyCostEstimatorTest
+
+# Day 032 — structured processing references and draft compatibility.
+PACKAGED_TESTS += com.atsj.survey.service.ProcessingReferenceTest

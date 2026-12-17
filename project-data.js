@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-031",
+  "revision": "atsj-career-032",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -141,7 +141,12 @@ window.DEEPRESEARCH_DATA={
     "Decimal diagnostics": "#e0ab8b",
     "Decimal implementation": "#9ec5eb",
     "Decimal integration": "#bba8dc",
-    "Decimal verification": "#b7d99e"
+    "Decimal verification": "#b7d99e",
+    "Reference design": "#84c1b5",
+    "Regex diagnostics": "#e0ab8b",
+    "Reference implementation": "#9ec5eb",
+    "Reference integration": "#bba8dc",
+    "Reference verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -284,7 +289,12 @@ window.DEEPRESEARCH_DATA={
     "Decimal diagnostics": "Decimal representation and premature rounding defects",
     "Decimal implementation": "Validated rates and exact cost arithmetic",
     "Decimal integration": "Manifest pricing integration",
-    "Decimal verification": "Cost rounding, boundary, and archive checks"
+    "Decimal verification": "Cost rounding, boundary, and archive checks",
+    "Reference design": "Structured processing reference and draft requirements",
+    "Regex diagnostics": "Matcher semantics and invalid substring acceptance",
+    "Reference implementation": "Validated structured references and canonical formatting",
+    "Reference integration": "Local draft integration with existing accepted survey values",
+    "Reference verification": "Shape, calendar, locale and registry parity"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4614,6 +4624,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 031 · 15:00",
           "status": "Development action",
           "lessonId": "D031-A17"
+        },
+        {
+          "start": 102,
+          "end": 103,
+          "name": "Register processing reference assertions in the package test gate",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register processing reference assertions in the package test gate",
+          "anchor": "Day 032 · 15:20",
+          "status": "Development action",
+          "lessonId": "D032-A17"
         }
       ]
     },
@@ -9230,6 +9251,339 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D031-A22"
         }
       ]
+    },
+    "career/day-032/01-contract.md": {
+      "primary": "Reference design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Define the structured processing reference and draft boundary",
+          "domain": "Reference design",
+          "kind": "declaration",
+          "comment": "Define the structured processing reference and draft boundary",
+          "anchor": "Day 032 · 09:00",
+          "status": "Development action",
+          "lessonId": "D032-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java": {
+      "primary": "Regex diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 31,
+          "name": "Explore compiled patterns matcher operations named groups and quantifiers",
+          "domain": "Regex diagnostics",
+          "kind": "declaration",
+          "comment": "Explore compiled patterns matcher operations named groups and quantifiers",
+          "anchor": "Day 032 · 09:20",
+          "status": "Development action",
+          "lessonId": "D032-A02"
+        }
+      ]
+    },
+    "career/day-032/setup/01-matcher-probe.sh": {
+      "primary": "Regex diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Execute matcher semantics capture groups and regex literal examples",
+          "domain": "Regex diagnostics",
+          "kind": "declaration",
+          "comment": "Execute matcher semantics capture groups and regex literal examples",
+          "anchor": "Day 032 · 09:40",
+          "status": "Development action",
+          "lessonId": "D032-A03"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/regex/SubstringValidationProbe.java": {
+      "primary": "Regex diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 12,
+          "name": "Construct the substring-based reference validation defect",
+          "domain": "Regex diagnostics",
+          "kind": "declaration",
+          "comment": "Construct the substring-based reference validation defect",
+          "anchor": "Day 032 · 10:00",
+          "status": "Development action",
+          "lessonId": "D032-A04"
+        }
+      ]
+    },
+    "career/day-032/setup/02-substring-defect.sh": {
+      "primary": "Regex diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Capture the invalid reference acceptance failure",
+          "domain": "Regex diagnostics",
+          "kind": "declaration",
+          "comment": "Capture the invalid reference acceptance failure",
+          "anchor": "Day 032 · 10:20",
+          "status": "Development action",
+          "lessonId": "D032-A05"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java": {
+      "primary": "Reference implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 27,
+          "name": "Model bounded processing reference values and canonical formatting",
+          "domain": "Reference implementation",
+          "kind": "declaration",
+          "comment": "Model bounded processing reference values and canonical formatting",
+          "anchor": "Day 032 · 10:40",
+          "status": "Development action",
+          "lessonId": "D032-A06"
+        },
+        {
+          "start": 29,
+          "end": 42,
+          "name": "Parse full reference shape and strict calendar fields",
+          "domain": "Reference implementation",
+          "kind": "declaration",
+          "comment": "Parse full reference shape and strict calendar fields",
+          "anchor": "Day 032 · 11:00",
+          "status": "Development action",
+          "lessonId": "D032-A07"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java": {
+      "primary": "Regex diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Exercise whole-field validation against contaminated and valid references",
+          "domain": "Regex diagnostics",
+          "kind": "declaration",
+          "comment": "Exercise whole-field validation against contaminated and valid references",
+          "anchor": "Day 032 · 11:20",
+          "status": "Development action",
+          "lessonId": "D032-A08"
+        }
+      ]
+    },
+    "career/day-032/setup/03-whole-field-correction.sh": {
+      "primary": "Regex diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Verify whole-field matching and close the substring defect",
+          "domain": "Regex diagnostics",
+          "kind": "declaration",
+          "comment": "Verify whole-field matching and close the substring defect",
+          "anchor": "Day 032 · 11:40",
+          "status": "Development action",
+          "lessonId": "D032-A09"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java": {
+      "primary": "Reference integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Prepare a local request draft using an exact accepted survey lookup",
+          "domain": "Reference integration",
+          "kind": "declaration",
+          "comment": "Prepare a local request draft using an exact accepted survey lookup",
+          "anchor": "Day 032 · 13:00",
+          "status": "Development action",
+          "lessonId": "D032-A10"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java": {
+      "primary": "Reference integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 30,
+          "name": "Integrate processing-reference drafts with manifest import",
+          "domain": "Reference integration",
+          "kind": "declaration",
+          "comment": "Integrate processing-reference drafts with manifest import",
+          "anchor": "Day 032 · 13:20",
+          "status": "Development action",
+          "lessonId": "D032-A11"
+        }
+      ]
+    },
+    "career/day-032/setup/04-request-draft.sh": {
+      "primary": "Reference verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Execute Unicode survey draft and distinct invalid request cases",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Execute Unicode survey draft and distinct invalid request cases",
+          "anchor": "Day 032 · 13:40",
+          "status": "Development action",
+          "lessonId": "D032-A12"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java": {
+      "primary": "Reference verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 38,
+          "name": "Test reference shape ASCII digits and whole-field rejection",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Test reference shape ASCII digits and whole-field rejection",
+          "anchor": "Day 032 · 14:00",
+          "status": "Development action",
+          "lessonId": "D032-A13"
+        },
+        {
+          "start": 40,
+          "end": 52,
+          "name": "Test strict calendar dates and bounded reference fields",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Test strict calendar dates and bounded reference fields",
+          "anchor": "Day 032 · 14:20",
+          "status": "Development action",
+          "lessonId": "D032-A14"
+        },
+        {
+          "start": 54,
+          "end": 67,
+          "name": "Test canonical round trips under a changed formatting locale",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Test canonical round trips under a changed formatting locale",
+          "anchor": "Day 032 · 14:40",
+          "status": "Development action",
+          "lessonId": "D032-A15"
+        },
+        {
+          "start": 69,
+          "end": 98,
+          "name": "Test exact Unicode survey association and immutable draft ownership",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Test exact Unicode survey association and immutable draft ownership",
+          "anchor": "Day 032 · 15:00",
+          "status": "Development action",
+          "lessonId": "D032-A16"
+        }
+      ]
+    },
+    "career/day-032/setup/05-reference-tests.sh": {
+      "primary": "Reference verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused reference and draft regression assertions",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Execute focused reference and draft regression assertions",
+          "anchor": "Day 032 · 15:40",
+          "status": "Development action",
+          "lessonId": "D032-A18"
+        }
+      ]
+    },
+    "career/day-032/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run the complete regression suite and regenerate the production archive",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run the complete regression suite and regenerate the production archive",
+          "anchor": "Day 032 · 16:00",
+          "status": "Development action",
+          "lessonId": "D032-A19"
+        }
+      ]
+    },
+    "career/day-032/setup/07-artifact-launch.sh": {
+      "primary": "Reference verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 15,
+          "name": "Verify fourteen archive entry points and exact production class membership",
+          "domain": "Reference verification",
+          "kind": "declaration",
+          "comment": "Verify fourteen archive entry points and exact production class membership",
+          "anchor": "Day 032 · 16:20",
+          "status": "Development action",
+          "lessonId": "D032-A20"
+        }
+      ]
+    },
+    "career/day-032/02-practice.md": {
+      "primary": "Reference design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice matcher operations reference contracts and draft ownership independently",
+          "domain": "Reference design",
+          "kind": "declaration",
+          "comment": "Practice matcher operations reference contracts and draft ownership independently",
+          "anchor": "Day 032 · 16:40",
+          "status": "Development action",
+          "lessonId": "D032-A21"
+        }
+      ]
+    },
+    "career/day-032/03-handover.md": {
+      "primary": "Reference design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover structured references and prepare unbounded integer totals",
+          "domain": "Reference design",
+          "kind": "declaration",
+          "comment": "Handover structured references and prepare unbounded integer totals",
+          "anchor": "Day 032 · 17:00",
+          "status": "Development action",
+          "lessonId": "D032-A22"
+        }
+      ]
     }
   },
   "sections": [
@@ -9538,6 +9892,17 @@ window.DEEPRESEARCH_DATA={
         "Decimal implementation",
         "Decimal integration",
         "Decimal verification",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 032",
+      [
+        "Reference design",
+        "Regex diagnostics",
+        "Reference implementation",
+        "Reference integration",
+        "Reference verification",
         "Build integration"
       ]
     ]
@@ -10260,6 +10625,33 @@ window.DEEPRESEARCH_DATA={
         "career/day-031/setup/07-artifact-launch.sh#L1-L14",
         "career/day-031/02-practice.md#L1-L5",
         "career/day-031/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 032 · Regular expressions and structured processing-reference validation",
+      "ids": [
+        "career/day-032/01-contract.md#L1-L4",
+        "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java#L1-L31",
+        "career/day-032/setup/01-matcher-probe.sh#L1-L3",
+        "career/project/packaged/fixtures/regex/SubstringValidationProbe.java#L1-L12",
+        "career/day-032/setup/02-substring-defect.sh#L1-L2",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L1-L27",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L29-L42",
+        "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java#L1-L19",
+        "career/day-032/setup/03-whole-field-correction.sh#L1-L3",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java#L1-L19",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java#L1-L30",
+        "career/day-032/setup/04-request-draft.sh#L1-L5",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L1-L38",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L40-L52",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L54-L67",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L69-L98",
+        "career/project/Makefile#L102-L103",
+        "career/day-032/setup/05-reference-tests.sh#L1-L2",
+        "career/day-032/setup/06-package-regression.sh#L1-L1",
+        "career/day-032/setup/07-artifact-launch.sh#L1-L15",
+        "career/day-032/02-practice.md#L1-L5",
+        "career/day-032/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -14204,6 +14596,160 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-031/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-032/01-contract.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-031/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java#L1-L31",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/01-contract.md#L1-L4"
+    },
+    {
+      "to": "career/day-032/setup/01-matcher-probe.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java#L1-L31"
+    },
+    {
+      "to": "career/project/packaged/fixtures/regex/SubstringValidationProbe.java#L1-L12",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/01-matcher-probe.sh#L1-L3"
+    },
+    {
+      "to": "career/day-032/setup/02-substring-defect.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/regex/SubstringValidationProbe.java#L1-L12"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L1-L27",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/02-substring-defect.sh#L1-L2"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L29-L42",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L1-L27"
+    },
+    {
+      "to": "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L29-L42"
+    },
+    {
+      "to": "career/day-032/setup/03-whole-field-correction.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/03-whole-field-correction.sh#L1-L3"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java#L1-L30",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java#L1-L19"
+    },
+    {
+      "to": "career/day-032/setup/04-request-draft.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java#L1-L30"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L1-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/04-request-draft.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L40-L52",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L1-L38"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L54-L67",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L40-L52"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L69-L98",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L54-L67"
+    },
+    {
+      "to": "career/project/Makefile#L102-L103",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L69-L98"
+    },
+    {
+      "to": "career/day-032/setup/05-reference-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L102-L103"
+    },
+    {
+      "to": "career/day-032/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/05-reference-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-032/setup/07-artifact-launch.sh#L1-L15",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-032/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/setup/07-artifact-launch.sh#L1-L15"
+    },
+    {
+      "to": "career/day-032/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-032/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -14770,7 +15316,29 @@ window.DEEPRESEARCH_DATA={
     "career/day-031/setup/06-package-regression.sh#L1-L1",
     "career/day-031/setup/07-artifact-launch.sh#L1-L14",
     "career/day-031/02-practice.md#L1-L5",
-    "career/day-031/03-handover.md#L1-L5"
+    "career/day-031/03-handover.md#L1-L5",
+    "career/day-032/01-contract.md#L1-L4",
+    "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java#L1-L31",
+    "career/day-032/setup/01-matcher-probe.sh#L1-L3",
+    "career/project/packaged/fixtures/regex/SubstringValidationProbe.java#L1-L12",
+    "career/day-032/setup/02-substring-defect.sh#L1-L2",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L1-L27",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L29-L42",
+    "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java#L1-L19",
+    "career/day-032/setup/03-whole-field-correction.sh#L1-L3",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java#L1-L19",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java#L1-L30",
+    "career/day-032/setup/04-request-draft.sh#L1-L5",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L1-L38",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L40-L52",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L54-L67",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L69-L98",
+    "career/project/Makefile#L102-L103",
+    "career/day-032/setup/05-reference-tests.sh#L1-L2",
+    "career/day-032/setup/06-package-regression.sh#L1-L1",
+    "career/day-032/setup/07-artifact-launch.sh#L1-L15",
+    "career/day-032/02-practice.md#L1-L5",
+    "career/day-032/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -15005,9 +15573,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 455,
-    "blocks": 564,
-    "steps": 564,
+    "files": 472,
+    "blocks": 586,
+    "steps": 586,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -17830,6 +18398,116 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 031 · Handover exact cost estimation and prepare structured reference validation",
       "startStep": 564,
       "id": "career/day-031/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 032 · Define the structured processing reference and draft boundary",
+      "startStep": 565,
+      "id": "career/day-032/01-contract.md#L1-L4"
+    },
+    {
+      "title": "Day 032 · Explore compiled patterns matcher operations named groups and quantifiers",
+      "startStep": 566,
+      "id": "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java#L1-L31"
+    },
+    {
+      "title": "Day 032 · Execute matcher semantics capture groups and regex literal examples",
+      "startStep": 567,
+      "id": "career/day-032/setup/01-matcher-probe.sh#L1-L3"
+    },
+    {
+      "title": "Day 032 · Construct the substring-based reference validation defect",
+      "startStep": 568,
+      "id": "career/project/packaged/fixtures/regex/SubstringValidationProbe.java#L1-L12"
+    },
+    {
+      "title": "Day 032 · Capture the invalid reference acceptance failure",
+      "startStep": 569,
+      "id": "career/day-032/setup/02-substring-defect.sh#L1-L2"
+    },
+    {
+      "title": "Day 032 · Model bounded processing reference values and canonical formatting",
+      "startStep": 570,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L1-L27"
+    },
+    {
+      "title": "Day 032 · Parse full reference shape and strict calendar fields",
+      "startStep": 571,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java#L29-L42"
+    },
+    {
+      "title": "Day 032 · Exercise whole-field validation against contaminated and valid references",
+      "startStep": 572,
+      "id": "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java#L1-L19"
+    },
+    {
+      "title": "Day 032 · Verify whole-field matching and close the substring defect",
+      "startStep": 573,
+      "id": "career/day-032/setup/03-whole-field-correction.sh#L1-L3"
+    },
+    {
+      "title": "Day 032 · Prepare a local request draft using an exact accepted survey lookup",
+      "startStep": 574,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java#L1-L19"
+    },
+    {
+      "title": "Day 032 · Integrate processing-reference drafts with manifest import",
+      "startStep": 575,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java#L1-L30"
+    },
+    {
+      "title": "Day 032 · Execute Unicode survey draft and distinct invalid request cases",
+      "startStep": 576,
+      "id": "career/day-032/setup/04-request-draft.sh#L1-L5"
+    },
+    {
+      "title": "Day 032 · Test reference shape ASCII digits and whole-field rejection",
+      "startStep": 577,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L1-L38"
+    },
+    {
+      "title": "Day 032 · Test strict calendar dates and bounded reference fields",
+      "startStep": 578,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L40-L52"
+    },
+    {
+      "title": "Day 032 · Test canonical round trips under a changed formatting locale",
+      "startStep": 579,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L54-L67"
+    },
+    {
+      "title": "Day 032 · Test exact Unicode survey association and immutable draft ownership",
+      "startStep": 580,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java#L69-L98"
+    },
+    {
+      "title": "Day 032 · Register processing reference assertions in the package test gate",
+      "startStep": 581,
+      "id": "career/project/Makefile#L102-L103"
+    },
+    {
+      "title": "Day 032 · Execute focused reference and draft regression assertions",
+      "startStep": 582,
+      "id": "career/day-032/setup/05-reference-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 032 · Run the complete regression suite and regenerate the production archive",
+      "startStep": 583,
+      "id": "career/day-032/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 032 · Verify fourteen archive entry points and exact production class membership",
+      "startStep": 584,
+      "id": "career/day-032/setup/07-artifact-launch.sh#L1-L15"
+    },
+    {
+      "title": "Day 032 · Practice matcher operations reference contracts and draft ownership independently",
+      "startStep": 585,
+      "id": "career/day-032/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 032 · Handover structured references and prepare unbounded integer totals",
+      "startStep": 586,
+      "id": "career/day-032/03-handover.md#L1-L5"
     }
   ]
 };

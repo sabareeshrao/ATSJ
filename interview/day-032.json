@@ -1,0 +1,68 @@
+[
+  {
+    "id": 2161,
+    "code": "Q2161",
+    "question": "What are Pattern and Matcher in Java regular expressions?",
+    "answer": "Pattern is the compiled immutable representation of a regular expression; compile once when a fixed pattern is used repeatedly. Matcher holds the input and mutable matching state. Create a new matcher per input or matching operation, rather than sharing a Matcher across threads. For example, Pattern.compile(\"PR-[0-9]{8}-[0-9]{6}\").matcher(text).matches() checks a full reference shape.",
+    "day": 32,
+    "step": 567,
+    "action": "D032-A03",
+    "status": "introduced",
+    "evidence": "career/day-032/setup/01-matcher-probe.sh"
+  },
+  {
+    "id": 2162,
+    "code": "Q2162",
+    "question": "What is the difference between matches(), find(), and lookingAt() in Matcher?",
+    "answer": "matches() requires the entire matcher region to satisfy the pattern. find() searches for the next matching substring and advances its search position; lookingAt() requires a match at the beginning of the region but permits unmatched trailing text. The probe returns false/true/false for a log-prefixed reference and false/true/true for a reference followed by discarded text. Use matches() for the complete processing-reference field; use find() for deliberate extraction from a log.",
+    "day": 32,
+    "step": 567,
+    "action": "D032-A03",
+    "status": "introduced",
+    "evidence": "career/day-032/setup/01-matcher-probe.sh"
+  },
+  {
+    "id": 2163,
+    "code": "Q2163",
+    "question": "How do regex capturing groups work in Java?",
+    "answer": "Parentheses create a capturing group; group(0) is the complete match and group(1), group(2), etc. refer to numbered groups. A named group such as (?<date>[0-9]{8}) is available with group(\"date\"). Read groups only after a successful matches(), find(), or lookingAt(); an unmatched optional group may return null. The fixture extracts date 20261216 and sequence 000042 from a matched reference; the production parser then validates the date and sequence.",
+    "day": 32,
+    "step": 567,
+    "action": "D032-A03",
+    "status": "introduced",
+    "evidence": "career/day-032/setup/01-matcher-probe.sh"
+  },
+  {
+    "id": 2164,
+    "code": "Q2164",
+    "question": "What are greedy, reluctant, and possessive quantifiers in Java regex?",
+    "answer": "Greedy quantifiers (such as *) consume as much as possible while still permitting the remainder to match; reluctant variants (*?) start with as little as possible and expand if necessary; possessive variants (*+) consume maximally without backtracking. In IMG-A;IMG-B;, the probe shows IMG-.*; matching both tokens, IMG-.*?; matching the first, and IMG-.*+; failing because it consumes the final delimiter and refuses to backtrack. Choose a fixed-width or bounded pattern for a known reference shape rather than a broad wildcard.",
+    "day": 32,
+    "step": 567,
+    "action": "D032-A03",
+    "status": "introduced",
+    "evidence": "career/day-032/setup/01-matcher-probe.sh"
+  },
+  {
+    "id": 2167,
+    "code": "Q2167",
+    "question": "What is Formatter, and how is it related to String.format()?",
+    "answer": "java.util.Formatter interprets format specifiers to produce formatted text and can write to an Appendable. String.format is a convenience method that uses the same formatting syntax and returns a String. In this implementation String.format(Locale.ROOT, \"%06d\", sequence) formats the integer 42 as 000042 using a minimum width of six and zero padding. Width is not an upper bound, so the record separately validates 1–999999.",
+    "day": 32,
+    "step": 579,
+    "action": "D032-A15",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java"
+  },
+  {
+    "id": 2168,
+    "code": "Q2168",
+    "question": "What is Locale in Java, and why does locale-sensitive formatting matter?",
+    "answer": "Locale describes language and regional conventions used by locale-aware APIs, including number formatting and case conversion. The test changes the default FORMAT locale to ar-EG; default String.format produces Arabic-Indic digits. The canonical protocol field uses explicit Locale.ROOT to keep ASCII digits regardless of the ambient formatting locale. Human-readable localized displays may intentionally use a user locale, but machine identifiers should have an explicit stable format.",
+    "day": 32,
+    "step": 579,
+    "action": "D032-A15",
+    "status": "introduced",
+    "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java"
+  }
+]

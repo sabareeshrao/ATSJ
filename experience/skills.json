@@ -660,6 +660,11 @@
           "day": 31,
           "step": 560,
           "path": "career/day-031/VERIFICATION.md"
+        },
+        {
+          "day": 32,
+          "step": 582,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     },
@@ -838,6 +843,11 @@
           "day": 31,
           "step": 552,
           "path": "career/day-031/VERIFICATION.md"
+        },
+        {
+          "day": 32,
+          "step": 573,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     },
@@ -1366,6 +1376,11 @@
           "day": 31,
           "step": 561,
           "path": "career/day-031/VERIFICATION.md"
+        },
+        {
+          "day": 32,
+          "step": 583,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     },
@@ -1506,6 +1521,11 @@
           "day": 31,
           "step": 562,
           "path": "career/day-031/VERIFICATION.md"
+        },
+        {
+          "day": 32,
+          "step": 584,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     },
@@ -2121,6 +2141,11 @@
           "day": 30,
           "step": 538,
           "path": "career/day-030/VERIFICATION.md"
+        },
+        {
+          "day": 32,
+          "step": 582,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     },
@@ -2246,6 +2271,11 @@
           "day": 30,
           "step": 538,
           "path": "career/day-030/VERIFICATION.md"
+        },
+        {
+          "day": 32,
+          "step": 582,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     },
@@ -2326,6 +2356,36 @@
           "day": 31,
           "step": 560,
           "path": "career/day-031/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0126",
+      "day": 32,
+      "category": "Core Java",
+      "name": "Use compiled regular expressions with matching modes, groups and quantifiers",
+      "step": 566,
+      "proof": "Distinguish matches, find and lookingAt; capture named groups; compare greedy, reluctant and possessive behavior and literal escaping.",
+      "evidence": [
+        {
+          "day": 32,
+          "step": 567,
+          "path": "career/day-032/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0127",
+      "day": 32,
+      "category": "Development",
+      "name": "Validate and canonically format structured processing references",
+      "step": 570,
+      "proof": "Enforce an ASCII whole-field shape, real calendar date and bounded sequence, with stable locale-independent formatting and draft compatibility.",
+      "evidence": [
+        {
+          "day": 32,
+          "step": 582,
+          "path": "career/day-032/VERIFICATION.md"
         }
       ]
     }
@@ -2819,6 +2879,25 @@
         "Outlook"
       ],
       "task": "Reproduce a rounding error, compare decimal representations and independently verify a survey estimate."
+    },
+    {
+      "day": 32,
+      "achievement": "Regex match semantics, named groups, validated reference format, locale-independent canonical round trips and immutable local processing drafts.",
+      "next": "BigInteger and exact aggregate survey counts",
+      "reference": "50 new assertions, 793 total; substring validation defect corrected; 75 production classes and fourteen JAR launches",
+      "tech": [
+        "Java",
+        "Pattern",
+        "Matcher",
+        "LocalDate",
+        "Locale",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Compare matcher modes, validate structured references and independently verify local draft ownership and unchanged registry."
     }
   ],
   "technologies": [

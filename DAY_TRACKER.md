@@ -33,10 +33,11 @@
 | 029 | Published | Java date/time types and Clock-based review timestamps | 21 | 500–520 | 6 | Not assessed |
 | 030 | Published | Duration, Period and half-open review time windows | 22 | 521–542 | 1 | Not assessed |
 | 031 | Published | BigDecimal and exact decimal survey cost estimates | 22 | 543–564 | 6 | Not assessed |
-| 032 | Planned | Regular expressions and structured processing-reference validation | — | — | — | Not started |
-| 033–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 032 | Published | Regular expressions and structured processing-reference validation | 22 | 565–586 | 6 | Not assessed |
+| 033 | Planned | BigInteger and exact aggregate survey counts | — | — | — | Not started |
+| 034–750 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 750 working days, adjustable according to coverage. Published days: 31. Original questions: 2308. Introduced: 256. Unmapped: 2052. Learner-verified: 0.
+Curriculum target: 750 working days, adjustable according to coverage. Published days: 32. Original questions: 2308. Introduced: 262. Unmapped: 2046. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -75,6 +76,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 029 | 5 | 2 | 1 | 8 |
 | 030 | 5 | 2 | 1 | 8 |
 | 031 | 5 | 2 | 1 | 8 |
+| 032 | 5 | 2 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -86,7 +88,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 564 substantive actions / 564 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 586 substantive actions / 586 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -139,3 +141,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 030](career/day-030/README.md) · [Actual execution evidence](career/day-030/VERIFICATION.md).
 
 [Day 031](career/day-031/README.md) · [Actual execution evidence](career/day-031/VERIFICATION.md).
+
+[Day 032](career/day-032/README.md) · [Actual execution evidence](career/day-032/VERIFICATION.md).

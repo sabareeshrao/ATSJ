@@ -564,7 +564,29 @@ window.TRANSCRIPT_MENTOR_TE={
     "D031-A19": "The package gate passes 743 assertions plus the parser probe before creating the production-only JAR.",
     "D031-A20": "Launch the prior demos and the new cost-estimate CLI from the JAR. The archive contains exactly 72 production classes, with no tests or fixture payload.",
     "D031-A21": "Predict decimal comparisons and midpoint rounding, then build a different estimate and verify it using independent calculations.",
-    "D031-A22": "Cost estimation now preserves exact components and rounds a combined USD estimate once. Next, apply regular expressions to structured processing references without changing survey ID contracts."
+    "D031-A22": "Cost estimation now preserves exact components and rounds a combined USD estimate once. Next, apply regular expressions to structured processing references without changing survey ID contracts.",
+    "D032-A01": "Introduce a separate PR-YYYYMMDD-NNNNNN field with an actual date and nonzero sequence. Existing survey IDs remain unchanged, and a draft does not schedule a job.",
+    "D032-A02": "Use fresh matchers to compare full-field, prefix and substring matching. Capture date and sequence, then observe how greedy, reluctant and possessive quantifiers change a log match.",
+    "D032-A03": "A prefixed value is found but not fully matched; a suffixed value passes lookingAt but not matches. Greedy spans both log tokens, reluctant stops at the first, and possessive cannot backtrack for the delimiter.",
+    "D032-A04": "The draft validator uses find(), so it accepts a reference buried inside other text. The assertion detects this as an invalid whole-field acceptance.",
+    "D032-A05": "The contaminated input is accepted by find(), and the isolated assertion exits 1. A processing reference requires full-field validation.",
+    "D032-A06": "The record enforces a real LocalDate with a four-digit positive year and a sequence between 1 and 999999. Locale.ROOT keeps the six-digit formatted sequence stable.",
+    "D032-A07": "Reuse a compiled Pattern but create a local Matcher, requiring matches() before extracting the named groups. Strict LocalDate parsing rejects impossible calendar dates; construction checks the sequence range.",
+    "D032-A08": "Call the actual parser with the previously accepted contaminated input, then verify the canonical valid reference and captured date and sequence.",
+    "D032-A09": "The corrected parser rejects contamination with INVALID_REFERENCE_SHAPE, accepts the clean reference and extracts sequence 42. The probe exits 0.",
+    "D032-A10": "Parse the new field separately, look up the unchanged exact survey ID and store an immutable review projection. No mutation or job reservation occurs.",
+    "D032-A11": "The CLI imports the manifest, prepares a draft, and prints reference and survey metadata. Rejected requests get an explicit reason and exit code 2 without changing the registry.",
+    "D032-A12": "The Unicode survey ID is accepted with its exact metadata; contaminated reference, impossible date and missing survey are rejected with distinct errors. All four invocations preserve the registry.",
+    "D032-A13": "Test named group values and leading-zero round trip, then reject empty, whitespace, embedded, suffixed, case-variant and non-ASCII-digit inputs.",
+    "D032-A14": "Verify leap day and year/sequence boundaries; reject impossible calendar dates, year zero, out-of-range construction and missing date.",
+    "D032-A15": "Prove numeric formatting changes with an Arabic locale while Locale.ROOT preserves the canonical ASCII reference. Restore the prior formatting locale after the check.",
+    "D032-A16": "Check unknown and invalid IDs, reject malformed references without mutation, and prove an existing draft retains its prior review metadata after an explicit later update.",
+    "D032-A17": "Add the new reference regression entry point without changing prior tests or artifact targets.",
+    "D032-A18": "All 50 focused assertions pass, including full shape, calendar semantics, locale-independent formatting and exact survey association.",
+    "D032-A19": "The clean package gate passes 793 assertions plus the parser probe before creating the executable JAR.",
+    "D032-A20": "Run all earlier archive entry points and the new draft CLI. The production archive contains exactly 75 classes, with no tests or fixture payload.",
+    "D032-A21": "Predict the search results, exercise fixed-width syntax and date boundaries, and verify independent immutable drafts with another accepted survey.",
+    "D032-A22": "Full-field validation and immutable local drafts are verified. Next, use BigInteger for exact aggregate counts beyond primitive range."
   },
   "files": {},
   "briefEnglishDays": [
@@ -574,6 +596,7 @@ window.TRANSCRIPT_MENTOR_TE={
     28,
     29,
     30,
-    31
+    31,
+    32
   ]
 };

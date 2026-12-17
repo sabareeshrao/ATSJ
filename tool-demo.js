@@ -17168,6 +17168,683 @@ window.ATSJ_DEMO={
     "day": 31,
     "screen": "Workspace / 03-handover.md",
     "questions": []
+  },
+  "D032-A01": {
+    "time": "09:00",
+    "app": "Workspace",
+    "domain": "Reference design",
+    "path": "career/day-032/01-contract.md",
+    "title": "Define the structured processing reference and draft boundary",
+    "body": "# ATSJ-032 — Structured processing references\nDefine a new processing-reference field, separate from the existing survey ID: PR-YYYYMMDD-NNNNNN. The date is a real ISO calendar date, year 0001–9999, and the six ASCII sequence digits represent 1–999999 inclusive. No whitespace, case folding, Unicode digits, extra prefix or suffix, or trimming is permitted. The date is a supplied reference date, not the current time. Use a compiled fixed-width regex and full Matcher.matches() validation, named capture groups, strict LocalDate parsing and locale-independent canonical formatting.\n\nA local request draft associates one validated reference with an immutable review projection of a currently accepted survey ID. Lookup retains existing exact case-sensitive and Unicode rules; reference validation must not change survey IDs or the manifest parser. Invalid reference or unknown survey fails without altering the registry. No uniqueness reservation, queue, job state, cloud processing, or persistence is introduced. A syntactically valid reference is not evidence of a scheduled job.",
+    "te": "Introduce a separate PR-YYYYMMDD-NNNNNN field with an actual date and nonzero sequence. Existing survey IDs remain unchanged, and a draft does not schedule a job.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 565,
+    "day": 32,
+    "screen": "Workspace / 01-contract.md",
+    "questions": []
+  },
+  "D032-A02": {
+    "time": "09:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Regex diagnostics",
+    "path": "career/project/packaged/fixtures/regex/MatcherBasicsProbe.java",
+    "title": "Explore compiled patterns matcher operations named groups and quantifiers",
+    "body": "import java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\npublic class MatcherBasicsProbe {\n    public static void main(String[] args) {\n        Pattern pattern = Pattern.compile(\"PR-(?<date>[0-9]{8})-(?<sequence>[0-9]{6})\");\n        String valid = \"PR-20261216-000042\";\n        String prefixed = \"LOG: \" + valid;\n        String suffixed = valid + \" discarded\";\n        System.out.println(\"Valid matches=\" + pattern.matcher(valid).matches());\n        System.out.println(\"Prefix matches=\" + pattern.matcher(prefixed).matches()\n                + \" find=\" + pattern.matcher(prefixed).find()\n                + \" lookingAt=\" + pattern.matcher(prefixed).lookingAt());\n        System.out.println(\"Suffix matches=\" + pattern.matcher(suffixed).matches()\n                + \" find=\" + pattern.matcher(suffixed).find()\n                + \" lookingAt=\" + pattern.matcher(suffixed).lookingAt());\n        Matcher matcher = pattern.matcher(prefixed);\n        if (matcher.find()) {\n            System.out.println(\"Match=\" + matcher.group(0) + \" start=\" + matcher.start());\n            System.out.println(\"Date=\" + matcher.group(\"date\") + \" sequence=\" + matcher.group(\"sequence\"));\n        }\n        String log = \"IMG-A;IMG-B;\";\n        for (String regex : new String[]{\"IMG-.*;\", \"IMG-.*?;\", \"IMG-.*+;\"}) {\n            Matcher token = Pattern.compile(regex).matcher(log);\n            System.out.println(regex + \" -> \" + (token.find() ? token.group() : \"no match\"));\n        }\n        System.out.println(\"Dot wildcard=\" + Pattern.compile(\"tile.tif\").matcher(\"tileXtif\").matches());\n        System.out.println(\"Escaped dot=\" + Pattern.compile(\"tile\\\\.tif\").matcher(\"tileXtif\").matches());\n        System.out.println(\"Quoted literal=\" + Pattern.compile(Pattern.quote(\"tile.tif\")).matcher(\"tile.tif\").matches());\n    }\n}",
+    "te": "Use fresh matchers to compare full-field, prefix and substring matching. Capture date and sequence, then observe how greedy, reluctant and possessive quantifiers change a log match.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 566,
+    "day": 32,
+    "screen": "IntelliJ IDEA / MatcherBasicsProbe.java",
+    "questions": []
+  },
+  "D032-A03": {
+    "time": "09:40",
+    "app": "Bash",
+    "domain": "Regex diagnostics",
+    "path": "career/day-032/setup/01-matcher-probe.sh",
+    "title": "Execute matcher semantics capture groups and regex literal examples",
+    "body": "mkdir -p build/regex-probes\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/regex-probes packaged/fixtures/regex/MatcherBasicsProbe.java\njava -cp build/regex-probes MatcherBasicsProbe",
+    "te": "A prefixed value is found but not fully matched; a suffixed value passes lookingAt but not matches. Greedy spans both log tokens, reluctant stops at the first, and possessive cannot backtrack for the delimiter.",
+    "qs": [
+      [
+        2161,
+        "Pattern is the compiled immutable representation of a regular expression; compile once when a fixed pattern is used repeatedly. Matcher holds the input and mutable matching state. Create a new matcher per input or matching operation, rather than sharing a Matcher across threads. For example, Pattern.compile(\"PR-[0-9]{8}-[0-9]{6}\").matcher(text).matches() checks a full reference shape."
+      ],
+      [
+        2162,
+        "matches() requires the entire matcher region to satisfy the pattern. find() searches for the next matching substring and advances its search position; lookingAt() requires a match at the beginning of the region but permits unmatched trailing text. The probe returns false/true/false for a log-prefixed reference and false/true/true for a reference followed by discarded text. Use matches() for the complete processing-reference field; use find() for deliberate extraction from a log."
+      ],
+      [
+        2163,
+        "Parentheses create a capturing group; group(0) is the complete match and group(1), group(2), etc. refer to numbered groups. A named group such as (?<date>[0-9]{8}) is available with group(\"date\"). Read groups only after a successful matches(), find(), or lookingAt(); an unmatched optional group may return null. The fixture extracts date 20261216 and sequence 000042 from a matched reference; the production parser then validates the date and sequence."
+      ],
+      [
+        2164,
+        "Greedy quantifiers (such as *) consume as much as possible while still permitting the remainder to match; reluctant variants (*?) start with as little as possible and expand if necessary; possessive variants (*+) consume maximally without backtracking. In IMG-A;IMG-B;, the probe shows IMG-.*; matching both tokens, IMG-.*?; matching the first, and IMG-.*+; failing because it consumes the final delimiter and refuses to backtrack. Choose a fixed-width or bounded pattern for a known reference shape rather than a broad wildcard."
+      ]
+    ],
+    "result": "[Verified reference]\nmkdir -p build/regex-probes\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/regex-probes packaged/fixtures/regex/MatcherBasicsProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/regex-probes MatcherBasicsProbe\nValid matches=true\nPrefix matches=false find=true lookingAt=false\nSuffix matches=false find=true lookingAt=true\nMatch=PR-20261216-000042 start=5\nDate=20261216 sequence=000042\nIMG-.*; -> IMG-A;IMG-B;\nIMG-.*?; -> IMG-A;\nIMG-.*+; -> no match\nDot wildcard=true\nEscaped dot=false\nQuoted literal=true\nExit code: 0",
+    "verified": true,
+    "step": 567,
+    "day": 32,
+    "screen": "Bash / 01-matcher-probe.sh",
+    "questions": [
+      {
+        "id": 2161,
+        "code": "Q2161",
+        "question": "What are Pattern and Matcher in Java regular expressions?",
+        "answer": "Pattern is the compiled immutable representation of a regular expression; compile once when a fixed pattern is used repeatedly. Matcher holds the input and mutable matching state. Create a new matcher per input or matching operation, rather than sharing a Matcher across threads. For example, Pattern.compile(\"PR-[0-9]{8}-[0-9]{6}\").matcher(text).matches() checks a full reference shape.",
+        "day": 32,
+        "step": 567,
+        "action": "D032-A03",
+        "status": "introduced",
+        "evidence": "career/day-032/setup/01-matcher-probe.sh"
+      },
+      {
+        "id": 2162,
+        "code": "Q2162",
+        "question": "What is the difference between matches(), find(), and lookingAt() in Matcher?",
+        "answer": "matches() requires the entire matcher region to satisfy the pattern. find() searches for the next matching substring and advances its search position; lookingAt() requires a match at the beginning of the region but permits unmatched trailing text. The probe returns false/true/false for a log-prefixed reference and false/true/true for a reference followed by discarded text. Use matches() for the complete processing-reference field; use find() for deliberate extraction from a log.",
+        "day": 32,
+        "step": 567,
+        "action": "D032-A03",
+        "status": "introduced",
+        "evidence": "career/day-032/setup/01-matcher-probe.sh"
+      },
+      {
+        "id": 2163,
+        "code": "Q2163",
+        "question": "How do regex capturing groups work in Java?",
+        "answer": "Parentheses create a capturing group; group(0) is the complete match and group(1), group(2), etc. refer to numbered groups. A named group such as (?<date>[0-9]{8}) is available with group(\"date\"). Read groups only after a successful matches(), find(), or lookingAt(); an unmatched optional group may return null. The fixture extracts date 20261216 and sequence 000042 from a matched reference; the production parser then validates the date and sequence.",
+        "day": 32,
+        "step": 567,
+        "action": "D032-A03",
+        "status": "introduced",
+        "evidence": "career/day-032/setup/01-matcher-probe.sh"
+      },
+      {
+        "id": 2164,
+        "code": "Q2164",
+        "question": "What are greedy, reluctant, and possessive quantifiers in Java regex?",
+        "answer": "Greedy quantifiers (such as *) consume as much as possible while still permitting the remainder to match; reluctant variants (*?) start with as little as possible and expand if necessary; possessive variants (*+) consume maximally without backtracking. In IMG-A;IMG-B;, the probe shows IMG-.*; matching both tokens, IMG-.*?; matching the first, and IMG-.*+; failing because it consumes the final delimiter and refuses to backtrack. Choose a fixed-width or bounded pattern for a known reference shape rather than a broad wildcard.",
+        "day": 32,
+        "step": 567,
+        "action": "D032-A03",
+        "status": "introduced",
+        "evidence": "career/day-032/setup/01-matcher-probe.sh"
+      }
+    ],
+    "responses": [
+      {
+        "command": "mkdir -p build/regex-probes",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/regex-probes packaged/fixtures/regex/MatcherBasicsProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/regex-probes MatcherBasicsProbe",
+        "output": "Valid matches=true\nPrefix matches=false find=true lookingAt=false\nSuffix matches=false find=true lookingAt=true\nMatch=PR-20261216-000042 start=5\nDate=20261216 sequence=000042\nIMG-.*; -> IMG-A;IMG-B;\nIMG-.*?; -> IMG-A;\nIMG-.*+; -> no match\nDot wildcard=true\nEscaped dot=false\nQuoted literal=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A04": {
+    "time": "10:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Regex diagnostics",
+    "path": "career/project/packaged/fixtures/regex/SubstringValidationProbe.java",
+    "title": "Construct the substring-based reference validation defect",
+    "body": "import java.util.regex.Pattern;\n\npublic class SubstringValidationProbe {\n    private static final Pattern REF = Pattern.compile(\"PR-[0-9]{8}-[0-9]{6}\");\n    public static void main(String[] args) {\n        String invalid = \"LOG: PR-20261216-000042 trailing\";\n        boolean accepted = REF.matcher(invalid).find();\n        System.out.println(\"Raw input=\" + invalid);\n        System.out.println(\"Substring validator accepted=\" + accepted);\n        if (accepted) throw new AssertionError(\"Substring matching accepted invalid processing reference\");\n    }\n}",
+    "te": "The draft validator uses find(), so it accepts a reference buried inside other text. The assertion detects this as an invalid whole-field acceptance.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 568,
+    "day": 32,
+    "screen": "IntelliJ IDEA / SubstringValidationProbe.java",
+    "questions": []
+  },
+  "D032-A05": {
+    "time": "10:20",
+    "app": "Bash",
+    "domain": "Regex diagnostics",
+    "path": "career/day-032/setup/02-substring-defect.sh",
+    "title": "Capture the invalid reference acceptance failure",
+    "body": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/regex-probes packaged/fixtures/regex/SubstringValidationProbe.java\njava -cp build/regex-probes SubstringValidationProbe",
+    "te": "The contaminated input is accepted by find(), and the isolated assertion exits 1. A processing reference requires full-field validation.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -d build/regex-probes packaged/fixtures/regex/SubstringValidationProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/regex-probes SubstringValidationProbe\nRaw input=LOG: PR-20261216-000042 trailing\nSubstring validator accepted=true\nException in thread \"main\" java.lang.AssertionError: Substring matching accepted invalid processing reference\n\tat SubstringValidationProbe.main(SubstringValidationProbe.java:10)\nExit code: 1",
+    "verified": true,
+    "step": 569,
+    "day": 32,
+    "screen": "Bash / 02-substring-defect.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -d build/regex-probes packaged/fixtures/regex/SubstringValidationProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/regex-probes SubstringValidationProbe",
+        "output": "Raw input=LOG: PR-20261216-000042 trailing\nSubstring validator accepted=true\nException in thread \"main\" java.lang.AssertionError: Substring matching accepted invalid processing reference\n\tat SubstringValidationProbe.main(SubstringValidationProbe.java:10)",
+        "exit": 1,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A06": {
+    "time": "10:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java",
+    "title": "Model bounded processing reference values and canonical formatting",
+    "body": "package com.atsj.survey.service;\n\nimport java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\nimport java.time.format.DateTimeParseException;\nimport java.util.Locale;\nimport java.util.Objects;\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\npublic record ProcessingReference(LocalDate date, int sequence) {\n    private static final Pattern SHAPE = Pattern.compile(\"PR-(?<date>[0-9]{8})-(?<sequence>[0-9]{6})\");\n    private static final DateTimeFormatter DATE = DateTimeFormatter.BASIC_ISO_DATE;\n\n    public ProcessingReference {\n        Objects.requireNonNull(date, \"MISSING_REFERENCE_DATE\");\n        if (date.getYear() < 1 || date.getYear() > 9999) {\n            throw new IllegalArgumentException(\"REFERENCE_YEAR_OUT_OF_RANGE\");\n        }\n        if (sequence < 1 || sequence > 999999) {\n            throw new IllegalArgumentException(\"REFERENCE_SEQUENCE_OUT_OF_RANGE\");\n        }\n    }\n\n    public String canonical() {\n        return \"PR-\" + date.format(DATE) + \"-\" + String.format(Locale.ROOT, \"%06d\", sequence);\n    }",
+    "te": "The record enforces a real LocalDate with a four-digit positive year and a sequence between 1 and 999999. Locale.ROOT keeps the six-digit formatted sequence stable.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 570,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReference.java",
+    "questions": []
+  },
+  "D032-A07": {
+    "time": "11:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference implementation",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java",
+    "title": "Parse full reference shape and strict calendar fields",
+    "body": "    public static ProcessingReference parse(String text) {\n        if (text == null) throw new IllegalArgumentException(\"MISSING_PROCESSING_REFERENCE\");\n        Matcher matcher = SHAPE.matcher(text);\n        if (!matcher.matches()) throw new IllegalArgumentException(\"INVALID_REFERENCE_SHAPE\");\n        LocalDate date;\n        try {\n            date = LocalDate.parse(matcher.group(\"date\"), DATE);\n        } catch (DateTimeParseException e) {\n            throw new IllegalArgumentException(\"INVALID_REFERENCE_DATE\", e);\n        }\n        int sequence = Integer.parseInt(matcher.group(\"sequence\"));\n        return new ProcessingReference(date, sequence);\n    }\n}",
+    "te": "Reuse a compiled Pattern but create a local Matcher, requiring matches() before extracting the named groups. Strict LocalDate parsing rejects impossible calendar dates; construction checks the sequence range.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 571,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReference.java",
+    "questions": []
+  },
+  "D032-A08": {
+    "time": "11:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Regex diagnostics",
+    "path": "career/project/packaged/fixtures/regex/FullReferenceValidationProbe.java",
+    "title": "Exercise whole-field validation against contaminated and valid references",
+    "body": "import com.atsj.survey.service.ProcessingReference;\n\npublic class FullReferenceValidationProbe {\n    public static void main(String[] args) {\n        String invalid = \"LOG: PR-20261216-000042 trailing\";\n        try {\n            ProcessingReference.parse(invalid);\n            throw new AssertionError(\"Invalid reference was accepted\");\n        } catch (IllegalArgumentException e) {\n            if (!\"INVALID_REFERENCE_SHAPE\".equals(e.getMessage())) throw e;\n            System.out.println(\"Rejected contaminated input: \" + e.getMessage());\n        }\n        ProcessingReference reference = ProcessingReference.parse(\"PR-20261216-000042\");\n        if (!reference.canonical().equals(\"PR-20261216-000042\")) throw new AssertionError(\"Wrong canonical reference\");\n        System.out.println(\"Accepted=\" + reference.canonical());\n        System.out.println(\"Date=\" + reference.date() + \" sequence=\" + reference.sequence());\n        System.out.println(\"PASS Whole-field validation\");\n    }\n}",
+    "te": "Call the actual parser with the previously accepted contaminated input, then verify the canonical valid reference and captured date and sequence.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 572,
+    "day": 32,
+    "screen": "IntelliJ IDEA / FullReferenceValidationProbe.java",
+    "questions": []
+  },
+  "D032-A09": {
+    "time": "11:40",
+    "app": "Bash",
+    "domain": "Regex diagnostics",
+    "path": "career/day-032/setup/03-whole-field-correction.sh",
+    "title": "Verify whole-field matching and close the substring defect",
+    "body": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/regex-probes packaged/fixtures/regex/FullReferenceValidationProbe.java\njava -cp build/packaged/main:build/regex-probes FullReferenceValidationProbe",
+    "te": "The corrected parser rejects contamination with INVALID_REFERENCE_SHAPE, accepts the clean reference and extracts sequence 42. The probe exits 0.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/regex-probes packaged/fixtures/regex/FullReferenceValidationProbe.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/regex-probes FullReferenceValidationProbe\nRejected contaminated input: INVALID_REFERENCE_SHAPE\nAccepted=PR-20261216-000042\nDate=2026-12-16 sequence=42\nPASS Whole-field validation\nExit code: 0",
+    "verified": true,
+    "step": 573,
+    "day": 32,
+    "screen": "Bash / 03-whole-field-correction.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ProcessingReference.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/regex-probes packaged/fixtures/regex/FullReferenceValidationProbe.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/regex-probes FullReferenceValidationProbe",
+        "output": "Rejected contaminated input: INVALID_REFERENCE_SHAPE\nAccepted=PR-20261216-000042\nDate=2026-12-16 sequence=42\nPASS Whole-field validation",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A10": {
+    "time": "13:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java",
+    "title": "Prepare a local request draft using an exact accepted survey lookup",
+    "body": "package com.atsj.survey.service;\n\nimport java.util.Objects;\nimport com.atsj.survey.domain.AcceptedSurvey;\n\npublic record ProcessingRequestDraft(ProcessingReference reference, SurveyReviewValue survey) {\n    public ProcessingRequestDraft {\n        Objects.requireNonNull(reference, \"MISSING_DRAFT_REFERENCE\");\n        Objects.requireNonNull(survey, \"MISSING_DRAFT_SURVEY\");\n    }\n\n    public static ProcessingRequestDraft prepare(SurveyStore store, String surveyId, String rawReference) {\n        Objects.requireNonNull(store, \"MISSING_SURVEY_STORE\");\n        ProcessingReference reference = ProcessingReference.parse(rawReference);\n        AcceptedSurvey accepted = store.find(surveyId);\n        if (accepted == null) throw new IllegalArgumentException(\"UNKNOWN_SURVEY_ID\");\n        return new ProcessingRequestDraft(reference, SurveyReviewValue.from(accepted));\n    }\n}",
+    "te": "Parse the new field separately, look up the unchanged exact survey ID and store an immutable review projection. No mutation or job reservation occurs.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 574,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingRequestDraft.java",
+    "questions": []
+  },
+  "D032-A11": {
+    "time": "13:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference integration",
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java",
+    "title": "Integrate processing-reference drafts with manifest import",
+    "body": "package com.atsj.survey.cli;\n\nimport java.io.IOException;\nimport java.nio.file.Path;\nimport com.atsj.survey.error.SurveyInputException;\nimport com.atsj.survey.service.ManifestImporter;\nimport com.atsj.survey.service.ProcessingRequestDraft;\nimport com.atsj.survey.service.SurveyRegistry;\n\npublic final class ProcessingReferenceDemo {\n    public static void main(String[] args) throws IOException, SurveyInputException {\n        if (args.length != 3) throw new IllegalArgumentException(\"Provide manifest, survey ID, processing reference\");\n        SurveyRegistry registry = new SurveyRegistry();\n        new ManifestImporter(registry).importFile(Path.of(args[0]));\n        var before = registry.snapshot();\n        int status = 0;\n        try {\n            ProcessingRequestDraft draft = ProcessingRequestDraft.prepare(registry, args[1], args[2]);\n            System.out.println(\"Draft reference=\" + draft.reference().canonical());\n            System.out.println(\"Reference date=\" + draft.reference().date() + \" sequence=\" + draft.reference().sequence());\n            System.out.println(\"Survey=\" + draft.survey().id() + \" images=\" + draft.survey().images() + \" bytes=\" + draft.survey().bytes());\n            System.out.println(\"Draft only; no job scheduled\");\n        } catch (IllegalArgumentException e) {\n            System.err.println(\"Rejected: \" + e.getMessage());\n            status = 2;\n        }\n        System.out.println(\"Registry unchanged=\" + before.equals(registry.snapshot()) + \" size=\" + registry.size());\n        if (status != 0) System.exit(status);\n    }\n}",
+    "te": "The CLI imports the manifest, prepares a draft, and prints reference and survey metadata. Rejected requests get an explicit reason and exit code 2 without changing the registry.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 575,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReferenceDemo.java",
+    "questions": []
+  },
+  "D032-A12": {
+    "time": "13:40",
+    "app": "Bash",
+    "domain": "Reference verification",
+    "path": "career/day-032/setup/04-request-draft.sh",
+    "title": "Execute Unicode survey draft and distinct invalid request cases",
+    "body": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-1601 \"LOG: PR-20261216-000042 trailing\"\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-1601 PR-20230229-000042\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-BAD PR-20261216-000042",
+    "te": "The Unicode survey ID is accepted with its exact metadata; contaminated reference, impossible date and missing survey are rejected with distinct errors. All four invocations preserve the registry.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042\nDraft reference=PR-20261216-000042\nReference date=2026-12-16 sequence=42\nSurvey=SUR-తెలుగు images=4 bytes=40\nDraft only; no job scheduled\nRegistry unchanged=true size=4\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-1601 \"LOG: PR-20261216-000042 trailing\"\nRejected: INVALID_REFERENCE_SHAPE\nRegistry unchanged=true size=4\nExit code: 2\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-1601 PR-20230229-000042\nRejected: INVALID_REFERENCE_DATE\nRegistry unchanged=true size=4\nExit code: 2\n\n[Verified reference]\njava -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-BAD PR-20261216-000042\nRejected: UNKNOWN_SURVEY_ID\nRegistry unchanged=true size=4\nExit code: 2",
+    "verified": true,
+    "step": 576,
+    "day": 32,
+    "screen": "Bash / 04-request-draft.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/main packaged/src/main/java/com/atsj/survey/service/ProcessingRequestDraft.java packaged/src/main/java/com/atsj/survey/cli/ProcessingReferenceDemo.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042",
+        "output": "Draft reference=PR-20261216-000042\nReference date=2026-12-16 sequence=42\nSurvey=SUR-తెలుగు images=4 bytes=40\nDraft only; no job scheduled\nRegistry unchanged=true size=4",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-1601 \"LOG: PR-20261216-000042 trailing\"",
+        "output": "Rejected: INVALID_REFERENCE_SHAPE\nRegistry unchanged=true size=4",
+        "exit": 2,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-1601 PR-20230229-000042",
+        "output": "Rejected: INVALID_REFERENCE_DATE\nRegistry unchanged=true size=4",
+        "exit": 2,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-BAD PR-20261216-000042",
+        "output": "Rejected: UNKNOWN_SURVEY_ID\nRegistry unchanged=true size=4",
+        "exit": 2,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A13": {
+    "time": "14:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "title": "Test reference shape ASCII digits and whole-field rejection",
+    "body": "package com.atsj.survey.service;\n\nimport java.nio.file.Path;\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.Locale;\nimport com.atsj.survey.domain.AcceptedSurvey;\nimport com.atsj.survey.domain.SurveyRecord;\n\npublic final class ProcessingReferenceTest {\n    private static int checks;\n    private static void check(boolean condition, String message) {\n        if (!condition) throw new AssertionError(message);\n        checks++;\n        System.out.println(\"PASS \" + message);\n    }\n    private static void rejects(Class<? extends RuntimeException> type, String message, Runnable action) {\n        try { action.run(); }\n        catch (RuntimeException e) {\n            check(type.isInstance(e) && message.equals(e.getMessage()), message);\n            return;\n        }\n        throw new AssertionError(\"Expected \" + message);\n    }\n    private static final String VALID = \"PR-20261216-000042\";\n\n    private static void shape() {\n        ProcessingReference ref = ProcessingReference.parse(VALID);\n        check(ref.date().equals(LocalDate.of(2026, 12, 16)), \"Named date group parsed\");\n        check(ref.sequence() == 42, \"Named sequence group parsed as integer\");\n        check(ref.canonical().equals(VALID), \"Leading zeros reproduced\");\n        for (String invalid : List.of(\"\", \" \" + VALID, VALID + \" \", \"LOG: \" + VALID, VALID + \"extra\",\n                VALID + \"\\n\", VALID + \"\\r\\n\", \"pr-20261216-000042\", \"PR-20261216-42\",\n                \"PR-20261216-0000042\", \"PR-2026-12-16-000042\", \"PR-２０２６１２１６-000042\", \"PR-20261216-٠٠٠٠٤٢\")) {\n            rejects(IllegalArgumentException.class, \"INVALID_REFERENCE_SHAPE\", () -> ProcessingReference.parse(invalid));\n        }\n        rejects(IllegalArgumentException.class, \"MISSING_PROCESSING_REFERENCE\", () -> ProcessingReference.parse(null));\n    }",
+    "te": "Test named group values and leading-zero round trip, then reject empty, whitespace, embedded, suffixed, case-variant and non-ASCII-digit inputs.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 577,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReferenceTest.java",
+    "questions": []
+  },
+  "D032-A14": {
+    "time": "14:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "title": "Test strict calendar dates and bounded reference fields",
+    "body": "    private static void calendarAndBounds() {\n        check(ProcessingReference.parse(\"PR-20240229-000001\").date().equals(LocalDate.of(2024, 2, 29)), \"Leap day accepted\");\n        for (String invalid : List.of(\"PR-20230229-000001\", \"PR-20260431-000001\", \"PR-20261301-000001\", \"PR-20260100-000001\"))\n            rejects(IllegalArgumentException.class, \"INVALID_REFERENCE_DATE\", () -> ProcessingReference.parse(invalid));\n        check(ProcessingReference.parse(\"PR-00010101-000001\").date().getYear() == 1, \"Minimum year accepted\");\n        check(ProcessingReference.parse(\"PR-99991231-999999\").sequence() == 999999, \"Maximum supported date and sequence\");\n        rejects(IllegalArgumentException.class, \"REFERENCE_YEAR_OUT_OF_RANGE\", () -> ProcessingReference.parse(\"PR-00000101-000001\"));\n        rejects(IllegalArgumentException.class, \"REFERENCE_SEQUENCE_OUT_OF_RANGE\", () -> ProcessingReference.parse(\"PR-20261216-000000\"));\n        rejects(NullPointerException.class, \"MISSING_REFERENCE_DATE\", () -> new ProcessingReference(null, 1));\n        rejects(IllegalArgumentException.class, \"REFERENCE_YEAR_OUT_OF_RANGE\", () -> new ProcessingReference(LocalDate.of(10000, 1, 1), 1));\n        rejects(IllegalArgumentException.class, \"REFERENCE_SEQUENCE_OUT_OF_RANGE\", () -> new ProcessingReference(LocalDate.of(2026, 1, 1), -1));\n        rejects(IllegalArgumentException.class, \"REFERENCE_SEQUENCE_OUT_OF_RANGE\", () -> new ProcessingReference(LocalDate.of(2026, 1, 1), 1000000));\n    }",
+    "te": "Verify leap day and year/sequence boundaries; reject impossible calendar dates, year zero, out-of-range construction and missing date.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 578,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReferenceTest.java",
+    "questions": []
+  },
+  "D032-A15": {
+    "time": "14:40",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "title": "Test canonical round trips under a changed formatting locale",
+    "body": "    private static void roundTrips() {\n        for (String fixture : List.of(VALID, \"PR-00010101-000001\", \"PR-99991231-999999\", \"PR-20240229-000010\")) {\n            ProcessingReference a = ProcessingReference.parse(fixture), b = ProcessingReference.parse(a.canonical());\n            check(a.equals(b) && a.hashCode() == b.hashCode() && fixture.equals(b.canonical()), \"Round trip \" + fixture);\n        }\n        Locale original = Locale.getDefault(Locale.Category.FORMAT);\n        try {\n            Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(\"ar-EG\"));\n            check(String.format(\"%06d\", 42).equals(\"٠٠٠٠٤٢\"), \"Fixture confirms Arabic locale changes numeric formatting\");\n            check(ProcessingReference.parse(VALID).canonical().equals(VALID), \"Canonical reference uses ASCII regardless of ambient locale\");\n        } finally {\n            Locale.setDefault(Locale.Category.FORMAT, original);\n        }\n    }",
+    "te": "Prove numeric formatting changes with an Arabic locale while Locale.ROOT preserves the canonical ASCII reference. Restore the prior formatting locale after the check.",
+    "qs": [
+      [
+        2167,
+        "java.util.Formatter interprets format specifiers to produce formatted text and can write to an Appendable. String.format is a convenience method that uses the same formatting syntax and returns a String. In this implementation String.format(Locale.ROOT, \"%06d\", sequence) formats the integer 42 as 000042 using a minimum width of six and zero padding. Width is not an upper bound, so the record separately validates 1–999999."
+      ],
+      [
+        2168,
+        "Locale describes language and regional conventions used by locale-aware APIs, including number formatting and case conversion. The test changes the default FORMAT locale to ar-EG; default String.format produces Arabic-Indic digits. The canonical protocol field uses explicit Locale.ROOT to keep ASCII digits regardless of the ambient formatting locale. Human-readable localized displays may intentionally use a user locale, but machine identifiers should have an explicit stable format."
+      ]
+    ],
+    "result": null,
+    "verified": false,
+    "step": 579,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReferenceTest.java",
+    "questions": [
+      {
+        "id": 2167,
+        "code": "Q2167",
+        "question": "What is Formatter, and how is it related to String.format()?",
+        "answer": "java.util.Formatter interprets format specifiers to produce formatted text and can write to an Appendable. String.format is a convenience method that uses the same formatting syntax and returns a String. In this implementation String.format(Locale.ROOT, \"%06d\", sequence) formats the integer 42 as 000042 using a minimum width of six and zero padding. Width is not an upper bound, so the record separately validates 1–999999.",
+        "day": 32,
+        "step": 579,
+        "action": "D032-A15",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java"
+      },
+      {
+        "id": 2168,
+        "code": "Q2168",
+        "question": "What is Locale in Java, and why does locale-sensitive formatting matter?",
+        "answer": "Locale describes language and regional conventions used by locale-aware APIs, including number formatting and case conversion. The test changes the default FORMAT locale to ar-EG; default String.format produces Arabic-Indic digits. The canonical protocol field uses explicit Locale.ROOT to keep ASCII digits regardless of the ambient formatting locale. Human-readable localized displays may intentionally use a user locale, but machine identifiers should have an explicit stable format.",
+        "day": 32,
+        "step": 579,
+        "action": "D032-A15",
+        "status": "introduced",
+        "evidence": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java"
+      }
+    ]
+  },
+  "D032-A16": {
+    "time": "15:00",
+    "app": "IntelliJ IDEA",
+    "domain": "Reference verification",
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+    "title": "Test exact Unicode survey association and immutable draft ownership",
+    "body": "    private static void manifestDraft() throws Exception {\n        SurveyRegistry registry = new SurveyRegistry();\n        new ManifestImporter(registry).importFile(Path.of(\"packaged/fixtures/manifest/mixed.tsv\"));\n        var before = registry.snapshot();\n        ProcessingRequestDraft draft = ProcessingRequestDraft.prepare(registry, \"SUR-తెలుగు\", VALID);\n        check(draft.survey().id().equals(\"SUR-తెలుగు\"), \"Existing Unicode survey ID preserved\");\n        check(draft.survey().images() == 4 && draft.survey().bytes() == 40, \"Draft uses accepted snapshot metadata\");\n        check(draft.reference().canonical().equals(VALID), \"Separate structured reference\");\n        rejects(IllegalArgumentException.class, \"UNKNOWN_SURVEY_ID\", () -> ProcessingRequestDraft.prepare(registry, \"sur-1601\", VALID));\n        rejects(IllegalArgumentException.class, \"UNKNOWN_SURVEY_ID\", () -> ProcessingRequestDraft.prepare(registry, \"SUR-BAD\", VALID));\n        rejects(IllegalArgumentException.class, \"INVALID_REFERENCE_SHAPE\", () -> ProcessingRequestDraft.prepare(registry, \"SUR-1601\", \"LOG: \" + VALID));\n        rejects(IllegalArgumentException.class, \"INVALID_ID\", () -> ProcessingRequestDraft.prepare(registry, \" \", VALID));\n        rejects(NullPointerException.class, \"MISSING_SURVEY_STORE\", () -> ProcessingRequestDraft.prepare(null, \"SUR-1601\", VALID));\n        rejects(NullPointerException.class, \"MISSING_DRAFT_REFERENCE\", () -> new ProcessingRequestDraft(null, draft.survey()));\n        rejects(NullPointerException.class, \"MISSING_DRAFT_SURVEY\", () -> new ProcessingRequestDraft(draft.reference(), null));\n        check(before.equals(registry.snapshot()), \"All draft attempts leave registry unchanged\");\n        AcceptedSurvey replacement = AcceptedSurvey.from(new SurveyRecord(\"SUR-తెలుగు\", 8, 80, -90, 180));\n        check(registry.update(replacement), \"Explicit later update succeeds\");\n        check(draft.survey().images() == 4 && draft.survey().bytes() == 40, \"Existing immutable draft unaffected by later registry update\");\n        check(ProcessingRequestDraft.prepare(registry, \"SUR-తెలుగు\", VALID).survey().images() == 8, \"New draft sees updated metadata\");\n    }\n\n    public static void main(String[] args) throws Exception {\n        shape();\n        calendarAndBounds();\n        roundTrips();\n        manifestDraft();\n        System.out.println(checks + \" checks passed\");\n    }\n}",
+    "te": "Check unknown and invalid IDs, reject malformed references without mutation, and prove an existing draft retains its prior review metadata after an explicit later update.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 580,
+    "day": 32,
+    "screen": "IntelliJ IDEA / ProcessingReferenceTest.java",
+    "questions": []
+  },
+  "D032-A17": {
+    "time": "15:20",
+    "app": "IntelliJ IDEA",
+    "domain": "Build integration",
+    "path": "career/project/Makefile",
+    "title": "Register processing reference assertions in the package test gate",
+    "body": "# Day 032 — structured processing references and draft compatibility.\nPACKAGED_TESTS += com.atsj.survey.service.ProcessingReferenceTest",
+    "te": "Add the new reference regression entry point without changing prior tests or artifact targets.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 581,
+    "day": 32,
+    "screen": "IntelliJ IDEA / Makefile",
+    "questions": []
+  },
+  "D032-A18": {
+    "time": "15:40",
+    "app": "Bash",
+    "domain": "Reference verification",
+    "path": "career/day-032/setup/05-reference-tests.sh",
+    "title": "Execute focused reference and draft regression assertions",
+    "body": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/test packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.ProcessingReferenceTest",
+    "te": "All 50 focused assertions pass, including full shape, calendar semantics, locale-independent formatting and exact survey association.",
+    "qs": [],
+    "result": "[Verified reference]\njava -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/test packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java\n(No stdout/stderr)\nExit code: 0\n\n[Verified reference]\njava -cp build/packaged/main:build/packaged/test com.atsj.survey.service.ProcessingReferenceTest\nPASS Named date group parsed\nPASS Named sequence group parsed as integer\nPASS Leading zeros reproduced\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS MISSING_PROCESSING_REFERENCE\nPASS Leap day accepted\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS Minimum year accepted\nPASS Maximum supported date and sequence\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS MISSING_REFERENCE_DATE\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS Round trip PR-20261216-000042\nPASS Round trip PR-00010101-000001\nPASS Round trip PR-99991231-999999\nPASS Round trip PR-20240229-000010\nPASS Fixture confirms Arabic locale changes numeric formatting\nPASS Canonical reference uses ASCII regardless of ambient locale\nPASS Existing Unicode survey ID preserved\nPASS Draft uses accepted snapshot metadata\nPASS Separate structured reference\nPASS UNKNOWN_SURVEY_ID\nPASS UNKNOWN_SURVEY_ID\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_ID\nPASS MISSING_SURVEY_STORE\nPASS MISSING_DRAFT_REFERENCE\nPASS MISSING_DRAFT_SURVEY\nPASS All draft attempts leave registry unchanged\nPASS Explicit later update succeeds\nPASS Existing immutable draft unaffected by later registry update\nPASS New draft sees updated metadata\n50 checks passed\nExit code: 0",
+    "verified": true,
+    "step": 582,
+    "day": 32,
+    "screen": "Bash / 05-reference-tests.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -m jdk.compiler/com.sun.tools.javac.Main -cp build/packaged/main -d build/packaged/test packaged/src/test/java/com/atsj/survey/service/ProcessingReferenceTest.java",
+        "output": "",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/packaged/main:build/packaged/test com.atsj.survey.service.ProcessingReferenceTest",
+        "output": "PASS Named date group parsed\nPASS Named sequence group parsed as integer\nPASS Leading zeros reproduced\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS MISSING_PROCESSING_REFERENCE\nPASS Leap day accepted\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS Minimum year accepted\nPASS Maximum supported date and sequence\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS MISSING_REFERENCE_DATE\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS Round trip PR-20261216-000042\nPASS Round trip PR-00010101-000001\nPASS Round trip PR-99991231-999999\nPASS Round trip PR-20240229-000010\nPASS Fixture confirms Arabic locale changes numeric formatting\nPASS Canonical reference uses ASCII regardless of ambient locale\nPASS Existing Unicode survey ID preserved\nPASS Draft uses accepted snapshot metadata\nPASS Separate structured reference\nPASS UNKNOWN_SURVEY_ID\nPASS UNKNOWN_SURVEY_ID\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_ID\nPASS MISSING_SURVEY_STORE\nPASS MISSING_DRAFT_REFERENCE\nPASS MISSING_DRAFT_SURVEY\nPASS All draft attempts leave registry unchanged\nPASS Explicit later update succeeds\nPASS Existing immutable draft unaffected by later registry update\nPASS New draft sees updated metadata\n50 checks passed",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A19": {
+    "time": "16:00",
+    "app": "Bash",
+    "domain": "Build integration",
+    "path": "career/day-032/setup/06-package-regression.sh",
+    "title": "Run the complete regression suite and regenerate the production archive",
+    "body": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+    "te": "The clean package gate passes 793 assertions plus the parser probe before creating the executable JAR.",
+    "qs": [],
+    "result": "[Verified reference]\nmake package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'\nrm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 71 packaged production sources\nCompiling 21 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== com.atsj.survey.service.SurveyOptionalReviewTest ===\nPASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed\n=== com.atsj.survey.service.SurveyRecordReviewTest ===\nPASS record component accessors\nPASS distinct references with equal record values\nPASS equal records have equal hash\nPASS ID participates in value equality\nPASS images participate in value equality\nPASS bytes participate in value equality\nPASS equal values deduplicate in hash set\nPASS generated display names and values\nPASS domain projection matches direct value\nPASS projection equality deliberately excludes coordinates\nPASS zero bytes are permitted\nPASS null ID rejected\nPASS blank ID rejected\nPASS zero images rejected\nPASS negative images rejected\nPASS negative bytes rejected\nPASS null domain projection rejected\nPASS constructor copies mutable input\nPASS ID projection retains order\nPASS size and first value\nPASS record hash remains stable after source mutation\nPASS report equality follows ordered component list\nPASS reversed order is a different report\nPASS record list accessor immutable\nPASS derived ID list immutable\nPASS null component list rejected\nPASS null element rejected\nPASS empty report is valid\nPASS empty report has no first value\nPASS eligible preferred mapped\nPASS fallback mapped\nPASS empty selection preserved\nPASS invalid fallback still fails\nPASS rule failure does not become absence\nPASS ranking preserves existing deterministic ties\nPASS projection parity with existing ranking\nPASS review reads do not write registry\nPASS old report remains stable after actual registry update\nPASS fresh selection sees explicit registry update\nPASS no matches returns empty report\nPASS null source rejected by existing stream contract\nPASS null rule rejected by existing stream contract\nPASS null order rejected by existing stream contract\nPASS mixed manifest preferred typed value\nPASS mixed manifest fallback typed value\nPASS mixed manifest ranked IDs\nPASS mixed manifest empty report\nPASS real manifest registry unchanged\n48 checks passed\n=== com.atsj.survey.service.SurveyOutcomeReviewTest ===\nPASS instanceof binding obtains typed preferred payload\nPASS fallback carries same value type\nPASS empty outcome preserves both input IDs\nPASS variant equality uses record values\nPASS equal payloads with different variants are distinct\nPASS preferred dispatch extracts nested components\nPASS fallback dispatch extracts nested components\nPASS empty dispatch extracts both IDs\nPASS preferred optional bridge\nPASS fallback optional bridge\nPASS empty optional bridge\nPASS preferred rejects null value\nPASS fallback rejects null value\nPASS empty result rejects null preferred\nPASS empty result rejects blank fallback\nPASS formatter rejects null outcome explicitly\nPASS bridge rejects null outcome\nPASS preferred selected when eligible\nPASS preferred selection does not read or evaluate fallback\nPASS missing preferred uses typed fallback\nPASS missing preferred skips rule and reads fallback once\nPASS ineligible preferred classified as fallback\nPASS ineligible preferred and fallback read once each\nPASS both ineligible produce explicit empty variant\nPASS empty result preserves fallback lookup order\nPASS same eligible ID uses preferred variant\nPASS same selected ID read once\nPASS same absent ID produces empty variant\nPASS same missing ID read once\nPASS ID matching remains case sensitive\nPASS typed selection never writes registry\nPASS missing store rejected\nPASS invalid preferred rejected\nPASS invalid fallback rejected before preferred read\nPASS null rule rejected\nPASS all invalid requests rejected before any store read\nPASS store failure propagates unchanged without fallback\nPASS rule failure propagates unchanged without fallback\nPASS real manifest optional parity at 10\nPASS real manifest typed variant at 10\nPASS real manifest optional parity at 15\nPASS real manifest typed variant at 15\nPASS real manifest optional parity at 21\nPASS real manifest typed variant at 21\nPASS real manifest registry unchanged\nPASS header-only manifest produces explicit empty variant\n46 checks passed\n=== com.atsj.survey.service.SurveyTimestampReviewTest ===\nPASS record equality includes outcome and instant\nPASS different instants remain distinct\nPASS canonical first UTC timestamp\nPASS canonical second UTC timestamp\nPASS ISO instant text round trip\nPASS overlap has identical local date and time\nPASS first overlap offset\nPASS second overlap offset\nPASS first zoned conversion preserves instant\nPASS second zoned conversion preserves instant\nPASS explicit UTC presentation\nPASS timeline order independent of local time\nPASS null outcome rejected\nPASS null timestamp rejected\nPASS null display zone rejected\nPASS null clock rejected\nPASS preferred wrapped without changing outcome\nPASS clock result retained\nPASS one capture after preferred selection\nPASS fallback wrapped\nPASS one capture after fallback selection\nPASS normal no-selection timestamped\nPASS one capture after no selection\nPASS same ID read once and stamped once\nPASS invalid fallback rejected\nPASS invalid request never reads clock or store\nPASS store failure propagates without clock\nPASS rule failure propagates without clock\nPASS clock failure propagates without fallback\nPASS timestamped reviews never write registry\nPASS real manifest outcome parity 10\nPASS clock zone does not alter timestamp 10\nPASS deterministic capture 10\nPASS real manifest outcome parity 15\nPASS clock zone does not alter timestamp 15\nPASS deterministic capture 15\nPASS real manifest outcome parity 21\nPASS clock zone does not alter timestamp 21\nPASS deterministic capture 21\nPASS manifest registry unchanged\nPASS empty manifest yields stamped absence\n41 checks passed\n=== com.atsj.survey.service.SurveyReviewWindowTest ===\nPASS one nanosecond before start excluded\nPASS start included\nPASS last nanosecond included\nPASS end excluded\nPASS after end excluded\nPASS next window owns boundary\nPASS elapsed duration computed from instant endpoints\nPASS equal bounds yield empty window\nPASS fixed 24h lookback distinct from 25h calendar day\nPASS zero duration yields empty lookback\nPASS reversed endpoints rejected\nPASS negative lookback rejected\nPASS null start rejected\nPASS null end rejected\nPASS null point rejected\nPASS null lookback rejected\nPASS null lookback end rejected\nPASS instant underflow propagates\nPASS spring start UTC\nPASS spring end UTC\nPASS spring calendar day 23 hours\nPASS fall endpoints preserve actual offsets\nPASS fall calendar day 25 hours\nPASS UTC calendar day 24 hours\nPASS adjacent calendar windows touch without gaps\nPASS one calendar day reaches next midnight\nPASS 24 elapsed hours do not reach fall next midnight\nPASS calendar month handles shorter February\nPASS skipped civil date has empty window\nPASS null report date rejected\nPASS null calendar zone rejected\nPASS encounter order and equal duplicate entries retained\nPASS filter leaves input unchanged\nPASS filter owns independent immutable snapshot\nPASS result rejects mutation\nPASS empty input produces empty result\nPASS empty window produces empty result\nPASS null list rejected\nPASS null window rejected\nPASS null entry rejected even when no valid matches\nPASS manifest outcomes filtered by time, including absence\nPASS preferred outcome preserved\nPASS fallback outcome preserved\nPASS no eligible outcome preserved\nPASS manifest registry unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyCostEstimatorTest ===\nPASS Normalized rate equality\nPASS Normalized rate hash parity\nPASS Canonical six-place scale\nPASS Zero rates allowed\nPASS Maximum rate precision\nPASS Exact trailing-zero normalization\nPASS COST_RATE_OUT_OF_RANGE\nPASS COST_RATE_OUT_OF_RANGE\nPASS COST_RATE_PRECISION\nPASS COST_RATE_PRECISION\nPASS MISSING_COST_RATE\nPASS MISSING_COST_RATE\nPASS Image multiplication exact\nPASS Decimal GB conversion preserves one byte\nPASS No intermediate rounding\nPASS Round combined total to cents\nPASS Two half-cent lines exact\nPASS Premature rounding regression\nPASS HALF_UP exact midpoint\nPASS Below midpoint rounds down\nPASS Above midpoint rounds up\nPASS Canonical exact total scale\nPASS Aggregate image counts exceed int safely\nPASS Aggregate bytes exceed long safely\nPASS Large totals remain exact\nPASS Input list unchanged\nPASS Duplicate occurrences retained\nPASS Result independent of later list mutation\nPASS Empty estimate is zero with cents scale\nPASS Empty exact total is zero\nPASS Zero rates produce zero cost\nPASS MISSING_COST_SURVEYS\nPASS MISSING_COST_RATES\nPASS MISSING_COST_SURVEY\nPASS NEGATIVE_COST_COMPONENT\nPASS MISSING_COST_COMPONENT\nPASS Cost value canonical equality\nPASS Only four accepted manifest records priced\nPASS 37 accepted images priced exactly\nPASS 370 accepted bytes priced exactly\nPASS Manifest combined estimate exact\nPASS Manifest estimate rounded once\nPASS Manifest registry unchanged\n43 checks passed\n=== com.atsj.survey.service.ProcessingReferenceTest ===\nPASS Named date group parsed\nPASS Named sequence group parsed as integer\nPASS Leading zeros reproduced\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS MISSING_PROCESSING_REFERENCE\nPASS Leap day accepted\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS Minimum year accepted\nPASS Maximum supported date and sequence\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS MISSING_REFERENCE_DATE\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS Round trip PR-20261216-000042\nPASS Round trip PR-00010101-000001\nPASS Round trip PR-99991231-999999\nPASS Round trip PR-20240229-000010\nPASS Fixture confirms Arabic locale changes numeric formatting\nPASS Canonical reference uses ASCII regardless of ambient locale\nPASS Existing Unicode survey ID preserved\nPASS Draft uses accepted snapshot metadata\nPASS Separate structured reference\nPASS UNKNOWN_SURVEY_ID\nPASS UNKNOWN_SURVEY_ID\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_ID\nPASS MISSING_SURVEY_STORE\nPASS MISSING_DRAFT_REFERENCE\nPASS MISSING_DRAFT_SURVEY\nPASS All draft attempts leave registry unchanged\nPASS Explicit later update succeeds\nPASS Existing immutable draft unaffected by later registry update\nPASS New draft sees updated metadata\n50 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar\nExit code: 0",
+    "verified": true,
+    "step": 583,
+    "day": 32,
+    "screen": "Bash / 06-package-regression.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "make package JAVAC='java -m jdk.compiler/com.sun.tools.javac.Main' JAR='java -m jdk.jartool/sun.tools.jar.Main'",
+        "output": "rm -rf build\nmkdir -p build/packaged/main build/packaged/test build/historical\nCompiling 71 packaged production sources\nCompiling 21 packaged test sources\nCompiling 45 historical sources\n=== com.atsj.survey.service.ManifestImportTest ===\nPASS ID preserved; numeric whitespace stripped\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_COLUMN_COUNT\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_NUMERIC_FIELD\nPASS parser rejects INVALID_ID\nPASS parser rejects INVALID_COUNT\nPASS parser rejects INVALID_BYTES\nPASS parser rejects INVALID_LATITUDE\nPASS parser rejects INVALID_LONGITUDE\nPASS mixed summary counts\nPASS physical line numbers include header\nPASS duplicate row rejected\nPASS trailing field correctly classified\nPASS blank physical row rejected\nPASS duplicate never overwrites accepted value\nPASS accepted records retain input order\nPASS UTF-8 ID decoded\nPASS inventory includes accepted records only\nPASS immutable outcome list\nPASS repeat import is insert-only\nPASS header-only manifest\nPASS bad header fails before writes\nPASS empty file must have header\nPASS missing file propagates IOException without writes\nPASS invalid UTF-8 propagates file-level IOException\nPASS null path rejected\nPASS null dependency rejected\nPASS late read failure propagates\nPASS successful earlier write remains after I/O failure\nPASS borrowed reader not closed by importer\nPASS try-with-resources owner closes reader after failure\n33 checks passed\n=== com.atsj.survey.service.ManifestParserProbe ===\nTrailing empty longitude code: INVALID_NUMERIC_FIELD\nNumeric cause preserved: true\n=== com.atsj.survey.service.SurveyInterfaceTest ===\nPASS empty store through interface\nPASS empty inventory reports zero\nPASS register through interface\nPASS exact ID lookup through interface\nPASS real inventory sum\nPASS interface preserves insert-only rule\nPASS interface accepts existing correction\nPASS existing report reads fresh snapshot after update\nPASS updated value and same size\nPASS old snapshot retains old value\nPASS first-registration order retained\nPASS missing correction does not insert\nPASS rejected change leaves inventory intact\nPASS constructor does not read data\nPASS report accepts a different snapshot implementation\nPASS one snapshot per report invocation\nPASS second invocation takes a fresh snapshot\nPASS empty read-only source\nPASS long total avoids int overflow\nPASS null dependency rejected\n20 checks passed\n=== com.atsj.survey.service.SurveyUpdateEqualityTest ===\nPASS register still refuses duplicate\nPASS duplicate retains original reference\nPASS explicit existing update succeeds\nPASS replacement stored by exact ID\nPASS update maintains size\nPASS update preserves insertion order\nPASS old snapshot keeps old value\nPASS missing update refused\nPASS missing update does not insert\nPASS case-sensitive update\nPASS null replacement rejected\nPASS distinct references equal by value\nPASS reflexive\nPASS symmetric\nPASS transitive\nPASS consistent immutable comparison\nPASS not equal to null\nPASS not equal to another type\nPASS same ID with changed metadata is unequal\nPASS ID participates in equality\nPASS count participates in equality\nPASS bytes participate in equality\nPASS latitude participates in equality\nPASS longitude participates in equality\nPASS signed zero is distinct\nPASS equal values have equal hashes\nPASS hash stable for immutable value\nPASS HashSet deduplicates equal values\nPASS HashSet keeps changed metadata\nPASS HashMap finds equal value key\nPASS different metadata is a different value key\nPASS registry identity remains ID based\n32 checks passed\n=== com.atsj.survey.service.SurveyRegistryTest ===\nPASS empty registry\nPASS first registration\nPASS second registration\nPASS duplicate refused by ID value\nPASS duplicate leaves size unchanged\nPASS original reference retained\nPASS original metadata retained\nPASS missing valid ID\nPASS case-sensitive lookup\nPASS no silent trimming\nPASS separate registry instance\nPASS null survey rejected\nPASS invalid lookup ID: null\nPASS invalid lookup ID: \nPASS invalid lookup ID:  \nPASS insertion order not sorted\nPASS registration after rejected inputs\nPASS snapshot independent of later additions\nPASS new snapshot includes third survey\nPASS snapshot mutation refused\nPASS failed mutation leaves state unchanged\n21 checks passed\n=== com.atsj.survey.service.RoutingServiceTest ===\nPASS manual review\nPASS import bulk\nPASS partner check\nPASS import 99 normal\nPASS import 100 high\nPASS partner normal\nPASS manual normal\nPASS survey identity\nPASS internal policy accessible in service package\nPASS missing submission\nPASS invalid record rejected before routing\n11 checks passed\n=== com.atsj.survey.service.ExternalIntakeServiceTest ===\nPASS survey identity\nPASS import route\nPASS inclusive threshold\nPASS manual route\nPASS partner route\nPASS UNKNOWN_SOURCE\nPASS parser cause retained\nPASS original enum cause retained\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS no invented cause for status rejection\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS UNKNOWN_SOURCE\nPASS valid request after rejection\n19 checks passed\n=== com.atsj.survey.service.PageTest ===\nPASS first page order\nPASS first page metadata\nPASS first page next offset\nPASS partial final page\nPASS final page boundary\nPASS offset at total\nPASS empty source\nPASS overflow-safe large limit\nPASS INVALID_PAGE_OFFSET offset=-1 limit=2\nPASS INVALID_PAGE_OFFSET offset=5 limit=2\nPASS INVALID_PAGE_LIMIT offset=0 limit=0\nPASS INVALID_PAGE_LIMIT offset=0 limit=-1\nPASS MISSING_PAGE_SOURCE offset=0 limit=1\nPASS source mutation does not alter page\nPASS immutable page items\nPASS selected null element rejected\nPASS null outside selected slice not scanned\nPASS producer wildcard and typed reads\nPASS accepted survey page\nPASS row outcome page\nPASS review does not mutate registry\n21 checks passed\n=== com.atsj.survey.service.OrderedViewsTest ===\nPASS natural comparable order and duplicates\nPASS original source not sorted\nPASS explicit comparator overrides natural order\nPASS equal comparison preserves stable source order\nPASS inherited supertype comparable bound\nPASS supertype comparator consumes subtype values\nPASS empty source\nPASS single element\nPASS MISSING_REVIEW_SOURCE\nPASS MISSING_REVIEW_COMPARATOR\nPASS null element rejected before sort\nPASS sorted result immutable\nPASS source mutation does not change sorted snapshot\nPASS image descending and ID tie-break\nPASS ascending ID on equal image count\nPASS large byte counts descending\nPASS large-byte sign symmetry\nPASS ascending ID on equal bytes\nPASS comparison equality not object equality\nPASS zero comparison retains distinct entries\nPASS representative transitivity\nPASS actual manifest image order\nPASS sort before paginate\nPASS registry insertion order unchanged\nPASS registry values unchanged\nPASS actual fixture byte ranking\n26 checks passed\n=== com.atsj.survey.service.FilteredViewsTest ===\nPASS consumer predicate, encounter order and duplicates\nPASS source unchanged\nPASS shallow snapshot independent of source edit\nPASS immutable result\nPASS empty source\nPASS none match\nPASS all match\nPASS MISSING_FILTER_SOURCE\nPASS MISSING_FILTER_RULE\nPASS null element rejected before callbacks\nPASS rule evaluated once per item in encounter order\nPASS callback failure propagates\nPASS lambda and anonymous class same result\nPASS Comparable is also a functional interface\nPASS inclusive image minimum\nPASS inclusive byte minimum\nPASS zero minima valid\nPASS long boundary\nPASS NEGATIVE_IMAGE_MINIMUM\nPASS NEGATIVE_BYTE_MINIMUM\nPASS EMPTY_ID_PREFIX\nPASS EMPTY_ID_PREFIX\nPASS exact UTF-8 case-sensitive prefix\nPASS AND requires both rules\nPASS OR admits either rule\nPASS NOT complements composite\nPASS AND skips right on false\nPASS OR skips right on true\nPASS AND evaluates right on true\nPASS OR evaluates right on false\nPASS factory captures original parameter value\nPASS actual manifest preserves matching encounter order\nPASS filter then sort then paginate\nPASS second page exhausts matching total\nPASS empty filtered page\nPASS registry unchanged\n36 checks passed\n=== com.atsj.survey.service.SurveyStreamReviewTest ===\nPASS global filter-sort and duplicate preservation\nPASS stream and loop parity\nPASS source unchanged\nPASS unmodifiable stream list\nPASS result unaffected by later source replacement\nPASS sort before limit and map ID\nPASS zero preview limit\nPASS oversized preview retains all matches\nPASS alternate byte ranking\nPASS consumer variance and stable equal keys\nPASS empty ranked source\nPASS empty preview\nPASS first encounter not highest ranked\nPASS no match Optional empty\nPASS empty source fallback\nPASS findFirst short-circuits before later element\nPASS independent fresh pipelines\nPASS MISSING_STREAM_SOURCE\nPASS MISSING_STREAM_RULE\nPASS MISSING_STREAM_ORDER\nPASS NEGATIVE_STREAM_LIMIT\nPASS snapshot rejects null before short circuit\nPASS callback failure propagates\nPASS filter even then double\nPASS natural ascending stream sort\nPASS descending top three\nPASS actual manifest loop parity\nPASS actual ranked page total\nPASS actual second page\nPASS actual top ID projection\nPASS actual first matching ID\nPASS actual Unicode ID projection\nPASS actual empty ranked page\nPASS registry unchanged\n34 checks passed\n=== com.atsj.survey.service.SurveyNumericReviewTest ===\nPASS record count not image count\nPASS exact image total\nPASS exact byte total\nPASS minimum image count\nPASS maximum image count\nPASS average images per survey\nPASS unweighted mean per-survey ratio\nPASS weighted mean bytes per image\nPASS predicate applied once per record in encounter order\nPASS source unchanged\nPASS summary survives source changes\nPASS filter before reductions\nPASS one match extrema\nPASS single record average\nPASS duplicate occurrences counted\nPASS consumer variance\nPASS zero identities for no matches\nPASS empty extrema not zero\nPASS empty averages not fabricated\nPASS empty input\nPASS valid zero bytes differs from absence\nPASS widen image counts before addition\nPASS exact long upper boundary\nPASS int maximum remains representable\nPASS primitive average over widened sum\nPASS long byte overflow rejected\nPASS MISSING_NUMERIC_SOURCE\nPASS MISSING_NUMERIC_RULE\nPASS null entry rejected before predicate\nPASS callback exception propagated\nPASS int sum wrap demonstration\nPASS long sum wrap demonstration\nPASS practice exact whole sum\nPASS practice odd sum\nPASS practice even sum\nPASS practice odd square sum\nPASS actual full manifest totals\nPASS actual selected totals\nPASS actual selected extrema and average\nPASS actual byte averages\nPASS actual registry and old report unchanged\n41 checks passed\n=== com.atsj.survey.service.SurveyGroupedReviewTest ===\nPASS 9 is small\nPASS 10 is medium\nPASS 19 is medium\nPASS 20 is large\nPASS enum declaration order not encounter order\nPASS small totals\nPASS medium totals\nPASS large totals\nPASS group unweighted ratio\nPASS group weighted ratio\nPASS one filter visit per occurrence\nPASS source unchanged\nPASS summary independent of later source change\nPASS group result immutable\nPASS no matching groups\nPASS empty source has no bands\nPASS missing small key after filtering\nPASS duplicate occurrences retained\nPASS both keys in explicit order\nPASS false retains rejected records\nPASS true retains matching records\nPASS partition predicate once per occurrence\nPASS partition immutable\nPASS empty partition has both zero summaries\nPASS empty partition optional metrics absent\nPASS all match still has false key\nPASS none match still has true key\nPASS predicate supertype accepted\nPASS overflow within band rejected\nPASS overflow within partition rejected\nPASS separate representable groups even when global byte total overflows\nPASS null grouping source rejected\nPASS null partition predicate rejected\nPASS null entry rejected\nPASS no callback before snapshot validation\nPASS partition callback exception propagated\nPASS toMap rejects colliding keys\nPASS group words by length without dropping values\nPASS downstream counting counts elements in each key\nPASS manifest small\nPASS manifest medium\nPASS manifest large\nPASS manifest below threshold\nPASS manifest at or above threshold\nPASS registry and old inventory unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyMapReviewTest ===\nPASS index preserves encountered keys\nPASS index retains original immutable value\nPASS identifier lookup is exact\nPASS absent ID\nPASS empty index\nPASS index immutable\nPASS index leaves source unchanged\nPASS index owns its mapping snapshot\nPASS identical duplicate rejected\nPASS conflicting duplicate diagnostic\nPASS representatives use enum order\nPASS larger count wins, first tie retained\nPASS reverse tie retains new first\nPASS smaller later candidate cannot replace winner\nPASS other bands unaffected\nPASS absent bands not manufactured\nPASS empty representatives\nPASS representative map immutable\nPASS representatives leave source unchanged\nPASS representatives own snapshot\nPASS group keys in enum order\nPASS nested IDs preserve order and repetitions\nPASS other band projected\nPASS absent band omitted\nPASS empty grouped map\nPASS outer group map immutable\nPASS nested list immutable\nPASS grouping leaves source unchanged\nPASS grouped IDs own snapshot\nPASS null index source rejected\nPASS null representative source rejected\nPASS null grouped source rejected\nPASS null index element rejected\nPASS null representative element rejected\nPASS null group element rejected\nPASS manifest index parity\nPASS accepted first duplicate remains\nPASS manifest small representative\nPASS manifest medium representative\nPASS manifest large representative\nPASS manifest small IDs retain both records\nPASS grouped ID count equals accepted count\nPASS registry unchanged\n43 checks passed\n=== com.atsj.survey.service.SurveyOptionalReviewTest ===\nPASS present survey wraps original value\nPASS exact case-sensitive absent lookup\nPASS missing survey returns empty\nPASS legacy null API unchanged\nPASS required existing survey\nPASS required lookup reports named missing error\nPASS of rejects null\nPASS ofNullable turns null into empty\nPASS unchecked empty get fails\nPASS eligible preferred wins\nPASS fallback lookup and predicate remain lazy\nPASS missing preferred uses fallback\nPASS empty preferred skips predicate\nPASS ineligible preferred uses eligible fallback\nPASS fallback read after preferred rejection\nPASS both ineligible gives empty\nPASS both missing gives empty\nPASS same ineligible ID gives empty\nPASS same ID evaluated once\nPASS selection does not mutate registry\nPASS missing store rejected\nPASS blank ID rejected\nPASS null ID rejected\nPASS invalid fallback rejected even when primary present\nPASS null filter rejected\nPASS null choice filter rejected\nPASS invalid requests do not read store\nPASS store failure propagates without fallback\nPASS predicate failure propagates without fallback\nPASS orElse evaluates argument eagerly\nPASS orElseGet skips present fallback\nPASS orElseGet evaluates empty fallback once\nPASS map transforms present value\nPASS map skips empty value\nPASS filter skips empty value\nPASS map null result becomes empty\nPASS flatMap composes optional result\nPASS flatMap callback must return Optional\nPASS manifest preferred choice\nPASS manifest fallback choice\nPASS manifest no eligible selection\nPASS stream ID flatMaps to survey\nPASS empty stream selection remains empty\nPASS manifest registry unchanged\n44 checks passed\n=== com.atsj.survey.service.SurveyRecordReviewTest ===\nPASS record component accessors\nPASS distinct references with equal record values\nPASS equal records have equal hash\nPASS ID participates in value equality\nPASS images participate in value equality\nPASS bytes participate in value equality\nPASS equal values deduplicate in hash set\nPASS generated display names and values\nPASS domain projection matches direct value\nPASS projection equality deliberately excludes coordinates\nPASS zero bytes are permitted\nPASS null ID rejected\nPASS blank ID rejected\nPASS zero images rejected\nPASS negative images rejected\nPASS negative bytes rejected\nPASS null domain projection rejected\nPASS constructor copies mutable input\nPASS ID projection retains order\nPASS size and first value\nPASS record hash remains stable after source mutation\nPASS report equality follows ordered component list\nPASS reversed order is a different report\nPASS record list accessor immutable\nPASS derived ID list immutable\nPASS null component list rejected\nPASS null element rejected\nPASS empty report is valid\nPASS empty report has no first value\nPASS eligible preferred mapped\nPASS fallback mapped\nPASS empty selection preserved\nPASS invalid fallback still fails\nPASS rule failure does not become absence\nPASS ranking preserves existing deterministic ties\nPASS projection parity with existing ranking\nPASS review reads do not write registry\nPASS old report remains stable after actual registry update\nPASS fresh selection sees explicit registry update\nPASS no matches returns empty report\nPASS null source rejected by existing stream contract\nPASS null rule rejected by existing stream contract\nPASS null order rejected by existing stream contract\nPASS mixed manifest preferred typed value\nPASS mixed manifest fallback typed value\nPASS mixed manifest ranked IDs\nPASS mixed manifest empty report\nPASS real manifest registry unchanged\n48 checks passed\n=== com.atsj.survey.service.SurveyOutcomeReviewTest ===\nPASS instanceof binding obtains typed preferred payload\nPASS fallback carries same value type\nPASS empty outcome preserves both input IDs\nPASS variant equality uses record values\nPASS equal payloads with different variants are distinct\nPASS preferred dispatch extracts nested components\nPASS fallback dispatch extracts nested components\nPASS empty dispatch extracts both IDs\nPASS preferred optional bridge\nPASS fallback optional bridge\nPASS empty optional bridge\nPASS preferred rejects null value\nPASS fallback rejects null value\nPASS empty result rejects null preferred\nPASS empty result rejects blank fallback\nPASS formatter rejects null outcome explicitly\nPASS bridge rejects null outcome\nPASS preferred selected when eligible\nPASS preferred selection does not read or evaluate fallback\nPASS missing preferred uses typed fallback\nPASS missing preferred skips rule and reads fallback once\nPASS ineligible preferred classified as fallback\nPASS ineligible preferred and fallback read once each\nPASS both ineligible produce explicit empty variant\nPASS empty result preserves fallback lookup order\nPASS same eligible ID uses preferred variant\nPASS same selected ID read once\nPASS same absent ID produces empty variant\nPASS same missing ID read once\nPASS ID matching remains case sensitive\nPASS typed selection never writes registry\nPASS missing store rejected\nPASS invalid preferred rejected\nPASS invalid fallback rejected before preferred read\nPASS null rule rejected\nPASS all invalid requests rejected before any store read\nPASS store failure propagates unchanged without fallback\nPASS rule failure propagates unchanged without fallback\nPASS real manifest optional parity at 10\nPASS real manifest typed variant at 10\nPASS real manifest optional parity at 15\nPASS real manifest typed variant at 15\nPASS real manifest optional parity at 21\nPASS real manifest typed variant at 21\nPASS real manifest registry unchanged\nPASS header-only manifest produces explicit empty variant\n46 checks passed\n=== com.atsj.survey.service.SurveyTimestampReviewTest ===\nPASS record equality includes outcome and instant\nPASS different instants remain distinct\nPASS canonical first UTC timestamp\nPASS canonical second UTC timestamp\nPASS ISO instant text round trip\nPASS overlap has identical local date and time\nPASS first overlap offset\nPASS second overlap offset\nPASS first zoned conversion preserves instant\nPASS second zoned conversion preserves instant\nPASS explicit UTC presentation\nPASS timeline order independent of local time\nPASS null outcome rejected\nPASS null timestamp rejected\nPASS null display zone rejected\nPASS null clock rejected\nPASS preferred wrapped without changing outcome\nPASS clock result retained\nPASS one capture after preferred selection\nPASS fallback wrapped\nPASS one capture after fallback selection\nPASS normal no-selection timestamped\nPASS one capture after no selection\nPASS same ID read once and stamped once\nPASS invalid fallback rejected\nPASS invalid request never reads clock or store\nPASS store failure propagates without clock\nPASS rule failure propagates without clock\nPASS clock failure propagates without fallback\nPASS timestamped reviews never write registry\nPASS real manifest outcome parity 10\nPASS clock zone does not alter timestamp 10\nPASS deterministic capture 10\nPASS real manifest outcome parity 15\nPASS clock zone does not alter timestamp 15\nPASS deterministic capture 15\nPASS real manifest outcome parity 21\nPASS clock zone does not alter timestamp 21\nPASS deterministic capture 21\nPASS manifest registry unchanged\nPASS empty manifest yields stamped absence\n41 checks passed\n=== com.atsj.survey.service.SurveyReviewWindowTest ===\nPASS one nanosecond before start excluded\nPASS start included\nPASS last nanosecond included\nPASS end excluded\nPASS after end excluded\nPASS next window owns boundary\nPASS elapsed duration computed from instant endpoints\nPASS equal bounds yield empty window\nPASS fixed 24h lookback distinct from 25h calendar day\nPASS zero duration yields empty lookback\nPASS reversed endpoints rejected\nPASS negative lookback rejected\nPASS null start rejected\nPASS null end rejected\nPASS null point rejected\nPASS null lookback rejected\nPASS null lookback end rejected\nPASS instant underflow propagates\nPASS spring start UTC\nPASS spring end UTC\nPASS spring calendar day 23 hours\nPASS fall endpoints preserve actual offsets\nPASS fall calendar day 25 hours\nPASS UTC calendar day 24 hours\nPASS adjacent calendar windows touch without gaps\nPASS one calendar day reaches next midnight\nPASS 24 elapsed hours do not reach fall next midnight\nPASS calendar month handles shorter February\nPASS skipped civil date has empty window\nPASS null report date rejected\nPASS null calendar zone rejected\nPASS encounter order and equal duplicate entries retained\nPASS filter leaves input unchanged\nPASS filter owns independent immutable snapshot\nPASS result rejects mutation\nPASS empty input produces empty result\nPASS empty window produces empty result\nPASS null list rejected\nPASS null window rejected\nPASS null entry rejected even when no valid matches\nPASS manifest outcomes filtered by time, including absence\nPASS preferred outcome preserved\nPASS fallback outcome preserved\nPASS no eligible outcome preserved\nPASS manifest registry unchanged\n45 checks passed\n=== com.atsj.survey.service.SurveyCostEstimatorTest ===\nPASS Normalized rate equality\nPASS Normalized rate hash parity\nPASS Canonical six-place scale\nPASS Zero rates allowed\nPASS Maximum rate precision\nPASS Exact trailing-zero normalization\nPASS COST_RATE_OUT_OF_RANGE\nPASS COST_RATE_OUT_OF_RANGE\nPASS COST_RATE_PRECISION\nPASS COST_RATE_PRECISION\nPASS MISSING_COST_RATE\nPASS MISSING_COST_RATE\nPASS Image multiplication exact\nPASS Decimal GB conversion preserves one byte\nPASS No intermediate rounding\nPASS Round combined total to cents\nPASS Two half-cent lines exact\nPASS Premature rounding regression\nPASS HALF_UP exact midpoint\nPASS Below midpoint rounds down\nPASS Above midpoint rounds up\nPASS Canonical exact total scale\nPASS Aggregate image counts exceed int safely\nPASS Aggregate bytes exceed long safely\nPASS Large totals remain exact\nPASS Input list unchanged\nPASS Duplicate occurrences retained\nPASS Result independent of later list mutation\nPASS Empty estimate is zero with cents scale\nPASS Empty exact total is zero\nPASS Zero rates produce zero cost\nPASS MISSING_COST_SURVEYS\nPASS MISSING_COST_RATES\nPASS MISSING_COST_SURVEY\nPASS NEGATIVE_COST_COMPONENT\nPASS MISSING_COST_COMPONENT\nPASS Cost value canonical equality\nPASS Only four accepted manifest records priced\nPASS 37 accepted images priced exactly\nPASS 370 accepted bytes priced exactly\nPASS Manifest combined estimate exact\nPASS Manifest estimate rounded once\nPASS Manifest registry unchanged\n43 checks passed\n=== com.atsj.survey.service.ProcessingReferenceTest ===\nPASS Named date group parsed\nPASS Named sequence group parsed as integer\nPASS Leading zeros reproduced\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_REFERENCE_SHAPE\nPASS MISSING_PROCESSING_REFERENCE\nPASS Leap day accepted\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS INVALID_REFERENCE_DATE\nPASS Minimum year accepted\nPASS Maximum supported date and sequence\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS MISSING_REFERENCE_DATE\nPASS REFERENCE_YEAR_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS REFERENCE_SEQUENCE_OUT_OF_RANGE\nPASS Round trip PR-20261216-000042\nPASS Round trip PR-00010101-000001\nPASS Round trip PR-99991231-999999\nPASS Round trip PR-20240229-000010\nPASS Fixture confirms Arabic locale changes numeric formatting\nPASS Canonical reference uses ASCII regardless of ambient locale\nPASS Existing Unicode survey ID preserved\nPASS Draft uses accepted snapshot metadata\nPASS Separate structured reference\nPASS UNKNOWN_SURVEY_ID\nPASS UNKNOWN_SURVEY_ID\nPASS INVALID_REFERENCE_SHAPE\nPASS INVALID_ID\nPASS MISSING_SURVEY_STORE\nPASS MISSING_DRAFT_REFERENCE\nPASS MISSING_DRAFT_SURVEY\nPASS All draft attempts leave registry unchanged\nPASS Explicit later update succeeds\nPASS Existing immutable draft unaffected by later registry update\nPASS New draft sees updated metadata\n50 checks passed\n=== AcceptedSurveyTest ===\nPASS all accessor values\nPASS fractional average\nPASS MISSING_RECORD\nPASS INVALID_ID\nPASS INVALID_COUNT\nPASS INVALID_BYTES\nPASS INVALID_LATITUDE\nPASS INVALID_LONGITUDE\nPASS compact array and order\nPASS empty import\nPASS all invalid import\nPASS null import contract\n12 checks passed\n=== BatchSubmissionTest ===\nPASS zero arguments\nPASS one argument default\nPASS multiple arguments\nPASS array order\nPASS explicit source\nPASS input unchanged\nPASS coordinate preserved\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\n12 checks passed\n=== FullSurveyBatchTest ===\nPASS valid record\nPASS invalid latitude\nPASS missing record\nPASS blank ID\nPASS null ID\nPASS mixed totals\nPASS first invalid index\nPASS empty batch\nPASS all valid\nPASS null array contract\n10 checks passed\n=== RoutePolicyTest ===\nPASS manual route\nPASS import route\nPASS partner route\nPASS statement parity MANUAL\nPASS statement parity IMPORT\nPASS statement parity PARTNER\nPASS import below threshold\nPASS import at threshold\nPASS partner not import\nPASS null route rejected\nPASS invalid count rejected\nPASS external parser preserved\n12 checks passed\n=== SubmissionTest ===\nPASS constructor default\nPASS constructor explicit\nPASS overload defaults agree\nPASS explicit source preserved\nPASS coordinate preserved\nPASS fractional average\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS missing accepted survey\nPASS INVALID_LATITUDE\n10 checks passed\n=== SurveyBatchTest ===\nPASS mixed accepted\nPASS mixed rejected\nPASS empty accepted\nPASS empty rejected\nPASS all invalid accepted\nPASS all invalid rejected\nPASS first invalid\nPASS all valid\nPASS empty search\n9 checks passed\n=== SurveyValidationTest ===\nPASS normal -> VALID\nPASS zero count -> INVALID_COUNT\nPASS negative count -> INVALID_COUNT\nPASS negative bytes -> INVALID_BYTES\nPASS lower boundaries -> VALID\nPASS upper boundaries -> VALID\nPASS latitude outside -> INVALID_LATITUDE\nPASS longitude outside -> INVALID_LONGITUDE\nPASS NaN latitude -> INVALID_LATITUDE\nPASS infinite longitude -> INVALID_LONGITUDE\nPASS fractional average and zero count guard\n12 checks passed\n=== TypedSubmissionTest ===\nPASS three categories\nPASS enum identity\nPASS display label\nPASS default\nPASS order and typed source\nPASS metadata preserved\nPASS external partner\nPASS empty batch\nPASS UNKNOWN_SOURCE\nPASS UNKNOWN_SOURCE\nPASS INVALID_SOURCE\nPASS INVALID_SOURCE\nPASS MISSING_ARRAY\nPASS MISSING_RECORD\nPASS INVALID_LATITUDE\nPASS typed null source\nPASS legacy contract unchanged\n17 checks passed\nAll configured test entry points completed successfully.\nmkdir -p build/dist\njava -m jdk.jartool/sun.tools.jar.Main --create --file \"build/dist/atsj-manifest.jar\" --main-class \"com.atsj.survey.cli.ManifestImportDemo\" -C build/packaged/main .\nPackaged build/dist/atsj-manifest.jar",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A20": {
+    "time": "16:20",
+    "app": "Bash",
+    "domain": "Reference verification",
+    "path": "career/day-032/setup/07-artifact-launch.sh",
+    "title": "Verify fourteen archive entry points and exact production class membership",
+    "body": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RecordReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OutcomeReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimestampReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15 2026-11-01T06:30:00Z America/Chicago\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimeWindowReviewDemo packaged/fixtures/manifest/mixed.tsv 2026-11-01 America/Chicago\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.CostEstimateDemo packaged/fixtures/manifest/mixed.tsv 0.015 0.125\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042\nsh ../day-018/setup/11-verify-archive.sh",
+    "te": "Run all earlier archive entry points and the new draft CLI. The production archive contains exactly 75 classes, with no tests or fixture payload.",
+    "qs": [],
+    "result": "[Verified reference]\njava -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv\nLine 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv\nNatural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv\nAND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv\nStream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv\nAll Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv\nSMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv\nIndex keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\nPreferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RecordReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\nSelected=SurveyReviewValue[id=SUR-1601, images=20, bytes=200]\nRanked IDs=[SUR-1601]\nFirst ranked=SUR-1601\nReport size=1\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OutcomeReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15\nOutcome=FALLBACK id=SUR-1601 images=20 bytes=200\nOptional parity=true\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimestampReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15 2026-11-01T06:30:00Z America/Chicago\nOutcome=FALLBACK id=SUR-1601 images=20 bytes=200\nReviewedAt=2026-11-01T06:30:00Z\nDisplay=2026-11-01T01:30-05:00[America/Chicago]\nInstant round trip=true\nOutcome parity=true\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimeWindowReviewDemo packaged/fixtures/manifest/mixed.tsv 2026-11-01 America/Chicago\nReport date=2026-11-01 zone=America/Chicago\nWindow UTC=[2026-11-01T05:00:00Z, 2026-11-02T06:00:00Z)\nElapsed=PT25H\nFixture reviews=4 matched=2\n2026-11-01T05:00:00Z FALLBACK id=SUR-1601 images=20 bytes=200\n2026-11-02T05:59:59.999999999Z NO_ELIGIBLE preferred=SUR-1602 fallback=SUR-1601\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.CostEstimateDemo packaged/fixtures/manifest/mixed.tsv 0.015 0.125\nIllustrative rates USD/image=0.015000 USD/decimal GB=0.125000\nAccepted surveys=4\nExact image cost=0.555000\nExact storage cost=0.000000046250000\nExact estimate=0.555000046250000\nRounded estimate USD=0.56\nRegistry unchanged=true\nExit code: 0\n\n[Verified reference]\njava -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042\nDraft reference=PR-20261216-000042\nReference date=2026-12-16 sequence=42\nSurvey=SUR-తెలుగు images=4 bytes=40\nDraft only; no job scheduled\nRegistry unchanged=true size=4\nExit code: 0\n\n[Verified reference]\nsh ../day-018/setup/11-verify-archive.sh\nArtifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 75\nNo extra non-class payload (no Java source or TSV fixture)\nExit code: 0",
+    "verified": true,
+    "step": 584,
+    "day": 32,
+    "screen": "Bash / 07-artifact-launch.sh",
+    "questions": [],
+    "responses": [
+      {
+        "command": "java -jar build/dist/atsj-manifest.jar packaged/fixtures/manifest/mixed.tsv",
+        "output": "Line 2: ACCEPTED\nLine 3: ACCEPTED\nLine 4: DUPLICATE_ID\nLine 5: INVALID_NUMERIC_FIELD\nLine 6: INVALID_NUMERIC_FIELD\nLine 7: INVALID_COLUMN_COUNT\nLine 8: INVALID_COUNT\nLine 9: INVALID_LATITUDE\nLine 10: INVALID_COLUMN_COUNT\nLine 11: ACCEPTED\nLine 12: ACCEPTED\nAttempted=11 Accepted=4 Rejected=7\nRegistry size=4 Total images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OrderedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Natural IDs=[SUR-1601, SUR-1602, SUR-1603, SUR-తెలుగు]\nImage-ranked top=[SUR-1601, SUR-1602] Next=2\nImage-ranked rest=[SUR-తెలుగు, SUR-1603]\nByte-ranked IDs=[SUR-1601, SUR-1602, SUR-తెలుగు, SUR-1603]\nOriginal order=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.FilteredReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "AND IDs=[SUR-1602, SUR-1601]\nOR IDs=[SUR-1602, SUR-1601, SUR-తెలుగు]\nNOT IDs=[SUR-1603, SUR-తెలుగు]\nPrefix IDs=[SUR-తెలుగు]\nFiltered ranked first=[SUR-1601] Total=2 Next=1\nFiltered ranked second=[SUR-1602] Has next=false\nEmpty total=0\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.StreamReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Stream ranked IDs=[SUR-1601, SUR-1602]\nPage one=[SUR-1601] Total=2 Next=1\nPage two=[SUR-1602] Has next=false\nTop ID=[SUR-1601]\nFirst encountered=SUR-1602\nMissing match=<none>\nLoop parity=true\nOriginal IDs=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nRegistry unchanged=true Images=37",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.NumericReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "All Surveys=4 Images=37 Bytes=370\nAll Min=3 Max=20 AvgImages=9.25\nAll MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nFiltered Surveys=2 Images=30 Bytes=300\nFiltered Min=10 Max=20 AvgImages=15.00\nFiltered MeanSurveyBytesPerImage=10.00 WeightedBytesPerImage=10.00\nEmpty Surveys=0 Images=0 Bytes=0\nEmpty Min=<none> Max=<none> AvgImages=<none>\nEmpty MeanSurveyBytesPerImage=<none> WeightedBytesPerImage=<none>\nLoop parity=true\nRegistry unchanged=true Surveys=4",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.GroupedReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "SMALL Surveys=2 Images=7 Bytes=70\nMEDIUM Surveys=1 Images=10 Bytes=100\nLARGE Surveys=1 Images=20 Bytes=200\nAtLeast10=false Surveys=2 Images=7 Bytes=70\nAtLeast10=true Surveys=2 Images=30 Bytes=300\nFiltered bands=[MEDIUM, LARGE]\nEmpty=false Surveys=0 Images=0 Bytes=0\nEmpty=true Surveys=0 Images=0 Bytes=0\nGroup parity=true\nPartition parity=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.MapReviewDemo packaged/fixtures/manifest/mixed.tsv",
+        "output": "Index keys=[SUR-1602, SUR-1601, SUR-1603, SUR-తెలుగు]\nSUR-1602 images=10\nMissing ID=null\nSMALL representative=SUR-తెలుగు\nMEDIUM representative=SUR-1602\nLARGE representative=SUR-1601\nSMALL IDs=[SUR-1603, SUR-తెలుగు]\nMEDIUM IDs=[SUR-1602]\nLARGE IDs=[SUR-1601]\nIndex parity=true\nGrouped ID count=4\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OptionalReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15",
+        "output": "Preferred present=true\nSelected ID=SUR-1601\nSelected images=20\nFirst eligible ID=SUR-1601\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.RecordReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15",
+        "output": "Selected=SurveyReviewValue[id=SUR-1601, images=20, bytes=200]\nRanked IDs=[SUR-1601]\nFirst ranked=SUR-1601\nReport size=1\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.OutcomeReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15",
+        "output": "Outcome=FALLBACK id=SUR-1601 images=20 bytes=200\nOptional parity=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimestampReviewDemo packaged/fixtures/manifest/mixed.tsv SUR-1602 SUR-1601 15 2026-11-01T06:30:00Z America/Chicago",
+        "output": "Outcome=FALLBACK id=SUR-1601 images=20 bytes=200\nReviewedAt=2026-11-01T06:30:00Z\nDisplay=2026-11-01T01:30-05:00[America/Chicago]\nInstant round trip=true\nOutcome parity=true\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.TimeWindowReviewDemo packaged/fixtures/manifest/mixed.tsv 2026-11-01 America/Chicago",
+        "output": "Report date=2026-11-01 zone=America/Chicago\nWindow UTC=[2026-11-01T05:00:00Z, 2026-11-02T06:00:00Z)\nElapsed=PT25H\nFixture reviews=4 matched=2\n2026-11-01T05:00:00Z FALLBACK id=SUR-1601 images=20 bytes=200\n2026-11-02T05:59:59.999999999Z NO_ELIGIBLE preferred=SUR-1602 fallback=SUR-1601\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.CostEstimateDemo packaged/fixtures/manifest/mixed.tsv 0.015 0.125",
+        "output": "Illustrative rates USD/image=0.015000 USD/decimal GB=0.125000\nAccepted surveys=4\nExact image cost=0.555000\nExact storage cost=0.000000046250000\nExact estimate=0.555000046250000\nRounded estimate USD=0.56\nRegistry unchanged=true",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "java -cp build/dist/atsj-manifest.jar com.atsj.survey.cli.ProcessingReferenceDemo packaged/fixtures/manifest/mixed.tsv SUR-తెలుగు PR-20261216-000042",
+        "output": "Draft reference=PR-20261216-000042\nReference date=2026-12-16 sequence=42\nSurvey=SUR-తెలుగు images=4 bytes=40\nDraft only; no job scheduled\nRegistry unchanged=true size=4",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      },
+      {
+        "command": "sh ../day-018/setup/11-verify-archive.sh",
+        "output": "Artifact exists and is nonempty\ncom/atsj/survey/cli/ManifestImportDemo.class\nMain-Class: com.atsj.survey.cli.ManifestImportDemo\nExact production class set: 75\nNo extra non-class payload (no Java source or TSV fixture)",
+        "exit": 0,
+        "platform": "Linux / GNU Make / OpenJDK 21 compiler and jar modules",
+        "verified": true
+      }
+    ]
+  },
+  "D032-A21": {
+    "time": "16:40",
+    "app": "Workspace",
+    "domain": "Reference design",
+    "path": "career/day-032/02-practice.md",
+    "title": "Practice matcher operations reference contracts and draft ownership independently",
+    "body": "# Independent practice\n1. Predict matches(), find() and lookingAt() for a valid reference, a log-prefixed reference, and a reference with trailing whitespace; run a fresh matcher for each. Explain why searching is not validation.\n2. Write named groups for YYYYMMDD and six digits; test ASCII, full-width and Arabic-Indic digits. Explain why shape alone cannot validate dates. Compare greedy, reluctant and possessive quantifiers on a new delimited log example.\n3. Test the leap day, zero sequence, minimum/maximum supported dates and a fresh locale. Validate canonical parse-format equality without relying on the default locale.\n4. Prepare a draft for a different accepted survey. Confirm an unknown survey, invalid reference and case variant are rejected without registry changes; explicitly update a survey and verify the old draft remains independent. Explain why this is not a queued job.",
+    "te": "Predict the search results, exercise fixed-width syntax and date boundaries, and verify independent immutable drafts with another accepted survey.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 585,
+    "day": 32,
+    "screen": "Workspace / 02-practice.md",
+    "questions": []
+  },
+  "D032-A22": {
+    "time": "17:00",
+    "app": "Workspace",
+    "domain": "Reference design",
+    "path": "career/day-032/03-handover.md",
+    "title": "Handover structured references and prepare unbounded integer totals",
+    "body": "# Day 032 handover\n- Structured processing references enforce a fixed ASCII shape, actual calendar dates, a bounded nonzero sequence and canonical locale-independent formatting.\n- Full-field matching corrects the isolated substring-validation defect. Draft projection preserves existing survey IDs (including Unicode) and exact lookup behavior without scheduling jobs or mutating the registry.\n- Next: BigInteger for unbounded image and byte count aggregation, distinct from earlier long overflow rejection and BigDecimal cost arithmetic.\n- Brief English mentor notes remain in project-first mode; detailed upgrade and learner assessment pending.",
+    "te": "Full-field validation and immutable local drafts are verified. Next, use BigInteger for exact aggregate counts beyond primitive range.",
+    "qs": [],
+    "result": null,
+    "verified": false,
+    "step": 586,
+    "day": 32,
+    "screen": "Workspace / 03-handover.md",
+    "questions": []
   }
 };
 // Derive the navigation registry from the actual published replay, not a second manual list.

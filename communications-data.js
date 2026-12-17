@@ -2995,6 +2995,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Exact illustrative survey estimates verified. Next: regular expressions and structured processing-reference validation.",
       "to": "Engineering team",
       "relatedAction": "Handover exact cost estimation and prepare structured reference validation"
+    },
+    {
+      "id": "COM-246",
+      "day": 32,
+      "step": 565,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-032",
+      "body": "Introduce a separate structured processing reference and local draft. Do not alter existing Unicode survey identifiers or schedule jobs.",
+      "to": "Engineering team",
+      "relatedAction": "Define the structured processing reference and draft boundary"
+    },
+    {
+      "id": "COM-247",
+      "day": 32,
+      "step": 565,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Reference format contract",
+      "body": "PR-YYYYMMDD-NNNNNN uses ASCII digits and an actual calendar date; the sequence is nonzero within six digits. Reject contamination rather than trimming or searching.",
+      "to": "Engineering team",
+      "relatedAction": "Define the structured processing reference and draft boundary"
+    },
+    {
+      "id": "COM-248",
+      "day": 32,
+      "step": 569,
+      "time": "10:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Substring validation defect reproduced",
+      "body": "find() accepted a valid reference inside log text. This violates the whole-field contract; the assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Capture the invalid reference acceptance failure"
+    },
+    {
+      "id": "COM-249",
+      "day": 32,
+      "step": 573,
+      "time": "11:40",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Whole-field correction verified",
+      "body": "The actual parser rejects the contaminated value and accepts the clean reference, extracting date and sequence. The regression probe exits 0.",
+      "to": "Engineering team",
+      "relatedAction": "Verify whole-field matching and close the substring defect"
+    },
+    {
+      "id": "COM-250",
+      "day": 32,
+      "step": 576,
+      "time": "13:40",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Draft integration verification",
+      "body": "The Unicode survey ID resolves with four images and 40 bytes. Malformed shape, impossible date and unknown survey fail separately with exit 2; registry state is unchanged.",
+      "to": "Engineering team",
+      "relatedAction": "Execute Unicode survey draft and distinct invalid request cases"
+    },
+    {
+      "id": "COM-251",
+      "day": 32,
+      "step": 582,
+      "time": "15:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Structured reference contract verified",
+      "body": "50 focused assertions passed including calendar boundaries, locale invariance and independent draft ownership.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused reference and draft regression assertions"
+    },
+    {
+      "id": "COM-252",
+      "day": 32,
+      "step": 583,
+      "time": "16:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Full regression passed",
+      "body": "793 assertions plus the parser probe passed before packaging. Retain all previous entry points.",
+      "to": "Engineering team",
+      "relatedAction": "Run the complete regression suite and regenerate the production archive"
+    },
+    {
+      "id": "COM-253",
+      "day": 32,
+      "step": 586,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 032 handover — ATSJ-032",
+      "body": "Structured reference validation and local draft projection verified. Next: BigInteger and exact aggregate counts.",
+      "to": "Engineering team",
+      "relatedAction": "Handover structured references and prepare unbounded integer totals"
     }
   ],
   "defects": [
@@ -3285,6 +3381,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 547,
       "verifiedAt": 552,
       "proof": "PrematureRoundProbe exited 1: per-line 0.02 vs combined 0.01. ExactBatchProbe exited 0: exact 0.010000000000000, rounded 0.01."
+    },
+    {
+      "id": "BUG-032-A",
+      "title": "Substring matcher accepts contaminated references",
+      "day": 32,
+      "opened": 569,
+      "verifiedAt": 573,
+      "proof": "SubstringValidationProbe exited 1: contaminated input accepted by find(). FullReferenceValidationProbe exited 0: INVALID_REFERENCE_SHAPE for contaminated input, canonical reference accepted."
     }
   ]
 };
