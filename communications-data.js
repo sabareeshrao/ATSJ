@@ -3679,6 +3679,102 @@ window.ATSJ_COMMUNICATIONS={
       "body": "Compressed ZIP export independently verified. Next: streaming SHA-256 integrity checks with an independently trusted expected digest.",
       "to": "Engineering team",
       "relatedAction": "Handover compressed export and prepare artifact integrity verification"
+    },
+    {
+      "id": "COM-303",
+      "day": 39,
+      "step": 716,
+      "time": "09:00",
+      "channel": "Meetings",
+      "from": "lead",
+      "subject": "09:00 stand-up — ATSJ-039",
+      "body": "Add read-only SHA-256 for existing ZIP and CSV artifacts; preserve earlier publication behavior.",
+      "to": "Engineering team",
+      "relatedAction": "Define trusted expected SHA-256 and read-only verification contract"
+    },
+    {
+      "id": "COM-304",
+      "day": 39,
+      "step": 716,
+      "time": "09:00",
+      "channel": "Outlook",
+      "from": "analyst",
+      "subject": "Integrity acceptance requirements",
+      "body": "Compare exact bytes against a separately trusted canonical SHA-256. Report both digests and a separate mismatch exit code; no claim of authenticity or concurrent-file safety.",
+      "to": "Engineering team",
+      "relatedAction": "Define trusted expected SHA-256 and read-only verification contract"
+    },
+    {
+      "id": "COM-305",
+      "day": 39,
+      "step": 718,
+      "time": "09:40",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Size-only verification defect reproduced",
+      "body": "The original and mutated disposable ZIP have identical lengths; the size-only acceptance assertion exits 1.",
+      "to": "Engineering team",
+      "relatedAction": "Reproduce size-only check accepting changed ZIP"
+    },
+    {
+      "id": "COM-306",
+      "day": 39,
+      "step": 725,
+      "time": "12:00",
+      "channel": "Teams",
+      "from": "senior",
+      "subject": "Digest comparison correction verified",
+      "body": "Original verification exits 0; changed copy verification against the original digest exits 2. Independent Python hashes match Java for both observed artifacts.",
+      "to": "Engineering team",
+      "relatedAction": "Verify original and reject equal-length changed ZIP against original digest"
+    },
+    {
+      "id": "COM-307",
+      "day": 39,
+      "step": 726,
+      "time": "13:00",
+      "channel": "Teams",
+      "from": "backend",
+      "subject": "Reference vectors verified",
+      "body": "Java and Python agree on the standard empty and abc SHA-256 values. Exact input bytes, not text normalization, govern the digest.",
+      "to": "Engineering team",
+      "relatedAction": "Verify known empty and abc SHA-256 vectors independently"
+    },
+    {
+      "id": "COM-308",
+      "day": 39,
+      "step": 730,
+      "time": "14:20",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Focused digest tests passed",
+      "body": "33 assertions passed including known vectors, buffer-boundary parity, mutation, malformed expected values and unchanged inputs.",
+      "to": "Engineering team",
+      "relatedAction": "Execute focused SHA-256 digest and verification assertions"
+    },
+    {
+      "id": "COM-309",
+      "day": 39,
+      "step": 732,
+      "time": "15:00",
+      "channel": "Teams",
+      "from": "qa",
+      "subject": "Complete regression passed",
+      "body": "1040 assertions plus the parser probe passed. Earlier ZIP and CSV exports remain compatible.",
+      "to": "Engineering team",
+      "relatedAction": "Run complete clean regression and rebuild production JAR"
+    },
+    {
+      "id": "COM-310",
+      "day": 39,
+      "step": 735,
+      "time": "17:00",
+      "channel": "Outlook",
+      "from": "you",
+      "subject": "Day 039 handover — ATSJ-039",
+      "body": "Read-only integrity verification is available. Next: immutable artifact receipts incorporating size and digest provenance.",
+      "to": "Engineering team",
+      "relatedAction": "Handover streaming digest verification and prepare artifact receipt metadata"
     }
   ],
   "defects": [
@@ -4033,6 +4129,14 @@ window.ATSJ_COMMUNICATIONS={
       "opened": 698,
       "verifiedAt": 703,
       "proof": "UnfinishedZipProbe exited 1 with zip END header not found after closing the entry. FinishedZipProbe exited 0: one complete 17-byte CSV entry; independent ZIP and CSV validation passed."
+    },
+    {
+      "id": "BUG-039-A",
+      "title": "Size-only verification misses same-length changed bytes",
+      "day": 39,
+      "opened": 718,
+      "verifiedAt": 725,
+      "proof": "SizeOnlyDefectProbe exited 1: original and mutated ZIP have equal lengths. ArtifactDigestDemo verify matched original (exit 0), rejected changed copy using original expected digest (exit 2), and independent Python digests matched Java."
     }
   ]
 };

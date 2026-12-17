@@ -489,3 +489,7 @@ Shared answer: Q2099/Q2100.
 |---|---|---:|---|
 | Q2109 | In what order are multiple resources closed by try-with-resources? | 701 | Introduced; practice pending |
 | Q2102 | What is the purpose of BufferedInputStream and BufferedOutputStream? | 707 | Introduced; practice pending |
+
+## Day 039
+
+No original interview questions introduced. The inventory has Java collection hashCode questions, but no directly relevant SHA-256 artifact verification prompt. Do not conflate collection hashing with cryptographic digests or change original question wording.

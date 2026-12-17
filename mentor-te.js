@@ -715,7 +715,27 @@ window.TRANSCRIPT_MENTOR_TE={
     "D038-A17": "The clean package gate passes 1007 assertions plus the parser probe, including all previous export behavior.",
     "D038-A18": "Run all previous archive demos and the new ZIP CLI. Independently verify the ZIP payload and confirm exactly 94 production classes in the JAR.",
     "D038-A19": "Reproduce the unfinished archive defect, trace ownership through stream layers, compare compressed and uncompressed payloads, and distinguish compression from encryption.",
-    "D038-A20": "The project produces verified compressed CSV archives without assembling the entire CSV String. Next, calculate and independently verify SHA-256 artifact digests."
+    "D038-A20": "The project produces verified compressed CSV archives without assembling the entire CSV String. Next, calculate and independently verify SHA-256 artifact digests.",
+    "D039-A01": "Hash the exact existing artifact bytes with a fixed buffer. Compare against a separately trusted expected digest; verification does not authenticate, encrypt or lock a changing artifact.",
+    "D039-A02": "Copy the ZIP bytes, flip one byte in the disposable copy and compare lengths. The size-only rule cannot distinguish equal-length different data.",
+    "D039-A03": "The original and changed ZIP have identical byte counts. The size-only predicate accepts the changed copy and the isolated assertion exits 1.",
+    "D039-A04": "Construct a fresh MessageDigest for each operation, choose an 8192-byte buffer and define exactly 64 lowercase ASCII hex digits. Report unavailable SHA-256 explicitly.",
+    "D039-A05": "Read into the fixed buffer until EOF, update using only the actual number of bytes read, close the InputStream and encode 32 digest bytes as lowercase hexadecimal.",
+    "D039-A06": "Reject malformed expected hex before file access, calculate the actual digest once and return an immutable record retaining both values. Public digest equality is not authentication.",
+    "D039-A07": "Hash prints only the digest; verify shows expected, actual and match. It exits 2 on mismatch while I/O and invalid usage fail separately.",
+    "D039-A08": "Hash the artifact using Python hashlib with a different buffer size, compare canonical Java output and report both observed values and artifact size.",
+    "D039-A09": "Compile the verifier, save the original digest as separate test evidence, display it and check Python independently computes the same digest.",
+    "D039-A10": "The original matches and exits 0; the changed copy reports a different digest and exits 2. Python independently confirms the changed digest, closing the size-only verification defect.",
+    "D039-A11": "Generate a three-byte abc file and an empty file; Java and Python calculate identical standard digests for both.",
+    "D039-A12": "Compare the streaming digest to one-shot reference values for known inputs and six fixture sizes from one byte through over one megabyte. Verify the input remains unchanged.",
+    "D039-A13": "Change one byte beyond the first buffer, verify a mismatched result against the original digest, and ensure both files are unchanged by verification.",
+    "D039-A14": "Reject noncanonical, uppercase, null and whitespace-containing expected values before opening missing files. Verify errors propagate and the isolated test directory is removed.",
+    "D039-A15": "All 33 focused assertions pass, including known vectors, buffer boundaries, mismatch, input rejection and read-only behavior.",
+    "D039-A16": "Append the digest test to the existing suite without altering previous ZIP or CSV test entry points.",
+    "D039-A17": "The clean package gate passes 1040 assertions plus the parser probe. All earlier export contracts still pass.",
+    "D039-A18": "Run every previous archive demo and the new packaged hash and verify commands. Python confirms the actual JAR-generated ZIP digest; archive verification confirms exactly 97 production classes.",
+    "D039-A19": "Keep an original reference digest separate, test an altered copy and boundary inputs, and distinguish CRC, SHA-256 and authenticated metadata.",
+    "D039-A20": "The project can verify exact artifact bytes against independently supplied digest values. Next, connect integrity and size data in immutable artifact receipts."
   },
   "files": {},
   "briefEnglishDays": [
@@ -732,6 +752,7 @@ window.TRANSCRIPT_MENTOR_TE={
     35,
     36,
     37,
-    38
+    38,
+    39
   ]
 };

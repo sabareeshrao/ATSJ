@@ -5718,5 +5718,165 @@
     "path": "career/day-038/03-handover.md",
     "day": 38,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define trusted expected SHA-256 and read-only verification contract",
+    "step": 716,
+    "path": "career/day-039/01-contract.md",
+    "day": 39,
+    "time": "09:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Construct disposable same-length corruption fixture",
+    "step": 717,
+    "path": "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java",
+    "day": 39,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Reproduce size-only check accepting changed ZIP",
+    "step": 718,
+    "path": "career/day-039/setup/01-size-defect.sh",
+    "day": 39,
+    "time": "09:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Initialize SHA-256 and define canonical hex contract",
+    "step": 719,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java",
+    "day": 39,
+    "time": "10:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Read artifact incrementally and finalize only actual bytes",
+    "step": 720,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java",
+    "day": 39,
+    "time": "10:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Validate expected digest and return immutable comparison result",
+    "step": 721,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java",
+    "day": 39,
+    "time": "10:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Expose hash and verify commands with explicit mismatch exit",
+    "step": 722,
+    "path": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java",
+    "day": 39,
+    "time": "11:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Implement independent Python streaming digest parity check",
+    "step": 723,
+    "path": "career/day-039/setup/verify-digest.py",
+    "day": 39,
+    "time": "11:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Calculate original ZIP digest and independently verify exact value",
+    "step": 724,
+    "path": "career/day-039/setup/02-digest-reference.sh",
+    "day": 39,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify original and reject equal-length changed ZIP against original digest",
+    "step": 725,
+    "path": "career/day-039/setup/03-verify-mutation.sh",
+    "day": 39,
+    "time": "12:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify known empty and abc SHA-256 vectors independently",
+    "step": 726,
+    "path": "career/day-039/setup/04-known-vectors.sh",
+    "day": 39,
+    "time": "13:00"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test known vectors and exact chunk boundaries including final partial buffer",
+    "step": 727,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java",
+    "day": 39,
+    "time": "13:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test same-length mutation detection and immutable result fields",
+    "step": 728,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java",
+    "day": 39,
+    "time": "13:40"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Test malformed digest rejection missing file and fixture cleanup",
+    "step": 729,
+    "path": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java",
+    "day": 39,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute focused SHA-256 digest and verification assertions",
+    "step": 730,
+    "path": "career/day-039/setup/05-digest-tests.sh",
+    "day": 39,
+    "time": "14:20"
+  },
+  {
+    "app": "IntelliJ IDEA",
+    "title": "Register artifact digest regression main",
+    "step": 731,
+    "path": "career/project/Makefile",
+    "day": 39,
+    "time": "14:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Run complete clean regression and rebuild production JAR",
+    "step": 732,
+    "path": "career/day-039/setup/06-package-regression.sh",
+    "day": 39,
+    "time": "15:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Verify twenty-one packaged entry points and archive SHA-256 parity",
+    "step": 733,
+    "path": "career/day-039/setup/07-artifact-launch.sh",
+    "day": 39,
+    "time": "15:40"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice digest comparison stable input and trusted expected value",
+    "step": 734,
+    "path": "career/day-039/02-practice.md",
+    "day": 39,
+    "time": "16:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Handover streaming digest verification and prepare artifact receipt metadata",
+    "step": 735,
+    "path": "career/day-039/03-handover.md",
+    "day": 39,
+    "time": "17:00"
   }
 ]

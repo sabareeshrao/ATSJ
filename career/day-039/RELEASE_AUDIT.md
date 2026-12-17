@@ -1,0 +1,6 @@
+# Day 039 release audit
+- Reviewed main b169ecc80888c043baac10ebc549594b8faa4d4e, rules, release checklist, Day38 handover, roadmap, skills and question inventory. 45 baseline registry, replay and Day38 blob hashes matched remote. Clean package re-executed: 1007 assertions plus parser probe, twenty JAR launches, exact 94 production classes.
+- 20 meaningful actions (716–735), no forced original interview questions, two new competencies, eight exact-step communications. Prior replay IDs, source snapshots and mentor narration preserved; only new digest code and Makefile registration added.
+- 55 observed Linux command responses; size-only verification defect reproduced and corrected. 33 new and 1007 existing assertions (1040 total), plus parser probe. Independent Java/Python digest parity, known vectors and actual mismatch exit; twenty-one JAR entry points, exact 97 production classes verified.
+- M07 deepened; milestone count unchanged. A digest is not authentication, concurrent input changes are outside the contract, and expected digest requires independent trust. Native Windows/IDE, live browser/mobile and learner assessment pending.
+- Project-first mode: brief English notes with actual command outputs and exit codes. Detailed upgrade pending.

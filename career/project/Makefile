@@ -119,3 +119,6 @@ PACKAGED_TESTS += com.atsj.survey.service.StreamingSurveyCsvTest
 
 # Day 038 — layered ZIP export and archive verification regression.
 PACKAGED_TESTS += com.atsj.survey.service.ZipCsvPublisherTest
+
+# Day 039 — streaming SHA-256 verification regression.
+PACKAGED_TESTS += com.atsj.survey.service.ArtifactSha256Test

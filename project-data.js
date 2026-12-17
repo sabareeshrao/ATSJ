@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-038",
+  "revision": "atsj-career-039",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -176,7 +176,12 @@ window.DEEPRESEARCH_DATA={
     "ZIP export design": "#84c1b5",
     "ZIP diagnostics": "#e0ab8b",
     "Layered stream implementation": "#9ec5eb",
-    "ZIP integration": "#bba8dc"
+    "ZIP integration": "#bba8dc",
+    "Artifact integrity design": "#84c1b5",
+    "Integrity diagnostics": "#e0ab8b",
+    "Digest implementation": "#9ec5eb",
+    "Digest integration": "#bba8dc",
+    "Digest verification": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -354,7 +359,12 @@ window.DEEPRESEARCH_DATA={
     "ZIP export design": "One-entry ZIP export contract",
     "ZIP diagnostics": "Central-directory completion defect",
     "Layered stream implementation": "Character encoder, byte buffer and ZIP lifecycle",
-    "ZIP integration": "Manifest ZIP artifact integration"
+    "ZIP integration": "Manifest ZIP artifact integration",
+    "Artifact integrity design": "Read-only SHA-256 verification contract",
+    "Integrity diagnostics": "Size-only acceptance and digest mismatch",
+    "Digest implementation": "Incremental digest and canonical hex",
+    "Digest integration": "CLI match and mismatch commands",
+    "Digest verification": "Independent parity, known vectors and input isolation"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -4761,6 +4771,17 @@ window.DEEPRESEARCH_DATA={
           "anchor": "Day 038 · 14:40",
           "status": "Development action",
           "lessonId": "D038-A16"
+        },
+        {
+          "start": 123,
+          "end": 124,
+          "name": "Register artifact digest regression main",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Register artifact digest regression main",
+          "anchor": "Day 039 · 14:40",
+          "status": "Development action",
+          "lessonId": "D039-A16"
         }
       ]
     },
@@ -11663,6 +11684,305 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D038-A20"
         }
       ]
+    },
+    "career/day-039/01-contract.md": {
+      "primary": "Artifact integrity design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define trusted expected SHA-256 and read-only verification contract",
+          "domain": "Artifact integrity design",
+          "kind": "declaration",
+          "comment": "Define trusted expected SHA-256 and read-only verification contract",
+          "anchor": "Day 039 · 09:00",
+          "status": "Development action",
+          "lessonId": "D039-A01"
+        }
+      ]
+    },
+    "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java": {
+      "primary": "Integrity diagnostics",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Construct disposable same-length corruption fixture",
+          "domain": "Integrity diagnostics",
+          "kind": "declaration",
+          "comment": "Construct disposable same-length corruption fixture",
+          "anchor": "Day 039 · 09:20",
+          "status": "Development action",
+          "lessonId": "D039-A02"
+        }
+      ]
+    },
+    "career/day-039/setup/01-size-defect.sh": {
+      "primary": "Integrity diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Reproduce size-only check accepting changed ZIP",
+          "domain": "Integrity diagnostics",
+          "kind": "declaration",
+          "comment": "Reproduce size-only check accepting changed ZIP",
+          "anchor": "Day 039 · 09:40",
+          "status": "Development action",
+          "lessonId": "D039-A03"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java": {
+      "primary": "Digest implementation",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 25,
+          "name": "Initialize SHA-256 and define canonical hex contract",
+          "domain": "Digest implementation",
+          "kind": "declaration",
+          "comment": "Initialize SHA-256 and define canonical hex contract",
+          "anchor": "Day 039 · 10:00",
+          "status": "Development action",
+          "lessonId": "D039-A04"
+        },
+        {
+          "start": 27,
+          "end": 38,
+          "name": "Read artifact incrementally and finalize only actual bytes",
+          "domain": "Digest implementation",
+          "kind": "declaration",
+          "comment": "Read artifact incrementally and finalize only actual bytes",
+          "anchor": "Day 039 · 10:20",
+          "status": "Development action",
+          "lessonId": "D039-A05"
+        },
+        {
+          "start": 40,
+          "end": 62,
+          "name": "Validate expected digest and return immutable comparison result",
+          "domain": "Digest implementation",
+          "kind": "declaration",
+          "comment": "Validate expected digest and return immutable comparison result",
+          "anchor": "Day 039 · 10:40",
+          "status": "Development action",
+          "lessonId": "D039-A06"
+        }
+      ]
+    },
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java": {
+      "primary": "Digest integration",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 23,
+          "name": "Expose hash and verify commands with explicit mismatch exit",
+          "domain": "Digest integration",
+          "kind": "declaration",
+          "comment": "Expose hash and verify commands with explicit mismatch exit",
+          "anchor": "Day 039 · 11:00",
+          "status": "Development action",
+          "lessonId": "D039-A07"
+        }
+      ]
+    },
+    "career/day-039/setup/verify-digest.py": {
+      "primary": "Digest verification",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 19,
+          "name": "Implement independent Python streaming digest parity check",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Implement independent Python streaming digest parity check",
+          "anchor": "Day 039 · 11:20",
+          "status": "Development action",
+          "lessonId": "D039-A08"
+        }
+      ]
+    },
+    "career/day-039/setup/02-digest-reference.sh": {
+      "primary": "Digest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Calculate original ZIP digest and independently verify exact value",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Calculate original ZIP digest and independently verify exact value",
+          "anchor": "Day 039 · 11:40",
+          "status": "Development action",
+          "lessonId": "D039-A09"
+        }
+      ]
+    },
+    "career/day-039/setup/03-verify-mutation.sh": {
+      "primary": "Integrity diagnostics",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Verify original and reject equal-length changed ZIP against original digest",
+          "domain": "Integrity diagnostics",
+          "kind": "declaration",
+          "comment": "Verify original and reject equal-length changed ZIP against original digest",
+          "anchor": "Day 039 · 12:00",
+          "status": "Development action",
+          "lessonId": "D039-A10"
+        }
+      ]
+    },
+    "career/day-039/setup/04-known-vectors.sh": {
+      "primary": "Digest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Verify known empty and abc SHA-256 vectors independently",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Verify known empty and abc SHA-256 vectors independently",
+          "anchor": "Day 039 · 13:00",
+          "status": "Development action",
+          "lessonId": "D039-A11"
+        }
+      ]
+    },
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java": {
+      "primary": "Digest verification",
+      "layer": "Java source",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 50,
+          "name": "Test known vectors and exact chunk boundaries including final partial buffer",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Test known vectors and exact chunk boundaries including final partial buffer",
+          "anchor": "Day 039 · 13:20",
+          "status": "Development action",
+          "lessonId": "D039-A12"
+        },
+        {
+          "start": 52,
+          "end": 68,
+          "name": "Test same-length mutation detection and immutable result fields",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Test same-length mutation detection and immutable result fields",
+          "anchor": "Day 039 · 13:40",
+          "status": "Development action",
+          "lessonId": "D039-A13"
+        },
+        {
+          "start": 70,
+          "end": 94,
+          "name": "Test malformed digest rejection missing file and fixture cleanup",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Test malformed digest rejection missing file and fixture cleanup",
+          "anchor": "Day 039 · 14:00",
+          "status": "Development action",
+          "lessonId": "D039-A14"
+        }
+      ]
+    },
+    "career/day-039/setup/05-digest-tests.sh": {
+      "primary": "Digest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 2,
+          "name": "Execute focused SHA-256 digest and verification assertions",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Execute focused SHA-256 digest and verification assertions",
+          "anchor": "Day 039 · 14:20",
+          "status": "Development action",
+          "lessonId": "D039-A15"
+        }
+      ]
+    },
+    "career/day-039/setup/06-package-regression.sh": {
+      "primary": "Build integration",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Run complete clean regression and rebuild production JAR",
+          "domain": "Build integration",
+          "kind": "declaration",
+          "comment": "Run complete clean regression and rebuild production JAR",
+          "anchor": "Day 039 · 15:00",
+          "status": "Development action",
+          "lessonId": "D039-A17"
+        }
+      ]
+    },
+    "career/day-039/setup/07-artifact-launch.sh": {
+      "primary": "Digest verification",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 33,
+          "name": "Verify twenty-one packaged entry points and archive SHA-256 parity",
+          "domain": "Digest verification",
+          "kind": "declaration",
+          "comment": "Verify twenty-one packaged entry points and archive SHA-256 parity",
+          "anchor": "Day 039 · 15:40",
+          "status": "Development action",
+          "lessonId": "D039-A18"
+        }
+      ]
+    },
+    "career/day-039/02-practice.md": {
+      "primary": "Artifact integrity design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Practice digest comparison stable input and trusted expected value",
+          "domain": "Artifact integrity design",
+          "kind": "declaration",
+          "comment": "Practice digest comparison stable input and trusted expected value",
+          "anchor": "Day 039 · 16:20",
+          "status": "Development action",
+          "lessonId": "D039-A19"
+        }
+      ]
+    },
+    "career/day-039/03-handover.md": {
+      "primary": "Artifact integrity design",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Handover streaming digest verification and prepare artifact receipt metadata",
+          "domain": "Artifact integrity design",
+          "kind": "declaration",
+          "comment": "Handover streaming digest verification and prepare artifact receipt metadata",
+          "anchor": "Day 039 · 17:00",
+          "status": "Development action",
+          "lessonId": "D039-A20"
+        }
+      ]
     }
   },
   "sections": [
@@ -12049,6 +12369,17 @@ window.DEEPRESEARCH_DATA={
         "Layered stream implementation",
         "Archive verification",
         "ZIP integration",
+        "Build integration"
+      ]
+    ],
+    [
+      "Day 039",
+      [
+        "Artifact integrity design",
+        "Integrity diagnostics",
+        "Digest implementation",
+        "Digest integration",
+        "Digest verification",
         "Build integration"
       ]
     ]
@@ -12957,6 +13288,31 @@ window.DEEPRESEARCH_DATA={
         "career/day-038/setup/07-artifact-launch.sh#L1-L29",
         "career/day-038/02-practice.md#L1-L5",
         "career/day-038/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 039 · SHA-256 artifact integrity and streaming digest verification",
+      "ids": [
+        "career/day-039/01-contract.md#L1-L6",
+        "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java#L1-L19",
+        "career/day-039/setup/01-size-defect.sh#L1-L4",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L1-L25",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L27-L38",
+        "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L40-L62",
+        "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java#L1-L23",
+        "career/day-039/setup/verify-digest.py#L1-L19",
+        "career/day-039/setup/02-digest-reference.sh#L1-L4",
+        "career/day-039/setup/03-verify-mutation.sh#L1-L5",
+        "career/day-039/setup/04-known-vectors.sh#L1-L6",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L1-L50",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L52-L68",
+        "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L70-L94",
+        "career/day-039/setup/05-digest-tests.sh#L1-L2",
+        "career/project/Makefile#L123-L124",
+        "career/day-039/setup/06-package-regression.sh#L1-L1",
+        "career/day-039/setup/07-artifact-launch.sh#L1-L33",
+        "career/day-039/02-practice.md#L1-L5",
+        "career/day-039/03-handover.md#L1-L5"
       ]
     }
   ],
@@ -17958,6 +18314,146 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-038/02-practice.md#L1-L5"
+    },
+    {
+      "to": "career/day-039/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-038/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-039/setup/01-size-defect.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java#L1-L19"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L1-L25",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/01-size-defect.sh#L1-L4"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L27-L38",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L1-L25"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L40-L62",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L27-L38"
+    },
+    {
+      "to": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java#L1-L23",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L40-L62"
+    },
+    {
+      "to": "career/day-039/setup/verify-digest.py#L1-L19",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java#L1-L23"
+    },
+    {
+      "to": "career/day-039/setup/02-digest-reference.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/verify-digest.py#L1-L19"
+    },
+    {
+      "to": "career/day-039/setup/03-verify-mutation.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/02-digest-reference.sh#L1-L4"
+    },
+    {
+      "to": "career/day-039/setup/04-known-vectors.sh#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/03-verify-mutation.sh#L1-L5"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L1-L50",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/04-known-vectors.sh#L1-L6"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L52-L68",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L1-L50"
+    },
+    {
+      "to": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L70-L94",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L52-L68"
+    },
+    {
+      "to": "career/day-039/setup/05-digest-tests.sh#L1-L2",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L70-L94"
+    },
+    {
+      "to": "career/project/Makefile#L123-L124",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/05-digest-tests.sh#L1-L2"
+    },
+    {
+      "to": "career/day-039/setup/06-package-regression.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/project/Makefile#L123-L124"
+    },
+    {
+      "to": "career/day-039/setup/07-artifact-launch.sh#L1-L33",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "to": "career/day-039/02-practice.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/setup/07-artifact-launch.sh#L1-L33"
+    },
+    {
+      "to": "career/day-039/03-handover.md#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-039/02-practice.md#L1-L5"
     }
   ],
   "events": [
@@ -18675,7 +19171,27 @@ window.DEEPRESEARCH_DATA={
     "career/day-038/setup/06-package-regression.sh#L1-L1",
     "career/day-038/setup/07-artifact-launch.sh#L1-L29",
     "career/day-038/02-practice.md#L1-L5",
-    "career/day-038/03-handover.md#L1-L5"
+    "career/day-038/03-handover.md#L1-L5",
+    "career/day-039/01-contract.md#L1-L6",
+    "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java#L1-L19",
+    "career/day-039/setup/01-size-defect.sh#L1-L4",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L1-L25",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L27-L38",
+    "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L40-L62",
+    "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java#L1-L23",
+    "career/day-039/setup/verify-digest.py#L1-L19",
+    "career/day-039/setup/02-digest-reference.sh#L1-L4",
+    "career/day-039/setup/03-verify-mutation.sh#L1-L5",
+    "career/day-039/setup/04-known-vectors.sh#L1-L6",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L1-L50",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L52-L68",
+    "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L70-L94",
+    "career/day-039/setup/05-digest-tests.sh#L1-L2",
+    "career/project/Makefile#L123-L124",
+    "career/day-039/setup/06-package-regression.sh#L1-L1",
+    "career/day-039/setup/07-artifact-launch.sh#L1-L33",
+    "career/day-039/02-practice.md#L1-L5",
+    "career/day-039/03-handover.md#L1-L5"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -18910,9 +19426,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 572,
-    "blocks": 715,
-    "steps": 715,
+    "files": 587,
+    "blocks": 735,
+    "steps": 735,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -22490,6 +23006,106 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 038 · Handover compressed export and prepare artifact integrity verification",
       "startStep": 715,
       "id": "career/day-038/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 039 · Define trusted expected SHA-256 and read-only verification contract",
+      "startStep": 716,
+      "id": "career/day-039/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 039 · Construct disposable same-length corruption fixture",
+      "startStep": 717,
+      "id": "career/project/packaged/fixtures/digest/SizeOnlyDefectProbe.java#L1-L19"
+    },
+    {
+      "title": "Day 039 · Reproduce size-only check accepting changed ZIP",
+      "startStep": 718,
+      "id": "career/day-039/setup/01-size-defect.sh#L1-L4"
+    },
+    {
+      "title": "Day 039 · Initialize SHA-256 and define canonical hex contract",
+      "startStep": 719,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L1-L25"
+    },
+    {
+      "title": "Day 039 · Read artifact incrementally and finalize only actual bytes",
+      "startStep": 720,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L27-L38"
+    },
+    {
+      "title": "Day 039 · Validate expected digest and return immutable comparison result",
+      "startStep": 721,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/service/ArtifactSha256.java#L40-L62"
+    },
+    {
+      "title": "Day 039 · Expose hash and verify commands with explicit mismatch exit",
+      "startStep": 722,
+      "id": "career/project/packaged/src/main/java/com/atsj/survey/cli/ArtifactDigestDemo.java#L1-L23"
+    },
+    {
+      "title": "Day 039 · Implement independent Python streaming digest parity check",
+      "startStep": 723,
+      "id": "career/day-039/setup/verify-digest.py#L1-L19"
+    },
+    {
+      "title": "Day 039 · Calculate original ZIP digest and independently verify exact value",
+      "startStep": 724,
+      "id": "career/day-039/setup/02-digest-reference.sh#L1-L4"
+    },
+    {
+      "title": "Day 039 · Verify original and reject equal-length changed ZIP against original digest",
+      "startStep": 725,
+      "id": "career/day-039/setup/03-verify-mutation.sh#L1-L5"
+    },
+    {
+      "title": "Day 039 · Verify known empty and abc SHA-256 vectors independently",
+      "startStep": 726,
+      "id": "career/day-039/setup/04-known-vectors.sh#L1-L6"
+    },
+    {
+      "title": "Day 039 · Test known vectors and exact chunk boundaries including final partial buffer",
+      "startStep": 727,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L1-L50"
+    },
+    {
+      "title": "Day 039 · Test same-length mutation detection and immutable result fields",
+      "startStep": 728,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L52-L68"
+    },
+    {
+      "title": "Day 039 · Test malformed digest rejection missing file and fixture cleanup",
+      "startStep": 729,
+      "id": "career/project/packaged/src/test/java/com/atsj/survey/service/ArtifactSha256Test.java#L70-L94"
+    },
+    {
+      "title": "Day 039 · Execute focused SHA-256 digest and verification assertions",
+      "startStep": 730,
+      "id": "career/day-039/setup/05-digest-tests.sh#L1-L2"
+    },
+    {
+      "title": "Day 039 · Register artifact digest regression main",
+      "startStep": 731,
+      "id": "career/project/Makefile#L123-L124"
+    },
+    {
+      "title": "Day 039 · Run complete clean regression and rebuild production JAR",
+      "startStep": 732,
+      "id": "career/day-039/setup/06-package-regression.sh#L1-L1"
+    },
+    {
+      "title": "Day 039 · Verify twenty-one packaged entry points and archive SHA-256 parity",
+      "startStep": 733,
+      "id": "career/day-039/setup/07-artifact-launch.sh#L1-L33"
+    },
+    {
+      "title": "Day 039 · Practice digest comparison stable input and trusted expected value",
+      "startStep": 734,
+      "id": "career/day-039/02-practice.md#L1-L5"
+    },
+    {
+      "title": "Day 039 · Handover streaming digest verification and prepare artifact receipt metadata",
+      "startStep": 735,
+      "id": "career/day-039/03-handover.md#L1-L5"
     }
   ]
 };

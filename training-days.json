@@ -444,5 +444,18 @@
     "communications": 8,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 39,
+    "title": "SHA-256 artifact integrity and streaming digest verification",
+    "start": 716,
+    "end": 735,
+    "actions": 20,
+    "questions": 0,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

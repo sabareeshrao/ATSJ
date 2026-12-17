@@ -1311,6 +1311,11 @@
           "day": 38,
           "step": 710,
           "path": "career/day-038/VERIFICATION.md"
+        },
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
         }
       ]
     },
@@ -1461,6 +1466,11 @@
           "day": 38,
           "step": 710,
           "path": "career/day-038/VERIFICATION.md"
+        },
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
         }
       ]
     },
@@ -1636,6 +1646,11 @@
           "day": 38,
           "step": 710,
           "path": "career/day-038/VERIFICATION.md"
+        },
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
         }
       ]
     },
@@ -2646,6 +2661,11 @@
           "day": 37,
           "step": 690,
           "path": "career/day-037/VERIFICATION.md"
+        },
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
         }
       ]
     },
@@ -2726,6 +2746,11 @@
           "day": 38,
           "step": 710,
           "path": "career/day-038/VERIFICATION.md"
+        },
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
         }
       ]
     },
@@ -2741,6 +2766,41 @@
           "day": 38,
           "step": 710,
           "path": "career/day-038/VERIFICATION.md"
+        },
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0140",
+      "day": 39,
+      "category": "Core Java",
+      "name": "Calculate SHA-256 incrementally with MessageDigest and HexFormat",
+      "step": 719,
+      "proof": "Read a stable file through a fixed buffer, update actual byte count, finalize once and validate canonical hexadecimal output.",
+      "evidence": [
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
+        }
+      ]
+    },
+    {
+      "id": "SK-0141",
+      "day": 39,
+      "category": "Development",
+      "name": "Verify artifact integrity against an independently trusted digest",
+      "step": 721,
+      "proof": "Retain expected and observed hashes, expose distinct mismatch status, detect equal-length corruption, verify known vectors and independently calculate observed digests.",
+      "evidence": [
+        {
+          "day": 39,
+          "step": 730,
+          "path": "career/day-039/VERIFICATION.md"
         }
       ]
     }
@@ -3368,6 +3428,26 @@
         "Outlook"
       ],
       "task": "Produce a ZIP, verify entry metadata, independent CRC and payload bytes, and demonstrate that incomplete/failed archive generation cannot replace the prior export."
+    },
+    {
+      "day": 39,
+      "achievement": "Incremental SHA-256, bounded byte buffer, canonical hexadecimal text, trusted expected digest comparison, known vectors and mutation detection.",
+      "next": "Immutable artifact receipts and digest provenance",
+      "reference": "33 new assertions, 1040 total; size-only defect corrected; 97 production classes and twenty-one JAR entry points",
+      "tech": [
+        "Java",
+        "MessageDigest",
+        "InputStream",
+        "HexFormat",
+        "Pattern",
+        "Python hashlib",
+        "GNU Make",
+        "Bash",
+        "IntelliJ IDEA",
+        "Teams",
+        "Outlook"
+      ],
+      "task": "Verify original and changed artifacts against a separately retained reference digest; inspect both values and compare Java to Python. Explain digest versus authentication."
     }
   ],
   "technologies": [
