@@ -55,10 +55,11 @@
 | 051 | Published | Explicit snapshot lineage and guarded successor publication with parent fingerprint | 21 | 957–977 | 0 | Not assessed |
 | 052 | Published | Bounded multi-generation ancestry walk and missing-parent diagnostics | 21 | 978–998 | 0 | Not assessed |
 | 053 | Published | Integrated operator review workflow: intake, decision, save and verified ancestry | 22 | 999–1020 | 1 | Not assessed |
-| 054 | Planned | Core-domain end-to-end acceptance audit and repeatable operator handover | — | — | — | Not started |
-| 055–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
+| 054 | Published | Core-domain end-to-end acceptance audit and repeatable operator handover | 16 | 1021–1036 | 2 | Not assessed |
+| 055 | Planned | Core Java phase acceptance gate and Advanced Java prerequisite handover | — | — | — | Not started |
+| 056–365 | Planned | Progressive project development; days assigned as prerequisites are established | — | — | — | Not started |
 
-Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 53. Original questions: 2308. Introduced: 285. Unmapped: 2023. Learner-verified: 0.
+Curriculum target: 365 accelerated working days, adjustable according to coverage. Published days and milestone acceptance criteria retained. Published days: 54. Original questions: 2308. Introduced: 287. Unmapped: 2021. Learner-verified: 0.
 
 See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [day-003](career/day-003/README.md), [day-004](career/day-004/README.md), [day-005](career/day-005/README.md), [day-006](career/day-006/README.md), [day-007](career/day-007/README.md), [day-008](career/day-008/README.md), [day-009](career/day-009/README.md), [question tracker](interview/QUESTION_TRACKER.md), [machine-readable day tracker](training-days.json).
 
@@ -119,6 +120,7 @@ See [day-001](career/day-001/README.md), [day-002](career/day-002/README.md), [d
 | 051 | 5 | 2 | 1 | 8 |
 | 052 | 6 | 2 | 1 | 9 |
 | 053 | 6 | 2 | 1 | 9 |
+| 054 | 5 | 2 | 1 | 8 |
 
 See [communication register](communications/README.md). Messages are project replay records, not live deliveries.
 
@@ -130,7 +132,7 @@ Communication display rule: exact-step arrivals only; the window is hidden on qu
 
 ## Replay consolidation
 
-The first 112 replay events were consolidated into 56 substantive actions. Current total: 1020 substantive actions / 1020 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
+The first 112 replay events were consolidated into 56 substantive actions. Current total: 1036 substantive actions / 1036 replay steps. Prior version 4 links migrate to the corresponding action. Original question and skill IDs remain stable.
 
 [Days 004–008 audit and mentor improvements](DAYS_004_008_AUDIT.md).
 
@@ -227,3 +229,5 @@ Mentor narration: Days 001–024 retain detailed Telugu-English explanations. Da
 [Day 052](career/day-052/README.md) · [Actual execution evidence](career/day-052/VERIFICATION.md).
 
 [Day 053](career/day-053/README.md) · [Actual execution evidence](career/day-053/VERIFICATION.md).
+
+[Day 054](career/day-054/README.md) · [Actual execution evidence](career/day-054/VERIFICATION.md).

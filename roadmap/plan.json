@@ -23,6 +23,11 @@
               "day": 3,
               "step": 40,
               "path": "career/day-003/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1027,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         },
@@ -41,6 +46,11 @@
               "day": 5,
               "step": 68,
               "path": "career/day-005/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1027,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         },
@@ -54,6 +64,11 @@
               "day": 6,
               "step": 80,
               "path": "career/day-006/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1027,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         },
@@ -77,6 +92,11 @@
               "day": 9,
               "step": 125,
               "path": "career/day-009/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1027,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         },
@@ -90,6 +110,11 @@
               "day": 10,
               "step": 139,
               "path": "career/day-010/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1027,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         },
@@ -113,6 +138,11 @@
               "day": 18,
               "step": 279,
               "path": "career/day-018/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1027,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         },
@@ -321,6 +351,11 @@
               "day": 53,
               "step": 1018,
               "path": "career/day-053/VERIFICATION.md"
+            },
+            {
+              "day": 54,
+              "step": 1032,
+              "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md"
             }
           ]
         }

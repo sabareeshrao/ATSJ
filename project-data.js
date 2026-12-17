@@ -1,5 +1,5 @@
 window.DEEPRESEARCH_DATA={
-  "revision": "atsj-career-053",
+  "revision": "atsj-career-054",
   "palette": {
     "Orientation": "#91b7e8",
     "Environment setup": "#cfb37c",
@@ -244,7 +244,11 @@ window.DEEPRESEARCH_DATA={
     "Operator implementation": "#9ec5eb",
     "Operator integration": "#bba8dc",
     "Operator diagnostics": "#e0ab8b",
-    "Operator verification": "#b7d99e"
+    "Operator verification": "#b7d99e",
+    "Core acceptance": "#84c1b5",
+    "Core build evidence": "#9ec5eb",
+    "Core evidence gate": "#e0ab8b",
+    "Repeatable operator acceptance": "#b7d99e"
   },
   "descriptions": {
     "Orientation": "Aerial survey platform and working practices",
@@ -490,7 +494,11 @@ window.DEEPRESEARCH_DATA={
     "Operator implementation": "Composition of verified domain services",
     "Operator integration": "Intake, decision advancement and anchored audit",
     "Operator diagnostics": "Unanchored publication, rejected commands and no-clobber",
-    "Operator verification": "Independent persistence, audit and local integration checks"
+    "Operator verification": "Independent persistence, audit and local integration checks",
+    "Core acceptance": "Milestone matrix and phase handover",
+    "Core build evidence": "Full build and packaged visibility",
+    "Core evidence gate": "Current executable acceptance criteria",
+    "Repeatable operator acceptance": "Isolated packaged workflow and exact output comparisons"
   },
   "layerPalette": {
     "Work notes": "#91b7e8",
@@ -16540,6 +16548,260 @@ window.DEEPRESEARCH_DATA={
           "lessonId": "D053-A22"
         }
       ]
+    },
+    "career/day-054/01-contract.md": {
+      "primary": "Core acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Define the acceptance audit without expanding production code",
+          "domain": "Core acceptance",
+          "kind": "declaration",
+          "comment": "Define the acceptance audit without expanding production code",
+          "anchor": "Day 054 · 09:00",
+          "status": "Development action",
+          "lessonId": "D054-A01"
+        }
+      ]
+    },
+    "career/day-054/setup/01-clean-package.sh": {
+      "primary": "Core build evidence",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Clean rebuild and capture every configured test response",
+          "domain": "Core build evidence",
+          "kind": "declaration",
+          "comment": "Clean rebuild and capture every configured test response",
+          "anchor": "Day 054 · 09:20",
+          "status": "Development action",
+          "lessonId": "D054-A02"
+        }
+      ]
+    },
+    "career/day-054/setup/02-archive-visibility.sh": {
+      "primary": "Core build evidence",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Inspect the actual production archive and visibility boundaries",
+          "domain": "Core build evidence",
+          "kind": "declaration",
+          "comment": "Inspect the actual production archive and visibility boundaries",
+          "anchor": "Day 054 · 09:50",
+          "status": "Development action",
+          "lessonId": "D054-A03"
+        }
+      ]
+    },
+    "career/day-054/setup/audit-core.py": {
+      "primary": "Core evidence gate",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 34,
+          "name": "Inventory actual test mains and parse passing assertion counts",
+          "domain": "Core evidence gate",
+          "kind": "declaration",
+          "comment": "Inventory actual test mains and parse passing assertion counts",
+          "anchor": "Day 054 · 10:20",
+          "status": "Development action",
+          "lessonId": "D054-A04"
+        },
+        {
+          "start": 36,
+          "end": 62,
+          "name": "Map M01 through M05 to precise passing evidence",
+          "domain": "Core evidence gate",
+          "kind": "declaration",
+          "comment": "Map M01 through M05 to precise passing evidence",
+          "anchor": "Day 054 · 10:50",
+          "status": "Development action",
+          "lessonId": "D054-A05"
+        },
+        {
+          "start": 63,
+          "end": 80,
+          "name": "Map M06 and M07 to build and integrated core behaviors",
+          "domain": "Core evidence gate",
+          "kind": "declaration",
+          "comment": "Map M06 and M07 to build and integrated core behaviors",
+          "anchor": "Day 054 · 11:15",
+          "status": "Development action",
+          "lessonId": "D054-A06"
+        }
+      ]
+    },
+    "career/day-054/setup/03-milestone-audit.sh": {
+      "primary": "Core evidence gate",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 1,
+          "name": "Execute the seven-milestone evidence gate",
+          "domain": "Core evidence gate",
+          "kind": "declaration",
+          "comment": "Execute the seven-milestone evidence gate",
+          "anchor": "Day 054 · 11:40",
+          "status": "Development action",
+          "lessonId": "D054-A07"
+        }
+      ]
+    },
+    "career/day-054/setup/04-missing-evidence.sh": {
+      "primary": "Core evidence gate",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 3,
+          "name": "Prove missing required evidence rejects and restore the genuine audit",
+          "domain": "Core evidence gate",
+          "kind": "declaration",
+          "comment": "Prove missing required evidence rejects and restore the genuine audit",
+          "anchor": "Day 054 · 12:10",
+          "status": "Development action",
+          "lessonId": "D054-A08"
+        }
+      ]
+    },
+    "career/day-054/setup/run-operator-acceptance.sh": {
+      "primary": "Repeatable operator acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 20,
+          "name": "Design a caller-owned empty-workspace and absolute-JAR contract",
+          "domain": "Repeatable operator acceptance",
+          "kind": "declaration",
+          "comment": "Design a caller-owned empty-workspace and absolute-JAR contract",
+          "anchor": "Day 054 · 13:00",
+          "status": "Development action",
+          "lessonId": "D054-A09"
+        },
+        {
+          "start": 21,
+          "end": 46,
+          "name": "Package the fixture and retained-anchor operator sequence",
+          "domain": "Repeatable operator acceptance",
+          "kind": "declaration",
+          "comment": "Package the fixture and retained-anchor operator sequence",
+          "anchor": "Day 054 · 13:30",
+          "status": "Development action",
+          "lessonId": "D054-A10"
+        }
+      ]
+    },
+    "career/day-054/setup/05-external-workspaces.sh": {
+      "primary": "Repeatable operator acceptance",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Run the packaged workflow twice from isolated external directories",
+          "domain": "Repeatable operator acceptance",
+          "kind": "declaration",
+          "comment": "Run the packaged workflow twice from isolated external directories",
+          "anchor": "Day 054 · 14:00",
+          "status": "Development action",
+          "lessonId": "D054-A11"
+        }
+      ]
+    },
+    "career/day-054/setup/06-compare-guard.sh": {
+      "primary": "Repeatable operator acceptance",
+      "layer": "Terminal",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 5,
+          "name": "Prove byte-for-byte repeatability and rejection of a nonempty workspace",
+          "domain": "Repeatable operator acceptance",
+          "kind": "declaration",
+          "comment": "Prove byte-for-byte repeatability and rejection of a nonempty workspace",
+          "anchor": "Day 054 · 14:30",
+          "status": "Development action",
+          "lessonId": "D054-A12"
+        }
+      ]
+    },
+    "career/day-054/CORE_ACCEPTANCE_MATRIX.md": {
+      "primary": "Core acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 16,
+          "name": "Reconcile original milestone criteria with current test evidence",
+          "domain": "Core acceptance",
+          "kind": "declaration",
+          "comment": "Reconcile original milestone criteria with current test evidence",
+          "anchor": "Day 054 · 15:00",
+          "status": "Development action",
+          "lessonId": "D054-A13"
+        }
+      ]
+    },
+    "career/day-054/OPERATOR_RUNBOOK.md": {
+      "primary": "Repeatable operator acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 24,
+          "name": "Document a reproducible packaged handover",
+          "domain": "Repeatable operator acceptance",
+          "kind": "declaration",
+          "comment": "Document a reproducible packaged handover",
+          "anchor": "Day 054 · 15:30",
+          "status": "Development action",
+          "lessonId": "D054-A14"
+        }
+      ]
+    },
+    "career/day-054/02-practice.md": {
+      "primary": "Core acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 6,
+          "name": "Practice independent acceptance and interpret rejection results",
+          "domain": "Core acceptance",
+          "kind": "declaration",
+          "comment": "Practice independent acceptance and interpret rejection results",
+          "anchor": "Day 054 · 16:00",
+          "status": "Development action",
+          "lessonId": "D054-A15"
+        }
+      ]
+    },
+    "career/day-054/03-handover.md": {
+      "primary": "Core acceptance",
+      "layer": "Work notes",
+      "blocks": [
+        {
+          "start": 1,
+          "end": 4,
+          "name": "Prepare the formal Day 55 phase gate",
+          "domain": "Core acceptance",
+          "kind": "declaration",
+          "comment": "Prepare the formal Day 55 phase gate",
+          "anchor": "Day 054 · 16:30",
+          "status": "Development action",
+          "lessonId": "D054-A16"
+        }
+      ]
     }
   },
   "sections": [
@@ -17092,6 +17354,15 @@ window.DEEPRESEARCH_DATA={
         "Operator diagnostics",
         "Operator verification",
         "Build integration"
+      ]
+    ],
+    [
+      "Day 054",
+      [
+        "Core acceptance",
+        "Core build evidence",
+        "Core evidence gate",
+        "Repeatable operator acceptance"
       ]
     ]
   ],
@@ -18379,6 +18650,27 @@ window.DEEPRESEARCH_DATA={
         "career/day-053/setup/10-artifact-launch.sh#L1-L5",
         "career/day-053/02-practice.md#L1-L2",
         "career/day-053/03-handover.md#L1-L5"
+      ]
+    },
+    {
+      "name": "Day 054 · Core-domain end-to-end acceptance audit and repeatable operator handover",
+      "ids": [
+        "career/day-054/01-contract.md#L1-L6",
+        "career/day-054/setup/01-clean-package.sh#L1-L4",
+        "career/day-054/setup/02-archive-visibility.sh#L1-L5",
+        "career/day-054/setup/audit-core.py#L1-L34",
+        "career/day-054/setup/audit-core.py#L36-L62",
+        "career/day-054/setup/audit-core.py#L63-L80",
+        "career/day-054/setup/03-milestone-audit.sh#L1-L1",
+        "career/day-054/setup/04-missing-evidence.sh#L1-L3",
+        "career/day-054/setup/run-operator-acceptance.sh#L1-L20",
+        "career/day-054/setup/run-operator-acceptance.sh#L21-L46",
+        "career/day-054/setup/05-external-workspaces.sh#L1-L4",
+        "career/day-054/setup/06-compare-guard.sh#L1-L5",
+        "career/day-054/CORE_ACCEPTANCE_MATRIX.md#L1-L16",
+        "career/day-054/OPERATOR_RUNBOOK.md#L1-L24",
+        "career/day-054/02-practice.md#L1-L6",
+        "career/day-054/03-handover.md#L1-L4"
       ]
     }
   ],
@@ -25515,6 +25807,118 @@ window.DEEPRESEARCH_DATA={
       "kind": "workflow",
       "confidence": "high",
       "from": "career/day-053/02-practice.md#L1-L2"
+    },
+    {
+      "to": "career/day-054/01-contract.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-053/03-handover.md#L1-L5"
+    },
+    {
+      "to": "career/day-054/setup/01-clean-package.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/01-contract.md#L1-L6"
+    },
+    {
+      "to": "career/day-054/setup/02-archive-visibility.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/01-clean-package.sh#L1-L4"
+    },
+    {
+      "to": "career/day-054/setup/audit-core.py#L1-L34",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/02-archive-visibility.sh#L1-L5"
+    },
+    {
+      "to": "career/day-054/setup/audit-core.py#L36-L62",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/audit-core.py#L1-L34"
+    },
+    {
+      "to": "career/day-054/setup/audit-core.py#L63-L80",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/audit-core.py#L36-L62"
+    },
+    {
+      "to": "career/day-054/setup/03-milestone-audit.sh#L1-L1",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/audit-core.py#L63-L80"
+    },
+    {
+      "to": "career/day-054/setup/04-missing-evidence.sh#L1-L3",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/03-milestone-audit.sh#L1-L1"
+    },
+    {
+      "to": "career/day-054/setup/run-operator-acceptance.sh#L1-L20",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/04-missing-evidence.sh#L1-L3"
+    },
+    {
+      "to": "career/day-054/setup/run-operator-acceptance.sh#L21-L46",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/run-operator-acceptance.sh#L1-L20"
+    },
+    {
+      "to": "career/day-054/setup/05-external-workspaces.sh#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/run-operator-acceptance.sh#L21-L46"
+    },
+    {
+      "to": "career/day-054/setup/06-compare-guard.sh#L1-L5",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/05-external-workspaces.sh#L1-L4"
+    },
+    {
+      "to": "career/day-054/CORE_ACCEPTANCE_MATRIX.md#L1-L16",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/setup/06-compare-guard.sh#L1-L5"
+    },
+    {
+      "to": "career/day-054/OPERATOR_RUNBOOK.md#L1-L24",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/CORE_ACCEPTANCE_MATRIX.md#L1-L16"
+    },
+    {
+      "to": "career/day-054/02-practice.md#L1-L6",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/OPERATOR_RUNBOOK.md#L1-L24"
+    },
+    {
+      "to": "career/day-054/03-handover.md#L1-L4",
+      "evidence": "The prior engineering action enables the next action.",
+      "kind": "workflow",
+      "confidence": "high",
+      "from": "career/day-054/02-practice.md#L1-L6"
     }
   ],
   "events": [
@@ -26537,7 +26941,23 @@ window.DEEPRESEARCH_DATA={
     "career/day-053/setup/09-package-regression.sh#L1-L1",
     "career/day-053/setup/10-artifact-launch.sh#L1-L5",
     "career/day-053/02-practice.md#L1-L2",
-    "career/day-053/03-handover.md#L1-L5"
+    "career/day-053/03-handover.md#L1-L5",
+    "career/day-054/01-contract.md#L1-L6",
+    "career/day-054/setup/01-clean-package.sh#L1-L4",
+    "career/day-054/setup/02-archive-visibility.sh#L1-L5",
+    "career/day-054/setup/audit-core.py#L1-L34",
+    "career/day-054/setup/audit-core.py#L36-L62",
+    "career/day-054/setup/audit-core.py#L63-L80",
+    "career/day-054/setup/03-milestone-audit.sh#L1-L1",
+    "career/day-054/setup/04-missing-evidence.sh#L1-L3",
+    "career/day-054/setup/run-operator-acceptance.sh#L1-L20",
+    "career/day-054/setup/run-operator-acceptance.sh#L21-L46",
+    "career/day-054/setup/05-external-workspaces.sh#L1-L4",
+    "career/day-054/setup/06-compare-guard.sh#L1-L5",
+    "career/day-054/CORE_ACCEPTANCE_MATRIX.md#L1-L16",
+    "career/day-054/OPERATOR_RUNBOOK.md#L1-L24",
+    "career/day-054/02-practice.md#L1-L6",
+    "career/day-054/03-handover.md#L1-L4"
   ],
   "previousReplayEvents": [
     "file:career/day-001/01-orientation.md",
@@ -26772,9 +27192,9 @@ window.DEEPRESEARCH_DATA={
   "legacyIdMap": {},
   "replayVersion": 5,
   "audit": {
-    "files": 803,
-    "blocks": 1020,
-    "steps": 1020,
+    "files": 816,
+    "blocks": 1036,
+    "steps": 1036,
     "mergedFileEvents": 56
   },
   "topics": [
@@ -31877,6 +32297,86 @@ window.DEEPRESEARCH_DATA={
       "title": "Day 053 · Handover integrated local workflow and plan core-domain acceptance audit",
       "startStep": 1020,
       "id": "career/day-053/03-handover.md#L1-L5"
+    },
+    {
+      "title": "Day 054 · Define the acceptance audit without expanding production code",
+      "startStep": 1021,
+      "id": "career/day-054/01-contract.md#L1-L6"
+    },
+    {
+      "title": "Day 054 · Clean rebuild and capture every configured test response",
+      "startStep": 1022,
+      "id": "career/day-054/setup/01-clean-package.sh#L1-L4"
+    },
+    {
+      "title": "Day 054 · Inspect the actual production archive and visibility boundaries",
+      "startStep": 1023,
+      "id": "career/day-054/setup/02-archive-visibility.sh#L1-L5"
+    },
+    {
+      "title": "Day 054 · Inventory actual test mains and parse passing assertion counts",
+      "startStep": 1024,
+      "id": "career/day-054/setup/audit-core.py#L1-L34"
+    },
+    {
+      "title": "Day 054 · Map M01 through M05 to precise passing evidence",
+      "startStep": 1025,
+      "id": "career/day-054/setup/audit-core.py#L36-L62"
+    },
+    {
+      "title": "Day 054 · Map M06 and M07 to build and integrated core behaviors",
+      "startStep": 1026,
+      "id": "career/day-054/setup/audit-core.py#L63-L80"
+    },
+    {
+      "title": "Day 054 · Execute the seven-milestone evidence gate",
+      "startStep": 1027,
+      "id": "career/day-054/setup/03-milestone-audit.sh#L1-L1"
+    },
+    {
+      "title": "Day 054 · Prove missing required evidence rejects and restore the genuine audit",
+      "startStep": 1028,
+      "id": "career/day-054/setup/04-missing-evidence.sh#L1-L3"
+    },
+    {
+      "title": "Day 054 · Design a caller-owned empty-workspace and absolute-JAR contract",
+      "startStep": 1029,
+      "id": "career/day-054/setup/run-operator-acceptance.sh#L1-L20"
+    },
+    {
+      "title": "Day 054 · Package the fixture and retained-anchor operator sequence",
+      "startStep": 1030,
+      "id": "career/day-054/setup/run-operator-acceptance.sh#L21-L46"
+    },
+    {
+      "title": "Day 054 · Run the packaged workflow twice from isolated external directories",
+      "startStep": 1031,
+      "id": "career/day-054/setup/05-external-workspaces.sh#L1-L4"
+    },
+    {
+      "title": "Day 054 · Prove byte-for-byte repeatability and rejection of a nonempty workspace",
+      "startStep": 1032,
+      "id": "career/day-054/setup/06-compare-guard.sh#L1-L5"
+    },
+    {
+      "title": "Day 054 · Reconcile original milestone criteria with current test evidence",
+      "startStep": 1033,
+      "id": "career/day-054/CORE_ACCEPTANCE_MATRIX.md#L1-L16"
+    },
+    {
+      "title": "Day 054 · Document a reproducible packaged handover",
+      "startStep": 1034,
+      "id": "career/day-054/OPERATOR_RUNBOOK.md#L1-L24"
+    },
+    {
+      "title": "Day 054 · Practice independent acceptance and interpret rejection results",
+      "startStep": 1035,
+      "id": "career/day-054/02-practice.md#L1-L6"
+    },
+    {
+      "title": "Day 054 · Prepare the formal Day 55 phase gate",
+      "startStep": 1036,
+      "id": "career/day-054/03-handover.md#L1-L4"
     }
   ]
 };

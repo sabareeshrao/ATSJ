@@ -639,5 +639,18 @@
     "communications": 9,
     "mentorMode": "brief-en",
     "mentorUpgrade": "pending"
+  },
+  {
+    "day": 54,
+    "title": "Core-domain end-to-end acceptance audit and repeatable operator handover",
+    "start": 1021,
+    "end": 1036,
+    "actions": 16,
+    "questions": 2,
+    "status": "published",
+    "learner": "not assessed",
+    "communications": 8,
+    "mentorMode": "brief-en",
+    "mentorUpgrade": "pending"
   }
 ]

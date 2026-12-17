@@ -567,3 +567,8 @@ No new original prompts introduced. Q2014 (for vs while) revisited at [step 982]
 ## Day 053
 
 Q0915 — Do you write Integration Test cases or End-to-End tests? Introduced at [step 1018](https://sabareeshrao.github.io/ATSJ/#step=1018&rv=5) during actual packaged end-to-end workflow; distinguish local integration tests from CLI end-to-end verification and untested HTTP/UI. [Day mapping](day-053.json).
+
+## Day 054
+
+- Q0892 — Are you aware of other testing approaches such as End-to-End Testing and Regression Testing? [Step 1022](https://sabareeshrao.github.io/ATSJ/#step=1022&rv=5). [Day mapping](day-054.json).
+- Q0918 — What is the test coverage in your project? [Step 1027](https://sabareeshrao.github.io/ATSJ/#step=1027&rv=5). [Day mapping](day-054.json).

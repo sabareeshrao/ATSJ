@@ -1,0 +1,24 @@
+[
+  {
+    "id": 892,
+    "code": "Q0892",
+    "question": "Are you aware of other testing approaches such as End-to-End Testing and Regression Testing?",
+    "answer": "Regression testing reruns earlier tests after changes to detect broken behavior: today all 50 configured mains ran once, yielding 1,646 assertions and a parser probe. Local end-to-end acceptance exercises the packaged operator as a caller across separate processes. Two empty workspaces reproduced identical entries and audit CSV, with independent checks and an intentional negative guard. This is not an HTTP/browser or production end-to-end test.",
+    "day": 54,
+    "step": 1022,
+    "action": "D054-A02",
+    "status": "introduced",
+    "evidence": "career/day-054/VERIFICATION.md"
+  },
+  {
+    "id": 918,
+    "code": "Q0918",
+    "question": "What is the test coverage in your project?",
+    "answer": "The current local reference has 1,646 passing assertions across 49 assertion-reporting mains and a separate parser probe, with selected evidence mapped to all seven Core Java milestones. Neither the assertion count nor 7/7 milestone evidence is line or branch coverage. No instrumented coverage percentage was measured; a real coverage answer would require tooling and its defined scope/denominator.",
+    "day": 54,
+    "step": 1027,
+    "action": "D054-A07",
+    "status": "introduced",
+    "evidence": "career/day-054/VERIFICATION.md"
+  }
+]

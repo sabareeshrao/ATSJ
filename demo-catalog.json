@@ -8158,5 +8158,133 @@
     "path": "career/day-053/03-handover.md",
     "day": 53,
     "time": "17:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Define the acceptance audit without expanding production code",
+    "step": 1021,
+    "path": "career/day-054/01-contract.md",
+    "day": 54,
+    "time": "09:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Clean rebuild and capture every configured test response",
+    "step": 1022,
+    "path": "career/day-054/setup/01-clean-package.sh",
+    "day": 54,
+    "time": "09:20"
+  },
+  {
+    "app": "Bash",
+    "title": "Inspect the actual production archive and visibility boundaries",
+    "step": 1023,
+    "path": "career/day-054/setup/02-archive-visibility.sh",
+    "day": 54,
+    "time": "09:50"
+  },
+  {
+    "app": "Workspace",
+    "title": "Inventory actual test mains and parse passing assertion counts",
+    "step": 1024,
+    "path": "career/day-054/setup/audit-core.py",
+    "day": 54,
+    "time": "10:20"
+  },
+  {
+    "app": "Workspace",
+    "title": "Map M01 through M05 to precise passing evidence",
+    "step": 1025,
+    "path": "career/day-054/setup/audit-core.py",
+    "day": 54,
+    "time": "10:50"
+  },
+  {
+    "app": "Workspace",
+    "title": "Map M06 and M07 to build and integrated core behaviors",
+    "step": 1026,
+    "path": "career/day-054/setup/audit-core.py",
+    "day": 54,
+    "time": "11:15"
+  },
+  {
+    "app": "Bash",
+    "title": "Execute the seven-milestone evidence gate",
+    "step": 1027,
+    "path": "career/day-054/setup/03-milestone-audit.sh",
+    "day": 54,
+    "time": "11:40"
+  },
+  {
+    "app": "Bash",
+    "title": "Prove missing required evidence rejects and restore the genuine audit",
+    "step": 1028,
+    "path": "career/day-054/setup/04-missing-evidence.sh",
+    "day": 54,
+    "time": "12:10"
+  },
+  {
+    "app": "Workspace",
+    "title": "Design a caller-owned empty-workspace and absolute-JAR contract",
+    "step": 1029,
+    "path": "career/day-054/setup/run-operator-acceptance.sh",
+    "day": 54,
+    "time": "13:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Package the fixture and retained-anchor operator sequence",
+    "step": 1030,
+    "path": "career/day-054/setup/run-operator-acceptance.sh",
+    "day": 54,
+    "time": "13:30"
+  },
+  {
+    "app": "Bash",
+    "title": "Run the packaged workflow twice from isolated external directories",
+    "step": 1031,
+    "path": "career/day-054/setup/05-external-workspaces.sh",
+    "day": 54,
+    "time": "14:00"
+  },
+  {
+    "app": "Bash",
+    "title": "Prove byte-for-byte repeatability and rejection of a nonempty workspace",
+    "step": 1032,
+    "path": "career/day-054/setup/06-compare-guard.sh",
+    "day": 54,
+    "time": "14:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Reconcile original milestone criteria with current test evidence",
+    "step": 1033,
+    "path": "career/day-054/CORE_ACCEPTANCE_MATRIX.md",
+    "day": 54,
+    "time": "15:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Document a reproducible packaged handover",
+    "step": 1034,
+    "path": "career/day-054/OPERATOR_RUNBOOK.md",
+    "day": 54,
+    "time": "15:30"
+  },
+  {
+    "app": "Workspace",
+    "title": "Practice independent acceptance and interpret rejection results",
+    "step": 1035,
+    "path": "career/day-054/02-practice.md",
+    "day": 54,
+    "time": "16:00"
+  },
+  {
+    "app": "Workspace",
+    "title": "Prepare the formal Day 55 phase gate",
+    "step": 1036,
+    "path": "career/day-054/03-handover.md",
+    "day": 54,
+    "time": "16:30"
   }
 ]

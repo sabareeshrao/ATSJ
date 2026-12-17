@@ -1020,7 +1020,23 @@ window.TRANSCRIPT_MENTOR_TE={
     "D053-A19": "The clean package passes 1646 assertions plus the parser probe and produces a production JAR.",
     "D053-A20": "Create a fresh local fixture, run start, advance twice, inspect and audit from the actual JAR, and check independent parity and exact 190 production classes.",
     "D053-A21": "Retain both anchors, run the accepted sequence, then predict the error and unchanged file set for missing history, stale commands and no remaining depth.",
-    "D053-A22": "The four-operation reference workflow is integrated with retained ancestry and audit. Day 54 audits the end-to-end core-domain deliverables; Day 55 remains the explicit phase gate."
+    "D053-A22": "The four-operation reference workflow is integrated with retained ancestry and audit. Day 54 audits the end-to-end core-domain deliverables; Day 55 remains the explicit phase gate.",
+    "D054-A01": "Drive today’s work against the existing milestones using the current package, explicit evidence checks and independent repeatability.",
+    "D054-A02": "Record exact tool versions and all test output. The clean package reproduces 1,646 existing assertions; no new Java assertions are claimed.",
+    "D054-A03": "Validate the 190-class archive and inspect the packaged bytecode to verify its public facade, internal policy and controlled immutable domain construction.",
+    "D054-A04": "Compare source test inventory with actual test sections; require every configured main once, preserve the parser probe separately and do not equate assertion count with coverage.",
+    "D054-A05": "Check current exact test markers for validation, batch counts, domain invariants, typed submission and routing; verify immutable fields using packaged visibility.",
+    "D054-A06": "Require the exact archive and package boundaries, named collection/interface/equality/file/error markers and integrated immutable workflow output.",
+    "D054-A07": "All seven checks accept. The suite ran 50 mains with 49 assertion-reporting mains and 1,646 assertions; line and branch coverage were not measured.",
+    "D054-A08": "Remove only the NaN passing marker in a copy of the actual log. The gate rejects with exit 1, then accepts the intact evidence; this is an intentional negative probe.",
+    "D054-A09": "Validate arguments and resolve absolute paths before changing directory. Reject an existing nonempty workspace without clearing files.",
+    "D054-A10": "Use the controlled receipt, two decision batches, inspect, audit and independent oracle. Preserve original inputs and require three exact lineage files.",
+    "D054-A11": "Both independent workspaces accept with three entries, two edges and four audit rows; the paths contain spaces and commands run from /tmp.",
+    "D054-A12": "Compare lineage files and audit CSV, retain hashes, provoke exit 2 on rerun and check every accepted output remains unchanged.",
+    "D054-A13": "Compile traceable selected evidence for all seven milestones without implying exhaustive coverage or inventing new milestones.",
+    "D054-A14": "Provide actual executable commands, prerequisites, isolated workspace safeguards and limits; reference the exact observed responses.",
+    "D054-A15": "Run the evidence gate and operator acceptance yourself, preserve outputs and distinguish assertion counts, regression and coverage.",
+    "D054-A16": "Retain the 365-day roadmap, current limits and M08–M11 prerequisites without claiming they are already verified."
   },
   "files": {},
   "briefEnglishDays": [
@@ -1052,6 +1068,7 @@ window.TRANSCRIPT_MENTOR_TE={
     50,
     51,
     52,
-    53
+    53,
+    54
   ]
 };
